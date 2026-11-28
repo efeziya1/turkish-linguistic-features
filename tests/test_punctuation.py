@@ -3,6 +3,7 @@ import math
 import pytest
 
 from turkish_linguistic_features.features.punctuation import (
+    _isaretler,
     all_caps_word_ratio,
     char_freq_vector,
     consecutive_punct_ratio,
@@ -96,6 +97,13 @@ def test_tirnak_genis_kume_kesme_isareti_haric():
     """“ ” « » ve kelime sınırındaki ' ' tırnak: 6, artı , ve . → 6/8. Ankara’ya'daki ’ kesme işareti."""
     metin = "“Ankara’ya” dedi, «evet» 'hayır'."
     assert punctuation_ratios(metin)["punct_quote_ratio"] == 0.75
+
+
+def test_rakamdan_sonra_kesme_isareti():
+    """Rakamdan sonra harften önce gelen ' ya da ’ kesme işaretidir (2026-11-28, Efe)."""
+    for metin in ["1990'da", "5'i", "%50'si", "F1'de", "1990’larda", "the 1990's"]:
+        assert "quote" not in [tur for _, _, tur in _isaretler(metin)], metin
+    assert [tur for _, _, tur in _isaretler("Dersim'38")] == ["quote"]   # sağda rakam: tırnak
 
 
 def test_soru_unlem_iki_nokta_noktali_virgul():

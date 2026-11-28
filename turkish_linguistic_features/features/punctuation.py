@@ -15,8 +15,9 @@ kararları, 2026-09-15):
   noktalar nokta sayılmaz
 - ``“ ” ‘ ’ « »`` ve düz tırnaklar aynı **tırnak** türüdür, ``- – —`` aynı **tire**
   türü — tipografi tercihi entropiyi ve çeşitliliği değiştirmez
-- ``'`` ya da ``’`` iki harf arasındaysa (``Ankara’ya``, ``don’t``) kesme
-  işaretidir: noktalama sayılmaz
+- ``'`` ya da ``’`` harf ya da rakamdan sonra, harften önce geliyorsa (``Ankara’ya``,
+  ``don’t``, ``1990'da``) kesme işaretidir: noktalama sayılmaz. Rakamdan sonrası
+  2026-11-28'de eklendi (Efe)
 
 Fonksiyonlar saftır (K3). K4 (2026-09-16, Efe): ölçülemeyen değer ``math.nan``
 döner — boş metin, harfli token yok, işaret yokken işaret dağılımı. ``0.0``
@@ -62,7 +63,7 @@ def _isaretler(metin: str) -> list[tuple[int, int, str]]:
             i = j
             continue
         if ch in _PUNCT_CHARS:
-            kelime_ici = ch in _KESME and 0 < i < n - 1 and metin[i - 1].isalpha() and metin[i + 1].isalpha()
+            kelime_ici = ch in _KESME and 0 < i < n - 1 and metin[i - 1].isalnum() and metin[i + 1].isalpha()
             if not kelime_ici:
                 out.append((i, i + 1, _TUR[ch]))
         i += 1
