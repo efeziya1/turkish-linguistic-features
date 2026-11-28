@@ -165,6 +165,16 @@ def vowel_harmony_ratios(surface_tokens: list[str], lang: str = "tr") -> dict[st
 # â î û are vowels: the circumflex is placed over a vowel (Göksel & Kerslake 2005, p.xxiii).
 _TR_HECE_UNLULERI = frozenset("aeıioöuüâîû")
 _KESMELER = str.maketrans("", "", "'’")
+# English possessive 's: only the word is counted, the ending adds no syllable (Galileo's = 4).
+# After an s-like sound it is one more syllable (James's), which the spelling cannot show
+# reliably (Bach's, Bruce's); about 3% of 's in English columns, left one short (2026-11-29, Efe).
+_EN_IYELIK = re.compile(r"(.+)['’][sS]")
+# English ordinals and decades are read from the number (2026-11-29, Efe). Only the syllable count
+# is needed: an ordinal has the number's syllables, one more when the last word ends in -ty
+# (twenty → twentieth) or is "two" (second); 80th = 3, 21st = 3. A number + s or 's (1990s,
+# under-18s, 2008's) has the number's syllables, one more after "six" (sixes).
+_EN_SIRA = re.compile(r"(\d+)(?:st|nd|rd|th)", re.IGNORECASE)
+_EN_SAYI_S = re.compile(r"(\d+)['’]?[sS]")
 
 
 def _syllabify_tr(word: str) -> list[str]:
@@ -232,16 +242,24 @@ def hece_say(word: str, lang: str = "tr") -> int | None:
       sayıyı ayırmak bağlam ister (``units.words.kelime_birimleri``). Okunuşu çıkarılamayan
       biçimler (``4x4``, tek başına ``m``) ve noktalama → ``None``.
     - EN — harflerden oluşan tokenler ``textstat.syllable_count`` ile, 0 verirse
-      1 (``shh``). Sayılar okunuşuyla (``1918`` → nineteen eighteen → 4;
-      Kincaid ve ark. 1975, 2026-09-17, Efe).
+      1 (``shh``). İyelik ``'s`` ayrılır, yalnız sözcük sayılır (``Galileo's`` → 4).
+      Sayılar okunuşuyla (``1918`` → nineteen eighteen → 4; Kincaid ve ark. 1975,
+      2026-09-17, Efe); sıra sayısı ve on yıl da (``80th`` → 3, ``1990s`` → 4).
     """
     _dil_denetle(lang)
     if lang == "en":
         _cmudict_denetle()           # textstat'ı verisiz çağırma: indirme tetikler
-        sayi = sayi_oku_en(word)
+        sira = _EN_SIRA.fullmatch(word)
+        sayi_s = _EN_SAYI_S.fullmatch(word)
+        sayi_bicimi = sira or sayi_s
+        sayi = sayi_oku_en(sayi_bicimi.group(1) if sayi_bicimi else word)
         if sayi is not None:
-            return sum(max(1, int(textstat.syllable_count(k))) for k in sayi.split())
-        yalin = word.translate(_KESMELER)
+            hece = sum(max(1, int(textstat.syllable_count(k))) for k in sayi.split())
+            son = sayi.split()[-1]
+            return (hece + bool(sira and (son.endswith("ty") or son == "two"))
+                    + bool(sayi_s and son == "six"))
+        iyelik = _EN_IYELIK.fullmatch(word)
+        yalin = (iyelik.group(1) if iyelik else word).translate(_KESMELER)
         if not yalin or not yalin.isalpha():
             return None
         return max(1, int(textstat.syllable_count(yalin)))

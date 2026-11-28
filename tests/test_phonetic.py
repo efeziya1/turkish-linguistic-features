@@ -264,6 +264,27 @@ def test_hece_say_ingilizce_textstat():
 
 
 @pytest.mark.cmudict            # İngilizce hece sayımı
+@pytest.mark.parametrize(("sozcuk", "hece"), [
+    ("Galileo's", 4), ("Galileo’s", 4), ("Elena’s", 3), ("it's", 1), ("students'", 2),
+    ("James's", 1),                 # s sesinden sonraki ek hecesi sayılmaz (2026-11-29, Efe)
+])
+def test_hece_say_ingilizce_iyelik(sozcuk, hece):
+    """İyelik ``'s`` ayrılır, yalnız sözcük sayılır."""
+    assert hece_say(sozcuk, "en") == hece
+
+
+@pytest.mark.cmudict            # İngilizce hece sayımı
+@pytest.mark.parametrize(("sozcuk", "hece"), [
+    ("1st", 1), ("2nd", 2), ("3rd", 1), ("21st", 3), ("80th", 3), ("100th", 3), ("12TH", 1),
+    ("1990s", 4), ("80s", 2), ("1990's", 4), ("2000s", 3), ("18s", 2), ("2008's", 4),
+    ("6s", 2), ("2006's", 5),
+])
+def test_hece_say_ingilizce_sira_sayisi_ve_onyil(sozcuk, hece):
+    """Sıra sayısı ve on yıl sayının okunuşundan (2026-11-29, Efe)."""
+    assert hece_say(sozcuk, "en") == hece
+
+
+@pytest.mark.cmudict            # İngilizce hece sayımı
 def test_hece_say_ingilizce_unlusuz_kelime():
     """textstat 0 verirse 1 sayılır (2026-09-16, Efe)."""
     assert hece_say("shh", "en") == 1
