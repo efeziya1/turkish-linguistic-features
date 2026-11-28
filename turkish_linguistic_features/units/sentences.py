@@ -68,8 +68,16 @@ def _baslik_harfli(token: str) -> bool:
     return token[:1].isupper()
 
 
-def _yeni_cumle_basliyor(sonraki: list[str]) -> bool:
-    """İşaretten sonra gelen tokenlar yeni bir cümle gibi mi başlıyor?
+def _sonraki_sozcuk(surface_tokens: list[str], i: int) -> str | None:
+    """``i``'den sonraki ilk işaret olmayan token; yoksa None. Listeyi kopyalamadan bakar."""
+    for j in range(i + 1, len(surface_tokens)):
+        if not _isaret_mi(surface_tokens[j]):
+            return surface_tokens[j]
+    return None
+
+
+def _yeni_cumle_basliyor(ilk: str | None) -> bool:
+    """İşaretten sonra gelen token (``ilk``) yeni bir cümle gibi mi başlıyor?
 
     İlk token büyük harfle başlıyorsa ya da bir tırnak, tire, açılış parantezi ise evet; küçük harf
     ya da rakamla başlıyorsa hayır; metin bitiyorsa evet (son cümle zaten ayrı sayılır).
@@ -77,9 +85,8 @@ def _yeni_cumle_basliyor(sonraki: list[str]) -> bool:
     İşaret sözcüğe bitişikse de ilk karaktere bakılır (2026-10-26, Efe): spaCy ``: -Bence``'yi
     ``-Bence`` diye tek token tutar; belgedeki kurala göre tire cümle bitirir.
     """
-    if not sonraki:
+    if ilk is None:
         return True
-    ilk = sonraki[0]
     if ilk[0] in _YENI_CUMLE_ACILIS:
         return True
     if _isaret_mi(ilk):
@@ -115,13 +122,13 @@ def _sinirlar(surface_tokens: list[str], isaretler: str, lang: str,
                 acik = True
                 onceki_sozcuk, onceki = onceki, token
                 if lang == "tr" and "." in isaretler and _kucuk_harfli_kisaltma(token):
-                    sonraki = next((t for t in surface_tokens[i + 1:] if not _isaret_mi(t)), None)
+                    sonraki = _sonraki_sozcuk(surface_tokens, i)
                     if sonraki is not None and _baslik_harfli(sonraki):
                         sinirlar.append(i)
                         acik = False
                 # spaCy keeps "1953." as one token, so its dot never reaches the check below.
                 elif lang == "tr" and "." in isaretler and token.endswith("."):
-                    sonraki = next((t for t in surface_tokens[i + 1:] if not _isaret_mi(t)), None)
+                    sonraki = _sonraki_sozcuk(surface_tokens, i)
                     if sonraki is not None and _sayi_tumce_sonu(token[:-1], onceki_sozcuk, sonraki):
                         sinirlar.append(i)
                         acik = False
@@ -132,12 +139,12 @@ def _sinirlar(surface_tokens: list[str], isaretler: str, lang: str,
             if lang == "en" and token == "." and _liste_numarasi(surface_tokens, i, isaretler):
                 continue
             if lang == "tr" and token == "." and kisaltma_oku(onceki) is not None:
-                sonraki = next((t for t in surface_tokens[i + 1:] if not _isaret_mi(t)), None)
+                sonraki = _sonraki_sozcuk(surface_tokens, i)
                 if sonraki is not None and (_kucuk_harf(onceki, "tr") in _REFERENCE_ABBREVIATIONS
                                             or not _baslik_harfli(sonraki)):
                     continue
         elif kosullu and any(c in kosullu for c in token):
-            if not _yeni_cumle_basliyor(surface_tokens[i + 1:]):
+            if not _yeni_cumle_basliyor(surface_tokens[i + 1] if i + 1 < len(surface_tokens) else None):
                 continue
         else:
             continue
