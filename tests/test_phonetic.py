@@ -49,6 +49,21 @@ def test_ingilizce_unluler_yaziya_gore():
     assert vowel_ratios("sky", "en")["vowel_ratio"] == 0.0
 
 
+def test_aksanli_harf_duz_karsiligiyla_sayilir():
+    """``kâr`` = k, a, r; ``café`` = c, a, f, e; ``w`` paydada (2026-11-29, Efe)."""
+    assert vowel_ratios("kâr", "tr") == {"vowel_ratio": round(1 / 3, 5),
+                                         "front_vowel_ratio": 0.0,
+                                         "back_vowel_ratio": round(1 / 3, 5)}
+    assert vowel_ratios("café", "en")["vowel_ratio"] == 0.5
+    assert vowel_ratios("Show", "tr")["vowel_ratio"] == 0.25
+    assert vowel_ratios("Müller", "en")["front_vowel_ratio"] == round(2 / 6, 5)
+
+
+def test_unlu_uyumu_aksanli_unlu():
+    """``kâğıt`` a, ı → kalın, uyumlu; önce tek ünlülü sayılıp dışarıda kalıyordu."""
+    assert vowel_harmony_ratios(["kâğıt"])["harmony_fronting_ratio"] == 1.0
+
+
 # ── ünlü uyumu ────────────────────────────────────────────────────────
 
 

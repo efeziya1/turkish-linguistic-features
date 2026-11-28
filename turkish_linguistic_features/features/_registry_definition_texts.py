@@ -56,11 +56,12 @@ DEFINITION_INFO: dict[tuple[str, str], tuple[str, str]] = {
     # ── letter ──
     ("letter", "unicode_letter"): ("tlf",
         "A character for which str.isalpha() is true."),
-    ("letter", "alphabet_letter"): ("tlf",
-        "A letter of the language's alphabet (Turkish 29, English 26) after lowercasing."),
+    ("letter", "latin_letter"): ("tlf",
+        "One of the 32 letters of the two alphabets after lowercasing; accented letters count "
+        "as their plain letter (â → a, é → e)."),
     ("letter", "shared_letter"): ("tlf",
         "One of 32 letters, the Turkish and English alphabets together, after lowercasing; "
-        "the same in both languages."),
+        "accented letters count as their plain letter (â → a)."),
     ("letter", "akana_surface_letter"): ("akana",
         "Characters of the surface strings in Akana's analysis (root and suffixes)."),
     # ── character ──

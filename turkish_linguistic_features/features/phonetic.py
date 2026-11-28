@@ -28,18 +28,19 @@ from collections import Counter
 import numpy as np
 import textstat
 
-from ..alphabet import _ALFABE, _dil_denetle, _kucuk_harf
+from ..alphabet import _dil_denetle, _kucuk_harf, _latin_harfleri
 from ..exceptions import ModelNotFoundError
 from ..units.spoken_forms import SEMBOLLER, UNITS_AFTER_NUMBER, okunus, sayi_oku, sayi_oku_en
 
-_UNLULER: dict[str, str] = {"tr": "aeıioöuü", "en": "aeiou"}
-_ON: dict[str, str] = {"tr": "eiöü", "en": "ei"}
-_ARKA: dict[str, str] = {"tr": "aıou", "en": "aou"}
-# Küçük ünlü uyumu (Göksel & Kerslake 2005 s.22). İngilizcede böyle bir olgu
-# yok; kümeler yalnız grubun iki dilde de üretilmesi için tanımlı.
-_YUVARLAK: dict[str, str] = {"tr": "oöuü", "en": "ou"}
-_DAR_YUVARLAK: dict[str, str] = {"tr": "uü", "en": "u"}
-_GENIS_DUZ: dict[str, str] = {"tr": "ae", "en": "ae"}
+# Ünlü kümeleri iki dilde aynı: harfler ``_latin_harfleri``'nden gelir, İngilizce metindeki
+# ``ö``, ``ü`` (Müller) da ünlüdür (2026-11-29, Efe). Küçük ünlü uyumu (Göksel & Kerslake
+# 2005 s.22) İngilizcede yok; uyum kümeleri yalnız grubun iki dilde de üretilmesi için.
+_UNLULER = frozenset("aeıioöuü")
+_ON = frozenset("eiöü")
+_ARKA = frozenset("aıou")
+_YUVARLAK = frozenset("oöuü")
+_DAR_YUVARLAK = frozenset("uü")
+_GENIS_DUZ = frozenset("ae")
 
 
 # İngilizce hece sayımı (textstat ≥ 0.7.10) NLTK'nın `cmudict` verisini ister
@@ -74,21 +75,21 @@ def _cmudict_denetle() -> None:
 def vowel_ratios(text: str, lang: str = "tr") -> dict[str, float]:
     """Ünlü, ince ünlü ve kalın ünlü oranları.
 
-    Payda dilin alfabesindeki harf sayısıdır; boşluk, rakam, noktalama ve
-    alfabe dışı harfler sayılmaz. İnce ve kalın oranları **tüm harflere**
+    Payda Latin harflerinin sayısıdır (``alphabet._latin_harfleri``: iki alfabenin 32 harfi,
+    aksanlı harf düz karşılığıyla, ``â`` → ``a``, ``é`` → ``e``; 2026-11-29, Efe). Boşluk,
+    rakam, noktalama ve öteki harfler sayılmaz. İnce ve kalın oranları **tüm harflere**
     bölünür (2026-09-16, Efe): ünlülere bölünseydi toplamları hep 1 olur,
     biri öbürünü tekrarlardı. Bu yüzden ``front + back = vowel_ratio``.
-    Alfabe harfi yoksa üçü de NaN.
+    Latin harfi yoksa üçü de NaN.
     """
     _dil_denetle(lang)
-    alfabe = _ALFABE[lang]
-    harfler = [c for c in _kucuk_harf(text, lang) if c in alfabe]
+    harfler = _latin_harfleri(text, lang)
     if not harfler:
         return {"vowel_ratio": math.nan, "front_vowel_ratio": math.nan, "back_vowel_ratio": math.nan}
     n = len(harfler)
-    on = sum(1 for c in harfler if c in _ON[lang])
-    arka = sum(1 for c in harfler if c in _ARKA[lang])
-    unlu = sum(1 for c in harfler if c in _UNLULER[lang])
+    on = sum(1 for c in harfler if c in _ON)
+    arka = sum(1 for c in harfler if c in _ARKA)
+    unlu = sum(1 for c in harfler if c in _UNLULER)
     return {"vowel_ratio": round(unlu / n, 5),
             "front_vowel_ratio": round(on / n, 5),
             "back_vowel_ratio": round(arka / n, 5)}
@@ -111,7 +112,8 @@ def vowel_harmony_ratios(surface_tokens: list[str], lang: str = "tr") -> dict[st
         *"'o' and 'ö' only occur in the initial syllable"*. İkisi birlikte:
         düz ünlüden sonra düz; yuvarlaktan sonra ya dar yuvarlak ya geniş düz.
 
-    En az iki ünlüsü olmayan kelime (``ev``, noktalama, sayı) **iki ölçüde
+    Ünlüler ``alphabet._latin_harfleri``'nden alınır: ``kâğıt``'ın ``â``'sı ``a`` sayılır
+    (2026-11-29, Efe). En az iki ünlüsü olmayan kelime (``ev``, noktalama, sayı) **iki ölçüde
     de** paydaya girmez — uyum onlar için tanımsız; hiç sayılacak kelime
     yoksa NaN.
 
@@ -128,15 +130,13 @@ def vowel_harmony_ratios(surface_tokens: list[str], lang: str = "tr") -> dict[st
     bir basitleştirmedir.
     """
     _dil_denetle(lang)
-    on, arka = set(_ON[lang]), set(_ARKA[lang])
-    unluler = set(_UNLULER[lang])
-    yuvarlak = set(_YUVARLAK[lang])
-    yuvarlak_sonrasi = set(_DAR_YUVARLAK[lang]) | set(_GENIS_DUZ[lang])
+    on, arka, unluler, yuvarlak = _ON, _ARKA, _UNLULER, _YUVARLAK
+    yuvarlak_sonrasi = _DAR_YUVARLAK | _GENIS_DUZ
     ince_kalin = 0
     duz_yuvarlak = 0
     sayilan = 0
     for token in surface_tokens:
-        v = [c for c in _kucuk_harf(token, lang) if c in unluler]
+        v = [c for c in _latin_harfleri(token, lang) if c in unluler]
         if len(v) < 2:
             continue
         sayilan += 1

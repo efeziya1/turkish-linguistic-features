@@ -52,9 +52,11 @@ def test_turkce_metinde_w_ingilizce_metinde_s_sayilir():
     assert char_freq_vector("şa", lang="en")["char_ş_ratio"] == 0.5
 
 
-def test_32_harf_disindaki_harf_paydaya_girmez():
-    """é 32 harfin dışında: "éa" → yalnız a sayılır → 1.0."""
-    assert char_freq_vector("éa", lang="tr")["char_a_ratio"] == 1.0
+def test_aksanli_harf_duz_karsiligiyla_sayilir():
+    """``â`` → a, ``é`` → e (2026-11-29, Efe); düz karşılığı 32 harfte olmayan ``ø`` sayılmaz."""
+    assert char_freq_vector("kâr", lang="tr")["char_a_ratio"] == round(1 / 3, 6)
+    assert char_freq_vector("éa", lang="tr")["char_e_ratio"] == 0.5
+    assert char_freq_vector("øa", lang="en")["char_a_ratio"] == 1.0
 
 
 # ── noktalama oranları (işaretler içindeki pay, 2026-10-08) ───────────

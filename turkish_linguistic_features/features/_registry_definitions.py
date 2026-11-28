@@ -37,7 +37,7 @@ TERM_VALUES: dict[str, frozenset[str]] = {
     "type": frozenset({"lowercase_surface", "spacy_lemma", "akana_lemma"}),
     "syllable": frozenset({"vowel_count", "textstat_cmudict"}),
     "polysyllable": frozenset({"3_plus_syllables"}),
-    "letter": frozenset({"unicode_letter", "alphabet_letter", "shared_letter",
+    "letter": frozenset({"unicode_letter", "latin_letter", "shared_letter",
                          "akana_surface_letter"}),
     "character": frozenset({
         "token_string_length", "non_space_character", "raw_character", "sentence_text_character",
@@ -193,7 +193,7 @@ TERMS: dict[str, tuple[dict[str, str | None], dict[str, str | None]]] = {
     "polysyllable": ({}, _hepsi("3_plus_syllables", ("smog", "polysyllabic_word_ratio"))),
     "letter": (
         {"chars": "shared_letter"},
-        {**_hepsi("alphabet_letter", ("vowel_ratio", "front_vowel_ratio", "back_vowel_ratio")),
+        {**_hepsi("latin_letter", ("vowel_ratio", "front_vowel_ratio", "back_vowel_ratio")),
          **_hepsi("unicode_letter", ("coleman_liau", "lix", "long_word_ratio", "uppercase_ratio",
                                      "all_caps_word_ratio")),
          "akana_suffix_char_length_ratio": "akana_surface_letter"},

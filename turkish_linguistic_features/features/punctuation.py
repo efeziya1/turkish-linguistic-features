@@ -29,7 +29,7 @@ from __future__ import annotations
 import math
 from collections import Counter
 
-from ..alphabet import _ALFABE, _KARAKTER_HARFLERI, _kucuk_harf
+from ..alphabet import _ALFABE, _KARAKTER_HARFLERI, _latin_harfleri
 
 # Karakter → işaret türü. Tür adları punct_{tür}_ratio anahtarlarının ortasıdır.
 _TUR: dict[str, str] = {
@@ -199,8 +199,10 @@ def char_freq_vector(text: str, lang: str) -> dict[str, float]:
 
     The text is lower-cased by language (Turkish ``I → ı``, ``İ → i``). Both languages count
     the same 32 letters, the union of the two alphabets (2026-11-26, Efe; until then each
-    language counted only its own alphabet). Other letters (``é``, ``ä``) are not counted;
-    the vector sums to 1. With none of the 32 letters the whole vector is NaN.
+    language counted only its own alphabet). An accented letter counts as its plain letter
+    (``â`` → ``a``, ``é`` → ``e``; ``alphabet._latin_harfleri``, 2026-11-29, Efe); other
+    letters (``ø``, Cyrillic) are not counted. The vector sums to 1. With none of the 32
+    letters the whole vector is NaN.
 
     Raises
     ------
@@ -210,7 +212,7 @@ def char_freq_vector(text: str, lang: str) -> dict[str, float]:
     if lang not in _ALFABE:
         raise ValueError(f"Unsupported language: {lang!r}. Expected one of: {sorted(_ALFABE)}")
     harfler = _KARAKTER_HARFLERI
-    say = Counter(ch for ch in _kucuk_harf(text, lang) if ch in harfler)
+    say = Counter(_latin_harfleri(text, lang))
     toplam = sum(say.values())
     return {f"char_{h}_ratio": round(say.get(h, 0) / toplam, 6) if toplam else math.nan
             for h in harfler}
