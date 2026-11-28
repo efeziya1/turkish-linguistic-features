@@ -20,7 +20,7 @@ from typing import TYPE_CHECKING
 
 import spacy
 
-from ..alphabet import _kucuk_harf
+from ..alphabet import _gorunmezleri_sil, _kucuk_harf
 from ..exceptions import ModelNotFoundError
 from ..units.sentences import kural_cumleleri
 from ..vocab import NON_WORD_POS
@@ -258,10 +258,13 @@ class Preprocessor:
         """Tek metni işler.
 
         Uzun metin ``_DEFAULT_CHUNK_CHARS`` sınırında cümle sınırından
-        parçalanır, parçalar ayrı ayrı işlenip tek çıktıda birleştirilir.
+        parçalanır, parçalar ayrı ayrı işlenip tek çıktıda birleştirilir. Önce anlam
+        taşımayan görünmez karakterler silinir (yumuşak tire, sıfır genişlikli boşluk;
+        ``alphabet._gorunmezleri_sil``, 2026-11-29, Efe).
         """
         self._ensure_loaded()
         assert self._nlp is not None                   # _ensure_loaded doldurdu
+        text = _gorunmezleri_sil(text)
 
         parcalar = _split_chunks(text, _DEFAULT_CHUNK_CHARS) if text.strip() else []
         dokumanlar = []

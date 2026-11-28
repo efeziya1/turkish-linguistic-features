@@ -21,6 +21,18 @@ _ALFABE: dict[str, str] = {
 _KARAKTER_HARFLERI: str = "abcçdefgğhıijklmnoöpqrsştuüvwxyz"
 
 
+# Invisible characters that carry nothing: soft hyphen, zero-width space, word joiner, BOM. Text
+# copied from the web has them inside words (man­ager), which split one word into two types
+# and leave its syllables unread (2026-11-29, Efe). Zero-width joiners (U+200C, U+200D) stay:
+# they join emoji and letters of some scripts.
+_GORUNMEZLER = str.maketrans("", "", "­​⁠﻿")
+
+
+def _gorunmezleri_sil(metin: str) -> str:
+    """Metinden anlam taşımayan görünmez karakterleri siler (``_GORUNMEZLER``)."""
+    return metin.translate(_GORUNMEZLER)
+
+
 def _latin_harfleri(metin: str, lang: str) -> list[str]:
     """Metnin Latin harfleri, küçük harfe çevrilip aksanları atılmış (2026-11-29, Efe).
 

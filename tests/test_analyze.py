@@ -254,3 +254,12 @@ def test_analyze_model_yoksa_kurulum_komutunu_soyler(lang, komut):
     """
     with pytest.raises(tlf.ModelNotFoundError, match=komut):
         analyze("Deneme.", lang=lang, model="boyle_bir_model_yok", groups=["lexical"])
+
+
+@en_model
+@pytest.mark.cmudict
+def test_gorunmez_karakterler_silinir():
+    """Yumuşak tire ve sıfır genişlikli boşluk sözcüğü bölmez (2026-11-29, Efe)."""
+    birimler = tlf.text_units("The man\u00adager went\u200b home.", lang="en")
+    assert birimler["words"] == ["The", "manager", "went", "home"]
+    assert birimler["syllables"][1] == 3.0
