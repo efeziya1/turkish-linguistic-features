@@ -12,6 +12,7 @@ from __future__ import annotations
 
 from ..alphabet import _kucuk_harf
 from .spoken_forms import kisaltma_oku
+from .words import _sayi_tumce_sonu
 
 __all__ = ["cumle_sayisi", "kural_cumleleri"]
 
@@ -96,10 +97,16 @@ def _sinirlar(surface_tokens: list[str], isaretler: str, lang: str,
         if not _isaret_mi(token):
             if any(c.isalnum() for c in token):
                 acik = True
-                onceki = token
+                onceki_sozcuk, onceki = onceki, token
                 if lang == "tr" and "." in isaretler and _kucuk_harfli_kisaltma(token):
                     sonraki = next((t for t in surface_tokens[i + 1:] if not _isaret_mi(t)), None)
                     if sonraki is not None and _baslik_harfli(sonraki):
+                        sinirlar.append(i)
+                        acik = False
+                # spaCy keeps "1953." as one token, so its dot never reaches the check below.
+                elif lang == "tr" and "." in isaretler and token.endswith("."):
+                    sonraki = next((t for t in surface_tokens[i + 1:] if not _isaret_mi(t)), None)
+                    if sonraki is not None and _sayi_tumce_sonu(token[:-1], onceki_sozcuk, sonraki):
                         sinirlar.append(i)
                         acik = False
             continue

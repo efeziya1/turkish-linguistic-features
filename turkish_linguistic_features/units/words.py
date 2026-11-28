@@ -13,7 +13,7 @@ from __future__ import annotations
 
 import re
 
-from ..alphabet import _dil_denetle
+from ..alphabet import _dil_denetle, _kucuk_harf
 from .spoken_forms import SEMBOLLER
 
 __all__ = ["cumle_birimleri", "kelime_birimleri", "word_units"]
@@ -57,7 +57,8 @@ def word_units(raw_text: str, lang: str) -> list[tuple[str, bool, int, int]]:
         if not birim:
             continue
         sonrakiler = [p for p, _, _ in parcalar[i + 1:i + 2]]
-        if lang == "tr" and birim.isdigit() and _ordinal_dot(ham, birim, sonrakiler):
+        onceki = parcalar[i - 1][0] if i else ""
+        if lang == "tr" and birim.isdigit() and _ordinal_dot(ham, birim, onceki, sonrakiler):
             birim += "."
         if any(c.isalnum() for c in birim):
             out.append((birim, True, bas, son))
@@ -66,14 +67,34 @@ def word_units(raw_text: str, lang: str) -> list[tuple[str, bool, int, int]]:
     return out
 
 
-def _ordinal_dot(ham: str, birim: str, sonrakiler: list[str]) -> bool:
-    """The dot after the number is ordinal: a comma follows it, or a word."""
+# Words before a number that is a quantity, never an ordinal: ``yüzde 26.``, ``372 bin 262.``.
+_MIKTAR_ONU = frozenset({"yüzde", "bin", "milyon", "milyar"})
+
+
+def _sayi_tumce_sonu(sayi: str, onceki: str, sonraki: str) -> bool:
+    """A number, a dot, then a capitalised word: the dot ends the sentence, not an ordinal.
+
+    It does when the number has four digits (a year, ``Yıl 1953. Bunun üzerine``) or the word
+    before it marks a quantity (``oranı yüzde 26. Genç``, ``2 milyon 372 bin 262. Kayıtlı``).
+    Measured on KEMİK columns and news (2026-11-29, Efe): 40/40 sampled years, 40/40 ``yüzde``
+    and 23/23 ``bin/milyon/milyar`` cases ended a sentence. The word rule (``_ordinal_dot``) and
+    the sentence rule (``sentences._sinirlar``) both decide here.
+    """
+    if not (sayi.isdigit() and sonraki.lstrip(_KENAR)[:1].isupper()):
+        return False
+    return len(sayi) == 4 or _kucuk_harf(onceki.strip(_KENAR), "tr") in _MIKTAR_ONU
+
+
+def _ordinal_dot(ham: str, birim: str, onceki: str, sonrakiler: list[str]) -> bool:
+    """The dot after the number is ordinal: a comma follows it, or a word (unless the dot
+    ends the sentence, ``_sayi_tumce_sonu``)."""
     sonra = ham[ham.find(birim) + len(birim):]
     if not sonra.startswith("."):
         return False
     if sonra[1:2] == ",":
         return True
-    return sonra == "." and bool(sonrakiler) and any(c.isalnum() for c in sonrakiler[0])
+    return (sonra == "." and bool(sonrakiler) and any(c.isalnum() for c in sonrakiler[0])
+            and not _sayi_tumce_sonu(birim, onceki, sonrakiler[0]))
 
 
 def cumle_birimleri(raw_text: str, cumleler: list[list[str]], lang: str) -> list[list[str]]:

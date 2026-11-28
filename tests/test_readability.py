@@ -92,6 +92,25 @@ def test_turkish_ordinal_keeps_its_dot_when_a_word_or_comma_follows():
     assert birim_hecesi("3.", "tr") == 3
 
 
+@pytest.mark.parametrize(("metin", "kelimeler", "cumle"), [
+    ("Yıl 1953. Bunun üzerine geldi.", ["Yıl", "1953", "Bunun", "üzerine", "geldi"], 2),
+    ('Yıl 1977. "Taksim’de miting vardı.', ["Yıl", "1977", "Taksim’de", "miting", "vardı"], 2),
+    ("1990. yılda geldi.", ["1990.", "yılda", "geldi"], 1),          # küçük harf: sıra sayısı
+    ("2. Dünya Savaşı bitti.", ["2.", "Dünya", "Savaşı", "bitti"], 1),  # dört hane değil
+    ("Oran yüzde 26. Genç işsiz çok.", ["Oran", "yüzde", "26", "Genç", "işsiz", "çok"], 2),
+    ("Sayı 372 bin 262. Kayıtlı olan az.",
+     ["Sayı", "372", "bin", "262", "Kayıtlı", "olan", "az"], 2),
+    ("Toplam 2 milyon 5. Sonra arttı.",
+     ["Toplam", "2", "milyon", "5", "Sonra", "arttı"], 2),
+    ("İstanbul 6. Ağır Ceza Mahkemesi karar verdi.",                 # ad: sıra sayısı
+     ["İstanbul", "6.", "Ağır", "Ceza", "Mahkemesi", "karar", "verdi"], 1),
+])
+def test_sayi_buyuk_harften_once_tumce_bitirir(metin, kelimeler, cumle):
+    """Sözcük ve tümce kuralı aynı kararı verir: ``_sayi_tumce_sonu`` (2026-11-29, Efe)."""
+    assert kelime_birimleri(metin, "tr")[0] == kelimeler
+    assert cumle_sayisi(_tok(metin, "tr"), ".?!", "tr") == cumle
+
+
 @pytest.mark.parametrize("metin", [
     "Node.js", "site.io", "rapor.docx", "bbc.co.uk", "Ph.D", "G.Saray", "1.5",
     "geldi.Sonra",                                   # boşluğu unutulmuş yazım düzeltilmez
