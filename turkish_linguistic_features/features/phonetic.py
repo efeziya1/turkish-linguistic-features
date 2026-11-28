@@ -24,6 +24,7 @@ from __future__ import annotations
 import math
 import re
 from collections import Counter
+from collections.abc import Sequence
 
 import numpy as np
 import textstat
@@ -389,6 +390,57 @@ def _tr_yazim_hecesi(birim: str) -> int | None:
     return None
 
 
+# English written forms (2026-11-29, Efe): the Turkish rules above, English readings.
+# A year with a slash is a year range (2008/09, 2011/2012): numbers one after another.
+_EN_YIL_ARALIGI = re.compile(r"(\d{4})/(\d{2}|\d{4})")
+# Three numbers with slashes are a date (3/13/2008), read one after another.
+_EN_TARIH = re.compile(r"(\d{1,2})/(\d{1,2})/(\d{2}|\d{4})")
+# Two numbers with a slash are a fraction, read "over" (1/6, 45/224, 1/0.88). 9/11 and 24/7 come
+# out two syllables long; in English columns and a statistics textbook fractions far outnumber
+# them.
+_EN_KESIR = re.compile(r"(\d+(?:\.\d+)?)/(\d+(?:\.\d+)?)")
+# A time or score: the colon is not read (3:15 = three fifteen, 2:1 = two one).
+_EN_SAAT = re.compile(r"(\d{1,2}):(\d{1,2})")
+# An x or * between numbers is read "by" (4x4 = four by four).
+_EN_CARPI = re.compile(r"(\d+)[xX*](\d+)")
+# Letters and a number written together (X1, H0, COVID19).
+_EN_HARF_RAKAM = re.compile(r"([^\W\d_]+)(\d+)")
+
+
+def _en_yazim_hecesi(birim: str) -> int | None:
+    """Syllables of an English unit after the written-form rules above; ``None`` if none apply.
+
+    Order: year range, date, fraction (``over``), time or score, ``x`` between numbers (``by``),
+    letters + number, then split at gluing punctuation and at ``/`` (not read: ``and/or`` =
+    and + or) and at listed symbols (read: ``4+4`` = four plus four). Every part must be
+    readable, otherwise the unit stays unread.
+    """
+    if _ADRES.search(birim):
+        return None
+
+    def toplam(parcalar: Sequence[str], ek: int = 0) -> int | None:
+        heceler = [birim_hecesi(x, "en") for x in parcalar]
+        return None if None in heceler else sum(h for h in heceler if h is not None) + ek
+
+    for kural, okunan in ((_EN_YIL_ARALIGI, ""), (_EN_TARIH, ""), (_EN_KESIR, "over"),
+                          (_EN_SAAT, ""), (_EN_CARPI, "by"), (_EN_HARF_RAKAM, "")):
+        m = kural.fullmatch(birim)
+        if m is not None:
+            return toplam(m.groups(), _okunus_hecesi(okunan, "en"))
+    for ayirici in (_BITISTIREN, re.compile(r"/")):
+        parcalar = [q for q in (p.strip(_KENAR_ISARET) for p in ayirici.split(birim)) if q]
+        if len(parcalar) > 1:
+            return toplam(parcalar)
+    semboller = SEMBOLLER["en"]
+    if any(c in semboller for c in birim):
+        parcalar = [p for p in re.split("(" + "|".join(re.escape(c) for c in semboller) + ")",
+                                         birim) if p]
+        heceler = [_okunus_hecesi(semboller[p], "en") if p in semboller else birim_hecesi(p, "en")
+                   for p in parcalar]
+        return None if None in heceler else sum(h for h in heceler if h is not None)
+    return None
+
+
 def _okunus_hecesi(okunus_: str, lang: str) -> int:
     return sum(hece_say(k, lang) or 0 for k in okunus_.split())
 
@@ -424,7 +476,7 @@ def birim_hecesi(birim: str, lang: str) -> int | None:
     if _BAS_HARFLER.fullmatch(birim):
         harfler = [c for c in birim if c.isalpha()]
         return sum(3 if lang == "en" and c.lower() == "w" else 1 for c in harfler)
-    return _tr_yazim_hecesi(birim) if lang == "tr" else None
+    return _tr_yazim_hecesi(birim) if lang == "tr" else _en_yazim_hecesi(birim)
 
 
 def birim_heceleri(birimler: list[str], lang: str) -> list[int]:

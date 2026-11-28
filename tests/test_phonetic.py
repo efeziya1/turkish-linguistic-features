@@ -285,6 +285,22 @@ def test_hece_say_ingilizce_sira_sayisi_ve_onyil(sozcuk, hece):
 
 
 @pytest.mark.cmudict            # İngilizce hece sayımı
+@pytest.mark.parametrize(("birim", "hece"), [
+    ("and/or", 2), ("Hypothesize/Predict", 6),          # eğik çizgi okunmaz
+    ("X1", 2), ("H0", 3),                                # harf + sayı
+    ("1/2", 4), ("45/224", 11),                          # kesir: "over"
+    ("2008/09", 7), ("2011/2012", 8),                    # yıl aralığı
+    ("3/13/2008", 7),                                    # tarih
+    ("3:15", 3), ("2:1", 2),                             # saat, skor
+    ("4x4", 3), ("4+4", 3),                              # "by", "plus"
+    ("https://x.org/a/b", None),
+])
+def test_ingilizce_yazimdan_okunabilen_bicimler(birim, hece):
+    """Türkçedeki yazım kurallarının İngilizce karşılıkları (2026-11-29, Efe)."""
+    assert birim_hecesi(birim, "en") == hece
+
+
+@pytest.mark.cmudict            # İngilizce hece sayımı
 def test_hece_say_ingilizce_unlusuz_kelime():
     """textstat 0 verirse 1 sayılır (2026-09-16, Efe)."""
     assert hece_say("shh", "en") == 1
