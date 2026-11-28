@@ -92,20 +92,13 @@ def test_turkish_ordinal_keeps_its_dot_when_a_word_or_comma_follows():
     assert birim_hecesi("3.", "tr") == 3
 
 
-@pytest.mark.parametrize(("metin", "beklenen"), [
-    ("geldi.Sonra uyudu", ["geldi", "Sonra", "uyudu"]),        # boşluğu unutulmuş iki sözcük
-    ("gibi...Bu", ["gibi", "Bu"]),
-    ("yoktu.?Kemerleri", ["yoktu", "Kemerleri"]),
-    ("sorunlar.var.", ["sorunlar", "var"]),
-    ("3.köprü", ["3.", "köprü"]),                               # sıra sayısı noktasını korur
-    ("G.Saray T.C.'nin", ["G.Saray", "T.C.'nin"]),              # tek harfli baş harf bölünmez
-    ("ad@gazete.com kariyer.net", ["ad@gazete.com", "kariyer.net"]),   # adres bölünmez
-    ("1.5 13.3.2008", ["1.5", "13.3.2008"]),                    # sayılar bölünmez
-    ("“kampusu!”na mm.’lik", ["kampusu!”na", "mm.’lik"]),       # tırnak/kesmeden sonra ek
+@pytest.mark.parametrize("metin", [
+    "Node.js", "site.io", "rapor.docx", "bbc.co.uk", "Ph.D", "G.Saray", "1.5",
+    "geldi.Sonra",                                   # boşluğu unutulmuş yazım düzeltilmez
 ])
-def test_bitisik_sozcukler_ayrilir(metin, beklenen):
-    """Noktalamayla bitişmiş iki sözcük iki sözcüktür (2026-11-27, Efe)."""
-    assert kelime_birimleri(metin, "tr")[0] == beklenen
+def test_noktali_birim_bolunmez(metin):
+    """Sözcük boşlukla ayrılır; içindeki nokta onu bölmez (2026-11-28, Efe)."""
+    assert kelime_birimleri(metin, "tr")[0] == [metin]
 
 
 def test_english_number_with_dot_is_not_an_ordinal():

@@ -106,8 +106,6 @@ içeriyorsa sözcüktür** (İng. *word*); içermiyorsa sayılmaz.
 | `1999 yılında` | `1999`, `yılında`: sayı da sözcüktür |
 | `Bu — bir deneme ...` | `Bu`, `bir`, `deneme`: tek başına duran `—` ve `...` sözcük değil |
 | `3. kat` · `Sonuç 3.` | Yalnız Türkçede: ardından sözcük ya da virgül gelen `3.` tek sözcüktür (sıra sayısı); tümce sonunda `3` olur |
-| `geldi.Sonra` · `3.köprü` | Boşluk unutulmuşsa noktalamayla bitişik iki sözcük iki sözcüktür: `geldi`, `Sonra` · `3.`, `köprü`. Tek harfli baş harf (`G.Saray`), adres (`kariyer.net`), sayı (`1.5`) ve tırnak ya da kesmeden sonra gelen ek (`“kampusu!”na`) bölünmez |
-
 Sıra sayısı kuralı Türkçeye özgüdür, çünkü Türkçede sıra sayısı rakamdan sonra nokta konarak
 yazılır; İngilizcede `3rd` yazıldığı için bu kurala gerek yoktur.
 

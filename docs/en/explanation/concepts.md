@@ -108,8 +108,6 @@ contains at least one letter or digit**; otherwise it is not counted.
 | `in 1999` | `in`, `1999`: a number is a word |
 | `This — is a test ...` | `This`, `is`, `a`, `test`: `—` and `...` on their own are not words |
 | `3. kat` · `Sonuç 3.` | Turkish only: `3.` is one word (an ordinal) when a word or a comma follows it; at the end of a sentence it is `3` |
-| `came.Then` · `3.köprü` | When the space is left out, two words glued by punctuation are two words: `came`, `Then` · `3.`, `köprü`. Dotted initials (`G.Saray`), addresses (`site.net`), numbers (`1.5`) and a suffix after a quote or apostrophe (`“kampusu!”na`) are not split |
-
 The ordinal rule is Turkish only because Turkish writes ordinals as a digit followed by a dot;
 English writes `3rd`, so it needs no such rule.
 
