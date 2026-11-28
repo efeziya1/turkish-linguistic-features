@@ -28,7 +28,7 @@ from typing import Any
 from ..alphabet import _kucuk_harf
 from ..params import DEFAULT_PARAMS, FeatureParams, resolve_sent_thresholds
 from ..units.sentences import kural_cumleleri
-from ..units.stems import govde_fiil_mi
+from ..units.stems import govde_fiil_mi, govde_gecmisi
 from ..units.words import cumle_birimleri, cumle_metinleri, kelime_birimleri
 from .dependency import dependency_features
 from .frequency_structure import (
@@ -144,25 +144,31 @@ def _lemma_pos(lemma_tokens: list[str],
     return list(zip(lemma_tokens, _hizala(lemma_tokens, pos_data), strict=False))
 
 
-def _etiketli_cumleler(wv: WordView) -> list[list[tuple[str, str, str]]]:
-    """Kelime + etiket + lemma, cümle cümle: n-gram öbeği cümle sınırını aşmaz (2026-10-08, Efe)."""
+def _etiketli_cumleler(wv: WordView) -> list[list[tuple[str, str, tuple[str, ...]]]]:
+    """Kelime + etiket + gövdeler, cümle cümle: n-gram öbeği cümle sınırını aşmaz (2026-10-08, Efe).
+
+    Gövdeler lemma ve türediği gövdelerdir (``units.stems.govde_gecmisi``): ``GAZETE``
+    ``gazetecilik``'le de eşleşir (2026-11-29, Efe). Akana çözümlemesi yoksa yalnız lemma.
+    """
+    morfemler = wv.morphemes if wv.morphemes is not None else [None] * len(wv.lemmas)
     etiketli, i = [], 0
     for cumle in wv.sentences:
         j = i + len(cumle)
-        etiketli.append([(k, p, lem) for (k, p), lem in
-                         zip(wv.pos[i:j], wv.lemmas[i:j], strict=True)])
+        etiketli.append([(k, p, govde_gecmisi(m, lem)) for (k, p), lem, m in
+                         zip(wv.pos[i:j], wv.lemmas[i:j], morfemler[i:j], strict=True)])
         i = j
     return etiketli
 
 
 def _ngram_cumleleri(raw_text: str, surface_tokens: list[str], lemma_tokens: list[str],
                      pos_data: list[tuple[str, str]], lang: str = "tr",
-                     **_: Any) -> list[list[tuple[str, str, str]]]:
+                     morpheme_lists: list[Any] | None = None,
+                     **_: Any) -> list[list[tuple[str, str, tuple[str, ...]]]]:
     """``ngram_matches`` için: ``_extract_features``'la aynı kelime ve cümleler, etiketli."""
     cumleler = kural_cumleleri(surface_tokens, lang)
     kelimeler = kelime_birimleri(raw_text, lang)[0]
     wv = word_view(raw_text, kelimeler, surface_tokens, pos_data, lemma_tokens,
-                   None, None, cumleler, lang)
+                   None, morpheme_lists, cumleler, lang)
     return _etiketli_cumleler(wv)
 
 
@@ -421,7 +427,8 @@ def _extract_features(
         feats.update(char_freq_vector(raw_text, lang))
 
     # ── custom_ngrams (dinamik, taban şemada yok) ─────────────────────
-    if istiyor("custom_ngrams") and custom_ngrams:
+    # Verilen öbekler grup listesinde yazılmasa da sayılır (2026-11-29, Efe).
+    if custom_ngrams:
         sayimlar = word_ngram_counts(_etiketli_cumleler(wv), custom_ngrams, lang)
         # Boş metin ölçülemez (K4), `word_count` gibi; kelimesiz metinde 0 gerçek sayımdır.
         feats.update({k: (v if raw_text.strip() else math.nan) for k, v in sayimlar.items()})

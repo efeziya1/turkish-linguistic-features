@@ -126,6 +126,21 @@ def test_ngram_lemma_turkce_uctan_uca():
     assert sayim == {"ngram_EV_VERB_count": 2.0}
 
 
+@tr_model
+def test_ngram_lemma_turemis_sozcukleri_de_yakalar():
+    """``GAZETE`` türemiş sözcükleri de bulur, ``GAZETECİ`` türediği sözcüğü bulmaz (2026-11-29, Efe)."""
+    metin = "Gazete okudum. Gazeteciler geldi. Gazetecilik zor."
+    assert tlf.ngram_matches(metin, ["GAZETE"]) == {"gazete": 1, "gazeteciler": 1, "gazetecilik": 1}
+    assert tlf.ngram_matches(metin, ["GAZETECİ"]) == {"gazeteciler": 1, "gazetecilik": 1}
+
+
+@tr_model
+def test_custom_ngrams_grup_listesinde_yazilmasa_da_sayilir():
+    """``groups`` verilip ``custom_ngrams`` yazılmasa da öbek sayılır (2026-11-29, Efe)."""
+    sonuc = analyze("Eve gittim.", groups=["sentence"], custom_ngrams=[["EV"]])
+    assert sonuc["ngram_EV_count"] == 1.0
+    assert "sent_count" in sonuc
+
 def test_ngram_matches_bos_obek_ve_dil_hatasi():
     with pytest.raises(ValueError):
         tlf.ngram_matches("metin", [])

@@ -88,7 +88,8 @@ def analyze(text: str, lang: str = "tr", model: str | None = None,
         Metrik sabitleri. ``None`` ise ``DEFAULT_PARAMS``.
     custom_ngrams
         Kendi sözcük, lemma (``EV``) ya da etiket öbekleriniz → ``ngram_{...}_count``
-        sütunları. Taban şemayı **genişletir**; taban bir tavan değildir.
+        sütunları. Taban şemayı **genişletir**; taban bir tavan değildir. ``groups``
+        verilmiş ve ``custom_ngrams`` içinde yazılmamış olsa da sayılır.
     show_progress
         Uzun metin parçalanırken ilerleme yazdırılsın mı. Varsayılan
         ``False`` — kütüphane kendiliğinden ekrana yazmaz.
@@ -136,7 +137,8 @@ def ngram_matches(text: str, phrase: list[str], lang: str = "tr",
     Eşleştirme ``analyze(..., custom_ngrams=[phrase])`` ile aynıdır: sözcükler küçük harfe
     indirilir, BÜYÜK harfle yazılmış bir UD etiketi (``NOUN``, ``VERB`` …) o etiketi taşıyan
     herhangi bir sözcükle, tamamı BÜYÜK harfle yazılmış öteki bir öge (``EV``) lemması ``ev``
-    olan herhangi bir sözcükle (``eve``, ``evdeki``) eşleşir ve eşleşme tümce sınırını aşmaz.
+    ya da ``ev``'den türemiş herhangi bir sözcükle (``eve``, ``evdeki``, ``evli``) eşleşir ve
+    eşleşme tümce sınırını aşmaz.
     Değerlerin toplamı o öbeğin ``ngram_{...}_count`` değeridir.
 
     Returns

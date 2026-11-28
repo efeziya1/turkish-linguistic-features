@@ -17,7 +17,7 @@ from turkish_linguistic_features.features.kalyoncu import (
 )
 from turkish_linguistic_features.features.registry import STATIC_GROUP_KEYS, describe_feature
 from turkish_linguistic_features.params import FeatureParams
-from turkish_linguistic_features.units.stems import govde
+from turkish_linguistic_features.units.stems import govde, govde_gecmisi, govde_zinciri
 
 EV = (("Noun", "ev", False), ("A3sg", "", False))
 EVE = (("Noun", "ev", False), ("A3sg", "", False), ("Dat", "e", False))
@@ -100,6 +100,20 @@ def test_rakamli_sozcuk_okunusunun_sozcukleriyle_sayilir(birim, sayi):
 def test_govde(m, lemma, kelime, beklenen):
     assert govde(m, lemma, kelime) == beklenen
 
+
+GAZETECILIGI = (("Noun", "gazete", False), ("A3sg", "", False), ("Agt", "ci", True),
+                ("Noun", "", False), ("A3sg", "", False), ("Ness", "liğ", True),
+                ("Noun", "", False), ("A3sg", "", False), ("Acc", "i", False))
+
+
+def test_govde_zinciri_ve_gecmisi():
+    """Türeme zinciri: her adımda bir yapım eki, ekle biten adım sertleşir (2026-11-29, Efe)."""
+    assert govde_zinciri("gazete", ["ci", "liğ"]) == ("gazete", "gazeteci", "gazetecilik")
+    assert govde(GAZETECILIGI, "gazete", "gazeteciliği") == ("gazetecilik", False)
+    assert govde_gecmisi(GAZETECILIGI, "gazetecilik") == ("gazete", "gazeteci", "gazetecilik")
+    assert govde_gecmisi(EVE, "ev") == ("ev",)
+    assert govde_gecmisi(BILINMEYEN, "xqzt") == ("xqzt",)
+    assert govde_gecmisi(None, "house") == ("house",)
 
 ORADAKI = (("Noun", "ora", False), ("A3sg", "", False), ("Loc", "da", False),
            ("Rel", "ki", True), ("Adj", "", False))

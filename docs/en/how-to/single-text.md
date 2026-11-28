@@ -104,7 +104,7 @@ Each item in a phrase is read in this order:
 | Item | Matches | In the key |
 |---|---|---|
 | Part-of-speech tag (`NOUN`, `VERB`, `ADJ`…; [list](#part-of-speech-tags)) | Any word carrying that tag | uppercase (`NOUN`) |
-| All uppercase, at least 2 letters (`HOUSE`, `GO`, `EV`) | Any word whose lemma it is | uppercase (`HOUSE`) |
+| All uppercase, at least 2 letters (`HOUSE`, `GO`, `EV`) | Any word whose lemma it is (Turkish: or is derived from) | uppercase (`HOUSE`) |
 | Anything else (`house`, `izmir`, `I`) | The lowercased written form | lowercase (`house`) |
 
 **Written form.** A lowercase item matches the written form: `old houses` does not
@@ -126,6 +126,8 @@ Details:
 - Words, lemmas and tags can be used together in one phrase: `["old", "HOUSE"]`, `["ADJ", "HOUSE"]`.
 - The lemma comes from the same place as in the rest of the library: spaCy for English,
   the analysis Akana chooses for Turkish.
+- In Turkish, derived words match too: `GAZETE` finds "gazeteci" and "gazetecilik", `EV`
+  finds "evli". `GAZETECİ` does not find "gazete".
 - Verbs are written without an infinitive marker: `GO`, Turkish `GİT`.
 - In Turkish, an uppercase item is lowercased by the Turkish rule: `İZMİR` → izmir,
   `IRMAK` → ırmak; dotless `IZMIR` becomes ızmır.

@@ -15,7 +15,8 @@ from typing import Any
 
 from ..alphabet import _kucuk_harf
 
-__all__ = ["FIILIMSI", "SERTLESME", "TURLER", "govde", "govde_fiil_mi", "mastar"]
+__all__ = ["FIILIMSI", "SERTLESME", "TURLER", "govde", "govde_fiil_mi", "govde_gecmisi",
+           "govde_zinciri", "mastar"]
 
 # Akana'nın sözcük türü etiketleri: türetmeden sonra yeni tür ayrı bir öge olarak gelir.
 TURLER = frozenset({
@@ -52,10 +53,33 @@ def govde(morfemler: Any, sozluk_maddesi: str, kelime: str) -> tuple[str, bool]:
     if not morfemler or morfemler[0][0] == "Unk":
         return _kucuk_harf(kelime, "tr"), False
     ekler, fiil = _yapim_ekleri(morfemler)
-    sonuc = sozluk_maddesi + ekler
-    if ekler and sonuc[-1] in SERTLESME:
-        sonuc = sonuc[:-1] + SERTLESME[sonuc[-1]]
-    return sonuc, fiil
+    return govde_zinciri(sozluk_maddesi, ekler)[-1], fiil
+
+
+def govde_zinciri(sozluk_maddesi: str, ekler: list[str]) -> tuple[str, ...]:
+    """Sözlük maddesinden gövdeye türeme zinciri: ``gazete`` → ``gazeteci`` → ``gazetecilik``.
+
+    Her adımda bir yapım eki eklenir; ekle biten adımın yumuşamış son ünsüzü sertleştirilir.
+    """
+    zincir = [sozluk_maddesi]
+    yazilan = sozluk_maddesi           # ekler sözcükteki yüzeyleriyle eklenir
+    for ek in ekler:
+        yazilan += ek
+        son = yazilan[-1]
+        zincir.append(yazilan[:-1] + SERTLESME[son] if son in SERTLESME else yazilan)
+    return tuple(zincir)
+
+
+def govde_gecmisi(morfemler: Any, govde: str) -> tuple[str, ...]:
+    """Bir gövdenin türediği gövdeler, kendisi dahil (``gazetecilik`` → ``gazete``,
+    ``gazeteci``, ``gazetecilik``). Sözlük maddesi gövdeden yapım ekleri atılarak bulunur.
+    Çözümlenemeyen sözcükte yalnız gövde.
+    """
+    if not morfemler or morfemler[0][0] == "Unk":
+        return (govde,)
+    ekler = _yapim_ekleri(morfemler)[0]
+    madde = govde[:len(govde) - sum(len(e) for e in ekler)]
+    return govde_zinciri(madde, ekler) if madde else (govde,)
 
 
 def govde_fiil_mi(morfemler: Any) -> bool:
@@ -63,9 +87,9 @@ def govde_fiil_mi(morfemler: Any) -> bool:
     return bool(morfemler) and morfemler[0][0] != "Unk" and _yapim_ekleri(morfemler)[1]
 
 
-def _yapim_ekleri(morfemler: Any) -> tuple[str, bool]:
-    """Gövdeye giren yapım eklerinin yüzeyi ve gövdenin türü fiil mi."""
-    ekler = ""
+def _yapim_ekleri(morfemler: Any) -> tuple[list[str], bool]:
+    """Gövdeye giren yapım eklerinin yüzeyleri (boş olanlar atlanır) ve gövdenin türü fiil mi."""
+    ekler: list[str] = []
     tur = morfemler[0][0]
     for etiket, yuzey, turetim in morfemler[1:]:
         if etiket in TURLER:
@@ -77,7 +101,8 @@ def _yapim_ekleri(morfemler: Any) -> tuple[str, bool]:
             continue
         if etiket in _GOVDE_DISI:
             break
-        ekler += _kucuk_harf(yuzey, "tr")
+        if yuzey:
+            ekler.append(_kucuk_harf(yuzey, "tr"))
     return ekler, tur == "Verb"
 
 

@@ -387,8 +387,10 @@ def word_ngram_counts(
     - Öbekteki büyük harfli bir UD etiketi (``NOUN``, ``VERB`` …, ``UPOS_TAGS``)
       o etiketli herhangi bir kelimeyle eşleşir; tamamı büyük harfle yazılmış, en az
       iki harfli öteki bir öge (``EV``) lemması o olan her kelimeyle eşleşir (``eve``,
-      ``evdeki``, ``evlerimizden``; 2026-11-06, hocanın önerisi); geri kalan her öge
-      kelimedir ve dile göre küçük harfe inen yazılı biçimle eşleşir.
+      ``evdeki``, ``evlerimizden``; 2026-11-06, hocanın önerisi). Lemmanın türediği gövdeler
+      de sayılır: ``GAZETE`` ``gazeteci``, ``gazetecilik``'le de, ``EV`` ``evli``'yle de
+      eşleşir (2026-11-29, Efe). Geri kalan her öge kelimedir ve dile göre küçük harfe inen
+      yazılı biçimle eşleşir.
       ``["ADJ", "NOUN"]`` = bir sıfat ve hemen ardından bir isim.
       Lemma ``lemma_tokens``'takiyle aynıdır: Türkçede Akana'nın seçtiği çözümleme,
       İngilizcede spaCy; fiilde mastar eki yok (``GİT``). Etiket adıyla aynı yazılan
@@ -398,7 +400,8 @@ def word_ngram_counts(
     - Anahtarda kelimeler küçük harf, etiketler ve lemmalar büyük harf kalır:
       ``ngram_ne_var_ki_count``, ``ngram_ADJ_NOUN_count``, ``ngram_EV_VERB_count``.
 
-    ``sentences`` her cümlenin ``(kelime, etiket, lemma)`` listesidir (``WordView``).
+    ``sentences`` her cümlenin ``(kelime, etiket, gövdeler)`` listesidir (``WordView``);
+    gövdeler tek bir lemma da olabilir.
     Boş öbek → ``ValueError``. ``custom_ngrams`` verilmezse **boş sözlük**
     döner — bu grup taban şemanın parçası değildir.
     """
@@ -456,8 +459,8 @@ def _ngram_eslesmeleri(sentences: Sequence[Sequence[tuple[str, ...]]], obek: lis
                        lang: str) -> tuple[str, list[tuple[str, ...]]]:
     """Öbeğin anahtarı ve metin sırasıyla eşleşen kelime dizileri (küçük harf).
 
-    Cümle ögeleri ``(kelime, etiket)`` ya da ``(kelime, etiket, lemma)``; lemma yoksa
-    küçük harfli kelime lemma sayılır.
+    Cümle ögeleri ``(kelime, etiket)`` ya da ``(kelime, etiket, gövdeler)``; gövdeler bir
+    lemma ya da lemma ile türediği gövdeler. Yoksa küçük harfli kelime lemma sayılır.
     """
     if not obek:
         raise ValueError("custom_ngrams contains an empty phrase")
@@ -469,8 +472,11 @@ def _ngram_eslesmeleri(sentences: Sequence[Sequence[tuple[str, ...]]], obek: lis
         c = []
         for t in cumle:
             kelime = _ngram_kucuk(t[0], lang)
-            c.append((kelime, t[1], _ngram_kucuk(t[2], lang) if len(t) > 2 else kelime))
+            govdeler = t[2] if len(t) > 2 else kelime
+            govdeler = (govdeler,) if isinstance(govdeler, str) else govdeler
+            c.append((kelime, t[1], {_ngram_kucuk(g, lang) for g in govdeler}))
         for i in range(len(c) - n + 1):
-            if all(c[i + j][alan] == o for j, (o, alan, _) in enumerate(aranan)):
+            if all(o in c[i + j][alan] if alan == _LEMMA_ALANI else c[i + j][alan] == o
+                   for j, (o, alan, _) in enumerate(aranan)):
                 eslesmeler.append(tuple(t[0] for t in c[i:i + n]))
     return anahtar, eslesmeler
