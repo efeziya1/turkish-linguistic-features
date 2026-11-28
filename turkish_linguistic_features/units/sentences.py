@@ -87,6 +87,22 @@ def _yeni_cumle_basliyor(sonraki: list[str]) -> bool:
     return ilk[0].isupper()
 
 
+def _liste_numarasi(surface_tokens: list[str], i: int, isaretler: str) -> bool:
+    """The dot at ``i`` follows a list number: ``scars. 2. Obama``, ``including: 1. Go``.
+
+    spaCy splits English ``2.`` into ``2`` and ``.``; without this the number would be a
+    sentence of its own. A number right after a sentence end or ``:`` opens the next sentence,
+    as Turkish ``2.`` does. In 1,500 English columns all 17 such cases were list numbers
+    (2026-11-29, Efe).
+    """
+    if i == 0 or not surface_tokens[i - 1].isdigit():
+        return False
+    if i == 1:
+        return True
+    once = surface_tokens[i - 2]
+    return _isaret_mi(once) and any(c in isaretler or c == ":" for c in once)
+
+
 def _sinirlar(surface_tokens: list[str], isaretler: str, lang: str,
               kosullu: str = "") -> tuple[list[int], bool]:
     """Cümle bitiren işaret tokenlarının indeksleri ve metnin açık cümleyle bitip bitmediği."""
@@ -113,6 +129,8 @@ def _sinirlar(surface_tokens: list[str], isaretler: str, lang: str,
         if not acik:
             continue
         if any(c in isaretler for c in token):
+            if lang == "en" and token == "." and _liste_numarasi(surface_tokens, i, isaretler):
+                continue
             if lang == "tr" and token == "." and kisaltma_oku(onceki) is not None:
                 sonraki = next((t for t in surface_tokens[i + 1:] if not _isaret_mi(t)), None)
                 if sonraki is not None and (_kucuk_harf(onceki, "tr") in _REFERENCE_ABBREVIATIONS

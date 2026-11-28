@@ -163,6 +163,9 @@ end a sentence (`3. kat`). A four-digit number (`Yıl 1999. Bitti.`) or a number
 capitalised word. Otherwise `Toplam 3. Sonra geldi.` is one sentence: in writing, `3. Sonra` and
 `2. Dünya Savaşı` have the same form, and the rule cannot tell them apart.
 
+In English, a `2.` after a sentence end or a `:` is a list number and does not end a
+sentence: `We have scars. 2. Obama could go.` is two sentences.
+
 Two kinds of feature do not use this rule:
 
 - some **readability formulas** follow the counting their own source prescribes

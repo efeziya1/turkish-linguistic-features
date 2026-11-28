@@ -162,6 +162,9 @@ ve tümce bitirmez (`3. kat`). Dört basamaklı sayı (`Yıl 1999. Bitti.`) ya d
 bitirir. Bunların dışında `Toplam 3. Sonra geldi.` tek tümcedir: Yazıda
 `3. Sonra` ile `2. Dünya Savaşı` aynı biçimdedir ve kural ikisini ayırt edemez.
 
+İngilizcede tümce sonundan ya da `:` işaretinden sonra gelen `2.` liste numarasıdır, tümce
+bitirmez: `We have scars. 2. Obama could go.` iki tümcedir.
+
 İki tür öznitelik bu kuralı kullanmaz:
 
 - bazı **okunabilirlik formülleri** kendi kaynaklarının sayım kuralını izler

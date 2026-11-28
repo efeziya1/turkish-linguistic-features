@@ -111,6 +111,18 @@ def test_sayi_buyuk_harften_once_tumce_bitirir(metin, kelimeler, cumle):
     assert cumle_sayisi(_tok(metin, "tr"), ".?!", "tr") == cumle
 
 
+@pytest.mark.parametrize(("metin", "cumle"), [
+    ("We have scars. 2. Obama could go.", 2),
+    ("The options are many, including: 1. Go to Washington.", 1),
+    ("Clothes.\n4. She might do it.", 2),
+    ("1. Write your goals down.", 1),
+    ("He won in 1997. The economy grew.", 2),                # sayıdan önce sözcük: tümce sonu
+])
+def test_ingilizce_liste_numarasi_tumce_bitirmez(metin, cumle):
+    """Tümce sonu ya da ``:`` ardından gelen ``2.`` sonraki tümceyi açar (2026-11-29, Efe)."""
+    assert cumle_sayisi(_tok(metin, "en"), ".?!", "en") == cumle
+
+
 @pytest.mark.parametrize("metin", [
     "Node.js", "site.io", "rapor.docx", "bbc.co.uk", "Ph.D", "G.Saray", "1.5",
     "geldi.Sonra",                                   # boşluğu unutulmuş yazım düzeltilmez
