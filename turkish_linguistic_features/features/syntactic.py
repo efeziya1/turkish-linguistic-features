@@ -373,8 +373,14 @@ def pronoun_ratio(pos_data: list[tuple[str, str]]) -> dict[str, float]:
     return {"pronoun_ratio": round(pron / len(pos_data), 5)}
 
 
+
+# n-gram cümle ögesi: (kelime, etiket) ya da (kelime, etiket, gövdeler); gövdeler bir lemma ya da
+# lemma ile türediği gövdeler (``extractor._etiketli_cumleler``).
+NgramOgesi = tuple[str, str] | tuple[str, str, str | tuple[str, ...]]
+
+
 def word_ngram_counts(
-    sentences: Sequence[Sequence[tuple[str, ...]]], ngrams: list[list[str]], lang: str = "tr",
+    sentences: Sequence[Sequence[NgramOgesi]], ngrams: list[list[str]], lang: str = "tr",
 ) -> dict[str, float]:
     """Kullanıcı tanımlı n-gramların metindeki sayısı → ``ngram_{...}_count``.
 
@@ -412,7 +418,7 @@ def word_ngram_counts(
     return sonuc
 
 
-def word_ngram_matches(sentences: Sequence[Sequence[tuple[str, ...]]], phrase: list[str],
+def word_ngram_matches(sentences: Sequence[Sequence[NgramOgesi]], phrase: list[str],
                        lang: str = "tr") -> dict[str, int]:
     """Bir öbeğin eşleşmeleri ve sıklıkları → ``{"eski ev": 2, …}``.
 
@@ -455,7 +461,7 @@ def _obek_ogesi(oge: str, lang: str) -> tuple[str, int, str]:
     return kelime, _KELIME, kelime
 
 
-def _ngram_eslesmeleri(sentences: Sequence[Sequence[tuple[str, ...]]], obek: list[str],
+def _ngram_eslesmeleri(sentences: Sequence[Sequence[NgramOgesi]], obek: list[str],
                        lang: str) -> tuple[str, list[tuple[str, ...]]]:
     """Öbeğin anahtarı ve metin sırasıyla eşleşen kelime dizileri (küçük harf).
 
@@ -472,8 +478,8 @@ def _ngram_eslesmeleri(sentences: Sequence[Sequence[tuple[str, ...]]], obek: lis
         c = []
         for t in cumle:
             kelime = _ngram_kucuk(t[0], lang)
-            govdeler = t[2] if len(t) > 2 else kelime
-            govdeler = (govdeler,) if isinstance(govdeler, str) else govdeler
+            alan3 = t[2] if len(t) > 2 else kelime
+            govdeler = (alan3,) if isinstance(alan3, str) else alan3
             c.append((kelime, t[1], {_ngram_kucuk(g, lang) for g in govdeler}))
         for i in range(len(c) - n + 1):
             if all(o in c[i + j][alan] if alan == _LEMMA_ALANI else c[i + j][alan] == o
