@@ -94,15 +94,27 @@ def _yeni_cumle_basliyor(ilk: str | None) -> bool:
     return ilk[0].isupper()
 
 
-def _liste_numarasi(surface_tokens: list[str], i: int, isaretler: str) -> bool:
-    """The dot at ``i`` follows a list number: ``scars. 2. Obama``, ``including: 1. Go``.
+# Lowercase Roman numerals used as list markers (i. … xii.).
+_ROMA = frozenset({"i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x", "xi", "xii"})
 
-    spaCy splits English ``2.`` into ``2`` and ``.``; without this the number would be a
-    sentence of its own. A number right after a sentence end or ``:`` opens the next sentence,
-    as Turkish ``2.`` does. In 1,500 English columns all 17 such cases were list numbers
-    (2026-11-29, Efe).
+
+def _liste_isareti(token: str) -> bool:
+    """A list marker before its dot: a number (``2``), one lowercase letter (``b``, ``ç``) or a
+    lowercase Roman numeral (``ii``). Capitals are left out: ``J. Smith``, ``World War II.``"""
+    return token.isdigit() or (len(token) == 1 and token.islower()) or token in _ROMA
+
+
+def _liste_numarasi(surface_tokens: list[str], i: int, isaretler: str) -> bool:
+    """The dot at ``i`` follows a list marker: ``scars. 2. Obama``, ``including: 1. Go``,
+    ``Why? ii. Compare``, ``yanıtlayın: a. Bu``.
+
+    spaCy splits English ``2.`` and ``ii.``, and Turkish ``a.``, into the marker and ``.``; without
+    this the marker would be a sentence of its own or join the sentence before. A marker right
+    after a sentence end or ``:`` opens the next sentence, as Turkish ``2.`` does. In 1,500
+    English columns all 17 numbers in this place were list numbers (2026-11-29, Efe); letters
+    and Roman numerals follow the same rule in both languages (2026-11-29, Efe).
     """
-    if i == 0 or not surface_tokens[i - 1].isdigit():
+    if i == 0 or not _liste_isareti(surface_tokens[i - 1]):
         return False
     if i == 1:
         return True
@@ -136,7 +148,7 @@ def _sinirlar(surface_tokens: list[str], isaretler: str, lang: str,
         if not acik:
             continue
         if any(c in isaretler for c in token):
-            if lang == "en" and token == "." and _liste_numarasi(surface_tokens, i, isaretler):
+            if token == "." and _liste_numarasi(surface_tokens, i, isaretler):
                 continue
             if lang == "tr" and token == "." and kisaltma_oku(onceki) is not None:
                 sonraki = _sonraki_sozcuk(surface_tokens, i)
