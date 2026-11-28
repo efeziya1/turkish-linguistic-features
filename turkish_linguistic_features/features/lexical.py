@@ -43,6 +43,7 @@ from collections import Counter
 import numpy as np
 
 from ..alphabet import _kucuk_harf
+from ..params import DEFAULT_PARAMS
 from ..units.stems import mastar
 from ..vocab import LEXICAL_POS, NON_WORD_POS, NOUN_POS
 
@@ -54,10 +55,8 @@ from ..vocab import LEXICAL_POS, NON_WORD_POS, NOUN_POS
 # uygulamaların çoğunda onu kullanır. s. 49'un sayıları b'sizdir. Brunet V'yi
 # lemma olarak sayar (s. 53); araç yüzey biçim sayar (2026-11-04, Efe).
 #
-# Bazı ikincil kaynaklar a için 0.165 veriyor; aslı 0,172 der. İki sabit de
-# `FeatureParams.brunet_w_a` ve `brunet_w_b` ile değiştirilebilir.
-_BRUNET_A = 0.172
-_BRUNET_B = 20
+# Bazı ikincil kaynaklar a için 0.165 veriyor; aslı 0,172 der. İki sabitin değeri
+# `FeatureParams`'ta yazılıdır (`brunet_w_a`, `brunet_w_b`); varsayılanlar oradan gelir.
 
 
 def rank_word_freq_table(tokens: list[str],
@@ -132,7 +131,8 @@ def simpsons_d(freqs: np.ndarray) -> float:
     return round(float(np.sum(f * (f - 1)) / (N * (N - 1))), 6)
 
 
-def brunet_w(N: int, V: int, a: float = _BRUNET_A, b: int = _BRUNET_B) -> dict[str, float]:
+def brunet_w(N: int, V: int, a: float = DEFAULT_PARAMS.brunet_w_a,
+             b: int = DEFAULT_PARAMS.brunet_w_b) -> dict[str, float]:
     """Brunet's W = ``N^((V−b)^−a)``; ``N`` toplam token, ``V`` tekil tip (Brunet 1978 s. 65).
 
     Parameters
@@ -142,10 +142,10 @@ def brunet_w(N: int, V: int, a: float = _BRUNET_A, b: int = _BRUNET_B) -> dict[s
     V : int
         Tekil tip sayısı.
     a : float
-        Üs sabiti; varsayılan 0.172 (``FeatureParams.brunet_w_a``). Bazı ikincil
+        Üs sabiti; varsayılan ``FeatureParams.brunet_w_a`` (0.172). Bazı ikincil
         kaynaklar 0.165 veriyor; aslı 0,172 der (s. 49).
     b : int
-        Düzeltme; varsayılan 20 (``FeatureParams.brunet_w_b``, s. 65). ``b = 0``
+        Düzeltme; varsayılan ``FeatureParams.brunet_w_b`` (20, s. 65). ``b = 0``
         b'siz biçimdir, ``N^(V^−a)`` (s. 49).
 
     Notes
@@ -220,7 +220,7 @@ def rare_word_metrics(tokens: list[str]) -> dict[str, float]:
     return {"sichel_s": round(V2 / V, 6)}
 
 
-def heaps_beta(tokens: list[str], points: int = 20) -> dict[str, float]:
+def heaps_beta(tokens: list[str], points: int = DEFAULT_PARAMS.heaps_points) -> dict[str, float]:
     """Heaps yasası ``V = K·N^β``; ``log V ~ β·log N`` regresyonunun eğimi.
 
     Metin uzadıkça kelime dağarcığının ne hızla büyüdüğünü ölçer.
@@ -301,7 +301,8 @@ def _parcalar(tokens: list[str], boy: int) -> list[list[str]]:
     return [tokens[i:i + boy] for i in range(0, len(tokens) - boy + 1, boy)]
 
 
-def advanced_lexical_richness(tokens: list[str], window: int = 50) -> dict[str, float]:
+def advanced_lexical_richness(tokens: list[str],
+                              window: int = DEFAULT_PARAMS.mattr_window) -> dict[str, float]:
     """MATTR ve Herdan-C.
 
     - ``mattr`` — 1'er kayan ``window``'luk pencerelerin TTR ortalaması
@@ -360,8 +361,8 @@ def _mtld_tek_yon(tokens: list[str], esik: float) -> float:
     return len(tokens) / faktor if faktor > 0 else math.nan
 
 
-def mtld(tokens: list[str], threshold: float = 0.72,
-         min_tokens: int = 100) -> dict[str, float]:
+def mtld(tokens: list[str], threshold: float = DEFAULT_PARAMS.mtld_threshold,
+         min_tokens: int = DEFAULT_PARAMS.mtld_min_tokens) -> dict[str, float]:
     """Measure of Textual Lexical Diversity (McCarthy & Jarvis 2010).
 
     TTR ``threshold``'a düşene kadar geçen ortalama kelime sayısı; ileri ve
@@ -547,9 +548,12 @@ def _vocd_uydur(boylar: list[int], ttrler: list[float]) -> float:
     return math.exp((a + b) / 2)
 
 
-def vocd_d(tokens: list[str], sample_min: int = 35, sample_max: int = 50,
-           num_samples: int = 100, num_runs: int = 3, min_tokens: int = 50,
-           random_seed: int = 42) -> dict[str, float]:
+def vocd_d(tokens: list[str], sample_min: int = DEFAULT_PARAMS.vocd_sample_min,
+           sample_max: int = DEFAULT_PARAMS.vocd_sample_max,
+           num_samples: int = DEFAULT_PARAMS.vocd_num_samples,
+           num_runs: int = DEFAULT_PARAMS.vocd_num_runs,
+           min_tokens: int = DEFAULT_PARAMS.vocd_min_tokens,
+           random_seed: int = DEFAULT_PARAMS.vocd_random_seed) -> dict[str, float]:
     """voc-D (McKee, Malvern & Richards 2000; tarif McCarthy & Jarvis 2010, s. 383).
 
     35, 36, …, 50 tokenlik her boy için ``num_samples`` rastgele örneklem
@@ -581,7 +585,7 @@ def vocd_d(tokens: list[str], sample_min: int = 35, sample_max: int = 50,
     return {"vocd_d": round(sum(dler) / len(dler), 4)}
 
 
-def hdd(tokens: list[str], sample_size: int = 42) -> dict[str, float]:
+def hdd(tokens: list[str], sample_size: int = DEFAULT_PARAMS.hdd_sample_size) -> dict[str, float]:
     """HD-D: 42'lik örneklemin beklenen TTR'si, McCarthy & Jarvis (2007) s. 465–466'daki
     ATTR-42 (s. 472). HD-D adı ve 42 sayısı McCarthy & Jarvis (2010) s. 383'ten (dipnot 3).
 
@@ -614,7 +618,7 @@ def hdd(tokens: list[str], sample_size: int = 42) -> dict[str, float]:
     return {"hdd": round(toplam / sample_size, 5)}
 
 
-def msttr(tokens: list[str], segment_size: int = 100) -> dict[str, float]:
+def msttr(tokens: list[str], segment_size: int = DEFAULT_PARAMS.msttr_segment_size) -> dict[str, float]:
     """Mean Segmental TTR (Johnson 1944): tam segmentlerin TTR ortalaması.
 
     McCarthy & Jarvis (2010, s. 385): "segments of a set length (typically,
