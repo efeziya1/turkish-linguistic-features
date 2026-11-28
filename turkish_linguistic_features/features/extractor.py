@@ -413,7 +413,7 @@ def _extract_features(
         feats.update(uppercase_ratio(kelimeler))
         feats.update(all_caps_word_ratio(kelimeler))
 
-    # ── chars (dinamik: TR 29 · EN 26) ────────────────────────────────
+    # ── chars ─────────────────────────────────────────────────────────
     if istiyor("chars"):
         feats.update(char_freq_vector(raw_text, lang))
 
