@@ -2,8 +2,38 @@
 
 ## [Unreleased]
 
+The Turkish lemma is now the stem, so lemma-based values change.
+
+### Changed
+
+- **The Turkish lemma is the stem:** the dictionary entry plus derivational suffixes
+  (`gazetecilerin` → `gazeteci`; `önemli` stays `önemli`, it used to be `önem`). Lemma-based keys
+  change slightly (`wordfreq_*`, `*_variation`, `lemma_count`, frequency-structure keys,
+  `kalyoncu_ttr`). Verbs are still written without -mak/-mek; wordfreq looks them up with it.
+- **n-grams:** an uppercase item also matches words derived from it (`GAZETE` → `gazeteci`,
+  `gazetecilik`; `EV` → `evli`). `custom_ngrams` are counted even when `groups` leaves them out.
+- **Accented letters** count as their plain letter (`â` → `a`, `é` → `e`) in the vowel,
+  vowel-harmony and `char_*` keys. `vowel_ratio` is computed over all 32 Latin letters.
+- `sent_len_char_mean` counts each sentence's characters as written. It used to put a space
+  between every token, so values drop by about 3.
+- `pandas` is a required dependency; CSV corpora are read with it.
+
 ### Fixed
 
+- `question_sent_ratio` counts sentences ending in `?!` or `?..`.
+- A number before a capitalised word ends the sentence when it has four digits or follows
+  `yüzde`, `bin`, `milyon` or `milyar` (`Yıl 1953. Bunun…`); it is read as a number, not an
+  ordinal.
+- English: a list number after a sentence end or a colon (`scars. 2. Obama`) is no longer a
+  sentence of its own.
+- An apostrophe between a digit and a letter (`1990'da`) is no longer counted as a quote.
+- English decimals with a comma (`3,14`, `0,500`) are read like `3.14`; `0,500` used to raise an
+  error.
+- CSV corpora with cells longer than 131,072 characters load; an unclosed quote raises
+  `ValueError` naming the file.
+- Folders and files whose names start with a dot are skipped in corpus folders
+  (`.ipynb_checkpoints`, macOS `._x.txt`).
+- Sentence splitting no longer slows down sharply on book-length texts.
 - Install commands for optional packages use double quotes (`pip install "wordfreq>=3.0"`)
   in the README, the getting-started pages and the `MissingDependencyWarning` hint. With
   single quotes the command failed in Windows `cmd.exe`, which reads `>` as a redirect.
@@ -71,12 +101,6 @@ Keys: Turkish 217, English 187: both languages now count the same 32 letters (`c
   joined by a dash or `_`; apostrophe look-alikes (`´`, `` ` ``, `‘`) count as apostrophes.
   Unsyllabified words in 2,500 Turkish columns: 0.38% → 0.03%. On the 57 TOMA
   texts four texts change slightly (Ateşman by at most 0.27).
-- **Words glued by punctuation are two words** (Turkish). When the space is left out after
-  sentence punctuation (`geldi.Sonra`, `gibi...Bu`, `3.köprü`), the unit is two words. Until now
-  it was one word in `word_count` and `text_units` but two in the sentence-length keys
-  (`Ali eve geldi.Sonra uyudu.`: `word_count` 4, `sent_len_mean` 5/2). Dotted initials
-  (`G.Saray`), addresses, numbers and a suffix after a quote or apostrophe (`“kampusu!”na`) are
-  not split. 265 units in 2,500 Turkish columns; no value changes on the 57 TOMA texts.
 - **One sentence definition.** A sentence with no letter in it (`Bu bir tümce. 1999! Bitti.`)
   now counts as a sentence everywhere. Until now `sent_count`, the sentence-length keys,
   `sents_per_para_mean` and the `kalyoncu_*` keys left it out, while the readability formulas
