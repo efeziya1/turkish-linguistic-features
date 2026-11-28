@@ -2532,13 +2532,15 @@ contains at least one letter or digit</strong>; otherwise it is not counted.</p>
 <td>Turkish only: <code>3.</code> is one word (an ordinal) when a word or a comma follows it; at the end of a sentence it is <code>3</code></td>
 </tr>
 <tr>
-<td><code>came.Then</code> · <code>3.köprü</code></td>
-<td>When the space is left out, two words glued by punctuation are two words: <code>came</code>, <code>Then</code> · <code>3.</code>, <code>köprü</code>. Dotted initials (<code>G.Saray</code>), addresses (<code>site.net</code>), numbers (<code>1.5</code>) and a suffix after a quote or apostrophe (<code>“kampusu!”na</code>) are not split</td>
+<td>The ordinal rule is Turkish only because Turkish writes ordinals as a digit followed by a dot;</td>
+<td></td>
+</tr>
+<tr>
+<td>English writes <code>3rd</code>, so it needs no such rule.</td>
+<td></td>
 </tr>
 </tbody>
 </table>
-<p>The ordinal rule is Turkish only because Turkish writes ordinals as a digit followed by a dot;
-English writes <code>3rd</code>, so it needs no such rule.</p>
 <p>When counting words, the tool removes punctuation by stripping the marks at the edges of the
 word, not by looking at tags. Every feature except the <code>syntactic</code> group counts this word.</p>
 <h3 id="sentence">Sentence<a class="headerlink" href="#sentence" title="Permanent link">&para;</a></h3>
@@ -2612,8 +2614,12 @@ sentence. The rule is the same in both languages.</p>
 sentence too: <code>This is one. 1999! Done.</code> has 3 sentences. Every feature and <code>text_units</code>
 count sentences the same way.</p>
 <p>In Turkish, a dot after digits is the dot of an ordinal when a word follows it, and does not
-end a sentence (<code>3. kat</code>). So <code>Yıl 1999. Bitti.</code> is one sentence: in writing, <code>1999. Bitti</code>
-and <code>2. Dünya Savaşı</code> have the same form, and the rule cannot tell them apart.</p>
+end a sentence (<code>3. kat</code>). A four-digit number (<code>Yıl 1999. Bitti.</code>) or a number after
+<code>yüzde</code>, <code>bin</code>, <code>milyon</code> or <code>milyar</code> (<code>yüzde 26. Genç</code>) ends the sentence before a
+capitalised word. Otherwise <code>Toplam 3. Sonra geldi.</code> is one sentence: in writing, <code>3. Sonra</code> and
+<code>2. Dünya Savaşı</code> have the same form, and the rule cannot tell them apart.</p>
+<p>In English, a <code>2.</code> after a sentence end or a <code>:</code> is a list number and does not end a
+sentence: <code>We have scars. 2. Obama could go.</code> is two sentences.</p>
 <p>Two kinds of feature do not use this rule:</p>
 <ul>
 <li>some <strong>readability formulas</strong> follow the counting their own source prescribes
@@ -2670,7 +2676,9 @@ yüz on sekiz", is 7 syllables; <code>%50</code> and <code>TBMM</code> are 4 eac
 becomes the tokens <code>Ankara</code>, <code>-</code> and <code>İstanbul</code>. The word is then counted once; its part of
 speech, morphological tags and lemma come from the first token inside it that is not
 punctuation. A double quote (<code>"</code> <code>“</code> <code>”</code> <code>«</code> <code>»</code>) is always punctuation here, whatever tag the
-model gave it. Turkish lemmas are Akana's dictionary entry, English lemmas spaCy's.</p>
+model gave it. The Turkish lemma is the stem: Akana's dictionary entry plus derivational
+suffixes, with inflection dropped (<code>gazetecilerin</code> → <code>gazeteci</code>, <code>önemli</code> → <code>önemli</code>); verbs
+are written without -mak/-mek (<code>gel</code>). English lemmas are spaCy's.</p>
 <p>In Turkish, proper nouns are found by Akana's named entity recogniser. Every word the
 recogniser calls part of a person, place or organisation name counts as a proper noun
 (<code>PROPN</code>), whatever tag spaCy gave it; so does every word of a multi-word name such as

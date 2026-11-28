@@ -2530,13 +2530,15 @@ içeriyorsa sözcüktür</strong> (İng. <em>word</em>); içermiyorsa sayılmaz.
 <td>Yalnız Türkçede: ardından sözcük ya da virgül gelen <code>3.</code> tek sözcüktür (sıra sayısı); tümce sonunda <code>3</code> olur</td>
 </tr>
 <tr>
-<td><code>geldi.Sonra</code> · <code>3.köprü</code></td>
-<td>Boşluk unutulmuşsa noktalamayla bitişik iki sözcük iki sözcüktür: <code>geldi</code>, <code>Sonra</code> · <code>3.</code>, <code>köprü</code>. Tek harfli baş harf (<code>G.Saray</code>), adres (<code>kariyer.net</code>), sayı (<code>1.5</code>) ve tırnak ya da kesmeden sonra gelen ek (<code>“kampusu!”na</code>) bölünmez</td>
+<td>Sıra sayısı kuralı Türkçeye özgüdür, çünkü Türkçede sıra sayısı rakamdan sonra nokta konarak</td>
+<td></td>
+</tr>
+<tr>
+<td>yazılır; İngilizcede <code>3rd</code> yazıldığı için bu kurala gerek yoktur.</td>
+<td></td>
 </tr>
 </tbody>
 </table>
-<p>Sıra sayısı kuralı Türkçeye özgüdür, çünkü Türkçede sıra sayısı rakamdan sonra nokta konarak
-yazılır; İngilizcede <code>3rd</code> yazıldığı için bu kurala gerek yoktur.</p>
 <p>Araç sözcük sayarken noktalamayı etikete bakarak değil, sözcüğün kenarındaki işaretleri
 atarak ayıklar. <code>syntactic</code> grubu dışındaki her öznitelik bu sözcüğü sayar.</p>
 <h3 id="tumce">Tümce<a class="headerlink" href="#tumce" title="Permanent link">&para;</a></h3>
@@ -2614,8 +2616,12 @@ tümce sonu saymamak için konmuştur. Kural iki dilde aynıdır.</p>
 <code>Bu bir tümce. 1999! Bitti.</code> 3 tümcedir. Bütün öznitelikler ve <code>text_units</code> tümceyi aynı
 biçimde sayar.</p>
 <p>Türkçede rakamdan sonraki nokta, ardından bir sözcük geliyorsa sıra sayısının noktası sayılır
-ve tümce bitirmez (<code>3. kat</code>). Bu yüzden <code>Yıl 1999. Bitti.</code> tek tümcedir: Yazıda <code>1999. Bitti</code>
-ile <code>2. Dünya Savaşı</code> aynı biçimdedir ve kural ikisini ayırt edemez.</p>
+ve tümce bitirmez (<code>3. kat</code>). Dört basamaklı sayı (<code>Yıl 1999. Bitti.</code>) ya da önünde
+<code>yüzde</code>, <code>bin</code>, <code>milyon</code>, <code>milyar</code> olan sayı (<code>yüzde 26. Genç</code>) büyük harften önce tümce
+bitirir. Bunların dışında <code>Toplam 3. Sonra geldi.</code> tek tümcedir: Yazıda
+<code>3. Sonra</code> ile <code>2. Dünya Savaşı</code> aynı biçimdedir ve kural ikisini ayırt edemez.</p>
+<p>İngilizcede tümce sonundan ya da <code>:</code> işaretinden sonra gelen <code>2.</code> liste numarasıdır, tümce
+bitirmez: <code>We have scars. 2. Obama could go.</code> iki tümcedir.</p>
 <p>İki tür öznitelik bu kuralı kullanmaz:</p>
 <ul>
 <li>bazı <strong>okunabilirlik formülleri</strong> kendi kaynaklarının sayım kuralını izler
@@ -2673,7 +2679,9 @@ kullanır. Seslemler (İng. <em>syllables</em>) bütün formüllerde okunuşa g�
 bir kez sayılır; sözcük türü etiketi (İng. <em>POS tag</em>), biçimbilimsel etiketleri ve
 sözlükbirimi (İng. <em>lemma</em>) içindeki noktalama olmayan ilk türceden alınır. Çift tırnak
 (<code>"</code> <code>“</code> <code>”</code> <code>«</code> <code>»</code>) modelin verdiği etiketten bağımsız olarak burada hep noktalama sayılır.
-Türkçe sözlükbirim Akana'nın sözlük maddesidir, İngilizce sözlükbirim spaCy'ninkidir.</p>
+Türkçe sözlükbirim gövdedir: Akana'nın sözlük maddesine yapım ekleri eklenir, çekim ekleri
+atılır (<code>gazetecilerin</code> → <code>gazeteci</code>, <code>önemli</code> → <code>önemli</code>); fiil -mak/-mek'siz yazılır (<code>gel</code>).
+İngilizce sözlükbirim spaCy'ninkidir.</p>
 <p>Türkçede özel adları Akana'nın ad tanıyıcısı (İng. <em>named entity recognizer</em>) bulur. Ad
 tanıyıcının kişi, yer ya da kurum adı dediği her sözcük, spaCy hangi etiketi vermiş olursa
 olsun özel ad (<code>PROPN</code>) sayılır; <code>Mustafa Kemal</code> gibi birden çok sözcüklü bir adın her sözcüğü

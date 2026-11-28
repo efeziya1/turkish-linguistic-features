@@ -2411,7 +2411,7 @@ A phrase may also be a single item.</p>
 </tr>
 <tr>
 <td>All uppercase, at least 2 letters (<code>HOUSE</code>, <code>GO</code>, <code>EV</code>)</td>
-<td>Any word whose lemma it is</td>
+<td>Any word whose lemma it is (Turkish: or is derived from)</td>
 <td>uppercase (<code>HOUSE</code>)</td>
 </tr>
 <tr>
@@ -2435,6 +2435,8 @@ matches every word carrying that lemma:</p>
 <li>Words, lemmas and tags can be used together in one phrase: <code>["old", "HOUSE"]</code>, <code>["ADJ", "HOUSE"]</code>.</li>
 <li>The lemma comes from the same place as in the rest of the library: spaCy for English,
   the analysis Akana chooses for Turkish.</li>
+<li>In Turkish, derived words match too: <code>GAZETE</code> finds "gazeteci" and "gazetecilik", <code>EV</code>
+  finds "evli". <code>GAZETECİ</code> does not find "gazete".</li>
 <li>Verbs are written without an infinitive marker: <code>GO</code>, Turkish <code>GİT</code>.</li>
 <li>In Turkish, an uppercase item is lowercased by the Turkish rule: <code>İZMİR</code> → izmir,
   <code>IRMAK</code> → ırmak; dotless <code>IZMIR</code> becomes ızmır.</li>

@@ -2411,7 +2411,7 @@ olabilir; o zaman o ögenin metinde kaç kez geçtiğini verir.</p>
 </tr>
 <tr>
 <td>Tamamı büyük harf, en az 2 harf (<code>EV</code>, <code>GİT</code>, <code>İZMİR</code>)</td>
-<td>Sözlükbirimi (İng. <em>lemma</em>) o olan her sözcük</td>
+<td>Sözlükbirimi (İng. <em>lemma</em>) o olan ya da ondan türemiş her sözcük</td>
 <td>büyük harf (<code>EV</code>)</td>
 </tr>
 <tr>
@@ -2440,6 +2440,8 @@ yazılır; o sözlükbirimi taşıyan her sözcükle eşleşir:</p>
   sonra bir sıfat).</li>
 <li>Sözlükbirimin kaynağı aracın geri kalanıyla aynıdır: Türkçede Akana'nın seçtiği çözümleme,
   İngilizcede spaCy.</li>
+<li>Türkçede türemiş sözcükler de yakalanır: <code>GAZETE</code> "gazeteci" ve "gazetecilik"i, <code>EV</code>
+  "evli"yi de bulur. <code>GAZETECİ</code> ise "gazete"yi bulmaz.</li>
 <li>Eylemler mastar eki olmadan yazılır: <code>GİT</code>, <code>GO</code> (<code>["GO", "home"]</code> → "went home",
   "goes home").</li>
 <li>Büyük harfli öge Türkçenin kuralıyla küçültülür: <code>İZMİR</code> → izmir, <code>IRMAK</code> → ırmak.
