@@ -134,10 +134,9 @@ counted **as they are read aloud**: `1918` → bin dokuz yüz on sekiz
 
 In Turkish, a dot after a number marks an ordinal when a word or a comma
 follows it (`3. kat`); otherwise it ends the sentence (`Sonuç 3.` → üç). A four-digit
-number before a capitalised word (`Yıl 1953. Bunun`) and a number preceded by `yüzde`,
-`bin`, `milyon` or `milyar` (`yüzde 26. Genç`) also end the sentence and are read as
-numbers. Otherwise, when a sentence-final number is followed by a capitalised word
-(`Toplam 3. Sonra`), it is read as an ordinal (üçüncü) and the sentence is not split.
+number (`Yıl 1953. Bunun`) or a number after `yüzde`, `bin`, `milyon` or `milyar`
+(`yüzde 26. Genç`) ends the sentence even before a capitalised word. Otherwise a sentence
+end like `Toplam 3. Sonra` is read as an ordinal (üçüncü) and the sentence is not split.
 
 A dot inside a number: with an hour of 0–24 before the dot and two digits of 00–59 after it,
 the number is read as a time (`8.15` → sekiz on beş, `12.30` → on iki otuz); otherwise it is

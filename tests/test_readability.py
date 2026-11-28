@@ -96,7 +96,7 @@ def test_turkish_ordinal_keeps_its_dot_when_a_word_or_comma_follows():
     ("Yıl 1953. Bunun üzerine geldi.", ["Yıl", "1953", "Bunun", "üzerine", "geldi"], 2),
     ('Yıl 1977. "Taksim’de miting vardı.', ["Yıl", "1977", "Taksim’de", "miting", "vardı"], 2),
     ("1990. yılda geldi.", ["1990.", "yılda", "geldi"], 1),          # küçük harf: sıra sayısı
-    ("2. Dünya Savaşı bitti.", ["2.", "Dünya", "Savaşı", "bitti"], 1),  # dört hane değil
+    ("2. Dünya Savaşı bitti.", ["2.", "Dünya", "Savaşı", "bitti"], 1),  # ad: sıra sayısı
     ("Oran yüzde 26. Genç işsiz çok.", ["Oran", "yüzde", "26", "Genç", "işsiz", "çok"], 2),
     ("Sayı 372 bin 262. Kayıtlı olan az.",
      ["Sayı", "372", "bin", "262", "Kayıtlı", "olan", "az"], 2),

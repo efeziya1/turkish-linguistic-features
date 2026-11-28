@@ -158,10 +158,9 @@ sentence too: `This is one. 1999! Done.` has 3 sentences. Every feature and `tex
 count sentences the same way.
 
 In Turkish, a dot after digits is the dot of an ordinal when a word follows it, and does not
-end a sentence (`3. kat`). Even before a capitalised word, the dot ends the sentence in two
-cases: the number has four digits (a year: `Yıl 1999. Bitti.` is two sentences), or one of
-`yüzde`, `bin`, `milyon`, `milyar` stands before it (`Oran yüzde 26. Genç işsiz çok.` is two
-sentences). Otherwise `Toplam 3. Sonra geldi.` is one sentence: in writing, `3. Sonra` and
+end a sentence (`3. kat`). A four-digit number (`Yıl 1999. Bitti.`) or a number after
+`yüzde`, `bin`, `milyon` or `milyar` (`yüzde 26. Genç`) ends the sentence before a
+capitalised word. Otherwise `Toplam 3. Sonra geldi.` is one sentence: in writing, `3. Sonra` and
 `2. Dünya Savaşı` have the same form, and the rule cannot tell them apart.
 
 Two kinds of feature do not use this rule:

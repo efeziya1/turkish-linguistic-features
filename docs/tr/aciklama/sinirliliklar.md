@@ -127,11 +127,10 @@ santimetre, `%50` → yüzde elli, `3. kat` → üçüncü kat, `10:30` → on o
 kilogram, `TBMM` → te-be-me-me.
 
 Sayıdan sonraki nokta, ardından sözcük ya da virgül geliyorsa sıra sayısıdır
-(`3. kat`); gelmiyorsa tümce sonudur (`Sonuç 3.` → üç). Ardından büyük harfli sözcük gelen
-dört basamaklı sayı (`Yıl 1953. Bunun`) ya da önünde `yüzde`, `bin`, `milyon`, `milyar`
-olan sayı (`yüzde 26. Genç`) da tümce sonudur ve sayı olarak okunur. Bunların dışında
-tümce sonundaki sayıdan sonra büyük harfli sözcük gelirse (`Toplam 3. Sonra`) sayı sıra
-sayısı okunur (üçüncü) ve tümce bölünmez.
+(`3. kat`); gelmiyorsa tümce sonudur (`Sonuç 3.` → üç). Dört basamaklı sayı
+(`Yıl 1953. Bunun`) ya da önünde `yüzde`, `bin`, `milyon`, `milyar` olan sayı
+(`yüzde 26. Genç`) büyük harften önce de tümce sonudur. Bunların dışında `Toplam 3. Sonra`
+gibi bir tümce sonu sıra sayısı okunur (üçüncü) ve tümce bölünmez.
 
 Sayının içindeki nokta: Noktadan önce 0–24 arası bir saat, sonra 00–59 arası iki basamak varsa
 saat okunur (`8.15` → sekiz on beş, `12.30` → on iki otuz); yoksa ondalıktır ve "nokta" diye

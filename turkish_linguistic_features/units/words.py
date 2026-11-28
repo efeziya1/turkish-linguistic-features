@@ -74,11 +74,10 @@ _MIKTAR_ONU = frozenset({"yüzde", "bin", "milyon", "milyar"})
 def _sayi_tumce_sonu(sayi: str, onceki: str, sonraki: str) -> bool:
     """A number, a dot, then a capitalised word: the dot ends the sentence, not an ordinal.
 
-    It does when the number has four digits (a year, ``Yıl 1953. Bunun üzerine``) or the word
-    before it marks a quantity (``oranı yüzde 26. Genç``, ``2 milyon 372 bin 262. Kayıtlı``).
-    Measured on KEMİK columns and news (2026-11-29, Efe): 40/40 sampled years, 40/40 ``yüzde``
-    and 23/23 ``bin/milyon/milyar`` cases ended a sentence. The word rule (``_ordinal_dot``) and
-    the sentence rule (``sentences._sinirlar``) both decide here.
+    It does when the number has four digits (``Yıl 1953. Bunun``) or comes after ``yüzde``,
+    ``bin``, ``milyon`` or ``milyar`` (``yüzde 26. Genç``). In KEMİK columns and news every
+    sampled case ended a sentence (2026-11-29, Efe). The word rule and the sentence rule both
+    use this.
     """
     if not (sayi.isdigit() and sonraki.lstrip(_KENAR)[:1].isupper()):
         return False

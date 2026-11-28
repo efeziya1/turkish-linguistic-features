@@ -157,10 +157,9 @@ Tümce uzunluğu tümcedeki sözcük sayısıdır. Yalnız sayıdan oluşan tüm
 biçimde sayar.
 
 Türkçede rakamdan sonraki nokta, ardından bir sözcük geliyorsa sıra sayısının noktası sayılır
-ve tümce bitirmez (`3. kat`). Ardından büyük harfli bir sözcük gelse de nokta iki durumda
-tümce bitirir: sayı dört basamaklıysa (yıl: `Yıl 1999. Bitti.` iki tümcedir) ya da sayıdan
-önce `yüzde`, `bin`, `milyon`, `milyar` sözcüklerinden biri varsa (`Oran yüzde 26. Genç
-işsiz çok.` iki tümcedir). Bunların dışında `Toplam 3. Sonra geldi.` tek tümcedir: Yazıda
+ve tümce bitirmez (`3. kat`). Dört basamaklı sayı (`Yıl 1999. Bitti.`) ya da önünde
+`yüzde`, `bin`, `milyon`, `milyar` olan sayı (`yüzde 26. Genç`) büyük harften önce tümce
+bitirir. Bunların dışında `Toplam 3. Sonra geldi.` tek tümcedir: Yazıda
 `3. Sonra` ile `2. Dünya Savaşı` aynı biçimdedir ve kural ikisini ayırt edemez.
 
 İki tür öznitelik bu kuralı kullanmaz:
