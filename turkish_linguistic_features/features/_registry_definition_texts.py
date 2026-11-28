@@ -45,8 +45,6 @@ DEFINITION_INFO: dict[tuple[str, str], tuple[str, str]] = {
         "Akana's dictionary entry plus derivational suffixes, inflection dropped (gazetecilerin → "
         "gazeteci), lowercased, verbs without -mak/-mek; unanalysed words: part before the apostrophe."),
     # ── token ──
-    ("token", "spacy_token"): ("spacy",
-        "Every spaCy token except whitespace; punctuation and numbers count."),
     # ── syllable (per language) ──
     ("syllable", "vowel_count"): ("tlf",
         "Number of vowels (TDK rule); numbers and listed abbreviations counted as read aloud."),
@@ -72,8 +70,8 @@ DEFINITION_INFO: dict[tuple[str, str], tuple[str, str]] = {
         "Every non-whitespace character of the raw text, punctuation included."),
     ("character", "raw_character"): ("tlf",
         "Every character of the raw text, whitespace included."),
-    ("character", "sentence_joined_character"): ("tlf",
-        "len() of the sentence's tokens joined by single spaces."),
+    ("character", "sentence_text_character"): ("tlf",
+        "Characters of the sentence as written; edge whitespace dropped, whitespace runs count as one."),
     # ── long_word ──
     ("long_word", "7_plus_letters"): ("tlf",
         "A word with seven or more letters (Björnsson 1968)."),

@@ -246,11 +246,16 @@ def sentence_distribution_stats(cumleler: list[list[str]], short_threshold: int,
     return {"short_sent_ratio": round(kisa / n, 6), "long_sent_ratio": round(uzun / n, 6)}
 
 
-def sent_len_char_mean(cumleler: list[list[str]]) -> dict[str, float]:
-    """Cümle başına ortalama karakter, tokenler arasındaki tek boşluklar dahil. Cümle yoksa NaN."""
-    if not cumleler:
+def sent_len_char_mean(cumle_metinleri: list[str]) -> dict[str, float]:
+    """Cümle başına ortalama karakter. Cümle yoksa NaN.
+
+    Karakterler cümlenin metindeki yazılışından sayılır (``units.words.cumle_metinleri``);
+    baştaki ve sondaki boşluk atılır, art arda boşluklar bir sayılır (2026-11-29, Efe; önce
+    spaCy tokenları arasına birer boşluk konup sayılıyordu, ``geldi .`` gibi).
+    """
+    if not cumle_metinleri:
         return {"sent_len_char_mean": math.nan}
-    uzunluklar = [len(" ".join(c)) for c in cumleler]
+    uzunluklar = [len(" ".join(m.split())) for m in cumle_metinleri]
     return {"sent_len_char_mean": round(sum(uzunluklar) / len(uzunluklar), 4)}
 
 
@@ -328,21 +333,33 @@ def question_sent_ratio(sentences_as_tokens: list[list[str]]) -> dict[str, float
     işaret ``?`` içeriyorsa (``?``, ``?!``, ``!?``, ``…?``) cümle soru sayılır
     (2026-09-15, Efe). Yalnız noktalamaya bakılır: ``?`` taşımayan ``mı``lı
     cümle sayılmaz, cümle ortasındaki ``?`` sayılmaz. Cümle yoksa NaN.
+
+    Son işaret tokenlara bölünmüş olsa da bütün olarak okunur (2026-11-29, Efe): spaCy
+    ``?!``'i ``?`` ve ``!`` diye ayırıyor, ``Neden?!`` önce soru sayılmıyordu.
     """
     if not sentences_as_tokens:
         return {"question_sent_ratio": math.nan}
     soru = 0
     for cumle in sentences_as_tokens:
-        for token in reversed(cumle):
-            kalan = token.rstrip(_KAPANIS)
-            if not kalan:
-                continue
-            i = len(kalan)
-            while i and not kalan[i - 1].isalnum():   # sondaki işaret öbeği
-                i -= 1
-            soru += "?" in kalan[i:]
-            break
+        soru += "?" in _son_isaret(cumle)
     return {"question_sent_ratio": round(soru / len(sentences_as_tokens), 5)}
+
+
+def _son_isaret(cumle: list[str]) -> str:
+    """Cümlenin sondaki işaret öbeği, kapanan tırnak ve parantezler atılmış: ``mi?!")`` → ``?!``."""
+    son = ""
+    for token in reversed(cumle):
+        i = len(token)
+        while i and not token[i - 1].isalnum():
+            i -= 1
+        son = token[i:] + son
+        if i:
+            break
+    son = son.rstrip(_KAPANIS)
+    i = len(son)
+    while i and son[i - 1] not in _KAPANIS:
+        i -= 1
+    return son[i:]
 
 
 def pronoun_ratio(pos_data: list[tuple[str, str]]) -> dict[str, float]:

@@ -320,7 +320,7 @@ FEATURE_FORMULAS: dict[str, str] = {
     # ── sentence ────────────────────────────────────────────────
     'sent_len_mean': 'mean words per sentence',
     'sent_count': 'sentences',
-    'sent_len_char_mean': 'mean len(tokens joined by single spaces)',
+    'sent_len_char_mean': 'mean characters per sentence as written (whitespace runs = 1)',
     'short_sent_ratio': 'sentences with fewer than short_sent_threshold words / sentences',
     'long_sent_ratio': 'sentences with more than long_sent_threshold words / sentences',
     'sent_len_median': 'median words per sentence',

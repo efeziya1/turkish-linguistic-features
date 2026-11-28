@@ -29,7 +29,7 @@ from ..alphabet import _kucuk_harf
 from ..params import DEFAULT_PARAMS, FeatureParams, resolve_sent_thresholds
 from ..units.sentences import kural_cumleleri
 from ..units.stems import govde_fiil_mi
-from ..units.words import cumle_birimleri, kelime_birimleri
+from ..units.words import cumle_birimleri, cumle_metinleri, kelime_birimleri
 from .dependency import dependency_features
 from .frequency_structure import (
     adjusted_modulus,
@@ -340,7 +340,7 @@ def _extract_features(
     # ── sentence (8) ──────────────────────────────────────────────────
     if istiyor("sentence"):
         feats.update(sentence_stats(cumle_kelimeleri))
-        feats.update(sent_len_char_mean(cumleler))
+        feats.update(sent_len_char_mean(cumle_metinleri(raw_text, cumleler)))
         feats.update(sentence_distribution_stats(cumle_kelimeleri, kisa_esik, uzun_esik))
         feats.update(sent_len_entropy(cumle_kelimeleri))
         feats.update(question_sent_ratio(cumleler))

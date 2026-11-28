@@ -191,8 +191,7 @@ FEATURE_INPUTS: dict[str, tuple[str, ...]] = {
     "zipf_r2": _METIN,
     "zipf_mandelbrot_q": _METIN,
     "zipf_mandelbrot_s": _METIN,
-    # sentence: karakter uzunluğu tokenlardan; soru işaretine bakan noktalamaya bakar, kelimeye değil
-    "sent_len_char_mean": ("surface_tokens",),
+    # sentence: soru işaretine bakan noktalamaya bakar, kelimeye değil
     "question_sent_ratio": ("surface_tokens",),
     # paragraph: cümle sayısı
     "sents_per_para_mean": _CUMLE,

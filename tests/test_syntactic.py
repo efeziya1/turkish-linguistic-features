@@ -22,6 +22,7 @@ from turkish_linguistic_features.features.syntactic import (
     word_ngram_counts,
     word_ngram_matches,
 )
+from turkish_linguistic_features.units.words import cumle_metinleri
 from turkish_linguistic_features.vocab import (
     LEXICAL_POS,
     NOUN_POS,
@@ -189,8 +190,28 @@ def test_esik_sinirinda_kesin_kucukluk():
 
 
 def test_avg_sent_len_char_bosluklar_dahil():
-    """"a bb" = 4, "abc" = 3 → 3.5"""
-    assert sent_len_char_mean([["a", "bb"], ["abc"]])["sent_len_char_mean"] == 3.5
+    """"a bb" = 4, "abc" = 3 → 3.5; baştaki, sondaki ve art arda boşluk bir sayılır."""
+    assert sent_len_char_mean(["a bb ", "\n abc"])["sent_len_char_mean"] == 3.5
+    assert sent_len_char_mean(["a  \n bb"])["sent_len_char_mean"] == 4
+
+
+def test_sent_len_char_metindeki_yazilistan():
+    """Tırnak ve noktalama metinde nasılsa öyle sayılır: 38 karakter, token birleşimi 43 verirdi."""
+    metin = "Ankara'da \"güzel\" bir gün (dün) geçti."
+    tok = ["Ankara'da", '"', "güzel", '"', "bir", "gün", "(", "dün", ")", "geçti", "."]
+    assert sent_len_char_mean(cumle_metinleri(metin, [tok]))["sent_len_char_mean"] == 38
+
+
+@pytest.mark.parametrize(("cumle", "soru"), [
+    (["Neden", "?", "!"], True),                 # spaCy ?!'i ikiye böler
+    (["Peki", "?", ".."], True),
+    (["Geldi", "mi", "?", '"', ")"], True),      # kapanan tırnak ve parantez atlanır
+    (["Bilmem", "...", "?"], True),
+    (["Ne", "?", '"', "."], False),              # tırnaktan sonraki nokta son işarettir
+    (["Geldi", "mi", "."], False),
+])
+def test_soru_son_isaret_bolunse_de(cumle, soru):
+    assert question_sent_ratio([cumle])["question_sent_ratio"] == float(soru)
 
 
 def test_sent_len_entropy_elle():

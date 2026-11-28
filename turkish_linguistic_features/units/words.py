@@ -16,7 +16,7 @@ import re
 from ..alphabet import _dil_denetle, _kucuk_harf
 from .spoken_forms import SEMBOLLER
 
-__all__ = ["cumle_birimleri", "kelime_birimleri", "word_units"]
+__all__ = ["cumle_birimleri", "cumle_metinleri", "kelime_birimleri", "word_units"]
 
 # Kelime biriminin kenarından atılan noktalama.
 _KENAR = ".,;:!?…\"'“”‘’«»()[]{}–—-/*"
@@ -97,8 +97,13 @@ def _ordinal_dot(ham: str, birim: str, onceki: str, sonrakiler: list[str]) -> bo
 
 
 def cumle_birimleri(raw_text: str, cumleler: list[list[str]], lang: str) -> list[list[str]]:
-    """Cümle başına kelime birimleri: ham metin cümle sınırlarından kesilir, her parça
-    ``kelime_birimleri`` ile sayılır (varsayılan kelime tanımı, 2026-10-06, Efe).
+    """Cümle başına kelime birimleri: her cümlenin metni (``cumle_metinleri``)
+    ``kelime_birimleri`` ile sayılır (varsayılan kelime tanımı, 2026-10-06, Efe)."""
+    return [kelime_birimleri(m, lang)[0] for m in cumle_metinleri(raw_text, cumleler)]
+
+
+def cumle_metinleri(raw_text: str, cumleler: list[list[str]]) -> list[str]:
+    """Her cümlenin ham metindeki parçası (2026-11-29, Efe).
 
     ``cumleler`` ``kural_cumleleri``'nin çıktısıdır; tokenları ham metinde sırayla aranır. Kesim
     sonraki cümlenin ilk tokenından, önceki cümlenin son harfli/rakamlı tokenına kadar geriye,
@@ -131,4 +136,4 @@ def cumle_birimleri(raw_text: str, cumleler: list[list[str]], lang: str) -> list
             bas -= 1
         kesimler.append(bas)
     kesimler.append(len(raw_text))
-    return [kelime_birimleri(raw_text[a:b], lang)[0] for a, b in zip(kesimler, kesimler[1:], strict=False)]
+    return [raw_text[a:b] for a, b in zip(kesimler, kesimler[1:], strict=False)]
