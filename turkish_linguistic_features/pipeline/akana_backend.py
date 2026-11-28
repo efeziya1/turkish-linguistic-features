@@ -26,6 +26,7 @@ import re
 import akana
 
 from ..exceptions import LinguisticFeaturesError
+from ..units.stems import govde as _govde
 
 Morpheme = tuple[str, str, bool]
 Analysis = tuple[tuple[Morpheme, ...], str]       # (morfemler, sözlükbirim)
@@ -89,7 +90,8 @@ def _cevir(cozumleme: dict) -> Analysis:
             "Required: akana==0.12.0 — check the installed version."
         )
     lemma, tur, _alt, govde = m.groups()
-    return _morfemler(govde), _dictionary_lemma(lemma, tur)
+    morfemler = _morfemler(govde)
+    return morfemler, _govde(morfemler, _dictionary_lemma(lemma, tur), lemma)[0]
 
 
 class AkanaBackend:
@@ -117,8 +119,9 @@ class AkanaBackend:
         türetimsel_mi)`` üçlüleri; ilki kök, **etiket pozisyon 0'da**. Çözümlenemeyen türcede
         (noktalama dahil) boş demet değil ``(("Unk", türce, False),)``: ``akana_agglutination_depth``
         sözcük başına morfem sayıyor, kök etiketi ``Unk`` sözcüğü paydadan çıkarır
-        (``_KELIME_DISI_KOK``). Lemma: büyük/küçük harf korunur (küçük harfe çeviren çağıran),
-        fiilde mastar eki atılır, şapka kalır (``millî``), çözümsüz sözcükte kesmeden önceki kısım.
+        (``_KELIME_DISI_KOK``). Lemma: gövde (``units.stems.govde``; ``gazetecilerin`` →
+        ``gazeteci``); büyük/küçük harf korunur (küçük harfe çeviren çağıran), fiilde mastar
+        ekisiz, şapka kalır (``millî``); çözümsüz sözcükte kesmeden önceki kısım.
         """
         if not tokens:
             return []

@@ -197,7 +197,9 @@ spaCy splits text by its own rules, so one word can span several tokens: `Ankara
 becomes the tokens `Ankara`, `-` and `İstanbul`. The word is then counted once; its part of
 speech, morphological tags and lemma come from the first token inside it that is not
 punctuation. A double quote (`"` `“` `”` `«` `»`) is always punctuation here, whatever tag the
-model gave it. Turkish lemmas are Akana's dictionary entry, English lemmas spaCy's.
+model gave it. The Turkish lemma is the stem: Akana's dictionary entry plus derivational
+suffixes, with inflection dropped (`gazetecilerin` → `gazeteci`, `önemli` → `önemli`); verbs
+are written without -mak/-mek (`gel`). English lemmas are spaCy's.
 
 In Turkish, proper nouns are found by Akana's named entity recogniser. Every word the
 recogniser calls part of a person, place or organisation name counts as a proper noun

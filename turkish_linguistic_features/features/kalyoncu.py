@@ -10,7 +10,8 @@ sınıf düzeyi tabloları s.101–105. Kararlar 2026-10-27 (Efe, S1–S10):
 - **Tümce:** aracın varsayılan tümcesi; harfsiz tümce (``1999!``) de sayılır (2026-11-26, Efe;
   önce sayılmıyordu).
   Kalyoncu'nun anlama dayalı tümce tanımı (s.xii) uygulanmaz.
-- **Gövde:** Akana sözlükbirimi + yapım ekleri. Çekim ekleri, ettirgen/edilgen (7. kural),
+- **Gövde:** aracın Türkçe lemması (``units.stems.govde``): Akana sözlükbirimi + yapım
+  ekleri. Çekim ekleri, ettirgen/edilgen (7. kural),
   fiilimsi (4. kural), birleşik fiil ekleri ve ek eylem gövdeye girmez; ilk çekim ekinden sonra
   gelen hiçbir biçimbirim de girmez (``oradaki`` → ``ora``, Rel -ki). İlk atılan ekte durulur.
   Belirsizlikte Akana'nın gidericisinin seçtiği çözümleme. Çözümlenemeyen sözcükte gövde küçük harfli sözcük.
@@ -53,7 +54,8 @@ from typing import Any
 from ..alphabet import _kucuk_harf
 from ..params import DEFAULT_PARAMS, FeatureParams
 from ..units.spoken_forms import SEMBOLLER, UNITS_AFTER_NUMBER, read_ordinal, read_time, sayi_oku
-from .morphological import _AKANA_TURLER, _genel_tur
+from ..units.stems import FIILIMSI, SERTLESME, govde_fiil_mi, mastar
+from .morphological import _genel_tur
 
 __all__ = ["KALYONCU_KEYS", "kalyoncu_features", "kalyoncu_list"]
 
@@ -62,23 +64,7 @@ KALYONCU_KEYS = (
     "kalyoncu_k1", "kalyoncu_k2", "kalyoncu_k3", "kalyoncu_k4",
 )
 
-# Fiilimsi (S5, 2026-10-27, Efe): adeylem, ortaç, ulaç.
-_FIILIMSI = frozenset({
-    "Inf1", "Inf2", "Inf3",
-    "PresPart", "PastPart", "FutPart", "NarrPart", "AorPart",
-    "AfterDoingSo", "ByDoingSo", "When", "While", "WithoutHavingDoneSo",
-    "WithoutBeingAbleToHaveDoneSo", "AsLongAs", "SinceDoingSo", "AsIf", "Adamantly",
-})
-# Gövdeye girmeyen yapım etiketleri: çatı (7. kural), birleşik fiil ekleri (-ebil, -iver,
-# -eyaz, -akal, -akoy, -adur, -egel) ve ek eylem (``Zero``: ``evdeydi``'nin gövdesi ``ev``).
-_CATI = frozenset({"Caus", "Pass"})
-_BIRLESIK_FIIL = frozenset({"Able", "Hastily", "Almost", "Stay", "Start", "Repeat", "EverSince"})
-_GOVDE_DISI = _FIILIMSI | _CATI | _BIRLESIK_FIIL | {"Zero"}
-
-_SERTLESME = {"ğ": "k", "b": "p", "c": "ç", "d": "t"}
 _SAPKA = str.maketrans("âîû", "aiu")
-_KALIN = frozenset("aıouâû")
-_UNLU = frozenset("aeıioöuüâîû")
 _SAYI_HARF = re.compile(r"(\d+(?:,\d+)?)([^\W\d_]+)")
 
 
@@ -142,42 +128,12 @@ def okunus_sozcukleri(birim: str) -> list[str]:
 
 # ── gövde ─────────────────────────────────────────────────────────────
 
-def _mastar(govde: str) -> str:
-    son = next((c for c in reversed(govde) if c in _UNLU), "e")
-    return govde + ("mak" if son in _KALIN else "mek")
-
-
-def govde(morfemler: Any, lemma: str, kelime: str) -> tuple[str, bool]:
-    """Sözcüğün gövdesi ve gövdenin fiil olup olmadığı (S3, 2026-10-27, Efe).
-
-    Gövde = Akana sözlükbirimi + yapım ekleri; ilk çekim ekinde (yüzeyde görünen), çatı,
-    birleşik fiil, ek eylem ve fiilimsi eklerinde durulur. Çözümlenemeyen sözcükte küçük harfli
-    sözcük.
-    """
-    if not morfemler or morfemler[0][0] == "Unk":
-        return _kucuk_harf(kelime, "tr"), False
-    sonuc = _kucuk_harf(lemma, "tr")
-    tur = morfemler[0][0]
-    for etiket, yuzey, turetim in morfemler[1:]:
-        if etiket in _AKANA_TURLER:
-            tur = etiket
-            continue
-        if not turetim:
-            if yuzey:
-                break          # ilk çekim biçimbiriminden sonra gövdeye bir şey eklenmez
-            continue
-        if etiket in _GOVDE_DISI:
-            break
-        sonuc += _kucuk_harf(yuzey, "tr")
-    return sonuc, tur == "Verb"
-
-
 def _listede(kelime: str, gov: str, fiil: bool) -> bool:
     adaylar = {_kucuk_harf(kelime, "tr"), gov}
-    if gov and gov[-1] in _SERTLESME:
-        adaylar.add(gov[:-1] + _SERTLESME[gov[-1]])
+    if gov and gov[-1] in SERTLESME:
+        adaylar.add(gov[:-1] + SERTLESME[gov[-1]])
     if fiil:
-        adaylar |= {_mastar(a) for a in tuple(adaylar - {_kucuk_harf(kelime, "tr")})}
+        adaylar |= {mastar(a) for a in tuple(adaylar - {_kucuk_harf(kelime, "tr")})}
     liste = _liste_sapkasiz()
     return any(a.translate(_SAPKA) in liste for a in adaylar)
 
@@ -200,7 +156,7 @@ def fiilimsi_mi(morfemler: Any) -> bool:
     """Akana çözümlemesinde fiilimsi eki var mı (ek eylemli adın *-ken*'i dahil)."""
     if not morfemler or morfemler[0][0] == "Unk":
         return False
-    return any(etiket in _FIILIMSI for etiket, _, _ in morfemler[1:])
+    return any(etiket in FIILIMSI for etiket, _, _ in morfemler[1:])
 
 
 # ── ölçüler ───────────────────────────────────────────────────────────
@@ -252,7 +208,9 @@ def kalyoncu_features(words: list[str], pos: list[tuple[str, str]], lemmas: list
                 govdeler += okunus
                 continue
             sozcuk += 1
-            gov, fiil = govde(m, lem, w)
+            bilinmiyor = not m or m[0][0] == "Unk"
+            gov = _kucuk_harf(w, "tr") if bilinmiyor else lem
+            fiil = govde_fiil_mi(m)
             govdeler.append(gov)
             sayi = sayi_mi(etiket, m)
             if not (sayi or ozel_ad_mi(etiket)) and not _listede(w, gov, fiil):

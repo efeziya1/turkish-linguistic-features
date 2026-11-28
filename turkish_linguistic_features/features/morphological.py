@@ -25,6 +25,7 @@ from collections import Counter
 
 from ..alphabet import _kucuk_harf
 from ..params import DEFAULT_PARAMS, FeatureParams
+from ..units.stems import TURLER
 from ..vocab import ASPECT_TAGS, NON_WORD_POS
 from .lexical import _hizala
 
@@ -121,10 +122,7 @@ def surface_per_lemma(surface_tokens: list[str], pos_data: list[tuple[str, str]]
 
 Morpheme = tuple[str, str, bool]
 
-_AKANA_TURLER = frozenset({
-    "Noun", "Verb", "Adj", "Adv", "Pron", "Det", "Conj", "Postp", "Num",
-    "Interj", "Ques", "Dup", "Unk",
-})
+_AKANA_TURLER = TURLER
 _KELIME_DISI_KOK = frozenset({"Unk"})
 _ZAMANLAR: dict[str, str] = {
     "Past": "akana_tense_past_def_ratio", "Narr": "akana_tense_past_nar_ratio",

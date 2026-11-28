@@ -42,8 +42,8 @@ DEFINITION_INFO: dict[tuple[str, str], tuple[str, str]] = {
     ("type", "spacy_lemma"): ("spacy",
         "The lemma the spaCy model gives the word's first non-punctuation token, lowercased."),
     ("type", "akana_lemma"): ("akana",
-        "Dictionary entry of the analysis Akana's disambiguator picks, lowercased, verbs without -mak/-mek; "
-        "unanalysed words keep the part before the apostrophe."),
+        "Akana's dictionary entry plus derivational suffixes, inflection dropped (gazetecilerin → "
+        "gazeteci), lowercased, verbs without -mak/-mek; unanalysed words: part before the apostrophe."),
     # ── token ──
     ("token", "spacy_token"): ("spacy",
         "Every spaCy token except whitespace; punctuation and numbers count."),
@@ -98,8 +98,8 @@ DEFINITION_INFO: dict[tuple[str, str], tuple[str, str]] = {
         "A suffix in Akana's analysis with a non-empty surface string."),
     # ── Kalyoncu (2025) ──
     ("stem", "akana_lemma_derivations"): ("tlf",
-        "Akana's lemma plus derivational suffixes; stops at voice, compound-verb, copula or "
-        "verbal suffixes; unanalysed words lowercased."),
+        "The word's Turkish lemma (Akana dictionary entry plus derivational suffixes); stops at "
+        "voice, compound-verb, copula or verbal suffixes; unanalysed words lowercased."),
     ("verbal", "akana_verbal_tag"): ("tlf",
         "A word whose Akana analysis has an infinitive, participle or converb tag; noun + -ken "
         "excluded."),

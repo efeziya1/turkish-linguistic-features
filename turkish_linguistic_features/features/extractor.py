@@ -28,6 +28,7 @@ from typing import Any
 from ..alphabet import _kucuk_harf
 from ..params import DEFAULT_PARAMS, FeatureParams, resolve_sent_thresholds
 from ..units.sentences import kural_cumleleri
+from ..units.stems import govde_fiil_mi
 from ..units.words import cumle_birimleri, kelime_birimleri
 from .dependency import dependency_features
 from .frequency_structure import (
@@ -298,7 +299,9 @@ def _extract_features(
         feats.update(heaps_beta(kucuk_kelimeler, params.heaps_points))
         feats.update(rare_word_metrics(kucuk_kelimeler))
         feats.update(pos_lexical_variation(wv.lemmas, wv.pos))
-        feats.update(reference_frequency_sophistication(wv.lemmas, wv.pos, lang))
+        fiiller = ([govde_fiil_mi(m) for m in wv.morphemes]
+                   if lang == "tr" and wv.morphemes is not None else None)
+        feats.update(reference_frequency_sophistication(wv.lemmas, wv.pos, lang, fiiller))
         feats.update(vocd_d(kucuk_kelimeler, params.vocd_sample_min, params.vocd_sample_max,
                             params.vocd_num_samples, params.vocd_num_runs,
                             params.vocd_min_tokens, params.vocd_random_seed))

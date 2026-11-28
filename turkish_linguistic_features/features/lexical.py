@@ -43,6 +43,7 @@ from collections import Counter
 import numpy as np
 
 from ..alphabet import _kucuk_harf
+from ..units.stems import mastar
 from ..vocab import LEXICAL_POS, NON_WORD_POS, NOUN_POS
 
 # Brunet's W sabitleri — Kademe A, birincil kaynak okundu (2026-11-04, Efe):
@@ -687,14 +688,18 @@ _NADIR_ESIK = 3.0
 
 def reference_frequency_sophistication(lemma_tokens: list[str],
                                        pos_data: list[tuple[str, str]],
-                                       lang: str = "tr") -> dict[str, float]:
+                                       lang: str = "tr",
+                                       verbs: list[bool] | None = None) -> dict[str, float]:
     """Sözcük seçkinliği — metnin kelimeleri genel dilde ne kadar yaygın.
 
     Kararlar (2026-09-16, Efe):
 
     - Yalnız **anlamlı kelimeler** (``LEXICAL_POS``) ve **lemma** ile sorgulanır
       — Lu (2012) gibi. Türkçede çekimli biçimler wordfreq listesinde yok;
-      yüzey biçimle "kitaplarımızdan" nadir görünürdü.
+      yüzey biçimle "kitaplarımızdan" nadir görünürdü. Türkçe lemma gövdedir
+      (``gazetecilerin`` → ``gazeteci``); ``verbs`` gövdesi fiil olan sözcükleri işaretler,
+      bunlar mastarla sorgulanır (``yönetmek``; çıplak ``yönet`` emir kipinin sıklığıdır,
+      2026-11-29, Efe).
     - ``wordfreq_mean`` — anlamlı kelime tokenlerinin ortalama wordfreq Zipf
       puanı (log₁₀ milyar kelimedeki geçiş; 3 = milyonda bir). Listede
       olmayan kelime **0 puan** alır (wordfreq'in kendi kuralı).
@@ -716,6 +721,9 @@ def reference_frequency_sophistication(lemma_tokens: list[str],
         uyar_eksik_bagimlilik("wordfreq", "wordfreq_* (2 features)")
         return olculemedi
     kelime_pos = _hizala(lemma_tokens, pos_data)
+    if verbs is not None:
+        lemma_tokens = [mastar(lem) if fiil else lem
+                        for lem, fiil in zip(lemma_tokens, verbs, strict=True)]
     anlamli = [lem for lem, p in zip(lemma_tokens, kelime_pos, strict=False) if p in LEXICAL_POS]
     if not anlamli:
         return olculemedi

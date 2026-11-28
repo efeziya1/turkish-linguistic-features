@@ -197,7 +197,9 @@ spaCy metni kendi kurallarıyla böldüğü için bir sözcük birden çok türc
 bir kez sayılır; sözcük türü etiketi (İng. *POS tag*), biçimbilimsel etiketleri ve
 sözlükbirimi (İng. *lemma*) içindeki noktalama olmayan ilk türceden alınır. Çift tırnak
 (`"` `“` `”` `«` `»`) modelin verdiği etiketten bağımsız olarak burada hep noktalama sayılır.
-Türkçe sözlükbirim Akana'nın sözlük maddesidir, İngilizce sözlükbirim spaCy'ninkidir.
+Türkçe sözlükbirim gövdedir: Akana'nın sözlük maddesine yapım ekleri eklenir, çekim ekleri
+atılır (`gazetecilerin` → `gazeteci`, `önemli` → `önemli`); fiil -mak/-mek'siz yazılır (`gel`).
+İngilizce sözlükbirim spaCy'ninkidir.
 
 Türkçede özel adları Akana'nın ad tanıyıcısı (İng. *named entity recognizer*) bulur. Ad
 tanıyıcının kişi, yer ya da kurum adı dediği her sözcük, spaCy hangi etiketi vermiş olursa

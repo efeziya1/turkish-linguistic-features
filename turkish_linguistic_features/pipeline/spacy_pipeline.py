@@ -5,10 +5,10 @@
 ``dep_data`` eğitilmiş spaCy modelinden gelir; ``lemma_tokens`` İngilizcede de.
 
 İki istisna Türkçede ``AkanaBackend``'den gelir: ``morpheme_lists`` (spaCy
-morfolojik **ek bölütlemesi** üretmiyor, K11) ve ``lemma_tokens`` (2026-10-07,
-Efe: çözümleyicinin sözlük maddesi). İngilizcede ``morpheme_lists`` boş kalır. Akana her sözcüğün
-çözümlemesini belirsizlik gidericisiyle seçer; gidericiye aracın tümce kuralının
-tümceleri gider (``units.sentences.kural_cumleleri``; 0.4.0, Efe).
+morfolojik **ek bölütlemesi** üretmiyor, K11) ve ``lemma_tokens`` (2026-10-07, Efe;
+2026-11-29'dan beri gövde: sözlük maddesi + yapım ekleri). İngilizcede ``morpheme_lists`` boş
+kalır. Akana her sözcüğün çözümlemesini belirsizlik gidericisiyle seçer; gidericiye aracın
+tümce kuralının tümceleri gider (``units.sentences.kural_cumleleri``; 0.4.0, Efe).
 
 Katman **sessiz**: varsayılan çağrıda hiçbir şey yazdırmaz, uyarı vermez
 (2026-08-25).
@@ -174,8 +174,9 @@ class Preprocessor:
 
         ``morpheme_lists`` is aligned with ``surface_tokens``; ``lemma_tokens`` with
         its word tokens (punctuation and symbols left out, T21). spaCy's Turkish lemma left
-        inflected forms as lemmas (15 % of words in TOMA); the analyser's dictionary entry
-        replaces it (2026-10-07, Efe). ``akana`` is a required dependency (K1).
+        inflected forms as lemmas (15 % of words in TOMA); the stem from the analyser (dictionary
+        entry plus derivational suffixes, ``units.stems.govde``) replaces it (2026-11-29, Efe).
+        ``akana`` is a required dependency (K1).
         """
         cumleler = kural_cumleleri(surface, "tr")
         morf = self._morph()

@@ -9,7 +9,6 @@ from turkish_linguistic_features.features.kalyoncu import (
     KALYONCU_KEYS,
     _bir_kez_oran,
     fiilimsi_mi,
-    govde,
     kalyoncu_features,
     kalyoncu_list,
     okunus_sozcukleri,
@@ -18,6 +17,7 @@ from turkish_linguistic_features.features.kalyoncu import (
 )
 from turkish_linguistic_features.features.registry import STATIC_GROUP_KEYS, describe_feature
 from turkish_linguistic_features.params import FeatureParams
+from turkish_linguistic_features.units.stems import govde
 
 EV = (("Noun", "ev", False), ("A3sg", "", False))
 EVE = (("Noun", "ev", False), ("A3sg", "", False), ("Dat", "e", False))
@@ -91,7 +91,7 @@ def test_rakamli_sozcuk_okunusunun_sozcukleriyle_sayilir(birim, sayi):
 @pytest.mark.parametrize(("m", "lemma", "kelime", "beklenen"), [
     (EVE, "ev", "eve", ("ev", False)),                          # çekim atılır
     (KITAPCILAR, "kitap", "kitapçılar", ("kitapçı", False)),    # yapım eki kalır
-    (OGRETMENLIGI, "öğretmen", "öğretmenliği", ("öğretmenliğ", False)),
+    (OGRETMENLIGI, "öğretmen", "öğretmenliği", ("öğretmenlik", False)),  # yumuşama geri alınır
     (KUCULTULMEK, "küçül", "küçültülmek", ("küçül", True)),     # çatıda durulur
     (GELEBILDI, "gel", "gelebildi", ("gel", True)),             # birleşik fiilde durulur
     (EVDEYDI, "ev", "evdeydi", ("ev", False)),                  # ek eylemde durulur
@@ -152,7 +152,7 @@ def test_kl_ozel_ad_ve_sayi_liste_ici_sapka_silinir():
                     ("eve", "NOUN", "ev", EVE),
                     ("hikaye", "NOUN", "hikâye", HIKAYE),
                     ("12", "NUM", "12", (("Num", "12", False),)),
-                    ("kitapçılar", "NOUN", "kitap", KITAPCILAR),
+                    ("kitapçılar", "NOUN", "kitapçı", KITAPCILAR),
                     ("geldi", "VERB", "gel", GELDI)])
     sonuc = kalyoncu_features(*girdi)
     # 7 sözcük (12 = on iki); liste dışı yalnız "kitapçılar" (gövde kitapçı listede yok).
@@ -162,7 +162,7 @@ def test_kl_ozel_ad_ve_sayi_liste_ici_sapka_silinir():
 def test_kl_fiil_mastarla_ve_yumusamis_unsuz_sertlesmis_bulunur():
     girdi = _girdi([("gelebildi", "VERB", "gel", GELEBILDI),
                     ("küçültülmek", "VERB", "küçül", KUCULTULMEK),
-                    ("öğretmenliği", "NOUN", "öğretmen", OGRETMENLIGI)])
+                    ("öğretmenliği", "NOUN", "öğretmenlik", OGRETMENLIGI)])
     assert kalyoncu_features(*girdi)["kalyoncu_kl"] == 0.0
 
 
