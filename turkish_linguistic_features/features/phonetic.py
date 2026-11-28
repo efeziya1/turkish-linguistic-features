@@ -31,7 +31,16 @@ import textstat
 
 from ..alphabet import _dil_denetle, _kucuk_harf, _latin_harfleri
 from ..exceptions import ModelNotFoundError
-from ..units.spoken_forms import SEMBOLLER, UNITS_AFTER_NUMBER, okunus, sayi_oku, sayi_oku_en
+from ..units.spoken_forms import (
+    EN_AMOUNTS,
+    EN_UNITS,
+    EN_UNITS_AFTER_NUMBER,
+    SEMBOLLER,
+    UNITS_AFTER_NUMBER,
+    okunus,
+    sayi_oku,
+    sayi_oku_en,
+)
 
 # Ünlü kümeleri iki dilde aynı: harfler ``_latin_harfleri``'nden gelir, İngilizce metindeki
 # ``ö``, ``ü`` (Müller) da ünlüdür (2026-11-29, Efe). Küçük ünlü uyumu (Göksel & Kerslake
@@ -245,7 +254,9 @@ def hece_say(word: str, lang: str = "tr") -> int | None:
     - EN — harflerden oluşan tokenler ``textstat.syllable_count`` ile, 0 verirse
       1 (``shh``). İyelik ``'s`` ayrılır, yalnız sözcük sayılır (``Galileo's`` → 4).
       Sayılar okunuşuyla (``1918`` → nineteen eighteen → 4; Kincaid ve ark. 1975,
-      2026-09-17, Efe); sıra sayısı ve on yıl da (``80th`` → 3, ``1990s`` → 4).
+      2026-09-17, Efe); sıra sayısı ve on yıl da (``80th`` → 3, ``1990s`` → 4). Birim
+      kısaltması açılımıyla (``kg`` → kilograms → 3); ünlüsüz, tamamı büyük harfli kısaltma
+      harf harf (``DF`` → 2, ``W`` → 3; 2026-11-29, Efe).
     """
     _dil_denetle(lang)
     if lang == "en":
@@ -263,6 +274,10 @@ def hece_say(word: str, lang: str = "tr") -> int | None:
         yalin = (iyelik.group(1) if iyelik else word).translate(_KESMELER)
         if not yalin or not yalin.isalpha():
             return None
+        if yalin.lower() in EN_UNITS:
+            return _okunus_hecesi(EN_UNITS[yalin.lower()], "en")
+        if yalin.isupper() and not any(c in "AEIOUY" for c in yalin):
+            return sum(3 if c == "W" else 1 for c in yalin)     # letter names: DF, NHS
         return max(1, int(textstat.syllable_count(yalin)))
     kok, _, ek = word.replace("’", "'").partition("'")
     ek = ek.replace("'", "")
@@ -405,15 +420,20 @@ _EN_SAAT = re.compile(r"(\d{1,2}):(\d{1,2})")
 _EN_CARPI = re.compile(r"(\d+)[xX*](\d+)")
 # Letters and a number written together (X1, H0, COVID19).
 _EN_HARF_RAKAM = re.compile(r"([^\W\d_]+)(\d+)")
+# A number and a unit written together (100m, 5kg, 10p, 5bn); lowercase only (5G is letters).
+_EN_SAYI_BIRIM = re.compile(
+    r"(\d+(?:\.\d+)?)(" + "|".join(sorted(EN_UNITS_AFTER_NUMBER, key=len, reverse=True)) + ")")
+# A currency sign, a number and m, bn or k: an amount (£500m, $5bn, £50k).
+_EN_TUTAR = re.compile(r"([£$€])(\d+(?:\.\d+)?)(" + "|".join(EN_AMOUNTS) + ")")
 
 
 def _en_yazim_hecesi(birim: str) -> int | None:
     """Syllables of an English unit after the written-form rules above; ``None`` if none apply.
 
     Order: year range, date, fraction (``over``), time or score, ``x`` between numbers (``by``),
-    letters + number, then split at gluing punctuation and at ``/`` (not read: ``and/or`` =
-    and + or) and at listed symbols (read: ``4+4`` = four plus four). Every part must be
-    readable, otherwise the unit stays unread.
+    letters + number, number + unit (``100m`` = one hundred meters), then split at gluing
+    punctuation and at ``/`` (not read: ``and/or`` = and + or) and at listed symbols (read:
+    ``4+4`` = four plus four). Every part must be readable, otherwise the unit stays unread.
     """
     if _ADRES.search(birim):
         return None
@@ -427,6 +447,10 @@ def _en_yazim_hecesi(birim: str) -> int | None:
         m = kural.fullmatch(birim)
         if m is not None:
             return toplam(m.groups(), _okunus_hecesi(okunan, "en"))
+    sayi_birim = _EN_SAYI_BIRIM.fullmatch(birim)
+    if sayi_birim is not None:
+        sayi, birim_adi = sayi_birim.groups()
+        return toplam([sayi], _okunus_hecesi(EN_UNITS_AFTER_NUMBER[birim_adi], "en"))
     for ayirici in (_BITISTIREN, re.compile(r"/")):
         parcalar = [q for q in (p.strip(_KENAR_ISARET) for p in ayirici.split(birim)) if q]
         if len(parcalar) > 1:
@@ -455,6 +479,13 @@ def birim_hecesi(birim: str, lang: str) -> int | None:
     h = hece_say(birim, lang)
     if h is not None:
         return h
+    if lang == "en":
+        tutar = _EN_TUTAR.fullmatch(birim)
+        if tutar is not None:
+            para, sayi, buyukluk = tutar.groups()
+            h_sayi = hece_say(sayi, "en")
+            return None if h_sayi is None else (
+                h_sayi + _okunus_hecesi(EN_AMOUNTS[buyukluk] + " " + SEMBOLLER["en"][para], "en"))
     semboller = SEMBOLLER[lang]
     bas, son = 0, len(birim)
     while bas < son and birim[bas] in semboller:

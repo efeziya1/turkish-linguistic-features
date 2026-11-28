@@ -294,6 +294,11 @@ def test_hece_say_ingilizce_sira_sayisi_ve_onyil(sozcuk, hece):
     ("3:15", 3), ("2:1", 2),                             # saat, skor
     ("4x4", 3), ("4+4", 3),                              # "by", "plus"
     ("https://x.org/a/b", None),
+    ("DF", 2), ("NHS", 3), ("NASA", 2),                  # ünlüsüz büyük harf: harf harf
+    ("kg", 3), ("cm", 4), ("mph", 4),                    # birim kısaltması
+    ("100m", 5), ("5kg", 4), ("10p", 2), ("2.5l", 5),    # sayıya bitişik birim
+    ("£500m", 6), ("$5bn", 5), ("£50k", 5),              # tutar
+    ("30s", 2), ("5G", None),                            # 30s = thirties; 5G okunmaz
 ])
 def test_ingilizce_yazimdan_okunabilen_bicimler(birim, hece):
     """Türkçedeki yazım kurallarının İngilizce karşılıkları (2026-11-29, Efe)."""

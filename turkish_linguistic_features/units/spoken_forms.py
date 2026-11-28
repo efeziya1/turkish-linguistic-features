@@ -166,6 +166,20 @@ _DOT_TIME = re.compile(r"(\d{1,2})\.(\d{2})")
 # not right after a number ("100m"). Lowercase only: "3G" is read as letters.
 UNITS_AFTER_NUMBER: dict[str, str] = {"m": "metre", "g": "gram", "l": "litre"}
 
+# English units (2026-11-29, Efe). Multi-letter unit abbreviations are read anywhere (5 kg, kg);
+# the plural adds no syllable, so 1 kg and 5 kg count the same.
+EN_UNITS: dict[str, str] = {
+    "kg": "kilograms", "mg": "milligrams", "km": "kilometers", "cm": "centimeters",
+    "mm": "millimeters", "ml": "milliliters", "mph": "miles per hour",
+}
+# Single letters and bn only right after a number (100m, 10p, 5bn). Not s: 30s is "thirties".
+EN_UNITS_AFTER_NUMBER: dict[str, str] = {
+    **EN_UNITS, "m": "meters", "g": "grams", "l": "liters", "h": "hours", "p": "pence",
+    "bn": "billion",
+}
+# After a currency sign m, bn and k are amounts: £500m = five hundred million pounds.
+EN_AMOUNTS: dict[str, str] = {"m": "million", "bn": "billion", "k": "thousand"}
+
 _FRONT_VOWELS = frozenset("eiöü")
 _ROUNDED_VOWELS = frozenset("ouöü")
 
