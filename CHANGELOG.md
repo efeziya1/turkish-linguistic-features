@@ -17,6 +17,11 @@ The Turkish lemma is now the stem, so lemma-based values change.
 - `sent_len_char_mean` counts each sentence's characters as written. It used to put a space
   between every token, so values drop by about 3.
 - `pandas` is a required dependency; CSV corpora are read with it.
+- **English syllables read more written forms:** possessive `'s` (`Galileo's` = 4), ordinals
+  (`80th`), number plurals (`1990s`), fractions (`1/2` = one over two), dates, year ranges
+  (`2008/09`), times (`3:15`), letters with numbers (`G20`), slashes (`and/or`), units (`kg`,
+  `100m`), money amounts (`£500m`), and capital abbreviations without vowels letter by letter
+  (`NHS` = 3).
 
 ### Fixed
 
@@ -26,6 +31,10 @@ The Turkish lemma is now the stem, so lemma-based values change.
   ordinal.
 - English: a list number after a sentence end or a colon (`scars. 2. Obama`) is no longer a
   sentence of its own.
+- A lowercase letter or Roman numeral used as a list marker (`a.`, `ii.`) after a sentence end
+  or a colon no longer forms a sentence of its own or joins the sentence before.
+- Invisible characters (soft hyphen, zero-width space) are removed on input; they split words
+  and left their syllables uncounted.
 - An apostrophe between a digit and a letter (`1990'da`) is no longer counted as a quote.
 - English decimals with a comma (`3,14`, `0,500`) are read like `3.14`; `0,500` used to raise an
   error.
