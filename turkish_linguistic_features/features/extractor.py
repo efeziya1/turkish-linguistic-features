@@ -346,10 +346,13 @@ def _extract_features(
     # ── sentence (8) ──────────────────────────────────────────────────
     if istiyor("sentence"):
         feats.update(sentence_stats(cumle_kelimeleri))
-        feats.update(sent_len_char_mean(cumle_metinleri(raw_text, cumleler)))
+        # Sözcüksüz tümce (yalnız "?" ya da "...") sayılmaz, `sent_count` gibi (2026-11-29, Efe).
+        sozcuklu = [i for i, k in enumerate(cumle_kelimeleri) if k]
+        metinler = cumle_metinleri(raw_text, cumleler)
+        feats.update(sent_len_char_mean([metinler[i] for i in sozcuklu]))
         feats.update(sentence_distribution_stats(cumle_kelimeleri, kisa_esik, uzun_esik))
         feats.update(sent_len_entropy(cumle_kelimeleri))
-        feats.update(question_sent_ratio(cumleler))
+        feats.update(question_sent_ratio([cumleler[i] for i in sozcuklu]))
 
     # ── paragraph (3) ─────────────────────────────────────────────────
     if istiyor("paragraph"):

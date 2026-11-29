@@ -272,6 +272,20 @@ def test_sayimlar_elle():
     assert yalniz["type_count"] == 0.0 and yalniz["syllable_count"] == 0.0
 
 
+def test_sozcuksuz_metinde_tumce_anahtarlari_nan():
+    """Sözcüksüz tümce sayılmaz: ``sent_count`` NaN iken öteki tümce anahtarları da NaN
+    (2026-11-29, Efe; önce ``"?"`` için ``question_sent_ratio`` 1.0, karakter ortalaması 1.0)."""
+    oz = _extract_features(raw_text="?", surface_tokens=["?"], lemma_tokens=[],
+                           pos_data=[("?", "PUNCT")], lang="tr", groups=["sentence"])
+    assert all(math.isnan(v) for v in oz.values()), oz
+    metin = "Geldi mi? ..."
+    tok = ["Geldi", "mi", "?", "..."]
+    pos = [(t, "PUNCT" if t in "?..." else "VERB") for t in tok]
+    oz = _extract_features(raw_text=metin, surface_tokens=tok, lemma_tokens=["gel", "mi"],
+                           pos_data=pos, lang="tr", groups=["sentence"])
+    assert (oz["sent_count"], oz["question_sent_ratio"]) == (1.0, 1.0)
+
+
 def test_paragraf_basina_cumle_varsayilan_kural():
     """``sents_per_para_mean`` = ``sent_count`` / ``para_count`` (2026-10-13, Efe): "Dr." cümle
     bitirmez; ``[.!?…]`` sayımı burada 3 cümle, 1.5 verirdi."""
