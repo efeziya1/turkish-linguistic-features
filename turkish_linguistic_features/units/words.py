@@ -14,7 +14,7 @@ from __future__ import annotations
 import re
 
 from ..alphabet import _dil_denetle, _kucuk_harf
-from .spoken_forms import SEMBOLLER
+from .spoken_forms import SEMBOLLER, roma_sayi
 
 __all__ = ["cumle_birimleri", "cumle_metinleri", "kelime_birimleri", "word_units"]
 
@@ -58,7 +58,8 @@ def word_units(raw_text: str, lang: str) -> list[tuple[str, bool, int, int]]:
             continue
         sonrakiler = [p for p, _, _ in parcalar[i + 1:i + 2]]
         onceki = parcalar[i - 1][0] if i else ""
-        if lang == "tr" and birim.isdigit() and _ordinal_dot(ham, birim, onceki, sonrakiler):
+        sayi_mi = birim.isdigit() or roma_sayi(birim) is not None       # 3. kat, XVI. yüzyıl
+        if lang == "tr" and sayi_mi and _ordinal_dot(ham, birim, onceki, sonrakiler):
             birim += "."
         if any(c.isalnum() for c in birim):
             out.append((birim, True, bas, son))

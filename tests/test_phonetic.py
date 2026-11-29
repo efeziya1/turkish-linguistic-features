@@ -492,3 +492,13 @@ def test_dort_harften_uzun_unsuz_sozcuk_sayilmaz(birim):
 def test_bilesik_birimler_iki_dilde(birim, tr, en):
     """Bileşik birim: metre bölü saniye, meters per second (2026-11-29, Efe)."""
     assert (birim_hecesi(birim, "tr"), birim_hecesi(birim, "en")) == (tr, en)
+
+
+@pytest.mark.parametrize(("birim", "hece"), [
+    ("III", 1), ("IX", 2), ("XIX", 3), ("III’teki", 3), ("XIX'uncu", 5),   # sayı gibi
+    ("II.", 3), ("XVI.", 4),                                              # sıra sayısı
+    ("V", 1), ("I.", 1),                                                  # tek harf aynı kalır
+])
+def test_roma_rakami_turkcede_sayi_gibi(birim, hece):
+    """İki ve daha çok harfli Roma rakamı sayı, noktalısı sıra sayısı (2026-11-29, Efe)."""
+    assert birim_hecesi(birim, "tr") == hece

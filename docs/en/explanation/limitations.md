@@ -154,6 +154,7 @@ More examples:
 | `1/2` (fraction) | bir bölü iki | 5 |
 | `2013/2014` (year range) | iki bin on üç iki bin on dört | 10 |
 | `m/s`, `m2` (compound unit) | metre bölü saniye · metrekare | 7 · 4 |
+| `III’te`, `XVI.` (Roman numeral, Turkish; single `I`, `V`, `X` as letters) | üçte · on altıncı | 2 · 4 |
 | `12/05/2020`, `13.3.2008` (date) | on iki sıfır beş iki bin yirmi · on üç üç iki bin sekiz | 11 · 8 |
 | `4x4` (`x` between numbers) | dört çarpı dört | 4 |
 | `F1`, `A2'den` (letters + number) | fe bir · a iki den | 2 · 4 |

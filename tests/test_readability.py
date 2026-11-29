@@ -135,6 +135,11 @@ def test_harf_ve_roma_rakami_liste_isareti(metin, lang, cumle):
     assert cumle_sayisi(_tok(metin, lang), ".?!", lang) == cumle
 
 
+def test_roma_rakami_noktasiyla_sozcuk():
+    """``XVI. yüzyıl``: Roma rakamı ``3.`` gibi noktasını tutar; tek harf (``V.``) tutmaz."""
+    assert kelime_birimleri("XVI. yüzyılda Mustafa V. Koç", "tr")[0] == [
+        "XVI.", "yüzyılda", "Mustafa", "V", "Koç"]
+
 @pytest.mark.parametrize("metin", [
     "Node.js", "site.io", "rapor.docx", "bbc.co.uk", "Ph.D", "G.Saray", "1.5",
     "geldi.Sonra",                                   # boşluğu unutulmuş yazım düzeltilmez

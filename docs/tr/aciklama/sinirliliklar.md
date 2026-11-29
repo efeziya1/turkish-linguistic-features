@@ -147,6 +147,7 @@ Başka örnekler:
 | `1/2` (kesir) | bir bölü iki | 5 |
 | `2013/2014` (yıl aralığı) | iki bin on üç iki bin on dört | 10 |
 | `m/s`, `m2` (bileşik birim) | metre bölü saniye · metrekare | 7 · 4 |
+| `III’te`, `XVI.` (Roma rakamı; tek harfli `I`, `V`, `X` harf gibi) | üçte · on altıncı | 2 · 4 |
 | `12/05/2020`, `13.3.2008` (tarih) | on iki sıfır beş iki bin yirmi · on üç üç iki bin sekiz | 11 · 8 |
 | `4x4` (sayılar arasında `x`) | dört çarpı dört | 4 |
 | `F1`, `A2'den` (harf + rakam) | fe bir · a iki den | 2 · 4 |

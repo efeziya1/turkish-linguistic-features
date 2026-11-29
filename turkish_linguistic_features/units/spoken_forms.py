@@ -142,9 +142,36 @@ def kisaltma_oku(token: str) -> str | None:
     return KISALTMALAR.get(_kucuk_harf(yalin, "tr"))
 
 
+# Roman numerals of two or more letters (II, XVI) are numbers; with a dot, ordinals (II. =
+# ikinci). One letter (I, V, X) is left alone: as a letter or a number it has one syllable,
+# and I. or V. is often an initial (Mustafa V. Koç) (2026-11-29, Efe). Turkish only.
+_ROMA_RAKAMI = re.compile(r"X{0,3}(?:IX|IV|V?I{0,3})")
+_ROMA_DEGER = {"I": 1, "V": 5, "X": 10}
+
+
+def roma_sayi(token: str) -> int | None:
+    """``XVI`` → 16; tek harfliyse ya da Roma rakamı değilse ``None``."""
+    if len(token) < 2 or not _ROMA_RAKAMI.fullmatch(token):
+        return None
+    toplam = 0
+    for i, harf in enumerate(token):
+        deger = _ROMA_DEGER[harf]
+        toplam += -deger if i + 1 < len(token) and _ROMA_DEGER[token[i + 1]] > deger else deger
+    return toplam
+
+
+def _roma_oku(token: str) -> str | None:
+    """``XVI`` → "on altı", ``II.`` → "ikinci"."""
+    nokta = token.endswith(".")
+    sayi = roma_sayi(token[:-1] if nokta else token)
+    if sayi is None:
+        return None
+    return read_ordinal(f"{sayi}.") if nokta else sayi_oku(str(sayi))
+
+
 def okunus(token: str) -> str | None:
-    """Kısaltma, sayı, saat/skor ya da sıra sayısıysa Türkçe okunuşu, değilse ``None``."""
-    for oku in (kisaltma_oku, sayi_oku, read_time, read_ordinal):
+    """Kısaltma, sayı, saat/skor, sıra sayısı ya da Roma rakamıysa Türkçe okunuşu, değilse ``None``."""
+    for oku in (kisaltma_oku, sayi_oku, read_time, read_ordinal, _roma_oku):
         acilim = oku(token)
         if acilim is not None:
             return acilim
