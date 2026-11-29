@@ -68,6 +68,11 @@ def test_entropi_tek_kelimede_sifir():
     assert math.copysign(1, sonuc) == 1      # -0.0 değil (2026-11-29, Efe)
 
 
+def test_yule_k_duz_float():
+    """Öteki anahtarlar gibi numpy değil düz ``float`` (2026-11-29, Efe)."""
+    assert type(yules_k(np.array([3, 2, 1]))) is float
+
+
 # ── Yule-K ────────────────────────────────────────────────────────────
 
 

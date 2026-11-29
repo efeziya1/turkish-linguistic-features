@@ -115,7 +115,7 @@ def yules_k(freqs: np.ndarray) -> float:
     if N == 0:
         return math.nan
     S2 = np.sum(freqs.astype(np.float64) ** 2)   # ← float64 ŞART
-    return round(10000 * (S2 - N) / (N ** 2), 2)
+    return round(float(10000 * (S2 - N) / (N ** 2)), 2)     # numpy değil düz float
 
 
 def simpsons_d(freqs: np.ndarray) -> float:
