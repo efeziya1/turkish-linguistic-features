@@ -152,6 +152,7 @@ More examples:
 |---|---|---:|
 | `ve/veya`, `4+4+4` (joined by a symbol) | ve veya · dört artı dört artı dört | 3 · 7 |
 | `1/2` (fraction) | bir bölü iki | 5 |
+| `2013/2014` (year range) | iki bin on üç iki bin on dört | 10 |
 | `12/05/2020`, `13.3.2008` (date) | on iki sıfır beş iki bin yirmi · on üç üç iki bin sekiz | 11 · 8 |
 | `4x4` (`x` between numbers) | dört çarpı dört | 4 |
 | `F1`, `A2'den` (letters + number) | fe bir · a iki den | 2 · 4 |

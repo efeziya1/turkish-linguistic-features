@@ -322,6 +322,10 @@ _KENAR_ISARET = ".,;:!?…\"'“”‘’«»()[]{}–—-/*_"
 # three numbers it is a date and is not read (12/05/2020), nor between words (ve/veya)
 # (2026-11-26, Efe).
 _KESIR = re.compile(r"(\d+)/(\d+)")
+# A year, a slash and a year or its last two digits is a year range, not a fraction (2013/2014,
+# 2010/11): the slash is not read (2026-11-29, Efe). The first number must look like a year
+# (1000-2099), so a law number (5281/14) stays a fraction. English uses the same rule.
+_YIL_ARALIGI = re.compile(r"(1\d{3}|20\d{2})/(\d{2}|\d{4})")
 # A date with dots is read like one with slashes: the dots are not read and each part is a
 # number (13.3.2008 = on üç üç iki bin sekiz). The middle part has at most two digits, so a
 # thousands group (12.500.000) never matches (2026-11-27, Efe).
@@ -336,10 +340,11 @@ def _tr_yazim_hecesi(birim: str) -> int | None:
 
     Order: apostrophe look-alikes and quotes as apostrophes, brackets dropped, one elided
     letter (``n'olmuş``), ``x``/``*`` between numbers (``4x4``), letters + number (``F1``),
-    dotted initials before a word, a date with dots (``13.3.2008``), a fraction of two numbers
-    (``1/2`` = bir bölü iki), split at gluing punctuation, dashes and ``_``, then split at
-    ``/`` (not read: ``ve/veya`` = ve + veya) and at listed symbols (read: ``4+4+4`` = dört artı
-    dört artı dört). Every part must be readable, otherwise the unit stays unread.
+    dotted initials before a word, a date with dots (``13.3.2008``), a year range
+    (``2013/2014``), a fraction of two numbers (``1/2`` = bir bölü iki), split at gluing
+    punctuation, dashes and ``_``, then split at ``/`` (not read: ``ve/veya`` = ve + veya) and
+    at listed symbols (read: ``4+4+4`` = dört artı dört artı dört). Every part must be readable,
+    otherwise the unit stays unread.
     """
     if _ADRES.search(birim):
         return None
@@ -383,6 +388,10 @@ def _tr_yazim_hecesi(birim: str) -> int | None:
         if None in heceler:
             return None
         return sum(h for h in heceler if h is not None) + (_unlu_sayisi(ek) if ek else 0)
+    yil_araligi = _YIL_ARALIGI.fullmatch(birim)
+    if yil_araligi is not None:
+        heceler = [birim_hecesi(x, "tr") for x in yil_araligi.groups()]
+        return None if None in heceler else sum(h for h in heceler if h is not None)
     kesir = _KESIR.fullmatch(birim)
     if kesir is not None:
         pay, payda = (birim_hecesi(x, "tr") for x in kesir.groups())
@@ -406,8 +415,6 @@ def _tr_yazim_hecesi(birim: str) -> int | None:
 
 
 # English written forms (2026-11-29, Efe): the Turkish rules above, English readings.
-# A year with a slash is a year range (2008/09, 2011/2012): numbers one after another.
-_EN_YIL_ARALIGI = re.compile(r"(\d{4})/(\d{2}|\d{4})")
 # Three numbers with slashes are a date (3/13/2008), read one after another.
 _EN_TARIH = re.compile(r"(\d{1,2})/(\d{1,2})/(\d{2}|\d{4})")
 # Two numbers with a slash are a fraction, read "over" (1/6, 45/224, 1/0.88). 9/11 and 24/7 come
@@ -430,10 +437,11 @@ _EN_TUTAR = re.compile(r"([£$€])(\d+(?:\.\d+)?)(" + "|".join(EN_AMOUNTS) + ")
 def _en_yazim_hecesi(birim: str) -> int | None:
     """Syllables of an English unit after the written-form rules above; ``None`` if none apply.
 
-    Order: year range, date, fraction (``over``), time or score, ``x`` between numbers (``by``),
-    letters + number, number + unit (``100m`` = one hundred meters), then split at gluing
-    punctuation and at ``/`` (not read: ``and/or`` = and + or) and at listed symbols (read:
-    ``4+4`` = four plus four). Every part must be readable, otherwise the unit stays unread.
+    Order: year range (``_YIL_ARALIGI``, as in Turkish), date, fraction (``over``), time or
+    score, ``x`` between numbers (``by``), letters + number, number + unit (``100m`` = one
+    hundred meters), then split at gluing punctuation and at ``/`` (not read: ``and/or`` = and +
+    or) and at listed symbols (read: ``4+4`` = four plus four). Every part must be readable,
+    otherwise the unit stays unread.
     """
     if _ADRES.search(birim):
         return None
@@ -442,7 +450,7 @@ def _en_yazim_hecesi(birim: str) -> int | None:
         heceler = [birim_hecesi(x, "en") for x in parcalar]
         return None if None in heceler else sum(h for h in heceler if h is not None) + ek
 
-    for kural, okunan in ((_EN_YIL_ARALIGI, ""), (_EN_TARIH, ""), (_EN_KESIR, "over"),
+    for kural, okunan in ((_YIL_ARALIGI, ""), (_EN_TARIH, ""), (_EN_KESIR, "over"),
                           (_EN_SAAT, ""), (_EN_CARPI, "by"), (_EN_HARF_RAKAM, "")):
         m = kural.fullmatch(birim)
         if m is not None:

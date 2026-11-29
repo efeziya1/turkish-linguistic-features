@@ -457,6 +457,7 @@ def test_rounding_bos_girdi_nan():
     ("tv", 2), ("Hz", 2), ("Cgt", 3),   # ünlüsüz kısaltma her yazımda harf harf
     ("G.Saray", 3),              # noktalı baş harf + sözcük: ge + saray (doğrusu 5, kabul)
     ("F.Bahçe'nin", 4), ("T.S.K.'leri", 5),
+    ("2013/2014", 10), ("2010/11", 6), ("5281/14", 12),    # yıl aralığı; kanun numarası kesir
 ])
 def test_yazimdan_okunabilen_bicimler(birim, hece):
     assert birim_hecesi(birim, "tr") == hece
