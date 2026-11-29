@@ -59,6 +59,9 @@ ayrı ölçülmüştür — [aşağıda](#tumce-esikleri-dile-gore-uygulanr).
 kaç farklı ek görüldüğünü sayar ve bunun ortalamasını verir; üç `verb_suffix_*` alanı bu
 seçimin boyunu, sayısını ve rastgeleliğin tohumunu belirler.
 
+Pencere ve örneklem boyları ile `max_parse_depth` pozitif olmalı, kısa tümce eşiği de uzun
+eşikten büyük olmamalı; olmazsa `analyze` `ValueError` verir.
+
 ## Tümce eşikleri dile göre uygulanır
 
 Tablodaki iki alanın varsayılanı tek bir sayı değil, dile göre değişir. Nedeni şu: Türkçe

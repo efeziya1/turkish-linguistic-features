@@ -227,11 +227,15 @@ def akana_verb_suffix_diversity(morpheme_lists: list[list[Morpheme]], pos_data: 
     görünen farklı ek türleri sayılır, sonuç örneklemlerin ortalamasıdır. Yalnız örneklem
     içi çeşitlilik ölçülür (MC10a'ya yakın; MC10'un örneklemler arası bileşeni yok).
     Tohum ``params.verb_suffix_random_seed``; aynı metin hep aynı sonucu verir. Fiil
-    sayısı örneklem boyundan azsa NaN.
+    sayısı örneklem boyundan azsa NaN. Örneklem boyu ya da sayısı pozitif değilse ``ValueError``
+    (2026-11-29, Efe).
     """
-    fiiller = _fiiller(_kelime_morfemleri(morpheme_lists, pos_data))
     boy, n = params.verb_suffix_window, params.verb_suffix_num_samples
-    if boy <= 0 or n <= 0 or len(fiiller) < boy:
+    if boy <= 0 or n <= 0:
+        raise ValueError(f"verb_suffix_window and verb_suffix_num_samples must be positive: "
+                         f"{boy}, {n}")
+    fiiller = _fiiller(_kelime_morfemleri(morpheme_lists, pos_data))
+    if len(fiiller) < boy:
         return {"akana_verb_suffix_diversity": math.nan}
     rng = random.Random(params.verb_suffix_random_seed)
     turler = [len({e[0] for m in rng.sample(fiiller, boy) for e in _gorunen_ekler(m)})

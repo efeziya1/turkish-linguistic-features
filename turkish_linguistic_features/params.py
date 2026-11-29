@@ -95,8 +95,16 @@ def resolve_sent_thresholds(params: FeatureParams, lang: str) -> tuple[int, int]
     -------
     tuple[int, int]
         Kısa ve uzun cümle eşiği, ikisi de ``int``.
+
+    Raises
+    ------
+    ValueError
+        Kısa eşik uzun eşikten büyükse (2026-11-29, Efe): bir tümce iki tarafa birden girerdi.
     """
     kisa_kalibre, uzun_kalibre = SENT_THRESHOLDS_BY_LANG.get(lang, _KALIBRESIZ_ESIKLER)
     kisa = kisa_kalibre if params.short_sent_threshold is None else params.short_sent_threshold
     uzun = uzun_kalibre if params.long_sent_threshold is None else params.long_sent_threshold
+    if kisa > uzun:
+        raise ValueError(f"short_sent_threshold ({kisa}) must not exceed "
+                         f"long_sent_threshold ({uzun}) for lang={lang!r}")
     return kisa, uzun

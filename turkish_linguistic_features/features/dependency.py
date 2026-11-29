@@ -58,7 +58,12 @@ def _ortalama(degerler: list[float]) -> float:
 
 def dependency_features(dep_data: Sequence[Sequence[DepToken]],
                         params: FeatureParams = DEFAULT_PARAMS) -> dict[str, float]:
-    """``syntactic`` grubunun 16 anahtarı; girdi cümle başına token dizisi."""
+    """``syntactic`` grubunun 16 anahtarı; girdi cümle başına token dizisi.
+
+    ``params.max_parse_depth`` 1'den küçükse ``ValueError`` (2026-11-29, Efe).
+    """
+    if params.max_parse_depth < 1:
+        raise ValueError(f"max_parse_depth must be at least 1: {params.max_parse_depth}")
     mdd: list[float] = []
     mhd: list[float] = []
     sonlar: Counter[str] = Counter()

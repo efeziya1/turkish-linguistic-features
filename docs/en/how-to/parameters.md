@@ -58,6 +58,9 @@ measured separately for each language — [below](#the-sentence-thresholds-resol
 different suffixes appear among them, and gives the mean over many such picks; the three
 `verb_suffix_*` fields set the size of a pick, the number of picks and the random seed.
 
+Window and sample sizes and `max_parse_depth` must be positive, and the short sentence
+threshold must not exceed the long one; otherwise `analyze` raises `ValueError`.
+
 ## The sentence thresholds resolve per language
 
 These two fields have no single default; it depends on the language. The reason:
