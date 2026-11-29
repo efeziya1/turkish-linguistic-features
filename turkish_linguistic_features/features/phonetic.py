@@ -626,10 +626,15 @@ def sentence_syllable_stats(cumleler: list[list[str]], lang: str = "tr") -> dict
     ``cumleler`` cümle başına kelime birimleridir (``units.words.cumle_birimleri``).
     Cümlenin hecesi, hecelenebilen birimlerinin toplamıdır. Hiç hecelenebilen
     birimi olmayan cümle ölçülemez, hesaba girmez. Cümle yoksa NaN.
+
+    Heceler bütün metinden alınıp cümlelere bölünür: sayıdan sonraki birim (``10 m``) öteki
+    hece anahtarları ve ``text_units`` ile aynı okunur, cümle sınırında da (2026-11-29, Efe).
     """
-    heceler = []
+    hepsi = birim_heceleri_sirayla([b for cumle in cumleler for b in cumle], lang)
+    heceler, i = [], 0
     for cumle in cumleler:
-        sayilar = birim_heceleri(cumle, lang)
+        sayilar = [h for h in hepsi[i:i + len(cumle)] if h is not None]
+        i += len(cumle)
         if sayilar:
             heceler.append(sum(sayilar))
     return {"sent_syllable_mean": _ortalama(heceler)}

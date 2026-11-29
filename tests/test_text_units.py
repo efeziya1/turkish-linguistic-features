@@ -27,6 +27,17 @@ def _sozlesme(b: dict, oz: dict) -> None:
     assert [s for t in b["sentences"] for s in t] == b["words"]
     adlar = b["pos"].count("NOUN") / len(b["words"])
     assert oz["pos_noun_ratio"] == pytest.approx(adlar, abs=1e-5)
+    # Öteki seslem anahtarları da aynı seslemlerden (2026-11-29, Efe).
+    assert oz["syllable_mean"] == pytest.approx(sum(heceler) / len(heceler), abs=1e-4)
+    assert oz["syllable_1_ratio"] == pytest.approx(heceler.count(1) / len(heceler), abs=1e-4)
+    tumce_heceleri, i = [], 0
+    for tumce in b["sentences"]:
+        okunan = [h for h in b["syllables"][i:i + len(tumce)] if not math.isnan(h)]
+        i += len(tumce)
+        if okunan:
+            tumce_heceleri.append(sum(okunan))
+    assert oz["sent_syllable_mean"] == pytest.approx(
+        sum(tumce_heceleri) / len(tumce_heceleri), abs=1e-4)
 
 
 def test_public_api_de():
@@ -92,6 +103,39 @@ def test_ingilizce_ozniteliklerle_ayni_birimler():
     b = tlf.text_units(metin, lang="en")
     _sozlesme(b, tlf.analyze(metin, lang="en"))
     assert b["lemmas"][b["words"].index("walked")] == "walk"
+
+
+@tr_model
+def test_turkce_okunus_kurallari_ozniteliklerle_ayni():
+    """Birim, tek harf, Roma rakamı, yıl aralığı, liste işareti: seslemler özniteliklerle aynı
+    (2026-11-29, Efe)."""
+    metin = ("Cisim 10 m yol aldı ve hızı 5 m/s oldu. Fıkranın (b) bendi ile x değişkeni "
+             "değişti. XVI. yüzyılda III'teki kural 2013/2014 döneminde yüzde 26. Genç "
+             "nüfus arttı. Şunlar: a. Bir. b. İki. 220 V ve 06 J 0749 plakası. Toplam 10! "
+             "m harfi.")
+    b = tlf.text_units(metin, lang="tr")
+    oz = tlf.analyze(metin, lang="tr")
+    _sozlesme(b, oz)
+    heceler = [h for h in b["syllables"] if not math.isnan(h)]
+    atesman = (198.825 - 40.175 * sum(heceler) / len(heceler)
+               - 2.610 * len(b["words"]) / len(b["sentences"]))
+    assert oz["atesman"] == pytest.approx(atesman, abs=1e-3)      # formül de aynı birimlerden
+    hece = dict(zip(b["words"], b["syllables"], strict=False))
+    assert hece["m/s"] == 7.0 and hece["XVI."] == 4.0 and hece["2013/2014"] == 10.0
+    assert hece["b"] == 1.0 and hece["J"] == 1.0
+    assert b["syllables"][b["words"].index("10") + 1] == 2.0      # 10 m: metre
+
+
+@en_model
+@pytest.mark.cmudict            # İngilizce seslem sayımı (``syllables``)
+def test_ingilizce_okunus_kurallari_ozniteliklerle_ayni():
+    """Possessive, ordinal, fraction, units, letter-name abbreviations (2026-11-29, Efe)."""
+    metin = ("Galileo's 3rd test ran 10 m in 2 s at 5 m/s. The NHS paid £500m in 2008/09. "
+             "About 1/2 of them came. Why? ii. Compare them.")
+    b = tlf.text_units(metin, lang="en")
+    _sozlesme(b, tlf.analyze(metin, lang="en"))
+    hece = dict(zip(b["words"], b["syllables"], strict=False))
+    assert hece["Galileo's"] == 4.0 and hece["NHS"] == 3.0 and hece["£500m"] == 6.0
 
 
 @tr_model
