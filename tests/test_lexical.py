@@ -63,7 +63,9 @@ def test_entropi_esit_dagilimda_ln_n():
 
 
 def test_entropi_tek_kelimede_sifir():
-    assert shannon_entropy(np.array([10])) == 0.0
+    sonuc = shannon_entropy(np.array([10]))
+    assert sonuc == 0.0
+    assert math.copysign(1, sonuc) == 1      # -0.0 değil (2026-11-29, Efe)
 
 
 # ── Yule-K ────────────────────────────────────────────────────────────

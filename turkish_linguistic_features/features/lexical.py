@@ -106,7 +106,7 @@ def shannon_entropy(freqs: np.ndarray) -> float:
     if N == 0:
         return math.nan
     p = freqs.astype(np.float64) / N
-    return round(float(-np.sum(p * np.log(p))), 6)
+    return round(float(-np.sum(p * np.log(p))), 6) + 0.0      # + 0.0: -0.0 → 0.0
 
 
 def yules_k(freqs: np.ndarray) -> float:

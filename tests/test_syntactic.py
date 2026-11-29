@@ -217,7 +217,8 @@ def test_soru_son_isaret_bolunse_de(cumle, soru):
 def test_sent_len_entropy_elle():
     iki_uzunluk = [["a"] * 2, ["a"] * 2, ["a"] * 4, ["a"] * 4]
     assert sent_len_entropy(iki_uzunluk)["sent_len_entropy"] == round(math.log(2), 5)
-    assert sent_len_entropy([["a"] * 3] * 3)["sent_len_entropy"] == 0.0
+    sifir = sent_len_entropy([["a"] * 3] * 3)["sent_len_entropy"]
+    assert sifir == 0.0 and math.copysign(1, sifir) == 1     # -0.0 değil (2026-11-29, Efe)
     assert _nan(sent_len_entropy([["a"] * 3])["sent_len_entropy"])   # tek cümle
 
 

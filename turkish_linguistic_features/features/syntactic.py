@@ -49,7 +49,7 @@ def _entropy_nats(sayimlar: Counter) -> float:
     toplam = sum(sayimlar.values())
     if toplam == 0:
         return math.nan
-    return -sum((c / toplam) * math.log(c / toplam) for c in sayimlar.values())
+    return -sum((c / toplam) * math.log(c / toplam) for c in sayimlar.values()) + 0.0
 
 
 def _noktalama_mi(token: str) -> bool:
