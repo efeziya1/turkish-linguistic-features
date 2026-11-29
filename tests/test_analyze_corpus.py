@@ -126,6 +126,19 @@ def test_varsayilan_kisa_dosyayi_atmaz(tmp_path):
     assert len(analyze_corpus(tmp_path, lang="tr")) == 1
 
 
+@pytest.mark.parametrize("ayar", [{"lang": "de"}, {"groups": ["boyle_bir_grup_yok"]}])
+def test_yanlis_dil_ve_grup_korpus_okunmadan(tmp_path, monkeypatch, ayar):
+    """Yanlış dil ya da grup korpus okunmadan hata verir; boş korpusta da (2026-11-29, Efe)."""
+    import turkish_linguistic_features._corpus as korpus_modulu
+
+    def okunmamali(*_, **__):
+        raise AssertionError("korpus okunmamalıydı")
+
+    monkeypatch.setattr(korpus_modulu, "_load_corpus", okunmamali)
+    with pytest.raises(ValueError, match="Unsupported language|Unknown group"):
+        analyze_corpus(tmp_path, **ayar)
+
+
 def test_hata_parcanin_kaynagini_soyluyor(tmp_path, monkeypatch):
     """Korpus ilk hatada durur ama hangi parçada durduğunu söyler; tip ValueError kalır."""
     import turkish_linguistic_features._corpus as korpus_modulu

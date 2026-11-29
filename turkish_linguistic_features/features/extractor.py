@@ -190,6 +190,13 @@ def _metin_birimleri(raw_text: str, surface_tokens: list[str], lemma_tokens: lis
     }
 
 
+def _gruplari_denetle(groups: list[str] | None) -> None:
+    """Bilinmeyen grup adı için ``ValueError``; ``None`` hepsi demektir."""
+    bilinmeyen = [g for g in groups or [] if g not in GROUP_LABELS]
+    if bilinmeyen:
+        raise ValueError(f"Unknown group(s): {bilinmeyen}. Available: {list(GROUP_LABELS)}")
+
+
 def _extract_features(
     raw_text: str,
     surface_tokens: list[str],
@@ -236,15 +243,8 @@ def _extract_features(
     # düşmesin (2026-09-24, Efe).
     kisa_esik, uzun_esik = resolve_sent_thresholds(params, lang)
 
-    if groups is None:
-        secili: frozenset[str] | None = None
-    else:
-        bilinmeyen = [g for g in groups if g not in GROUP_LABELS]
-        if bilinmeyen:
-            raise ValueError(
-                f"Unknown group(s): {bilinmeyen}. Available: {list(GROUP_LABELS)}"
-            )
-        secili = frozenset(groups)
+    _gruplari_denetle(groups)
+    secili = None if groups is None else frozenset(groups)
 
     def istiyor(grup: str) -> bool:
         return secili is None or grup in secili

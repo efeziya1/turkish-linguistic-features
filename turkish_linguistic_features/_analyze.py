@@ -12,7 +12,12 @@ from typing import TYPE_CHECKING, Any
 
 from ._warnings import MissingDependencyWarning, ParagraphStructureWarning
 from .alphabet import _ALFABE
-from .features.extractor import _extract_features, _metin_birimleri, _ngram_cumleleri
+from .features.extractor import (
+    _extract_features,
+    _gruplari_denetle,
+    _metin_birimleri,
+    _ngram_cumleleri,
+)
 from .features.phonetic import _cmudict_denetle
 
 if TYPE_CHECKING:
@@ -52,11 +57,16 @@ def _get_preprocessor(lang: str, model: str | None) -> Preprocessor:
 _HECE_GRUPLARI = frozenset({"phonological", "readability"})
 
 
-def _dil_verisini_denetle(lang: str, groups: list[str] | None) -> None:
-    """İngilizce hece verisi eksikse spaCy yüklenmeden hata ver (hızlı başarısız).
+def _girdileri_denetle(lang: str, groups: list[str] | None) -> None:
+    """Dil, grup adları ve İngilizce hece verisi; model yüklenmeden, metin ya da korpus
+    okunmadan denetlenir (2026-11-29, Efe).
 
-    Türkçe hece sayımı dış veri kullanmaz; ``lang="tr"`` hiç etkilenmez.
+    Desteklenmeyen dil ya da bilinmeyen grup ``ValueError``; İngilizce hece verisi eksikse
+    ``ModelNotFoundError``. Türkçe hece sayımı dış veri kullanmaz.
     """
+    if lang not in _ALFABE:
+        raise ValueError(f"Unsupported language: {lang!r}. Expected one of: {sorted(_ALFABE)}")
+    _gruplari_denetle(groups)
     if lang == "en" and (groups is None or _HECE_GRUPLARI & set(groups)):
         _cmudict_denetle()
 
@@ -117,9 +127,7 @@ def analyze(text: str, lang: str = "tr", model: str | None = None,
     >>> feats["sent_len_mean"]
     3.0
     """
-    if lang not in _ALFABE:
-        raise ValueError(f"Unsupported language: {lang!r}. Expected one of: {sorted(_ALFABE)}")
-    _dil_verisini_denetle(lang, groups)
+    _girdileri_denetle(lang, groups)
 
     islenmis = _get_preprocessor(lang, model).process(text, show_progress=show_progress)
     with warnings.catch_warnings():

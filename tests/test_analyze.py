@@ -92,8 +92,14 @@ def test_gruplar_parametresi_daraltir():
     assert len(analyze(metin, lang="tr", groups=["lexical"])) < len(analyze(metin, lang="tr"))
 
 
-@tr_model
-def test_bilinmeyen_grup_hata():
+def test_bilinmeyen_grup_hata_model_yuklenmeden(monkeypatch):
+    """Bilinmeyen grup metin işlenmeden yakalanır: model yüklenmez (2026-11-29, Efe)."""
+    import turkish_linguistic_features._analyze as analiz_modulu
+
+    def yuklenmemeli(*_):
+        raise AssertionError("model yüklenmemeliydi")
+
+    monkeypatch.setattr(analiz_modulu, "_get_preprocessor", yuklenmemeli)
     with pytest.raises(ValueError, match="lexical"):
         analyze("Deneme.", lang="tr", groups=["boyle_bir_grup_yok"])
 
