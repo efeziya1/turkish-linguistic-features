@@ -35,6 +35,8 @@ The Turkish lemma is now the stem, so lemma-based values change.
   or a colon no longer forms a sentence of its own or joins the sentence before.
 - Invisible characters (soft hyphen, zero-width space) are removed on input; they split words
   and left their syllables uncounted.
+- A year range with a slash (`2013/2014`, `2010/11`) is no longer read as a fraction with
+  "bölü" or "over".
 - An apostrophe between a digit and a letter (`1990'da`) is no longer counted as a quote.
 - English decimals with a comma (`3,14`, `0,500`) are read like `3.14`; `0,500` used to raise an
   error.
