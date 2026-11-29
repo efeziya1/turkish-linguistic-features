@@ -32,6 +32,9 @@ import textstat
 from ..alphabet import _dil_denetle, _kucuk_harf, _latin_harfleri
 from ..exceptions import ModelNotFoundError
 from ..units.spoken_forms import (
+    AREA_UNITS,
+    COMPOUND_UNITS,
+    COMPOUND_WORDS,
     EN_AMOUNTS,
     EN_UNITS,
     EN_UNITS_AFTER_NUMBER,
@@ -477,14 +480,40 @@ def _okunus_hecesi(okunus_: str, lang: str) -> int:
     return sum(hece_say(k, lang) or 0 for k in okunus_.split())
 
 
+_BILESIK_BIRIM = re.compile(r"([A-Za-z]+)([23²³])?(?:/([A-Za-z]+)([23²³])?)?")
+_UST = str.maketrans("²³", "23")
+
+
+def _bilesik_birim_hecesi(birim: str, lang: str) -> int | None:
+    """Compound unit: two units with a slash (``m/s``, ``kg/m3``, ``km/h``) or a length with an
+    exponent (``m2``, ``cm3``); ``None`` otherwise (2026-11-29, Efe)."""
+    m = _BILESIK_BIRIM.fullmatch(birim.translate(_UST))
+    if m is None:
+        return None
+    pay, us1, payda, us2 = m.groups()
+    birimler, sozler = COMPOUND_UNITS[lang], COMPOUND_WORDS[lang]
+    if pay not in birimler or (payda is None and (us1 is None or pay not in AREA_UNITS)):
+        return None
+    if payda is not None and payda not in birimler:
+        return None
+    okunus_ = [birimler[pay], sozler.get(us1 or "", "")]
+    if payda is not None:
+        okunus_ += [sozler["/"], birimler[payda], sozler.get(us2 or "", "")]
+    return _okunus_hecesi(" ".join(k for k in okunus_ if k), lang)
+
+
 def birim_hecesi(birim: str, lang: str) -> int | None:
     """Kelime biriminin (``units.words.kelime_birimleri``) hecesi; hecelenemiyorsa ``None``.
 
-    Sırayla: ``hece_say`` (kelime, sayı, listedeki kısaltma) → kenardaki
+    Sırayla: ``hece_say`` (kelime, sayı, listedeki kısaltma) → bileşik birim (``m/s``,
+    ``m2``) → kenardaki
     listedeki semboller okunur (``%50`` → yüzde elli) → tireli kelime
     parçaların toplamı → noktalı baş harfler harf harf (İngilizcede W üç hece).
     """
     h = hece_say(birim, lang)
+    if h is not None:
+        return h
+    h = _bilesik_birim_hecesi(birim, lang)
     if h is not None:
         return h
     if lang == "en":

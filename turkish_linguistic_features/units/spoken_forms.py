@@ -180,6 +180,28 @@ EN_UNITS_AFTER_NUMBER: dict[str, str] = {
 # After a currency sign m, bn and k are amounts: £500m = five hundred million pounds.
 EN_AMOUNTS: dict[str, str] = {"m": "million", "bn": "billion", "k": "thousand"}
 
+# Compound units (2026-11-29, Efe): a unit with an exponent or two units with a slash, read in
+# both languages (m/s = metre bölü saniye, meters per second; m2 = metrekare, square meters).
+# Case-sensitive: N is newton, h and s are hour and second.
+COMPOUND_UNITS: dict[str, dict[str, str]] = {
+    "tr": {"m": "metre", "cm": "santimetre", "mm": "milimetre", "km": "kilometre",
+           "s": "saniye", "sa": "saat", "h": "saat", "dk": "dakika", "g": "gram",
+           "kg": "kilogram", "N": "newton", "J": "jul", "W": "vat", "Pa": "paskal",
+           "L": "litre", "mL": "mililitre"},
+    "en": {"m": "meters", "cm": "centimeters", "mm": "millimeters", "km": "kilometers",
+           "s": "seconds", "h": "hours", "min": "minutes", "g": "grams", "kg": "kilograms",
+           "N": "newtons", "J": "joules", "W": "watts", "Pa": "pascals", "L": "liters",
+           "mL": "milliliters"},
+}
+# "per", "squared", "cubed" in each language. Squared and cubed in Turkish follow the unit
+# (metrekare), in English they come first (square meters); the syllables are the same.
+COMPOUND_WORDS: dict[str, dict[str, str]] = {
+    "tr": {"/": "bölü", "2": "kare", "3": "küp"},
+    "en": {"/": "per", "2": "squared", "3": "cubed"},
+}
+# Only lengths take an exponent on their own (m2, cm3): h2 and s2 are usually variables.
+AREA_UNITS = frozenset({"m", "cm", "mm", "km"})
+
 _FRONT_VOWELS = frozenset("eiöü")
 _ROUNDED_VOWELS = frozenset("ouöü")
 

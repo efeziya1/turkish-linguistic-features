@@ -481,3 +481,14 @@ def test_dort_harften_uzun_unsuz_sozcuk_sayilmaz(birim):
     yabancı sözcüktür ve sayılmaz (2026-11-26, Efe)."""
     assert birim_hecesi(birim, "tr") is None
     assert birim_hecesi("Mszp", "tr") == 4 and birim_hecesi("TBMMKK", "tr") == 6
+
+
+@pytest.mark.cmudict            # İngilizce hece sayımı
+@pytest.mark.parametrize(("birim", "tr", "en"), [
+    ("m/s", 7, 5), ("m/s2", 9, 6), ("kg/m3", 8, 7), ("km/h", 8, 7), ("J/kg", 6, 5),
+    ("m2", 4, 3), ("m³", 3, 3),
+    ("h2", None, 2),                                     # tek başına h2 değişken, birim değil
+])
+def test_bilesik_birimler_iki_dilde(birim, tr, en):
+    """Bileşik birim: metre bölü saniye, meters per second (2026-11-29, Efe)."""
+    assert (birim_hecesi(birim, "tr"), birim_hecesi(birim, "en")) == (tr, en)
