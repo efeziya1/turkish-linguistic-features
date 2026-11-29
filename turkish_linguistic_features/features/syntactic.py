@@ -379,6 +379,31 @@ def pronoun_ratio(pos_data: list[tuple[str, str]]) -> dict[str, float]:
 NgramOgesi = tuple[str, str] | tuple[str, str, str | tuple[str, ...]]
 
 
+def _obek_denetle(obek: Sequence[str]) -> None:
+    """Öbek sözcük listesi değilse ``TypeError``, boşsa ``ValueError`` (2026-11-29, Efe).
+
+    Liste yerine verilen metin (``"diye"``) harflerine bölünüp sessizce 0 sayılıyordu.
+    """
+    if isinstance(obek, str) or not all(isinstance(o, str) for o in obek):
+        raise TypeError(f"a phrase must be a list of words, e.g. ['diye'], not {obek!r}")
+    if not obek:
+        raise ValueError("phrase is empty")
+
+
+def _obekleri_denetle(obekler: Sequence[Sequence[str]]) -> None:
+    """``custom_ngrams`` öbek listesi değilse ``TypeError``; her öbek ``_obek_denetle``'den geçer.
+
+    ``["diye"]`` (iç liste unutulmuş) ``[["diye"]]`` diye yazılmalı.
+    """
+    if isinstance(obekler, str) or any(isinstance(o, str) for o in obekler):
+        raise TypeError(
+            "custom_ngrams must be a list of phrases, each a list of words, "
+            f"e.g. [['diye']], not {obekler!r}"
+        )
+    for obek in obekler:
+        _obek_denetle(obek)
+
+
 def word_ngram_counts(
     sentences: Sequence[Sequence[NgramOgesi]], ngrams: list[list[str]], lang: str = "tr",
 ) -> dict[str, float]:
@@ -408,8 +433,8 @@ def word_ngram_counts(
 
     ``sentences`` her cümlenin ``(kelime, etiket, gövdeler)`` listesidir (``WordView``);
     gövdeler tek bir lemma da olabilir.
-    Boş öbek → ``ValueError``. ``custom_ngrams`` verilmezse **boş sözlük**
-    döner — bu grup taban şemanın parçası değildir.
+    Boş öbek → ``ValueError``; sözcük listesi olmayan öbek (``"diye"``) → ``TypeError``.
+    ``custom_ngrams`` verilmezse **boş sözlük** döner — bu grup taban şemanın parçası değildir.
     """
     sonuc: dict[str, float] = {}
     for obek in ngrams:
@@ -468,8 +493,7 @@ def _ngram_eslesmeleri(sentences: Sequence[Sequence[NgramOgesi]], obek: list[str
     Cümle ögeleri ``(kelime, etiket)`` ya da ``(kelime, etiket, gövdeler)``; gövdeler bir
     lemma ya da lemma ile türediği gövdeler. Yoksa küçük harfli kelime lemma sayılır.
     """
-    if not obek:
-        raise ValueError("custom_ngrams contains an empty phrase")
+    _obek_denetle(obek)
     aranan = [_obek_ogesi(o, lang) for o in obek]
     n = len(aranan)
     anahtar = "ngram_" + "_".join(yazim for _, _, yazim in aranan) + "_count"

@@ -19,6 +19,7 @@ from .features.extractor import (
     _ngram_cumleleri,
 )
 from .features.phonetic import _cmudict_denetle
+from .features.syntactic import _obekleri_denetle
 
 if TYPE_CHECKING:
     from .params import FeatureParams
@@ -117,7 +118,9 @@ def analyze(text: str, lang: str = "tr", model: str | None = None,
     Raises
     ------
     ValueError
-        Desteklenmeyen dil ya da bilinmeyen öznitelik grubu.
+        Desteklenmeyen dil, bilinmeyen öznitelik grubu ya da boş öbek.
+    TypeError
+        ``custom_ngrams`` sözcük listelerinin listesi değilse (``["diye"]`` değil ``[["diye"]]``).
     ModelNotFoundError
         spaCy modeli kurulu değilse; mesaj kurulum komutunu içerir.
 
@@ -128,6 +131,8 @@ def analyze(text: str, lang: str = "tr", model: str | None = None,
     3.0
     """
     _girdileri_denetle(lang, groups)
+    if custom_ngrams is not None:
+        _obekleri_denetle(custom_ngrams)
 
     islenmis = _get_preprocessor(lang, model).process(text, show_progress=show_progress)
     with warnings.catch_warnings():
@@ -159,6 +164,8 @@ def ngram_matches(text: str, phrase: list[str], lang: str = "tr",
     ------
     ValueError
         Desteklenmeyen dil ya da boş öbek.
+    TypeError
+        ``phrase`` sözcük listesi değilse (``"diye"`` değil ``["diye"]``).
 
     Examples
     --------
@@ -167,12 +174,11 @@ def ngram_matches(text: str, phrase: list[str], lang: str = "tr",
     >>> ngram_matches("Eve gittim. Evden çıktık.", ["EV", "VERB"])  # doctest: +SKIP
     {'eve gittim': 1, 'evden çıktık': 1}
     """
-    from .features.syntactic import word_ngram_matches
+    from .features.syntactic import _obek_denetle, word_ngram_matches
 
     if lang not in _ALFABE:
         raise ValueError(f"Unsupported language: {lang!r}. Expected one of: {sorted(_ALFABE)}")
-    if not phrase:
-        raise ValueError("phrase is empty")
+    _obek_denetle(phrase)
     islenmis = _get_preprocessor(lang, model).process(text)
     return word_ngram_matches(_ngram_cumleleri(**islenmis.to_dict()), phrase, lang)
 

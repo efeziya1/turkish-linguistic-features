@@ -485,6 +485,17 @@ def test_ngram_bos_obek_hata():
         word_ngram_counts([_c("tek")], [[]])
 
 
+def test_ngram_metin_obek_harflerine_bolunmez():
+    """Liste yerine metin verilen öbek ``TypeError`` verir; harflerine bölünüp 0 sayılmaz
+    (2026-11-29, Efe)."""
+    with pytest.raises(TypeError, match=r"\['diye'\]"):
+        word_ngram_counts([_c("diye")], ["diye"])
+    with pytest.raises(TypeError):
+        word_ngram_matches([_c("diye")], "diye")
+    with pytest.raises(TypeError):
+        word_ngram_matches([_c("diye")], [["diye"]])
+
+
 def test_ngram_eslesmeleri_sikliga_gore_sirali():
     """Büyükten küçüğe; eşitlikte metindeki ilk geçiş (2026-10-08, Efe)."""
     cumleler = [_c("kadın/NOUN", "güldü/VERB"), _c("Kadın/NOUN", "geldi/VERB"),

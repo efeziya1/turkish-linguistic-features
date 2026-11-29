@@ -147,6 +147,24 @@ def test_custom_ngrams_grup_listesinde_yazilmasa_da_sayilir():
     assert sonuc["ngram_EV_count"] == 1.0
     assert "sent_count" in sonuc
 
+@pytest.mark.parametrize("cagri", [
+    lambda: analyze("Diye.", custom_ngrams=["diye"]),
+    lambda: analyze("Diye.", custom_ngrams="diye"),
+    lambda: tlf.ngram_matches("Diye.", "diye"),
+    lambda: tlf.ngram_matches("Diye.", [["diye"]]),
+])
+def test_obek_bicimi_model_yuklenmeden_denetlenir(monkeypatch, cagri):
+    """Sözcük listesi olmayan öbek ``TypeError``; metin işlenmeden (2026-11-29, Efe)."""
+    import turkish_linguistic_features._analyze as analiz_modulu
+
+    def yuklenmemeli(*_):
+        raise AssertionError("model yüklenmemeliydi")
+
+    monkeypatch.setattr(analiz_modulu, "_get_preprocessor", yuklenmemeli)
+    with pytest.raises(TypeError):
+        cagri()
+
+
 def test_ngram_matches_bos_obek_ve_dil_hatasi():
     with pytest.raises(ValueError):
         tlf.ngram_matches("metin", [])
