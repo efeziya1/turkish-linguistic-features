@@ -41,7 +41,7 @@ import math
 
 from ..units.sentences import _CUMLE_KOSULLU, _CUMLE_SONU, cumle_sayisi
 from ..units.words import kelime_birimleri
-from .phonetic import birim_hecesi
+from .phonetic import birim_heceleri
 
 # Björnsson: "6 harften uzun" kelime (Anderson 1983 s.491: seven or more letters).
 _UZUN_KELIME_HARF = 7
@@ -62,7 +62,7 @@ def _sayim(surface_tokens: list[str], kume: str, lang: str) -> int:
 
 
 def _heceler(kelimeler: list[str], lang: str) -> list[int]:
-    return [h for h in (birim_hecesi(k, lang) for k in kelimeler) if h is not None]
+    return birim_heceleri(kelimeler, lang)
 
 
 def _harf_sayisi(kelime: str) -> int:

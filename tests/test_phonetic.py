@@ -4,6 +4,7 @@ import pytest
 
 from turkish_linguistic_features.features.phonetic import (
     _syllabify_tr,
+    birim_heceleri_sirayla,
     birim_hecesi,
     hece_say,
     sentence_syllable_stats,
@@ -470,9 +471,10 @@ def test_okunusu_belirsiz_bicim_sayilmaz(birim):
 
 
 @pytest.mark.parametrize("birim", ["s", "b", "m", "x"])
-def test_tek_kucuk_unsuz_harf_sayilmaz(birim):
-    """Tek başına küçük ünsüz harf okunmaz: ``m`` metre de olabilir harf de (2026-11-26, Efe)."""
-    assert birim_hecesi(birim, "tr") is None
+def test_tek_kucuk_unsuz_harf_harf_adiyla(birim):
+    """Tek başına küçük ünsüz harf adıyla okunur, 1 hece (2026-11-29, Efe; önce okunmuyordu).
+    Sayıdan sonraki birim (``10 m``) ``birim_heceleri_sirayla`` ile okunur."""
+    assert birim_hecesi(birim, "tr") == 1
 
 
 @pytest.mark.parametrize("birim", ["rhythm", "ntvmsnbc"])
@@ -487,7 +489,7 @@ def test_dort_harften_uzun_unsuz_sozcuk_sayilmaz(birim):
 @pytest.mark.parametrize(("birim", "tr", "en"), [
     ("m/s", 7, 5), ("m/s2", 9, 6), ("kg/m3", 8, 7), ("km/h", 8, 7), ("J/kg", 6, 5),
     ("m2", 4, 3), ("m³", 3, 3),
-    ("h2", None, 2),                                     # tek başına h2 değişken, birim değil
+    ("h2", 3, 2),                                        # tek başına h2 değişken: ha iki
 ])
 def test_bilesik_birimler_iki_dilde(birim, tr, en):
     """Bileşik birim: metre bölü saniye, meters per second (2026-11-29, Efe)."""
@@ -502,3 +504,16 @@ def test_bilesik_birimler_iki_dilde(birim, tr, en):
 def test_roma_rakami_turkcede_sayi_gibi(birim, hece):
     """İki ve daha çok harfli Roma rakamı sayı, noktalısı sıra sayısı (2026-11-29, Efe)."""
     assert birim_hecesi(birim, "tr") == hece
+
+
+@pytest.mark.cmudict            # İngilizce hece sayımı
+@pytest.mark.parametrize(("birimler", "lang", "heceler"), [
+    (["10", "m", "yol"], "tr", [1, 2, 1]),               # sayıdan sonra birim: metre
+    (["06", "J", "0749"], "tr", [4, 1, 7]),              # büyük harf: harf adı (plaka)
+    (["2", "s"], "en", [1, 2]),                          # seconds
+    (["b", "bendi"], "tr", [1, 2]),                      # tek harf: harf adı
+    (["kütle", "m"], "tr", [2, 1]),                      # sayıdan sonra değil: harf adı
+])
+def test_sayidan_sonra_ayri_birim_ve_tek_harf(birimler, lang, heceler):
+    """Sayıdan sonra ayrı yazılmış birim okunur; tek harf harf adıyla (2026-11-29, Efe)."""
+    assert birim_heceleri_sirayla(birimler, lang) == heceler

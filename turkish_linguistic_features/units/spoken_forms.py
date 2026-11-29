@@ -10,8 +10,9 @@ aktarıyor). Burada sayılar kuralla, kısaltmalar sabit bir listeyle açılır
 (2026-09-16, Efe); hece sayımı açılan metin üzerinden yapılır.
 
 Sıra sayısı (``3.``), saat/skor (``10:30``) ve sayıdan sonraki tek harfli
-birim (``100m``) 2026-10-01'den beri okunur (Efe). Okunuşu metinden
-belirlenemeyenler (tek başına ``m``, ``/``, ``#``) okunmaz; hece sayımından
+birim (``100m``) 2026-10-01'den beri okunur (Efe); sayıdan sonra ayrı yazılmış birim
+(``10 m``) ve tek başına harf (``b``) 2026-11-29'dan beri (Efe). Okunuşu metinden
+belirlenemeyenler (tek başına ``/``, ``#``) okunmaz; hece sayımından
 atlanırlar — sınırlılıklar §9 (``docs/tr/aciklama/sinirliliklar.md``).
 Gerçek kelimeyle aynı yazılan kısaltmalar (tel, sok, av, no) yazıldığı gibi
 okunur, bu yüzden listede yok.
@@ -228,6 +229,17 @@ COMPOUND_WORDS: dict[str, dict[str, str]] = {
 }
 # Only lengths take an exponent on their own (m2, cm3): h2 and s2 are usually variables.
 AREA_UNITS = frozenset({"m", "cm", "mm", "km"})
+
+# A unit written apart, right after a number (10 m, 2 s); on its own a single letter is a letter
+# name (b, x) (2026-11-29, Efe). Single capitals (N, V, A, J, K) are left out: after a number they
+# are as often licence plates (06 J 0749), team names or a sentence-initial "A" (3.1 A die), and a
+# capital on its own is read by its name.
+UNITS_AFTER_NUMBER_SPACED: dict[str, dict[str, str]] = {
+    "tr": {"m": "metre", "s": "saniye", "g": "gram", "l": "litre", "h": "saat",
+           "Pa": "paskal", "Hz": "hertz"},
+    "en": {"m": "meters", "s": "seconds", "g": "grams", "l": "liters", "h": "hours",
+           "Pa": "pascals", "Hz": "hertz"},
+}
 
 _FRONT_VOWELS = frozenset("eiöü")
 _ROUNDED_VOWELS = frozenset("ouöü")

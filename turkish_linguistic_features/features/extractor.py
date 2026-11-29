@@ -80,7 +80,7 @@ from .lexical import (
 )
 from .morphological import akana_morfoloji, spacy_morph_ratios, surface_per_lemma
 from .phonetic import (
-    birim_hecesi,
+    birim_heceleri_sirayla,
     sentence_syllable_stats,
     syllable_count,
     syllable_count_stats,
@@ -180,7 +180,7 @@ def _metin_birimleri(raw_text: str, surface_tokens: list[str], lemma_tokens: lis
                    lemma_tokens, None, None, kural_cumleleri(surface_tokens, lang), lang)
     # Syllables of each word, as the syllable keys count them; NaN where the reading cannot be
     # taken from the text (2026-11-26, Efe).
-    heceler = [birim_hecesi(w, lang) for w in wv.words]
+    heceler = birim_heceleri_sirayla(wv.words, lang)
     return {
         "words": wv.words,
         "lemmas": wv.lemmas,

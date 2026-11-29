@@ -72,6 +72,7 @@ DURUMLAR: dict[str, tuple[tuple, tuple]] = {
     "lexical.zipf_mandelbrot": ((BOS,), (BIR,)),
     "morphological.spacy_morph_ratios": (([], []), ([("ev", "Case=Nom")], POS_EV)),
     "morphological.surface_per_lemma": (([], [], []), (["ev"], POS_EV, ["ev"])),
+    "phonetic.birim_heceleri_sirayla": (([], "tr"), (["ev"], "tr")),
     "phonetic.birim_hecesi": (("", "tr"), ("ev", "tr")),
     "phonetic.birim_heceleri": (([], "tr"), (["ev"], "tr")),
     "phonetic.hece_say": (("",), ("ev",)),

@@ -40,6 +40,7 @@ from ..units.spoken_forms import (
     EN_UNITS_AFTER_NUMBER,
     SEMBOLLER,
     UNITS_AFTER_NUMBER,
+    UNITS_AFTER_NUMBER_SPACED,
     okunus,
     sayi_oku,
     sayi_oku_en,
@@ -235,8 +236,9 @@ def _tr_kok_hecesi(kok: str) -> int | None:
         return n
     # A vowelless abbreviation is read letter by letter: all capitals at any length (TBMM),
     # other spellings at 2-4 letters (tv, Hz, Mszp). Longer vowelless strings are foreign
-    # words (rhythm) and a single lower-case consonant may be a unit (m): both stay unread
-    # (2026-11-26, Efe).
+    # words (rhythm) and stay unread; a single lower-case consonant before an apostrophe stays
+    # unread too, so elisions (n'olur) are read with their word (2026-11-26, Efe). A single
+    # letter on its own is read in ``birim_hecesi`` (2026-11-29, Efe).
     return len(kok) if kok.isupper() or 1 < len(kok) <= 4 else None
 
 
@@ -253,7 +255,7 @@ def hece_say(word: str, lang: str = "tr") -> int | None:
       harfe bitişik sayı (``3kg`` → 4, ``100m`` → 3, ``3G`` → 2) okunuşuyla
       (2026-10-01, Efe). Tek başına ``3.`` sıra sayısı sayılır; cümle sonundaki
       sayıyı ayırmak bağlam ister (``units.words.kelime_birimleri``). Okunuşu çıkarılamayan
-      biçimler (``4x4``, tek başına ``m``) ve noktalama → ``None``.
+      biçimler (``4x4``) ve noktalama → ``None``; tek başına harf ``birim_hecesi``'nde okunur.
     - EN — harflerden oluşan tokenler ``textstat.syllable_count`` ile, 0 verirse
       1 (``shh``). İyelik ``'s`` ayrılır, yalnız sözcük sayılır (``Galileo's`` → 4).
       Sayılar okunuşuyla (``1918`` → nineteen eighteen → 4; Kincaid ve ark. 1975,
@@ -544,12 +546,35 @@ def birim_hecesi(birim: str, lang: str) -> int | None:
     if _BAS_HARFLER.fullmatch(birim):
         harfler = [c for c in birim if c.isalpha()]
         return sum(3 if lang == "en" and c.lower() == "w" else 1 for c in harfler)
+    if len(birim) == 1 and birim.isalpha():
+        return 1          # a letter on its own is read by its name: b = be, x = iks (2026-11-29, Efe)
     return _tr_yazim_hecesi(birim) if lang == "tr" else _en_yazim_hecesi(birim)
+
+
+# A number as a word unit: 10, 9,8, 1.5, -3.
+_SAYI_BIRIMI = re.compile(r"[-−]?\d+(?:[.,]\d+)*")
+
+
+def birim_heceleri_sirayla(birimler: list[str], lang: str) -> list[int | None]:
+    """Her kelime biriminin hecesi, sırasıyla; hecelenemeyen ``None``.
+
+    ``birim_hecesi`` gibi, bir farkla: sayıdan hemen sonra ayrı yazılmış küçük harfli birim
+    okunur (``10 m`` = on metre, ``2 s`` = iki saniye; 2026-11-29, Efe). Tek başına ``m`` ve
+    büyük harfler (``220 V``, plakadaki ``06 J``) harf adıyla okunur.
+    """
+    birim_adlari = UNITS_AFTER_NUMBER_SPACED[lang]
+    out: list[int | None] = []
+    for i, b in enumerate(birimler):
+        if b in birim_adlari and i and _SAYI_BIRIMI.fullmatch(birimler[i - 1]):
+            out.append(_okunus_hecesi(birim_adlari[b], lang))
+        else:
+            out.append(birim_hecesi(b, lang))
+    return out
 
 
 def birim_heceleri(birimler: list[str], lang: str) -> list[int]:
     """Hecelenebilen kelime birimlerinin hece sayıları (hecelenemeyen atlanır)."""
-    return [h for h in (birim_hecesi(b, lang) for b in birimler) if h is not None]
+    return [h for h in birim_heceleri_sirayla(birimler, lang) if h is not None]
 
 
 def _ortalama(degerler: list[int]) -> float:

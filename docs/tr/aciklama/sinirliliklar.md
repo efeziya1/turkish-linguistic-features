@@ -155,9 +155,10 @@ Başka örnekler:
 | `Dersim'38` (kısaltılmış yıl) | dersim otuz sekiz | 6 |
 | `tv` (ünlüsüz kısaltma) | te ve | 2 |
 
-Okunuşu metinden belirlenemeyen biçimler tahmin edilmez, seslem sayımından **atlanır**: tek
-başına küçük ünsüz harf, e-posta ve web adresleri. Köşe yazılarında sözcüklerin %0,03'ü böyle
-atlanır.
+Tek başına harf adıyla okunur (`b` → be); sayıdan sonra ayrı yazılmış küçük harfli birim
+okunur (`10 m` → on metre, `2 s` → iki saniye). Okunuşu metinden belirlenemeyen biçimler
+tahmin edilmez, seslem sayımından **atlanır**: e-posta ve web adresleri gibi. Köşe yazılarında
+sözcüklerin %0,04'ü böyle atlanır.
 
 ### Sesbilimsel ölçüler harfle hesaplanır
 

@@ -9,9 +9,8 @@ import math
 import pytest
 import spacy
 
-from turkish_linguistic_features.features.phonetic import hece_say
+from turkish_linguistic_features.features.phonetic import birim_hecesi, hece_say
 from turkish_linguistic_features.features.readability import (
-    birim_hecesi,
     english_readability_formulas,
     general_readability_formulas,
     turkish_readability_formulas,
