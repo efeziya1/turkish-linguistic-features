@@ -2225,6 +2225,8 @@ ayrı ölçülmüştür — <a href="#tumce-esikleri-dile-gore-uygulanr">aşağ�
 <p><code>akana_verb_suffix_diversity</code>, metnin eylemlerinden rastgele 10'ar eylem seçip her seçimde
 kaç farklı ek görüldüğünü sayar ve bunun ortalamasını verir; üç <code>verb_suffix_*</code> alanı bu
 seçimin boyunu, sayısını ve rastgeleliğin tohumunu belirler.</p>
+<p>Pencere ve örneklem boyları ile <code>max_parse_depth</code> pozitif olmalı, kısa tümce eşiği de uzun
+eşikten büyük olmamalı; olmazsa <code>analyze</code> <code>ValueError</code> verir.</p>
 <h2 id="tumce-esikleri-dile-gore-uygulanr">Tümce eşikleri dile göre uygulanır<a class="headerlink" href="#tumce-esikleri-dile-gore-uygulanr" title="Permanent link">&para;</a></h2>
 <p>Tablodaki iki alanın varsayılanı tek bir sayı değil, dile göre değişir. Nedeni şu: Türkçe
 tümceler İngilizce tümcelerden kısadır, aynı eşik iki dile uymaz. Türkçenin 17 sözcüklük uzun tümce

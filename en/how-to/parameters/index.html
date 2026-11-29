@@ -2224,6 +2224,8 @@ measured separately for each language — <a href="#the-sentence-thresholds-reso
 <p><code>akana_verb_suffix_diversity</code> picks 10 verbs at random from the text, counts how many
 different suffixes appear among them, and gives the mean over many such picks; the three
 <code>verb_suffix_*</code> fields set the size of a pick, the number of picks and the random seed.</p>
+<p>Window and sample sizes and <code>max_parse_depth</code> must be positive, and the short sentence
+threshold must not exceed the long one; otherwise <code>analyze</code> raises <code>ValueError</code>.</p>
 <h2 id="the-sentence-thresholds-resolve-per-language">The sentence thresholds resolve per language<a class="headerlink" href="#the-sentence-thresholds-resolve-per-language" title="Permanent link">&para;</a></h2>
 <p>These two fields have no single default; it depends on the language. The reason:
 Turkish sentences are shorter than English ones, so one threshold cannot serve both. The Turkish long-sentence threshold of 17 words counts 54% of
