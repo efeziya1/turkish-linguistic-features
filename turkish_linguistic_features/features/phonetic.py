@@ -482,17 +482,20 @@ def _okunus_hecesi(okunus_: str, lang: str) -> int:
     return sum(hece_say(k, lang) or 0 for k in okunus_.split())
 
 
-_BILESIK_BIRIM = re.compile(r"([A-Za-z]+)([23²³])?(?:/([A-Za-z]+)([23²³])?)?")
+_BILESIK_BIRIM = re.compile(r"([A-Za-z]+)([23²³])?(?:/([A-Za-z]+)([23²³])?)?(['’][^\W\d_]+)?")
 _UST = str.maketrans("²³", "23")
 
 
 def _bilesik_birim_hecesi(birim: str, lang: str) -> int | None:
     """Compound unit: two units with a slash (``m/s``, ``kg/m3``, ``km/h``) or a length with an
-    exponent (``m2``, ``cm3``); ``None`` otherwise (2026-11-29, Efe)."""
+    exponent (``m2``, ``cm3``); ``None`` otherwise (2026-11-29, Efe). In Turkish a suffix after
+    an apostrophe is read too (``m/s’dir`` = metre bölü saniyedir, ``m2'lik``)."""
     m = _BILESIK_BIRIM.fullmatch(birim.translate(_UST))
     if m is None:
         return None
-    pay, us1, payda, us2 = m.groups()
+    pay, us1, payda, us2, ek = m.groups()
+    if ek and lang != "tr":
+        return None
     birimler, sozler = COMPOUND_UNITS[lang], COMPOUND_WORDS[lang]
     if pay not in birimler or (payda is None and (us1 is None or pay not in AREA_UNITS)):
         return None
@@ -501,7 +504,7 @@ def _bilesik_birim_hecesi(birim: str, lang: str) -> int | None:
     okunus_ = [birimler[pay], sozler.get(us1 or "", "")]
     if payda is not None:
         okunus_ += [sozler["/"], birimler[payda], sozler.get(us2 or "", "")]
-    return _okunus_hecesi(" ".join(k for k in okunus_ if k), lang)
+    return _okunus_hecesi(" ".join(k for k in okunus_ if k), lang) + (_unlu_sayisi(ek) if ek else 0)
 
 
 def birim_hecesi(birim: str, lang: str) -> int | None:

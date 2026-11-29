@@ -490,6 +490,7 @@ def test_dort_harften_uzun_unsuz_sozcuk_sayilmaz(birim):
     ("m/s", 7, 5), ("m/s2", 9, 6), ("kg/m3", 8, 7), ("km/h", 8, 7), ("J/kg", 6, 5),
     ("m2", 4, 3), ("m³", 3, 3),
     ("h2", 3, 2),                                        # tek başına h2 değişken: ha iki
+    ("m/s’dir", 8, 2), ("m2'lik", 5, None),              # Türkçede ek de okunur
 ])
 def test_bilesik_birimler_iki_dilde(birim, tr, en):
     """Bileşik birim: metre bölü saniye, meters per second (2026-11-29, Efe)."""

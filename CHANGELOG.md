@@ -23,8 +23,9 @@ The Turkish lemma is now the stem, so lemma-based values change.
   `100m`), money amounts (`£500m`), and capital abbreviations without vowels letter by letter
   (`NHS` = 3).
 - **More units and numbers are read in both languages:** compound units (`m/s` = metre bölü
-  saniye, meters per second; `m2` = metrekare), and a lowercase unit written apart after a
-  number (`10 m`, `2 s`). A single letter on its own is read by its name (`b` = be).
+  saniye, meters per second; `m2` = metrekare; in Turkish also with a suffix, `m/s’dir`), and a
+  lowercase unit written apart after a number (`10 m`, `2 s`). A single letter on its own is
+  read by its name (`b` = be).
 - **Turkish Roman numerals** of two or more letters are read as numbers (`III’te` = üçte), and
   with a dot as ordinals (`XVI. yüzyıl` = on altıncı).
 
