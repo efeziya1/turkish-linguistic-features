@@ -54,6 +54,17 @@ The Turkish lemma is now the stem, so lemma-based values change.
 - Install commands for optional packages use double quotes (`pip install "wordfreq>=3.0"`)
   in the README, the getting-started pages and the `MissingDependencyWarning` hint. With
   single quotes the command failed in Windows `cmd.exe`, which reads `>` as a redirect.
+- `analyze` and `analyze_corpus` check the language and group names before loading the model
+  or reading the corpus.
+- `analyze_corpus` raises `ValueError` for a file that is not `.csv`/`.tsv`; a single `.txt`
+  used to return an empty list.
+- A phrase that is not a list of words (`custom_ngrams=["diye"]`) raises `TypeError`; it used to
+  be split into letters and counted 0.
+- Non-positive `verb_suffix_window`, `verb_suffix_num_samples` or `max_parse_depth`, and a short
+  sentence threshold above the long one, raise `ValueError`.
+- `entropy` and `sent_len_entropy` no longer return `-0.0`; `yule_k` is a plain `float`.
+- In a text without words, `sent_len_char_mean` and `question_sent_ratio` are NaN, like
+  `sent_count`.
 
 ## [0.4.0] - 2026-11-25
 
