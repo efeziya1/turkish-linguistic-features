@@ -232,11 +232,18 @@ def _load_corpus(path: str | Path, segment_size: int | None = None,
     ``analyze_corpus("korpus/")[:200]``.
 
     Yalnız ``.txt`` okunur. ``.epub``/``.pdf`` kapsam dışı (2026-08-25);
-    kullanıcı metni kendisi çıkarır.
+    kullanıcı metni kendisi çıkarır. Yol bir dosyaysa ``.csv`` ya da ``.tsv`` olmalı, değilse
+    ``ValueError``: tek metin ``analyze()`` ile ölçülür.
     """
     kok = Path(path)
     if not kok.exists():
         raise FileNotFoundError(f"Path not found: {kok}")
+    # Tek bir .txt dosyası CSV sanılıp sessizce boş liste veriyordu (2026-11-29, Efe).
+    if kok.is_file() and kok.suffix.lower() not in (".csv", ".tsv"):
+        raise ValueError(
+            f"{kok.name}: a corpus path must be a folder or a .csv/.tsv file. "
+            "For a single text, read it and call analyze()."
+        )
 
     ham = _csv_kayitlari(kok) if kok.is_file() else _klasor_kayitlari(kok)
 

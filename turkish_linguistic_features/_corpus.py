@@ -92,6 +92,7 @@ def analyze_corpus(path: str | Path, lang: str = "tr",
         komutunu içerir. Korpus okunmadan önce denetlenir.
     ValueError
         Desteklenmeyen dil ya da bilinmeyen öznitelik grubu; korpus okunmadan önce denetlenir.
+        ``path`` klasör ya da ``.csv``/``.tsv`` olmayan bir dosyaysa (tek metin için ``analyze``).
         Bir parça analiz edilemezse ilk hatada durur; mesaj parçanın
         ``label``, ``source`` ve ``segment_id`` değerini söyler, asıl hata
         ``__cause__``'da.

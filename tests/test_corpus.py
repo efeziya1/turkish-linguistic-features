@@ -116,6 +116,15 @@ def test_gizli_klasor_ve_dosya_atlanir(tmp_path):
     assert [(k["label"], k["source"]) for k in kayitlar] == [("Roman", "kitap")]
 
 
+@pytest.mark.parametrize("metin", ["Tek satır.", "Birinci satır.\nİkinci satır.\n"])
+def test_tek_txt_dosyasi_hata(tmp_path, metin):
+    """Tek .txt dosyası CSV sanılıp sessizce boş liste vermez (2026-11-29, Efe)."""
+    yol = tmp_path / "A_metin.txt"
+    yol.write_text(metin, encoding="utf-8")
+    with pytest.raises(ValueError, match="analyze"):
+        _load_corpus(yol)
+
+
 def test_csv_duzeni(tmp_path):
     yol = tmp_path / "korpus.csv"
     yol.write_text("label,text\nRoman," + _metin(250) + "\n", encoding="utf-8")
