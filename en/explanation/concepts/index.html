@@ -2533,7 +2533,7 @@ contains at least one letter or digit</strong>; otherwise it is not counted.</p>
 </tr>
 <tr>
 <td><code>came.Then</code></td>
-<td>When the space after a sentence end is left out, these are two words: <code>came</code>, <code>Then</code>. Only a word ending in lower case followed by a capitalised word is split; <code>Node.js</code>, <code>bbc.co.uk</code>, <code>Ph.D.</code>, <code>G.Saray</code>, <code>Prof.Dr.</code> stay whole</td>
+<td>When the sentence rule ends a sentence inside a unit, the word ends there too: <code>came</code> and <code>Then</code> are words of two sentences. Glued forms the rule does not end a sentence in (<code>you?Never</code>, <code>Node.js</code>) stay one word; misspellings are not corrected</td>
 </tr>
 <tr>
 <td>The ordinal rule is Turkish only because Turkish writes ordinals as a digit followed by a dot;</td>
