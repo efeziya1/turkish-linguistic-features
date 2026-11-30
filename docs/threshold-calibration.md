@@ -25,8 +25,8 @@ leave out keeps the value above ([details](en/how-to/parameters.md)).
 | Source | KEMİK (YTÜ) column corpora | KEMİK `30Columnists` |
 | Columnists | 137 | 30 |
 | Articles | 4,321 | 1,485 |
-| Words measured | 2,108,445 | 1,078,604 |
-| **Sentences measured** | **198,390** | **52,743** |
+| Words measured | 2,108,462 | 1,078,604 |
+| **Sentences measured** | **198,395** | **52,743** |
 
 The Turkish columnists were counted after merging case, Turkish letters and spacing in the
 corpora's author folder names; the same author can be spelled differently across corpora
@@ -44,7 +44,7 @@ requires a threshold, and deriving the threshold from it would be circular.
 
 ### Raw percentile table
 
-| Percentile | TR (n = 198,390) | EN (n = 52,743) |
+| Percentile | TR (n = 198,395) | EN (n = 52,743) |
 |---|---|---|
 | 5th | 2.0 | 5.0 |
 | 10th | 3.0 | 7.0 |

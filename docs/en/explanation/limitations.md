@@ -15,7 +15,7 @@ and the default word:
 
 | Language | Columnists | Sentences |
 |---|---:|---:|
-| Turkish | 137 | 198,390 |
+| Turkish | 137 | 198,395 |
 | English | 30 | 52,743 |
 
 A column is a **single genre**. Sentence length also varies with genre, so the thresholds

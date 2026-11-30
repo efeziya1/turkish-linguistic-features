@@ -1146,7 +1146,7 @@ BIBLIOGRAPHY: dict[str, str] = {
         "This library's own measurement, not a published source. short_sent_threshold "
         'and long_sent_threshold were derived from the 15th and 85th percentiles of '
         'the sentence-length distribution of newspaper columns under the default sentence '
-        'and word rules: TR 137 columnists / 4,321 articles / 198,390 sentences, EN 30 columnists / '
+        'and word rules: TR 137 columnists / 4,321 articles / 198,395 sentences, EN 30 columnists / '
         '1,485 articles / 52,743 sentences. Method and raw percentile '
         'table: docs/threshold-calibration.md.',
     'Ateşman (1997)':
