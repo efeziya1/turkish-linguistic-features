@@ -159,3 +159,22 @@ def test_bitisik_sozcuk_her_yerde_iki_sozcuk():
     _sozlesme(b, oz)
     assert b["sentences"] == [["Ali", "eve", "geldi"], ["Sonra", "uyudu"]]
     assert oz["sent_len_mean"] == oz["word_count"] / oz["sent_count"]
+
+
+@tr_model
+def test_sozcuk_ve_tumce_ayni_sinirdan():
+    """Bitişik tümce sonu, tümce sonrası tek tırnak ve satır başı liste numarası: text_units ile
+    tümce öznitelikleri aynı sözcükleri aynı tümcelerde sayar (2026-11-30, Efe; köşe yazısı
+    derleminden örnekler)."""
+    metin = ("Hakem etkilenir diye düşünürdüm.O zamanlar seyirci farklıydı. Şaşıp "
+             "kalıyorum.'En' lafı çok iddialıdır. Golleri yedi.\n2- Del Bosque geldi.")
+    b = tlf.text_units(metin, lang="tr")
+    oz = tlf.analyze(metin, lang="tr")
+    _sozlesme(b, oz)
+    uz = [len(t) for t in b["sentences"]]
+    assert oz["sent_len_mean"] == pytest.approx(sum(uz) / len(uz), abs=1e-4)
+    ort = sum(uz) / len(uz)
+    assert oz["sent_len_std"] == pytest.approx((sum((x - ort) ** 2 for x in uz) / len(uz)) ** 0.5,
+                                               abs=1e-4)
+    assert b["sentences"][1][0] == "O" and b["sentences"][3][0] == "En"
+    assert b["sentences"][-1][0] == "2"

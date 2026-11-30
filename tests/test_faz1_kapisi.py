@@ -100,6 +100,7 @@ DURUMLAR: dict[str, tuple[tuple, tuple]] = {
     "readability.english_readability_formulas": (("", []), ("Home.", ["Home", "."])),
     "readability.general_readability_formulas": (("", [], "tr"), ("Ev.", ["Ev", "."], "tr")),
     "words.kelime_birimleri": (("", "tr"), ("ev", "tr")),
+    "words.tumce_kesimleri": (("", []), ("Ev.", [["Ev", "."]])),
     "sentences.kural_cumleleri": (([], "tr"), (["Ev", "."], "tr")),
     "readability.turkish_readability_formulas": (("", []), ("Ev.", ["Ev", "."])),
     "words.word_units": (("", "tr"), ("ev", "tr")),

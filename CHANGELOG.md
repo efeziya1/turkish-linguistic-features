@@ -120,11 +120,13 @@ lemma-based values change.
   sentence of its own.
 - Invisible characters (soft hyphen, zero-width space) are removed on input; they split words
   and left their syllables uncounted.
-- Two words glued by a sentence end with the space left out (`geldi.Sonra`) are two words.
-  `word_count`, the sentence lengths and `text_units` used to count them differently. Only a
-  word ending in lower case followed by a capitalised word is split: `Node.js`, `bbc.co.uk`,
-  `Ph.D.` and `Prof.Dr.` stay whole. In the Turkish columns 212 units are split, in the English
-  ones 17.
+- **Words and sentences come from the same boundaries.** Where the sentence rule ends a
+  sentence inside a whitespace unit (`geldi.Sonra`, the space left out), the word ends there
+  too, so `word_count`, the sentence lengths, the readability formulas and `text_units` count
+  the same words in the same sentences. A word goes to the sentence of its first token with a
+  letter or digit (a list number `2-` or a quote before a word no longer pulls it into the
+  sentence before). Glued forms the rule does not end a sentence in (`musun?Sakın`,
+  `Node.js`) stay one word.
 - A year range with a slash (`2013/2014`, `2010/11`) is no longer read as a fraction with
   "bölü" or "over".
 - An apostrophe between a digit and a letter (`1990'da`) is no longer counted as a quote.

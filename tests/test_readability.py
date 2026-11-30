@@ -15,8 +15,8 @@ from turkish_linguistic_features.features.readability import (
     general_readability_formulas,
     turkish_readability_formulas,
 )
-from turkish_linguistic_features.units.sentences import cumle_sayisi
-from turkish_linguistic_features.units.words import kelime_birimleri
+from turkish_linguistic_features.units.sentences import cumle_sayisi, kural_cumleleri
+from turkish_linguistic_features.units.words import kelime_birimleri, tumce_kesimleri
 
 _NLP = {lang: spacy.blank(lang) for lang in ("tr", "en")}
 
@@ -147,16 +147,13 @@ def test_noktali_birim_bolunmez(metin):
     assert kelime_birimleri(metin, "tr")[0] == [metin.rstrip(".")]
 
 
-@pytest.mark.parametrize(("metin", "beklenen"), [
-    ("geldi.Sonra uyudu", ["geldi", "Sonra", "uyudu"]),
-    ("gibi...Bu", ["gibi", "Bu"]),
-    ("yoktu.?Kemerleri", ["yoktu", "Kemerleri"]),
-    ('kırılır."Bu', ["kırılır", "Bu"]),
-    ("Hatırlıyorum.Yine", ["Hatırlıyorum", "Yine"]),
-])
-def test_tumce_sonuyla_bitisik_sozcuk_ayrilir(metin, beklenen):
-    """Boşluğu unutulmuş tümce sonu: küçük harf, işaret, büyük + küçük harf (2026-11-30, Efe)."""
-    assert kelime_birimleri(metin, "tr")[0] == beklenen
+def test_tumce_kesiminde_sozcuk_bolunur():
+    """Tümce kuralının sözcük içine düşen sınırında sözcük bölünür (2026-11-30, Efe)."""
+    metin = "Ali geldi.Sonra uyudu."
+    kesimler = tumce_kesimleri(metin, kural_cumleleri(_tok(metin, "tr"), "tr"))
+    assert kesimler == [metin.index(".Sonra")]          # nokta sonraki parçanın kenarı
+    assert kelime_birimleri(metin, "tr", kesimler)[0] == ["Ali", "geldi", "Sonra", "uyudu"]
+    assert kelime_birimleri(metin, "tr")[0] == ["Ali", "geldi.Sonra", "uyudu"]
 
 
 def test_english_number_with_dot_is_not_an_ordinal():

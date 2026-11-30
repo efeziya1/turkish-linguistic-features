@@ -20,11 +20,12 @@ text in order mean the inputs are not aligned: preprocessing error → ``ValueEr
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from dataclasses import dataclass
 from typing import Any
 
 from ..alphabet import _kucuk_harf
-from ..units.words import word_units
+from ..units.words import tumce_kesimleri, word_units
 from ..vocab import NON_WORD_POS
 
 __all__ = ["WordView", "word_token_indices", "word_view"]
@@ -38,12 +39,22 @@ def _is_double_quote(token: str) -> bool:
 
 
 def word_token_indices(raw_text: str, surface_tokens: list[str],
-                       pos_data: list[tuple[str, str]], lang: str) -> list[int | None]:
+                       pos_data: list[tuple[str, str]], lang: str,
+                       kesimler: Sequence[int] = ()) -> list[int | None]:
     """For each default word, the index of its tag-bearing token in ``surface_tokens``.
 
     ``None`` when every token inside the word is punctuation or a symbol (rare: a
     word made of digits the model tagged ``SYM``, for instance).
     """
+    return [etiketli for etiketli, _ in _sozcuk_tokenlari(raw_text, surface_tokens, pos_data,
+                                                           lang, kesimler)]
+
+
+def _sozcuk_tokenlari(raw_text: str, surface_tokens: list[str],
+                      pos_data: list[tuple[str, str]], lang: str,
+                      kesimler: Sequence[int]) -> list[tuple[int | None, int | None]]:
+    """Each default word's tag-bearing token (``word_token_indices``) and its first token
+    with a letter or digit (``None`` if it has none)."""
     if len(surface_tokens) != len(pos_data):
         raise ValueError(
             f"surface_tokens ({len(surface_tokens)}) is not aligned with pos_data "
@@ -58,21 +69,23 @@ def word_token_indices(raw_text: str, surface_tokens: list[str],
         starts.append(at)
         cursor = at + len(tok)
 
-    out: list[int | None] = []
+    out: list[tuple[int | None, int | None]] = []
     t = 0
-    for _, is_word, chunk_start, chunk_end in word_units(raw_text, lang):
+    for _, is_word, chunk_start, chunk_end in word_units(raw_text, lang, kesimler):
         while t < len(starts) and starts[t] < chunk_start:
             t += 1
         if not is_word:
             continue
-        found = None
+        found = harfli = None
         k = t
         while k < len(starts) and starts[k] < chunk_end:
             if (found is None and pos_data[k][1] not in NON_WORD_POS
                     and not _is_double_quote(surface_tokens[k])):
                 found = k
+            if harfli is None and any(c.isalnum() for c in surface_tokens[k]):
+                harfli = k
             k += 1
-        out.append(found)
+        out.append((found, harfli))
     return out
 
 
@@ -100,7 +113,9 @@ def word_view(raw_text: str, words: list[str], surface_tokens: list[str],
     tag-bearing token. A word without such a token gets ``X``, its lowercased form as
     lemma and an unanalysed morpheme entry.
     """
-    idx = word_token_indices(raw_text, surface_tokens, pos_data, lang)
+    tokenlar = _sozcuk_tokenlari(raw_text, surface_tokens, pos_data, lang,
+                                 tumce_kesimleri(raw_text, sentences))
+    idx = [etiketli for etiketli, _ in tokenlar]
     if len(idx) != len(words):
         raise ValueError(f"default words ({len(words)}) do not match word units ({len(idx)})")
 
@@ -129,7 +144,13 @@ def word_view(raw_text: str, words: list[str], surface_tokens: list[str],
     morphemes: list[Any] = []
     groups: dict[int, list[str]] = {}
     last_sent = 0
-    for w, i in zip(words, idx, strict=True):
+    for w, (i, harfli) in zip(words, tokenlar, strict=True):
+        # The word's sentence is that of its first token with a letter or digit, so a quote the
+        # model tagged as a word ('En after a full stop) or a list number tagged PUNCT (2-)
+        # does not pull it into the sentence before; the tag still comes from ``i``
+        # (2026-11-30, Efe).
+        if harfli is not None and harfli < len(sent_of):
+            last_sent = sent_of[harfli]
         if i is None:
             pos.append((w, "X"))
             lemmas.append(_kucuk_harf(w, lang))
@@ -142,7 +163,7 @@ def word_view(raw_text: str, words: list[str], surface_tokens: list[str],
                 morph.append((w, morph_tags[i][1]))
             if morpheme_lists:
                 morphemes.append(morpheme_lists[i])
-            if i < len(sent_of):
+            if harfli is None and i < len(sent_of):
                 last_sent = sent_of[i]
         groups.setdefault(last_sent, []).append(w)
 

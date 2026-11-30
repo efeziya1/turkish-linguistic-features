@@ -106,7 +106,7 @@ içeriyorsa sözcüktür** (İng. *word*); içermiyorsa sayılmaz.
 | `1999 yılında` | `1999`, `yılında`: sayı da sözcüktür |
 | `Bu — bir deneme ...` | `Bu`, `bir`, `deneme`: tek başına duran `—` ve `...` sözcük değil |
 | `3. kat` · `Sonuç 3.` | Yalnız Türkçede: ardından sözcük ya da virgül gelen `3.` tek sözcüktür (sıra sayısı); tümce sonunda `3` olur |
-| `geldi.Sonra` | Tümce sonundan sonra boşluk unutulmuşsa iki sözcüktür: `geldi`, `Sonra`. Yalnız küçük harfle biten sözcükten sonra büyük harfle başlayan sözcük gelirse bölünür; `Node.js`, `bbc.co.uk`, `Ph.D.`, `G.Saray`, `Prof.Dr.` bölünmez |
+| `geldi.Sonra` | Tümce kuralı bir tümceyi sözcüğün içinde bitiriyorsa sözcük de orada biter: `geldi`, `Sonra` iki tümcenin sözcükleridir. Kuralın tümce bitirmediği bitişik yazımlar (`musun?Sakın`, `Node.js`) tek sözcük kalır; yazım hatası düzeltilmez |
 Sıra sayısı kuralı Türkçeye özgüdür, çünkü Türkçede sıra sayısı rakamdan sonra nokta konarak
 yazılır; İngilizcede `3rd` yazıldığı için bu kurala gerek yoktur.
 

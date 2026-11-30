@@ -108,7 +108,7 @@ contains at least one letter or digit**; otherwise it is not counted.
 | `in 1999` | `in`, `1999`: a number is a word |
 | `This — is a test ...` | `This`, `is`, `a`, `test`: `—` and `...` on their own are not words |
 | `3. kat` · `Sonuç 3.` | Turkish only: `3.` is one word (an ordinal) when a word or a comma follows it; at the end of a sentence it is `3` |
-| `came.Then` | When the space after a sentence end is left out, these are two words: `came`, `Then`. Only a word ending in lower case followed by a capitalised word is split; `Node.js`, `bbc.co.uk`, `Ph.D.`, `G.Saray`, `Prof.Dr.` stay whole |
+| `came.Then` | When the sentence rule ends a sentence inside a unit, the word ends there too: `came` and `Then` are words of two sentences. Glued forms the rule does not end a sentence in (`you?Never`, `Node.js`) stay one word; misspellings are not corrected |
 The ordinal rule is Turkish only because Turkish writes ordinals as a digit followed by a dot;
 English writes `3rd`, so it needs no such rule.
 

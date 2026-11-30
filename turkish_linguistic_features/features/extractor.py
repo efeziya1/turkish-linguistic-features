@@ -29,7 +29,7 @@ from ..alphabet import _kucuk_harf
 from ..params import DEFAULT_PARAMS, FeatureParams, resolve_sent_thresholds
 from ..units.sentences import kural_cumleleri
 from ..units.stems import govde_fiil_mi, govde_gecmisi
-from ..units.words import cumle_birimleri, cumle_metinleri, kelime_birimleri
+from ..units.words import cumle_birimleri, cumle_metinleri, kelime_birimleri, tumce_kesimleri
 from .dependency import dependency_features
 from .frequency_structure import (
     adjusted_modulus,
@@ -166,7 +166,7 @@ def _ngram_cumleleri(raw_text: str, surface_tokens: list[str], lemma_tokens: lis
                      **_: Any) -> list[list[tuple[str, str, tuple[str, ...]]]]:
     """``ngram_matches`` için: ``_extract_features``'la aynı kelime ve cümleler, etiketli."""
     cumleler = kural_cumleleri(surface_tokens, lang)
-    kelimeler = kelime_birimleri(raw_text, lang)[0]
+    kelimeler = kelime_birimleri(raw_text, lang, tumce_kesimleri(raw_text, cumleler))[0]
     wv = word_view(raw_text, kelimeler, surface_tokens, pos_data, lemma_tokens,
                    None, morpheme_lists, cumleler, lang)
     return _etiketli_cumleler(wv)
@@ -176,8 +176,10 @@ def _metin_birimleri(raw_text: str, surface_tokens: list[str], lemma_tokens: lis
                      pos_data: list[tuple[str, str]], lang: str = "tr",
                      **_: Any) -> dict[str, list[Any]]:
     """``text_units`` için: ``_extract_features``'ın saydığı sözcükler ve tümceler."""
-    wv = word_view(raw_text, kelime_birimleri(raw_text, lang)[0], surface_tokens, pos_data,
-                   lemma_tokens, None, None, kural_cumleleri(surface_tokens, lang), lang)
+    cumleler = kural_cumleleri(surface_tokens, lang)
+    kelimeler = kelime_birimleri(raw_text, lang, tumce_kesimleri(raw_text, cumleler))[0]
+    wv = word_view(raw_text, kelimeler, surface_tokens, pos_data,
+                   lemma_tokens, None, None, cumleler, lang)
     # Syllables of each word, as the syllable keys count them; NaN where the reading cannot be
     # taken from the text (2026-11-26, Efe).
     heceler = birim_heceleri_sirayla(wv.words, lang)
@@ -259,7 +261,9 @@ def _extract_features(
     # Varsayılan kelime tanımı (2026-10-06, Efe): boşlukla ayrılan birim, kenar noktalaması
     # atılır, harf ya da rakam içeren birim kelimedir (`kelime_birimleri`; okunabilirlik
     # formülleriyle aynı, TOMA uzman sayımıyla 57/57 metinde birebir).
-    kelimeler = kelime_birimleri(raw_text, lang)[0]
+    # Tümce kuralının sözcük içine düşen sınırında sözcük de bölünür (2026-11-30, Efe).
+    kesimler = tumce_kesimleri(raw_text, cumleler)
+    kelimeler = kelime_birimleri(raw_text, lang, kesimler)[0]
     cumle_kelimeleri = cumle_birimleri(raw_text, cumleler, lang)
     # Tek kelime tanımı (2026-10-07, Efe): etiket isteyen öznitelikler de varsayılan kelimeyi
     # sayar; etiket kelimenin içindeki ilk kelime tokenından gelir (`word_alignment`).
@@ -356,7 +360,7 @@ def _extract_features(
 
     # ── paragraph (3) ─────────────────────────────────────────────────
     if istiyor("paragraph"):
-        feats.update(paragraph_stats(raw_text, cumle_kelimeleri, lang))
+        feats.update(paragraph_stats(raw_text, cumle_kelimeleri, lang, kesimler))
 
     # ── pos (17) — sözcük türü etiketinin metin genelindeki dağılımı (2026-10-26, Efe) ──
     if istiyor("pos"):

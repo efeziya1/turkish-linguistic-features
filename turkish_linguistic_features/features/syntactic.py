@@ -34,6 +34,8 @@ from ..units.words import kelime_birimleri
 from ..vocab import LEXICAL_POS, NON_WORD_POS, POS_TAGS, UPOS_TAGS
 
 _PARA_SPLIT = re.compile(r"\n[ \t]*\n")   # boş satır = paragraf sınırı
+# Aynısı ham metinde, ``\r\n`` ile: paragrafın metindeki yeri korunur.
+_PARA_SPLIT_HAM = re.compile(r"\r?\n[ \t]*\r?\n")
 
 # Tek paragraf çıkan metinde uyarı eşiği, kelime (2026-09-24, Efe). Kısa
 # metnin gerçekten tek paragraf olması normaldir; uyarı orada gürültü olur.
@@ -290,7 +292,7 @@ def sent_len_entropy(cumleler: list[list[str]]) -> dict[str, float]:
 
 
 def paragraph_stats(raw_text: str, cumleler: list[list[str]],
-                    lang: str = "tr") -> dict[str, float]:
+                    lang: str = "tr", kesimler: Sequence[int] = ()) -> dict[str, float]:
     """Paragraf sayısı, paragraf uzunluğu ve paragraf başına cümle.
 
     Üç kural: paragraf = boş satır (tek satır sonu saymaz); paragraf başına
@@ -316,12 +318,19 @@ def paragraph_stats(raw_text: str, cumleler: list[list[str]],
     olmaması yaygın: PDF/EPUB dökümlerinde satır sonları silinmiş oluyor ve
     ``para_len_mean`` sessizce bütün metnin kelime sayısına eşitleniyor.
     """
-    paras = [p for p in _PARA_SPLIT.split(raw_text.replace("\r\n", "\n")) if p.strip()]
+    # Paragraflar ham metindeki yerleriyle: ``kesimler`` (tümce kuralının sözcük içine düşen
+    # sınırları, ``units.words.tumce_kesimleri``) o paragrafın sözcüklerini böler.
+    sinirlar = [0, *(k for m in _PARA_SPLIT_HAM.finditer(raw_text) for k in m.span()),
+                len(raw_text)]
+    paras = [(a, raw_text[a:b]) for a, b in zip(sinirlar[::2], sinirlar[1::2], strict=False)
+             if raw_text[a:b].strip()]
     if not paras:
         return {"para_count": math.nan, "para_len_mean": math.nan,
                 "sents_per_para_mean": math.nan}
     # K11 istisnası: yerel sayım — paragrafı token akışına hizalamak ikinci geçiş ister
-    kelime = np.array([len(kelime_birimleri(p, lang)[0]) for p in paras], dtype=np.float64)
+    kelime = np.array([len(kelime_birimleri(p, lang, [k - a for k in kesimler
+                                                      if a < k < a + len(p)])[0])
+                       for a, p in paras], dtype=np.float64)
     cumle_sayisi = len(_cumle_kelimeleri(cumleler))
     if len(paras) == 1 and kelime[0] > _PARA_UYARI_KELIME:
         from .._warnings import uyar_paragraf_yok

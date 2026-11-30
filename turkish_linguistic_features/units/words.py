@@ -12,48 +12,19 @@ alır. Saf hesap; paket içinden yalnız L0'ı ve ``units``i görür.
 from __future__ import annotations
 
 import re
+from collections.abc import Sequence
 
 from ..alphabet import _dil_denetle, _kucuk_harf
 from .spoken_forms import SEMBOLLER, roma_sayi
 
-__all__ = ["cumle_birimleri", "cumle_metinleri", "kelime_birimleri", "word_units"]
+__all__ = ["cumle_birimleri", "cumle_metinleri", "kelime_birimleri", "tumce_kesimleri",
+           "word_units"]
 
 # Kelime biriminin kenarından atılan noktalama.
 _KENAR = ".,;:!?…\"'“”‘’«»()[]{}–—-/*"
 
-# Two words glued by a sentence end with the space left out (geldi.Sonra, gibi...Bu,
-# yoktu.?Kemerleri) are two words (2026-11-30, Efe). Narrow on purpose: two lower-case letters
-# before the mark, a capital and a lower-case letter after it. Node.js, site.io, bbc.co.uk
-# (lower case after the dot), Ph.D. and G.Saray stay whole. A short capitalised left side is a
-# title (Prof.Dr., Mrs.Smith) and stays whole too, as such abbreviations never end a sentence.
-# A broader splitter (2026-11-27) broke those forms and was dropped (2026-11-28).
-_BITISIK = re.compile(r"(?<=[^\W\d_]{2})[.?!…]+[\"”’')]*(?=[^\W\d_]{2})")
-_ADRES = re.compile(r"@|://|www\.", re.IGNORECASE)
-_UNVAN_EN_UZUN = 4
-
-
-def _bitisikleri_ayir(ham: str, bas: int) -> list[tuple[str, int, int]]:
-    """Split a whitespace chunk where a sentence end is glued to the next word:
-    ``(piece, start, end)``. A piece ends after its punctuation, so the model's tokens for that
-    punctuation stay with the word before it."""
-    if _ADRES.search(ham):
-        return [(ham, bas, bas + len(ham))]
-    parcalar: list[tuple[str, int, int]] = []
-    onceki = 0
-    for m in _BITISIK.finditer(ham):
-        sol = ham[onceki:m.start()].lstrip(_KENAR)
-        sag = ham[m.end():m.end() + 2]
-        if not (sol[-2:].islower() and sag[0].isupper() and sag[1].islower()):
-            continue
-        if sol[:1].isupper() and len(sol) <= _UNVAN_EN_UZUN:
-            continue
-        parcalar.append((ham[onceki:m.end()], bas + onceki, bas + m.end()))
-        onceki = m.end()
-    parcalar.append((ham[onceki:], bas + onceki, bas + len(ham)))
-    return parcalar
-
-
-def kelime_birimleri(raw_text: str, lang: str) -> tuple[list[str], list[str]]:
+def kelime_birimleri(raw_text: str, lang: str,
+                     kesimler: Sequence[int] = ()) -> tuple[list[str], list[str]]:
     """Boşlukla ayrılan birimler → (kelimeler, tek başına listedeki semboller).
 
     Kenar noktalaması atılır (``okudu.`` → ``okudu``). Harf ya da rakam içeren
@@ -63,26 +34,36 @@ def kelime_birimleri(raw_text: str, lang: str) -> tuple[list[str], list[str]]:
     Turkish ordinals keep their dot (``3. kat`` → ``3.``) when a word or a
     comma follows; a sentence-final ``3.`` stays the cardinal ``3``
     (2026-10-01, Efe).
+
+    ``kesimler``: tümce kuralının bir birimin içine düşen sınırları (``tumce_kesimleri``);
+    birim orada bölünür (``geldi.Sonra`` → ``geldi``, ``Sonra``).
     """
     kelimeler: list[str] = []
     tek_semboller: list[str] = []
-    for birim, kelime_mi, _, _ in word_units(raw_text, lang):
+    for birim, kelime_mi, _, _ in word_units(raw_text, lang, kesimler):
         (kelimeler if kelime_mi else tek_semboller).append(birim)
     return kelimeler, tek_semboller
 
 
-def word_units(raw_text: str, lang: str) -> list[tuple[str, bool, int, int]]:
+def word_units(raw_text: str, lang: str,
+               kesimler: Sequence[int] = ()) -> list[tuple[str, bool, int, int]]:
     """Whitespace units with their place in ``raw_text``: ``(unit, is_word, start, end)``.
 
     ``start``/``end`` delimit the whole whitespace chunk (edge punctuation included),
     so model tokens can be matched to the word they fall in. ``is_word`` False is a
     stand-alone listed symbol; chunks that are neither are left out. Same rules as
     ``kelime_birimleri``, which is built on this.
+
+    A sentence end that the sentence rule puts inside a chunk (``kesimler``, from
+    ``tumce_kesimleri``) splits the chunk there: where the rule ends a sentence, the word
+    ends too (2026-11-30, Efe). ``düşünürdüm.O zamanlar`` is two sentences, so ``O`` is a
+    word of the second one. Glued forms the rule does not end a sentence in
+    (``musun?Sakın``, ``Node.js``) stay one word: misspellings are not corrected.
     """
     _dil_denetle(lang)
     semboller = SEMBOLLER[lang]
-    parcalar = [p for m in re.finditer(r"\S+", raw_text)
-                for p in _bitisikleri_ayir(m.group(), m.start())]
+    parcalar = [(p, b, b + len(p)) for m in re.finditer(r"\S+", raw_text)
+                for p, b in _kesimden_bol(m.group(), m.start(), kesimler)]
     out: list[tuple[str, bool, int, int]] = []
     for i, (ham, bas, son) in enumerate(parcalar):
         birim = ham.strip(_KENAR)
@@ -127,6 +108,31 @@ def _ordinal_dot(ham: str, birim: str, onceki: str, sonrakiler: list[str]) -> bo
         return True
     return (sonra == "." and bool(sonrakiler) and any(c.isalnum() for c in sonrakiler[0])
             and not _sayi_tumce_sonu(birim, onceki, sonrakiler[0]))
+
+
+def _kesimden_bol(ham: str, bas: int, kesimler: Sequence[int]) -> list[tuple[str, int]]:
+    """Bir boşluk biriminin tümce kesimlerinden bölünmüş parçaları: ``(parça, başlangıç)``."""
+    son = bas + len(ham)
+    icindekiler = [k for k in kesimler if bas < k < son]
+    if not icindekiler:
+        return [(ham, bas)]
+    sinirlar = [bas, *icindekiler, son]
+    return [(ham[a - bas:b - bas], a) for a, b in zip(sinirlar, sinirlar[1:], strict=False)]
+
+
+def tumce_kesimleri(raw_text: str, cumleler: list[list[str]]) -> list[int]:
+    """Tümce kuralının bir sözcüğün içine düşen sınırları (ham metindeki konum).
+
+    ``cumleler`` ``kural_cumleleri``'nin çıktısıdır. Sınır boşluğa denk geliyorsa listede
+    yoktur; yalnız ``geldi.Sonra`` gibi boşluksuz geçişler döner (2026-11-30, Efe).
+    """
+    kesimler, konum = [], 0
+    for metin in cumle_metinleri(raw_text, cumleler)[:-1]:
+        konum += len(metin)
+        if 0 < konum < len(raw_text) and not raw_text[konum - 1].isspace() \
+                and not raw_text[konum].isspace():
+            kesimler.append(konum)
+    return kesimler
 
 
 def cumle_birimleri(raw_text: str, cumleler: list[list[str]], lang: str) -> list[list[str]]:
