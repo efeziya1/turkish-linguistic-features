@@ -162,9 +162,10 @@ ve tümce bitirmez (`3. kat`). Dört basamaklı sayı (`Yıl 1999. Bitti.`) ya d
 bitirir. Bunların dışında `Toplam 3. Sonra geldi.` tek tümcedir: Yazıda
 `3. Sonra` ile `2. Dünya Savaşı` aynı biçimdedir ve kural ikisini ayırt edemez.
 
-Tümce sonundan ya da `:` işaretinden sonra gelen liste işareti tümce bitirmez: İngilizcede
-`2.`, iki dilde de küçük harf (`a.`, `ç.`) ve küçük Roma rakamı (`ii.`). `Neden? b. Böyle.`
-iki tümcedir. Büyük harf liste işareti sayılmaz (`J. Smith`, `World War II.`).
+Tümce sonundan ya da `:` işaretinden sonra gelen liste numarası tümce bitirmez: İngilizcede
+`Why? 2. So.` iki tümcedir (Türkçe `2.`'yi zaten tek birim tutar). Harf ve Roma rakamı liste
+işareti sayılmaz: köşe yazılarında hiç liste olarak geçmediler, tek harfli sözcük de tümce
+sonunu yitirirdi (`Cevap tek: o. Başka yok.` iki tümcedir).
 
 İki tür öznitelik bu kuralı kullanmaz:
 

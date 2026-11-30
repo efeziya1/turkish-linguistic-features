@@ -94,27 +94,20 @@ def _yeni_cumle_basliyor(ilk: str | None) -> bool:
     return ilk[0].isupper()
 
 
-# Lowercase Roman numerals used as list markers (i. … xii.).
-_ROMA = frozenset({"i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x", "xi", "xii"})
-
-
-def _liste_isareti(token: str) -> bool:
-    """A list marker before its dot: a number (``2``), one lowercase letter (``b``, ``ç``) or a
-    lowercase Roman numeral (``ii``). Capitals are left out: ``J. Smith``, ``World War II.``"""
-    return token.isdigit() or (len(token) == 1 and token.islower()) or token in _ROMA
-
-
 def _liste_numarasi(surface_tokens: list[str], i: int, isaretler: str) -> bool:
-    """The dot at ``i`` follows a list marker: ``scars. 2. Obama``, ``including: 1. Go``,
-    ``Why? ii. Compare``, ``yanıtlayın: a. Bu``.
+    """The dot at ``i`` follows a list number: ``scars. 2. Obama``, ``including: 1. Go``.
 
-    spaCy splits English ``2.`` and ``ii.``, and Turkish ``a.``, into the marker and ``.``; without
-    this the marker would be a sentence of its own or join the sentence before. A marker right
-    after a sentence end or ``:`` opens the next sentence, as Turkish ``2.`` does. In 1,500
-    English columns all 17 numbers in this place were list numbers (2026-11-29, Efe); letters
-    and Roman numerals follow the same rule in both languages (2026-11-29, Efe).
+    spaCy splits English ``2.`` into the number and ``.``; without this the number would be a
+    sentence of its own or join the sentence before. A number right after a sentence end or
+    ``:`` opens the next sentence, as Turkish ``2.`` (one token) does. In 1,485 English columns
+    17 of the 18 numbers in this place were list numbers (2026-11-29, Efe).
+
+    Letters and Roman numerals are not list markers (2026-11-30, Efe): in the Turkish and
+    English columns none of them was a list in this place (the five Turkish cases were the
+    glossary abbreviation ``i.``), and a one-letter word would lose its sentence end
+    (``Cevap tek: o. Başka yok.``).
     """
-    if i == 0 or not _liste_isareti(surface_tokens[i - 1]):
+    if i == 0 or not surface_tokens[i - 1].isdigit():
         return False
     if i == 1:
         return True

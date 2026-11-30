@@ -163,9 +163,10 @@ end a sentence (`3. kat`). A four-digit number (`Yıl 1999. Bitti.`) or a number
 capitalised word. Otherwise `Toplam 3. Sonra geldi.` is one sentence: in writing, `3. Sonra` and
 `2. Dünya Savaşı` have the same form, and the rule cannot tell them apart.
 
-A list marker after a sentence end or a `:` does not end a sentence: in English `2.`, in both
-languages a lowercase letter (`a.`, `ç.`) or lowercase Roman numeral (`ii.`). `Why? b. So.`
-is two sentences. Capitals are not list markers (`J. Smith`, `World War II.`).
+A list number after a sentence end or a `:` does not end a sentence: in English `Why? 2. So.`
+is two sentences (Turkish keeps `2.` as one unit anyway). Letters and Roman numerals are not
+list markers: in newspaper columns they never were, and a one-letter word would lose its
+sentence end (`Cevap tek: o. Başka yok.` is two sentences).
 
 Two kinds of feature do not use this rule:
 

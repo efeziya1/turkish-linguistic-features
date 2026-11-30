@@ -123,14 +123,13 @@ def test_ingilizce_liste_numarasi_tumce_bitirmez(metin, cumle):
 
 
 @pytest.mark.parametrize(("metin", "lang", "cumle"), [
-    ("Answer these. a. What is it? b. Why? ii. Compare them.", "en", 4),
-    ("Şunları yanıtlayın: a. Bu nedir? b. Neden böyle? ii. Karşılaştırın.", "tr", 3),
-    ("Kabul edildi. ç. Haberde yer aldı.", "tr", 2),
-    ("World War II. Then it ended.", "en", 2),                 # büyük harf liste işareti değil
+    ("Cevap tek: o. Başka yok.", "tr", 2),                     # o zamir, liste işareti değil
+    ("Why? ii. Compare them.", "en", 3),
+    ("World War II. Then it ended.", "en", 2),
     ("J. Smith came. A. Brown left.", "en", 2),
 ])
-def test_harf_ve_roma_rakami_liste_isareti(metin, lang, cumle):
-    """Küçük harf ya da küçük Roma rakamı liste işareti sonraki tümceyi açar (2026-11-29, Efe)."""
+def test_harf_ve_roma_rakami_liste_isareti_degil(metin, lang, cumle):
+    """Harf ve Roma rakamı liste işareti sayılmaz; noktası tümce bitirir (2026-11-30, Efe)."""
     assert cumle_sayisi(_tok(metin, lang), ".?!", lang) == cumle
 
 

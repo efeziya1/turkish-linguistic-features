@@ -118,8 +118,6 @@ lemma-based values change.
   ordinal.
 - English: a list number after a sentence end or a colon (`scars. 2. Obama`) is no longer a
   sentence of its own.
-- A lowercase letter or Roman numeral used as a list marker (`a.`, `ii.`) after a sentence end
-  or a colon no longer forms a sentence of its own or joins the sentence before.
 - Invisible characters (soft hyphen, zero-width space) are removed on input; they split words
   and left their syllables uncounted.
 - A year range with a slash (`2013/2014`, `2010/11`) is no longer read as a fraction with
