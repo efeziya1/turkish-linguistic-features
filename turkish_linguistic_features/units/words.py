@@ -21,6 +21,37 @@ __all__ = ["cumle_birimleri", "cumle_metinleri", "kelime_birimleri", "word_units
 # Kelime biriminin kenarından atılan noktalama.
 _KENAR = ".,;:!?…\"'“”‘’«»()[]{}–—-/*"
 
+# Two words glued by a sentence end with the space left out (geldi.Sonra, gibi...Bu,
+# yoktu.?Kemerleri) are two words (2026-11-30, Efe). Narrow on purpose: two lower-case letters
+# before the mark, a capital and a lower-case letter after it. Node.js, site.io, bbc.co.uk
+# (lower case after the dot), Ph.D. and G.Saray stay whole. A short capitalised left side is a
+# title (Prof.Dr., Mrs.Smith) and stays whole too, as such abbreviations never end a sentence.
+# A broader splitter (2026-11-27) broke those forms and was dropped (2026-11-28).
+_BITISIK = re.compile(r"(?<=[^\W\d_]{2})[.?!…]+[\"”’')]*(?=[^\W\d_]{2})")
+_ADRES = re.compile(r"@|://|www\.", re.IGNORECASE)
+_UNVAN_EN_UZUN = 4
+
+
+def _bitisikleri_ayir(ham: str, bas: int) -> list[tuple[str, int, int]]:
+    """Split a whitespace chunk where a sentence end is glued to the next word:
+    ``(piece, start, end)``. A piece ends after its punctuation, so the model's tokens for that
+    punctuation stay with the word before it."""
+    if _ADRES.search(ham):
+        return [(ham, bas, bas + len(ham))]
+    parcalar: list[tuple[str, int, int]] = []
+    onceki = 0
+    for m in _BITISIK.finditer(ham):
+        sol = ham[onceki:m.start()].lstrip(_KENAR)
+        sag = ham[m.end():m.end() + 2]
+        if not (sol[-2:].islower() and sag[0].isupper() and sag[1].islower()):
+            continue
+        if sol[:1].isupper() and len(sol) <= _UNVAN_EN_UZUN:
+            continue
+        parcalar.append((ham[onceki:m.end()], bas + onceki, bas + m.end()))
+        onceki = m.end()
+    parcalar.append((ham[onceki:], bas + onceki, bas + len(ham)))
+    return parcalar
+
 
 def kelime_birimleri(raw_text: str, lang: str) -> tuple[list[str], list[str]]:
     """Boşlukla ayrılan birimler → (kelimeler, tek başına listedeki semboller).
@@ -50,7 +81,8 @@ def word_units(raw_text: str, lang: str) -> list[tuple[str, bool, int, int]]:
     """
     _dil_denetle(lang)
     semboller = SEMBOLLER[lang]
-    parcalar = [(m.group(), m.start(), m.end()) for m in re.finditer(r"\S+", raw_text)]
+    parcalar = [p for m in re.finditer(r"\S+", raw_text)
+                for p in _bitisikleri_ayir(m.group(), m.start())]
     out: list[tuple[str, bool, int, int]] = []
     for i, (ham, bas, son) in enumerate(parcalar):
         birim = ham.strip(_KENAR)

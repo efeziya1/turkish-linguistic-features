@@ -150,3 +150,12 @@ def test_desteklenmeyen_dil():
         tlf.text_units("metin", lang="de")
 
 
+@tr_model
+def test_bitisik_sozcuk_her_yerde_iki_sozcuk():
+    """``geldi.Sonra``: word_count, tümce uzunluğu ve text_units aynı 5 sözcüğü sayar (2026-11-30, Efe)."""
+    metin = "Ali eve geldi.Sonra uyudu."
+    b = tlf.text_units(metin, lang="tr")
+    oz = tlf.analyze(metin, lang="tr")
+    _sozlesme(b, oz)
+    assert b["sentences"] == [["Ali", "eve", "geldi"], ["Sonra", "uyudu"]]
+    assert oz["sent_len_mean"] == oz["word_count"] / oz["sent_count"]

@@ -140,11 +140,23 @@ def test_roma_rakami_noktasiyla_sozcuk():
 
 @pytest.mark.parametrize("metin", [
     "Node.js", "site.io", "rapor.docx", "bbc.co.uk", "Ph.D", "G.Saray", "1.5",
-    "geldi.Sonra",                                   # boşluğu unutulmuş yazım düzeltilmez
+    "Prof.Dr.", "Mrs.Smith", "ad@gazete.Com", "İstanbul.sonra",
 ])
 def test_noktali_birim_bolunmez(metin):
     """Sözcük boşlukla ayrılır; içindeki nokta onu bölmez (2026-11-28, Efe)."""
-    assert kelime_birimleri(metin, "tr")[0] == [metin]
+    assert kelime_birimleri(metin, "tr")[0] == [metin.rstrip(".")]
+
+
+@pytest.mark.parametrize(("metin", "beklenen"), [
+    ("geldi.Sonra uyudu", ["geldi", "Sonra", "uyudu"]),
+    ("gibi...Bu", ["gibi", "Bu"]),
+    ("yoktu.?Kemerleri", ["yoktu", "Kemerleri"]),
+    ('kırılır."Bu', ["kırılır", "Bu"]),
+    ("Hatırlıyorum.Yine", ["Hatırlıyorum", "Yine"]),
+])
+def test_tumce_sonuyla_bitisik_sozcuk_ayrilir(metin, beklenen):
+    """Boşluğu unutulmuş tümce sonu: küçük harf, işaret, büyük + küçük harf (2026-11-30, Efe)."""
+    assert kelime_birimleri(metin, "tr")[0] == beklenen
 
 
 def test_english_number_with_dot_is_not_an_ordinal():
