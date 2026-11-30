@@ -14,8 +14,8 @@ tümce uzunluğu dağılımının 15. ve 85. yüzdeliğinden türetildi:
 
 | Dil | Yazar | Tümce |
 |---|---:|---:|
-| Türkçe | 137 | 199.859 |
-| İngilizce | 30 | 52.931 |
+| Türkçe | 137 | 198.390 |
+| İngilizce | 30 | 52.743 |
 
 Köşe yazısı **tek bir tür**. Tümce uzunluğu metin türüne göre de değiştiği için roman,
 teknik metin, konuşma dökümü, şiir ya da çocuk kitabında eşikler farklı çıkabilir. İki

@@ -22,6 +22,9 @@ lemma-based values change.
   `word_count`, `len(units["sentences"])` equals `sent_count` and the syllables add up to
   `syllable_count`; lemmas, tags and syllables line up with the words (`nan` syllables where
   the reading cannot be taken from the text).
+- **New keys:** `heaps_k` and `heaps_r2` (intercept and fit of the Heaps line, Heaps 1978
+  p.207), `sent_len_std` and `sent_len_iqr` (spread of sentence lengths, Yule 1939). Keys:
+  Turkish 217 → 221, English 187 → 191.
 
 ### Changed
 
@@ -96,8 +99,8 @@ lemma-based values change.
   read by its name (`b` = be).
 - **Turkish Roman numerals** of two or more letters are read as numbers (`III’te` = üçte), and
   with a dot as ordinals (`XVI. yüzyıl` = on altıncı).
-- **Threshold calibration re-measured with 0.4.0:** Turkish columns now give 199,859 sentences
-  (was 198,225) and English columns 52,931 (was 52,745); the thresholds (TR 4/17, EN 8/32) do
+- **Threshold calibration re-measured with 0.4.0:** Turkish columns now give 198,390 sentences
+  (was 198,225) and English columns 52,743 (was 52,745); the thresholds (TR 4/17, EN 8/32) do
   not change.
 
 ### Removed
