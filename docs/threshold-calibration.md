@@ -25,7 +25,7 @@ leave out keeps the value above ([details](en/how-to/parameters.md)).
 | Source | KEMİK (YTÜ) column corpora | KEMİK `30Columnists` |
 | Columnists | 137 | 30 |
 | Articles | 4,321 | 1,485 |
-| Words measured | 2,108,462 | 1,078,604 |
+| Words measured | 2,108,445 | 1,078,604 |
 | **Sentences measured** | **198,395** | **52,743** |
 
 The Turkish columnists were counted after merging case, Turkish letters and spacing in the

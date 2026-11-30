@@ -23,7 +23,7 @@ değerinde kalır ([ayrıntı](tr/nasil/parametreler.md)).
 | Kaynak | KEMİK (YTÜ) köşe yazısı derlemleri | KEMİK `30Columnists` |
 | Yazar | 137 | 30 |
 | Yazı | 4.321 | 1.485 |
-| Ölçülen sözcük | 2.108.462 | 1.078.604 |
+| Ölçülen sözcük | 2.108.445 | 1.078.604 |
 | **Ölçülen tümce** | **198.395** | **52.743** |
 
 Türkçe yazar sayısı, kümelerdeki yazar klasörü adları büyük-küçük harf, Türkçe harf ve
