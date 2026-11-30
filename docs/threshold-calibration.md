@@ -5,7 +5,7 @@ published source; they were chosen by measurement on newspaper columns, with the
 and the default word.
 This document records that measurement.
 
-**Measured:** 2026-10-06; re-measured with version 0.3.0 (2026-11-04). The thresholds did not change.
+**Measured:** 2026-10-06; re-measured with version 0.4.0 (2026-11-27). The thresholds did not change.
 
 ## Result
 
@@ -24,9 +24,9 @@ leave out keeps the value above ([details](en/how-to/parameters.md)).
 |---|---|---|
 | Source | KEMİK (YTÜ) column corpora | KEMİK `30Columnists` |
 | Columnists | 137 | 30 |
-| Articles | 4,321 | 1,485 |
-| Words measured | 2,108,415 | 1,078,588 |
-| **Sentences measured** | **198,225** | **52,745** |
+| Articles | 4,321 | 1,489 |
+| Words measured | 2,123,375 | 1,081,501 |
+| **Sentences measured** | **199,859** | **52,931** |
 
 The Turkish columnists were counted after merging case, Turkish letters and spacing in the
 corpora's author folder names; the same author can be spelled differently across corpora
@@ -36,8 +36,7 @@ The full corpora were used, with no sampling. The texts are not distributed; onl
 Sentences and words were counted exactly as the `sentence` group counts them, with the
 library's default sentence rule and default word; both are defined, with examples, in
 [Concepts](en/explanation/concepts.md#word-and-sentence). A sentence's length is the number
-of words in it, and a sentence with no letter in it is not counted. Only these lengths were
-needed, so no other feature was computed.
+of words in it. Only these lengths were needed, so no other feature was computed.
 
 The 15th and 85th percentiles were chosen as thresholds. A criterion such as
 "mean of the outliers" was not used, because defining an outlier already
@@ -45,7 +44,7 @@ requires a threshold, and deriving the threshold from it would be circular.
 
 ### Raw percentile table
 
-| Percentile | TR (n = 198,225) | EN (n = 52,745) |
+| Percentile | TR (n = 199,859) | EN (n = 52,931) |
 |---|---|---|
 | 5th | 2.0 | 5.0 |
 | 10th | 3.0 | 7.0 |
@@ -57,7 +56,7 @@ requires a threshold, and deriving the threshold from it would be circular.
 | 90th | 20.0 | 36.0 |
 | 95th | 25.0 | 43.0 |
 
-In Turkish the 85th percentile sits on the boundary: at 17, 14.9% of sentences count as long; at 18, 12.9%.
+In Turkish the 85th percentile sits on the boundary: at 17, 15.0% of sentences count as long; at 18, 12.9%.
 
 ### Short and long sentences
 
@@ -66,8 +65,8 @@ A **short sentence** is shorter than the threshold (fewer words than `short_sent
 sentence whose length equals the threshold is in neither count.
 
 Why: sentence lengths are whole numbers, so whether the threshold itself is included changes
-the share noticeably. In Turkish, including it would count 19.2% of sentences as short and
-17.3% as long; excluding it gives 12.2% short and 14.9% long. The second pair is closer to
+the share noticeably. In Turkish, including it would count 19.4% of sentences as short and
+17.3% as long; excluding it gives 12.4% short and 15.0% long. The second pair is closer to
 15%.
 
 ## Why a language-specific threshold
@@ -84,8 +83,8 @@ word count does not measure the same thing in the two languages.
 ## Comparison with Ateşman (1997)
 
 Ateşman (1997, p.73) gives 9–10 words as the mean sentence length of Turkish; the
-corpus median (9.0) agrees with it, and the mean is 10.64 words. In English columns the mean
-is 20.45 words. That is longer than the 14–15 words Ateşman gives for English, following
+corpus median (9.0) agrees with it, and the mean is 10.62 words. In English columns the mean
+is 20.43 words. That is longer than the 14–15 words Ateşman gives for English, following
 Flesch, but inside the 8–29-word range Flesch (1948, p.230) gives across genres; the
 difference most likely comes from genre.
 
@@ -96,9 +95,9 @@ sentences:
 
 | Threshold | In its own language | In the other language |
 |---|---:|---:|
-| Turkish short (under 4 words) | 12.2% | English 3.0% |
-| Turkish long (over 17 words) | 14.9% | English 54.2% |
-| English short (under 8 words) | 12.4% | Turkish 40.9% |
+| Turkish short (under 4 words) | 12.4% | English 3.1% |
+| Turkish long (over 17 words) | 15.0% | English 54.1% |
+| English short (under 8 words) | 12.5% | Turkish 41.1% |
 | English long (over 32 words) | 14.7% | Turkish 1.7% |
 
 No threshold falls on the same percentile in the other language. So a feature with the

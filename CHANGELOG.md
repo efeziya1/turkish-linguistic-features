@@ -96,6 +96,9 @@ lemma-based values change.
   read by its name (`b` = be).
 - **Turkish Roman numerals** of two or more letters are read as numbers (`III’te` = üçte), and
   with a dot as ordinals (`XVI. yüzyıl` = on altıncı).
+- **Threshold calibration re-measured with 0.4.0:** Turkish columns now give 199,859 sentences
+  (was 198,225) and English columns 52,931 (was 52,745); the thresholds (TR 4/17, EN 8/32) do
+  not change.
 
 ### Removed
 

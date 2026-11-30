@@ -3,7 +3,7 @@
 `short_sent_threshold` ve `long_sent_threshold` yayımlanmış bir kaynaktan
 alınmadı, gazete köşe yazılarında, varsayılan tümce kuralı ve varsayılan sözcükle ölçülerek seçildi. Bu belge ölçümü kayda geçirir.
 
-**Ölçüm:** 2026-10-06; sürüm 0.3.0 ile yeniden ölçüldü (2026-11-04). Eşikler değişmedi.
+**Ölçüm:** 2026-10-06; sürüm 0.4.0 ile yeniden ölçüldü (2026-11-27). Eşikler değişmedi.
 
 ## Sonuç
 
@@ -12,8 +12,8 @@ alınmadı, gazete köşe yazılarında, varsayılan tümce kuralı ve varsayıl
 | **Türkçe** | 4 | 17 |
 | **İngilizce** | 8 | 32 |
 
-Eşikler `analyze(lang=...)` çağrısında dile göre uygulanır. Kendi eşiğinizi
-`FeatureParams` ile verirseniz o kazanır; vermediğiniz alan yukarıdaki
+Eşikler `analyze(lang=...)` çağrısında dile göre uygulanır. Eşik
+`FeatureParams` ile verilirse o kazanır; verilmeyen alan yukarıdaki
 değerinde kalır ([ayrıntı](tr/nasil/parametreler.md)).
 
 ## Yöntem
@@ -22,9 +22,9 @@ değerinde kalır ([ayrıntı](tr/nasil/parametreler.md)).
 |---|---|---|
 | Kaynak | KEMİK (YTÜ) köşe yazısı derlemleri | KEMİK `30Columnists` |
 | Yazar | 137 | 30 |
-| Yazı | 4.321 | 1.485 |
-| Ölçülen sözcük | 2.108.415 | 1.078.588 |
-| **Ölçülen tümce** | **198.225** | **52.745** |
+| Yazı | 4.321 | 1.489 |
+| Ölçülen sözcük | 2.123.375 | 1.081.501 |
+| **Ölçülen tümce** | **199.859** | **52.931** |
 
 Türkçe yazar sayısı, kümelerdeki yazar klasörü adları büyük-küçük harf, Türkçe harf ve
 boşluk farkları birleştirilerek sayıldı; aynı yazar kümeler arasında farklı yazılmış
@@ -34,8 +34,7 @@ Tam derlem kullanıldı, örnekleme yapılmadı. Metinler paylaşılmaz, yalnız
 yayımlanır. Tümceler ve sözcükler `sentence` grubunun saydığı gibi, aracın varsayılan
 tümce kuralı ve varsayılan sözcüğüyle sayıldı; ikisinin örnekli tanımı
 [Kavramlar](tr/aciklama/kavramlar.md#sozcuk-ve-tumce) sayfasında. Bir tümcenin uzunluğu
-içindeki sözcük sayısıdır; hiç harf içermeyen tümce sayılmaz. Yalnız bu uzunluklar gerektiği
-için başka öznitelik hesaplanmadı.
+içindeki sözcük sayısıdır. Yalnız bu uzunluklar gerektiği için başka öznitelik hesaplanmadı.
 
 Eşik olarak 15. ve 85. yüzdelik seçildi. "Aykırı değer ortalaması" gibi bir
 ölçüt kullanılmadı, çünkü "aykırı değer" tanımı zaten bir eşik gerektirir ve
@@ -43,7 +42,7 @@ eşiği oradan türetmek döngüsel olurdu.
 
 ### Ham yüzdelik tablosu
 
-| Yüzdelik | TR (n = 198.225) | EN (n = 52.745) |
+| Yüzdelik | TR (n = 199.859) | EN (n = 52.931) |
 |---|---|---|
 | 5. | 2,0 | 5,0 |
 | 10. | 3,0 | 7,0 |
@@ -55,7 +54,7 @@ eşiği oradan türetmek döngüsel olurdu.
 | 90. | 20,0 | 36,0 |
 | 95. | 25,0 | 43,0 |
 
-Türkçede 85. yüzdelik sınırda: 17 eşiğinde tümcelerin %14,9'u, 18'de %12,9'u uzun sayılır.
+Türkçede 85. yüzdelik sınırda: 17 eşiğinde tümcelerin %15,0'ı, 18'de %12,9'u uzun sayılır.
 
 ### Kısa ve uzun tümce
 
@@ -64,8 +63,8 @@ eşikten uzun olandır (`long_sent_threshold`'dan çok sözcük). Uzunluğu eşi
 iki sayıma da girmez.
 
 Gerekçe: tümce uzunlukları tam sayıdır, bu yüzden eşiğin dahil edilip edilmemesi payı
-belirgin biçimde değiştirir. Türkçede eşik dahil edilirse tümcelerin %19,2'si kısa,
-%17,3'ü uzun sayılır; dahil edilmezse %12,2'si kısa, %14,9'u uzun. İkinci ikili %15'e
+belirgin biçimde değiştirir. Türkçede eşik dahil edilirse tümcelerin %19,4'ü kısa,
+%17,3'ü uzun sayılır; dahil edilmezse %12,4'ü kısa, %15,0'ı uzun. İkinci ikili %15'e
 daha yakındır.
 
 ## Neden dile özgü eşik
@@ -82,8 +81,8 @@ tümcenin taşıdığı bilgiyi yüklenebiliyor. Yüzeysel sözcük sayısı iki
 ## Ateşman (1997) ile karşılaştırma
 
 Ateşman (1997, s.73) Türkçede ortalama tümce uzunluğunu 9-10 sözcük olarak veriyor;
-derlemin ortancası (9,0) bununla tutuyor; ortalama 10,64 sözcüktür. İngilizce köşe yazılarında
-ortalama 20,45 sözcüktür. Bu, Ateşman'ın Flesch'e dayanarak İngilizce için verdiği 14-15
+derlemin ortancası (9,0) bununla tutuyor; ortalama 10,62 sözcüktür. İngilizce köşe yazılarında
+ortalama 20,43 sözcüktür. Bu, Ateşman'ın Flesch'e dayanarak İngilizce için verdiği 14-15
 sözcükten uzundur, ama Flesch'in (1948, s.230) metin türüne göre verdiği 8-29 sözcük
 aralığının içindedir; fark büyük olasılıkla metin türünden gelir.
 
@@ -94,9 +93,9 @@ ayırır:
 
 | Eşik | Kendi dilinde | Öbür dilde |
 |---|---:|---:|
-| Türkçe kısa (4 sözcükten kısa) | %12,2 | İngilizcede %3,0 |
-| Türkçe uzun (17 sözcükten uzun) | %14,9 | İngilizcede %54,2 |
-| İngilizce kısa (8 sözcükten kısa) | %12,4 | Türkçede %40,9 |
+| Türkçe kısa (4 sözcükten kısa) | %12,4 | İngilizcede %3,1 |
+| Türkçe uzun (17 sözcükten uzun) | %15,0 | İngilizcede %54,1 |
+| İngilizce kısa (8 sözcükten kısa) | %12,5 | Türkçede %41,1 |
 | İngilizce uzun (32 sözcükten uzun) | %14,7 | Türkçede %1,7 |
 
 Hiçbir eşik öbür dilde kendi dilindeki yüzdeliğe denk gelmez. Yani aynı adı taşıyan
