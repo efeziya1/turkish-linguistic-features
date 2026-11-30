@@ -191,6 +191,16 @@ _EN_SIRA = re.compile(r"(\d+)(?:st|nd|rd|th)", re.IGNORECASE)
 _EN_SAYI_S = re.compile(r"(\d+)['’]?[sS]")
 
 
+# Letter names of more than one syllable (2026-11-30, Efe): English w = double-u; Turkish
+# w = dabılyu, ğ = yumuşak ge. Every other letter name has one syllable (be, ce, iks).
+_UZUN_HARF_ADLARI: dict[str, dict[str, int]] = {"tr": {"w": 3, "ğ": 3}, "en": {"w": 3}}
+
+
+def _harf_hecesi(harf: str, lang: str) -> int:
+    """Syllables of a letter read by its name (``b`` = be, ``w`` = dabılyu / double-u)."""
+    return _UZUN_HARF_ADLARI[lang].get(_kucuk_harf(harf, lang), 1)
+
+
 def _syllabify_tr(word: str) -> list[str]:
     """Küçük harfli Türkçe kelimeyi TDK kuralıyla hecelere böler.
 
@@ -239,7 +249,9 @@ def _tr_kok_hecesi(kok: str) -> int | None:
     # words (rhythm) and stay unread; a single lower-case consonant before an apostrophe stays
     # unread too, so elisions (n'olur) are read with their word (2026-11-26, Efe). A single
     # letter on its own is read in ``birim_hecesi`` (2026-11-29, Efe).
-    return len(kok) if kok.isupper() or 1 < len(kok) <= 4 else None
+    if kok.isupper() or 1 < len(kok) <= 4:
+        return sum(_harf_hecesi(c, "tr") for c in kok)
+    return None
 
 
 def hece_say(word: str, lang: str = "tr") -> int | None:
@@ -282,7 +294,7 @@ def hece_say(word: str, lang: str = "tr") -> int | None:
         if yalin.lower() in EN_UNITS:
             return _okunus_hecesi(EN_UNITS[yalin.lower()], "en")
         if yalin.isupper() and not any(c in "AEIOUY" for c in yalin):
-            return sum(3 if c == "W" else 1 for c in yalin)     # letter names: DF, NHS
+            return sum(_harf_hecesi(c, "en") for c in yalin)    # letter names: DF, NHS
         return max(1, int(textstat.syllable_count(yalin)))
     kok, _, ek = word.replace("’", "'").partition("'")
     ek = ek.replace("'", "")
@@ -548,9 +560,10 @@ def birim_hecesi(birim: str, lang: str) -> int | None:
         return None
     if _BAS_HARFLER.fullmatch(birim):
         harfler = [c for c in birim if c.isalpha()]
-        return sum(3 if lang == "en" and c.lower() == "w" else 1 for c in harfler)
+        return sum(_harf_hecesi(c, lang) for c in harfler)
     if len(birim) == 1 and birim.isalpha():
-        return 1          # a letter on its own is read by its name: b = be, x = iks (2026-11-29, Efe)
+        # a letter on its own is read by its name: b = be, x = iks (2026-11-29, Efe)
+        return _harf_hecesi(birim, lang)
     return _tr_yazim_hecesi(birim) if lang == "tr" else _en_yazim_hecesi(birim)
 
 

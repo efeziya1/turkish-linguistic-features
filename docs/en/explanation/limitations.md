@@ -162,7 +162,7 @@ More examples:
 | `Dersim'38` (shortened year) | dersim otuz sekiz | 6 |
 | `tv` (vowelless abbreviation) | te ve | 2 |
 
-A letter on its own is read by its name (`b` → be); a lowercase unit written apart after a
+A letter on its own is read by its name (`b` → be; Turkish `ğ` → yumuşak ge, `w` → dabılyu); a lowercase unit written apart after a
 number is read (`10 m` → on metre, `2 s` → iki saniye). Forms whose reading cannot be told from
 the text are not guessed; they are **left out** of the syllable count, such as e-mail and web
 addresses. In the newspaper columns, 0.04% of words are left out this way.

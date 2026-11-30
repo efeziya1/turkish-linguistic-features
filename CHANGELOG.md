@@ -96,7 +96,7 @@ lemma-based values change.
 - **More units and numbers are read in both languages:** compound units (`m/s` = metre bölü
   saniye, meters per second; `m2` = metrekare; in Turkish also with a suffix, `m/s’dir`), and a
   lowercase unit written apart after a number (`10 m`, `2 s`). A single letter on its own is
-  read by its name (`b` = be).
+  read by its name (`b` = be; Turkish `ğ` = yumuşak ge and `w` = dabılyu, 3 each).
 - **Turkish Roman numerals** of two or more letters are read as numbers (`III’te` = üçte), and
   with a dot as ordinals (`XVI. yüzyıl` = on altıncı).
 - **Threshold calibration re-measured with 0.4.0:** Turkish columns now give 198,390 sentences

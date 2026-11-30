@@ -155,7 +155,7 @@ Başka örnekler:
 | `Dersim'38` (kısaltılmış yıl) | dersim otuz sekiz | 6 |
 | `tv` (ünlüsüz kısaltma) | te ve | 2 |
 
-Tek başına harf adıyla okunur (`b` → be); sayıdan sonra ayrı yazılmış küçük harfli birim
+Tek başına harf adıyla okunur (`b` → be; `ğ` → yumuşak ge, `w` → dabılyu); sayıdan sonra ayrı yazılmış küçük harfli birim
 okunur (`10 m` → on metre, `2 s` → iki saniye). Okunuşu metinden belirlenemeyen biçimler
 tahmin edilmez, seslem sayımından **atlanır**: e-posta ve web adresleri gibi. Köşe yazılarında
 sözcüklerin %0,04'ü böyle atlanır.
