@@ -147,8 +147,8 @@ def _lemma_pos(lemma_tokens: list[str],
 def _etiketli_cumleler(wv: WordView) -> list[list[tuple[str, str, tuple[str, ...]]]]:
     """Kelime + etiket + gövdeler, cümle cümle: n-gram öbeği cümle sınırını aşmaz (2026-10-08, Efe).
 
-    Gövdeler lemma ve türediği gövdelerdir (``units.stems.govde_gecmisi``): ``GAZETE``
-    ``gazetecilik``'le de eşleşir (2026-11-29, Efe). Akana çözümlemesi yoksa yalnız lemma.
+    Gövdeler lemma ve türediği gövdelerdir (``units.stems.govde_gecmisi``): ``GAZETE+``
+    ``gazetecilik``'le de eşleşir (2026-11-30, Efe). Akana çözümlemesi yoksa yalnız lemma.
     """
     morfemler = wv.morphemes if wv.morphemes is not None else [None] * len(wv.lemmas)
     etiketli, i = [], 0

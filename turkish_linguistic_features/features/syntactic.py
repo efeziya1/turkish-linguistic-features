@@ -432,10 +432,11 @@ def word_ngram_counts(
     - Öbekteki büyük harfli bir UD etiketi (``NOUN``, ``VERB`` …, ``UPOS_TAGS``)
       o etiketli herhangi bir kelimeyle eşleşir; tamamı büyük harfle yazılmış, en az
       iki harfli öteki bir öge (``EV``) lemması o olan her kelimeyle eşleşir (``eve``,
-      ``evdeki``, ``evlerimizden``; 2026-11-06, hocanın önerisi). Lemmanın türediği gövdeler
-      de sayılır: ``GAZETE`` ``gazeteci``, ``gazetecilik``'le de, ``EV`` ``evli``'yle de
-      eşleşir (2026-11-29, Efe). Geri kalan her öge kelimedir ve dile göre küçük harfe inen
-      yazılı biçimle eşleşir.
+      ``evdeki``, ``evlerimizden``; 2026-11-06, hocanın önerisi). Sonuna ``+`` konan lemma
+      ögesi lemmadan türemiş sözcükleri de sayar: ``GAZETE+`` ``gazeteci``, ``gazetecilik``'le
+      de eşleşir, ``GAZETE`` eşleşmez (2026-11-30, Efe; 2026-11-29'da türevler hep
+      sayılıyordu). Geri kalan her öge kelimedir ve dile göre küçük harfe inen yazılı biçimle
+      eşleşir.
       ``["ADJ", "NOUN"]`` = bir sıfat ve hemen ardından bir isim.
       Lemma ``lemma_tokens``'takiyle aynıdır: Türkçede Akana'nın seçtiği çözümleme,
       İngilizcede spaCy; fiilde mastar eki yok (``GİT``). Etiket adıyla aynı yazılan
@@ -470,8 +471,15 @@ def word_ngram_matches(sentences: Sequence[Sequence[NgramOgesi]], phrase: list[s
     return dict(sayim.most_common())
 
 
-# Öbek ögesinin karşılaştırıldığı alan: 0 yazılı biçim, 1 etiket, 2 lemma.
-_KELIME, _ETIKET, _LEMMA_ALANI = 0, 1, 2
+# Öbek ögesinin karşılaştırıldığı alan: 0 yazılı biçim, 1 etiket, 2 lemma, 3 lemma ve türediği
+# gövdeler (``GAZETE+``).
+_KELIME, _ETIKET, _LEMMA_ALANI, _AILE_ALANI = 0, 1, 2, 3
+# Lemma ögesinin sonundaki bu işaret türevleri de katar (2026-11-30, Efe).
+_AILE_ISARETI = "+"
+
+
+def _lemma_ogesi_mi(oge: str) -> bool:
+    return oge not in UPOS_TAGS and oge.isupper() and sum(ch.isalpha() for ch in oge) >= 2
 
 
 def _ngram_kucuk(metin: str, lang: str) -> str:
@@ -490,11 +498,14 @@ def _obek_ogesi(oge: str, lang: str) -> tuple[str, int, str]:
     ``NOUN`` gibi bir UD etiketi etiketle; tamamı büyük harfle yazılmış, en az iki harfli
     öteki ögeler (``EV``, ``GİT``) lemmayla; geri kalan her şey küçük harfe inen yazılı
     biçimle karşılaştırılır. Tek harfli öge (``I``, ``O``) kelimedir. Lemma ve etiket
-    anahtarda yazıldığı gibi büyük harf kalır.
+    anahtarda yazıldığı gibi büyük harf kalır. Lemma ögesinin sonundaki ``+`` (``GAZETE+``)
+    lemmadan türemiş sözcükleri de katar.
     """
     if oge in UPOS_TAGS:
         return oge, _ETIKET, oge
-    if oge.isupper() and sum(ch.isalpha() for ch in oge) >= 2:
+    if oge.endswith(_AILE_ISARETI) and _lemma_ogesi_mi(oge[:-1]):
+        return _ngram_kucuk(oge[:-1], lang), _AILE_ALANI, oge
+    if _lemma_ogesi_mi(oge):
         return _ngram_kucuk(oge, lang), _LEMMA_ALANI, oge
     kelime = _ngram_kucuk(oge, lang)
     return kelime, _KELIME, kelime
@@ -505,7 +516,8 @@ def _ngram_eslesmeleri(sentences: Sequence[Sequence[NgramOgesi]], obek: list[str
     """Öbeğin anahtarı ve metin sırasıyla eşleşen kelime dizileri (küçük harf).
 
     Cümle ögeleri ``(kelime, etiket)`` ya da ``(kelime, etiket, gövdeler)``; gövdeler bir
-    lemma ya da lemma ile türediği gövdeler. Yoksa küçük harfli kelime lemma sayılır.
+    lemma ya da türediği gövdeler ve en sonda lemma. Yoksa küçük harfli kelime lemma sayılır.
+    Lemma ögesi yalnız lemmayla, ``+``'lı öge gövdelerin herhangi biriyle eşleşir.
     """
     _obek_denetle(obek)
     aranan = [_obek_ogesi(o, lang) for o in obek]
@@ -518,9 +530,10 @@ def _ngram_eslesmeleri(sentences: Sequence[Sequence[NgramOgesi]], obek: list[str
             kelime = _ngram_kucuk(t[0], lang)
             alan3 = t[2] if len(t) > 2 else kelime
             govdeler = (alan3,) if isinstance(alan3, str) else alan3
-            c.append((kelime, t[1], {_ngram_kucuk(g, lang) for g in govdeler}))
+            aile = {_ngram_kucuk(g, lang) for g in govdeler}
+            c.append((kelime, t[1], _ngram_kucuk(govdeler[-1], lang), aile))
         for i in range(len(c) - n + 1):
-            if all(o in c[i + j][alan] if alan == _LEMMA_ALANI else c[i + j][alan] == o
+            if all(o in c[i + j][alan] if alan == _AILE_ALANI else c[i + j][alan] == o
                    for j, (o, alan, _) in enumerate(aranan)):
                 eslesmeler.append(tuple(t[0] for t in c[i:i + n]))
     return anahtar, eslesmeler

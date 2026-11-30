@@ -133,11 +133,17 @@ def test_ngram_lemma_turkce_uctan_uca():
 
 
 @tr_model
-def test_ngram_lemma_turemis_sozcukleri_de_yakalar():
-    """``GAZETE`` türemiş sözcükleri de bulur, ``GAZETECİ`` türediği sözcüğü bulmaz (2026-11-29, Efe)."""
-    metin = "Gazete okudum. Gazeteciler geldi. Gazetecilik zor."
-    assert tlf.ngram_matches(metin, ["GAZETE"]) == {"gazete": 1, "gazeteciler": 1, "gazetecilik": 1}
-    assert tlf.ngram_matches(metin, ["GAZETECİ"]) == {"gazeteciler": 1, "gazetecilik": 1}
+def test_ngram_arti_turemis_sozcukleri_de_yakalar():
+    """``GAZETE`` yalnız lemmayı, ``GAZETE+`` türemiş sözcükleri de bulur; ``GAZETECİ+``
+    türediği sözcüğü bulmaz (2026-11-30, Efe)."""
+    metin = "Gazete okudum. Gazeteler geldi. Gazeteciler geldi. Gazetecilik zor."
+    assert tlf.ngram_matches(metin, ["GAZETE"]) == {"gazete": 1, "gazeteler": 1}
+    assert tlf.ngram_matches(metin, ["GAZETE+"]) == {
+        "gazete": 1, "gazeteler": 1, "gazeteciler": 1, "gazetecilik": 1}
+    assert tlf.ngram_matches(metin, ["GAZETECİ"]) == {"gazeteciler": 1}
+    assert tlf.ngram_matches(metin, ["GAZETECİ+"]) == {"gazeteciler": 1, "gazetecilik": 1}
+    sayim = tlf.analyze(metin, custom_ngrams=[["GAZETE+"]], groups=["custom_ngrams"])
+    assert sayim == {"ngram_GAZETE+_count": 4.0}
 
 
 @tr_model

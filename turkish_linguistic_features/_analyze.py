@@ -150,8 +150,8 @@ def ngram_matches(text: str, phrase: list[str], lang: str = "tr",
     Eşleştirme ``analyze(..., custom_ngrams=[phrase])`` ile aynıdır: sözcükler küçük harfe
     indirilir, BÜYÜK harfle yazılmış bir UD etiketi (``NOUN``, ``VERB`` …) o etiketi taşıyan
     herhangi bir sözcükle, tamamı BÜYÜK harfle yazılmış öteki bir öge (``EV``) lemması ``ev``
-    ya da ``ev``'den türemiş herhangi bir sözcükle (``eve``, ``evdeki``, ``evli``) eşleşir ve
-    eşleşme tümce sınırını aşmaz.
+    olan herhangi bir sözcükle (``eve``, ``evdeki``) eşleşir; sonuna ``+`` konursa (``EV+``)
+    ``ev``'den türemiş sözcüklerle de (``evli``). Eşleşme tümce sınırını aşmaz.
     Değerlerin toplamı o öbeğin ``ngram_{...}_count`` değeridir.
 
     Returns

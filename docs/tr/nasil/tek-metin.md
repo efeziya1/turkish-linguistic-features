@@ -104,7 +104,8 @@ Dizideki her öge şu sırayla yorumlanır:
 | Öge | Neyle eşleşir | Anahtarda |
 |---|---|---|
 | Sözcük türü etiketi (İng. *POS tag*; `NOUN`, `VERB`, `ADJ`…; [liste](#sozcuk-turu-etiketleri)) | O etiketi taşıyan her sözcük | büyük harf (`NOUN`) |
-| Tamamı büyük harf, en az 2 harf (`EV`, `GİT`, `İZMİR`) | Sözlükbirimi (İng. *lemma*) o olan ya da ondan türemiş her sözcük | büyük harf (`EV`) |
+| Tamamı büyük harf, en az 2 harf (`EV`, `GİT`, `İZMİR`) | Sözlükbirimi (İng. *lemma*) o olan her sözcük | büyük harf (`EV`) |
+| Aynısı, sonunda `+` (`GAZETE+`) | Sözlükbirimi o olan ya da ondan türemiş her sözcük | büyük harf (`GAZETE+`) |
 | Geri kalan her şey (`ev`, `izmir`, `I`) | Küçük harfe indirilmiş yazılı biçim | küçük harf (`ev`) |
 
 **Yazılı biçim araması.** Küçük harfle yazılan öge sözcüğün yazılı biçimiyle eşleşir:
@@ -131,8 +132,9 @@ Ayrıntılar:
   sonra bir sıfat).
 - Sözlükbirimin kaynağı aracın geri kalanıyla aynıdır: Türkçede Akana'nın seçtiği çözümleme,
   İngilizcede spaCy.
-- Türkçede türemiş sözcükler de yakalanır: `GAZETE` "gazeteci" ve "gazetecilik"i, `EV`
-  "evli"yi de bulur. `GAZETECİ` ise "gazete"yi bulmaz.
+- Türemiş sözcükler için ögenin sonuna `+` konur: `GAZETE` "gazete" ve "gazeteler"i,
+  `GAZETE+` bunlara ek olarak "gazeteci" ve "gazetecilik"i de bulur. `GAZETECİ+` "gazete"yi
+  bulmaz. İngilizcede türev ayrımı yapılmaz, `+` sonucu değiştirmez.
 - Eylemler mastar eki olmadan yazılır: `GİT`, `GO` (`["GO", "home"]` → "went home",
   "goes home").
 - Büyük harfli öge Türkçenin kuralıyla küçültülür: `İZMİR` → izmir, `IRMAK` → ırmak.

@@ -81,8 +81,8 @@ lemma-based values change.
   (`gazetecilerin` → `gazeteci`; `önemli` stays `önemli`, it used to be `önem`). Lemma-based keys
   change slightly (`wordfreq_*`, `*_variation`, `lemma_count`, frequency-structure keys,
   `kalyoncu_ttr`). Verbs are still written without -mak/-mek; wordfreq looks them up with it.
-- **n-grams:** an uppercase item also matches words derived from it (`GAZETE` → `gazeteci`,
-  `gazetecilik`; `EV` → `evli`). `custom_ngrams` are counted even when `groups` leaves them out.
+- **n-grams:** an uppercase item with a `+` also matches words derived from it (`GAZETE+` →
+  `gazeteci`, `gazetecilik`); `GAZETE` matches `gazete` and its inflected forms only. `custom_ngrams` are counted even when `groups` leaves them out.
 - **Accented letters** count as their plain letter (`â` → `a`, `é` → `e`) in the vowel,
   vowel-harmony and `char_*` keys. `vowel_ratio` is computed over all 32 Latin letters.
 - `sent_len_char_mean` counts each sentence's characters as written. It used to put a space
