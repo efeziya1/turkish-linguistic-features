@@ -55,16 +55,16 @@ Bu rapordaki sayılar testlerin denetlediği karşılaştırma tablosundan üret
 düzenlenmez ve her zaman testlerle aynıdır.
 
 
-## Türkçe — 217 anahtar, 256 satır
+## Türkçe — 219 anahtar, 258 satır
 
 Bir anahtarın birden çok kaynak örneği olabilir; her biri ayrı satır.
 
-**Doğrulama adayı — 136 öznitelik** (61 karşılaştırma: bir öznitelik, mümkün olduğunda birden çok yayımlanmış örnekle sınanmıştır)
+**Doğrulama adayı — 138 öznitelik** (61 karşılaştırma: bir öznitelik, mümkün olduğunda birden çok yayımlanmış örnekle sınanmıştır)
 
 | Durum | Öznitelik sayısı |
 |---|---|
 | ✅ örtüşen | 22 |
-| 🔍 açık — kaynakta sayısal örnek yok | 114 |
+| 🔍 açık — kaynakta sayısal örnek yok | 116 |
 
 
 **Doğrulama adayı olmayan — 81 öznitelik.** Bunlarda aranacak yayımlanmış bir sayı yoktur.
@@ -150,7 +150,7 @@ Bir anahtarın birden çok kaynak örneği olabilir; her biri ayrı satır.
 
 ### 🔍 Açık — doğrulanabilir, henüz doğrulanmadı
 
-114 anahtar. Kaynak formülü yayımlamış ama o formülün uygulandığı bir sayısal örnek vermemiş. Nicel dilbilimde bu olağandır. `yule_k` başka bir durumdur: Yule (1944) K değerlerini basar, ama bunları tek bir sözcük sınıfının, çoğunlukla adların, sözlükbirimleriyle hesaplar. Araç bütün sözcüklerin yüzey biçimini saydığı için aynı girdiyle karşılaştırılamaz. Bu öznitelikler **test edilmiyor demek değildir** — formül ve sınır durumları kendi test dosyalarında sınanıyor; burada takip edilen yalnız *kaynağın sayısıyla* karşılaştırma.
+116 anahtar. Kaynak formülü yayımlamış ama o formülün uygulandığı bir sayısal örnek vermemiş. Nicel dilbilimde bu olağandır. `yule_k` başka bir durumdur: Yule (1944) K değerlerini basar, ama bunları tek bir sözcük sınıfının, çoğunlukla adların, sözlükbirimleriyle hesaplar. Araç bütün sözcüklerin yüzey biçimini saydığı için aynı girdiyle karşılaştırılamaz. Bu öznitelikler **test edilmiyor demek değildir** — formül ve sınır durumları kendi test dosyalarında sınanıyor; burada takip edilen yalnız *kaynağın sayısıyla* karşılaştırma.
 
 | Anahtar | Kaynak | Durum |
 |---|---|---|
@@ -171,7 +171,9 @@ Bir anahtarın birden çok kaynak örneği olabilir; her biri ayrı satır.
 | `maas_a2` | Maas (1972), as cited in Tweedie & Baayen (1998) p.327, eq. (7); natural logarithm, which reproduces the values in Torruella & Capsada (2013) Table 1; all logarithms in this library are natural | 🔍 |
 | `herdan_vm` | Herdan (1955), as cited in Tweedie & Baayen (1998) p.330, eq. (18) | 🔍 |
 | `honore_r` | Honoré (1979), as cited in Tweedie & Baayen (1998) p.329, eq. (11) | 🔍 |
-| `heaps_beta` | Heaps (1978), as cited in Manning et al. (2008) §5.1.1; the law fits large collections well (p.81, print edition), not short texts; measured at 20 equally spaced points through the text as in Tweedie & Baayen (1998) p.333 | 🔍 |
+| `heaps_beta` | Heaps (1978) p.207, eq. (7.12)–(7.13); measured at 20 equally spaced points through the text as in Tweedie & Baayen (1998) p.333 | 🔍 |
+| `heaps_k` | Heaps (1978) p.207, eq. (7.12)–(7.13), where k and β are "constants that depend on the particular text" | 🔍 |
+| `heaps_r2` | Heaps (1978) p.207, eq. (7.13) | 🔍 |
 | `sichel_s` | Tweedie & Baayen (1998) p.329, eq. (12); they cite Sichel (1975), but the ratio does not appear in that article | 🔍 |
 | `noun_variation` | Lu (2012) Table 2 | 🔍 |
 | `verb_variation` | Lu (2012) Table 2 | 🔍 |
@@ -357,17 +359,17 @@ Bir anahtarın birden çok kaynak örneği olabilir; her biri ayrı satır.
 | `uppercase_ratio` | — | ⚪ |
 | `all_caps_word_ratio` | — | ⚪ |
 
-## İngilizce — 187 anahtar, 213 satır
+## İngilizce — 189 anahtar, 215 satır
 
 Bir anahtarın birden çok kaynak örneği olabilir; her biri ayrı satır.
 
-**Doğrulama adayı — 126 öznitelik** (48 karşılaştırma: bir öznitelik, mümkün olduğunda birden çok yayımlanmış örnekle sınanmıştır)
+**Doğrulama adayı — 128 öznitelik** (48 karşılaştırma: bir öznitelik, mümkün olduğunda birden çok yayımlanmış örnekle sınanmıştır)
 
 | Durum | Öznitelik sayısı |
 |---|---|
 | ✅ örtüşen | 20 |
 | 🟡 belgelenmiş sapma | 2 |
-| 🔍 açık — kaynakta sayısal örnek yok | 104 |
+| 🔍 açık — kaynakta sayısal örnek yok | 106 |
 
 
 **Doğrulama adayı olmayan — 61 öznitelik.** Bunlarda aranacak yayımlanmış bir sayı yoktur.
@@ -440,7 +442,7 @@ Bir anahtarın birden çok kaynak örneği olabilir; her biri ayrı satır.
 
 ### 🔍 Açık — doğrulanabilir, henüz doğrulanmadı
 
-104 anahtar. Kaynak formülü yayımlamış ama o formülün uygulandığı bir sayısal örnek vermemiş. Nicel dilbilimde bu olağandır. `yule_k` başka bir durumdur: Yule (1944) K değerlerini basar, ama bunları tek bir sözcük sınıfının, çoğunlukla adların, sözlükbirimleriyle hesaplar. Araç bütün sözcüklerin yüzey biçimini saydığı için aynı girdiyle karşılaştırılamaz. Bu öznitelikler **test edilmiyor demek değildir** — formül ve sınır durumları kendi test dosyalarında sınanıyor; burada takip edilen yalnız *kaynağın sayısıyla* karşılaştırma.
+106 anahtar. Kaynak formülü yayımlamış ama o formülün uygulandığı bir sayısal örnek vermemiş. Nicel dilbilimde bu olağandır. `yule_k` başka bir durumdur: Yule (1944) K değerlerini basar, ama bunları tek bir sözcük sınıfının, çoğunlukla adların, sözlükbirimleriyle hesaplar. Araç bütün sözcüklerin yüzey biçimini saydığı için aynı girdiyle karşılaştırılamaz. Bu öznitelikler **test edilmiyor demek değildir** — formül ve sınır durumları kendi test dosyalarında sınanıyor; burada takip edilen yalnız *kaynağın sayısıyla* karşılaştırma.
 
 | Anahtar | Kaynak | Durum |
 |---|---|---|
@@ -461,7 +463,9 @@ Bir anahtarın birden çok kaynak örneği olabilir; her biri ayrı satır.
 | `maas_a2` | Maas (1972), as cited in Tweedie & Baayen (1998) p.327, eq. (7); natural logarithm, which reproduces the values in Torruella & Capsada (2013) Table 1; all logarithms in this library are natural | 🔍 |
 | `herdan_vm` | Herdan (1955), as cited in Tweedie & Baayen (1998) p.330, eq. (18) | 🔍 |
 | `honore_r` | Honoré (1979), as cited in Tweedie & Baayen (1998) p.329, eq. (11) | 🔍 |
-| `heaps_beta` | Heaps (1978), as cited in Manning et al. (2008) §5.1.1; the law fits large collections well (p.81, print edition), not short texts; measured at 20 equally spaced points through the text as in Tweedie & Baayen (1998) p.333 | 🔍 |
+| `heaps_beta` | Heaps (1978) p.207, eq. (7.12)–(7.13); measured at 20 equally spaced points through the text as in Tweedie & Baayen (1998) p.333 | 🔍 |
+| `heaps_k` | Heaps (1978) p.207, eq. (7.12)–(7.13), where k and β are "constants that depend on the particular text" | 🔍 |
+| `heaps_r2` | Heaps (1978) p.207, eq. (7.13) | 🔍 |
 | `sichel_s` | Tweedie & Baayen (1998) p.329, eq. (12); they cite Sichel (1975), but the ratio does not appear in that article | 🔍 |
 | `noun_variation` | Lu (2012) Table 2 | 🔍 |
 | `verb_variation` | Lu (2012) Table 2 | 🔍 |

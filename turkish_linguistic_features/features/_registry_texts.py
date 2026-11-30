@@ -1,4 +1,4 @@
-"""Registry metin tabloları — 192 statik anahtarın açıklaması, formülü,
+"""Registry metin tabloları — 194 statik anahtarın açıklaması, formülü,
 ölçüm şartı ve künyesi.
 
 Bu dosya **veridir**, mantık içermez. ``registry.py``'den ayrı durmasının
@@ -65,6 +65,8 @@ FEATURE_DESCRIPTIONS: dict[str, str] = {
     'herdan_vm': "Herdan's Vm; higher = more repetitive",
     'honore_r': "Honoré's R; higher = more words used once, richer vocabulary",
     'heaps_beta': 'vocabulary growth rate',
+    'heaps_k': "Heaps' k: the level vocabulary growth starts from",
+    'heaps_r2': 'fit quality of the Heaps line',
     'entropy': 'Shannon entropy of word frequencies',
     'yule_k': "Yule's K; higher = more repetitive",
     'simpson_d': 'chance that two words drawn without replacement are the same type',
@@ -256,7 +258,7 @@ FEATURE_DESCRIPTIONS: dict[str, str] = {
 
 # Anahtar → NASIL hesaplandığı. Anahtarın kendi satırı yoksa describe_feature
 # grup adındaki satıra düşer; bu yalnız dinamik gruplarda (chars, custom_ngrams)
-# var, 192 statik anahtarın hepsinin kendi satırı var.
+# var, 194 statik anahtarın hepsinin kendi satırı var.
 FEATURE_FORMULAS: dict[str, str] = {
     # ── lexical ─────────────────────────────────────────────────
     'lemma_count': 'V over lemmas',
@@ -280,6 +282,8 @@ FEATURE_FORMULAS: dict[str, str] = {
     'heaps_beta':
         'least-squares slope of log V ~ log N over heaps_points equally spaced prefixes '
         '(k * N / heaps_points), not clipped',
+    'heaps_k': 'exp(intercept) of the heaps_beta fit, so that V ≈ heaps_k * N^heaps_beta',
+    'heaps_r2': 'R² of the heaps_beta fit',
     'entropy': '-sum(p * ln p)',
     'yule_k': '10000 * (sum(f^2) - N) / N^2',
     'simpson_d': 'sum(f(f-1)) / (N(N-1))',
@@ -509,7 +513,9 @@ FEATURE_REQUIRES: dict[str, str] = {
     'maas_a2': 'at least 2 words',
     'herdan_vm': 'at least 1 word',
     'honore_r': 'at least 1 word occurring more than once',
-    'heaps_beta': 'at least 20 words (heaps_points); unreliable on short texts',
+    'heaps_beta': 'at least 20 words (heaps_points)',
+    'heaps_k': 'at least 20 words (heaps_points)',
+    'heaps_r2': 'at least 20 words (heaps_points), and new words must appear after the first point',
     'entropy': 'at least 1 word',
     'yule_k': 'at least 1 word',
     'simpson_d': 'at least 2 words',
@@ -737,9 +743,12 @@ FEATURE_CITATIONS: dict[str, str] = {
     'herdan_vm': 'Herdan (1955), as cited in Tweedie & Baayen (1998) p.330, eq. (18)',
     'honore_r': 'Honoré (1979), as cited in Tweedie & Baayen (1998) p.329, eq. (11)',
     'heaps_beta':
-        'Heaps (1978), as cited in Manning et al. (2008) §5.1.1; the law fits large '
-        'collections well (p.81, print edition), not short texts; measured at 20 equally '
-        'spaced points through the text as in Tweedie & Baayen (1998) p.333',
+        'Heaps (1978) p.207, eq. (7.12)–(7.13); measured at 20 equally spaced points '
+        'through the text as in Tweedie & Baayen (1998) p.333',
+    'heaps_k':
+        'Heaps (1978) p.207, eq. (7.12)–(7.13), where k and β are "constants that depend on '
+        'the particular text"',
+    'heaps_r2': 'Heaps (1978) p.207, eq. (7.13)',
     # Shannon entropisi beş anahtarda kullanılıyor. Formülün kaynağı hepsinde
     # aynı (Shannon 1948); ayrıldıkları yer formülün NEYE uygulandığı. Künye
     # bunu tek tek söylüyor — "Shannon (1948)" deyip bırakmak, dağılımın
@@ -1198,7 +1207,7 @@ BIBLIOGRAPHY: dict[str, str] = {
         'London & New York: Routledge. 535 pp. ISBN 0-415-11494-2 (pbk), 0-415-21761-X (hbk).',
     'Heaps (1978)':
         'Heaps, H. S. (1978). Information Retrieval: Computational and Theoretical '
-        'Aspects. New York: Academic Press.',
+        'Aspects. New York: Academic Press. ISBN 0-12-335750-0.',
     'Herdan (1955)':
         "Herdan, G. (1955). A new derivation and interpretation of Yule's characteristic K. "
         'Zeitschrift für Angewandte Mathematik und Physik, 6. The record was verified from the '
@@ -1242,10 +1251,6 @@ BIBLIOGRAPHY: dict[str, str] = {
         'Malvern, D., Richards, B., Chipere, N., & Durán, P. (2004). Lexical '
         'Diversity and Language Development: Quantification and Assessment. '
         'Basingstoke: Palgrave Macmillan. ISBN 978-1-4039-0232-0. DOI 10.1057/9780230511804.',
-    'Manning et al. (2008)':
-        'Manning, C. D., Raghavan, P., & Schütze, H. (2008). Introduction to '
-        'Information Retrieval. Cambridge University Press. (The file in the archive '
-        'is the 2009 online edition.) DOI 10.1017/CBO9780511809071',
     'McCarthy & Jarvis (2007)':
         'McCarthy, P. M., & Jarvis, S. (2007). vocd: A theoretical and empirical '
         'evaluation. Language Testing, 24(4), 459–488. DOI 10.1177/0265532207080767',

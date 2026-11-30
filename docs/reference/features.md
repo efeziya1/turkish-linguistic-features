@@ -27,7 +27,7 @@ published is a separate question — see the
 
 | Group | Keys | Name |
 |---|---|---|
-| `lexical` | 35 | Lexical richness & frequency |
+| `lexical` | 37 | Lexical richness & frequency |
 | `frequency_structure` | 17 | Frequency structure |
 | `sentence` | 8 | Sentence features |
 | `paragraph` | 3 | Paragraph structure |
@@ -46,7 +46,7 @@ published is a separate question — see the
 
 ## `lexical` — Lexical richness & frequency
 
-35 keys.
+37 keys.
 
 | Key | Description | Formula | Requires | Source |
 |---|---|---|---|---|
@@ -68,7 +68,9 @@ published is a separate question — see the
 | `maas_a2` | Maas' a²; higher = more repetitive | `(ln N - ln V) / (ln N)^2` | at least 2 words | Maas (1972), as cited in Tweedie & Baayen (1998) p.327, eq. (7); natural logarithm, which reproduces the values in Torruella & Capsada (2013) Table 1; all logarithms in this library are natural |
 | `herdan_vm` | Herdan's Vm; higher = more repetitive | `sqrt(sum(f^2) / N^2 - 1 / V)` | at least 1 word | Herdan (1955), as cited in Tweedie & Baayen (1998) p.330, eq. (18) |
 | `honore_r` | Honoré's R; higher = more words used once, richer vocabulary | `100 * ln N / (1 - V1 / V)` | at least 1 word occurring more than once | Honoré (1979), as cited in Tweedie & Baayen (1998) p.329, eq. (11) |
-| `heaps_beta` | vocabulary growth rate | `least-squares slope of log V ~ log N over heaps_points equally spaced prefixes (k * N / heaps_points), not clipped` | at least 20 words (heaps_points); unreliable on short texts | Heaps (1978), as cited in Manning et al. (2008) §5.1.1; the law fits large collections well (p.81, print edition), not short texts; measured at 20 equally spaced points through the text as in Tweedie & Baayen (1998) p.333 |
+| `heaps_beta` | vocabulary growth rate | `least-squares slope of log V ~ log N over heaps_points equally spaced prefixes (k * N / heaps_points), not clipped` | at least 20 words (heaps_points) | Heaps (1978) p.207, eq. (7.12)–(7.13); measured at 20 equally spaced points through the text as in Tweedie & Baayen (1998) p.333 |
+| `heaps_k` | Heaps' k: the level vocabulary growth starts from | `exp(intercept) of the heaps_beta fit, so that V ≈ heaps_k * N^heaps_beta` | at least 20 words (heaps_points) | Heaps (1978) p.207, eq. (7.12)–(7.13), where k and β are "constants that depend on the particular text" |
+| `heaps_r2` | fit quality of the Heaps line | `R² of the heaps_beta fit` | at least 20 words (heaps_points), and new words must appear after the first point | Heaps (1978) p.207, eq. (7.13) |
 | `entropy` | Shannon entropy of word frequencies | `-sum(p * ln p)` | at least 1 word | Shannon (1948), as cited in QUITA §6.1.12 |
 | `yule_k` | Yule's K; higher = more repetitive | `10000 * (sum(f^2) - N) / N^2` | at least 1 word | Yule (1944) p.53, eq. (3.22); Yule counts one word class, mostly nouns (p.3), with the inflected forms of a word as one entry (p.33), this library counts surface forms of all words |
 | `simpson_d` | chance that two words drawn without replacement are the same type | `sum(f(f-1)) / (N(N-1))` | at least 2 words | Simpson (1949), as cited in Bestgen (2023) p.4 (preprint) |
@@ -331,7 +333,7 @@ Created only when you pass `custom_ngrams` to `analyze()`.
 
 ## Bibliography
 
-58 works. Every citation above names at least one of these verbatim, and every entry here is named by at least one citation — both directions are tested.
+57 works. Every citation above names at least one of these verbatim, and every entry here is named by at least one citation — both directions are tested.
 
 **Akana**
 :   Akana — a Rust port of the Zemberek morphological analyser, with Python bindings (Altai Yapay Zeka Teknolojileri A.Ş.). Version 0.12.0. github.com/altaidevorg/akana
@@ -388,7 +390,7 @@ Created only when you pass `custom_ngrams` to `analyze()`.
 :   Göksel, A., & Kerslake, C. (2005). Turkish: A Comprehensive Grammar. London & New York: Routledge. 535 pp. ISBN 0-415-11494-2 (pbk), 0-415-21761-X (hbk).
 
 **Heaps (1978)**
-:   Heaps, H. S. (1978). Information Retrieval: Computational and Theoretical Aspects. New York: Academic Press.
+:   Heaps, H. S. (1978). Information Retrieval: Computational and Theoretical Aspects. New York: Academic Press. ISBN 0-12-335750-0.
 
 **Herdan (1955)**
 :   Herdan, G. (1955). A new derivation and interpretation of Yule's characteristic K. Zeitschrift für Angewandte Mathematik und Physik, 6. The record was verified from the reference list of Tweedie & Baayen (1998). The primary source could not be obtained.
@@ -422,9 +424,6 @@ Created only when you pass `custom_ngrams` to `analyze()`.
 
 **Malvern et al. (2004)**
 :   Malvern, D., Richards, B., Chipere, N., & Durán, P. (2004). Lexical Diversity and Language Development: Quantification and Assessment. Basingstoke: Palgrave Macmillan. ISBN 978-1-4039-0232-0. DOI 10.1057/9780230511804.
-
-**Manning et al. (2008)**
-:   Manning, C. D., Raghavan, P., & Schütze, H. (2008). Introduction to Information Retrieval. Cambridge University Press. (The file in the archive is the 2009 online edition.) DOI 10.1017/CBO9780511809071
 
 **McCarthy & Jarvis (2007)**
 :   McCarthy, P. M., & Jarvis, S. (2007). vocd: A theoretical and empirical evaluation. Language Testing, 24(4), 459–488. DOI 10.1177/0265532207080767

@@ -227,7 +227,7 @@ def _extract_features(
     Returns
     -------
     dict[str, float]
-        Anahtar → değer. Türkçe taban 217, İngilizce 187; ``dep_data``
+        Anahtar → değer. Türkçe taban 219, İngilizce 189; ``dep_data``
         verilmezse her ikisinden de 16 eksik.
 
     Raises
@@ -270,7 +270,7 @@ def _extract_features(
     # birleşik nokta (U+0307) ekler — ttr ve kelime uzunluğu kayardı.
     kucuk_kelimeler = [_kucuk_harf(tok, lang) for tok in kelimeler]
 
-    # ── lexical (35) — yüzey biçim sayar ──────────────────────────────
+    # ── lexical (37) — yüzey biçim sayar ──────────────────────────────
     if istiyor("lexical"):
         freqs, N, V, items = rank_word_freq_table(kucuk_kelimeler, lang)
         feats.update({

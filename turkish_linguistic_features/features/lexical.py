@@ -1,6 +1,6 @@
 """Sözcüksel temel: frekans tablosu ve klasik kelime zenginliği ölçütleri.
 
-Bu modül 36 öznitelik anahtarı üretir (`lexical` grubunun 35'inden 32'si ve
+Bu modül 38 öznitelik anahtarı üretir (`lexical` grubunun 37'sinden 34'ü ve
 ``frequency_structure`` grubunun dört Zipf ölçüsü; ``lemma_count`` ve ``word_count``
 ``extractor``'da sayılır, ``lexical_density`` ``syntactic.py``'de):
 
@@ -17,6 +17,7 @@ Bu modül 36 öznitelik anahtarı üretir (`lexical` grubunun 35'inden 32'si ve
 - 2026-10-06 (4): ``cttr`` · ``summer_s`` · ``maas_a2`` · ``herdan_vm``
 - 2026-10-08 (4): ``honore_r`` · ``type_count`` · ``hapax_count`` ·
   ``dislegomena_count``
+- 2026-11-27 (2): ``heaps_k`` · ``heaps_r2``
 
 Bütün fonksiyonlar saftır: girdi token listesi, çıktı sayı. NLP modeli
 gerekmez — tokenizasyonu çağıran taraf yapmıştır.
@@ -221,20 +222,27 @@ def rare_word_metrics(tokens: list[str]) -> dict[str, float]:
 
 
 def heaps_beta(tokens: list[str], points: int = DEFAULT_PARAMS.heaps_points) -> dict[str, float]:
-    """Heaps yasası ``V = K·N^β``; ``log V ~ β·log N`` regresyonunun eğimi.
+    """Heaps yasası ``V = k·N^β``; ``log V ~ β·log N`` regresyonunun eğimi, kesişimi ve R²'si.
 
-    Metin uzadıkça kelime dağarcığının ne hızla büyüdüğünü ölçer.
+    ``heaps_beta`` metin uzadıkça kelime dağarcığının ne hızla büyüdüğünü,
+    ``heaps_k`` büyümenin hangi düzeyden başladığını, ``heaps_r2`` noktaların
+    doğruya ne kadar oturduğunu ölçer. Üçü aynı regresyondan çıkar:
+    ``heaps_k = exp(kesişim)`` (Heaps 1978 s.207, denk. 7.12–7.13; 2026-11-27,
+    Efe). Doğal logaritma, ``exp`` ile geri alındığı için k tabandan bağımsızdır.
+    R² ``zipf_r2`` ile aynı biçimde; tip sayısı hiç değişmezse (``ss_tot = 0``)
+    tanımsız, NaN.
 
     Ölçüm noktaları metin boyunca ``points`` (20) eşit nokta: ``⌊k·N/points⌋``,
     k = 1…points (Tweedie & Baayen 1998 s.333; 2026-10-27, Efe). Her metin aynı
     sayıda noktayla ölçülür, metin uzunluğundan bağımsız. En az uzunluk sınırı yok
     (alanyazında sayı yok); ``points``'ten kısa metinde noktalar çakışacağı için NaN.
-    Yasa büyük derlemlerde iyi uyar, kısa metinlerde güvenilir değildir (Manning
-    vd. 2008 s.81). ``0.0`` gerçek sıfır eğimdir (hep aynı kelime).
+    Kısa metinde yasanın uyumunu gözetmek kullananın işi; künyede not yok
+    (2026-11-27, Efe). ``0.0`` gerçek sıfır eğimdir (hep aynı kelime).
 
     β kırpılmaz (2026-09-17, Efe): tip sayısı hiç azalmadığı için eğim eksi
     olamaz, ama tekrarla başlayıp açılan metinde 1'i aşabilir ve olduğu gibi
-    yazılır. Ölçek bu yüzden ``score``, ``ratio_0_1`` değil.
+    yazılır. Ölçek bu yüzden ``score``, ``ratio_0_1`` değil. Uç değerler: hepsi
+    aynı kelimeyse ``β = 0, k = 1``; hepsi farklıysa ``β = 1, k = 1``.
 
     Raises
     ------
@@ -246,7 +254,8 @@ def heaps_beta(tokens: list[str], points: int = DEFAULT_PARAMS.heaps_points) -> 
         raise ValueError(f"points must be at least 2: {points}")
     N = len(tokens)
     if N < points:
-        return {"heaps_beta": math.nan}     # noktalar çakışır, eğim ölçülmez
+        # noktalar çakışır, eğim, kesişim ve uyum ölçülmez
+        return {"heaps_beta": math.nan, "heaps_k": math.nan, "heaps_r2": math.nan}
 
     nt = [k * N // points for k in range(1, points + 1)]
 
@@ -261,8 +270,16 @@ def heaps_beta(tokens: list[str], points: int = DEFAULT_PARAMS.heaps_points) -> 
         onceki = kesim
         vt.append(len(gorulen))
 
-    beta = float(np.polyfit(np.log(nt), np.log(vt), 1)[0])
-    return {"heaps_beta": round(beta, 4) + 0.0}      # + 0.0: -0.0 → 0.0
+    log_n, log_v = np.log(nt), np.log(vt)
+    egim, kesisim = np.polyfit(log_n, log_v, 1)
+    ss_res = float(np.sum((log_v - (egim * log_n + kesisim)) ** 2))
+    ss_tot = float(np.sum((log_v - log_v.mean()) ** 2))
+    r2 = 1.0 - ss_res / ss_tot if ss_tot > 1e-12 else math.nan   # V sabit: 0/0
+    return {
+        "heaps_beta": round(float(egim), 4) + 0.0,    # + 0.0: -0.0 → 0.0
+        "heaps_k": round(math.exp(float(kesisim)), 4),
+        "heaps_r2": round(r2, 4),
+    }
 
 
 # ── T05: pencereli ve eğri tabanlı zenginlik ──────────────────────────
