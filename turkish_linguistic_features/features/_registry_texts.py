@@ -1031,7 +1031,7 @@ FEATURE_CITATIONS: dict[str, str] = {
         'Coleman & Liau (1975) p.284; the formula is a composition of two equations, '
         'it does not appear in this form in the article',
     'lix':
-        'Björnsson (1968), as cited in Anderson (1983) p.490; long word = 7+ letters',
+        'Björnsson (1968), as cited in Anderson (1983) p.491; long word = 7+ letters',
     'long_word_ratio': 'Anderson (1983) p.491; long word = 7+ letters',
     'kalyoncu_kl':
         'Kalyoncu (2025) p.71-72, nine counting rules; word list Appendix 1, pp.129-160; '
