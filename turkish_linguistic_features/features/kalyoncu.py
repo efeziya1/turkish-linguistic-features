@@ -17,7 +17,10 @@ sınıf düzeyi tabloları s.101–105. Kararlar 2026-10-27 (Efe, S1–S10):
   Belirsizlikte Akana'nın gidericisinin seçtiği çözümleme. Çözümlenemeyen sözcükte gövde küçük harfli sözcük.
 - **KL:** listede olmayan sözcük / sözcük × 100. Sözcük şu üç biçimden biri listedeyse liste
   içidir: küçük harfli kendisi, gövdesi, fiilse gövde + -mak/-mek (yumuşamış son ünsüz
-  sertleştirilerek de denenir). Karşılaştırmada şapka iki tarafta da silinir (TOMA ile aynı,
+  sertleştirilerek de denenir). Akana'nın kalıplaşmış tek parça çözümlediği biçimde
+  (``içinde``, ``sırasında``: Adv/Postp) yalnız çekim eki taşıyan öteki okumanın kökü de
+  denenir (``iç``, ``sıra``): 2. kural çekimli hâli liste içi sayar (2026-12-01, Efe).
+  Karşılaştırmada şapka iki tarafta da silinir (TOMA ile aynı,
   Kalyoncu vd. 2026 s.298). Özel ad (1. kural) ve sayı (9. kural) paydada kalır, paya girmez.
 - **Özel ad:** ``PROPN`` etiketli sözcük. Türkçede ön işleme Akana'nın ad tanıyıcısının kişi, yer,
   kurum dediği sözcükleri ``PROPN`` yapar (0.4.0, Efe, 2026-11-25); 0.3.0'daki büyük harf kuralı
@@ -180,12 +183,15 @@ def _bir_kez_oran(govdeler: list[str], pencere: int) -> float:
 
 def kalyoncu_features(words: list[str], pos: list[tuple[str, str]], lemmas: list[str],
                       morphemes: list[Any], sentences: list[list[str]],
-                      params: FeatureParams | None = None) -> dict[str, float]:
+                      params: FeatureParams | None = None,
+                      inflected_roots: list[tuple[str, ...]] | None = None) -> dict[str, float]:
     """KL, TTR, KCO, YCO, OCU ve K1–K4 (Kalyoncu 2025).
 
     Girdiler ``word_view``'un sözcük başına listeleri; ``sentences`` sözcükleri tümce tümce
     verir ve sırayla ``words``'ü oluşturur. Gövde, fiilimsi ve tümce sayımı ``morphemes`` ve
-    ``lemmas``'tan (Akana'nın seçtiği çözümleme).
+    ``lemmas``'tan (Akana'nın seçtiği çözümleme). ``inflected_roots`` sözcük başına
+    kalıplaşmış biçimin çekimli kökleridir (``içinde`` → ``iç``); biri listedeyse sözcük liste
+    içidir (2. kural, 2026-12-01, Efe).
     """
     if params is None:
         params = DEFAULT_PARAMS
@@ -213,7 +219,9 @@ def kalyoncu_features(words: list[str], pos: list[tuple[str, str]], lemmas: list
             fiil = govde_fiil_mi(m)
             govdeler.append(gov)
             sayi = sayi_mi(etiket, m)
-            if not (sayi or ozel_ad_mi(etiket)) and not _listede(w, gov, fiil):
+            kokler = inflected_roots[i - 1] if inflected_roots else ()
+            if (not (sayi or ozel_ad_mi(etiket)) and not _listede(w, gov, fiil)
+                    and not any(_listede(k, k, False) for k in kokler)):
                 liste_disi += 1
             if fiilimsi_mi(m):
                 c_fiilimsi += 1

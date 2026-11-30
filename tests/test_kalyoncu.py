@@ -173,6 +173,27 @@ def test_kl_ozel_ad_ve_sayi_liste_ici_sapka_silinir():
     assert sonuc["kalyoncu_kl"] == round(100 / 7, 4)
 
 
+def test_kl_kaliplasmis_bicimin_cekimli_koku_liste_ici():
+    """Akana "içinde"yi tek parça belirteç çözümler; çekimli okumanın kökü "iç" listede: 2. kural
+    çekimli hâli liste içi sayar (2026-12-01, Efe). Kök verilmezse liste dışıdır."""
+    icinde = (("Adv", "içinde", False),)
+    girdi = _girdi([("içinde", "ADV", "içinde", icinde), ("geldi", "VERB", "gel", GELDI)])
+    assert kalyoncu_features(*girdi)["kalyoncu_kl"] == 50.0
+    assert kalyoncu_features(*girdi, None, [("iç",), ()])["kalyoncu_kl"] == 0.0
+    assert kalyoncu_features(*girdi, None, [("xqzt",), ()])["kalyoncu_kl"] == 50.0
+
+
+@pytest.mark.tr_model
+def test_kl_kaliplasmis_bicim_uctan_uca():
+    """Ön işleme "içinde"nin çekimli kökünü verir; KL'de liste içi sayılır (2026-12-01, Efe)."""
+    import turkish_linguistic_features as tlf
+    from turkish_linguistic_features._analyze import _get_preprocessor
+    p = _get_preprocessor("tr", None).process("Evin içinde oturduk.")
+    i = list(p.surface_tokens).index("içinde")
+    assert "iç" in p.inflected_roots[i]
+    assert tlf.analyze("Evin içinde oturduk.", lang="tr")["kalyoncu_kl"] == 0.0
+
+
 def test_kl_fiil_mastarla_ve_yumusamis_unsuz_sertlesmis_bulunur():
     girdi = _girdi([("gelebildi", "VERB", "gel", GELEBILDI),
                     ("küçültülmek", "VERB", "küçül", KUCULTULMEK),

@@ -123,7 +123,7 @@ from .syntactic import (
     verb_distance_stats,
     word_ngram_counts,
 )
-from .word_alignment import WordView, word_view
+from .word_alignment import WordView, word_token_indices, word_view
 
 __all__ = ["_extract_features"]
 
@@ -212,6 +212,7 @@ def _extract_features(
     groups: list[str] | None = None,
     params: FeatureParams | None = None,
     dep_data: Any = None,
+    inflected_roots: list[tuple[str, ...]] | None = None,
 ) -> dict[str, float]:
     """Registry'de kayıtlı öznitelikleri üretir.
 
@@ -408,8 +409,14 @@ def _extract_features(
             feats.update(turkish_readability_formulas(raw_text, surface_tokens))
             # Kalyoncu (2025) K1–K4 Akana ister; girdi yoksa ölçülemez (K4), anahtar yine üretilir.
             if wv.morphemes is not None:
+                # Kalıplaşmış biçimin çekimli kökleri, sözcüğün etiketli tokenından (KL, 2. kural).
+                kokler = None
+                if inflected_roots:
+                    kokler = [inflected_roots[i] if i is not None else ()
+                              for i in word_token_indices(raw_text, surface_tokens, pos_data,
+                                                          lang, kesimler)]
                 feats.update(kalyoncu_features(wv.words, wv.pos, wv.lemmas, wv.morphemes,
-                                               wv.sentences, params))
+                                               wv.sentences, params, kokler))
             else:
                 feats.update(dict.fromkeys(KALYONCU_KEYS, math.nan))
         else:

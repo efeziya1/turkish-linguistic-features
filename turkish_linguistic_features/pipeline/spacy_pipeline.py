@@ -163,8 +163,8 @@ class Preprocessor:
         return (surface_tokens, pos_data, morph_tags, sentences_as_tokens,
                 lemma_tokens, dep_data)
 
-    def _akana(self, surface: list[str],
-               pos: list[tuple[str, str]]) -> tuple[tuple[tuple[Morpheme, ...], ...], list[str]]:
+    def _akana(self, surface: list[str], pos: list[tuple[str, str]]
+               ) -> tuple[tuple[tuple[Morpheme, ...], ...], list[str], tuple[tuple[str, ...], ...]]:
         """Turkish ``morpheme_lists`` and ``lemma_tokens`` from Akana, sentence by sentence.
 
         Akana's disambiguator picks each token's analysis within a sentence of the library's
@@ -184,7 +184,7 @@ class Preprocessor:
         morfemler = tuple(m for m, _ in secilen)
         lemmas = [_kucuk_harf(lem, "tr")
                   for (_, lem), (_, p) in zip(secilen, pos, strict=True) if p not in NON_WORD_POS]
-        return morfemler, lemmas
+        return morfemler, lemmas, tuple(morf.inflected_roots(surface, secilen))
 
     def _morph(self) -> AkanaBackend:
         if self._morph_backend is None:
@@ -238,9 +238,10 @@ class Preprocessor:
             dep += d
 
         morfemler: tuple[tuple[Morpheme, ...], ...] = ()
+        kokler: tuple[tuple[str, ...], ...] = ()
         if self.lang == "tr":
             # İngilizcede morpheme_lists boş (K11), lemma spaCy'nin.
-            morfemler, lemma = self._akana(surface, pos)
+            morfemler, lemma, kokler = self._akana(surface, pos)
 
         return ProcessedText(
             raw_text=raw_text,
@@ -252,6 +253,7 @@ class Preprocessor:
             morph_tags=tuple(morph),
             lang=self.lang,
             dep_data=tuple(dep),
+            inflected_roots=kokler,
         )
 
     def process(self, text: str, show_progress: bool = False) -> ProcessedText:

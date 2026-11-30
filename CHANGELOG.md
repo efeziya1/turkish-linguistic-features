@@ -112,6 +112,12 @@ lemma-based values change.
 
 ### Fixed
 
+- `kalyoncu_kl` applies Kalyoncu's rule 2 (an inflected form of a listed word is in the list)
+  to forms Akana reads as one fixed adverb or postposition: `içinde` is found as `iç`,
+  `sırasında` as `sıra`, `dünyada` as `dünya`. Only readings with inflectional suffixes are
+  tried; derived words stay out (rule 3 is not applied). On the 57 TOMA texts the mean distance
+  from the expert values drops: KL 2.72 → 2.15, K2 2.80 → 2.39, K3 2.77 → 2.40, K4 2.75 →
+  2.17.
 - `question_sent_ratio` counts sentences ending in `?!` or `?..`.
 - A number before a capitalised word ends the sentence when it has four digits or follows
   `yüzde`, `bin`, `milyon` or `milyar` (`Yıl 1953. Bunun…`); it is read as a number, not an

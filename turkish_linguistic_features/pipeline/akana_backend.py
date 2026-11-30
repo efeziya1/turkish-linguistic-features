@@ -94,11 +94,18 @@ def _cevir(cozumleme: dict) -> Analysis:
     return morfemler, _govde(morfemler, _dictionary_lemma(lemma, tur), lemma)[0]
 
 
+# Kalıplaşmış tek parça çözümleme türleri: Akana ``içinde``'yi ``içinde:Adv`` diye verir.
+_KALIPLASMIS = frozenset({"Adv", "Postp", "Det", "Pron", "Conj"})
+# Kalıplaşmış biçimin çekimli okuması bu türlerden birinin kökünde aranır.
+_CEKIMLI_KOK_TURU = frozenset({"Noun", "Adj", "Pron", "Adv"})
+
+
 class AkanaBackend:
     """Tümce → türce başına kök ve ekler, Akana'nın belirsizlik gidericisiyle."""
 
     def __init__(self) -> None:
         self._secici: akana.Disambiguator | None = None
+        self._morfoloji: akana.Morphology | None = None
 
     def _ensure_loaded(self) -> None:
         if self._secici is None:
@@ -141,6 +148,38 @@ class AkanaBackend:
                 out.append(((("Unk", tok, False),), _KESME.split(tok, maxsplit=1)[0] or tok))
             else:
                 out.append(_cevir(c))
+        return out
+
+    def inflected_roots(self, tokens: list[str],
+                        analyses: list[tuple[tuple[Morpheme, ...], str]]) -> list[tuple[str, ...]]:
+        """Kalıplaşmış tek parça çözümlenen türcenin çekimli okumalarının kökleri.
+
+        Akana ``içinde``, ``sırasında``, ``dünyada`` gibi biçimleri tek parça belirteç ya da
+        ilgeç olarak çözümler; sözlükbirimi biçimin kendisidir. Aynı biçimin yalnız çekim eki
+        taşıyan öteki okumalarının kökleri döner (``içinde`` → ``iç``): Kalyoncu'nun 2. kuralı
+        listedeki sözcüğün çekimli hâlini liste içi sayar (KL, 2026-12-01, Efe). Yapım ekli
+        okuma alınmaz (3. kural uygulanmıyor). Öteki türcelerde boş demet. ``analyses``
+        ``analyze_sentence``'in çıktısıdır.
+        """
+        self._ensure_loaded()
+        if self._morfoloji is None:
+            self._morfoloji = akana.Morphology()
+        out: list[tuple[str, ...]] = []
+        for tok, (morfemler, lemma) in zip(tokens, analyses, strict=True):
+            kucuk = tok.lower()
+            if morfemler[0][0] not in _KALIPLASMIS or lemma.lower() != kucuk:
+                out.append(())
+                continue
+            kokler: list[str] = []
+            for okuma in self._morfoloji.analyze(tok):
+                kok = okuma["root"].lower()
+                if kok == kucuk or okuma.get("primary_pos") not in _CEKIMLI_KOK_TURU:
+                    continue
+                if any(turetim for _, _, turetim in _cevir(okuma)[0][1:]):
+                    continue
+                if kok not in kokler:
+                    kokler.append(kok)
+            out.append(tuple(kokler))
         return out
 
     def proper_noun_spans(self, text: str) -> list[tuple[int, int]]:
