@@ -2178,7 +2178,7 @@
 published source; they were chosen by measurement on newspaper columns, with the default sentence rule
 and the default word.
 This document records that measurement.</p>
-<p><strong>Measured:</strong> 2026-10-06; re-measured with version 0.3.0 (2026-11-04). The thresholds did not change.</p>
+<p><strong>Measured:</strong> 2026-10-06; re-measured with version 0.4.0 (2026-11-30). The thresholds did not change.</p>
 <h2 id="result">Result<a class="headerlink" href="#result" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -2231,13 +2231,13 @@ leave out keeps the value above (<a href="../en/how-to/parameters/">details</a>)
 </tr>
 <tr>
 <td>Words measured</td>
-<td>2,108,415</td>
-<td>1,078,588</td>
+<td>2,108,445</td>
+<td>1,078,604</td>
 </tr>
 <tr>
 <td><strong>Sentences measured</strong></td>
-<td><strong>198,225</strong></td>
-<td><strong>52,745</strong></td>
+<td><strong>198,390</strong></td>
+<td><strong>52,743</strong></td>
 </tr>
 </tbody>
 </table>
@@ -2248,8 +2248,7 @@ corpora's author folder names; the same author can be spelled differently across
 Sentences and words were counted exactly as the <code>sentence</code> group counts them, with the
 library's default sentence rule and default word; both are defined, with examples, in
 <a href="../en/explanation/concepts/#word-and-sentence">Concepts</a>. A sentence's length is the number
-of words in it, and a sentence with no letter in it is not counted. Only these lengths were
-needed, so no other feature was computed.</p>
+of words in it. Only these lengths were needed, so no other feature was computed.</p>
 <p>The 15th and 85th percentiles were chosen as thresholds. A criterion such as
 "mean of the outliers" was not used, because defining an outlier already
 requires a threshold, and deriving the threshold from it would be circular.</p>
@@ -2258,8 +2257,8 @@ requires a threshold, and deriving the threshold from it would be circular.</p>
 <thead>
 <tr>
 <th>Percentile</th>
-<th>TR (n = 198,225)</th>
-<th>EN (n = 52,745)</th>
+<th>TR (n = 198,390)</th>
+<th>EN (n = 52,743)</th>
 </tr>
 </thead>
 <tbody>
@@ -2310,7 +2309,7 @@ requires a threshold, and deriving the threshold from it would be circular.</p>
 </tr>
 </tbody>
 </table>
-<p>In Turkish the 85th percentile sits on the boundary: at 17, 14.9% of sentences count as long; at 18, 12.9%.</p>
+<p>In Turkish the 85th percentile sits on the boundary: at 17, 14.9% of sentences count as long; at 18, 12.8%.</p>
 <h3 id="short-and-long-sentences">Short and long sentences<a class="headerlink" href="#short-and-long-sentences" title="Permanent link">&para;</a></h3>
 <p>A <strong>short sentence</strong> is shorter than the threshold (fewer words than <code>short_sent_threshold</code>); a
 <strong>long sentence</strong> is longer than the threshold (more words than <code>long_sent_threshold</code>). A
@@ -2329,7 +2328,7 @@ carry what a subordinate clause carries in an analytic language. The surface
 word count does not measure the same thing in the two languages.</p>
 <h2 id="comparison-with-atesman-1997">Comparison with Ateşman (1997)<a class="headerlink" href="#comparison-with-atesman-1997" title="Permanent link">&para;</a></h2>
 <p>Ateşman (1997, p.73) gives 9–10 words as the mean sentence length of Turkish; the
-corpus median (9.0) agrees with it, and the mean is 10.64 words. In English columns the mean
+corpus median (9.0) agrees with it, and the mean is 10.63 words. In English columns the mean
 is 20.45 words. That is longer than the 14–15 words Ateşman gives for English, following
 Flesch, but inside the 8–29-word range Flesch (1948, p.230) gives across genres; the
 difference most likely comes from genre.</p>

@@ -2178,7 +2178,7 @@
 <h1 id="tumce-uzunlugu-esiklerinin-kalibrasyonu">Tümce uzunluğu eşiklerinin kalibrasyonu<a class="headerlink" href="#tumce-uzunlugu-esiklerinin-kalibrasyonu" title="Permanent link">&para;</a></h1>
 <p><code>short_sent_threshold</code> ve <code>long_sent_threshold</code> yayımlanmış bir kaynaktan
 alınmadı, gazete köşe yazılarında, varsayılan tümce kuralı ve varsayılan sözcükle ölçülerek seçildi. Bu belge ölçümü kayda geçirir.</p>
-<p><strong>Ölçüm:</strong> 2026-10-06; sürüm 0.3.0 ile yeniden ölçüldü (2026-11-04). Eşikler değişmedi.</p>
+<p><strong>Ölçüm:</strong> 2026-10-06; sürüm 0.4.0 ile yeniden ölçüldü (2026-11-30). Eşikler değişmedi.</p>
 <h2 id="sonuc">Sonuç<a class="headerlink" href="#sonuc" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -2201,8 +2201,8 @@ alınmadı, gazete köşe yazılarında, varsayılan tümce kuralı ve varsayıl
 </tr>
 </tbody>
 </table>
-<p>Eşikler <code>analyze(lang=...)</code> çağrısında dile göre uygulanır. Kendi eşiğinizi
-<code>FeatureParams</code> ile verirseniz o kazanır; vermediğiniz alan yukarıdaki
+<p>Eşikler <code>analyze(lang=...)</code> çağrısında dile göre uygulanır. Eşik
+<code>FeatureParams</code> ile verilirse o kazanır; verilmeyen alan yukarıdaki
 değerinde kalır (<a href="../tr/nasil/parametreler/">ayrıntı</a>).</p>
 <h2 id="yontem">Yöntem<a class="headerlink" href="#yontem" title="Permanent link">&para;</a></h2>
 <table>
@@ -2231,13 +2231,13 @@ değerinde kalır (<a href="../tr/nasil/parametreler/">ayrıntı</a>).</p>
 </tr>
 <tr>
 <td>Ölçülen sözcük</td>
-<td>2.108.415</td>
-<td>1.078.588</td>
+<td>2.108.445</td>
+<td>1.078.604</td>
 </tr>
 <tr>
 <td><strong>Ölçülen tümce</strong></td>
-<td><strong>198.225</strong></td>
-<td><strong>52.745</strong></td>
+<td><strong>198.390</strong></td>
+<td><strong>52.743</strong></td>
 </tr>
 </tbody>
 </table>
@@ -2248,8 +2248,7 @@ olabiliyor (<code>canDundar</code> / <code>candundar</code>), ham adlarla sayım
 yayımlanır. Tümceler ve sözcükler <code>sentence</code> grubunun saydığı gibi, aracın varsayılan
 tümce kuralı ve varsayılan sözcüğüyle sayıldı; ikisinin örnekli tanımı
 <a href="../tr/aciklama/kavramlar/#sozcuk-ve-tumce">Kavramlar</a> sayfasında. Bir tümcenin uzunluğu
-içindeki sözcük sayısıdır; hiç harf içermeyen tümce sayılmaz. Yalnız bu uzunluklar gerektiği
-için başka öznitelik hesaplanmadı.</p>
+içindeki sözcük sayısıdır. Yalnız bu uzunluklar gerektiği için başka öznitelik hesaplanmadı.</p>
 <p>Eşik olarak 15. ve 85. yüzdelik seçildi. "Aykırı değer ortalaması" gibi bir
 ölçüt kullanılmadı, çünkü "aykırı değer" tanımı zaten bir eşik gerektirir ve
 eşiği oradan türetmek döngüsel olurdu.</p>
@@ -2258,8 +2257,8 @@ eşiği oradan türetmek döngüsel olurdu.</p>
 <thead>
 <tr>
 <th>Yüzdelik</th>
-<th>TR (n = 198.225)</th>
-<th>EN (n = 52.745)</th>
+<th>TR (n = 198.390)</th>
+<th>EN (n = 52.743)</th>
 </tr>
 </thead>
 <tbody>
@@ -2310,7 +2309,7 @@ eşiği oradan türetmek döngüsel olurdu.</p>
 </tr>
 </tbody>
 </table>
-<p>Türkçede 85. yüzdelik sınırda: 17 eşiğinde tümcelerin %14,9'u, 18'de %12,9'u uzun sayılır.</p>
+<p>Türkçede 85. yüzdelik sınırda: 17 eşiğinde tümcelerin %14,9'u, 18'de %12,8'i uzun sayılır.</p>
 <h3 id="ksa-ve-uzun-tumce">Kısa ve uzun tümce<a class="headerlink" href="#ksa-ve-uzun-tumce" title="Permanent link">&para;</a></h3>
 <p><strong>Kısa tümce</strong> eşikten kısa olandır (<code>short_sent_threshold</code>'dan az sözcük), <strong>uzun tümce</strong>
 eşikten uzun olandır (<code>long_sent_threshold</code>'dan çok sözcük). Uzunluğu eşiğe eşit tümce
@@ -2329,7 +2328,7 @@ tümcenin taşıdığı bilgiyi yüklenebiliyor. Yüzeysel sözcük sayısı iki
 şeyi ölçmüyor.</p>
 <h2 id="atesman-1997-ile-karslastrma">Ateşman (1997) ile karşılaştırma<a class="headerlink" href="#atesman-1997-ile-karslastrma" title="Permanent link">&para;</a></h2>
 <p>Ateşman (1997, s.73) Türkçede ortalama tümce uzunluğunu 9-10 sözcük olarak veriyor;
-derlemin ortancası (9,0) bununla tutuyor; ortalama 10,64 sözcüktür. İngilizce köşe yazılarında
+derlemin ortancası (9,0) bununla tutuyor; ortalama 10,63 sözcüktür. İngilizce köşe yazılarında
 ortalama 20,45 sözcüktür. Bu, Ateşman'ın Flesch'e dayanarak İngilizce için verdiği 14-15
 sözcükten uzundur, ama Flesch'in (1948, s.230) metin türüne göre verdiği 8-29 sözcük
 aralığının içindedir; fark büyük olasılıkla metin türünden gelir.</p>

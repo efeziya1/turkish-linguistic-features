@@ -2372,7 +2372,7 @@ published is a separate question — see the
 <tbody>
 <tr>
 <td><code>lexical</code></td>
-<td>35</td>
+<td>37</td>
 <td>Lexical richness &amp; frequency</td>
 </tr>
 <tr>
@@ -2382,7 +2382,7 @@ published is a separate question — see the
 </tr>
 <tr>
 <td><code>sentence</code></td>
-<td>8</td>
+<td>10</td>
 <td>Sentence features</td>
 </tr>
 <tr>
@@ -2439,7 +2439,7 @@ published is a separate question — see the
 </table>
 <p><code>morphological_akana</code> is produced for Turkish only.</p>
 <h2 id="lexical-lexical-richness-frequency"><code>lexical</code> — Lexical richness &amp; frequency<a class="headerlink" href="#lexical-lexical-richness-frequency" title="Permanent link">&para;</a></h2>
-<p>35 keys.</p>
+<p>37 keys.</p>
 <table>
 <thead>
 <tr>
@@ -2581,8 +2581,22 @@ published is a separate question — see the
 <td><code>heaps_beta</code></td>
 <td>vocabulary growth rate</td>
 <td><code>least-squares slope of log V ~ log N over heaps_points equally spaced prefixes (k * N / heaps_points), not clipped</code></td>
-<td>at least 20 words (heaps_points); unreliable on short texts</td>
-<td>Heaps (1978), as cited in Manning et al. (2008) §5.1.1; the law fits large collections well (p.81, print edition), not short texts; measured at 20 equally spaced points through the text as in Tweedie &amp; Baayen (1998) p.333</td>
+<td>at least 20 words (heaps_points)</td>
+<td>Heaps (1978) p.207, eq. (7.12)–(7.13); measured at 20 equally spaced points through the text as in Tweedie &amp; Baayen (1998) p.333</td>
+</tr>
+<tr>
+<td><code>heaps_k</code></td>
+<td>Heaps' k: the level vocabulary growth starts from</td>
+<td><code>exp(intercept) of the heaps_beta fit, so that V ≈ heaps_k * N^heaps_beta</code></td>
+<td>at least 20 words (heaps_points)</td>
+<td>Heaps (1978) p.207, eq. (7.12)–(7.13), where k and β are "constants that depend on the particular text"</td>
+</tr>
+<tr>
+<td><code>heaps_r2</code></td>
+<td>fit quality of the Heaps line</td>
+<td><code>R² of the heaps_beta fit</code></td>
+<td>at least 20 words (heaps_points), and new words must appear after the first point</td>
+<td>Heaps (1978) p.207, eq. (7.13)</td>
 </tr>
 <tr>
 <td><code>entropy</code></td>
@@ -2833,7 +2847,7 @@ published is a separate question — see the
 </tbody>
 </table>
 <h2 id="sentence-sentence-features"><code>sentence</code> — Sentence features<a class="headerlink" href="#sentence-sentence-features" title="Permanent link">&para;</a></h2>
-<p>8 keys.</p>
+<p>10 keys.</p>
 <table>
 <thead>
 <tr>
@@ -2886,6 +2900,20 @@ published is a separate question — see the
 <td><code>median words per sentence</code></td>
 <td>at least 1 sentence</td>
 <td>Yule (1939) p.369, median sentence length alongside the mean</td>
+</tr>
+<tr>
+<td><code>sent_len_std</code></td>
+<td>spread of sentence lengths (standard deviation)</td>
+<td><code>population standard deviation of words per sentence (divided by n)</code></td>
+<td>at least 2 sentences</td>
+<td>Yule (1939) p.371, standard deviation of the sentence-length distributions; Yule worked from 5-word classes, this library from raw lengths</td>
+</tr>
+<tr>
+<td><code>sent_len_iqr</code></td>
+<td>range covered by the middle half of sentence lengths (Q3 - Q1)</td>
+<td><code>Q3 - Q1 of words per sentence, linear interpolation between values</code></td>
+<td>at least 2 sentences</td>
+<td>Yule (1939) p.369, interquartile range as the measure of dispersion; Yule interpolated the quartiles within 5-word classes, this library uses raw lengths</td>
 </tr>
 <tr>
 <td><code>sent_len_entropy</code></td>
@@ -3711,7 +3739,7 @@ published is a separate question — see the
 <td>Björnsson's LIX (EN)</td>
 <td><code>words/sentence + 100 * long words/words, long = 7+ letters</code></td>
 <td>at least 1 word</td>
-<td>Björnsson (1968), as cited in Anderson (1983) p.490; long word = 7+ letters</td>
+<td>Björnsson (1968), as cited in Anderson (1983) p.491; long word = 7+ letters</td>
 </tr>
 <tr>
 <td><code>polysyllabic_word_ratio</code></td>
@@ -3973,7 +4001,7 @@ published is a separate question — see the
 <p>Dynamic group: keys are generated with the prefix <code>ngram_</code>. The description, formula and requirement below are stated at the group level, not per key.</p>
 <p>Created only when you pass <code>custom_ngrams</code> to <code>analyze()</code>.</p>
 <h2 id="bibliography">Bibliography<a class="headerlink" href="#bibliography" title="Permanent link">&para;</a></h2>
-<p>58 works. Every citation above names at least one of these verbatim, and every entry here is named by at least one citation — both directions are tested.</p>
+<p>57 works. Every citation above names at least one of these verbatim, and every entry here is named by at least one citation — both directions are tested.</p>
 <dl>
 <dt><strong>Akana</strong></dt>
 <dd>Akana — a Rust port of the Zemberek morphological analyser, with Python bindings (Altai Yapay Zeka Teknolojileri A.Ş.). Version 0.12.0. github.com/altaidevorg/akana</dd>
@@ -4012,7 +4040,7 @@ published is a separate question — see the
 <dt><strong>Göksel &amp; Kerslake (2005)</strong></dt>
 <dd>Göksel, A., &amp; Kerslake, C. (2005). Turkish: A Comprehensive Grammar. London &amp; New York: Routledge. 535 pp. ISBN 0-415-11494-2 (pbk), 0-415-21761-X (hbk).</dd>
 <dt><strong>Heaps (1978)</strong></dt>
-<dd>Heaps, H. S. (1978). Information Retrieval: Computational and Theoretical Aspects. New York: Academic Press.</dd>
+<dd>Heaps, H. S. (1978). Information Retrieval: Computational and Theoretical Aspects. New York: Academic Press. ISBN 0-12-335750-0.</dd>
 <dt><strong>Herdan (1955)</strong></dt>
 <dd>Herdan, G. (1955). A new derivation and interpretation of Yule's characteristic K. Zeitschrift für Angewandte Mathematik und Physik, 6. The record was verified from the reference list of Tweedie &amp; Baayen (1998). The primary source could not be obtained.</dd>
 <dt><strong>Herdan (1960/1964)</strong></dt>
@@ -4035,8 +4063,6 @@ published is a separate question — see the
 <dd>Maas, H.-D. (1972). Zusammenhang zwischen Wortschatzumfang und Länge eines Textes. Zeitschrift für Literaturwissenschaft und Linguistik, 8, 73–79. The record was verified from the reference list of Tweedie &amp; Baayen (1998). The primary source could not be obtained.</dd>
 <dt><strong>Malvern et al. (2004)</strong></dt>
 <dd>Malvern, D., Richards, B., Chipere, N., &amp; Durán, P. (2004). Lexical Diversity and Language Development: Quantification and Assessment. Basingstoke: Palgrave Macmillan. ISBN 978-1-4039-0232-0. DOI 10.1057/9780230511804.</dd>
-<dt><strong>Manning et al. (2008)</strong></dt>
-<dd>Manning, C. D., Raghavan, P., &amp; Schütze, H. (2008). Introduction to Information Retrieval. Cambridge University Press. (The file in the archive is the 2009 online edition.) DOI 10.1017/CBO9780511809071</dd>
 <dt><strong>McCarthy &amp; Jarvis (2007)</strong></dt>
 <dd>McCarthy, P. M., &amp; Jarvis, S. (2007). vocd: A theoretical and empirical evaluation. Language Testing, 24(4), 459–488. DOI 10.1177/0265532207080767</dd>
 <dt><strong>McCarthy &amp; Jarvis (2010)</strong></dt>
@@ -4070,7 +4096,7 @@ published is a separate question — see the
 <dt><strong>Somers (1966)</strong></dt>
 <dd>Somers, H. H. (1966). Statistical methods in literary analysis. In J. Leeds (Ed.), The Computer and Literary Style (pp. 128–140). Kent, OH: Kent State University Press. The record was verified from the reference list of Torruella &amp; Capsada (2013). The primary source could not be obtained.</dd>
 <dt><strong>This library's threshold calibration</strong></dt>
-<dd>This library's own measurement, not a published source. short_sent_threshold and long_sent_threshold were derived from the 15th and 85th percentiles of the sentence-length distribution of newspaper columns under the default sentence and word rules: TR 137 columnists / 4,321 articles / 198,225 sentences, EN 30 columnists / 1,485 articles / 52,745 sentences. Method and raw percentile table: docs/threshold-calibration.md.</dd>
+<dd>This library's own measurement, not a published source. short_sent_threshold and long_sent_threshold were derived from the 15th and 85th percentiles of the sentence-length distribution of newspaper columns under the default sentence and word rules: TR 137 columnists / 4,321 articles / 198,390 sentences, EN 30 columnists / 1,485 articles / 52,743 sentences. Method and raw percentile table: docs/threshold-calibration.md.</dd>
 <dt><strong>Torruella &amp; Capsada (2013)</strong></dt>
 <dd>Torruella, J., &amp; Capsada, R. (2013). Lexical statistics and tipological structures: A measure of lexical richness. Procedia - Social and Behavioral Sciences, 95, 447–454. DOI 10.1016/j.sbspro.2013.10.668</dd>
 <dt><strong>Tweedie &amp; Baayen (1998)</strong></dt>
