@@ -1,4 +1,4 @@
-"""Registry metin tabloları — 194 statik anahtarın açıklaması, formülü,
+"""Registry metin tabloları — 196 statik anahtarın açıklaması, formülü,
 ölçüm şartı ve künyesi.
 
 Bu dosya **veridir**, mantık içermez. ``registry.py``'den ayrı durmasının
@@ -108,6 +108,8 @@ FEATURE_DESCRIPTIONS: dict[str, str] = {
     'short_sent_ratio': 'share of short sentences',
     'long_sent_ratio': 'share of long sentences',
     'sent_len_median': 'median sentence length',
+    'sent_len_std': 'spread of sentence lengths (standard deviation)',
+    'sent_len_iqr': 'range covered by the middle half of sentence lengths (Q3 - Q1)',
     'sent_len_entropy': 'variety of sentence lengths',
     'question_sent_ratio': 'share of sentences ending in "?"',
     # ── paragraph ───────────────────────────────────────────────
@@ -258,7 +260,7 @@ FEATURE_DESCRIPTIONS: dict[str, str] = {
 
 # Anahtar → NASIL hesaplandığı. Anahtarın kendi satırı yoksa describe_feature
 # grup adındaki satıra düşer; bu yalnız dinamik gruplarda (chars, custom_ngrams)
-# var, 194 statik anahtarın hepsinin kendi satırı var.
+# var, 196 statik anahtarın hepsinin kendi satırı var.
 FEATURE_FORMULAS: dict[str, str] = {
     # ── lexical ─────────────────────────────────────────────────
     'lemma_count': 'V over lemmas',
@@ -328,6 +330,8 @@ FEATURE_FORMULAS: dict[str, str] = {
     'short_sent_ratio': 'sentences with fewer than short_sent_threshold words / sentences',
     'long_sent_ratio': 'sentences with more than long_sent_threshold words / sentences',
     'sent_len_median': 'median words per sentence',
+    'sent_len_std': 'population standard deviation of words per sentence (divided by n)',
+    'sent_len_iqr': 'Q3 - Q1 of words per sentence, linear interpolation between values',
     'sent_len_entropy': 'Shannon entropy (nats) of the distribution of words per sentence',
     'question_sent_ratio': 'sentences whose final mark contains "?" / sentences',
     # ── paragraph ───────────────────────────────────────────────
@@ -557,6 +561,8 @@ FEATURE_REQUIRES: dict[str, str] = {
     'short_sent_ratio': 'at least 1 sentence',
     'long_sent_ratio': 'at least 1 sentence',
     'sent_len_median': 'at least 1 sentence',
+    'sent_len_std': 'at least 2 sentences',
+    'sent_len_iqr': 'at least 2 sentences',
     'sent_len_entropy': 'at least 2 sentences',
     'question_sent_ratio': 'at least 1 sentence',
     # ── paragraph ───────────────────────────────────────────────
@@ -1049,6 +1055,12 @@ FEATURE_CITATIONS: dict[str, str] = {
     'word_len_mean':
         'Mendenhall (1887) p.237 "mean word-length"; computed as letters per word, p.241',
     'sent_len_median': 'Yule (1939) p.369, median sentence length alongside the mean',
+    'sent_len_std':
+        'Yule (1939) p.371, standard deviation of the sentence-length distributions; '
+        'Yule worked from 5-word classes, this library from raw lengths',
+    'sent_len_iqr':
+        'Yule (1939) p.369, interquartile range as the measure of dispersion; Yule '
+        'interpolated the quartiles within 5-word classes, this library uses raw lengths',
     # Chain traced: Deutsch et al. -> Vajjala Balakrishna (2015) software ("several other POS tag
     # density features", no source) -> nothing further (2026-10-07, Efe).
     'pronoun_ratio':

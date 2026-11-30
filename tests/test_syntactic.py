@@ -173,7 +173,43 @@ def test_pos_dagilim_hizalama_bozuksa_hata():
 def test_cumle_istatistikleri_elle():
     """Uzunluklar 2, 4 → ort 3, medyan 3; çarpıklık ve CV kalktı (Efe)."""
     sonuc = sentence_stats([["a", "b"], ["c", "d", "e", "f"]])
-    assert sonuc == {"sent_len_mean": 3.0, "sent_len_median": 3.0, "sent_count": 2.0}
+    assert sonuc == {"sent_len_mean": 3.0, "sent_len_median": 3.0, "sent_len_std": 1.0,
+                     "sent_len_iqr": 1.0, "sent_count": 2.0}
+
+
+def test_sent_len_std_evren_formulu():
+    """Uzunluklar 2, 4, 4, 4, 5, 5, 7, 9: ort 5, kareler toplamı 32, /n = 4 → σ = 2 (n−1 olsa 2.138)."""
+    uz = [2, 4, 4, 4, 5, 5, 7, 9]
+    assert sentence_stats([["a"] * n for n in uz])["sent_len_std"] == 2.0
+
+
+def test_sent_len_iqr_dogrusal_ara_deger():
+    """5, 8, 10, 12, 30: Q1 = 8, Q3 = 12 (konumlar 1 ve 3 tam) → 4; uç değer (30) etkilemez."""
+    sonuc = sentence_stats([["a"] * n for n in (5, 8, 10, 12, 30)])
+    assert sonuc["sent_len_iqr"] == 4.0
+    sonuc2 = sentence_stats([["a"] * n for n in (5, 8, 10, 12, 300)])
+    assert sonuc2["sent_len_iqr"] == 4.0
+    assert sonuc2["sent_len_std"] > sonuc["sent_len_std"]
+
+
+def test_sent_len_iqr_ara_konum():
+    """1, 2, 3, 4: Q1 konumu 0.75 → 1.75, Q3 konumu 2.25 → 3.25 → 1.5."""
+    assert sentence_stats([["a"] * n for n in (1, 2, 3, 4)])["sent_len_iqr"] == 1.5
+
+
+def test_sent_len_yayilim_tek_cumlede_nan():
+    """Tek değerden yayılım ölçülmez (K4); iki eşit cümlede gerçek 0."""
+    sonuc = sentence_stats([["a", "b", "c"]])
+    assert math.isnan(sonuc["sent_len_std"]) and math.isnan(sonuc["sent_len_iqr"])
+    sonuc = sentence_stats([["a", "b"], ["c", "d"]])
+    assert sonuc["sent_len_std"] == 0.0 and sonuc["sent_len_iqr"] == 0.0
+    bos = sentence_stats([])
+    assert math.isnan(bos["sent_len_std"]) and math.isnan(bos["sent_len_iqr"])
+
+
+def test_sent_len_yayilim_noktalamayi_saymaz():
+    """["a", "b", "."] 2 kelime: uzunluklar 2, 4 → σ = 1."""
+    assert sentence_stats([["a", "b", "."], ["c", "d", "e", "f", "!"]])["sent_len_std"] == 1.0
 
 
 def test_kisa_uzun_cumle_orani_esik_kullanir():
@@ -358,8 +394,9 @@ def test_alfabesiz_cumle_sayilmaz():
 def test_rakam_kelimedir_tek_basina_da_cumledir():
     """Sayı kelime sayılır (isalnum); harfsiz ama kelimeli tümce de tümcedir (2026-11-26, Efe)."""
     assert sentence_stats([["Yıl", "1999", "."]])["sent_len_mean"] == 2.0
-    assert sentence_stats([["1999", "."]]) == {"sent_len_mean": 1.0, "sent_len_median": 1.0,
-                                               "sent_count": 1.0}
+    sonuc = sentence_stats([["1999", "."]])
+    assert sonuc["sent_len_mean"] == 1.0 and sonuc["sent_len_median"] == 1.0
+    assert sonuc["sent_count"] == 1.0
 
 
 def test_yalniz_noktalama_cumlesi_hepsi_nan():

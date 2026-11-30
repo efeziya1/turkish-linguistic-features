@@ -206,20 +206,34 @@ def pos_distribution_stats(pos_data: list[tuple[str, str]],
 
 
 def sentence_stats(cumleler: list[list[str]]) -> dict[str, float]:
-    """Cümle uzunluğu (**kelime** sayısı): ortalama, medyan ve cümle sayısı.
+    """Cümle uzunluğu (**kelime** sayısı): ortalama, medyan, yayılım ve cümle sayısı.
 
     Uzunluk ``_cumle_kelimeleri`` üzerinden ölçülür — noktalama tokenı
     kelime sayılmaz, kelimesiz cümle cümle sayılmaz. Cümle yoksa NaN.
     ``sentence_length_cv`` (2026-10-07) ve ``sent_len_skewness`` (2026-10-08)
     kaldırıldı (Efe).
+
+    Yayılım (2026-11-27, Efe): ``sent_len_std`` evren formülü (n'e bölünür;
+    Moyano-Moreno 2026'nın kodu da ``np.std``), ``sent_len_iqr`` = Q3 − Q1,
+    numpy'nin varsayılan doğrusal ara değeriyle. Yule (1939) çeyrekleri 5
+    kelimelik sınıflar içinde ara değerle buldu (s.369); ham uzunluklarla o
+    kural yeniden üretilmez. Tek cümleden yayılım ölçülmez → NaN (K4).
     """
     kelimeler = _cumle_kelimeleri(cumleler)
     if not kelimeler:
-        return {"sent_len_mean": math.nan, "sent_len_median": math.nan, "sent_count": math.nan}
+        return {"sent_len_mean": math.nan, "sent_len_median": math.nan,
+                "sent_len_std": math.nan, "sent_len_iqr": math.nan, "sent_count": math.nan}
     u = np.array([len(c) for c in kelimeler], dtype=np.float64)
+    if len(u) > 1:
+        q1, q3 = np.percentile(u, [25, 75])
+        std, iqr = round(float(u.std()), 4), round(float(q3 - q1), 4)
+    else:
+        std = iqr = math.nan
     return {
         "sent_len_mean": round(float(u.mean()), 4),
         "sent_len_median": round(float(np.median(u)), 4),
+        "sent_len_std": std,
+        "sent_len_iqr": iqr,
         # Cümle sayısı (2026-10-08, Efe): ortalamanın saydığı cümleler.
         "sent_count": float(len(kelimeler)),
     }

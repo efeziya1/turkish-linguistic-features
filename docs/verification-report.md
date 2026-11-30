@@ -59,16 +59,16 @@ The numbers in this report are generated from the comparison table the tests che
 report is not edited by hand and always agrees with the tests.
 
 
-## Turkish — 219 keys, 258 rows
+## Turkish — 221 keys, 260 rows
 
 A key may have more than one worked example in its source; each one is its own row.
 
-**Verification candidates — 138 features** (61 comparisons: where possible, a feature was tested against more than one published example)
+**Verification candidates — 140 features** (61 comparisons: where possible, a feature was tested against more than one published example)
 
 | Status | Features |
 |---|---|
 | ✅ match | 22 |
-| 🔍 open — no worked example in source | 116 |
+| 🔍 open — no worked example in source | 118 |
 
 
 **Not verification candidates — 81 features.** There is no published number to look for in these.
@@ -154,7 +154,7 @@ A key may have more than one worked example in its source; each one is its own r
 
 ### 🔍 Open — verifiable, not yet verified
 
-116 keys. The source published the formula but never applied it to anything and printed the result. In quantitative linguistics this is ordinary. `yule_k` is a different case: Yule (1944) prints K values, but computes them on the lemmas of a single word class, mostly nouns. The tool counts the surface forms of all words, so the two cannot be compared on the same input. These rows are **not untested** — their formulas and edge cases are tested in their own test files. What is tracked here is only the comparison *against the source's number*.
+118 keys. The source published the formula but never applied it to anything and printed the result. In quantitative linguistics this is ordinary. `yule_k` is a different case: Yule (1944) prints K values, but computes them on the lemmas of a single word class, mostly nouns. The tool counts the surface forms of all words, so the two cannot be compared on the same input. These rows are **not untested** — their formulas and edge cases are tested in their own test files. What is tracked here is only the comparison *against the source's number*.
 
 | Key | Source | Status |
 |---|---|---|
@@ -197,6 +197,8 @@ A key may have more than one worked example in its source; each one is its own r
 | `secondary_thematic_concentration` | QUITA §6.2.6; thematic words as in thematic_concentration | 🔍 |
 | `sent_len_mean` | Flesch (1948) p.223, element (1) "Average Sentence Length in Words" | 🔍 |
 | `sent_len_median` | Yule (1939) p.369, median sentence length alongside the mean | 🔍 |
+| `sent_len_std` | Yule (1939) p.371, standard deviation of the sentence-length distributions; Yule worked from 5-word classes, this library from raw lengths | 🔍 |
+| `sent_len_iqr` | Yule (1939) p.369, interquartile range as the measure of dispersion; Yule interpolated the quartiles within 5-word classes, this library uses raw lengths | 🔍 |
 | `sent_count` | de Vel (2000) Table 2, attribute 3 "Number of sentences"; Zheng et al. (2006) Table 3, p.385, no. 247 "Total number of sentences" | 🔍 |
 | `sent_len_char_mean` | Zheng et al. (2006) Table 3, p.385, no. 58 "Average sentence length in terms of character" | 🔍 |
 | `para_count` | Zheng et al. (2006) Table 3, p.385, no. 248 "Total number of paragraphs" | 🔍 |
@@ -363,17 +365,17 @@ A key may have more than one worked example in its source; each one is its own r
 | `uppercase_ratio` | — | ⚪ |
 | `all_caps_word_ratio` | — | ⚪ |
 
-## English — 189 keys, 215 rows
+## English — 191 keys, 217 rows
 
 A key may have more than one worked example in its source; each one is its own row.
 
-**Verification candidates — 128 features** (48 comparisons: where possible, a feature was tested against more than one published example)
+**Verification candidates — 130 features** (48 comparisons: where possible, a feature was tested against more than one published example)
 
 | Status | Features |
 |---|---|
 | ✅ match | 20 |
 | 🟡 documented deviation | 2 |
-| 🔍 open — no worked example in source | 106 |
+| 🔍 open — no worked example in source | 108 |
 
 
 **Not verification candidates — 61 features.** There is no published number to look for in these.
@@ -446,7 +448,7 @@ A key may have more than one worked example in its source; each one is its own r
 
 ### 🔍 Open — verifiable, not yet verified
 
-106 keys. The source published the formula but never applied it to anything and printed the result. In quantitative linguistics this is ordinary. `yule_k` is a different case: Yule (1944) prints K values, but computes them on the lemmas of a single word class, mostly nouns. The tool counts the surface forms of all words, so the two cannot be compared on the same input. These rows are **not untested** — their formulas and edge cases are tested in their own test files. What is tracked here is only the comparison *against the source's number*.
+108 keys. The source published the formula but never applied it to anything and printed the result. In quantitative linguistics this is ordinary. `yule_k` is a different case: Yule (1944) prints K values, but computes them on the lemmas of a single word class, mostly nouns. The tool counts the surface forms of all words, so the two cannot be compared on the same input. These rows are **not untested** — their formulas and edge cases are tested in their own test files. What is tracked here is only the comparison *against the source's number*.
 
 | Key | Source | Status |
 |---|---|---|
@@ -489,6 +491,8 @@ A key may have more than one worked example in its source; each one is its own r
 | `secondary_thematic_concentration` | QUITA §6.2.6; thematic words as in thematic_concentration | 🔍 |
 | `sent_len_mean` | Flesch (1948) p.223, element (1) "Average Sentence Length in Words" | 🔍 |
 | `sent_len_median` | Yule (1939) p.369, median sentence length alongside the mean | 🔍 |
+| `sent_len_std` | Yule (1939) p.371, standard deviation of the sentence-length distributions; Yule worked from 5-word classes, this library from raw lengths | 🔍 |
+| `sent_len_iqr` | Yule (1939) p.369, interquartile range as the measure of dispersion; Yule interpolated the quartiles within 5-word classes, this library uses raw lengths | 🔍 |
 | `sent_count` | de Vel (2000) Table 2, attribute 3 "Number of sentences"; Zheng et al. (2006) Table 3, p.385, no. 247 "Total number of sentences" | 🔍 |
 | `sent_len_char_mean` | Zheng et al. (2006) Table 3, p.385, no. 58 "Average sentence length in terms of character" | 🔍 |
 | `para_count` | Zheng et al. (2006) Table 3, p.385, no. 248 "Total number of paragraphs" | 🔍 |

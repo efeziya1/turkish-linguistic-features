@@ -47,8 +47,8 @@ def test_grup_sayilari():
 
 
 def test_statik_anahtar_sayisi():
-    """Statik anahtar sayısı (TR 219, EN 189 dinamikle)."""
-    assert len(TUM_STATIK) == 194
+    """Statik anahtar sayısı (TR 221, EN 191 dinamikle)."""
+    assert len(TUM_STATIK) == 196
 
 
 def test_anahtarlar_gruplar_arasi_tekrarlanmaz():
@@ -188,7 +188,7 @@ def test_describe_bilinmeyen_anahtar():
 
 
 def test_her_statik_anahtar_describe_edilebiliyor():
-    """194 statik anahtarın hiçbiri boş alan döndürmemeli."""
+    """196 statik anahtarın hiçbiri boş alan döndürmemeli."""
     for k in TUM_STATIK:
         d = describe_feature(k)
         assert d["description"], f"{k}: açıklama boş"

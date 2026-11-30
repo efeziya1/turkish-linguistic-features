@@ -1,4 +1,4 @@
-"""Öznitelik registry — 194 statik anahtarın tek doğruluk kaynağı (T19).
+"""Öznitelik registry — 196 statik anahtarın tek doğruluk kaynağı (T19).
 
 ``describe_feature(key)`` bir anahtar hakkında bilinen her şeyi tek çağrıda
 döndürür: ne ölçtüğü, nasıl hesaplandığı, hangi ölçekte olduğu, hangi
@@ -6,7 +6,7 @@ döndürür: ne ölçtüğü, nasıl hesaplandığı, hangi ölçekte olduğu, h
 kadar metin gerektirdiği ve künyesi. Kullanıcı üç ayrı sözlüğe bakmak zorunda
 kalmasın diye tek giriş noktası budur.
 
-Taban şema **TR 219 · EN 189**: 194 statik anahtardan dile özgü olanlar + iki dilde
+Taban şema **TR 221 · EN 191**: 196 statik anahtardan dile özgü olanlar + iki dilde
 aynı 32 ``char_*``.
 ``custom_ngrams`` istenmedikçe anahtar üretmez, bu yüzden toplama girmez.
 13 grup = 11 statik + 2 dinamik.
@@ -82,7 +82,7 @@ STATIC_GROUP_KEYS: dict[str, tuple[str, ...]] = {
     ),
     "sentence": (
         'sent_len_mean', 'sent_count', 'sent_len_char_mean', 'short_sent_ratio',
-        'long_sent_ratio', 'sent_len_median',
+        'long_sent_ratio', 'sent_len_median', 'sent_len_std', 'sent_len_iqr',
         'sent_len_entropy', 'question_sent_ratio',
     ),
     "paragraph": (

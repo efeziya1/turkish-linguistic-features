@@ -227,7 +227,7 @@ def _extract_features(
     Returns
     -------
     dict[str, float]
-        Anahtar → değer. Türkçe taban 219, İngilizce 189; ``dep_data``
+        Anahtar → değer. Türkçe taban 221, İngilizce 191; ``dep_data``
         verilmezse her ikisinden de 16 eksik.
 
     Raises
@@ -343,7 +343,7 @@ def _extract_features(
         feats.update(thematic_concentration(l_items, lemma_pos, h, lang))
         feats.update(secondary_thematic_concentration(l_items, lemma_pos, h, lang))
 
-    # ── sentence (8) ──────────────────────────────────────────────────
+    # ── sentence (10) ─────────────────────────────────────────────────
     if istiyor("sentence"):
         feats.update(sentence_stats(cumle_kelimeleri))
         # Sözcüksüz tümce (yalnız "?" ya da "...") sayılmaz, `sent_count` gibi (2026-11-29, Efe).

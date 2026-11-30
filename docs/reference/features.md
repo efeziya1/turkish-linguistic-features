@@ -29,7 +29,7 @@ published is a separate question — see the
 |---|---|---|
 | `lexical` | 37 | Lexical richness & frequency |
 | `frequency_structure` | 17 | Frequency structure |
-| `sentence` | 8 | Sentence features |
+| `sentence` | 10 | Sentence features |
 | `paragraph` | 3 | Paragraph structure |
 | `pos` | 17 | Parts of speech |
 | `syntactic` | 16 | Syntactic features |
@@ -114,7 +114,7 @@ published is a separate question — see the
 
 ## `sentence` — Sentence features
 
-8 keys.
+10 keys.
 
 | Key | Description | Formula | Requires | Source |
 |---|---|---|---|---|
@@ -124,6 +124,8 @@ published is a separate question — see the
 | `short_sent_ratio` | share of short sentences | `sentences with fewer than short_sent_threshold words / sentences` | at least 1 sentence | This library's threshold calibration (docs/threshold-calibration.md); TR 4, EN 8 — 15th percentile of newspaper columns under the default sentence and word rules. Note: the TR value coincides with Ateşman (1997) p.74, where the easiest text has a mean sentence length of 4 words; that is a text mean, not a threshold, so it is not the source. Calibrated on newspaper columns only |
 | `long_sent_ratio` | share of long sentences | `sentences with more than long_sent_threshold words / sentences` | at least 1 sentence | This library's threshold calibration (docs/threshold-calibration.md); TR 17, EN 32 — 85th percentile of newspaper columns under the default sentence and word rules. Ateşman's 30 was not used: that is the mean of the hardest text, not a single-sentence threshold (in Turkish newspaper columns 30 words is above the 95th percentile, so as a threshold it would almost never fire). Calibrated on newspaper columns only |
 | `sent_len_median` | median sentence length | `median words per sentence` | at least 1 sentence | Yule (1939) p.369, median sentence length alongside the mean |
+| `sent_len_std` | spread of sentence lengths (standard deviation) | `population standard deviation of words per sentence (divided by n)` | at least 2 sentences | Yule (1939) p.371, standard deviation of the sentence-length distributions; Yule worked from 5-word classes, this library from raw lengths |
+| `sent_len_iqr` | range covered by the middle half of sentence lengths (Q3 - Q1) | `Q3 - Q1 of words per sentence, linear interpolation between values` | at least 2 sentences | Yule (1939) p.369, interquartile range as the measure of dispersion; Yule interpolated the quartiles within 5-word classes, this library uses raw lengths |
 | `sent_len_entropy` | variety of sentence lengths | `Shannon entropy (nats) of the distribution of words per sentence` | at least 2 sentences | Shannon (1948) Theorem 2 — the entropy formula; applying it to the distribution of sentence lengths is this library's own decision |
 | `question_sent_ratio` | share of sentences ending in "?" | `sentences whose final mark contains "?" / sentences` | at least 1 sentence | — |
 
