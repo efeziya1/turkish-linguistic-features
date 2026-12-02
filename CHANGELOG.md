@@ -5,7 +5,7 @@
 This release replaces the Turkish morphological analyser: Akana instead of Zeyrek. Keys that
 came from Zeyrek are renamed, and Turkish morphology, lemma and part-of-speech values change.
 Code that reads `zeyrek_*` keys or selects the `morphological_zeyrek` group must be updated.
-Keys: Turkish 217, English 187: both languages now count the same 32 letters (`char_*`).
+Keys: Turkish 223, English 193: both languages now count the same 32 letters (`char_*`).
 The Turkish lemma is now the stem (dictionary entry plus derivational suffixes), so
 lemma-based values change.
 
@@ -25,6 +25,11 @@ lemma-based values change.
 - **New keys:** `heaps_k` and `heaps_r2` (intercept and fit of the Heaps line, Heaps 1978
   p.207), `sent_len_std` and `sent_len_iqr` (spread of sentence lengths, Yule 1939). Keys:
   Turkish 217 → 221, English 187 → 191.
+- **Law of abbreviation:** `brevity_b`, how much shorter the frequent word forms of a text are
+  (Zipf 1935 p.38; measured as in Popescu et al. 2009 pp.198–200: ln L = C − b·ln F, length in
+  syllables, mean length per frequency class). It falls as texts grow, so `brevity_b_window`
+  averages it over sliding windows of `brevity_window` words (500), like `mattr`; both give
+  `nan` for texts shorter than the window. Keys: Turkish 221 → 223, English 191 → 193.
 
 ### Changed
 

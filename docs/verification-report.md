@@ -59,16 +59,16 @@ The numbers in this report are generated from the comparison table the tests che
 report is not edited by hand and always agrees with the tests.
 
 
-## Turkish — 221 keys, 260 rows
+## Turkish — 223 keys, 262 rows
 
 A key may have more than one worked example in its source; each one is its own row.
 
-**Verification candidates — 140 features** (61 comparisons: where possible, a feature was tested against more than one published example)
+**Verification candidates — 142 features** (61 comparisons: where possible, a feature was tested against more than one published example)
 
 | Status | Features |
 |---|---|
 | ✅ match | 22 |
-| 🔍 open — no worked example in source | 118 |
+| 🔍 open — no worked example in source | 120 |
 
 
 **Not verification candidates — 81 features.** There is no published number to look for in these.
@@ -154,7 +154,7 @@ A key may have more than one worked example in its source; each one is its own r
 
 ### 🔍 Open — verifiable, not yet verified
 
-118 keys. The source published the formula but never applied it to anything and printed the result. In quantitative linguistics this is ordinary. `yule_k` is a different case: Yule (1944) prints K values, but computes them on the lemmas of a single word class, mostly nouns. The tool counts the surface forms of all words, so the two cannot be compared on the same input. These rows are **not untested** — their formulas and edge cases are tested in their own test files. What is tracked here is only the comparison *against the source's number*.
+120 keys. The source published the formula but never applied it to anything and printed the result. In quantitative linguistics this is ordinary. `yule_k` is a different case: Yule (1944) prints K values, but computes them on the lemmas of a single word class, mostly nouns. The tool counts the surface forms of all words, so the two cannot be compared on the same input. These rows are **not untested** — their formulas and edge cases are tested in their own test files. What is tracked here is only the comparison *against the source's number*.
 
 | Key | Source | Status |
 |---|---|---|
@@ -193,6 +193,8 @@ A key may have more than one worked example in its source; each one is its own r
 | `zipf_r2` | Piantadosi (2014) eq. (2); the same source criticises estimating r and f(r) from the same corpus | 🔍 |
 | `zipf_mandelbrot_q` | Piantadosi (2014) eq. (2); the same source criticises estimating r and f(r) from the same corpus | 🔍 |
 | `zipf_mandelbrot_s` | Piantadosi (2014) eq. (2); the same source criticises estimating r and f(r) from the same corpus | 🔍 |
+| `brevity_b` | Zipf (1935) p.38 names the law of abbreviation and gives no formula; measured as in Popescu et al. (2009) pp.198–200, ln L = C − b·ln F: length of word forms in syllables, mean length per frequency class, classes of 5 or fewer words merged. The source merges by hand; the rule here (merge upwards, leftover into the previous group) is consistent with its Table 10.1. The source does not say how it fits; least squares on ln–ln as in zipf_exponent | 🔍 |
+| `brevity_b_window` | Zipf (1935) p.38; Popescu et al. (2009) pp.198–200, as in brevity_b, averaged over sliding windows as mattr does; the windowing and the window of 500 are chosen by this library, because the whole-text b falls as texts grow | 🔍 |
 | `thematic_concentration` | QUITA §6.2.5; thematic words = lexical words (NOUN, PROPN, VERB, ADJ, ADV), QUITA pp.50-51 leaves the choice to the researcher | 🔍 |
 | `secondary_thematic_concentration` | QUITA §6.2.6; thematic words as in thematic_concentration | 🔍 |
 | `sent_len_mean` | Flesch (1948) p.223, element (1) "Average Sentence Length in Words" | 🔍 |
@@ -365,17 +367,17 @@ A key may have more than one worked example in its source; each one is its own r
 | `uppercase_ratio` | — | ⚪ |
 | `all_caps_word_ratio` | — | ⚪ |
 
-## English — 191 keys, 217 rows
+## English — 193 keys, 219 rows
 
 A key may have more than one worked example in its source; each one is its own row.
 
-**Verification candidates — 130 features** (48 comparisons: where possible, a feature was tested against more than one published example)
+**Verification candidates — 132 features** (48 comparisons: where possible, a feature was tested against more than one published example)
 
 | Status | Features |
 |---|---|
 | ✅ match | 20 |
 | 🟡 documented deviation | 2 |
-| 🔍 open — no worked example in source | 108 |
+| 🔍 open — no worked example in source | 110 |
 
 
 **Not verification candidates — 61 features.** There is no published number to look for in these.
@@ -448,7 +450,7 @@ A key may have more than one worked example in its source; each one is its own r
 
 ### 🔍 Open — verifiable, not yet verified
 
-108 keys. The source published the formula but never applied it to anything and printed the result. In quantitative linguistics this is ordinary. `yule_k` is a different case: Yule (1944) prints K values, but computes them on the lemmas of a single word class, mostly nouns. The tool counts the surface forms of all words, so the two cannot be compared on the same input. These rows are **not untested** — their formulas and edge cases are tested in their own test files. What is tracked here is only the comparison *against the source's number*.
+110 keys. The source published the formula but never applied it to anything and printed the result. In quantitative linguistics this is ordinary. `yule_k` is a different case: Yule (1944) prints K values, but computes them on the lemmas of a single word class, mostly nouns. The tool counts the surface forms of all words, so the two cannot be compared on the same input. These rows are **not untested** — their formulas and edge cases are tested in their own test files. What is tracked here is only the comparison *against the source's number*.
 
 | Key | Source | Status |
 |---|---|---|
@@ -487,6 +489,8 @@ A key may have more than one worked example in its source; each one is its own r
 | `zipf_r2` | Piantadosi (2014) eq. (2); the same source criticises estimating r and f(r) from the same corpus | 🔍 |
 | `zipf_mandelbrot_q` | Piantadosi (2014) eq. (2); the same source criticises estimating r and f(r) from the same corpus | 🔍 |
 | `zipf_mandelbrot_s` | Piantadosi (2014) eq. (2); the same source criticises estimating r and f(r) from the same corpus | 🔍 |
+| `brevity_b` | Zipf (1935) p.38 names the law of abbreviation and gives no formula; measured as in Popescu et al. (2009) pp.198–200, ln L = C − b·ln F: length of word forms in syllables, mean length per frequency class, classes of 5 or fewer words merged. The source merges by hand; the rule here (merge upwards, leftover into the previous group) is consistent with its Table 10.1. The source does not say how it fits; least squares on ln–ln as in zipf_exponent | 🔍 |
+| `brevity_b_window` | Zipf (1935) p.38; Popescu et al. (2009) pp.198–200, as in brevity_b, averaged over sliding windows as mattr does; the windowing and the window of 500 are chosen by this library, because the whole-text b falls as texts grow | 🔍 |
 | `thematic_concentration` | QUITA §6.2.5; thematic words = lexical words (NOUN, PROPN, VERB, ADJ, ADV), QUITA pp.50-51 leaves the choice to the researcher | 🔍 |
 | `secondary_thematic_concentration` | QUITA §6.2.6; thematic words as in thematic_concentration | 🔍 |
 | `sent_len_mean` | Flesch (1948) p.223, element (1) "Average Sentence Length in Words" | 🔍 |

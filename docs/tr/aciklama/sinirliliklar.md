@@ -82,7 +82,7 @@ tanıyıcı da aynı zamanda sözcük olan bazı adları kaçırır: *Kitabı Se
 
 ### Özniteliklerin çoğu için yayımlanmış örnek yok
 
-**136 aday özniteliğin 22'si** yayımlanmış bir örnekle karşılaştırıldı ve hepsi örtüştü (✅). **114'ü** için
+**142 aday özniteliğin 22'si** yayımlanmış bir örnekle karşılaştırıldı ve hepsi örtüştü (✅). **120'si** için
 kaynaklarda yayımlanmış bir örnek bulunamadı (🔍 açık): Kaynakların çoğu formülü yayımlar,
 ama formülü bir metne uyguladığı bir örnek vermez. Ayrıntı:
 [doğrulama sistemi](dogrulama.md).
@@ -173,6 +173,15 @@ sürümlere bırakıldı.
 metin aynı sayıda noktayla ölçülür. Değer en az 20 sözcüklük her metinde hesaplanır, daha
 kısa metinde `nan` döner. Yasa büyük derlemlerde iyi
 uyar, kısa metinlerde güvenilir değildir (Manning vd. 2008, s.81).
+
+### Kısalık yasası eğimi metin uzunluğuna bağlı
+
+`brevity_b` uzun metinde daha küçük çıkar: 159 romanlık bir Türkçe derlemde ortanca değer
+200 sözcükte 0,38, 5.000 sözcükte 0,21'dir. Uzunluğu farklı metinler `brevity_b` ile
+karşılaştırılmaz; bunun için `brevity_b_window` vardır. Bu ölçü, 500 sözcüklük kayan
+pencerelerin ortalamasıdır. İki ölçü de 500 sözcükten kısa metinde `nan` döner. Değer pencere boyuna
+bağlıdır (aynı derlemde 500'lük pencerede yaklaşık 0,33, 1.000'likte 0,29); yalnız aynı
+`brevity_window` ile hesaplanan değerler karşılaştırılır.
 
 ### İnsan yargısı gerektiren ölçüler yaklaşık hesaplanır
 

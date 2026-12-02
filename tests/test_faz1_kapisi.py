@@ -30,6 +30,7 @@ ZEYREK_EV = [[("Noun", "ev", False), ("A3sg", "", False)]]
 DURUMLAR: dict[str, tuple[tuple, tuple]] = {
     "dependency.dependency_features": (((),), ((((0, "VERB", "root", 0),),),)),
     "frequency_structure.adjusted_modulus": ((0, 0, 0.0, 0), (1, 1, 1.0, 1)),
+    "frequency_structure.brevity_law": (([], [], 500), (["ev"], [1], 1)),
     "frequency_structure.curve_length": ((BOS,), (BIR,)),
     "frequency_structure.curve_length_indicator": ((BOS, 0.0), (BIR, 1.0)),
     "frequency_structure.gini_coef": ((BOS, 0, 0), (BIR, 1, 1)),

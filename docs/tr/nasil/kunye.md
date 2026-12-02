@@ -64,7 +64,7 @@ Yani: yöntem Covington & McFall'ın, **ama varsayılan pencere boyu onlardan
 gelmiyor.** Bu ayrımın künyeden okunabilmesi kasıtlıdır.
 
 Künye kaynağın yalnız adını değil, formülün kaynakta **nerede** olduğunu da gösterir:
-Türkçedeki 206 künyenin 182'si sayfa, tablo, denklem ya da bölüm numarası verir
+Türkçedeki 212 künyenin 188'i sayfa, tablo, denklem ya da bölüm numarası verir
 (`p.97`, `eq. (5)`). Böylece formül kaynağında bulunup aracın uygulamasıyla
 karşılaştırılabilir.
 
@@ -97,7 +97,7 @@ Bir dış etiket şemasının kategorisini sayan anahtarların künyesi ise `Non
 değildir, şemayı gösterir (`case_loc_ratio` → UD; `akana_case_loc_ratio` →
 Akana).
 
-Türkçedeki 217 anahtarın **11'inin** künyesi yoktur.
+Türkçedeki 223 anahtarın **11'inin** künyesi yoktur.
 
 ## Kaynakçayı oluşturmak
 

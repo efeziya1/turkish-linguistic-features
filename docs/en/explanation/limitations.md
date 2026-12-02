@@ -87,7 +87,7 @@ names that are ordinary words too: in *Kitabı Sevgi bana verdi* 'Sevgi gave me 
 
 ### Most features have no published example
 
-Of the **136 candidate features, 22 were compared with a published example and all matched** (✅). For **114**, no
+Of the **142 candidate features, 22 were compared with a published example and all matched** (✅). For **120**, no
 published example was found in the sources (🔍 open): most sources publish a formula but
 no example of applying it to a text.
 Details: [The verification system](verification.md).
@@ -180,6 +180,15 @@ versions.
 1998, p.333), so every text is measured with the same number of points. The value is
 computed for every text of 20 words or more; a shorter text gives `nan`. The law fits large collections well and is not reliable
 on short texts (Manning et al. 2008, p.81).
+
+### The brevity slope depends on text length
+
+`brevity_b` is smaller in longer texts: in a Turkish collection of 159 novels the median is
+0.38 at 200 words and 0.21 at 5,000 words. Do not compare texts of different length with
+`brevity_b`; use `brevity_b_window`, the mean over sliding windows of 500 words. Both give
+`nan` for texts shorter than 500 words. Its value depends on the window size (about 0.33
+with 500 and 0.29 with 1,000 in the same collection), so compare only values computed with
+the same `brevity_window`.
 
 ### Measures that need human judgement are computed approximately
 

@@ -28,7 +28,7 @@ published is a separate question — see the
 | Group | Keys | Name |
 |---|---|---|
 | `lexical` | 37 | Lexical richness & frequency |
-| `frequency_structure` | 17 | Frequency structure |
+| `frequency_structure` | 19 | Frequency structure |
 | `sentence` | 10 | Sentence features |
 | `paragraph` | 3 | Paragraph structure |
 | `pos` | 17 | Parts of speech |
@@ -90,7 +90,7 @@ published is a separate question — see the
 
 ## `frequency_structure` — Frequency structure
 
-17 keys.
+19 keys.
 
 | Key | Description | Formula | Requires | Source |
 |---|---|---|---|---|
@@ -111,6 +111,8 @@ published is a separate question — see the
 | `zipf_r2` | fit quality of the Zipf line | `R² of that fit` | at least 10 distinct words, not all equally frequent | Piantadosi (2014) eq. (2); the same source criticises estimating r and f(r) from the same corpus |
 | `zipf_mandelbrot_q` | Zipf-Mandelbrot shift | `q minimising the residual of log f ~ log(r + q), grid 0–10 step 0.1` | at least 10 distinct words | Piantadosi (2014) eq. (2); the same source criticises estimating r and f(r) from the same corpus |
 | `zipf_mandelbrot_s` | Zipf-Mandelbrot slope | `abs(slope) at that q` | at least 10 distinct words | Piantadosi (2014) eq. (2); the same source criticises estimating r and f(r) from the same corpus |
+| `brevity_b` | how much shorter frequent words are (law of abbreviation) | `-(slope) of least-squares fit ln L ~ ln F, L = mean syllables of the word forms in frequency class F; classes of 5 or fewer forms are merged upwards` | at least 500 words (brevity_window) and 3 frequency classes after merging | Zipf (1935) p.38 names the law of abbreviation and gives no formula; measured as in Popescu et al. (2009) pp.198–200, ln L = C − b·ln F: length of word forms in syllables, mean length per frequency class, classes of 5 or fewer words merged. The source merges by hand; the rule here (merge upwards, leftover into the previous group) is consistent with its Table 10.1. The source does not say how it fits; least squares on ln–ln as in zipf_exponent |
+| `brevity_b_window` | brevity_b averaged over sliding windows | `mean brevity_b of every sliding window of brevity_window words` | at least 500 words (brevity_window) and 3 frequency classes after merging | Zipf (1935) p.38; Popescu et al. (2009) pp.198–200, as in brevity_b, averaged over sliding windows as mattr does; the windowing and the window of 500 are chosen by this library, because the whole-text b falls as texts grow |
 
 ## `sentence` — Sentence features
 
@@ -335,7 +337,7 @@ Created only when you pass `custom_ngrams` to `analyze()`.
 
 ## Bibliography
 
-57 works. Every citation above names at least one of these verbatim, and every entry here is named by at least one citation — both directions are tested.
+58 works. Every citation above names at least one of these verbatim, and every entry here is named by at least one citation — both directions are tested.
 
 **Akana**
 :   Akana — a Rust port of the Zemberek morphological analyser, with Python bindings (Altai Yapay Zeka Teknolojileri A.Ş.). Version 0.12.0. github.com/altaidevorg/akana
@@ -492,6 +494,9 @@ Created only when you pass `custom_ngrams` to `analyze()`.
 
 **Zheng et al. (2006)**
 :   Zheng, R., Li, J., Chen, H., & Huang, Z. (2006). A framework for authorship identification of online messages: Writing-style features and classification techniques. Journal of the American Society for Information Science and Technology, 57(3), 378–393. DOI 10.1002/asi.20316
+
+**Zipf (1935)**
+:   Zipf, G. K. (1935). The Psycho-Biology of Language: An Introduction to Dynamic Philology. Boston: Houghton Mifflin.
 
 **de Marneffe et al. (2021)**
 :   de Marneffe, M.-C., Manning, C. D., Nivre, J., & Zeman, D. (2021). Universal Dependencies. Computational Linguistics, 47(2), 255–308. DOI 10.1162/COLI_a_00402

@@ -1,12 +1,14 @@
 """Frekans yapısı: Popescu & Altmann'ın h-point ailesi — QUITA bataryası.
 
-Bu modül ``frequency_structure`` grubunun 17 anahtarından 13'ünü üretir (dört Zipf ölçüsü
+Bu modül ``frequency_structure`` grubunun 19 anahtarından 15'ini üretir (dört Zipf ölçüsü
 ``lexical.py``'de; 2026-10-26'da sıra–sıklık eğrisine baktıkları için bu gruba taşındı,
 değerleri sözcük biçimi sıklığından hesaplanmaya devam eder):
 ``h_point`` · ``vocab_richness_r1`` · ``vocab_richness_r4`` · ``repeat_rate`` ·
 ``rr_mcintosh`` · ``gini_coef`` · ``curve_length`` · ``curve_length_r`` ·
 ``lambda_pa`` · ``adjusted_modulus`` · ``writers_view_alpha`` ·
-``thematic_concentration`` · ``secondary_thematic_concentration``.
+``thematic_concentration`` · ``secondary_thematic_concentration`` · ``brevity_b`` ·
+``brevity_b_window``. Kısalık yasasının iki ölçüsü lemma değil sözcük biçimi ve hece sayar
+(dosyanın sonundaki bölüm).
 
 Girdi ``rank_word_freq_table()`` (``lexical.py``) çıktısıdır: ``freqs`` azalan
 sıralı, ``N`` toplam token, ``V`` tekil tip, ``items`` ``(kelime, frekans)``.
@@ -301,3 +303,120 @@ def secondary_thematic_concentration(items: list[tuple[str, int]],
     f1 = items[0][1]
     toplam = _tematik_toplam(items, pos_data, 2 * h, lang)
     return {"secondary_thematic_concentration": round(toplam / (h * (2 * h - 1) * f1), 6)}
+
+
+# ── kısalık yasası (2026-12-02, Efe) ──────────────────────────────────
+# Zipf (1935, s.38) yasayı adlandırıyor, formül vermiyor. Ölçüm Popescu et al. (2009)
+# s.198–200: ln L = C − b·ln F; L sözcük biçiminin hece sayısı, F sıklık sınıfı; her sınıfta
+# ortalama uzunluk; 5 ya da daha az sözcüklü sınıflar birleştirilir. Kaynak birleştirmeyi elle
+# yapıyor (5–6 ve 8–76); buradaki kural onun gruplarıyla tutarlı: en düşük sıklıktan başlayıp
+# sınıfları sırayla topla, grup 5 sözcüğü geçince kapat, sonda yetişmeyen artığı önceki gruba
+# kat. Grubun F'si sözcük başına ortalama sıklık (kaynakta 8–76 için 27,28, aralığın ortası
+# değil). Uydurma yöntemi kaynakta yazmıyor: zipf_exponent gibi ln–ln en küçük kareler.
+# Roman derleminde tüm metin b'si metin uzadıkça düşüyor (200 sözcükte 0,38, 5.000'de 0,21);
+# pencereli ortalama bunu gideriyor (500'lük pencerede 500–10.000 sözcükte ~0,33).
+
+_KISALIK_EN_AZ_SOZCUK = 5     # kaynağın "5 or fewer cases are not quite reliable" sınırı
+_KISALIK_EN_AZ_NOKTA = 3      # iki noktadan geçen doğru her zaman tam oturur
+
+
+def _kisalik_egimi(siniflar: dict[int, list[int]]) -> float:
+    """Sıklık sınıflarından Popescu b'si; ``siniflar``: F → [sözcük sayısı, hece toplamı]."""
+    gruplar: list[list[int]] = []          # [sözcük, F toplamı, hece toplamı]
+    acik = [0, 0, 0]
+    for F in sorted(siniflar):
+        n, hece = siniflar[F]
+        acik[0] += n
+        acik[1] += F * n
+        acik[2] += hece
+        if acik[0] > _KISALIK_EN_AZ_SOZCUK:
+            gruplar.append(acik)
+            acik = [0, 0, 0]
+    if acik[0]:
+        if gruplar:
+            gruplar[-1] = [a + b for a, b in zip(gruplar[-1], acik)]
+        else:
+            gruplar.append(acik)
+    if len(gruplar) < _KISALIK_EN_AZ_NOKTA:
+        return math.nan
+    x = [math.log(f / n) for n, f, _ in gruplar]
+    y = [math.log(h / n) for n, _, h in gruplar]
+    xo, yo = sum(x) / len(x), sum(y) / len(y)
+    sxx = sum((a - xo) ** 2 for a in x)
+    sxy = sum((a - xo) * (b - yo) for a, b in zip(x, y))
+    return -sxy / sxx                      # gruplar farklı F'li, sxx > 0
+
+
+def _bicim_heceleri(bicimler: list[str], heceler: list[int | None]) -> tuple[list[str], dict[str, int]]:
+    """Hecelenebilen sözcükler ve her biçimin hecesi (metindeki ilk geçişinden)."""
+    sozcukler, hece = [], {}
+    for b, h in zip(bicimler, heceler, strict=True):
+        if h is None:
+            continue
+        sozcukler.append(b)
+        hece.setdefault(b, h)
+    return sozcukler, hece
+
+
+def _sinif_ekle(siniflar: dict[int, list[int]], F: int, hece: int, isaret: int) -> None:
+    if F == 0:
+        return
+    s = siniflar.setdefault(F, [0, 0])
+    s[0] += isaret
+    s[1] += isaret * hece
+    if s[0] == 0:
+        del siniflar[F]
+
+
+def brevity_law(bicimler: list[str], heceler: list[int | None],
+                window: int) -> dict[str, float]:
+    """Kısalık yasası: sık sözcüğün kısalığı, Popescu et al. (2009) s.198–200.
+
+    - ``brevity_b`` — tüm metinde ``ln L = C − b·ln F``'nin b'si. Büyük b: sık tekrarlanan
+      biçimler seyreklerden belirgin biçimde kısa. Uzunluğa duyarlı: metin uzadıkça düşer.
+      ``window``'dan kısa metinde NaN, ``brevity_b_window`` ile aynı sınır (2026-12-02, Efe):
+      iki ölçü de en az bir pencere ister.
+    - ``brevity_b_window`` — 1'er kayan ``window``'luk pencerelerin b ortalaması (``mattr`` gibi).
+      Metin uzunluğundan bağımsız; yalnız aynı pencereyle hesaplananlar karşılaştırılır.
+      ``window``'dan kısa metinde NaN (2026-12-02, Efe); metin tam pencere boyundaysa
+      ``brevity_b``'ye eşittir.
+
+    ``bicimler`` küçük harfli sözcük biçimleri, ``heceler`` aynı sırayla hece sayıları;
+    hecelenemeyen sözcük (``None``) iki ölçüye de girmez, pencere sınırında da sayılmaz.
+    Birleştirmeden sonra 3'ten az nokta kalırsa b NaN (aynı sözcüğü tekrar eden metin gibi);
+    pencerede de öyle, NaN pencereler ortalamaya girmez.
+
+    Raises
+    ------
+    ValueError
+        ``window < 1``.
+    """
+    if window < 1:
+        raise ValueError(f"window must be positive: {window}")
+    sozcukler, hece = _bicim_heceleri(bicimler, heceler)
+    tum = ortalama = math.nan
+    if len(sozcukler) >= window:
+        siniflar: dict[int, list[int]] = {}
+        for b, F in Counter(sozcukler).items():
+            _sinif_ekle(siniflar, F, hece[b], 1)
+        tum = _kisalik_egimi(siniflar)
+        sayim = Counter(sozcukler[:window])
+        siniflar = {}
+        for b, F in sayim.items():
+            _sinif_ekle(siniflar, F, hece[b], 1)
+        egimler = [_kisalik_egimi(siniflar)]
+        for i in range(window, len(sozcukler)):
+            for b, adim in ((sozcukler[i - window], -1), (sozcukler[i], 1)):
+                F = sayim[b]
+                _sinif_ekle(siniflar, F, hece[b], -1)
+                sayim[b] = F + adim
+                _sinif_ekle(siniflar, F + adim, hece[b], 1)
+            egimler.append(_kisalik_egimi(siniflar))
+        gecerli = [e for e in egimler if not math.isnan(e)]
+        if gecerli:
+            ortalama = sum(gecerli) / len(gecerli)
+
+    def _yuvarla(d: float) -> float:
+        return d if math.isnan(d) else round(d, 4) + 0.0     # + 0.0: -0.0 → 0.0
+
+    return {"brevity_b": _yuvarla(tum), "brevity_b_window": _yuvarla(ortalama)}

@@ -44,6 +44,7 @@ measured separately for each language — [below](#the-sentence-thresholds-resol
 | `vocd_min_tokens` | 50 | `vocd_d` |
 | `vocd_random_seed` | 42 | `vocd_d` |
 | `heaps_points` | 20 | `heaps_beta` |
+| `brevity_window` | 500 | `brevity_b`, `brevity_b_window` |
 | `brunet_w_a` | 0.172 | `brunet_w` |
 | `brunet_w_b` | 20 | `brunet_w` |
 | `verb_suffix_window` | 10 | `akana_verb_suffix_diversity` |

@@ -1,4 +1,4 @@
-"""Registry metin tabloları — 196 statik anahtarın açıklaması, formülü,
+"""Registry metin tabloları — 198 statik anahtarın açıklaması, formülü,
 ölçüm şartı ve künyesi.
 
 Bu dosya **veridir**, mantık içermez. ``registry.py``'den ayrı durmasının
@@ -101,6 +101,8 @@ FEATURE_DESCRIPTIONS: dict[str, str] = {
     'zipf_r2': 'fit quality of the Zipf line',
     'zipf_mandelbrot_q': 'Zipf-Mandelbrot shift',
     'zipf_mandelbrot_s': 'Zipf-Mandelbrot slope',
+    'brevity_b': 'how much shorter frequent words are (law of abbreviation)',
+    'brevity_b_window': 'brevity_b averaged over sliding windows',
     # ── sentence ────────────────────────────────────────────────
     'sent_len_mean': 'mean sentence length in words',
     'sent_count': 'number of sentences',
@@ -260,7 +262,7 @@ FEATURE_DESCRIPTIONS: dict[str, str] = {
 
 # Anahtar → NASIL hesaplandığı. Anahtarın kendi satırı yoksa describe_feature
 # grup adındaki satıra düşer; bu yalnız dinamik gruplarda (chars, custom_ngrams)
-# var, 196 statik anahtarın hepsinin kendi satırı var.
+# var, 198 statik anahtarın hepsinin kendi satırı var.
 FEATURE_FORMULAS: dict[str, str] = {
     # ── lexical ─────────────────────────────────────────────────
     'lemma_count': 'V over lemmas',
@@ -323,6 +325,9 @@ FEATURE_FORMULAS: dict[str, str] = {
     'zipf_r2': 'R² of that fit',
     'zipf_mandelbrot_q': 'q minimising the residual of log f ~ log(r + q), grid 0–10 step 0.1',
     'zipf_mandelbrot_s': 'abs(slope) at that q',
+    'brevity_b': '-(slope) of least-squares fit ln L ~ ln F, L = mean syllables of the word '
+                 'forms in frequency class F; classes of 5 or fewer forms are merged upwards',
+    'brevity_b_window': 'mean brevity_b of every sliding window of brevity_window words',
     # ── sentence ────────────────────────────────────────────────
     'sent_len_mean': 'mean words per sentence',
     'sent_count': 'sentences',
@@ -554,6 +559,8 @@ FEATURE_REQUIRES: dict[str, str] = {
     'zipf_r2': 'at least 10 distinct words, not all equally frequent',
     'zipf_mandelbrot_q': 'at least 10 distinct words',
     'zipf_mandelbrot_s': 'at least 10 distinct words',
+    'brevity_b': 'at least 500 words (brevity_window) and 3 frequency classes after merging',
+    'brevity_b_window': 'at least 500 words (brevity_window) and 3 frequency classes after merging',
     # ── sentence ────────────────────────────────────────────────
     'sent_len_mean': 'at least 1 sentence',
     'sent_count': 'at least 1 sentence',
@@ -838,6 +845,17 @@ FEATURE_CITATIONS: dict[str, str] = {
     'zipf_mandelbrot_s':
         'Piantadosi (2014) eq. (2); the same source criticises estimating r and f(r) '
         'from the same corpus',
+    'brevity_b':
+        'Zipf (1935) p.38 names the law of abbreviation and gives no formula; measured as in '
+        'Popescu et al. (2009) pp.198–200, ln L = C − b·ln F: length of word forms in syllables, '
+        'mean length per frequency class, classes of 5 or fewer words merged. The source merges '
+        'by hand; the rule here (merge upwards, leftover into the previous group) is consistent '
+        'with its Table 10.1. The source does not say how it fits; least squares on ln–ln as in '
+        'zipf_exponent',
+    'brevity_b_window':
+        'Zipf (1935) p.38; Popescu et al. (2009) pp.198–200, as in brevity_b, averaged over '
+        'sliding windows as mattr does; the windowing and the window of 500 are chosen by this '
+        'library, because the whole-text b falls as texts grow',
     # ── pos ─────────────────────────────────────────────────
     'pos_noun_ratio': 'de Marneffe et al. (2021) Table 1 (UPOS tag set)',
     'pos_propn_ratio': 'de Marneffe et al. (2021) Table 1 (UPOS tag set)',
@@ -1346,6 +1364,9 @@ BIBLIOGRAPHY: dict[str, str] = {
         'Akana — a Rust port of the Zemberek morphological analyser, with Python '
         'bindings (Altai Yapay Zeka Teknolojileri A.Ş.). Version 0.12.0. '
         'github.com/altaidevorg/akana',
+    'Zipf (1935)':
+        'Zipf, G. K. (1935). The Psycho-Biology of Language: An Introduction to Dynamic '
+        'Philology. Boston: Houghton Mifflin.',
     'Zheng et al. (2006)':
         'Zheng, R., Li, J., Chen, H., & Huang, Z. (2006). A framework for authorship identification '
         'of online messages: Writing-style features and classification techniques. Journal of the '

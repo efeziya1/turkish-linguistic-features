@@ -33,6 +33,7 @@ from ..units.words import cumle_birimleri, cumle_metinleri, kelime_birimleri, tu
 from .dependency import dependency_features
 from .frequency_structure import (
     adjusted_modulus,
+    brevity_law,
     curve_length,
     curve_length_indicator,
     gini_coef,
@@ -230,7 +231,7 @@ def _extract_features(
     Returns
     -------
     dict[str, float]
-        Anahtar → değer. Türkçe taban 221, İngilizce 191; ``dep_data``
+        Anahtar → değer. Türkçe taban 223, İngilizce 193; ``dep_data``
         verilmezse her ikisinden de 16 eksik.
 
     Raises
@@ -320,13 +321,17 @@ def _extract_features(
         feats.update(msttr(kucuk_kelimeler, params.msttr_segment_size))
         feats.update(lexical_density(wv.pos))
 
-    # ── frequency_structure (17) — lemma sıklıkları ───────────────────
+    # ── frequency_structure (19) — lemma sıklıkları ───────────────────
     # Birim h-point ailesinde tek olmak zorunda: TC h-point'i kullanıyor. Zipf ölçüleri
     # (2026-10-26, Efe: içeriğe göre bu grupta, değerleri değişmez) sözcük biçimi sıklığından.
+    # Kısalık yasası da sözcük biçimi sayar (Popescu et al. 2009 s.199 "word forms");
+    # hece, hece anahtarlarıyla aynı yoldan (2026-12-02, Efe).
     if istiyor("frequency_structure"):
         k_freqs = rank_word_freq_table(kucuk_kelimeler, lang)[0]
         feats.update(zipf(k_freqs))
         feats.update(zipf_mandelbrot(k_freqs))
+        feats.update(brevity_law(kucuk_kelimeler, birim_heceleri_sirayla(kelimeler, lang),
+                                 params.brevity_window))
         lemma_pos = _lemma_pos(wv.lemmas, wv.pos)
         lemmalar = [lem for lem, _ in lemma_pos]
         l_freqs, l_N, l_V, l_items = rank_word_freq_table(lemmalar, lang)

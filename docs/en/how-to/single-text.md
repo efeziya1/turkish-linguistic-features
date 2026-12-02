@@ -17,8 +17,8 @@ values are numbers.
 tr = tlf.analyze(tr_text, lang="tr")
 en = tlf.analyze(en_text, lang="en")
 
-len(tr)   # 217
-len(en)   # 187
+len(tr)   # 223
+len(en)   # 193
 ```
 
 The 30 extra Turkish features come from:
@@ -45,7 +45,7 @@ The `phonological` group has 14 features in Turkish and 12 in English.
 
 ## Ask for specific groups
 
-If you do not need all 217 features, pick groups; the output then carries
+If you do not need all 223 features, pick groups; the output then carries
 only those groups' keys:
 
 ```python
@@ -62,17 +62,17 @@ The groups, with their Turkish feature counts:
 
 | Group | Name | Contents | Features |
 |---|---|---|---|
-| `lexical` | Lexical richness & frequency | lexical diversity, word frequency and lexical density | 35 |
+| `lexical` | Lexical richness & frequency | lexical diversity, word frequency and lexical density | 37 |
 | `chars` | Character frequencies | the share of each letter | 32 |
 | `morphological_akana` | Morphological features (Akana) | ratios from morpheme analysis | 23 |
 | `punctuation` | Punctuation & orthography | punctuation, capitals, digits | 20 |
 | `morphological` | Morphological features (spaCy) | case, tense, person, aspect, voice | 19 |
-| `frequency_structure` | Frequency structure | frequency-structure measures based on the h-point and Zipf's law | 17 |
+| `frequency_structure` | Frequency structure | frequency-structure measures based on the h-point, Zipf's law and the law of abbreviation | 19 |
 | `pos` | Parts of speech | part-of-speech shares and variation | 17 |
 | `syntactic` | Syntactic features | dependency distance, hierarchical distance, part of speech of the sentence-final word | 16 |
 | `phonological` | Phonological features | vowel distribution, vowel harmony, syllable count | 14 |
 | `readability` | Readability | readability formulas and their components | 13 |
-| `sentence` | Sentence features | sentence count, length and question share | 8 |
+| `sentence` | Sentence features | sentence count, length and question share | 10 |
 | `paragraph` | Paragraph structure | paragraph count and length | 3 |
 
 `chars` counts letters only: one key for each of the same 32 letters in both languages (the

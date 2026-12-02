@@ -187,9 +187,10 @@ TERMS: dict[str, tuple[dict[str, str | None], dict[str, str | None]]] = {
         {**_hepsi(PER_LANGUAGE, _TYPE_LEMMA), "word_len_mean": None, "word_count": None,
          # Zipf ölçüleri frequency_structure'da ama sözcük biçimi sayar (2026-10-26, Efe).
          **_hepsi("lowercase_surface", ("zipf_exponent", "zipf_r2", "zipf_mandelbrot_q",
-                                        "zipf_mandelbrot_s"))},
+                                        "zipf_mandelbrot_s", "brevity_b", "brevity_b_window"))},
     ),
-    "syllable": ({}, _hepsi(PER_LANGUAGE, _SYLLABLE_PHONETIC + _SYLLABLE_READABILITY)),
+    "syllable": ({}, _hepsi(PER_LANGUAGE, _SYLLABLE_PHONETIC + _SYLLABLE_READABILITY
+                            + ("brevity_b", "brevity_b_window"))),
     "polysyllable": ({}, _hepsi("3_plus_syllables", ("smog", "polysyllabic_word_ratio"))),
     "letter": (
         {"chars": "shared_letter"},

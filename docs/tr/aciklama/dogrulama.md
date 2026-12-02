@@ -25,7 +25,7 @@ Künyesi olmayan 11 öznitelik yalın tanımdır; karşılaştırılacak bir kay
 ### 2. Kaynak sayısı doğrulaması
 
 Birinci katmanın üstüne eklenen ek bir kontroldür: Kaynağın bir metin ya da girdi için
-yayımladığı sonuç bulunur ve aracın sonucuyla karşılaştırılır. Doğrulama adayı olan 136
+yayımladığı sonuç bulunur ve aracın sonucuyla karşılaştırılır. Doğrulama adayı olan 142
 özniteliğin 22'si bu katmanda doğrulanmıştır. Bu sayfanın geri kalanı bu katmanı anlatır.
 
 İkinci katman birincinin koşulu değildir. 🔍 açık işaretli bir özniteliğin formülü
@@ -33,7 +33,7 @@ yayımladığı sonuç bulunur ve aracın sonucuyla karşılaştırılır. Doğr
 
 ## Önce: her öznitelik doğrulanamaz
 
-217 özniteliğin bir kısmı, tanımı gereği
+223 özniteliğin bir kısmı, tanımı gereği
 **doğrulama adayı bile değildir**:
 
 | | Neden aday değil |
@@ -43,7 +43,7 @@ yayımladığı sonuç bulunur ve aracın sonucuyla karşılaştırılır. Doğr
 | 🔧 **araca özgü** (İng. *tool-specific*) | Formül bir kaynaktan, **nereye uygulanacağı araçtan**. `sent_len_entropy` Shannon'ın entropisidir, ama tümce uzunluklarına uygulanması aracın kararıdır. Bu ölçüyü kimse yayımlamadı. |
 | 📐 **kalibre edilmiş** (İng. *calibrated*) | Eşik aracın kendi kalibrasyonundan gelir: `long_sent_ratio`. Aracı kendi kalibrasyonuyla sınamak, cevabı yine kendisinden almak olurdu. |
 
-Türkçede **81 öznitelik** bu dört türden biridir; kalan **136 öznitelik** doğrulama adayıdır.
+Türkçede **81 öznitelik** bu dört türden biridir; kalan **142 öznitelik** doğrulama adayıdır.
 Bir öznitelik, mümkün olduğunda birden çok yayımlanmış örnekle sınanmıştır.
 
 ## Adayların dört durumu
@@ -55,7 +55,7 @@ Bir öznitelik, mümkün olduğunda birden çok yayımlanmış örnekle sınanm�
 | 🔍 **açık** (İng. *open*) | Kaynak formülü veriyor ama formülü bir metne uyguladığı bir örnek vermiyor; yayımlanmış bir örnek bulunursa doğrulanabilir. |
 | ❌ **uyuşmazlık** (İng. *mismatch*) | **Açıklanmamış** fark. **Yayın kapısı (İng. *release gate*): bir tane bile varsa sürüm çıkmaz.** |
 
-Bugünkü durum: **136 aday özniteliğin 22'si doğrulanmış** (✅), 114'ü 🔍 açıktır. Türkçede 🟡 yoktur;
+Bugünkü durum: **142 aday özniteliğin 22'si doğrulanmış** (✅), 120'si 🔍 açıktır. Türkçede 🟡 yoktur;
 İngilizcede iki öznitelik 🟡: `ari` kaynaktan %4,4 (0,54 puan), `flesch_kincaid_grade` %3,5
 (0,37 puan) sapar. İkisinin de nedeni, kaynağın 1975'te karakterleri elle saymasıdır; parça
 parça sayılar [doğrulama raporunun](../../dogrulama-raporu.md) ekindedir.
@@ -91,7 +91,7 @@ ve sözcük/tümce 4". Formülü ve katsayıları doğrular, çözümleme hattı
 doğrulamaz. Türkçede doğrulanan 22 özniteliğin 19'u bu yolla sınanmıştır; uçtan uca sınananlar
 Ateşman, Çetinkaya-Uzun ve Bezirci-Yılmaz formülleridir.
 
-## Neden 114 öznitelik hâlâ 🔍 açık
+## Neden 120 öznitelik hâlâ 🔍 açık
 
 Kaynak formülü yayımlamış, ama o formülü bir metne uygulayıp sonucunu vermemiş.
 Bu, nicel dilbilim alanyazınında **olağandır**. Böyle bir sayı olmayınca
@@ -109,7 +109,7 @@ Hangi grupların daha çok doğrulanabildiği ölçünün türüyle ilgilidir (�
 
 | Grup | ✅ | 🔍 |
 |---|---:|---:|
-| `frequency_structure` | 11 | 6 |
+| `frequency_structure` | 11 | 8 |
 | `lexical` | 5 | 29 |
 | `readability` | 3 | 10 |
 | `syntactic` | 2 | 0 |
@@ -151,7 +151,7 @@ doğru olduğu için bu karşılaştırma da ✅ sayılır (kaynağın kendi hes
 
 ## Kısaca: ne kadarı sınanabildi
 
-Türkçedeki 136 alanyazın ölçüsünün yalnız 22'si kaynağın yayımladığı bir hesaplama örneğiyle
+Türkçedeki 142 alanyazın ölçüsünün yalnız 22'si kaynağın yayımladığı bir hesaplama örneğiyle
 karşılaştırılabildi ve hepsi kaynakla örtüşür. Bu
 özniteliklerden yalnız üçü uçtan uca, yani sözcük, seslem ve tümce sayımıyla birlikte
 sınanabildi. Kaynakların çoğu ölçüyü formülüyle tanımlar, ama formülü bir metne uygulayıp

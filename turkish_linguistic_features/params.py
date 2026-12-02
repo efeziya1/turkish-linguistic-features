@@ -29,6 +29,9 @@ class FeatureParams:
     # Heaps β ölçüm noktası sayısı: metin boyunca eşit aralıklı (Tweedie & Baayen 1998 s.333;
     # 2026-10-27, Efe). En az uzunluk sınırı yok; bundan kısa metinde NaN.
     heaps_points: int = 20
+    # brevity_b_window pencere boyu (2026-12-02, Efe): roman derleminde 500'lük pencerede b metin
+    # uzunluğundan bağımsız (~0,33). Pencereden kısa metinde ikisi de (brevity_b da) NaN.
+    brevity_window: int = 500
     # Brunet's W sabitleri. Kademe A — Brunet (1978): a s. 49, b s. 65.
     # Bazı ikincil kaynaklar a için 0.165 veriyor; aslı 0,172 der.
     # b = 0, b'siz biçimi verir (s. 49); V ≤ b iken değer NaN (2026-11-04, Efe).
