@@ -142,9 +142,13 @@ def _csv_kayitlari(yol: Path) -> list[tuple[str, str, str]]:
     etiket_sutunu = bul(_LABEL_KEYS)
     kaynak_sutunu = bul(_TITLE_KEYS)
     out = []
-    for satir in satirlar:
+    # Without a source column, or with an empty source cell, the rows could only be told apart by
+    # their order: such a row gets the file name and its row number, header not counted
+    # (2026-12-03, Efe).
+    for sira, satir in enumerate(satirlar, 1):
         etiket = (satir.get(etiket_sutunu) or "") if etiket_sutunu else ""
-        kaynak = (satir.get(kaynak_sutunu) or "") if kaynak_sutunu else yol.stem
+        kaynak = (satir.get(kaynak_sutunu) or "") if kaynak_sutunu else ""
+        kaynak = kaynak or f"{yol.stem}-{sira}"
         out.append((etiket, kaynak, satir[metin_sutunu] or ""))
     return out
 

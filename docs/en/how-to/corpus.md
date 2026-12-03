@@ -30,8 +30,9 @@ source `"1"`). The two layouts can coexist in one folder.
 
 **3. A single CSV or TSV file** — `analyze_corpus("corpus.csv")`. Each row is one text. The
 column headers are `text`, `label` and `source`; the Turkish ones are accepted too
-(`metin`, `etiket`, `kaynak`). Only the text column is required; without a source column the
-file name is used. A `.tsv` file is read as tab-separated.
+(`metin`, `etiket`, `kaynak`). Only the text column is required; without a `source` column, or
+where a row's `source` cell is empty, the row's `source` is the file name and the row number,
+header not counted (`corpus.csv` → `corpus-1`, `corpus-2`…). A `.tsv` file is read as tab-separated.
 
 ??? note "All accepted headers"
 

@@ -209,12 +209,14 @@ def test_csv_uzun_metin_okunur(tmp_path):
 
 
 def test_csv_hucreler_metin_kalir(tmp_path):
-    """pandas'ın tür ve eksik değer tahmini kapalı: 001 → 1 olmaz, NA ve boş hücre boşalmaz."""
+    """pandas'ın tür ve eksik değer tahmini kapalı: 001 → 1 olmaz, NA ve boş hücre boşalmaz.
+
+    Boş ``source`` hücresi dosya adı ve satır numarasını alır (2026-12-03, Efe)."""
     yol = tmp_path / "korpus.csv"
     yol.write_text("label,source,text\n001,NA,null\n,,\n", encoding="utf-8")
     kayitlar = _load_corpus(yol)
     assert [(k["label"], k["source"], k["text"]) for k in kayitlar] == [
-        ("001", "NA", "null"), ("", "", "")]
+        ("001", "NA", "null"), ("", "korpus-2", "")]
 
 
 def test_csv_tirnak_ici_virgul_ve_satir_sonu(tmp_path):
@@ -305,3 +307,19 @@ def test_parcalama_kaynak_basina_dosyalar_karismaz(tmp_path):
     assert all(ids == [0, 1] for ids in kaynaklar.values()), (
         "her kaynak 0'dan başlamalı: 150 kelime → 100 + 50"
     )
+
+
+def test_csv_without_source_column_numbers_the_rows(tmp_path):
+    """No source column: file name and row number, header not counted (2026-12-03, Efe)."""
+    yol = tmp_path / "derlem.csv"
+    yol.write_text("text\nEski ev.\nKedi uyudu.\n", encoding="utf-8")
+    assert [k["source"] for k in _load_corpus(yol)] == ["derlem-1", "derlem-2"]
+    parcali = _load_corpus(yol, segment_size=1, min_fill=1.0)
+    assert [(k["source"], k["segment_id"]) for k in parcali] == [
+        ("derlem-1", 0), ("derlem-1", 1), ("derlem-2", 0), ("derlem-2", 1)]
+
+
+def test_csv_empty_source_cell_gets_the_row_number(tmp_path):
+    yol = tmp_path / "kaynakli.csv"
+    yol.write_text("text,source\nEski ev.,Sabah\nKedi uyudu.,\n", encoding="utf-8")
+    assert [k["source"] for k in _load_corpus(yol)] == ["Sabah", "kaynakli-2"]

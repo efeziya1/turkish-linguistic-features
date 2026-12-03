@@ -121,6 +121,9 @@ lemma-based values change.
 
 ### Fixed
 
+- A CSV/TSV corpus without a `source` column, or with an empty `source` cell, gives the row the
+  file name and its row number as `source` (`corpus-1`, `corpus-2`…); such rows used to get the
+  bare file name or an empty `source`, so they could only be told apart by their order.
 - `FeatureParams` checks every field when created. A wrong value used to fail later inside
   `analyze` with a message that did not name the field (`window must be positive: 0`), or gave
   a silent `nan` (`mtld_threshold=2.0`).
