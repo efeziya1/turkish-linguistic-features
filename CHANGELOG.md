@@ -121,6 +121,9 @@ lemma-based values change.
 
 ### Fixed
 
+- `FeatureParams` checks every field when created. A wrong value used to fail later inside
+  `analyze` with a message that did not name the field (`window must be positive: 0`), or gave
+  a silent `nan` (`mtld_threshold=2.0`).
 - `rr_mcintosh` is computed from the unrounded repeat rate; the rounded one gave 1.000001
   when every lemma occurs once, above the documented [0, 1].
 - `kalyoncu_kl` applies Kalyoncu's rule 2 (an inflected form of a listed word is in the list)

@@ -1,7 +1,7 @@
 # Change the thresholds
 
 Window sizes, thresholds and sample counts live in `FeatureParams`. These are the
-parameters; the tool has 21, and you can change all of them.
+parameters; the tool has 22, and you can change all of them.
 
 ## Usage
 
@@ -59,8 +59,14 @@ measured separately for each language — [below](#the-sentence-thresholds-resol
 different suffixes appear among them, and gives the mean over many such picks; the three
 `verb_suffix_*` fields set the size of a pick, the number of picks and the random seed.
 
-Window and sample sizes and `max_parse_depth` must be positive, and the short sentence
-threshold must not exceed the long one; otherwise `analyze` raises `ValueError`.
+The values are checked as soon as `FeatureParams(...)` is written. Window and sample sizes
+and `max_parse_depth` must be at least 1, `heaps_points` at least 2, `mtld_threshold`
+between 0 and 1; `vocd_sample_min` must not exceed `vocd_sample_max`, nor the short sentence
+threshold the long one. Otherwise an error is raised, naming the field and its default:
+
+```text
+ValueError: mattr_window must be a whole number of at least 1 (default 50), not 0
+```
 
 ## The sentence thresholds resolve per language
 

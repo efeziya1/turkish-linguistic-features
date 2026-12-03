@@ -7,7 +7,9 @@ değer kullanamıyor ve kullanıcı istediğinde tek yerden değiştirebiliyor.
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass
+from numbers import Integral, Real
 
 
 @dataclass(frozen=True, slots=True)
@@ -57,6 +59,64 @@ class FeatureParams:
     long_sent_threshold: int | None = None
     # bağımlılık ayrıştırma
     max_parse_depth: int = 20
+
+    def __post_init__(self) -> None:
+        """Every field is checked here, so a wrong value fails at once and names its field
+        instead of failing later inside ``analyze`` or giving a silent NaN (2026-12-03, Efe)."""
+        for ad in _AT_LEAST_1:
+            _whole_number(self, ad, 1)
+        _whole_number(self, "heaps_points", 2)       # a line needs two points
+        _whole_number(self, "brunet_w_b", 0)         # 0 gives the form without b
+        for ad in ("vocd_random_seed", "verb_suffix_random_seed"):
+            _whole_number(self, ad, None)
+        for ad in ("short_sent_threshold", "long_sent_threshold"):
+            if getattr(self, ad) is not None:
+                _whole_number(self, ad, 1)
+        _number(self, "mtld_threshold", "between 0 and 1, exclusive",
+                lambda x: 0 < x < 1)
+        _number(self, "brunet_w_a", "above 0", lambda x: x > 0)
+        if self.vocd_sample_min > self.vocd_sample_max:
+            raise ValueError(f"vocd_sample_min ({self.vocd_sample_min}) must not exceed "
+                             f"vocd_sample_max ({self.vocd_sample_max})")
+        kisa, uzun = self.short_sent_threshold, self.long_sent_threshold
+        if kisa is not None and uzun is not None and kisa > uzun:
+            raise ValueError(f"short_sent_threshold ({kisa}) must not exceed "
+                             f"long_sent_threshold ({uzun})")
+
+
+# Fields that count words, samples or steps: a whole number of at least 1.
+_AT_LEAST_1 = (
+    "mattr_window", "mtld_min_tokens", "hdd_sample_size", "msttr_segment_size",
+    "vocd_sample_min", "vocd_sample_max", "vocd_num_samples", "vocd_num_runs", "vocd_min_tokens",
+    "brevity_window", "verb_suffix_window", "verb_suffix_num_samples", "kalyoncu_ttr_window",
+    "max_parse_depth",
+)
+
+
+def _default(ad: str) -> object:
+    deger = FeatureParams.__dataclass_fields__[ad].default
+    return "set per language" if deger is None else deger
+
+
+def _whole_number(params: FeatureParams, ad: str, en_az: int | None) -> None:
+    """A whole number (NumPy too, not ``True``/``2.0``), at least ``en_az`` when given."""
+    deger = getattr(params, ad)
+    sinir = f" of at least {en_az}" if en_az is not None else ""
+    mesaj = f"{ad} must be a whole number{sinir} (default {_default(ad)}), not {deger!r}"
+    if isinstance(deger, bool) or not isinstance(deger, Integral):
+        raise TypeError(mesaj)
+    if en_az is not None and deger < en_az:
+        raise ValueError(mesaj)
+
+
+def _number(params: FeatureParams, ad: str, aralik: str, uygun: Callable[[float], bool]) -> None:
+    """A number (NumPy too, not ``True``) inside the field's range."""
+    deger = getattr(params, ad)
+    mesaj = f"{ad} must be a number {aralik} (default {_default(ad)}), not {deger!r}"
+    if isinstance(deger, bool) or not isinstance(deger, Real):
+        raise TypeError(mesaj)
+    if not uygun(float(deger)):
+        raise ValueError(mesaj)
 
 
 DEFAULT_PARAMS = FeatureParams()
