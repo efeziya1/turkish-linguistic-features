@@ -334,7 +334,7 @@ def _kisalik_egimi(siniflar: dict[int, list[int]]) -> float:
             acik = [0, 0, 0]
     if acik[0]:
         if gruplar:
-            gruplar[-1] = [a + b for a, b in zip(gruplar[-1], acik)]
+            gruplar[-1] = [a + b for a, b in zip(gruplar[-1], acik, strict=True)]
         else:
             gruplar.append(acik)
     if len(gruplar) < _KISALIK_EN_AZ_NOKTA:
@@ -343,13 +343,14 @@ def _kisalik_egimi(siniflar: dict[int, list[int]]) -> float:
     y = [math.log(h / n) for n, _, h in gruplar]
     xo, yo = sum(x) / len(x), sum(y) / len(y)
     sxx = sum((a - xo) ** 2 for a in x)
-    sxy = sum((a - xo) * (b - yo) for a, b in zip(x, y))
+    sxy = sum((a - xo) * (b - yo) for a, b in zip(x, y, strict=True))
     return -sxy / sxx                      # gruplar farklı F'li, sxx > 0
 
 
 def _bicim_heceleri(bicimler: list[str], heceler: list[int | None]) -> tuple[list[str], dict[str, int]]:
     """Hecelenebilen sözcükler ve her biçimin hecesi (metindeki ilk geçişinden)."""
-    sozcukler, hece = [], {}
+    sozcukler: list[str] = []
+    hece: dict[str, int] = {}
     for b, h in zip(bicimler, heceler, strict=True):
         if h is None:
             continue
