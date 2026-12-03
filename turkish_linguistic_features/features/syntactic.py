@@ -480,6 +480,21 @@ def word_ngram_matches(sentences: Sequence[Sequence[NgramOgesi]], phrase: list[s
     return dict(sayim.most_common())
 
 
+def word_ngram_frequencies(sentences: Sequence[Sequence[NgramOgesi]], n: int,
+                           lang: str = "tr") -> dict[str, int]:
+    """Every run of ``n`` words in the text, with its frequency → ``{"bir gün": 3, …}``.
+
+    Same words, lowercasing and order as ``word_ngram_matches``: a run never crosses a
+    sentence boundary, overlapping runs all count, most frequent first and ties in order of
+    first occurrence. Equivalent to a phrase of ``n`` items that each match any word.
+    """
+    sayim = Counter(
+        " ".join(_ngram_kucuk(t[0], lang) for t in cumle[i:i + n])
+        for cumle in sentences for i in range(len(cumle) - n + 1)
+    )
+    return dict(sayim.most_common())
+
+
 # Öbek ögesinin karşılaştırıldığı alan: 0 yazılı biçim, 1 etiket, 2 lemma, 3 lemma ve türediği
 # gövdeler (``GAZETE+``).
 _KELIME, _ETIKET, _LEMMA_ALANI, _AILE_ALANI = 0, 1, 2, 3

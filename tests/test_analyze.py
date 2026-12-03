@@ -171,6 +171,37 @@ def test_obek_bicimi_model_yuklenmeden_denetlenir(monkeypatch, cagri):
         cagri()
 
 
+@tr_model
+def test_ngram_matches_n_lists_all_runs_and_top_cuts():
+    """``phrase=2`` lists every two-word run; ``top`` keeps the most frequent ones."""
+    metin = "Bir gün geldi. Bir gün gitti. Bir gün döndü."
+    ikililer = tlf.ngram_matches(metin, 2)
+    assert list(ikililer)[0] == "bir gün" and ikililer["bir gün"] == 3
+    assert sum(ikililer.values()) == 6
+    assert tlf.ngram_matches(metin, 2, top=2) == {"bir gün": 3, "gün geldi": 1}
+    assert tlf.ngram_matches(metin, ["bir", "NOUN"], top=1) == {"bir gün": 3}
+
+
+@pytest.mark.parametrize("cagri, hata", [
+    (lambda: tlf.ngram_matches("Bir gün.", 0), ValueError),
+    (lambda: tlf.ngram_matches("Bir gün.", -2), ValueError),
+    (lambda: tlf.ngram_matches("Bir gün.", True), TypeError),
+    (lambda: tlf.ngram_matches("Bir gün.", 2, top=0), ValueError),
+    (lambda: tlf.ngram_matches("Bir gün.", 2, top=2.0), TypeError),
+    (lambda: tlf.ngram_matches("Bir gün.", ["bir"], top="3"), TypeError),
+])
+def test_ngram_matches_n_and_top_checked_before_model(monkeypatch, cagri, hata):
+    """Bad ``n`` or ``top`` fails before the text is processed."""
+    import turkish_linguistic_features._analyze as analiz_modulu
+
+    def yuklenmemeli(*_):
+        raise AssertionError("model yüklenmemeliydi")
+
+    monkeypatch.setattr(analiz_modulu, "_get_preprocessor", yuklenmemeli)
+    with pytest.raises(hata):
+        cagri()
+
+
 def test_ngram_matches_bos_obek_ve_dil_hatasi():
     with pytest.raises(ValueError):
         tlf.ngram_matches("metin", [])

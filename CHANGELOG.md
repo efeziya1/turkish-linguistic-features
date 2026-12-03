@@ -22,6 +22,10 @@ lemma-based values change.
   `word_count`, `len(units["sentences"])` equals `sent_count` and the syllables add up to
   `syllable_count`; lemmas, tags and syllables line up with the words (`nan` syllables where
   the reading cannot be taken from the text).
+- `ngram_matches(text, n)`: given a whole number instead of a phrase, lists every run of `n`
+  words in the text with its count, most frequent first (`1`: word forms, `2`: two-word
+  sequences). Counted like phrases: lowercased written forms, within a sentence, overlaps
+  included. New `top=` keeps only the most frequent entries, with a number or a phrase.
 - **New keys:** `heaps_k` and `heaps_r2` (intercept and fit of the Heaps line, Heaps 1978
   p.207), `sent_len_std` and `sent_len_iqr` (spread of sentence lengths, Yule 1939). Keys:
   Turkish 217 → 221, English 187 → 191.

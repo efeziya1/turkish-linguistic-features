@@ -118,6 +118,7 @@ DURUMLAR: dict[str, tuple[tuple, tuple]] = {
     "syntactic.sentence_stats": (([],), ([["ev"]],)),
     "syntactic.verb_distance_stats": (([],), (POS_EV,)),
     "syntactic.word_ngram_counts": (([], []), ([[("ev", "NOUN")]], [["ev"]])),
+    "syntactic.word_ngram_frequencies": (([], 2), ([[("ev", "NOUN")]], 1)),
     "syntactic.word_ngram_matches": (([], ["ev"]), ([[("ev", "NOUN")]], ["ev"])),
 }
 for _ad in ("akana_agglutination_depth", "case_suffix_ratios", "akana_derivational_suffix_ratio",

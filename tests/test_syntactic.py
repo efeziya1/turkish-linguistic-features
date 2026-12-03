@@ -20,6 +20,7 @@ from turkish_linguistic_features.features.syntactic import (
     sentence_stats,
     verb_distance_stats,
     word_ngram_counts,
+    word_ngram_frequencies,
     word_ngram_matches,
 )
 from turkish_linguistic_features.units.words import cumle_metinleri
@@ -547,6 +548,54 @@ def test_ngram_eslesmeleri_toplami_sayima_esit():
     eslesme = word_ngram_matches(cumleler, ["ha", "ha"])
     assert eslesme == {"ha ha": 3}
     assert sum(eslesme.values()) == word_ngram_counts(cumleler, [["ha", "ha"]])["ngram_ha_ha_count"]
+
+
+def test_ngram_frequencies_lists_every_run_most_frequent_first():
+    """Every n-word run, most frequent first, ties in order of first occurrence."""
+    cumleler = [_c("Bir", "gün", "geldi"), _c("bir", "gün", "gitti")]
+    assert list(word_ngram_frequencies(cumleler, 2).items()) == [
+        ("bir gün", 2), ("gün geldi", 1), ("gün gitti", 1)]
+    assert word_ngram_frequencies(cumleler, 1) == {"bir": 2, "gün": 2, "geldi": 1, "gitti": 1}
+
+
+def test_ngram_frequencies_stay_in_sentence_and_count_overlaps():
+    """No run crosses a sentence boundary; overlapping runs all count ("ha ha ha" → 2)."""
+    cumleler = [_c("ha", "ha", "ha"), _c("ha")]
+    assert word_ngram_frequencies(cumleler, 2) == {"ha ha": 2}
+    assert word_ngram_frequencies(cumleler, 4) == {}
+
+
+def test_ngram_frequencies_turkish_lowercase():
+    """``İzmir`` and ``IŞIK`` lowercase the Turkish way, not with ``str.lower()``."""
+    assert word_ngram_frequencies([_c("İzmir", "IŞIK"), _c("izmir", "ışık")], 2) == {
+        "izmir ışık": 2}
+
+
+def test_ngram_frequencies_match_any_word_phrase_total():
+    """The total equals the count of a phrase whose items match any word (here: any NOUN)."""
+    cumleler = [_c("ev/NOUN", "kedi/NOUN", "masa/NOUN"), _c("ev/NOUN", "kedi/NOUN")]
+    toplam = sum(word_ngram_frequencies(cumleler, 2).values())
+    assert toplam == word_ngram_counts(cumleler, [["NOUN", "NOUN"]])["ngram_NOUN_NOUN_count"]
+
+
+def test_ngram_frequencies_do_not_depend_on_phrase_items():
+    """A phrase never changes the n-word counts: a word item gives the same count as the
+    n-word list; a lemma or tag item can give less, since the same written form can carry
+    another lemma or tag elsewhere (``yüz`` NOUN and NUM)."""
+    cumleler = [_l("Yüzünü/NOUN/yüz", "yıkadı/VERB/yıka"), _l("Yüz/NUM/yüz", "kişi/NOUN/kişi"),
+                _l("yüz/NOUN/yüz", "güldü/VERB/gül")]
+    tekler = word_ngram_frequencies(cumleler, 1)
+    assert tekler["yüz"] == 2
+    assert word_ngram_matches(cumleler, ["yüz"]) == {"yüz": 2}
+    assert word_ngram_matches(cumleler, ["YÜZ"]) == {"yüzünü": 1, "yüz": 2}
+    assert word_ngram_matches(cumleler, ["NOUN"]) == {"yüzünü": 1, "kişi": 1, "yüz": 1}
+    for obek in (["yüz"], ["YÜZ"], ["NOUN"], ["NUM"], ["VERB"]):
+        for bicim, sayi in word_ngram_matches(cumleler, obek).items():
+            assert sayi <= tekler[bicim], (obek, bicim)
+    ikililer = word_ngram_frequencies(cumleler, 2)
+    for obek in (["NOUN", "VERB"], ["YÜZ", "NOUN"], ["yüz", "güldü"]):
+        for dizi, sayi in word_ngram_matches(cumleler, obek).items():
+            assert sayi <= ikililer[dizi], (obek, dizi)
 
 
 def test_ngram_eslesmesi_yoksa_bos():

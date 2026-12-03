@@ -143,9 +143,14 @@ def analyze(text: str, lang: str = "tr", model: str | None = None,
                                  custom_ngrams=custom_ngrams)
 
 
-def ngram_matches(text: str, phrase: list[str], lang: str = "tr",
-                  model: str | None = None) -> dict[str, int]:
+def ngram_matches(text: str, phrase: list[str] | int, lang: str = "tr",
+                  model: str | None = None, top: int | None = None) -> dict[str, int]:
     """Bir ``custom_ngrams`` öbeğinin metinde neyle eşleştiği, sıklıklarıyla.
+
+    When ``phrase`` is a whole number ``n`` instead of a list, every run of ``n`` words in
+    the text is listed with its frequency (``2``: all two-word sequences), counted the same
+    way. ``top`` keeps only the ``top`` most frequent entries; ties at the cut-off keep the
+    order of first occurrence.
 
     Eşleştirme ``analyze(..., custom_ngrams=[phrase])`` ile aynıdır: sözcükler küçük harfe
     indirilir, BÜYÜK harfle yazılmış bir UD etiketi (``NOUN``, ``VERB`` …) o etiketi taşıyan
@@ -163,9 +168,10 @@ def ngram_matches(text: str, phrase: list[str], lang: str = "tr",
     Raises
     ------
     ValueError
-        Desteklenmeyen dil ya da boş öbek.
+        Desteklenmeyen dil ya da boş öbek; ``n`` or ``top`` below 1.
     TypeError
-        ``phrase`` sözcük listesi değilse (``"diye"`` değil ``["diye"]``).
+        ``phrase`` sözcük listesi değilse (``"diye"`` değil ``["diye"]``); ``top`` not a
+        whole number.
 
     Examples
     --------
@@ -173,14 +179,34 @@ def ngram_matches(text: str, phrase: list[str], lang: str = "tr",
     {'eski ev': 1, 'büyük bahçe': 1}
     >>> ngram_matches("Eve gittim. Evden çıktık.", ["EV", "VERB"])  # doctest: +SKIP
     {'eve gittim': 1, 'evden çıktık': 1}
+    >>> ngram_matches("Bir gün geldi. Bir gün gitti.", 2, top=1)  # doctest: +SKIP
+    {'bir gün': 2}
     """
-    from .features.syntactic import _obek_denetle, word_ngram_matches
+    from .features.syntactic import _obek_denetle, word_ngram_frequencies, word_ngram_matches
 
     if lang not in _ALFABE:
         raise ValueError(f"Unsupported language: {lang!r}. Expected one of: {sorted(_ALFABE)}")
-    _obek_denetle(phrase)
+    if isinstance(phrase, int):
+        _pozitif_tamsayi(phrase, "n")
+    else:
+        _obek_denetle(phrase)
+    if top is not None:
+        _pozitif_tamsayi(top, "top")
     islenmis = _get_preprocessor(lang, model).process(text)
-    return word_ngram_matches(_ngram_cumleleri(**islenmis.to_dict()), phrase, lang)
+    cumleler = _ngram_cumleleri(**islenmis.to_dict())
+    if isinstance(phrase, int):
+        sonuc = word_ngram_frequencies(cumleler, phrase, lang)
+    else:
+        sonuc = word_ngram_matches(cumleler, phrase, lang)
+    return sonuc if top is None else dict(list(sonuc.items())[:top])
+
+
+def _pozitif_tamsayi(deger: object, ad: str) -> None:
+    """A whole number of at least 1; ``True``/``False`` are refused (they are ints in Python)."""
+    if isinstance(deger, bool) or not isinstance(deger, int):
+        raise TypeError(f"{ad} must be a whole number, not {deger!r}")
+    if deger < 1:
+        raise ValueError(f"{ad} must be at least 1, not {deger}")
 
 
 def text_units(text: str, lang: str = "tr", model: str | None = None) -> dict[str, list[Any]]:
