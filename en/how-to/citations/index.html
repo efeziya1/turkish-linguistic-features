@@ -2137,6 +2137,9 @@
  'group_label': 'Lexical richness &amp; frequency',
  'description': 'moving-average TTR',
  'formula': 'mean TTR of every sliding window of mattr_window words',
+ 'interpretation': 'TTR in a moving window, so unlike ttr it does not depend on text '
+                   'length; higher = fewer repeated words. The window here is 50 '
+                   'words.',
  'scale': 'ratio_0_1',
  'inputs': ('raw_text',),
  'params': ('mattr_window',),
@@ -2175,6 +2178,10 @@
 <tr>
 <td><code>formula</code></td>
 <td>The computation itself, in words</td>
+</tr>
+<tr>
+<td><code>interpretation</code></td>
+<td>What a value says about the text (what a higher value means, score bands, grade levels), from the source. <code>None</code> where the description already says it or the source gives no reading</td>
 </tr>
 <tr>
 <td><code>scale</code></td>

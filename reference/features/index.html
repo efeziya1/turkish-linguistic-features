@@ -2344,6 +2344,10 @@ with what <code>describe_feature()</code> returns.</p>
 <td>One-sentence definition</td>
 </tr>
 <tr>
+<td>Interpretation</td>
+<td>What a value says about the text, from the source; empty where the description already says it</td>
+</tr>
+<tr>
 <td>Formula</td>
 <td>The computation, in words</td>
 </tr>
@@ -2445,6 +2449,7 @@ published is a separate question — see the
 <tr>
 <th>Key</th>
 <th>Description</th>
+<th>Interpretation</th>
 <th>Formula</th>
 <th>Requires</th>
 <th>Source</th>
@@ -2454,6 +2459,7 @@ published is a separate question — see the
 <tr>
 <td><code>lemma_count</code></td>
 <td>number of distinct lemmas</td>
+<td></td>
 <td><code>V over lemmas</code></td>
 <td>at least 1 word</td>
 <td>—</td>
@@ -2461,6 +2467,7 @@ published is a separate question — see the
 <tr>
 <td><code>word_count</code></td>
 <td>number of words</td>
+<td></td>
 <td><code>words</code></td>
 <td>non-empty text (0 when it has no words)</td>
 <td>de Vel (2000) Table 2, attribute 1 "Total number of words"; Zheng et al. (2006) Table 3, p.385, no. 54 "Total number of words (M)"</td>
@@ -2468,6 +2475,7 @@ published is a separate question — see the
 <tr>
 <td><code>type_count</code></td>
 <td>number of distinct words (V)</td>
+<td></td>
 <td><code>V</code></td>
 <td>non-empty text (0 when it has no words)</td>
 <td>Tweedie &amp; Baayen (1998) p.325, the vocabulary size V(N); Zheng et al. (2006) Table 3, p.385, no. 60 "Total different words/M", here not divided by M</td>
@@ -2475,6 +2483,7 @@ published is a separate question — see the
 <tr>
 <td><code>hapax_count</code></td>
 <td>number of words occurring once (V1)</td>
+<td></td>
 <td><code>V1</code></td>
 <td>non-empty text (0 when it has no words)</td>
 <td>Tweedie &amp; Baayen (1998) p.325, V(1, N) "the number of hapax legomena"; Zheng et al. (2006) Table 3, p.385, no. 61 "Hapax legomena" ("Frequency of once-occurring words")</td>
@@ -2482,6 +2491,7 @@ published is a separate question — see the
 <tr>
 <td><code>dislegomena_count</code></td>
 <td>number of words occurring exactly twice (V2)</td>
+<td></td>
 <td><code>V2</code></td>
 <td>non-empty text (0 when it has no words)</td>
 <td>Tweedie &amp; Baayen (1998) p.329, V(2, N) "dis legomena"; Zheng et al. (2006) Table 3, p.385, no. 62 "Hapax dislegomena" ("Frequency of twice-occurring words")</td>
@@ -2489,6 +2499,7 @@ published is a separate question — see the
 <tr>
 <td><code>word_len_mean</code></td>
 <td>mean word length in characters</td>
+<td></td>
 <td><code>sum(len(w)) / N</code></td>
 <td>at least 1 word</td>
 <td>Mendenhall (1887) p.237 "mean word-length"; computed as letters per word, p.241</td>
@@ -2496,6 +2507,7 @@ published is a separate question — see the
 <tr>
 <td><code>ttr</code></td>
 <td>type-token ratio; falls as the text grows</td>
+<td></td>
 <td><code>V / N</code></td>
 <td>at least 1 word</td>
 <td>Malvern et al. (2004); QUITA §6.1.1</td>
@@ -2503,6 +2515,7 @@ published is a separate question — see the
 <tr>
 <td><code>mattr</code></td>
 <td>moving-average TTR</td>
+<td>TTR in a moving window, so unlike ttr it does not depend on text length; higher = fewer repeated words. The window here is 50 words.</td>
 <td><code>mean TTR of every sliding window of mattr_window words</code></td>
 <td>at least 100 words (2 x mattr_window)</td>
 <td>Covington &amp; McFall (2010); default window 50 — C&amp;M recommend a window of 500 (p.97); 50 is used here so that texts of 100+ words can be measured (mattr needs 2 × window)</td>
@@ -2510,6 +2523,7 @@ published is a separate question — see the
 <tr>
 <td><code>herdan_c</code></td>
 <td>Herdan's C (LogTTR)</td>
+<td>Higher = a more varied vocabulary. It is not independent of text length.</td>
 <td><code>log(V) / log(N)</code></td>
 <td>at least 2 words</td>
 <td>Herdan (1960/1964), as cited in Tweedie &amp; Baayen (1998) p.327, eq. (5); Herdan (1964) pp.73–74 counts the inflected forms of a word as one word, this library counts surface forms</td>
@@ -2517,6 +2531,7 @@ published is a separate question — see the
 <tr>
 <td><code>sichel_s</code></td>
 <td>share of types occurring exactly twice</td>
+<td></td>
 <td><code>V2 / V</code></td>
 <td>at least 1 word</td>
 <td>Tweedie &amp; Baayen (1998) p.329, eq. (12); they cite Sichel (1975), but the ratio does not appear in that article</td>
@@ -2524,6 +2539,7 @@ published is a separate question — see the
 <tr>
 <td><code>mtld</code></td>
 <td>measure of textual lexical diversity</td>
+<td>Higher = a more varied vocabulary. In McCarthy &amp; Jarvis's tests it was the only diversity index that did not vary with text length.</td>
 <td><code>mean words per factor (TTR drops to mtld_threshold), forward and backward averaged</code></td>
 <td>at least 100 words (mtld_min_tokens) with some repetition</td>
 <td>McCarthy (2005) is the dissertation that introduced the measure — its abstract (p.vii) reads "we introduce and test a new measure of lexical diversity: the measure of textual, lexical diversity (MTLD)"; the body of the dissertation could not be obtained, so no page is given. The procedure implemented follows McCarthy &amp; Jarvis (2010) pp.383–385</td>
@@ -2531,6 +2547,7 @@ published is a separate question — see the
 <tr>
 <td><code>dugast_u</code></td>
 <td>Dugast's Uber index</td>
+<td>Higher = a more varied vocabulary. It is not independent of text length.</td>
 <td><code>(ln N)^2 / (ln N - ln V)</code></td>
 <td>at least 2 words, at least one repeated</td>
 <td>Dugast (1978), as cited in Malvern et al. (2004) eq. 2.7</td>
@@ -2538,6 +2555,7 @@ published is a separate question — see the
 <tr>
 <td><code>guiraud_r</code></td>
 <td>Guiraud's root TTR</td>
+<td>Higher = a more varied vocabulary. It is not independent of text length: it rises over the first few hundred words, then falls.</td>
 <td><code>V / sqrt(N)</code></td>
 <td>at least 1 word</td>
 <td>Guiraud (1954) p.53, alternative form (all word types), as cited in Daller (2010); his actual law is V/√(2N), content words only</td>
@@ -2545,6 +2563,7 @@ published is a separate question — see the
 <tr>
 <td><code>cttr</code></td>
 <td>Carroll's corrected TTR</td>
+<td>Higher = a more varied vocabulary. It is not independent of text length: it rises over the first few hundred words, then falls.</td>
 <td><code>V / sqrt(2N)</code></td>
 <td>at least 1 word</td>
 <td>Carroll (1964), as cited in Torruella &amp; Capsada (2013) p.448</td>
@@ -2552,6 +2571,7 @@ published is a separate question — see the
 <tr>
 <td><code>summer_s</code></td>
 <td>Summer's S, log-log type-token ratio</td>
+<td>Higher = a more varied vocabulary. It is not independent of text length.</td>
 <td><code>ln(ln V) / ln(ln N)</code></td>
 <td>at least 3 words and 2 distinct words</td>
 <td>Somers (1966), as cited in Torruella &amp; Capsada (2013) p.448, where it is named "Summer"; the source gives no logarithm base, the natural logarithm is this library's choice</td>
@@ -2559,6 +2579,7 @@ published is a separate question — see the
 <tr>
 <td><code>maas_a2</code></td>
 <td>Maas' a²; higher = more repetitive</td>
+<td></td>
 <td><code>(ln N - ln V) / (ln N)^2</code></td>
 <td>at least 2 words</td>
 <td>Maas (1972), as cited in Tweedie &amp; Baayen (1998) p.327, eq. (7); natural logarithm, which reproduces the values in Torruella &amp; Capsada (2013) Table 1; all logarithms in this library are natural</td>
@@ -2566,6 +2587,7 @@ published is a separate question — see the
 <tr>
 <td><code>herdan_vm</code></td>
 <td>Herdan's Vm; higher = more repetitive</td>
+<td></td>
 <td><code>sqrt(sum(f^2) / N^2 - 1 / V)</code></td>
 <td>at least 1 word</td>
 <td>Herdan (1955), as cited in Tweedie &amp; Baayen (1998) p.330, eq. (18)</td>
@@ -2573,6 +2595,7 @@ published is a separate question — see the
 <tr>
 <td><code>honore_r</code></td>
 <td>Honoré's R; higher = more words used once, richer vocabulary</td>
+<td></td>
 <td><code>100 * ln N / (1 - V1 / V)</code></td>
 <td>at least 1 word occurring more than once</td>
 <td>Honoré (1979), as cited in Tweedie &amp; Baayen (1998) p.329, eq. (11)</td>
@@ -2580,6 +2603,7 @@ published is a separate question — see the
 <tr>
 <td><code>heaps_beta</code></td>
 <td>vocabulary growth rate</td>
+<td>Higher = new words keep appearing as the text goes on; near 1, almost every word is new.</td>
 <td><code>least-squares slope of log V ~ log N over heaps_points equally spaced prefixes (k * N / heaps_points), not clipped</code></td>
 <td>at least 20 words (heaps_points)</td>
 <td>Heaps (1978) p.207, eq. (7.12)–(7.13); measured at 20 equally spaced points through the text as in Tweedie &amp; Baayen (1998) p.333</td>
@@ -2587,6 +2611,7 @@ published is a separate question — see the
 <tr>
 <td><code>heaps_k</code></td>
 <td>Heaps' k: the level vocabulary growth starts from</td>
+<td></td>
 <td><code>exp(intercept) of the heaps_beta fit, so that V ≈ heaps_k * N^heaps_beta</code></td>
 <td>at least 20 words (heaps_points)</td>
 <td>Heaps (1978) p.207, eq. (7.12)–(7.13), where k and β are "constants that depend on the particular text"</td>
@@ -2594,6 +2619,7 @@ published is a separate question — see the
 <tr>
 <td><code>heaps_r2</code></td>
 <td>fit quality of the Heaps line</td>
+<td></td>
 <td><code>R² of the heaps_beta fit</code></td>
 <td>at least 20 words (heaps_points), and new words must appear after the first point</td>
 <td>Heaps (1978) p.207, eq. (7.13)</td>
@@ -2601,6 +2627,7 @@ published is a separate question — see the
 <tr>
 <td><code>entropy</code></td>
 <td>Shannon entropy of word frequencies</td>
+<td>Higher = word use spread more evenly over more words, a more varied vocabulary.</td>
 <td><code>-sum(p * ln p)</code></td>
 <td>at least 1 word</td>
 <td>Shannon (1948), as cited in QUITA §6.1.12</td>
@@ -2608,6 +2635,7 @@ published is a separate question — see the
 <tr>
 <td><code>yule_k</code></td>
 <td>Yule's K; higher = more repetitive</td>
+<td></td>
 <td><code>10000 * (sum(f^2) - N) / N^2</code></td>
 <td>at least 1 word</td>
 <td>Yule (1944) p.53, eq. (3.22); Yule counts one word class, mostly nouns (p.3), with the inflected forms of a word as one entry (p.33), this library counts surface forms of all words</td>
@@ -2615,6 +2643,7 @@ published is a separate question — see the
 <tr>
 <td><code>simpson_d</code></td>
 <td>chance that two words drawn without replacement are the same type</td>
+<td>Higher = more repetition, a less varied vocabulary.</td>
 <td><code>sum(f(f-1)) / (N(N-1))</code></td>
 <td>at least 2 words</td>
 <td>Simpson (1949), as cited in Bestgen (2023) p.4 (preprint)</td>
@@ -2622,6 +2651,7 @@ published is a separate question — see the
 <tr>
 <td><code>brunet_w</code></td>
 <td>Brunet's W</td>
+<td>Lower = a richer vocabulary; values typically fall between 10 and 20. Often said to be independent of text length, but it rises in longer texts.</td>
 <td><code>N^((V-b)^-a), a = brunet_w_a, b = brunet_w_b</code></td>
 <td>more than brunet_w_b distinct words (21 by default)</td>
 <td>Brunet (1978) p.65 (with b), p.49 (b = 0); Brunet counts V in lemmas (p.53), this library in surface forms</td>
@@ -2629,6 +2659,7 @@ published is a separate question — see the
 <tr>
 <td><code>hapax_ratio</code></td>
 <td>share of types occurring once</td>
+<td></td>
 <td><code>V1 / V</code></td>
 <td>at least 1 word</td>
 <td>de Vel (2000) Table 2, attribute 14 "Ratio of words used once to total number of vocabulary words"</td>
@@ -2636,6 +2667,7 @@ published is a separate question — see the
 <tr>
 <td><code>hapax_token_ratio</code></td>
 <td>share of tokens that occur once</td>
+<td></td>
 <td><code>V1 / N</code></td>
 <td>at least 1 word</td>
 <td>QUITA §6.1.6</td>
@@ -2643,6 +2675,7 @@ published is a separate question — see the
 <tr>
 <td><code>vocd_d</code></td>
 <td>voc-D</td>
+<td>Higher = a more varied vocabulary; D values usually fall between 10 and 100. It can still vary with text length.</td>
 <td><code>D fitted to mean TTR of random samples of vocd_sample_min–vocd_sample_max words, vocd_num_runs runs averaged</code></td>
 <td>at least 50 words (vocd_min_tokens, vocd_sample_max)</td>
 <td>Malvern et al. (2004) pp.56–57; procedure from McCarthy &amp; Jarvis (2010) p.383</td>
@@ -2650,6 +2683,7 @@ published is a separate question — see the
 <tr>
 <td><code>hdd</code></td>
 <td>HD-D</td>
+<td>Higher = a more varied vocabulary; an alternative to vocd_d that gives close results.</td>
 <td><code>expected TTR of a hdd_sample_size-word sample (hypergeometric)</code></td>
 <td>at least 42 words (hdd_sample_size)</td>
 <td>McCarthy &amp; Jarvis (2007) pp.465–466 (ATTR-42, p.472); the name HD-D and the 42-word sample from McCarthy &amp; Jarvis (2010) p.383, which reports the sum of probabilities (0–42), this library divides it by 42</td>
@@ -2657,6 +2691,7 @@ published is a separate question — see the
 <tr>
 <td><code>msttr</code></td>
 <td>mean segmental TTR</td>
+<td>Higher = a more varied vocabulary. TTR is averaged over segments of the same size (100 words), so it depends less on text length than ttr does.</td>
 <td><code>mean TTR of full msttr_segment_size-word segments</code></td>
 <td>at least 100 words (msttr_segment_size)</td>
 <td>Johnson (1944), as cited in Malvern et al. (2004) p.25 and McCarthy &amp; Jarvis (2010) p.385</td>
@@ -2664,6 +2699,7 @@ published is a separate question — see the
 <tr>
 <td><code>noun_variation</code></td>
 <td>noun variation NV</td>
+<td></td>
 <td><code>distinct noun lemmas / lexical words</code></td>
 <td>at least 1 lexical word (NOUN, PROPN, VERB, ADJ, ADV)</td>
 <td>Lu (2012) Table 2</td>
@@ -2671,6 +2707,7 @@ published is a separate question — see the
 <tr>
 <td><code>verb_variation</code></td>
 <td>verb variation VV1</td>
+<td></td>
 <td><code>distinct verb lemmas / verbs</code></td>
 <td>at least 1 verb</td>
 <td>Lu (2012) Table 2</td>
@@ -2678,6 +2715,7 @@ published is a separate question — see the
 <tr>
 <td><code>adj_variation</code></td>
 <td>adjective variation AdjV</td>
+<td></td>
 <td><code>distinct adjective lemmas / lexical words</code></td>
 <td>at least 1 lexical word</td>
 <td>Lu (2012) Table 2</td>
@@ -2685,6 +2723,7 @@ published is a separate question — see the
 <tr>
 <td><code>adv_variation</code></td>
 <td>adverb variation AdvV</td>
+<td></td>
 <td><code>distinct adverb lemmas / lexical words</code></td>
 <td>at least 1 lexical word</td>
 <td>Lu (2012) Table 2</td>
@@ -2692,6 +2731,7 @@ published is a separate question — see the
 <tr>
 <td><code>wordfreq_mean</code></td>
 <td>how common the lexical words are in general language</td>
+<td></td>
 <td><code>mean wordfreq Zipf score of lexical-word lemmas (unlisted = 0)</code></td>
 <td>at least 1 lexical word; wordfreq installed</td>
 <td>van Heuven et al. (2014) p.1179 (Zipf scale)</td>
@@ -2699,6 +2739,7 @@ published is a separate question — see the
 <tr>
 <td><code>wordfreq_rare_ratio</code></td>
 <td>share of rare lexical words</td>
+<td></td>
 <td><code>lexical-word lemmas with Zipf score &lt;= 3 / lexical words</code></td>
 <td>at least 1 lexical word; wordfreq installed</td>
 <td>van Heuven et al. (2014) Table 1 (Zipf ≤ 3 = low frequency)</td>
@@ -2706,6 +2747,7 @@ published is a separate question — see the
 <tr>
 <td><code>lexical_density</code></td>
 <td>share of lexical words</td>
+<td>Higher = a larger share of content words (nouns, proper nouns, verbs, adjectives, adverbs): a denser, more informational text.</td>
 <td><code>(NOUN + PROPN + VERB + ADJ + ADV) / all words, PUNCT and SYM excluded</code></td>
 <td>at least 1 word</td>
 <td>Lu (2012) p.192; definition in the broad Hallidayan sense — all open-class words; Lu counts only adverbs derived from adjectives, the tool counts all adverbs</td>
@@ -2719,6 +2761,7 @@ published is a separate question — see the
 <tr>
 <th>Key</th>
 <th>Description</th>
+<th>Interpretation</th>
 <th>Formula</th>
 <th>Requires</th>
 <th>Source</th>
@@ -2728,6 +2771,7 @@ published is a separate question — see the
 <tr>
 <td><code>h_point</code></td>
 <td>rank where frequency equals rank</td>
+<td>A rank: the word at this rank occurs as many times as its rank (h = 12: the 12th most frequent word occurs 12 times). The words up to this rank are mostly function words, the words after it mostly content words.</td>
 <td><code>r with f(r) = r, interpolated otherwise</code></td>
 <td>at least 1 word</td>
 <td>QUITA §6.1.2; Popescu &amp; Altmann (2006)</td>
@@ -2735,6 +2779,7 @@ published is a separate question — see the
 <tr>
 <td><code>vocab_richness_r1</code></td>
 <td>share of the text below the h-point</td>
+<td></td>
 <td><code>1 - (F(h) - h^2 / (2N))</code></td>
 <td>at least 1 word</td>
 <td>Popescu et al. (2009) eq. 3.8</td>
@@ -2742,6 +2787,7 @@ published is a separate question — see the
 <tr>
 <td><code>vocab_richness_r4</code></td>
 <td>inverted Gini</td>
+<td></td>
 <td><code>1 - G</code></td>
 <td>at least 1 word</td>
 <td>Popescu et al. (2009) eq. 3.24</td>
@@ -2749,6 +2795,7 @@ published is a separate question — see the
 <tr>
 <td><code>repeat_rate</code></td>
 <td>chance that two words drawn with replacement are the same type</td>
+<td></td>
 <td><code>sum((f/N)^2)</code></td>
 <td>at least 1 word</td>
 <td>QUITA §6.1.4</td>
@@ -2756,6 +2803,7 @@ published is a separate question — see the
 <tr>
 <td><code>rr_mcintosh</code></td>
 <td>McIntosh relative repeat rate</td>
+<td></td>
 <td><code>(1 - sqrt(RR)) / (1 - 1/sqrt(V))</code></td>
 <td>at least 2 distinct words</td>
 <td>QUITA §6.1.5</td>
@@ -2763,6 +2811,7 @@ published is a separate question — see the
 <tr>
 <td><code>gini_coef</code></td>
 <td>inequality of word use</td>
+<td>0 when every word occurs once (the richest vocabulary); higher = word use concentrated on fewer words.</td>
 <td><code>(V + 1 - 2 * sum(r * f(r)) / N) / V, rank 1 = most frequent</code></td>
 <td>at least 1 word</td>
 <td>QUITA §6.1.8</td>
@@ -2770,6 +2819,7 @@ published is a separate question — see the
 <tr>
 <td><code>curve_length</code></td>
 <td>arc length of the rank-frequency curve</td>
+<td></td>
 <td><code>sum(sqrt((f(r) - f(r+1))^2 + 1))</code></td>
 <td>at least 1 word</td>
 <td>QUITA §6.1.10</td>
@@ -2777,6 +2827,7 @@ published is a separate question — see the
 <tr>
 <td><code>curve_length_r</code></td>
 <td>share of the curve length below the h-point</td>
+<td></td>
 <td><code>1 - L(h) / L</code></td>
 <td>at least 2 distinct words</td>
 <td>QUITA §6.1.11</td>
@@ -2784,6 +2835,7 @@ published is a separate question — see the
 <tr>
 <td><code>lambda_pa</code></td>
 <td>length-normalised curve length</td>
+<td>Higher = a richer vocabulary; it also reflects how neighbouring frequencies relate, so texts with the same TTR can differ.</td>
 <td><code>L * ln(N) / N</code></td>
 <td>at least 1 word</td>
 <td>QUITA §6.1.7; Popescu, Čech &amp; Altmann (2011)</td>
@@ -2791,6 +2843,7 @@ published is a separate question — see the
 <tr>
 <td><code>adjusted_modulus</code></td>
 <td>distance from the h-point to the curve ends</td>
+<td></td>
 <td><code>sqrt((f1/h)^2 + (V/h)^2) / ln(N)</code></td>
 <td>at least 2 words</td>
 <td>QUITA §6.1.13</td>
@@ -2798,6 +2851,7 @@ published is a separate question — see the
 <tr>
 <td><code>writers_view_alpha</code></td>
 <td>angle at the h-point, in radians</td>
+<td></td>
 <td><code>arccos of the angle between (1, f1) and (V, 1) seen from (h, h)</code></td>
 <td>at least 1 word; undefined when the h-point meets a curve end</td>
 <td>Popescu, Mačutek &amp; Altmann (2009) eq. 4.5</td>
@@ -2805,6 +2859,7 @@ published is a separate question — see the
 <tr>
 <td><code>thematic_concentration</code></td>
 <td>weight of lexical words above the h-point</td>
+<td>Higher = the text is more focused on its topic: some content words are used as often as the most common function words.</td>
 <td><code>sum(2(h - r') f(r')) / (h(h-1) f1), lexical words with r' &lt; h</code></td>
 <td>at least one repeated word</td>
 <td>QUITA §6.2.5; thematic words = lexical words (NOUN, PROPN, VERB, ADJ, ADV), QUITA pp.50-51 leaves the choice to the researcher</td>
@@ -2812,6 +2867,7 @@ published is a separate question — see the
 <tr>
 <td><code>secondary_thematic_concentration</code></td>
 <td>weight of lexical words up to rank 2h</td>
+<td></td>
 <td><code>sum((2h - r') f(r')) / (h(2h-1) f1), lexical words with r' &lt;= 2h</code></td>
 <td>at least 1 word</td>
 <td>QUITA §6.2.6; thematic words as in thematic_concentration</td>
@@ -2819,6 +2875,7 @@ published is a separate question — see the
 <tr>
 <td><code>zipf_exponent</code></td>
 <td>Zipf slope</td>
+<td>Higher = frequency more concentrated on the few most frequent words.</td>
 <td><code>abs(slope) of least-squares fit log f(r) ~ log r</code></td>
 <td>at least 10 distinct words</td>
 <td>Piantadosi (2014) eq. (2); the same source criticises estimating r and f(r) from the same corpus</td>
@@ -2826,6 +2883,7 @@ published is a separate question — see the
 <tr>
 <td><code>zipf_r2</code></td>
 <td>fit quality of the Zipf line</td>
+<td></td>
 <td><code>R² of that fit</code></td>
 <td>at least 10 distinct words, not all equally frequent</td>
 <td>Piantadosi (2014) eq. (2); the same source criticises estimating r and f(r) from the same corpus</td>
@@ -2833,6 +2891,7 @@ published is a separate question — see the
 <tr>
 <td><code>zipf_mandelbrot_q</code></td>
 <td>Zipf-Mandelbrot shift</td>
+<td></td>
 <td><code>q minimising the residual of log f ~ log(r + q), grid 0–10 step 0.1</code></td>
 <td>at least 10 distinct words</td>
 <td>Piantadosi (2014) eq. (2); the same source criticises estimating r and f(r) from the same corpus</td>
@@ -2840,6 +2899,7 @@ published is a separate question — see the
 <tr>
 <td><code>zipf_mandelbrot_s</code></td>
 <td>Zipf-Mandelbrot slope</td>
+<td></td>
 <td><code>abs(slope) at that q</code></td>
 <td>at least 10 distinct words</td>
 <td>Piantadosi (2014) eq. (2); the same source criticises estimating r and f(r) from the same corpus</td>
@@ -2847,6 +2907,7 @@ published is a separate question — see the
 <tr>
 <td><code>brevity_b</code></td>
 <td>how much shorter frequent words are (law of abbreviation)</td>
+<td>Higher = frequent words are much shorter than rare ones. It falls as the text grows; compare texts of different length with brevity_b_window.</td>
 <td><code>-(slope) of least-squares fit ln L ~ ln F, L = mean syllables of the word forms in frequency class F; classes of 5 or fewer forms are merged upwards</code></td>
 <td>at least 500 words (brevity_window) and 3 frequency classes after merging</td>
 <td>Zipf (1935) p.38 names the law of abbreviation and gives no formula; measured as in Popescu et al. (2009) pp.198–200, ln L = C − b·ln F: length of word forms in syllables, mean length per frequency class, classes of 5 or fewer words merged. The source merges by hand; the rule here (merge upwards, leftover into the previous group) is consistent with its Table 10.1. The source does not say how it fits; least squares on ln–ln as in zipf_exponent</td>
@@ -2854,6 +2915,7 @@ published is a separate question — see the
 <tr>
 <td><code>brevity_b_window</code></td>
 <td>brevity_b averaged over sliding windows</td>
+<td></td>
 <td><code>mean brevity_b of every sliding window of brevity_window words</code></td>
 <td>at least 500 words (brevity_window) and 3 frequency classes after merging</td>
 <td>Zipf (1935) p.38; Popescu et al. (2009) pp.198–200, as in brevity_b, averaged over sliding windows as mattr does; the windowing and the window of 500 are chosen by this library, because the whole-text b falls as texts grow</td>
@@ -2867,6 +2929,7 @@ published is a separate question — see the
 <tr>
 <th>Key</th>
 <th>Description</th>
+<th>Interpretation</th>
 <th>Formula</th>
 <th>Requires</th>
 <th>Source</th>
@@ -2876,6 +2939,7 @@ published is a separate question — see the
 <tr>
 <td><code>sent_len_mean</code></td>
 <td>mean sentence length in words</td>
+<td></td>
 <td><code>mean words per sentence</code></td>
 <td>at least 1 sentence</td>
 <td>Flesch (1948) p.223, element (1) "Average Sentence Length in Words"</td>
@@ -2883,6 +2947,7 @@ published is a separate question — see the
 <tr>
 <td><code>sent_count</code></td>
 <td>number of sentences</td>
+<td></td>
 <td><code>sentences</code></td>
 <td>at least 1 sentence</td>
 <td>de Vel (2000) Table 2, attribute 3 "Number of sentences"; Zheng et al. (2006) Table 3, p.385, no. 247 "Total number of sentences"</td>
@@ -2890,6 +2955,7 @@ published is a separate question — see the
 <tr>
 <td><code>sent_len_char_mean</code></td>
 <td>mean sentence length in characters</td>
+<td></td>
 <td><code>mean characters per sentence as written (whitespace runs = 1)</code></td>
 <td>at least 1 sentence</td>
 <td>Zheng et al. (2006) Table 3, p.385, no. 58 "Average sentence length in terms of character"</td>
@@ -2897,6 +2963,7 @@ published is a separate question — see the
 <tr>
 <td><code>short_sent_ratio</code></td>
 <td>share of short sentences</td>
+<td></td>
 <td><code>sentences with fewer than short_sent_threshold words / sentences</code></td>
 <td>at least 1 sentence</td>
 <td>This library's threshold calibration (docs/threshold-calibration.md); TR 4, EN 8 — 15th percentile of newspaper columns under the default sentence and word rules. Note: the TR value coincides with Ateşman (1997) p.74, where the easiest text has a mean sentence length of 4 words; that is a text mean, not a threshold, so it is not the source. Calibrated on newspaper columns only</td>
@@ -2904,6 +2971,7 @@ published is a separate question — see the
 <tr>
 <td><code>long_sent_ratio</code></td>
 <td>share of long sentences</td>
+<td></td>
 <td><code>sentences with more than long_sent_threshold words / sentences</code></td>
 <td>at least 1 sentence</td>
 <td>This library's threshold calibration (docs/threshold-calibration.md); TR 17, EN 32 — 85th percentile of newspaper columns under the default sentence and word rules. Ateşman's 30 was not used: that is the mean of the hardest text, not a single-sentence threshold (in Turkish newspaper columns 30 words is above the 95th percentile, so as a threshold it would almost never fire). Calibrated on newspaper columns only</td>
@@ -2911,6 +2979,7 @@ published is a separate question — see the
 <tr>
 <td><code>sent_len_median</code></td>
 <td>median sentence length</td>
+<td></td>
 <td><code>median words per sentence</code></td>
 <td>at least 1 sentence</td>
 <td>Yule (1939) p.369, median sentence length alongside the mean</td>
@@ -2918,6 +2987,7 @@ published is a separate question — see the
 <tr>
 <td><code>sent_len_std</code></td>
 <td>spread of sentence lengths (standard deviation)</td>
+<td></td>
 <td><code>population standard deviation of words per sentence (divided by n)</code></td>
 <td>at least 2 sentences</td>
 <td>Yule (1939) p.371, standard deviation of the sentence-length distributions; Yule worked from 5-word classes, this library from raw lengths</td>
@@ -2925,6 +2995,7 @@ published is a separate question — see the
 <tr>
 <td><code>sent_len_iqr</code></td>
 <td>range covered by the middle half of sentence lengths (Q3 - Q1)</td>
+<td></td>
 <td><code>Q3 - Q1 of words per sentence, linear interpolation between values</code></td>
 <td>at least 2 sentences</td>
 <td>Yule (1939) p.369, interquartile range as the measure of dispersion; Yule interpolated the quartiles within 5-word classes, this library uses raw lengths</td>
@@ -2932,6 +3003,7 @@ published is a separate question — see the
 <tr>
 <td><code>sent_len_entropy</code></td>
 <td>variety of sentence lengths</td>
+<td></td>
 <td><code>Shannon entropy (nats) of the distribution of words per sentence</code></td>
 <td>at least 2 sentences</td>
 <td>Shannon (1948) Theorem 2 — the entropy formula; applying it to the distribution of sentence lengths is this library's own decision</td>
@@ -2939,6 +3011,7 @@ published is a separate question — see the
 <tr>
 <td><code>question_sent_ratio</code></td>
 <td>share of sentences ending in "?"</td>
+<td></td>
 <td><code>sentences whose final mark contains "?" / sentences</code></td>
 <td>at least 1 sentence</td>
 <td>—</td>
@@ -2952,6 +3025,7 @@ published is a separate question — see the
 <tr>
 <th>Key</th>
 <th>Description</th>
+<th>Interpretation</th>
 <th>Formula</th>
 <th>Requires</th>
 <th>Source</th>
@@ -2961,6 +3035,7 @@ published is a separate question — see the
 <tr>
 <td><code>para_count</code></td>
 <td>number of paragraphs</td>
+<td></td>
 <td><code>paragraphs (blank line = boundary)</code></td>
 <td>at least 1 paragraph</td>
 <td>Zheng et al. (2006) Table 3, p.385, no. 248 "Total number of paragraphs"</td>
@@ -2968,6 +3043,7 @@ published is a separate question — see the
 <tr>
 <td><code>para_len_mean</code></td>
 <td>mean paragraph length</td>
+<td></td>
 <td><code>mean words per paragraph (blank line = boundary)</code></td>
 <td>at least 1 paragraph</td>
 <td>Zheng et al. (2006) Table 3, p.385, no. 251 "Number of words per paragraph"</td>
@@ -2975,6 +3051,7 @@ published is a separate question — see the
 <tr>
 <td><code>sents_per_para_mean</code></td>
 <td>mean sentences per paragraph</td>
+<td></td>
 <td><code>sentences / paragraphs (sent_count / para_count)</code></td>
 <td>at least 1 sentence</td>
 <td>Zheng et al. (2006) Table 3, p.385, no. 249 "Number of sentences per paragraph"</td>
@@ -2988,6 +3065,7 @@ published is a separate question — see the
 <tr>
 <th>Key</th>
 <th>Description</th>
+<th>Interpretation</th>
 <th>Formula</th>
 <th>Requires</th>
 <th>Source</th>
@@ -2997,6 +3075,7 @@ published is a separate question — see the
 <tr>
 <td><code>pos_noun_ratio</code></td>
 <td>share of NOUN words</td>
+<td></td>
 <td><code>tag count / words</code></td>
 <td>at least 1 word</td>
 <td>de Marneffe et al. (2021) Table 1 (UPOS tag set)</td>
@@ -3004,6 +3083,7 @@ published is a separate question — see the
 <tr>
 <td><code>pos_propn_ratio</code></td>
 <td>share of PROPN words</td>
+<td></td>
 <td><code>tag count / words</code></td>
 <td>at least 1 word</td>
 <td>de Marneffe et al. (2021) Table 1 (UPOS tag set)</td>
@@ -3011,6 +3091,7 @@ published is a separate question — see the
 <tr>
 <td><code>pos_verb_ratio</code></td>
 <td>share of VERB words</td>
+<td></td>
 <td><code>tag count / words</code></td>
 <td>at least 1 word</td>
 <td>de Marneffe et al. (2021) Table 1 (UPOS tag set)</td>
@@ -3018,6 +3099,7 @@ published is a separate question — see the
 <tr>
 <td><code>pos_adj_ratio</code></td>
 <td>share of ADJ words</td>
+<td></td>
 <td><code>tag count / words</code></td>
 <td>at least 1 word</td>
 <td>de Marneffe et al. (2021) Table 1 (UPOS tag set)</td>
@@ -3025,6 +3107,7 @@ published is a separate question — see the
 <tr>
 <td><code>pos_adv_ratio</code></td>
 <td>share of ADV words</td>
+<td></td>
 <td><code>tag count / words</code></td>
 <td>at least 1 word</td>
 <td>de Marneffe et al. (2021) Table 1 (UPOS tag set)</td>
@@ -3032,6 +3115,7 @@ published is a separate question — see the
 <tr>
 <td><code>pos_det_ratio</code></td>
 <td>share of DET words</td>
+<td></td>
 <td><code>tag count / words</code></td>
 <td>at least 1 word</td>
 <td>de Marneffe et al. (2021) Table 1 (UPOS tag set)</td>
@@ -3039,6 +3123,7 @@ published is a separate question — see the
 <tr>
 <td><code>pos_adp_ratio</code></td>
 <td>share of ADP words</td>
+<td></td>
 <td><code>tag count / words</code></td>
 <td>at least 1 word</td>
 <td>de Marneffe et al. (2021) Table 1 (UPOS tag set)</td>
@@ -3046,6 +3131,7 @@ published is a separate question — see the
 <tr>
 <td><code>pos_aux_ratio</code></td>
 <td>share of AUX words</td>
+<td></td>
 <td><code>tag count / words</code></td>
 <td>at least 1 word</td>
 <td>de Marneffe et al. (2021) Table 1 (UPOS tag set)</td>
@@ -3053,6 +3139,7 @@ published is a separate question — see the
 <tr>
 <td><code>pos_cconj_ratio</code></td>
 <td>share of CCONJ words</td>
+<td></td>
 <td><code>tag count / words</code></td>
 <td>at least 1 word</td>
 <td>de Marneffe et al. (2021) Table 1 (UPOS tag set)</td>
@@ -3060,6 +3147,7 @@ published is a separate question — see the
 <tr>
 <td><code>pos_sconj_ratio</code></td>
 <td>share of SCONJ words</td>
+<td></td>
 <td><code>tag count / words</code></td>
 <td>at least 1 word</td>
 <td>de Marneffe et al. (2021) Table 1 (UPOS tag set)</td>
@@ -3067,6 +3155,7 @@ published is a separate question — see the
 <tr>
 <td><code>pos_num_ratio</code></td>
 <td>share of NUM words</td>
+<td></td>
 <td><code>tag count / words</code></td>
 <td>at least 1 word</td>
 <td>de Marneffe et al. (2021) Table 1 (UPOS tag set)</td>
@@ -3074,6 +3163,7 @@ published is a separate question — see the
 <tr>
 <td><code>pos_intj_ratio</code></td>
 <td>share of INTJ words</td>
+<td></td>
 <td><code>tag count / words</code></td>
 <td>at least 1 word</td>
 <td>de Marneffe et al. (2021) Table 1 (UPOS tag set)</td>
@@ -3081,6 +3171,7 @@ published is a separate question — see the
 <tr>
 <td><code>pronoun_ratio</code></td>
 <td>share of pronoun words</td>
+<td></td>
 <td><code>PRON / words</code></td>
 <td>at least 1 word</td>
 <td>Deutsch, Jasbi &amp; Shieber (2020) Table 6 "pronouns per word", listed among existing features; original source not traced</td>
@@ -3088,6 +3179,7 @@ published is a separate question — see the
 <tr>
 <td><code>verb_dist_mean</code></td>
 <td>mean word gap between consecutive verbs</td>
+<td></td>
 <td><code>mean difference of VERB positions</code></td>
 <td>at least 2 verbs</td>
 <td>QUITA §6.2.1</td>
@@ -3095,6 +3187,7 @@ published is a separate question — see the
 <tr>
 <td><code>activity_ratio</code></td>
 <td>activity Q</td>
+<td>Higher = more verbs than adjectives (an active, eventful style); lower = a more descriptive style.</td>
 <td><code>VERB / (VERB + ADJ)</code></td>
 <td>at least 1 verb or adjective</td>
 <td>QUITA §6.2.2</td>
@@ -3102,6 +3195,7 @@ published is a separate question — see the
 <tr>
 <td><code>posddev</code></td>
 <td>how uneven the POS distribution is</td>
+<td></td>
 <td><code>population std of the 12 pos_*_ratio shares</code></td>
 <td>at least 1 word</td>
 <td>Deutsch, Jasbi &amp; Shieber (2020) Definition 3.3 (POSDdev); computed over ratios, 12 UD tags</td>
@@ -3109,6 +3203,7 @@ published is a separate question — see the
 <tr>
 <td><code>posdiv</code></td>
 <td>how much sentences differ from the document in POS make-up</td>
+<td></td>
 <td><code>mean over sentences of KL(sentence POS ‖ document POS), nats</code></td>
 <td>at least 1 word</td>
 <td>Deutsch, Jasbi &amp; Shieber (2020) Definition 3.4 (POSdiv); natural logarithm (nats), the source uses bits</td>
@@ -3122,6 +3217,7 @@ published is a separate question — see the
 <tr>
 <th>Key</th>
 <th>Description</th>
+<th>Interpretation</th>
 <th>Formula</th>
 <th>Requires</th>
 <th>Source</th>
@@ -3131,6 +3227,7 @@ published is a separate question — see the
 <tr>
 <td><code>arc_len_mean</code></td>
 <td>mean dependency distance (MDD2)</td>
+<td>Higher = words sit farther from the words they depend on, which makes sentences harder to process. Liu found averages below 3 words across 20 languages.</td>
 <td><code>mean over sentences of mean abs(word position - head position), non-word tokens removed, root excluded</code></td>
 <td>at least 1 sentence with 2 words</td>
 <td>Liu (2008) eq. (1); text level from Jing &amp; Liu (2015) p.164, eq. (3) (MDD2)</td>
@@ -3138,6 +3235,7 @@ published is a separate question — see the
 <tr>
 <td><code>parse_depth_mean</code></td>
 <td>mean hierarchical distance (MHD2)</td>
+<td>Higher = deeper sentence trees (syntactic complexity in the hierarchical dimension); like arc_len_mean, it grows with sentence length.</td>
 <td><code>mean over sentences of mean steps to the root, capped at max_parse_depth</code></td>
 <td>at least 1 sentence with 2 words</td>
 <td>Jing &amp; Liu (2015) p.164, eq. (2) and (4) (MHD2)</td>
@@ -3145,6 +3243,7 @@ published is a separate question — see the
 <tr>
 <td><code>sentfinal_noun_ratio</code></td>
 <td>share of sentences ending in a NOUN</td>
+<td></td>
 <td><code>sentences ending in that tag / sentences</code></td>
 <td>at least 1 sentence with a word</td>
 <td>de Marneffe et al. (2021) Table 1 (UPOS tag set)</td>
@@ -3152,6 +3251,7 @@ published is a separate question — see the
 <tr>
 <td><code>sentfinal_propn_ratio</code></td>
 <td>share of sentences ending in a PROPN</td>
+<td></td>
 <td><code>sentences ending in that tag / sentences</code></td>
 <td>at least 1 sentence with a word</td>
 <td>de Marneffe et al. (2021) Table 1 (UPOS tag set)</td>
@@ -3159,6 +3259,7 @@ published is a separate question — see the
 <tr>
 <td><code>sentfinal_verb_ratio</code></td>
 <td>share of sentences ending in a VERB</td>
+<td></td>
 <td><code>sentences ending in that tag / sentences</code></td>
 <td>at least 1 sentence with a word</td>
 <td>de Marneffe et al. (2021) Table 1 (UPOS tag set)</td>
@@ -3166,6 +3267,7 @@ published is a separate question — see the
 <tr>
 <td><code>sentfinal_adj_ratio</code></td>
 <td>share of sentences ending in a ADJ</td>
+<td></td>
 <td><code>sentences ending in that tag / sentences</code></td>
 <td>at least 1 sentence with a word</td>
 <td>de Marneffe et al. (2021) Table 1 (UPOS tag set)</td>
@@ -3173,6 +3275,7 @@ published is a separate question — see the
 <tr>
 <td><code>sentfinal_adv_ratio</code></td>
 <td>share of sentences ending in a ADV</td>
+<td></td>
 <td><code>sentences ending in that tag / sentences</code></td>
 <td>at least 1 sentence with a word</td>
 <td>de Marneffe et al. (2021) Table 1 (UPOS tag set)</td>
@@ -3180,6 +3283,7 @@ published is a separate question — see the
 <tr>
 <td><code>sentfinal_det_ratio</code></td>
 <td>share of sentences ending in a DET</td>
+<td></td>
 <td><code>sentences ending in that tag / sentences</code></td>
 <td>at least 1 sentence with a word</td>
 <td>de Marneffe et al. (2021) Table 1 (UPOS tag set)</td>
@@ -3187,6 +3291,7 @@ published is a separate question — see the
 <tr>
 <td><code>sentfinal_adp_ratio</code></td>
 <td>share of sentences ending in a ADP</td>
+<td></td>
 <td><code>sentences ending in that tag / sentences</code></td>
 <td>at least 1 sentence with a word</td>
 <td>de Marneffe et al. (2021) Table 1 (UPOS tag set)</td>
@@ -3194,6 +3299,7 @@ published is a separate question — see the
 <tr>
 <td><code>sentfinal_intj_ratio</code></td>
 <td>share of sentences ending in a INTJ</td>
+<td></td>
 <td><code>sentences ending in that tag / sentences</code></td>
 <td>at least 1 sentence with a word</td>
 <td>de Marneffe et al. (2021) Table 1 (UPOS tag set)</td>
@@ -3201,6 +3307,7 @@ published is a separate question — see the
 <tr>
 <td><code>sentfinal_cconj_ratio</code></td>
 <td>share of sentences ending in a CCONJ</td>
+<td></td>
 <td><code>sentences ending in that tag / sentences</code></td>
 <td>at least 1 sentence with a word</td>
 <td>de Marneffe et al. (2021) Table 1 (UPOS tag set)</td>
@@ -3208,6 +3315,7 @@ published is a separate question — see the
 <tr>
 <td><code>sentfinal_sconj_ratio</code></td>
 <td>share of sentences ending in a SCONJ</td>
+<td></td>
 <td><code>sentences ending in that tag / sentences</code></td>
 <td>at least 1 sentence with a word</td>
 <td>de Marneffe et al. (2021) Table 1 (UPOS tag set)</td>
@@ -3215,6 +3323,7 @@ published is a separate question — see the
 <tr>
 <td><code>sentfinal_num_ratio</code></td>
 <td>share of sentences ending in a NUM</td>
+<td></td>
 <td><code>sentences ending in that tag / sentences</code></td>
 <td>at least 1 sentence with a word</td>
 <td>de Marneffe et al. (2021) Table 1 (UPOS tag set)</td>
@@ -3222,6 +3331,7 @@ published is a separate question — see the
 <tr>
 <td><code>sentfinal_aux_ratio</code></td>
 <td>share of sentences ending in a AUX</td>
+<td></td>
 <td><code>sentences ending in that tag / sentences</code></td>
 <td>at least 1 sentence with a word</td>
 <td>de Marneffe et al. (2021) Table 1 (UPOS tag set)</td>
@@ -3229,6 +3339,7 @@ published is a separate question — see the
 <tr>
 <td><code>sentfinal_pron_ratio</code></td>
 <td>share of sentences ending in a PRON</td>
+<td></td>
 <td><code>sentences ending in that tag / sentences</code></td>
 <td>at least 1 sentence with a word</td>
 <td>de Marneffe et al. (2021) Table 1 (UPOS tag set)</td>
@@ -3236,6 +3347,7 @@ published is a separate question — see the
 <tr>
 <td><code>sentfinal_other_ratio</code></td>
 <td>share of sentences ending in any other tag</td>
+<td></td>
 <td><code>sentences ending in a tag outside the 13 / sentences</code></td>
 <td>at least 1 sentence with a word</td>
 <td>de Marneffe et al. (2021) Table 1 (UPOS tag set)</td>
@@ -3249,6 +3361,7 @@ published is a separate question — see the
 <tr>
 <th>Key</th>
 <th>Description</th>
+<th>Interpretation</th>
 <th>Formula</th>
 <th>Requires</th>
 <th>Source</th>
@@ -3258,6 +3371,7 @@ published is a separate question — see the
 <tr>
 <td><code>surface_per_lemma</code></td>
 <td>distinct forms per lemma</td>
+<td></td>
 <td><code>distinct (lemma, form) pairs / distinct lemmas, lowercased</code></td>
 <td>at least 1 word</td>
 <td>de Marneffe et al. (2021) Table 2 (universal morphological features)</td>
@@ -3265,6 +3379,7 @@ published is a separate question — see the
 <tr>
 <td><code>tense_past_ratio</code></td>
 <td>share of words tagged Tense=Past</td>
+<td></td>
 <td><code>words with Tense=X / words with any Tense</code></td>
 <td>at least 1 word with a Tense tag</td>
 <td>de Marneffe et al. (2021) Table 2 (universal morphological features)</td>
@@ -3272,6 +3387,7 @@ published is a separate question — see the
 <tr>
 <td><code>tense_pres_ratio</code></td>
 <td>share of words tagged Tense=Pres</td>
+<td></td>
 <td><code>words with Tense=X / words with any Tense</code></td>
 <td>at least 1 word with a Tense tag</td>
 <td>de Marneffe et al. (2021) Table 2 (universal morphological features)</td>
@@ -3279,6 +3395,7 @@ published is a separate question — see the
 <tr>
 <td><code>tense_fut_ratio</code></td>
 <td>share of words tagged Tense=Fut</td>
+<td></td>
 <td><code>words with Tense=X / words with any Tense</code></td>
 <td>at least 1 word with a Tense tag</td>
 <td>de Marneffe et al. (2021) Table 2 (universal morphological features)</td>
@@ -3286,6 +3403,7 @@ published is a separate question — see the
 <tr>
 <td><code>aspect_perf_ratio</code></td>
 <td>share of words tagged Aspect=Perf</td>
+<td></td>
 <td><code>words with Aspect=X / words with any Aspect</code></td>
 <td>at least 1 word with an Aspect tag</td>
 <td>de Marneffe et al. (2021) Table 2 (universal morphological features)</td>
@@ -3293,6 +3411,7 @@ published is a separate question — see the
 <tr>
 <td><code>aspect_imp_ratio</code></td>
 <td>share of words tagged Aspect=Imp</td>
+<td></td>
 <td><code>words with Aspect=X / words with any Aspect</code></td>
 <td>at least 1 word with an Aspect tag</td>
 <td>de Marneffe et al. (2021) Table 2 (universal morphological features)</td>
@@ -3300,6 +3419,7 @@ published is a separate question — see the
 <tr>
 <td><code>aspect_prog_ratio</code></td>
 <td>share of words tagged Aspect=Prog</td>
+<td></td>
 <td><code>words with Aspect=X / words with any Aspect</code></td>
 <td>at least 1 word with an Aspect tag</td>
 <td>de Marneffe et al. (2021) Table 2 (universal morphological features)</td>
@@ -3307,6 +3427,7 @@ published is a separate question — see the
 <tr>
 <td><code>case_nom_ratio</code></td>
 <td>share of words tagged Case=Nom</td>
+<td></td>
 <td><code>words with Case=X / words with any Case</code></td>
 <td>at least 1 word with a Case tag</td>
 <td>de Marneffe et al. (2021) Table 2 (universal morphological features)</td>
@@ -3314,6 +3435,7 @@ published is a separate question — see the
 <tr>
 <td><code>case_acc_ratio</code></td>
 <td>share of words tagged Case=Acc</td>
+<td></td>
 <td><code>words with Case=X / words with any Case</code></td>
 <td>at least 1 word with a Case tag</td>
 <td>de Marneffe et al. (2021) Table 2 (universal morphological features)</td>
@@ -3321,6 +3443,7 @@ published is a separate question — see the
 <tr>
 <td><code>case_dat_ratio</code></td>
 <td>share of words tagged Case=Dat</td>
+<td></td>
 <td><code>words with Case=X / words with any Case</code></td>
 <td>at least 1 word with a Case tag</td>
 <td>de Marneffe et al. (2021) Table 2 (universal morphological features)</td>
@@ -3328,6 +3451,7 @@ published is a separate question — see the
 <tr>
 <td><code>case_loc_ratio</code></td>
 <td>share of words tagged Case=Loc</td>
+<td></td>
 <td><code>words with Case=X / words with any Case</code></td>
 <td>at least 1 word with a Case tag</td>
 <td>de Marneffe et al. (2021) Table 2 (universal morphological features)</td>
@@ -3335,6 +3459,7 @@ published is a separate question — see the
 <tr>
 <td><code>case_abl_ratio</code></td>
 <td>share of words tagged Case=Abl</td>
+<td></td>
 <td><code>words with Case=X / words with any Case</code></td>
 <td>at least 1 word with a Case tag</td>
 <td>de Marneffe et al. (2021) Table 2 (universal morphological features)</td>
@@ -3342,6 +3467,7 @@ published is a separate question — see the
 <tr>
 <td><code>case_gen_ratio</code></td>
 <td>share of words tagged Case=Gen</td>
+<td></td>
 <td><code>words with Case=X / words with any Case</code></td>
 <td>at least 1 word with a Case tag</td>
 <td>de Marneffe et al. (2021) Table 2 (universal morphological features)</td>
@@ -3349,6 +3475,7 @@ published is a separate question — see the
 <tr>
 <td><code>person_1_ratio</code></td>
 <td>share of words tagged Person=1</td>
+<td></td>
 <td><code>words with Person=X / words with any Person</code></td>
 <td>at least 1 word with a Person tag</td>
 <td>de Marneffe et al. (2021) Table 2 (universal morphological features)</td>
@@ -3356,6 +3483,7 @@ published is a separate question — see the
 <tr>
 <td><code>person_2_ratio</code></td>
 <td>share of words tagged Person=2</td>
+<td></td>
 <td><code>words with Person=X / words with any Person</code></td>
 <td>at least 1 word with a Person tag</td>
 <td>de Marneffe et al. (2021) Table 2 (universal morphological features)</td>
@@ -3363,6 +3491,7 @@ published is a separate question — see the
 <tr>
 <td><code>person_3_ratio</code></td>
 <td>share of words tagged Person=3</td>
+<td></td>
 <td><code>words with Person=X / words with any Person</code></td>
 <td>at least 1 word with a Person tag</td>
 <td>de Marneffe et al. (2021) Table 2 (universal morphological features)</td>
@@ -3370,6 +3499,7 @@ published is a separate question — see the
 <tr>
 <td><code>number_sing_ratio</code></td>
 <td>share of words tagged Number=Sing</td>
+<td></td>
 <td><code>words with Number=X / words with any Number</code></td>
 <td>at least 1 word with a Number tag</td>
 <td>de Marneffe et al. (2021) Table 2 (universal morphological features)</td>
@@ -3377,6 +3507,7 @@ published is a separate question — see the
 <tr>
 <td><code>number_plur_ratio</code></td>
 <td>share of words tagged Number=Plur</td>
+<td></td>
 <td><code>words with Number=X / words with any Number</code></td>
 <td>at least 1 word with a Number tag</td>
 <td>de Marneffe et al. (2021) Table 2 (universal morphological features)</td>
@@ -3384,6 +3515,7 @@ published is a separate question — see the
 <tr>
 <td><code>voice_pass_ratio</code></td>
 <td>share of passive verbs</td>
+<td></td>
 <td><code>VERB with Voice=Pass / VERB</code></td>
 <td>at least 1 verb</td>
 <td>de Marneffe et al. (2021) Table 2 (universal morphological features)</td>
@@ -3397,6 +3529,7 @@ published is a separate question — see the
 <tr>
 <th>Key</th>
 <th>Description</th>
+<th>Interpretation</th>
 <th>Formula</th>
 <th>Requires</th>
 <th>Source</th>
@@ -3406,6 +3539,7 @@ published is a separate question — see the
 <tr>
 <td><code>akana_agglutination_depth</code></td>
 <td>visible suffixes per word</td>
+<td></td>
 <td><code>visible suffixes / analysed words</code></td>
 <td>at least 1 analysed word</td>
 <td>Akana (a Rust port of Zemberek's morphotactics); tag set from Akın &amp; Akın (2007)</td>
@@ -3413,6 +3547,7 @@ published is a separate question — see the
 <tr>
 <td><code>akana_suffix_char_length_ratio</code></td>
 <td>share of word letters in suffixes</td>
+<td></td>
 <td><code>suffix letters / word letters</code></td>
 <td>at least 1 analysed word</td>
 <td>Akana (a Rust port of Zemberek's morphotactics); tag set from Akın &amp; Akın (2007)</td>
@@ -3420,6 +3555,7 @@ published is a separate question — see the
 <tr>
 <td><code>akana_suffix_bigram_entropy</code></td>
 <td>variety of suffix sequences</td>
+<td></td>
 <td><code>Shannon entropy (nats) of within-word visible suffix pairs</code></td>
 <td>at least 1 word with 2 visible suffixes</td>
 <td>Shannon (1948) — the entropy formula; Akana (a Rust port of Zemberek's morphotactics); tag set from Akın &amp; Akın (2007)</td>
@@ -3427,6 +3563,7 @@ published is a separate question — see the
 <tr>
 <td><code>akana_derivational_suffix_ratio</code></td>
 <td>share of derivational suffixes</td>
+<td></td>
 <td><code>derivational / visible suffixes</code></td>
 <td>at least 1 visible suffix</td>
 <td>Akana (a Rust port of Zemberek's morphotactics); tag set from Akın &amp; Akın (2007)</td>
@@ -3434,6 +3571,7 @@ published is a separate question — see the
 <tr>
 <td><code>akana_verb_suffix_diversity</code></td>
 <td>suffix variety on verbs</td>
+<td></td>
 <td><code>mean distinct visible suffix tags over verb_suffix_num_samples random samples of verb_suffix_window verbs (no repeats within a sample)</code></td>
 <td>at least 10 verbs (verb_suffix_window)</td>
 <td>Brezina &amp; Pallotti (2019) p.107 (MC10: 10-verb samples; the authors call 10 arbitrary and give MC5 for short texts) and p.108 (100 random samples); only the within-sample variety is measured (close to MC10a, no between-sample component); suffixes from Akana (a Rust port of Zemberek's morphotactics), tag set from Akın &amp; Akın (2007)</td>
@@ -3441,6 +3579,7 @@ published is a separate question — see the
 <tr>
 <td><code>akana_tense_past_def_ratio</code></td>
 <td>share of verbs in the definite past (-DI)</td>
+<td></td>
 <td><code>verbs whose last tense tag is X / verbs</code></td>
 <td>at least 1 verb</td>
 <td>Akana (a Rust port of Zemberek's morphotactics); tag set from Akın &amp; Akın (2007)</td>
@@ -3448,6 +3587,7 @@ published is a separate question — see the
 <tr>
 <td><code>akana_tense_past_nar_ratio</code></td>
 <td>share of verbs in the reported past (-mIş)</td>
+<td></td>
 <td><code>verbs whose last tense tag is X / verbs</code></td>
 <td>at least 1 verb</td>
 <td>Akana (a Rust port of Zemberek's morphotactics); tag set from Akın &amp; Akın (2007)</td>
@@ -3455,6 +3595,7 @@ published is a separate question — see the
 <tr>
 <td><code>akana_tense_present_ratio</code></td>
 <td>share of verbs in the present</td>
+<td></td>
 <td><code>verbs whose last tense tag is X / verbs</code></td>
 <td>at least 1 verb</td>
 <td>Akana (a Rust port of Zemberek's morphotactics); tag set from Akın &amp; Akın (2007)</td>
@@ -3462,6 +3603,7 @@ published is a separate question — see the
 <tr>
 <td><code>akana_tense_future_ratio</code></td>
 <td>share of verbs in the future (-AcAk)</td>
+<td></td>
 <td><code>verbs whose last tense tag is X / verbs</code></td>
 <td>at least 1 verb</td>
 <td>Akana (a Rust port of Zemberek's morphotactics); tag set from Akın &amp; Akın (2007)</td>
@@ -3469,6 +3611,7 @@ published is a separate question — see the
 <tr>
 <td><code>akana_negation_ratio</code></td>
 <td>share of negative verbs</td>
+<td></td>
 <td><code>verbs with Neg or Unable / verbs</code></td>
 <td>at least 1 verb</td>
 <td>Akana (a Rust port of Zemberek's morphotactics); tag set from Akın &amp; Akın (2007)</td>
@@ -3476,6 +3619,7 @@ published is a separate question — see the
 <tr>
 <td><code>akana_passive_ratio</code></td>
 <td>share of passive verbs</td>
+<td></td>
 <td><code>verbs with Pass / verbs</code></td>
 <td>at least 1 verb</td>
 <td>Akana (a Rust port of Zemberek's morphotactics); tag set from Akın &amp; Akın (2007)</td>
@@ -3483,6 +3627,7 @@ published is a separate question — see the
 <tr>
 <td><code>akana_plural_ratio</code></td>
 <td>share of plural nominals</td>
+<td></td>
 <td><code>words with A3pl on a non-verb part / analysed words</code></td>
 <td>at least 1 analysed word</td>
 <td>Akana (a Rust port of Zemberek's morphotactics); tag set from Akın &amp; Akın (2007)</td>
@@ -3490,6 +3635,7 @@ published is a separate question — see the
 <tr>
 <td><code>akana_case_acc_ratio</code></td>
 <td>share of words in the accusative case</td>
+<td></td>
 <td><code>words with Acc … Ins / analysed words</code></td>
 <td>at least 1 analysed word</td>
 <td>Akana (a Rust port of Zemberek's morphotactics); tag set from Akın &amp; Akın (2007)</td>
@@ -3497,6 +3643,7 @@ published is a separate question — see the
 <tr>
 <td><code>akana_case_dat_ratio</code></td>
 <td>share of words in the dative case</td>
+<td></td>
 <td><code>words with Acc … Ins / analysed words</code></td>
 <td>at least 1 analysed word</td>
 <td>Akana (a Rust port of Zemberek's morphotactics); tag set from Akın &amp; Akın (2007)</td>
@@ -3504,6 +3651,7 @@ published is a separate question — see the
 <tr>
 <td><code>akana_case_loc_ratio</code></td>
 <td>share of words in the locative case</td>
+<td></td>
 <td><code>words with Acc … Ins / analysed words</code></td>
 <td>at least 1 analysed word</td>
 <td>Akana (a Rust port of Zemberek's morphotactics); tag set from Akın &amp; Akın (2007)</td>
@@ -3511,6 +3659,7 @@ published is a separate question — see the
 <tr>
 <td><code>akana_case_abl_ratio</code></td>
 <td>share of words in the ablative case</td>
+<td></td>
 <td><code>words with Acc … Ins / analysed words</code></td>
 <td>at least 1 analysed word</td>
 <td>Akana (a Rust port of Zemberek's morphotactics); tag set from Akın &amp; Akın (2007)</td>
@@ -3518,6 +3667,7 @@ published is a separate question — see the
 <tr>
 <td><code>akana_case_gen_ratio</code></td>
 <td>share of words in the genitive case</td>
+<td></td>
 <td><code>words with Acc … Ins / analysed words</code></td>
 <td>at least 1 analysed word</td>
 <td>Akana (a Rust port of Zemberek's morphotactics); tag set from Akın &amp; Akın (2007)</td>
@@ -3525,6 +3675,7 @@ published is a separate question — see the
 <tr>
 <td><code>akana_case_ins_ratio</code></td>
 <td>share of words in the instrumental case</td>
+<td></td>
 <td><code>words with Acc … Ins / analysed words</code></td>
 <td>at least 1 analysed word</td>
 <td>Akana (a Rust port of Zemberek's morphotactics); tag set from Akın &amp; Akın (2007)</td>
@@ -3532,6 +3683,7 @@ published is a separate question — see the
 <tr>
 <td><code>akana_conditional_suffix_ratio</code></td>
 <td>share of conditional verbs</td>
+<td></td>
 <td><code>verbs with Cond / verbs</code></td>
 <td>at least 1 verb</td>
 <td>Akana (a Rust port of Zemberek's morphotactics); tag set from Akın &amp; Akın (2007)</td>
@@ -3539,6 +3691,7 @@ published is a separate question — see the
 <tr>
 <td><code>akana_causative_suffix_ratio</code></td>
 <td>share of causative verbs</td>
+<td></td>
 <td><code>verbs with Caus / verbs</code></td>
 <td>at least 1 verb</td>
 <td>Akana (a Rust port of Zemberek's morphotactics); tag set from Akın &amp; Akın (2007)</td>
@@ -3546,6 +3699,7 @@ published is a separate question — see the
 <tr>
 <td><code>akana_modal_possibility_ratio</code></td>
 <td>share of ability verbs</td>
+<td></td>
 <td><code>verbs with Able or Unable / verbs</code></td>
 <td>at least 1 verb</td>
 <td>Akana (a Rust port of Zemberek's morphotactics); tag set from Akın &amp; Akın (2007)</td>
@@ -3553,6 +3707,7 @@ published is a separate question — see the
 <tr>
 <td><code>akana_modal_necessity_ratio</code></td>
 <td>share of necessity verbs</td>
+<td></td>
 <td><code>verbs with Neces / verbs</code></td>
 <td>at least 1 verb</td>
 <td>Akana (a Rust port of Zemberek's morphotactics); tag set from Akın &amp; Akın (2007)</td>
@@ -3560,6 +3715,7 @@ published is a separate question — see the
 <tr>
 <td><code>akana_question_particle_ratio</code></td>
 <td>share of question particles</td>
+<td></td>
 <td><code>words with root Ques / analysed words</code></td>
 <td>at least 1 analysed word</td>
 <td>Akana (a Rust port of Zemberek's morphotactics); tag set from Akın &amp; Akın (2007)</td>
@@ -3573,6 +3729,7 @@ published is a separate question — see the
 <tr>
 <th>Key</th>
 <th>Description</th>
+<th>Interpretation</th>
 <th>Formula</th>
 <th>Requires</th>
 <th>Source</th>
@@ -3582,6 +3739,7 @@ published is a separate question — see the
 <tr>
 <td><code>vowel_ratio</code></td>
 <td>share of vowels</td>
+<td></td>
 <td><code>vowels / alphabet letters</code></td>
 <td>at least 1 alphabet letter</td>
 <td>—</td>
@@ -3589,6 +3747,7 @@ published is a separate question — see the
 <tr>
 <td><code>front_vowel_ratio</code></td>
 <td>share of front vowels</td>
+<td></td>
 <td><code>front vowels / alphabet letters</code></td>
 <td>at least 1 alphabet letter</td>
 <td>Göksel &amp; Kerslake (2005) ch. 2 (the vowel system, front/back)</td>
@@ -3596,6 +3755,7 @@ published is a separate question — see the
 <tr>
 <td><code>back_vowel_ratio</code></td>
 <td>share of back vowels</td>
+<td></td>
 <td><code>back vowels / alphabet letters</code></td>
 <td>at least 1 alphabet letter</td>
 <td>Göksel &amp; Kerslake (2005) ch. 2 (the vowel system, front/back)</td>
@@ -3603,6 +3763,7 @@ published is a separate question — see the
 <tr>
 <td><code>harmony_fronting_ratio</code></td>
 <td>share of words obeying front/back vowel harmony (TR only)</td>
+<td></td>
 <td><code>words whose vowels are all front or all back / words with 2+ vowels</code></td>
 <td>at least 1 word with 2 vowels</td>
 <td>Göksel &amp; Kerslake (2005) §3.1 (fronting harmony); exceptions §3.4 — the measure counts them as disharmonic</td>
@@ -3610,6 +3771,7 @@ published is a separate question — see the
 <tr>
 <td><code>harmony_rounding_ratio</code></td>
 <td>share of words obeying rounding vowel harmony (TR only)</td>
+<td></td>
 <td><code>words where every vowel after an unrounded one is unrounded and every vowel after a rounded one is close-rounded or open-unrounded / words with 2+ vowels</code></td>
 <td>at least 1 word with 2 vowels</td>
 <td>Göksel &amp; Kerslake (2005) §3.1 (rounding harmony); strictly a suffix phenomenon, measured here as a whole-word pattern</td>
@@ -3617,6 +3779,7 @@ published is a separate question — see the
 <tr>
 <td><code>syllable_count</code></td>
 <td>number of syllables</td>
+<td></td>
 <td><code>sum of syllables over syllabifiable words</code></td>
 <td>non-empty text (0 when it has no syllabifiable words)</td>
 <td>Kincaid et al. (1975) p.38, "Instructions for Recalculated Flesch Formula", step 3 "Count the number of syllables"</td>
@@ -3624,6 +3787,7 @@ published is a separate question — see the
 <tr>
 <td><code>syllable_mean</code></td>
 <td>mean syllables per word</td>
+<td></td>
 <td><code>mean syllables per syllabifiable word</code></td>
 <td>at least 1 syllabifiable word</td>
 <td>Flesch (1948) Formula A, wl; unit there = syllables per 100 words, here per word</td>
@@ -3631,6 +3795,7 @@ published is a separate question — see the
 <tr>
 <td><code>syllable_1_ratio</code></td>
 <td>share of words with 1 syllable</td>
+<td></td>
 <td><code>words with 1 syllable / syllabifiable words</code></td>
 <td>at least 1 syllabifiable word</td>
 <td>Bezirci &amp; Yılmaz (2010) Table 1-c</td>
@@ -3638,6 +3803,7 @@ published is a separate question — see the
 <tr>
 <td><code>syllable_2_ratio</code></td>
 <td>share of words with 2 syllables</td>
+<td></td>
 <td><code>words with 2 syllables / syllabifiable words</code></td>
 <td>at least 1 syllabifiable word</td>
 <td>Bezirci &amp; Yılmaz (2010) Table 1-c</td>
@@ -3645,6 +3811,7 @@ published is a separate question — see the
 <tr>
 <td><code>syllable_3_ratio</code></td>
 <td>share of words with 3 syllables</td>
+<td></td>
 <td><code>words with 3 syllables / syllabifiable words</code></td>
 <td>at least 1 syllabifiable word</td>
 <td>Bezirci &amp; Yılmaz (2010) Table 1-c</td>
@@ -3652,6 +3819,7 @@ published is a separate question — see the
 <tr>
 <td><code>syllable_4_ratio</code></td>
 <td>share of words with 4 syllables</td>
+<td></td>
 <td><code>words with 4 syllables / syllabifiable words</code></td>
 <td>at least 1 syllabifiable word</td>
 <td>Bezirci &amp; Yılmaz (2010) Table 1-c</td>
@@ -3659,6 +3827,7 @@ published is a separate question — see the
 <tr>
 <td><code>syllable_5_ratio</code></td>
 <td>share of words with 5 syllables</td>
+<td></td>
 <td><code>words with 5 syllables / syllabifiable words</code></td>
 <td>at least 1 syllabifiable word</td>
 <td>Bezirci &amp; Yılmaz (2010) Table 1-c</td>
@@ -3666,6 +3835,7 @@ published is a separate question — see the
 <tr>
 <td><code>syllable_6plus_ratio</code></td>
 <td>share of words with 6 or more syllables</td>
+<td></td>
 <td><code>words with 6 or more syllables / syllabifiable words</code></td>
 <td>at least 1 syllabifiable word</td>
 <td>Bezirci &amp; Yılmaz (2010) Table 1-c</td>
@@ -3673,6 +3843,7 @@ published is a separate question — see the
 <tr>
 <td><code>sent_syllable_mean</code></td>
 <td>syllables per sentence</td>
+<td></td>
 <td><code>mean syllables per sentence</code></td>
 <td>at least 1 sentence with a syllabifiable word</td>
 <td>—</td>
@@ -3686,6 +3857,7 @@ published is a separate question — see the
 <tr>
 <th>Key</th>
 <th>Description</th>
+<th>Interpretation</th>
 <th>Formula</th>
 <th>Requires</th>
 <th>Source</th>
@@ -3695,6 +3867,7 @@ published is a separate question — see the
 <tr>
 <td><code>bezirci_yilmaz</code></td>
 <td>Bezirci-Yılmaz; higher = harder</td>
+<td>Roughly the Turkish school grade the text suits: 7.34 means a 7th-8th grade reader.</td>
 <td><code>sqrt(words/sentence * (0.84 H3 + 1.5 H4 + 3.5 H5 + 26.25 H6)), Hk per sentence</code></td>
 <td>at least 1 syllabifiable word</td>
 <td>Bezirci &amp; Yılmaz (2010) p.371, eq. (9)</td>
@@ -3702,6 +3875,7 @@ published is a separate question — see the
 <tr>
 <td><code>atesman</code></td>
 <td>Ateşman; higher = easier</td>
+<td>90-100 very easy, 70-89 easy, 50-69 medium, 30-49 difficult, 1-29 very difficult.</td>
 <td><code>198.825 - 40.175 * syllables/word - 2.610 * words/sentence</code></td>
 <td>at least 1 syllabifiable word</td>
 <td>Ateşman (1997) p.74, eq. (2)</td>
@@ -3709,6 +3883,7 @@ published is a separate question — see the
 <tr>
 <td><code>cetinkaya_uzun</code></td>
 <td>Çetinkaya-Uzun; higher = easier</td>
+<td>0-34 frustration level (roughly grades 10-12), 35-50 instructional level (grades 8-9), 51 and above independent level (grades 5-7).</td>
 <td><code>118.823 - 25.987 * syllables/word - 0.971 * words/sentence; ": ( )" end sentences</code></td>
 <td>at least 1 syllabifiable word</td>
 <td>Çetinkaya (2010) p.85; counting rules p.93</td>
@@ -3716,6 +3891,7 @@ published is a separate question — see the
 <tr>
 <td><code>flesch_reading_ease</code></td>
 <td>Flesch Reading Ease (EN)</td>
+<td>0-30 very difficult, 30-50 difficult, 50-60 fairly difficult, 60-70 standard, 70-80 fairly easy, 80-90 easy, 90-100 very easy.</td>
 <td><code>206.835 - 1.015 * words/sentence - 84.6 * syllables/word</code></td>
 <td>at least 1 syllabifiable word</td>
 <td>Flesch (1948) Formula A; coefficient .846, unit = syllables per 100 words</td>
@@ -3723,6 +3899,7 @@ published is a separate question — see the
 <tr>
 <td><code>flesch_kincaid_grade</code></td>
 <td>Flesch-Kincaid grade (EN)</td>
+<td>Approximately the US school grade level of the text.</td>
 <td><code>0.39 * words/sentence + 11.8 * syllables/word - 15.59</code></td>
 <td>at least 1 syllabifiable word</td>
 <td>Kincaid et al. (1975) p.14, Table 3, "New"</td>
@@ -3730,6 +3907,7 @@ published is a separate question — see the
 <tr>
 <td><code>smog</code></td>
 <td>SMOG grade (EN)</td>
+<td>The school grade a reader must have reached to understand the text fully.</td>
 <td><code>3.1291 + 1.0430 * sqrt(polysyllables * 30 / sentences)</code></td>
 <td>at least 30 sentences</td>
 <td>McLaughlin (1969) p.643, Table 1, eq. (d); p = polysyllabic words in a 30-sentence sample</td>
@@ -3737,6 +3915,7 @@ published is a separate question — see the
 <tr>
 <td><code>ari</code></td>
 <td>Automated Readability Index (EN)</td>
+<td>Approximately the US school grade level of the text.</td>
 <td><code>4.71 * strokes/word + 0.5 * words/sentence - 21.43</code></td>
 <td>at least 1 word</td>
 <td>Smith &amp; Senter (1967) p.8, AMRL-TR-66-220; reproduced verbatim in Kincaid et al. (1975) p.14, Table 3 ("Old")</td>
@@ -3744,6 +3923,7 @@ published is a separate question — see the
 <tr>
 <td><code>coleman_liau</code></td>
 <td>Coleman-Liau index (EN)</td>
+<td>Approximately the US school grade level of the text.</td>
 <td><code>0.0588 * letters per 100 words - 0.296 * sentences per 100 words - 15.8</code></td>
 <td>at least 1 word</td>
 <td>Coleman &amp; Liau (1975) p.284; the formula is a composition of two equations, it does not appear in this form in the article</td>
@@ -3751,6 +3931,7 @@ published is a separate question — see the
 <tr>
 <td><code>lix</code></td>
 <td>Björnsson's LIX (EN)</td>
+<td>Below 10 grade 1, 10-14 grade 2, 15-19 grade 3, 20-23 grade 4, 24-27 grade 5, 28-31 grade 6, 32-35 grade 7, 36-39 grade 8, 40-43 grade 9, 44-47 grade 10, 48-51 grade 11, 52-55 grade 12, 56 and above college (English texts).</td>
 <td><code>words/sentence + 100 * long words/words, long = 7+ letters</code></td>
 <td>at least 1 word</td>
 <td>Björnsson (1968), as cited in Anderson (1983) p.491; long word = 7+ letters</td>
@@ -3758,6 +3939,7 @@ published is a separate question — see the
 <tr>
 <td><code>polysyllabic_word_ratio</code></td>
 <td>share of 3+ syllable words (EN)</td>
+<td></td>
 <td><code>3+ syllable words / syllabifiable words</code></td>
 <td>at least 1 syllabifiable word</td>
 <td>McLaughlin (1969) p.641; polysyllabic = 3+ syllables — the ratio form of SMOG's input, not the source's own measure</td>
@@ -3765,6 +3947,7 @@ published is a separate question — see the
 <tr>
 <td><code>long_word_ratio</code></td>
 <td>share of 7+ letter words</td>
+<td></td>
 <td><code>long words / words</code></td>
 <td>at least 1 word</td>
 <td>Anderson (1983) p.491; long word = 7+ letters</td>
@@ -3772,6 +3955,7 @@ published is a separate question — see the
 <tr>
 <td><code>kalyoncu_kl</code></td>
 <td>share of words not in Kalyoncu's familiarity word list (%)</td>
+<td></td>
 <td><code>100 * words not in the list / words; a word is in the list if its form, stem or stem + -mak/-mek is, circumflexes ignored; proper nouns and numbers count as in the list</code></td>
 <td>at least 1 word; Akana</td>
 <td>Kalyoncu (2025) p.71-72, nine counting rules; word list Appendix 1, pp.129-160; rules 3, 5, 6 and 8 are not applied</td>
@@ -3779,6 +3963,7 @@ published is a separate question — see the
 <tr>
 <td><code>kalyoncu_ttr</code></td>
 <td>Kalyoncu TTR: share of stems occurring once (%)</td>
+<td></td>
 <td><code>100 * stems occurring once / words; texts longer than kalyoncu_ttr_window: mean over moving windows (step 1)</code></td>
 <td>at least 1 word; Akana</td>
 <td>Kalyoncu (2025) p.73; not the type-token ratio but the share of stems occurring once</td>
@@ -3786,6 +3971,7 @@ published is a separate question — see the
 <tr>
 <td><code>kalyoncu_kco</code></td>
 <td>share of complex sentences (%)</td>
+<td></td>
 <td><code>100 * sentences with a verbal or with 2+ verbs / sentences</code></td>
 <td>at least 1 sentence; Akana</td>
 <td>Kalyoncu (2025) p.73; "judgement" counted as verb or verbal, as in his CYargi (p.73)</td>
@@ -3793,6 +3979,7 @@ published is a separate question — see the
 <tr>
 <td><code>kalyoncu_yco</code></td>
 <td>verbals per sentence, times 10</td>
+<td></td>
 <td><code>10 * verbals / sentences</code></td>
 <td>at least 1 sentence; Akana</td>
 <td>Kalyoncu (2025) p.74</td>
@@ -3800,6 +3987,7 @@ published is a separate question — see the
 <tr>
 <td><code>kalyoncu_ocu</code></td>
 <td>words per sentence, numbers counted as read aloud</td>
+<td></td>
 <td><code>words / sentences; a number counts as the words it is read as</code></td>
 <td>at least 1 sentence</td>
 <td>Kalyoncu (2025) p.77; numbers read aloud, p.xiii</td>
@@ -3807,6 +3995,7 @@ published is a separate question — see the
 <tr>
 <td><code>kalyoncu_k1</code></td>
 <td>Kalyoncu text difficulty, formula 1; higher = harder</td>
+<td>&lt;30 below grade 3, 30-40 grades 3-4, 40-50 grades 5-6, 50-60 grades 7-8, 60-70 grades 9-10, 70-76 grades 11-12, 76-85 undergraduate, &gt;85 graduate.</td>
 <td><code>-29.829 + 0.508 KL + 1.191 TTR + 0.733 KCO - 0.66 OCU</code></td>
 <td>all four components</td>
 <td>Kalyoncu (2025) p.97, Table 31; grade levels p.102</td>
@@ -3814,6 +4003,7 @@ published is a separate question — see the
 <tr>
 <td><code>kalyoncu_k2</code></td>
 <td>Kalyoncu text difficulty, formula 2; higher = harder</td>
+<td>&lt;35 below grade 3, 35-45 grades 3-4, 45-55 grades 5-6, 55-60 grades 7-8, 60-64 grades 9-10, 64-70 grades 11-12, 70-85 undergraduate, &gt;85 graduate.</td>
 <td><code>25.457 + 0.877 KL + 0.668 TTR + 0.333 OCU</code></td>
 <td>all three components</td>
 <td>Kalyoncu (2025) p.98, Table 32; grade levels p.103</td>
@@ -3821,6 +4011,7 @@ published is a separate question — see the
 <tr>
 <td><code>kalyoncu_k3</code></td>
 <td>Kalyoncu text difficulty, formula 3; higher = harder</td>
+<td>&lt;35 below grade 3, 35-45 grades 3-4, 45-55 grades 5-6, 55-60 grades 7-8, 60-65 grades 9-10, 65-70 grades 11-12, 70-85 undergraduate, &gt;85 graduate.</td>
 <td><code>25.153 + 0.834 KL + 0.686 TTR + 0.226 YCO</code></td>
 <td>all three components</td>
 <td>Kalyoncu (2025) p.99, Table 33; grade levels p.104</td>
@@ -3828,6 +4019,7 @@ published is a separate question — see the
 <tr>
 <td><code>kalyoncu_k4</code></td>
 <td>Kalyoncu text difficulty, formula 4; higher = harder</td>
+<td>&lt;40 below grade 3, 40-50 grades 3-4, 50-55 grades 5-6, 55-59 grades 7-8, 59-65 grades 9-10, 65-72 grades 11-12, 72-85 undergraduate, &gt;85 graduate.</td>
 <td><code>43.368 + 1.008 KL + 0.624 OCU</code></td>
 <td>both components</td>
 <td>Kalyoncu (2025) p.99, Table 34; grade levels p.105</td>
@@ -3841,6 +4033,7 @@ published is a separate question — see the
 <tr>
 <th>Key</th>
 <th>Description</th>
+<th>Interpretation</th>
 <th>Formula</th>
 <th>Requires</th>
 <th>Source</th>
@@ -3850,6 +4043,7 @@ published is a separate question — see the
 <tr>
 <td><code>char_count</code></td>
 <td>number of characters</td>
+<td></td>
 <td><code>characters, whitespace and line breaks included</code></td>
 <td>non-empty text</td>
 <td>de Vel (2000) Table 2, attribute 8 "Number of characters"; Zheng et al. (2006) Table 3, p.385, no. 1 "Total number of characters (C)"</td>
@@ -3857,6 +4051,7 @@ published is a separate question — see the
 <tr>
 <td><code>digit_ratio</code></td>
 <td>share of digit characters</td>
+<td></td>
 <td><code>digits / characters</code></td>
 <td>non-empty text</td>
 <td>de Vel et al. (2001) Table 2, p.60 "Total number of digit characters in words/C"; here digits anywhere in the text</td>
@@ -3864,6 +4059,7 @@ published is a separate question — see the
 <tr>
 <td><code>punct_count</code></td>
 <td>number of punctuation marks</td>
+<td></td>
 <td><code>marks of the 10 mark types</code></td>
 <td>non-empty text</td>
 <td>de Vel et al. (2001) Table 2, p.60 "Total number of punctuations/C", here not divided by C</td>
@@ -3871,6 +4067,7 @@ published is a separate question — see the
 <tr>
 <td><code>punct_comma_ratio</code></td>
 <td>share of comma marks among all marks</td>
+<td></td>
 <td><code>marks of this type / all marks</code></td>
 <td>at least 1 punctuation mark</td>
 <td>Zheng et al. (2006) Table 3, p.385, no. 88-95 (frequencies of eight marks, this one among them); here the share among all marks</td>
@@ -3878,6 +4075,7 @@ published is a separate question — see the
 <tr>
 <td><code>punct_period_ratio</code></td>
 <td>share of full stop marks among all marks</td>
+<td></td>
 <td><code>marks of this type / all marks</code></td>
 <td>at least 1 punctuation mark</td>
 <td>Zheng et al. (2006) Table 3, p.385, no. 88-95 (frequencies of eight marks, this one among them); here the share among all marks</td>
@@ -3885,6 +4083,7 @@ published is a separate question — see the
 <tr>
 <td><code>punct_semicolon_ratio</code></td>
 <td>share of semicolon marks among all marks</td>
+<td></td>
 <td><code>marks of this type / all marks</code></td>
 <td>at least 1 punctuation mark</td>
 <td>Zheng et al. (2006) Table 3, p.385, no. 88-95 (frequencies of eight marks, this one among them); here the share among all marks</td>
@@ -3892,6 +4091,7 @@ published is a separate question — see the
 <tr>
 <td><code>punct_exclamation_ratio</code></td>
 <td>share of exclamation marks among all marks</td>
+<td></td>
 <td><code>marks of this type / all marks</code></td>
 <td>at least 1 punctuation mark</td>
 <td>Zheng et al. (2006) Table 3, p.385, no. 88-95 (frequencies of eight marks, this one among them); here the share among all marks</td>
@@ -3899,6 +4099,7 @@ published is a separate question — see the
 <tr>
 <td><code>punct_colon_ratio</code></td>
 <td>share of colon marks among all marks</td>
+<td></td>
 <td><code>marks of this type / all marks</code></td>
 <td>at least 1 punctuation mark</td>
 <td>Zheng et al. (2006) Table 3, p.385, no. 88-95 (frequencies of eight marks, this one among them); here the share among all marks</td>
@@ -3906,6 +4107,7 @@ published is a separate question — see the
 <tr>
 <td><code>punct_dash_ratio</code></td>
 <td>share of hyphen or dash marks among all marks</td>
+<td></td>
 <td><code>marks of this type / all marks</code></td>
 <td>at least 1 punctuation mark</td>
 <td>—</td>
@@ -3913,6 +4115,7 @@ published is a separate question — see the
 <tr>
 <td><code>punct_ellipsis_ratio</code></td>
 <td>share of ellipsis marks among all marks</td>
+<td></td>
 <td><code>marks of this type / all marks</code></td>
 <td>at least 1 punctuation mark</td>
 <td>—</td>
@@ -3920,6 +4123,7 @@ published is a separate question — see the
 <tr>
 <td><code>punct_paren_ratio</code></td>
 <td>share of parenthesis marks among all marks</td>
+<td></td>
 <td><code>marks of this type / all marks</code></td>
 <td>at least 1 punctuation mark</td>
 <td>—</td>
@@ -3927,6 +4131,7 @@ published is a separate question — see the
 <tr>
 <td><code>punct_quote_ratio</code></td>
 <td>share of quotation marks among all marks</td>
+<td></td>
 <td><code>marks of this type / all marks</code></td>
 <td>at least 1 punctuation mark</td>
 <td>Zheng et al. (2006) Table 3, p.385, no. 88-95 (frequencies of eight marks, this one among them); here the share among all marks</td>
@@ -3934,6 +4139,7 @@ published is a separate question — see the
 <tr>
 <td><code>punct_question_ratio</code></td>
 <td>share of question marks among all marks</td>
+<td></td>
 <td><code>marks of this type / all marks</code></td>
 <td>at least 1 punctuation mark</td>
 <td>Zheng et al. (2006) Table 3, p.385, no. 88-95 (frequencies of eight marks, this one among them); here the share among all marks</td>
@@ -3941,6 +4147,7 @@ published is a separate question — see the
 <tr>
 <td><code>punct_char_ratio</code></td>
 <td>share of punctuation marks among characters</td>
+<td></td>
 <td><code>marks / characters</code></td>
 <td>non-empty text</td>
 <td>de Vel et al. (2001) Table 2, p.60 "Total number of punctuations/C"</td>
@@ -3948,6 +4155,7 @@ published is a separate question — see the
 <tr>
 <td><code>punct_entropy</code></td>
 <td>variety of punctuation types</td>
+<td></td>
 <td><code>Shannon entropy (nats) of the 10 mark types</code></td>
 <td>at least 1 punctuation mark</td>
 <td>Shannon (1948) Theorem 2 — the entropy formula; applying it to the distribution of punctuation types is this library's own decision</td>
@@ -3955,6 +4163,7 @@ published is a separate question — see the
 <tr>
 <td><code>consecutive_punct_ratio</code></td>
 <td>share of marks directly next to another mark</td>
+<td></td>
 <td><code>adjacent marks / marks</code></td>
 <td>at least 1 punctuation mark</td>
 <td>—</td>
@@ -3962,6 +4171,7 @@ published is a separate question — see the
 <tr>
 <td><code>whitespace_ratio</code></td>
 <td>share of whitespace characters</td>
+<td></td>
 <td><code>whitespace / characters</code></td>
 <td>non-empty text</td>
 <td>de Vel et al. (2001) Table 2, p.60 "Total number of white-space characters/C"</td>
@@ -3969,6 +4179,7 @@ published is a separate question — see the
 <tr>
 <td><code>punct_variety</code></td>
 <td>number of punctuation types used (0–10)</td>
+<td></td>
 <td><code>distinct mark types</code></td>
 <td>non-empty text</td>
 <td>—</td>
@@ -3976,6 +4187,7 @@ published is a separate question — see the
 <tr>
 <td><code>uppercase_ratio</code></td>
 <td>share of capitalised words</td>
+<td></td>
 <td><code>words whose first letter is upper case / words with a letter</code></td>
 <td>at least 1 word with a letter</td>
 <td>—</td>
@@ -3983,6 +4195,7 @@ published is a separate question — see the
 <tr>
 <td><code>all_caps_word_ratio</code></td>
 <td>share of all-caps words</td>
+<td></td>
 <td><code>words with 2+ letters, all upper case / words with a letter</code></td>
 <td>at least 1 word with a letter</td>
 <td>—</td>
@@ -3990,6 +4203,7 @@ published is a separate question — see the
 <tr>
 <td><code>emoji_count</code></td>
 <td>number of emoji</td>
+<td></td>
 <td><code>emoji shown as pictures; one per grapheme cluster</code></td>
 <td>non-empty text</td>
 <td>—</td>
@@ -3997,6 +4211,7 @@ published is a separate question — see the
 <tr>
 <td><code>emoji_ratio</code></td>
 <td>emoji per word (0.05 = 5 emoji in 100 words)</td>
+<td></td>
 <td><code>emoji / words</code></td>
 <td>at least 1 word</td>
 <td>—</td>
@@ -4004,6 +4219,7 @@ published is a separate question — see the
 <tr>
 <td><code>emoji_variety</code></td>
 <td>number of distinct emoji</td>
+<td></td>
 <td><code>distinct emoji, skin tone ignored</code></td>
 <td>non-empty text</td>
 <td>—</td>
@@ -4017,6 +4233,7 @@ published is a separate question — see the
 <tr>
 <th>Key</th>
 <th>Description</th>
+<th>Interpretation</th>
 <th>Formula</th>
 <th>Requires</th>
 <th>Source</th>
@@ -4026,6 +4243,7 @@ published is a separate question — see the
 <tr>
 <td><code>char_…</code></td>
 <td>share of that letter among the 32 letters</td>
+<td></td>
 <td><code>letter count / the 32 letters</code></td>
 <td>at least 1 of the 32 letters</td>
 <td>Zheng et al. (2006) Table 3, p.385, no. 7-32 "Frequency of letters (26 features)", A-Z; here each of 32 letters (the Turkish and English alphabets together, the same in both languages) as a share of all 32</td>

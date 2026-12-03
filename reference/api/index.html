@@ -2383,9 +2383,12 @@ no file and gives a <code>UserWarning</code>.</p>
 <div class="highlight"><pre><span></span><code><span class="n">describe_feature</span><span class="p">(</span><span class="n">key</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">lang</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span>
 </code></pre></div>
 <p>Returns everything known about one key:</p>
-<div class="highlight"><pre><span></span><code>key · group · group_label · description · formula · scale ·
-inputs · params · requires · citation · references · definitions
+<div class="highlight"><pre><span></span><code>key · group · group_label · description · formula · interpretation ·
+scale · inputs · params · requires · citation · references · definitions
 </code></pre></div>
+<p><code>interpretation</code> says what a value means for the text (what a higher value means,
+score bands, grade levels), from the cited source; it is <code>None</code> where the
+description already says it or the source gives no reading.</p>
 <p><code>citation</code> is the short pointer; <code>references</code> holds the full bibliographic
 records to copy into a bibliography. <code>citation is None</code> means the key is
 not a literature measure.</p>

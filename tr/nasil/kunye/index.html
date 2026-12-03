@@ -2139,6 +2139,9 @@ Araç bunu hazır verir: Her özniteliğin tanımı, formülü ve künyesi (İng
  'group_label': 'Lexical richness &amp; frequency',
  'description': 'moving-average TTR',
  'formula': 'mean TTR of every sliding window of mattr_window words',
+ 'interpretation': 'TTR in a moving window, so unlike ttr it does not depend on text '
+                   'length; higher = fewer repeated words. The window here is 50 '
+                   'words.',
  'scale': 'ratio_0_1',
  'inputs': ('raw_text',),
  'params': ('mattr_window',),
@@ -2177,6 +2180,10 @@ Araç bunu hazır verir: Her özniteliğin tanımı, formülü ve künyesi (İng
 <tr>
 <td><code>formula</code></td>
 <td>Hesabın kendisi, sözel</td>
+</tr>
+<tr>
+<td><code>interpretation</code></td>
+<td>Değerin metin hakkında ne söylediği (yüksek değer ne demek, puan aralıkları, sınıf düzeyleri), kaynağına dayanarak. Tanım bunu zaten söylüyorsa ya da kaynak bir yorum vermiyorsa <code>None</code></td>
 </tr>
 <tr>
 <td><code>scale</code></td>
