@@ -9,15 +9,14 @@ import math
 import pytest
 import spacy
 
-from turkish_linguistic_features.birimler.sozcuk import kelime_birimleri
-from turkish_linguistic_features.birimler.tumce import cumle_sayisi
-from turkish_linguistic_features.features.phonetic import hece_say
+from turkish_linguistic_features.features.phonetic import birim_hecesi, hece_say
 from turkish_linguistic_features.features.readability import (
-    birim_hecesi,
     english_readability_formulas,
     general_readability_formulas,
     turkish_readability_formulas,
 )
+from turkish_linguistic_features.units.sentences import cumle_sayisi, kural_cumleleri
+from turkish_linguistic_features.units.words import kelime_birimleri, tumce_kesimleri
 
 _NLP = {lang: spacy.blank(lang) for lang in ("tr", "en")}
 
@@ -92,20 +91,69 @@ def test_turkish_ordinal_keeps_its_dot_when_a_word_or_comma_follows():
     assert birim_hecesi("3.", "tr") == 3
 
 
-@pytest.mark.parametrize(("metin", "beklenen"), [
-    ("geldi.Sonra uyudu", ["geldi", "Sonra", "uyudu"]),        # boşluğu unutulmuş iki sözcük
-    ("gibi...Bu", ["gibi", "Bu"]),
-    ("yoktu.?Kemerleri", ["yoktu", "Kemerleri"]),
-    ("sorunlar.var.", ["sorunlar", "var"]),
-    ("3.köprü", ["3.", "köprü"]),                               # sıra sayısı noktasını korur
-    ("G.Saray T.C.'nin", ["G.Saray", "T.C.'nin"]),              # tek harfli baş harf bölünmez
-    ("ad@gazete.com kariyer.net", ["ad@gazete.com", "kariyer.net"]),   # adres bölünmez
-    ("1.5 13.3.2008", ["1.5", "13.3.2008"]),                    # sayılar bölünmez
-    ("“kampusu!”na mm.’lik", ["kampusu!”na", "mm.’lik"]),       # tırnak/kesmeden sonra ek
+@pytest.mark.parametrize(("metin", "kelimeler", "cumle"), [
+    ("Yıl 1953. Bunun üzerine geldi.", ["Yıl", "1953", "Bunun", "üzerine", "geldi"], 2),
+    ('Yıl 1977. "Taksim’de miting vardı.', ["Yıl", "1977", "Taksim’de", "miting", "vardı"], 2),
+    ("1990. yılda geldi.", ["1990.", "yılda", "geldi"], 1),          # küçük harf: sıra sayısı
+    ("2. Dünya Savaşı bitti.", ["2.", "Dünya", "Savaşı", "bitti"], 1),  # ad: sıra sayısı
+    ("Oran yüzde 26. Genç işsiz çok.", ["Oran", "yüzde", "26", "Genç", "işsiz", "çok"], 2),
+    ("Sayı 372 bin 262. Kayıtlı olan az.",
+     ["Sayı", "372", "bin", "262", "Kayıtlı", "olan", "az"], 2),
+    ("Toplam 2 milyon 5. Sonra arttı.",
+     ["Toplam", "2", "milyon", "5", "Sonra", "arttı"], 2),
+    ("İstanbul 6. Ağır Ceza Mahkemesi karar verdi.",                 # ad: sıra sayısı
+     ["İstanbul", "6.", "Ağır", "Ceza", "Mahkemesi", "karar", "verdi"], 1),
 ])
-def test_bitisik_sozcukler_ayrilir(metin, beklenen):
-    """Noktalamayla bitişmiş iki sözcük iki sözcüktür (2026-11-27, Efe)."""
-    assert kelime_birimleri(metin, "tr")[0] == beklenen
+def test_sayi_buyuk_harften_once_tumce_bitirir(metin, kelimeler, cumle):
+    """Sözcük ve tümce kuralı aynı kararı verir: ``_sayi_tumce_sonu`` (2026-11-29, Efe)."""
+    assert kelime_birimleri(metin, "tr")[0] == kelimeler
+    assert cumle_sayisi(_tok(metin, "tr"), ".?!", "tr") == cumle
+
+
+@pytest.mark.parametrize(("metin", "cumle"), [
+    ("We have scars. 2. Obama could go.", 2),
+    ("The options are many, including: 1. Go to Washington.", 1),
+    ("Clothes.\n4. She might do it.", 2),
+    ("1. Write your goals down.", 1),
+    ("He won in 1997. The economy grew.", 2),                # sayıdan önce sözcük: tümce sonu
+])
+def test_ingilizce_liste_numarasi_tumce_bitirmez(metin, cumle):
+    """Tümce sonu ya da ``:`` ardından gelen ``2.`` sonraki tümceyi açar (2026-11-29, Efe)."""
+    assert cumle_sayisi(_tok(metin, "en"), ".?!", "en") == cumle
+
+
+@pytest.mark.parametrize(("metin", "lang", "cumle"), [
+    ("Cevap tek: o. Başka yok.", "tr", 2),                     # o zamir, liste işareti değil
+    ("Why? ii. Compare them.", "en", 3),
+    ("World War II. Then it ended.", "en", 2),
+    ("J. Smith came. A. Brown left.", "en", 2),
+])
+def test_harf_ve_roma_rakami_liste_isareti_degil(metin, lang, cumle):
+    """Harf ve Roma rakamı liste işareti sayılmaz; noktası tümce bitirir (2026-11-30, Efe)."""
+    assert cumle_sayisi(_tok(metin, lang), ".?!", lang) == cumle
+
+
+def test_roma_rakami_noktasiyla_sozcuk():
+    """``XVI. yüzyıl``: Roma rakamı ``3.`` gibi noktasını tutar; tek harf (``V.``) tutmaz."""
+    assert kelime_birimleri("XVI. yüzyılda Mustafa V. Koç", "tr")[0] == [
+        "XVI.", "yüzyılda", "Mustafa", "V", "Koç"]
+
+@pytest.mark.parametrize("metin", [
+    "Node.js", "site.io", "rapor.docx", "bbc.co.uk", "Ph.D", "G.Saray", "1.5",
+    "Prof.Dr.", "Mrs.Smith", "ad@gazete.Com", "İstanbul.sonra",
+])
+def test_noktali_birim_bolunmez(metin):
+    """Sözcük boşlukla ayrılır; içindeki nokta onu bölmez (2026-11-28, Efe)."""
+    assert kelime_birimleri(metin, "tr")[0] == [metin.rstrip(".")]
+
+
+def test_tumce_kesiminde_sozcuk_bolunur():
+    """Tümce kuralının sözcük içine düşen sınırında sözcük bölünür (2026-11-30, Efe)."""
+    metin = "Ali geldi.Sonra uyudu."
+    kesimler = tumce_kesimleri(metin, kural_cumleleri(_tok(metin, "tr"), "tr"))
+    assert kesimler == [metin.index(".Sonra")]          # nokta sonraki parçanın kenarı
+    assert kelime_birimleri(metin, "tr", kesimler)[0] == ["Ali", "geldi", "Sonra", "uyudu"]
+    assert kelime_birimleri(metin, "tr")[0] == ["Ali", "geldi.Sonra", "uyudu"]
 
 
 def test_english_number_with_dot_is_not_an_ordinal():
@@ -144,7 +192,7 @@ def test_noktali_virgul_ve_iki_nokta_formule_gore():
 @pytest.mark.parametrize("kume", ["varsayilan", "kincaid", "cetinkaya"])
 def test_uc_nokta_iki_yazimda_ayni_sayilir(lang, kume):
     """2026-10-06 (Efe): "..." ve "…" aynı işaret; ikisi de her kuralda cümle bitirir."""
-    from turkish_linguistic_features.birimler.tumce import _CUMLE_SONU
+    from turkish_linguistic_features.units.sentences import _CUMLE_SONU
 
     uc = cumle_sayisi(_tok("Geldi... Gitti. Kaldı.", lang), _CUMLE_SONU[kume], lang)
     tek = cumle_sayisi(_tok("Geldi… Gitti. Kaldı.", lang), _CUMLE_SONU[kume], lang)
@@ -440,7 +488,7 @@ _KURAL_METINLERI = [
 @pytest.mark.parametrize("lang", ["tr", "en"])
 def test_kural_cumleleri_tokenlari_kaybetmez_ve_sayiyla_uyusur(metin, lang):
     """Birleştirilince girdiyi verir; uzunluğu ``cumle_sayisi`` ile aynı (alfasayısal varsa)."""
-    from turkish_linguistic_features.birimler.tumce import _CUMLE_SONU, kural_cumleleri
+    from turkish_linguistic_features.units.sentences import _CUMLE_SONU, kural_cumleleri
 
     tok = _tok(metin, lang)
     cumleler = kural_cumleleri(tok, lang)
@@ -450,20 +498,20 @@ def test_kural_cumleleri_tokenlari_kaybetmez_ve_sayiyla_uyusur(metin, lang):
 
 
 def test_kural_cumleleri_bos_girdi_bos_liste():
-    from turkish_linguistic_features.birimler.tumce import kural_cumleleri
+    from turkish_linguistic_features.units.sentences import kural_cumleleri
 
     assert kural_cumleleri([], "tr") == []
 
 
 def test_kural_cumleleri_kapanis_tirnagi_onceki_cumlede_kalir():
-    from turkish_linguistic_features.birimler.tumce import kural_cumleleri
+    from turkish_linguistic_features.units.sentences import kural_cumleleri
 
     cumleler = kural_cumleleri(["Dedi", "“", "Gel", ".", "”", "Gitti", "."], "tr")
     assert cumleler == [["Dedi", "“", "Gel", ".", "”"], ["Gitti", "."]]
 
 
 def test_kural_cumleleri_acilis_tirnagi_sonraki_cumleye_gecer():
-    from turkish_linguistic_features.birimler.tumce import kural_cumleleri
+    from turkish_linguistic_features.units.sentences import kural_cumleleri
 
     cumleler = kural_cumleleri(["Geldi", ".", "“", "Gel", "!", "”"], "tr")
     assert cumleler == [["Geldi", "."], ["“", "Gel", "!", "”"]]
@@ -473,8 +521,8 @@ def test_kural_cumleleri_acilis_tirnagi_sonraki_cumleye_gecer():
 
 
 def test_cumle_birimleri_cumleye_gore_boler():
-    from turkish_linguistic_features.birimler.sozcuk import cumle_birimleri
-    from turkish_linguistic_features.birimler.tumce import kural_cumleleri
+    from turkish_linguistic_features.units.sentences import kural_cumleleri
+    from turkish_linguistic_features.units.words import cumle_birimleri
 
     metin = "E-posta geldi. %50 indirim var mı?"
     tok = _tok(metin, "tr")
@@ -485,7 +533,7 @@ def test_cumle_birimleri_cumleye_gore_boler():
 
 def test_cumle_birimleri_bosluksuz_sinirda_birimi_boler():
     """Sınır boşluk biriminin içine düşerse (``geldi.Sonra``) birim iki cümleye bölünür."""
-    from turkish_linguistic_features.birimler.sozcuk import cumle_birimleri
+    from turkish_linguistic_features.units.words import cumle_birimleri
 
     cumleler = [["O", "geldi", "."], ["Sonra", "gitti", "."]]
     assert cumle_birimleri("O geldi.Sonra gitti.", cumleler, "tr") == [["O", "geldi"],
@@ -493,7 +541,7 @@ def test_cumle_birimleri_bosluksuz_sinirda_birimi_boler():
 
 
 def test_cumle_birimleri_hizasiz_girdi_hata():
-    from turkish_linguistic_features.birimler.sozcuk import cumle_birimleri
+    from turkish_linguistic_features.units.words import cumle_birimleri
 
     assert cumle_birimleri("", [], "tr") == []
     with pytest.raises(ValueError, match="preprocessing error"):

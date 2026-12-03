@@ -39,9 +39,9 @@ from __future__ import annotations
 
 import math
 
-from ..birimler.sozcuk import kelime_birimleri
-from ..birimler.tumce import _CUMLE_KOSULLU, _CUMLE_SONU, cumle_sayisi
-from .phonetic import birim_hecesi
+from ..units.sentences import _CUMLE_KOSULLU, _CUMLE_SONU, cumle_sayisi, kural_cumleleri
+from ..units.words import kelime_birimleri, tumce_kesimleri
+from .phonetic import birim_heceleri
 
 # Björnsson: "6 harften uzun" kelime (Anderson 1983 s.491: seven or more letters).
 _UZUN_KELIME_HARF = 7
@@ -61,8 +61,15 @@ def _sayim(surface_tokens: list[str], kume: str, lang: str) -> int:
     return cumle_sayisi(surface_tokens, _CUMLE_SONU[kume], lang, _CUMLE_KOSULLU[kume])
 
 
+def _birimler(raw_text: str, surface_tokens: list[str], lang: str) -> tuple[list[str], list[str]]:
+    """Varsayılan sözcükler ve tek başına semboller; varsayılan tümce kuralının sözcük içine
+    düşen sınırında sözcük bölünür, öteki özniteliklerdeki gibi (2026-11-30, Efe)."""
+    kesimler = tumce_kesimleri(raw_text, kural_cumleleri(surface_tokens, lang))
+    return kelime_birimleri(raw_text, lang, kesimler)
+
+
 def _heceler(kelimeler: list[str], lang: str) -> list[int]:
-    return [h for h in (birim_hecesi(k, lang) for k in kelimeler) if h is not None]
+    return birim_heceleri(kelimeler, lang)
 
 
 def _harf_sayisi(kelime: str) -> int:
@@ -85,7 +92,7 @@ def turkish_readability_formulas(raw_text: str, surface_tokens: list[str]) -> di
     Ateşman ve Bezirci-Yılmaz kaynakları kelime ve cümle tanımı vermiyor;
     varsayılan kural uygulanır.
     """
-    kelimeler, semboller = kelime_birimleri(raw_text, "tr")
+    kelimeler, semboller = _birimler(raw_text, surface_tokens, "tr")
     sonuc = {"atesman": math.nan, "cetinkaya_uzun": math.nan, "bezirci_yilmaz": math.nan}
 
     heceler = _heceler(kelimeler, "tr")
@@ -123,7 +130,7 @@ def english_readability_formulas(raw_text: str, surface_tokens: list[str]) -> di
 
     FRE yükseldikçe metin kolaylaşır; FKGL ve SMOG eğitim yılı verir.
     """
-    kelimeler, semboller = kelime_birimleri(raw_text, "en")
+    kelimeler, semboller = _birimler(raw_text, surface_tokens, "en")
     sonuc = {"flesch_reading_ease": math.nan, "flesch_kincaid_grade": math.nan,
              "smog": math.nan, "polysyllabic_word_ratio": math.nan}
 
@@ -164,7 +171,7 @@ def general_readability_formulas(
     Türkçede (``lang="tr"``) yalnız ``long_word_ratio`` döner: üç formül yalnız kurulduğu
     dilde hesaplanır (ilke D, modül başı).
     """
-    kelimeler, semboller = kelime_birimleri(raw_text, lang)
+    kelimeler, semboller = _birimler(raw_text, surface_tokens, lang)
     cumle = _sayim(surface_tokens, "varsayilan", lang)
     sonuc = {"long_word_ratio": math.nan}
     if lang == "en":

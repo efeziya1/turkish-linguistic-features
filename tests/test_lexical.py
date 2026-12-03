@@ -63,7 +63,14 @@ def test_entropi_esit_dagilimda_ln_n():
 
 
 def test_entropi_tek_kelimede_sifir():
-    assert shannon_entropy(np.array([10])) == 0.0
+    sonuc = shannon_entropy(np.array([10]))
+    assert sonuc == 0.0
+    assert math.copysign(1, sonuc) == 1      # -0.0 değil (2026-11-29, Efe)
+
+
+def test_yule_k_duz_float():
+    """Öteki anahtarlar gibi numpy değil düz ``float`` (2026-11-29, Efe)."""
+    assert type(yules_k(np.array([3, 2, 1]))) is float
 
 
 # ── Yule-K ────────────────────────────────────────────────────────────
@@ -240,6 +247,80 @@ def test_heaps_beta_kirpilmaz():
     """Tekrarla başlayıp açılan metinde eğim 1'i aşar; olduğu gibi yazılır (2026-09-17, Efe)."""
     tokens = ["ve"] * 300 + [f"k{i}" for i in range(300)]
     assert heaps_beta(tokens)["heaps_beta"] == pytest.approx(2.4791, abs=1e-4)
+
+
+# ── Heaps k (2026-11-27) ──────────────────────────────────────────────
+
+
+def test_heaps_k_kisa_metinde_nan():
+    """β ile aynı şart: 20 noktadan az sözcükte ikisi de NaN (K4)."""
+    assert _nan(heaps_beta(["a"] * 19)["heaps_k"])
+    assert _nan(heaps_beta([])["heaps_k"])
+
+
+def test_heaps_k_uc_degerler_bir():
+    """Hepsi tekil (V = N) ve hepsi aynı (V = 1): ikisinde de kesişim 0 → k = 1."""
+    assert heaps_beta([f"w{i}" for i in range(1000)])["heaps_k"] == 1.0
+    assert heaps_beta(["a"] * 1000)["heaps_k"] == 1.0
+
+
+def test_heaps_k_ortalamalardan_hesapla_ayni():
+    """En küçük kareler doğrusu ortalamalardan geçer: ln k = ort(ln V) − β·ort(ln N).
+
+    polyfit'in kesişimini başka bir yoldan sınar (Heaps 1978 denk. 7.13).
+    """
+    rng = random.Random(7)
+    tokens = [f"k{rng.randint(0, 400)}" for _ in range(3000)]
+    N = len(tokens)
+    nt = [k * N // 20 for k in range(1, 21)]
+    vt = [len(set(tokens[:n])) for n in nt]
+    ln_n = [math.log(n) for n in nt]
+    ln_v = [math.log(v) for v in vt]
+    ort_n, ort_v = sum(ln_n) / 20, sum(ln_v) / 20
+    beta = (sum((x - ort_n) * (y - ort_v) for x, y in zip(ln_n, ln_v, strict=True))
+            / sum((x - ort_n) ** 2 for x in ln_n))
+    beklenen = math.exp(ort_v - beta * ort_n)
+    assert heaps_beta(tokens)["heaps_k"] == pytest.approx(beklenen, abs=1e-4)
+
+
+def test_heaps_k_yasayla_tutarli():
+    """V ≈ k·N^β: kestirim metnin sonunda gerçek tip sayısına yakın düşer."""
+    rng = random.Random(3)
+    tokens = [f"k{int(rng.paretovariate(1.2))}" for _ in range(5000)]
+    s = heaps_beta(tokens)
+    tahmin = s["heaps_k"] * len(tokens) ** s["heaps_beta"]
+    assert tahmin == pytest.approx(len(set(tokens)), rel=0.1)
+
+
+# ── Heaps R² (2026-11-27) ─────────────────────────────────────────────
+
+
+def test_heaps_r2_kisa_metinde_nan():
+    assert _nan(heaps_beta(["a"] * 19)["heaps_r2"])
+    assert _nan(heaps_beta([])["heaps_r2"])
+
+
+def test_heaps_r2_tam_dogru_bir():
+    """Hepsi tekil: log V = log N, noktalar tam doğru üstünde → R² = 1."""
+    assert heaps_beta([f"w{i}" for i in range(1000)])["heaps_r2"] == 1.0
+
+
+def test_heaps_r2_tip_sayisi_sabitse_nan():
+    """Tip sayısı ilk noktadan sonra hiç değişmezse ss_tot = 0 → 0/0, tanımsız (K4)."""
+    assert _nan(heaps_beta(["a"] * 1000)["heaps_r2"])
+    assert _nan(heaps_beta(["ev", "güzel"] * 500)["heaps_r2"])
+
+
+def test_heaps_r2_korelasyonun_karesi():
+    """Tek değişkenli en küçük karelerde R² = Pearson r²; polyfit'ten bağımsız sınanır."""
+    rng = random.Random(11)
+    tokens = [f"k{int(rng.paretovariate(1.1))}" for _ in range(4000)]
+    N = len(tokens)
+    nt = [k * N // 20 for k in range(1, 21)]
+    ln_n = np.log(nt)
+    ln_v = np.log([len(set(tokens[:n])) for n in nt])
+    r = float(np.corrcoef(ln_n, ln_v)[0, 1])
+    assert heaps_beta(tokens)["heaps_r2"] == pytest.approx(r * r, abs=1e-4)
 
 
 def _heaps_beta_dogrudan(tokens, points=20):

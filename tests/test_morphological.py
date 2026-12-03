@@ -329,6 +329,13 @@ def test_fiil_eki_cesitliligi_varsayilanlar_ve_kisa_metin_nan():
     assert akana_verb_suffix_diversity(*on)["akana_verb_suffix_diversity"] == 3.0
 
 
+@pytest.mark.parametrize("ayar", [{"verb_suffix_window": 0}, {"verb_suffix_num_samples": 0}])
+def test_fiil_eki_cesitliligi_gecersiz_ayar_hata(ayar):
+    """Pozitif olmayan örneklem boyu ya da sayısı sessizce NaN değil hata (2026-11-29, Efe)."""
+    with pytest.raises(ValueError, match="verb_suffix"):
+        akana_verb_suffix_diversity(*_z(*([GELMEDIM] * 10)), FeatureParams(**ayar))
+
+
 def test_akana_morfoloji_23_anahtar():
     assert len(akana_morfoloji(*_z(KITAPLARIMIZDA, GELMEDIM))) == 23
 

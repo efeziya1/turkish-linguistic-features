@@ -6,17 +6,17 @@ A **feature** is a single number extracted from a text. `ttr`,
 `word_len_mean`, `atesman`: each is one feature. Names are lowercase, with words joined
 by underscores.
 
-By the kind of source they rest on, the 217 Turkish features fall into five types:
+By the kind of source they rest on, the 223 Turkish features fall into five types:
 
 | Type | Count | What | Example |
 |---|---:|---|---|
-| **Literature measure** | 136 | A measure proposed in the literature; it has a citation | `mattr`, `mtld`, `atesman` |
+| **Literature measure** | 142 | A measure proposed in the literature; it has a citation | `mattr`, `mtld`, `atesman` |
 | **Tag ratio** | 66 | The share of a tag that spaCy or Akana gives to words; the citation points at the scheme that defines the tag, not at a measure | `pos_noun_ratio` (Universal Dependencies), `akana_case_loc_ratio` (Akana) |
 | **Plain definition** | 11 | Not based on a named measure in the literature; no citation | `question_sent_ratio`: the share of sentences ending in a question mark |
 | **Tool-specific** | 2 | The formula comes from the literature; what it is applied to is this tool's decision | `sent_len_entropy`: Shannon entropy applied to sentence lengths |
 | **Calibrated** | 2 | The threshold comes from this tool's corpus measurement | `short_sent_ratio`, `long_sent_ratio` |
 
-Of 217 keys, 206 have a citation and 11 do not. The type also decides whether a feature
+Of 223 keys, 212 have a citation and 11 do not. The type also decides whether a feature
 can be checked against a worked example its source published
 ([The verification system](verification.md)).
 
@@ -108,8 +108,7 @@ contains at least one letter or digit**; otherwise it is not counted.
 | `in 1999` | `in`, `1999`: a number is a word |
 | `This — is a test ...` | `This`, `is`, `a`, `test`: `—` and `...` on their own are not words |
 | `3. kat` · `Sonuç 3.` | Turkish only: `3.` is one word (an ordinal) when a word or a comma follows it; at the end of a sentence it is `3` |
-| `came.Then` · `3.köprü` | When the space is left out, two words glued by punctuation are two words: `came`, `Then` · `3.`, `köprü`. Dotted initials (`G.Saray`), addresses (`site.net`), numbers (`1.5`) and a suffix after a quote or apostrophe (`“kampusu!”na`) are not split |
-
+| `came.Then` | When the sentence rule ends a sentence inside a unit, the word ends there too: `came` and `Then` are words of two sentences. Glued forms the rule does not end a sentence in (`you?Never`, `Node.js`) stay one word; misspellings are not corrected |
 The ordinal rule is Turkish only because Turkish writes ordinals as a digit followed by a dot;
 English writes `3rd`, so it needs no such rule.
 
@@ -160,8 +159,15 @@ sentence too: `This is one. 1999! Done.` has 3 sentences. Every feature and `tex
 count sentences the same way.
 
 In Turkish, a dot after digits is the dot of an ordinal when a word follows it, and does not
-end a sentence (`3. kat`). So `Yıl 1999. Bitti.` is one sentence: in writing, `1999. Bitti`
-and `2. Dünya Savaşı` have the same form, and the rule cannot tell them apart.
+end a sentence (`3. kat`). A four-digit number (`Yıl 1999. Bitti.`) or a number after
+`yüzde`, `bin`, `milyon` or `milyar` (`yüzde 26. Genç`) ends the sentence before a
+capitalised word. Otherwise `Toplam 3. Sonra geldi.` is one sentence: in writing, `3. Sonra` and
+`2. Dünya Savaşı` have the same form, and the rule cannot tell them apart.
+
+A list number after a sentence end or a `:` does not end a sentence: in English `Why? 2. So.`
+is two sentences (Turkish keeps `2.` as one unit anyway). Letters and Roman numerals are not
+list markers: in newspaper columns they never were, and a one-letter word would lose its
+sentence end (`Cevap tek: o. Başka yok.` is two sentences).
 
 Two kinds of feature do not use this rule:
 
@@ -194,7 +200,9 @@ spaCy splits text by its own rules, so one word can span several tokens: `Ankara
 becomes the tokens `Ankara`, `-` and `İstanbul`. The word is then counted once; its part of
 speech, morphological tags and lemma come from the first token inside it that is not
 punctuation. A double quote (`"` `“` `”` `«` `»`) is always punctuation here, whatever tag the
-model gave it. Turkish lemmas are Akana's dictionary entry, English lemmas spaCy's.
+model gave it. The Turkish lemma is the stem: Akana's dictionary entry plus derivational
+suffixes, with inflection dropped (`gazetecilerin` → `gazeteci`, `önemli` → `önemli`); verbs
+are written without -mak/-mek (`gel`). English lemmas are spaCy's.
 
 In Turkish, proper nouns are found by Akana's named entity recogniser. Every word the
 recogniser calls part of a person, place or organisation name counts as a proper noun
@@ -243,7 +251,7 @@ morpheme analysis · Turkish lemmas · proper nouns
    ↓  3. the tool's own rules
 word and sentence boundaries; each word takes its tags from its own token
    ↓  4. feature calculators
-217 numbers (187 in English)
+223 numbers (193 in English)
 ```
 
 Akana is a Turkish morphological analyser: a port of Zemberek's rules, written in Rust and
@@ -253,8 +261,8 @@ treebanks and corrects the ranking with a few rules that look at nearby words in
 sentence.
 
 **The spaCy model and Akana are part of the result.** If either changes, the features that
-depend on it change too. Of the 217 Turkish features, 105 depend on at least one of the two
-analysers; the other 112 are computed with the tool's own rules alone. To reproduce a
+depend on it change too. Of the 223 Turkish features, 105 depend on at least one of the two
+analysers; the other 118 are computed with the tool's own rules alone. To reproduce a
 result, report the versions of the spaCy model and Akana along with the tool's version.
 Versions the tool was tested with: Python 3.12, spaCy 3.8.16, `tr_core_news_md` 1.0 (model
 version 3.4.2), `en_core_web_sm` 3.8.0, Akana 0.12.0.

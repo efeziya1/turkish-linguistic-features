@@ -27,9 +27,9 @@ published is a separate question — see the
 
 | Group | Keys | Name |
 |---|---|---|
-| `lexical` | 35 | Lexical richness & frequency |
-| `frequency_structure` | 17 | Frequency structure |
-| `sentence` | 8 | Sentence features |
+| `lexical` | 37 | Lexical richness & frequency |
+| `frequency_structure` | 19 | Frequency structure |
+| `sentence` | 10 | Sentence features |
 | `paragraph` | 3 | Paragraph structure |
 | `pos` | 17 | Parts of speech |
 | `syntactic` | 16 | Syntactic features |
@@ -46,7 +46,7 @@ published is a separate question — see the
 
 ## `lexical` — Lexical richness & frequency
 
-35 keys.
+37 keys.
 
 | Key | Description | Formula | Requires | Source |
 |---|---|---|---|---|
@@ -68,7 +68,9 @@ published is a separate question — see the
 | `maas_a2` | Maas' a²; higher = more repetitive | `(ln N - ln V) / (ln N)^2` | at least 2 words | Maas (1972), as cited in Tweedie & Baayen (1998) p.327, eq. (7); natural logarithm, which reproduces the values in Torruella & Capsada (2013) Table 1; all logarithms in this library are natural |
 | `herdan_vm` | Herdan's Vm; higher = more repetitive | `sqrt(sum(f^2) / N^2 - 1 / V)` | at least 1 word | Herdan (1955), as cited in Tweedie & Baayen (1998) p.330, eq. (18) |
 | `honore_r` | Honoré's R; higher = more words used once, richer vocabulary | `100 * ln N / (1 - V1 / V)` | at least 1 word occurring more than once | Honoré (1979), as cited in Tweedie & Baayen (1998) p.329, eq. (11) |
-| `heaps_beta` | vocabulary growth rate | `least-squares slope of log V ~ log N over heaps_points equally spaced prefixes (k * N / heaps_points), not clipped` | at least 20 words (heaps_points); unreliable on short texts | Heaps (1978), as cited in Manning et al. (2008) §5.1.1; the law fits large collections well (p.81, print edition), not short texts; measured at 20 equally spaced points through the text as in Tweedie & Baayen (1998) p.333 |
+| `heaps_beta` | vocabulary growth rate | `least-squares slope of log V ~ log N over heaps_points equally spaced prefixes (k * N / heaps_points), not clipped` | at least 20 words (heaps_points) | Heaps (1978) p.207, eq. (7.12)–(7.13); measured at 20 equally spaced points through the text as in Tweedie & Baayen (1998) p.333 |
+| `heaps_k` | Heaps' k: the level vocabulary growth starts from | `exp(intercept) of the heaps_beta fit, so that V ≈ heaps_k * N^heaps_beta` | at least 20 words (heaps_points) | Heaps (1978) p.207, eq. (7.12)–(7.13), where k and β are "constants that depend on the particular text" |
+| `heaps_r2` | fit quality of the Heaps line | `R² of the heaps_beta fit` | at least 20 words (heaps_points), and new words must appear after the first point | Heaps (1978) p.207, eq. (7.13) |
 | `entropy` | Shannon entropy of word frequencies | `-sum(p * ln p)` | at least 1 word | Shannon (1948), as cited in QUITA §6.1.12 |
 | `yule_k` | Yule's K; higher = more repetitive | `10000 * (sum(f^2) - N) / N^2` | at least 1 word | Yule (1944) p.53, eq. (3.22); Yule counts one word class, mostly nouns (p.3), with the inflected forms of a word as one entry (p.33), this library counts surface forms of all words |
 | `simpson_d` | chance that two words drawn without replacement are the same type | `sum(f(f-1)) / (N(N-1))` | at least 2 words | Simpson (1949), as cited in Bestgen (2023) p.4 (preprint) |
@@ -88,7 +90,7 @@ published is a separate question — see the
 
 ## `frequency_structure` — Frequency structure
 
-17 keys.
+19 keys.
 
 | Key | Description | Formula | Requires | Source |
 |---|---|---|---|---|
@@ -109,19 +111,23 @@ published is a separate question — see the
 | `zipf_r2` | fit quality of the Zipf line | `R² of that fit` | at least 10 distinct words, not all equally frequent | Piantadosi (2014) eq. (2); the same source criticises estimating r and f(r) from the same corpus |
 | `zipf_mandelbrot_q` | Zipf-Mandelbrot shift | `q minimising the residual of log f ~ log(r + q), grid 0–10 step 0.1` | at least 10 distinct words | Piantadosi (2014) eq. (2); the same source criticises estimating r and f(r) from the same corpus |
 | `zipf_mandelbrot_s` | Zipf-Mandelbrot slope | `abs(slope) at that q` | at least 10 distinct words | Piantadosi (2014) eq. (2); the same source criticises estimating r and f(r) from the same corpus |
+| `brevity_b` | how much shorter frequent words are (law of abbreviation) | `-(slope) of least-squares fit ln L ~ ln F, L = mean syllables of the word forms in frequency class F; classes of 5 or fewer forms are merged upwards` | at least 500 words (brevity_window) and 3 frequency classes after merging | Zipf (1935) p.38 names the law of abbreviation and gives no formula; measured as in Popescu et al. (2009) pp.198–200, ln L = C − b·ln F: length of word forms in syllables, mean length per frequency class, classes of 5 or fewer words merged. The source merges by hand; the rule here (merge upwards, leftover into the previous group) is consistent with its Table 10.1. The source does not say how it fits; least squares on ln–ln as in zipf_exponent |
+| `brevity_b_window` | brevity_b averaged over sliding windows | `mean brevity_b of every sliding window of brevity_window words` | at least 500 words (brevity_window) and 3 frequency classes after merging | Zipf (1935) p.38; Popescu et al. (2009) pp.198–200, as in brevity_b, averaged over sliding windows as mattr does; the windowing and the window of 500 are chosen by this library, because the whole-text b falls as texts grow |
 
 ## `sentence` — Sentence features
 
-8 keys.
+10 keys.
 
 | Key | Description | Formula | Requires | Source |
 |---|---|---|---|---|
 | `sent_len_mean` | mean sentence length in words | `mean words per sentence` | at least 1 sentence | Flesch (1948) p.223, element (1) "Average Sentence Length in Words" |
 | `sent_count` | number of sentences | `sentences` | at least 1 sentence | de Vel (2000) Table 2, attribute 3 "Number of sentences"; Zheng et al. (2006) Table 3, p.385, no. 247 "Total number of sentences" |
-| `sent_len_char_mean` | mean sentence length in characters | `mean len(tokens joined by single spaces)` | at least 1 sentence | Zheng et al. (2006) Table 3, p.385, no. 58 "Average sentence length in terms of character" |
+| `sent_len_char_mean` | mean sentence length in characters | `mean characters per sentence as written (whitespace runs = 1)` | at least 1 sentence | Zheng et al. (2006) Table 3, p.385, no. 58 "Average sentence length in terms of character" |
 | `short_sent_ratio` | share of short sentences | `sentences with fewer than short_sent_threshold words / sentences` | at least 1 sentence | This library's threshold calibration (docs/threshold-calibration.md); TR 4, EN 8 — 15th percentile of newspaper columns under the default sentence and word rules. Note: the TR value coincides with Ateşman (1997) p.74, where the easiest text has a mean sentence length of 4 words; that is a text mean, not a threshold, so it is not the source. Calibrated on newspaper columns only |
 | `long_sent_ratio` | share of long sentences | `sentences with more than long_sent_threshold words / sentences` | at least 1 sentence | This library's threshold calibration (docs/threshold-calibration.md); TR 17, EN 32 — 85th percentile of newspaper columns under the default sentence and word rules. Ateşman's 30 was not used: that is the mean of the hardest text, not a single-sentence threshold (in Turkish newspaper columns 30 words is above the 95th percentile, so as a threshold it would almost never fire). Calibrated on newspaper columns only |
 | `sent_len_median` | median sentence length | `median words per sentence` | at least 1 sentence | Yule (1939) p.369, median sentence length alongside the mean |
+| `sent_len_std` | spread of sentence lengths (standard deviation) | `population standard deviation of words per sentence (divided by n)` | at least 2 sentences | Yule (1939) p.371, standard deviation of the sentence-length distributions; Yule worked from 5-word classes, this library from raw lengths |
+| `sent_len_iqr` | range covered by the middle half of sentence lengths (Q3 - Q1) | `Q3 - Q1 of words per sentence, linear interpolation between values` | at least 2 sentences | Yule (1939) p.369, interquartile range as the measure of dispersion; Yule interpolated the quartiles within 5-word classes, this library uses raw lengths |
 | `sent_len_entropy` | variety of sentence lengths | `Shannon entropy (nats) of the distribution of words per sentence` | at least 2 sentences | Shannon (1948) Theorem 2 — the entropy formula; applying it to the distribution of sentence lengths is this library's own decision |
 | `question_sent_ratio` | share of sentences ending in "?" | `sentences whose final mark contains "?" / sentences` | at least 1 sentence | — |
 
@@ -273,7 +279,7 @@ published is a separate question — see the
 | `smog` | SMOG grade (EN) | `3.1291 + 1.0430 * sqrt(polysyllables * 30 / sentences)` | at least 30 sentences | McLaughlin (1969) p.643, Table 1, eq. (d); p = polysyllabic words in a 30-sentence sample |
 | `ari` | Automated Readability Index (EN) | `4.71 * strokes/word + 0.5 * words/sentence - 21.43` | at least 1 word | Smith & Senter (1967) p.8, AMRL-TR-66-220; reproduced verbatim in Kincaid et al. (1975) p.14, Table 3 ("Old") |
 | `coleman_liau` | Coleman-Liau index (EN) | `0.0588 * letters per 100 words - 0.296 * sentences per 100 words - 15.8` | at least 1 word | Coleman & Liau (1975) p.284; the formula is a composition of two equations, it does not appear in this form in the article |
-| `lix` | Björnsson's LIX (EN) | `words/sentence + 100 * long words/words, long = 7+ letters` | at least 1 word | Björnsson (1968), as cited in Anderson (1983) p.490; long word = 7+ letters |
+| `lix` | Björnsson's LIX (EN) | `words/sentence + 100 * long words/words, long = 7+ letters` | at least 1 word | Björnsson (1968), as cited in Anderson (1983) p.491; long word = 7+ letters |
 | `polysyllabic_word_ratio` | share of 3+ syllable words (EN) | `3+ syllable words / syllabifiable words` | at least 1 syllabifiable word | McLaughlin (1969) p.641; polysyllabic = 3+ syllables — the ratio form of SMOG's input, not the source's own measure |
 | `long_word_ratio` | share of 7+ letter words | `long words / words` | at least 1 word | Anderson (1983) p.491; long word = 7+ letters |
 | `kalyoncu_kl` | share of words not in Kalyoncu's familiarity word list (%) | `100 * words not in the list / words; a word is in the list if its form, stem or stem + -mak/-mek is, circumflexes ignored; proper nouns and numbers count as in the list` | at least 1 word; Akana | Kalyoncu (2025) p.71-72, nine counting rules; word list Appendix 1, pp.129-160; rules 3, 5, 6 and 8 are not applied |
@@ -388,7 +394,7 @@ Created only when you pass `custom_ngrams` to `analyze()`.
 :   Göksel, A., & Kerslake, C. (2005). Turkish: A Comprehensive Grammar. London & New York: Routledge. 535 pp. ISBN 0-415-11494-2 (pbk), 0-415-21761-X (hbk).
 
 **Heaps (1978)**
-:   Heaps, H. S. (1978). Information Retrieval: Computational and Theoretical Aspects. New York: Academic Press.
+:   Heaps, H. S. (1978). Information Retrieval: Computational and Theoretical Aspects. New York: Academic Press. ISBN 0-12-335750-0.
 
 **Herdan (1955)**
 :   Herdan, G. (1955). A new derivation and interpretation of Yule's characteristic K. Zeitschrift für Angewandte Mathematik und Physik, 6. The record was verified from the reference list of Tweedie & Baayen (1998). The primary source could not be obtained.
@@ -422,9 +428,6 @@ Created only when you pass `custom_ngrams` to `analyze()`.
 
 **Malvern et al. (2004)**
 :   Malvern, D., Richards, B., Chipere, N., & Durán, P. (2004). Lexical Diversity and Language Development: Quantification and Assessment. Basingstoke: Palgrave Macmillan. ISBN 978-1-4039-0232-0. DOI 10.1057/9780230511804.
-
-**Manning et al. (2008)**
-:   Manning, C. D., Raghavan, P., & Schütze, H. (2008). Introduction to Information Retrieval. Cambridge University Press. (The file in the archive is the 2009 online edition.) DOI 10.1017/CBO9780511809071
 
 **McCarthy & Jarvis (2007)**
 :   McCarthy, P. M., & Jarvis, S. (2007). vocd: A theoretical and empirical evaluation. Language Testing, 24(4), 459–488. DOI 10.1177/0265532207080767
@@ -475,7 +478,7 @@ Created only when you pass `custom_ngrams` to `analyze()`.
 :   Somers, H. H. (1966). Statistical methods in literary analysis. In J. Leeds (Ed.), The Computer and Literary Style (pp. 128–140). Kent, OH: Kent State University Press. The record was verified from the reference list of Torruella & Capsada (2013). The primary source could not be obtained.
 
 **This library's threshold calibration**
-:   This library's own measurement, not a published source. short_sent_threshold and long_sent_threshold were derived from the 15th and 85th percentiles of the sentence-length distribution of newspaper columns under the default sentence and word rules: TR 137 columnists / 4,321 articles / 198,225 sentences, EN 30 columnists / 1,485 articles / 52,745 sentences. Method and raw percentile table: docs/threshold-calibration.md.
+:   This library's own measurement, not a published source. short_sent_threshold and long_sent_threshold were derived from the 15th and 85th percentiles of the sentence-length distribution of newspaper columns under the default sentence and word rules: TR 137 columnists / 4,321 articles / 198,395 sentences, EN 30 columnists / 1,485 articles / 52,743 sentences. Method and raw percentile table: docs/threshold-calibration.md.
 
 **Torruella & Capsada (2013)**
 :   Torruella, J., & Capsada, R. (2013). Lexical statistics and tipological structures: A measure of lexical richness. Procedia - Social and Behavioral Sciences, 95, 447–454. DOI 10.1016/j.sbspro.2013.10.668
@@ -491,6 +494,9 @@ Created only when you pass `custom_ngrams` to `analyze()`.
 
 **Zheng et al. (2006)**
 :   Zheng, R., Li, J., Chen, H., & Huang, Z. (2006). A framework for authorship identification of online messages: Writing-style features and classification techniques. Journal of the American Society for Information Science and Technology, 57(3), 378–393. DOI 10.1002/asi.20316
+
+**Zipf (1935)**
+:   Zipf, G. K. (1935). The Psycho-Biology of Language: An Introduction to Dynamic Philology. Boston: Houghton Mifflin.
 
 **de Marneffe et al. (2021)**
 :   de Marneffe, M.-C., Manning, C. D., Nivre, J., & Zeman, D. (2021). Universal Dependencies. Computational Linguistics, 47(2), 255–308. DOI 10.1162/COLI_a_00402

@@ -5,13 +5,14 @@ türcelerinden okunur, böylece ``Dr.`` tümce bitirmez. Varsayılan kural (``ku
 bütün aracın tümcesidir; Akana'nın belirsizlik gidericisine giden tümceler de bunlardır.
 Yalnız ``syntactic`` spaCy'nin ayrıştırıcı tümcesini kullanır.
 
-Saf hesap; paket içinden yalnız L0'ı ve ``birimler``i görür.
+Saf hesap; paket içinden yalnız L0'ı ve ``units``i görür.
 """
 
 from __future__ import annotations
 
-from ..alfabe import _kucuk_harf
-from .okunus import kisaltma_oku
+from ..alphabet import _kucuk_harf
+from .spoken_forms import kisaltma_oku
+from .words import _sayi_tumce_sonu
 
 __all__ = ["cumle_sayisi", "kural_cumleleri"]
 
@@ -67,8 +68,16 @@ def _baslik_harfli(token: str) -> bool:
     return token[:1].isupper()
 
 
-def _yeni_cumle_basliyor(sonraki: list[str]) -> bool:
-    """İşaretten sonra gelen tokenlar yeni bir cümle gibi mi başlıyor?
+def _sonraki_sozcuk(surface_tokens: list[str], i: int) -> str | None:
+    """``i``'den sonraki ilk işaret olmayan token; yoksa None. Listeyi kopyalamadan bakar."""
+    for j in range(i + 1, len(surface_tokens)):
+        if not _isaret_mi(surface_tokens[j]):
+            return surface_tokens[j]
+    return None
+
+
+def _yeni_cumle_basliyor(ilk: str | None) -> bool:
+    """İşaretten sonra gelen token (``ilk``) yeni bir cümle gibi mi başlıyor?
 
     İlk token büyük harfle başlıyorsa ya da bir tırnak, tire, açılış parantezi ise evet; küçük harf
     ya da rakamla başlıyorsa hayır; metin bitiyorsa evet (son cümle zaten ayrı sayılır).
@@ -76,14 +85,34 @@ def _yeni_cumle_basliyor(sonraki: list[str]) -> bool:
     İşaret sözcüğe bitişikse de ilk karaktere bakılır (2026-10-26, Efe): spaCy ``: -Bence``'yi
     ``-Bence`` diye tek token tutar; belgedeki kurala göre tire cümle bitirir.
     """
-    if not sonraki:
+    if ilk is None:
         return True
-    ilk = sonraki[0]
     if ilk[0] in _YENI_CUMLE_ACILIS:
         return True
     if _isaret_mi(ilk):
         return False
     return ilk[0].isupper()
+
+
+def _liste_numarasi(surface_tokens: list[str], i: int, isaretler: str) -> bool:
+    """The dot at ``i`` follows a list number: ``scars. 2. Obama``, ``including: 1. Go``.
+
+    spaCy splits English ``2.`` into the number and ``.``; without this the number would be a
+    sentence of its own or join the sentence before. A number right after a sentence end or
+    ``:`` opens the next sentence, as Turkish ``2.`` (one token) does. In 1,485 English columns
+    17 of the 18 numbers in this place were list numbers (2026-11-29, Efe).
+
+    Letters and Roman numerals are not list markers (2026-11-30, Efe): in the Turkish and
+    English columns none of them was a list in this place (the five Turkish cases were the
+    glossary abbreviation ``i.``), and a one-letter word would lose its sentence end
+    (``Cevap tek: o. Başka yok.``).
+    """
+    if i == 0 or not surface_tokens[i - 1].isdigit():
+        return False
+    if i == 1:
+        return True
+    once = surface_tokens[i - 2]
+    return _isaret_mi(once) and any(c in isaretler or c == ":" for c in once)
 
 
 def _sinirlar(surface_tokens: list[str], isaretler: str, lang: str,
@@ -96,23 +125,31 @@ def _sinirlar(surface_tokens: list[str], isaretler: str, lang: str,
         if not _isaret_mi(token):
             if any(c.isalnum() for c in token):
                 acik = True
-                onceki = token
+                onceki_sozcuk, onceki = onceki, token
                 if lang == "tr" and "." in isaretler and _kucuk_harfli_kisaltma(token):
-                    sonraki = next((t for t in surface_tokens[i + 1:] if not _isaret_mi(t)), None)
+                    sonraki = _sonraki_sozcuk(surface_tokens, i)
                     if sonraki is not None and _baslik_harfli(sonraki):
+                        sinirlar.append(i)
+                        acik = False
+                # spaCy keeps "1953." as one token, so its dot never reaches the check below.
+                elif lang == "tr" and "." in isaretler and token.endswith("."):
+                    sonraki = _sonraki_sozcuk(surface_tokens, i)
+                    if sonraki is not None and _sayi_tumce_sonu(token[:-1], onceki_sozcuk, sonraki):
                         sinirlar.append(i)
                         acik = False
             continue
         if not acik:
             continue
         if any(c in isaretler for c in token):
+            if token == "." and _liste_numarasi(surface_tokens, i, isaretler):
+                continue
             if lang == "tr" and token == "." and kisaltma_oku(onceki) is not None:
-                sonraki = next((t for t in surface_tokens[i + 1:] if not _isaret_mi(t)), None)
+                sonraki = _sonraki_sozcuk(surface_tokens, i)
                 if sonraki is not None and (_kucuk_harf(onceki, "tr") in _REFERENCE_ABBREVIATIONS
                                             or not _baslik_harfli(sonraki)):
                     continue
         elif kosullu and any(c in kosullu for c in token):
-            if not _yeni_cumle_basliyor(surface_tokens[i + 1:]):
+            if not _yeni_cumle_basliyor(surface_tokens[i + 1] if i + 1 < len(surface_tokens) else None):
                 continue
         else:
             continue

@@ -1,4 +1,4 @@
-"""Öznitelik registry — 192 statik anahtarın tek doğruluk kaynağı (T19).
+"""Öznitelik registry — 198 statik anahtarın tek doğruluk kaynağı (T19).
 
 ``describe_feature(key)`` bir anahtar hakkında bilinen her şeyi tek çağrıda
 döndürür: ne ölçtüğü, nasıl hesaplandığı, hangi ölçekte olduğu, hangi
@@ -6,7 +6,7 @@ döndürür: ne ölçtüğü, nasıl hesaplandığı, hangi ölçekte olduğu, h
 kadar metin gerektirdiği ve künyesi. Kullanıcı üç ayrı sözlüğe bakmak zorunda
 kalmasın diye tek giriş noktası budur.
 
-Taban şema **TR 217 · EN 187**: 192 statik anahtardan dile özgü olanlar + iki dilde
+Taban şema **TR 223 · EN 193**: 198 statik anahtardan dile özgü olanlar + iki dilde
 aynı 32 ``char_*``.
 ``custom_ngrams`` istenmedikçe anahtar üretmez, bu yüzden toplama girmez.
 13 grup = 11 statik + 2 dinamik.
@@ -21,7 +21,7 @@ sayılarla **birlikte** yapılır.
 
 from __future__ import annotations
 
-from ..alfabe import _KARAKTER_HARFLERI
+from ..alphabet import _KARAKTER_HARFLERI
 from ._registry_definitions import definitions_of
 from ._registry_texts import (
     BIBLIOGRAPHY,
@@ -69,7 +69,7 @@ STATIC_GROUP_KEYS: dict[str, tuple[str, ...]] = {
         'lemma_count', 'word_count', 'type_count', 'hapax_count', 'dislegomena_count',
         'word_len_mean', 'ttr', 'mattr', 'herdan_c', 'sichel_s',
         'mtld', 'dugast_u', 'guiraud_r', 'cttr', 'summer_s', 'maas_a2',
-        'herdan_vm', 'honore_r', 'heaps_beta',
+        'herdan_vm', 'honore_r', 'heaps_beta', 'heaps_k', 'heaps_r2',
         'entropy', 'yule_k', 'simpson_d', 'brunet_w', 'hapax_ratio', 'hapax_token_ratio',
         'vocd_d', 'hdd', 'msttr', 'noun_variation', 'verb_variation', 'adj_variation',
         'adv_variation', 'wordfreq_mean', 'wordfreq_rare_ratio', 'lexical_density',
@@ -79,10 +79,11 @@ STATIC_GROUP_KEYS: dict[str, tuple[str, ...]] = {
         'gini_coef', 'curve_length', 'curve_length_r', 'lambda_pa', 'adjusted_modulus',
         'writers_view_alpha', 'thematic_concentration', 'secondary_thematic_concentration',
         'zipf_exponent', 'zipf_r2', 'zipf_mandelbrot_q', 'zipf_mandelbrot_s',
+        'brevity_b', 'brevity_b_window',
     ),
     "sentence": (
         'sent_len_mean', 'sent_count', 'sent_len_char_mean', 'short_sent_ratio',
-        'long_sent_ratio', 'sent_len_median',
+        'long_sent_ratio', 'sent_len_median', 'sent_len_std', 'sent_len_iqr',
         'sent_len_entropy', 'question_sent_ratio',
     ),
     "paragraph": (
@@ -191,8 +192,10 @@ FEATURE_INPUTS: dict[str, tuple[str, ...]] = {
     "zipf_r2": _METIN,
     "zipf_mandelbrot_q": _METIN,
     "zipf_mandelbrot_s": _METIN,
-    # sentence: karakter uzunluğu tokenlardan; soru işaretine bakan noktalamaya bakar, kelimeye değil
-    "sent_len_char_mean": ("surface_tokens",),
+    # kısalık yasası: sözcük biçimi ve hecesi
+    "brevity_b": _METIN,
+    "brevity_b_window": _METIN,
+    # sentence: soru işaretine bakan noktalamaya bakar, kelimeye değil
     "question_sent_ratio": ("surface_tokens",),
     # paragraph: cümle sayısı
     "sents_per_para_mean": _CUMLE,
@@ -267,11 +270,14 @@ FEATURE_SCALES: dict[str, str] = {
     "honore_r": "score",
     "vocd_d": "score",
     "heaps_beta": "score",            # kırpılmıyor, 1'i aşabilir (2026-09-17)
+    "heaps_k": "score",               # üst sınırı yok (2026-11-27)
     "wordfreq_mean": "score",
     # frequency_structure
     "zipf_exponent": "score",
     "zipf_mandelbrot_q": "score",
     "zipf_mandelbrot_s": "score",
+    "brevity_b": "score",           # eksi olabilir: sık biçimler daha uzunsa
+    "brevity_b_window": "score",
     "h_point": "score",
     "curve_length": "score",
     "lambda_pa": "score",
@@ -323,6 +329,10 @@ FEATURE_PARAMS: dict[str, tuple[str, ...]] = {
                "vocd_num_runs", "vocd_min_tokens", "vocd_random_seed"),
     "brunet_w": ("brunet_w_a", "brunet_w_b"),
     "heaps_beta": ("heaps_points",),
+    "heaps_k": ("heaps_points",),
+    "heaps_r2": ("heaps_points",),
+    "brevity_b": ("brevity_window",),         # pencereden kısa metinde NaN
+    "brevity_b_window": ("brevity_window",),
     "akana_verb_suffix_diversity": ("verb_suffix_window", "verb_suffix_num_samples",
                                      "verb_suffix_random_seed"),
     "short_sent_ratio": ("short_sent_threshold",),

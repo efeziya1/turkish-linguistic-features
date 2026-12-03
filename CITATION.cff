@@ -10,7 +10,7 @@ authors:
   - given-names: "Efe Ziya"
     family-names: "Okul"
 version: "0.4.0"
-date-released: 2026-11-25
+date-released: 2026-11-29
 doi: 10.5281/zenodo.23009540
 identifiers:
   - type: doi

@@ -1,6 +1,6 @@
 """Sözcüksel temel: frekans tablosu ve klasik kelime zenginliği ölçütleri.
 
-Bu modül 36 öznitelik anahtarı üretir (`lexical` grubunun 35'inden 32'si ve
+Bu modül 38 öznitelik anahtarı üretir (`lexical` grubunun 37'sinden 34'ü ve
 ``frequency_structure`` grubunun dört Zipf ölçüsü; ``lemma_count`` ve ``word_count``
 ``extractor``'da sayılır, ``lexical_density`` ``syntactic.py``'de):
 
@@ -17,6 +17,7 @@ Bu modül 36 öznitelik anahtarı üretir (`lexical` grubunun 35'inden 32'si ve
 - 2026-10-06 (4): ``cttr`` · ``summer_s`` · ``maas_a2`` · ``herdan_vm``
 - 2026-10-08 (4): ``honore_r`` · ``type_count`` · ``hapax_count`` ·
   ``dislegomena_count``
+- 2026-11-27 (2): ``heaps_k`` · ``heaps_r2``
 
 Bütün fonksiyonlar saftır: girdi token listesi, çıktı sayı. NLP modeli
 gerekmez — tokenizasyonu çağıran taraf yapmıştır.
@@ -42,7 +43,9 @@ from collections import Counter
 
 import numpy as np
 
-from ..alfabe import _kucuk_harf
+from ..alphabet import _kucuk_harf
+from ..params import DEFAULT_PARAMS
+from ..units.stems import mastar
 from ..vocab import LEXICAL_POS, NON_WORD_POS, NOUN_POS
 
 # Brunet's W sabitleri — Kademe A, birincil kaynak okundu (2026-11-04, Efe):
@@ -53,10 +56,8 @@ from ..vocab import LEXICAL_POS, NON_WORD_POS, NOUN_POS
 # uygulamaların çoğunda onu kullanır. s. 49'un sayıları b'sizdir. Brunet V'yi
 # lemma olarak sayar (s. 53); araç yüzey biçim sayar (2026-11-04, Efe).
 #
-# Bazı ikincil kaynaklar a için 0.165 veriyor; aslı 0,172 der. İki sabit de
-# `FeatureParams.brunet_w_a` ve `brunet_w_b` ile değiştirilebilir.
-_BRUNET_A = 0.172
-_BRUNET_B = 20
+# Bazı ikincil kaynaklar a için 0.165 veriyor; aslı 0,172 der. İki sabitin değeri
+# `FeatureParams`'ta yazılıdır (`brunet_w_a`, `brunet_w_b`); varsayılanlar oradan gelir.
 
 
 def rank_word_freq_table(tokens: list[str],
@@ -106,7 +107,7 @@ def shannon_entropy(freqs: np.ndarray) -> float:
     if N == 0:
         return math.nan
     p = freqs.astype(np.float64) / N
-    return round(float(-np.sum(p * np.log(p))), 6)
+    return round(float(-np.sum(p * np.log(p))), 6) + 0.0      # + 0.0: -0.0 → 0.0
 
 
 def yules_k(freqs: np.ndarray) -> float:
@@ -115,7 +116,7 @@ def yules_k(freqs: np.ndarray) -> float:
     if N == 0:
         return math.nan
     S2 = np.sum(freqs.astype(np.float64) ** 2)   # ← float64 ŞART
-    return round(10000 * (S2 - N) / (N ** 2), 2)
+    return round(float(10000 * (S2 - N) / (N ** 2)), 2)     # numpy değil düz float
 
 
 def simpsons_d(freqs: np.ndarray) -> float:
@@ -131,7 +132,8 @@ def simpsons_d(freqs: np.ndarray) -> float:
     return round(float(np.sum(f * (f - 1)) / (N * (N - 1))), 6)
 
 
-def brunet_w(N: int, V: int, a: float = _BRUNET_A, b: int = _BRUNET_B) -> dict[str, float]:
+def brunet_w(N: int, V: int, a: float = DEFAULT_PARAMS.brunet_w_a,
+             b: int = DEFAULT_PARAMS.brunet_w_b) -> dict[str, float]:
     """Brunet's W = ``N^((V−b)^−a)``; ``N`` toplam token, ``V`` tekil tip (Brunet 1978 s. 65).
 
     Parameters
@@ -141,10 +143,10 @@ def brunet_w(N: int, V: int, a: float = _BRUNET_A, b: int = _BRUNET_B) -> dict[s
     V : int
         Tekil tip sayısı.
     a : float
-        Üs sabiti; varsayılan 0.172 (``FeatureParams.brunet_w_a``). Bazı ikincil
+        Üs sabiti; varsayılan ``FeatureParams.brunet_w_a`` (0.172). Bazı ikincil
         kaynaklar 0.165 veriyor; aslı 0,172 der (s. 49).
     b : int
-        Düzeltme; varsayılan 20 (``FeatureParams.brunet_w_b``, s. 65). ``b = 0``
+        Düzeltme; varsayılan ``FeatureParams.brunet_w_b`` (20, s. 65). ``b = 0``
         b'siz biçimdir, ``N^(V^−a)`` (s. 49).
 
     Notes
@@ -219,21 +221,28 @@ def rare_word_metrics(tokens: list[str]) -> dict[str, float]:
     return {"sichel_s": round(V2 / V, 6)}
 
 
-def heaps_beta(tokens: list[str], points: int = 20) -> dict[str, float]:
-    """Heaps yasası ``V = K·N^β``; ``log V ~ β·log N`` regresyonunun eğimi.
+def heaps_beta(tokens: list[str], points: int = DEFAULT_PARAMS.heaps_points) -> dict[str, float]:
+    """Heaps yasası ``V = k·N^β``; ``log V ~ β·log N`` regresyonunun eğimi, kesişimi ve R²'si.
 
-    Metin uzadıkça kelime dağarcığının ne hızla büyüdüğünü ölçer.
+    ``heaps_beta`` metin uzadıkça kelime dağarcığının ne hızla büyüdüğünü,
+    ``heaps_k`` büyümenin hangi düzeyden başladığını, ``heaps_r2`` noktaların
+    doğruya ne kadar oturduğunu ölçer. Üçü aynı regresyondan çıkar:
+    ``heaps_k = exp(kesişim)`` (Heaps 1978 s.207, denk. 7.12–7.13; 2026-11-27,
+    Efe). Doğal logaritma, ``exp`` ile geri alındığı için k tabandan bağımsızdır.
+    R² ``zipf_r2`` ile aynı biçimde; tip sayısı hiç değişmezse (``ss_tot = 0``)
+    tanımsız, NaN.
 
     Ölçüm noktaları metin boyunca ``points`` (20) eşit nokta: ``⌊k·N/points⌋``,
     k = 1…points (Tweedie & Baayen 1998 s.333; 2026-10-27, Efe). Her metin aynı
     sayıda noktayla ölçülür, metin uzunluğundan bağımsız. En az uzunluk sınırı yok
     (alanyazında sayı yok); ``points``'ten kısa metinde noktalar çakışacağı için NaN.
-    Yasa büyük derlemlerde iyi uyar, kısa metinlerde güvenilir değildir (Manning
-    vd. 2008 s.81). ``0.0`` gerçek sıfır eğimdir (hep aynı kelime).
+    Kısa metinde yasanın uyumunu gözetmek kullananın işi; künyede not yok
+    (2026-11-27, Efe). ``0.0`` gerçek sıfır eğimdir (hep aynı kelime).
 
     β kırpılmaz (2026-09-17, Efe): tip sayısı hiç azalmadığı için eğim eksi
     olamaz, ama tekrarla başlayıp açılan metinde 1'i aşabilir ve olduğu gibi
-    yazılır. Ölçek bu yüzden ``score``, ``ratio_0_1`` değil.
+    yazılır. Ölçek bu yüzden ``score``, ``ratio_0_1`` değil. Uç değerler: hepsi
+    aynı kelimeyse ``β = 0, k = 1``; hepsi farklıysa ``β = 1, k = 1``.
 
     Raises
     ------
@@ -245,7 +254,8 @@ def heaps_beta(tokens: list[str], points: int = 20) -> dict[str, float]:
         raise ValueError(f"points must be at least 2: {points}")
     N = len(tokens)
     if N < points:
-        return {"heaps_beta": math.nan}     # noktalar çakışır, eğim ölçülmez
+        # noktalar çakışır, eğim, kesişim ve uyum ölçülmez
+        return {"heaps_beta": math.nan, "heaps_k": math.nan, "heaps_r2": math.nan}
 
     nt = [k * N // points for k in range(1, points + 1)]
 
@@ -260,8 +270,16 @@ def heaps_beta(tokens: list[str], points: int = 20) -> dict[str, float]:
         onceki = kesim
         vt.append(len(gorulen))
 
-    beta = float(np.polyfit(np.log(nt), np.log(vt), 1)[0])
-    return {"heaps_beta": round(beta, 4) + 0.0}      # + 0.0: -0.0 → 0.0
+    log_n, log_v = np.log(nt), np.log(vt)
+    egim, kesisim = np.polyfit(log_n, log_v, 1)
+    ss_res = float(np.sum((log_v - (egim * log_n + kesisim)) ** 2))
+    ss_tot = float(np.sum((log_v - log_v.mean()) ** 2))
+    r2 = 1.0 - ss_res / ss_tot if ss_tot > 1e-12 else math.nan   # V sabit: 0/0
+    return {
+        "heaps_beta": round(float(egim), 4) + 0.0,    # + 0.0: -0.0 → 0.0
+        "heaps_k": round(math.exp(float(kesisim)), 4),
+        "heaps_r2": round(r2, 4),
+    }
 
 
 # ── T05: pencereli ve eğri tabanlı zenginlik ──────────────────────────
@@ -300,7 +318,8 @@ def _parcalar(tokens: list[str], boy: int) -> list[list[str]]:
     return [tokens[i:i + boy] for i in range(0, len(tokens) - boy + 1, boy)]
 
 
-def advanced_lexical_richness(tokens: list[str], window: int = 50) -> dict[str, float]:
+def advanced_lexical_richness(tokens: list[str],
+                              window: int = DEFAULT_PARAMS.mattr_window) -> dict[str, float]:
     """MATTR ve Herdan-C.
 
     - ``mattr`` — 1'er kayan ``window``'luk pencerelerin TTR ortalaması
@@ -359,8 +378,8 @@ def _mtld_tek_yon(tokens: list[str], esik: float) -> float:
     return len(tokens) / faktor if faktor > 0 else math.nan
 
 
-def mtld(tokens: list[str], threshold: float = 0.72,
-         min_tokens: int = 100) -> dict[str, float]:
+def mtld(tokens: list[str], threshold: float = DEFAULT_PARAMS.mtld_threshold,
+         min_tokens: int = DEFAULT_PARAMS.mtld_min_tokens) -> dict[str, float]:
     """Measure of Textual Lexical Diversity (McCarthy & Jarvis 2010).
 
     TTR ``threshold``'a düşene kadar geçen ortalama kelime sayısı; ileri ve
@@ -546,9 +565,12 @@ def _vocd_uydur(boylar: list[int], ttrler: list[float]) -> float:
     return math.exp((a + b) / 2)
 
 
-def vocd_d(tokens: list[str], sample_min: int = 35, sample_max: int = 50,
-           num_samples: int = 100, num_runs: int = 3, min_tokens: int = 50,
-           random_seed: int = 42) -> dict[str, float]:
+def vocd_d(tokens: list[str], sample_min: int = DEFAULT_PARAMS.vocd_sample_min,
+           sample_max: int = DEFAULT_PARAMS.vocd_sample_max,
+           num_samples: int = DEFAULT_PARAMS.vocd_num_samples,
+           num_runs: int = DEFAULT_PARAMS.vocd_num_runs,
+           min_tokens: int = DEFAULT_PARAMS.vocd_min_tokens,
+           random_seed: int = DEFAULT_PARAMS.vocd_random_seed) -> dict[str, float]:
     """voc-D (McKee, Malvern & Richards 2000; tarif McCarthy & Jarvis 2010, s. 383).
 
     35, 36, …, 50 tokenlik her boy için ``num_samples`` rastgele örneklem
@@ -580,7 +602,7 @@ def vocd_d(tokens: list[str], sample_min: int = 35, sample_max: int = 50,
     return {"vocd_d": round(sum(dler) / len(dler), 4)}
 
 
-def hdd(tokens: list[str], sample_size: int = 42) -> dict[str, float]:
+def hdd(tokens: list[str], sample_size: int = DEFAULT_PARAMS.hdd_sample_size) -> dict[str, float]:
     """HD-D: 42'lik örneklemin beklenen TTR'si, McCarthy & Jarvis (2007) s. 465–466'daki
     ATTR-42 (s. 472). HD-D adı ve 42 sayısı McCarthy & Jarvis (2010) s. 383'ten (dipnot 3).
 
@@ -613,7 +635,7 @@ def hdd(tokens: list[str], sample_size: int = 42) -> dict[str, float]:
     return {"hdd": round(toplam / sample_size, 5)}
 
 
-def msttr(tokens: list[str], segment_size: int = 100) -> dict[str, float]:
+def msttr(tokens: list[str], segment_size: int = DEFAULT_PARAMS.msttr_segment_size) -> dict[str, float]:
     """Mean Segmental TTR (Johnson 1944): tam segmentlerin TTR ortalaması.
 
     McCarthy & Jarvis (2010, s. 385): "segments of a set length (typically,
@@ -687,14 +709,18 @@ _NADIR_ESIK = 3.0
 
 def reference_frequency_sophistication(lemma_tokens: list[str],
                                        pos_data: list[tuple[str, str]],
-                                       lang: str = "tr") -> dict[str, float]:
+                                       lang: str = "tr",
+                                       verbs: list[bool] | None = None) -> dict[str, float]:
     """Sözcük seçkinliği — metnin kelimeleri genel dilde ne kadar yaygın.
 
     Kararlar (2026-09-16, Efe):
 
     - Yalnız **anlamlı kelimeler** (``LEXICAL_POS``) ve **lemma** ile sorgulanır
       — Lu (2012) gibi. Türkçede çekimli biçimler wordfreq listesinde yok;
-      yüzey biçimle "kitaplarımızdan" nadir görünürdü.
+      yüzey biçimle "kitaplarımızdan" nadir görünürdü. Türkçe lemma gövdedir
+      (``gazetecilerin`` → ``gazeteci``); ``verbs`` gövdesi fiil olan sözcükleri işaretler,
+      bunlar mastarla sorgulanır (``yönetmek``; çıplak ``yönet`` emir kipinin sıklığıdır,
+      2026-11-29, Efe).
     - ``wordfreq_mean`` — anlamlı kelime tokenlerinin ortalama wordfreq Zipf
       puanı (log₁₀ milyar kelimedeki geçiş; 3 = milyonda bir). Listede
       olmayan kelime **0 puan** alır (wordfreq'in kendi kuralı).
@@ -716,6 +742,9 @@ def reference_frequency_sophistication(lemma_tokens: list[str],
         uyar_eksik_bagimlilik("wordfreq", "wordfreq_* (2 features)")
         return olculemedi
     kelime_pos = _hizala(lemma_tokens, pos_data)
+    if verbs is not None:
+        lemma_tokens = [mastar(lem) if fiil else lem
+                        for lem, fiil in zip(lemma_tokens, verbs, strict=True)]
     anlamli = [lem for lem, p in zip(lemma_tokens, kelime_pos, strict=False) if p in LEXICAL_POS]
     if not anlamli:
         return olculemedi

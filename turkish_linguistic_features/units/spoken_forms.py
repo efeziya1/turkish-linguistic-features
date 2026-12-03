@@ -10,8 +10,9 @@ aktarıyor). Burada sayılar kuralla, kısaltmalar sabit bir listeyle açılır
 (2026-09-16, Efe); hece sayımı açılan metin üzerinden yapılır.
 
 Sıra sayısı (``3.``), saat/skor (``10:30``) ve sayıdan sonraki tek harfli
-birim (``100m``) 2026-10-01'den beri okunur (Efe). Okunuşu metinden
-belirlenemeyenler (tek başına ``m``, ``/``, ``#``) okunmaz; hece sayımından
+birim (``100m``) 2026-10-01'den beri okunur (Efe); sayıdan sonra ayrı yazılmış birim
+(``10 m``) ve tek başına harf (``b``) 2026-11-29'dan beri (Efe). Okunuşu metinden
+belirlenemeyenler (tek başına ``/``, ``#``) okunmaz; hece sayımından
 atlanırlar — sınırlılıklar §9 (``docs/tr/aciklama/sinirliliklar.md``).
 Gerçek kelimeyle aynı yazılan kısaltmalar (tel, sok, av, no) yazıldığı gibi
 okunur, bu yüzden listede yok.
@@ -21,7 +22,7 @@ from __future__ import annotations
 
 import re
 
-from ..alfabe import _kucuk_harf
+from ..alphabet import _kucuk_harf
 
 _BIRLER = ("", "bir", "iki", "üç", "dört", "beş", "altı", "yedi", "sekiz", "dokuz")
 _ONLAR = ("", "on", "yirmi", "otuz", "kırk", "elli", "altmış", "yetmiş", "seksen", "doksan")
@@ -142,9 +143,36 @@ def kisaltma_oku(token: str) -> str | None:
     return KISALTMALAR.get(_kucuk_harf(yalin, "tr"))
 
 
+# Roman numerals of two or more letters (II, XVI) are numbers; with a dot, ordinals (II. =
+# ikinci). One letter (I, V, X) is left alone: as a letter or a number it has one syllable,
+# and I. or V. is often an initial (Mustafa V. Koç) (2026-11-29, Efe). Turkish only.
+_ROMA_RAKAMI = re.compile(r"X{0,3}(?:IX|IV|V?I{0,3})")
+_ROMA_DEGER = {"I": 1, "V": 5, "X": 10}
+
+
+def roma_sayi(token: str) -> int | None:
+    """``XVI`` → 16; tek harfliyse ya da Roma rakamı değilse ``None``."""
+    if len(token) < 2 or not _ROMA_RAKAMI.fullmatch(token):
+        return None
+    toplam = 0
+    for i, harf in enumerate(token):
+        deger = _ROMA_DEGER[harf]
+        toplam += -deger if i + 1 < len(token) and _ROMA_DEGER[token[i + 1]] > deger else deger
+    return toplam
+
+
+def _roma_oku(token: str) -> str | None:
+    """``XVI`` → "on altı", ``II.`` → "ikinci"."""
+    nokta = token.endswith(".")
+    sayi = roma_sayi(token[:-1] if nokta else token)
+    if sayi is None:
+        return None
+    return read_ordinal(f"{sayi}.") if nokta else sayi_oku(str(sayi))
+
+
 def okunus(token: str) -> str | None:
-    """Kısaltma, sayı, saat/skor ya da sıra sayısıysa Türkçe okunuşu, değilse ``None``."""
-    for oku in (kisaltma_oku, sayi_oku, read_time, read_ordinal):
+    """Kısaltma, sayı, saat/skor, sıra sayısı ya da Roma rakamıysa Türkçe okunuşu, değilse ``None``."""
+    for oku in (kisaltma_oku, sayi_oku, read_time, read_ordinal, _roma_oku):
         acilim = oku(token)
         if acilim is not None:
             return acilim
@@ -165,6 +193,53 @@ _DOT_TIME = re.compile(r"(\d{1,2})\.(\d{2})")
 # Single-letter units are ambiguous on their own ("m": metre or minute) but
 # not right after a number ("100m"). Lowercase only: "3G" is read as letters.
 UNITS_AFTER_NUMBER: dict[str, str] = {"m": "metre", "g": "gram", "l": "litre"}
+
+# English units (2026-11-29, Efe). Multi-letter unit abbreviations are read anywhere (5 kg, kg);
+# the plural adds no syllable, so 1 kg and 5 kg count the same.
+EN_UNITS: dict[str, str] = {
+    "kg": "kilograms", "mg": "milligrams", "km": "kilometers", "cm": "centimeters",
+    "mm": "millimeters", "ml": "milliliters", "mph": "miles per hour",
+}
+# Single letters and bn only right after a number (100m, 10p, 5bn). Not s: 30s is "thirties".
+EN_UNITS_AFTER_NUMBER: dict[str, str] = {
+    **EN_UNITS, "m": "meters", "g": "grams", "l": "liters", "h": "hours", "p": "pence",
+    "bn": "billion",
+}
+# After a currency sign m, bn and k are amounts: £500m = five hundred million pounds.
+EN_AMOUNTS: dict[str, str] = {"m": "million", "bn": "billion", "k": "thousand"}
+
+# Compound units (2026-11-29, Efe): a unit with an exponent or two units with a slash, read in
+# both languages (m/s = metre bölü saniye, meters per second; m2 = metrekare, square meters).
+# Case-sensitive: N is newton, h and s are hour and second.
+COMPOUND_UNITS: dict[str, dict[str, str]] = {
+    "tr": {"m": "metre", "cm": "santimetre", "mm": "milimetre", "km": "kilometre",
+           "s": "saniye", "sa": "saat", "h": "saat", "dk": "dakika", "g": "gram",
+           "kg": "kilogram", "N": "newton", "J": "jul", "W": "vat", "Pa": "paskal",
+           "L": "litre", "mL": "mililitre"},
+    "en": {"m": "meters", "cm": "centimeters", "mm": "millimeters", "km": "kilometers",
+           "s": "seconds", "h": "hours", "min": "minutes", "g": "grams", "kg": "kilograms",
+           "N": "newtons", "J": "joules", "W": "watts", "Pa": "pascals", "L": "liters",
+           "mL": "milliliters"},
+}
+# "per", "squared", "cubed" in each language. Squared and cubed in Turkish follow the unit
+# (metrekare), in English they come first (square meters); the syllables are the same.
+COMPOUND_WORDS: dict[str, dict[str, str]] = {
+    "tr": {"/": "bölü", "2": "kare", "3": "küp"},
+    "en": {"/": "per", "2": "squared", "3": "cubed"},
+}
+# Only lengths take an exponent on their own (m2, cm3): h2 and s2 are usually variables.
+AREA_UNITS = frozenset({"m", "cm", "mm", "km"})
+
+# A unit written apart, right after a number (10 m, 2 s); on its own a single letter is a letter
+# name (b, x) (2026-11-29, Efe). Single capitals (N, V, A, J, K) are left out: after a number they
+# are as often licence plates (06 J 0749), team names or a sentence-initial "A" (3.1 A die), and a
+# capital on its own is read by its name.
+UNITS_AFTER_NUMBER_SPACED: dict[str, dict[str, str]] = {
+    "tr": {"m": "metre", "s": "saniye", "g": "gram", "l": "litre", "h": "saat",
+           "Pa": "paskal", "Hz": "hertz"},
+    "en": {"m": "meters", "s": "seconds", "g": "grams", "l": "liters", "h": "hours",
+           "Pa": "pascals", "Hz": "hertz"},
+}
 
 _FRONT_VOWELS = frozenset("eiöü")
 _ROUNDED_VOWELS = frozenset("ouöü")
@@ -228,6 +303,10 @@ _EN_ONLAR = ("", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "
 _EN_RAKAMLAR = ("zero",) + _EN_BIRLER[1:10]
 _EN_BUYUKLER = ((10**12, "trillion"), (10**9, "billion"), (10**6, "million"), (10**3, "thousand"))
 _EN_SAYI = re.compile(r"(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d+))?")
+# Geçerli binlik biçim: 0 ile başlamayan 1-3 hane, ardından 3 haneli gruplar (1,500 · 32,008).
+_EN_BINLIK = re.compile(r"[1-9]\d{0,2}(?:,\d{3})+")
+# Rakamlar arasında tek virgül (3,14 · 0,500 · 1,500); binlik değilse ondalık okunur.
+_EN_VIRGULLU_ONDALIK = re.compile(r"(\d+),(\d+)")
 
 
 def _en_iki_basamak(n: int) -> list[str]:
@@ -271,11 +350,23 @@ def sayi_oku_en(token: str) -> str | None:
 
     Virgül binlik ayırıcı (``32,008``), nokta ondalık (``3.14`` → "three point
     one four"); başı sıfırsa rakam rakam. 10**15 ve üstü → ``None``.
+
+    Rakamlar arasında tek virgül taşıyan ama binlik biçime uymayan sayı (binlik grup 3 haneli
+    olur ve ``0`` ile başlamaz) virgüllü yazılmış ondalıktır, noktalı gibi okunur: ``3,14`` →
+    "three point one four", ``0,500`` → "zero point five zero zero". Binlik biçime uyan sayı
+    binliktir: ``1,500`` → "one thousand five hundred" (Avrupa usulü 1,5 de olabilir; İngilizce
+    kural kazanır). Birden çok virgüllü ve binlik biçime uymayan sayı (``1,2,3``,
+    ``0,500,000``) belirsizdir → ``None`` (2026-11-27, Efe).
     """
+    virgullu = _EN_VIRGULLU_ONDALIK.fullmatch(token)
+    if virgullu is not None and _EN_BINLIK.fullmatch(token) is None:
+        return sayi_oku_en(f"{virgullu.group(1)}.{virgullu.group(2)}")
     m = _EN_SAYI.fullmatch(token)
     if m is None:
         return None
     tam, ondalik = m.group(1), m.group(2)
+    if "," in tam and tam[0] == "0":     # 0,500,000 ya da 0,500.5: binlik değil, belirsiz
+        return None
     if len(tam) > 1 and tam[0] == "0":
         kelimeler = [_EN_RAKAMLAR[int(c)] for c in tam]
     else:

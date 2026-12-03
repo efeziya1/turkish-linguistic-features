@@ -62,7 +62,7 @@ That is: the method is Covington & McFall's, **but the default window size
 is not theirs.** Being able to read that distinction off the citation is
 deliberate.
 
-A citation gives not only the source but **where** in it the formula is: 182 of the 206
+A citation gives not only the source but **where** in it the formula is: 188 of the 212
 Turkish citations give a page, table, equation or section number (`p.97`, `eq. (5)`). So
 you can find the formula in its source and compare it with the tool's implementation.
 
@@ -95,7 +95,7 @@ measure**; it is a plain definition: `punct_dash_ratio` ("dashes / all punctuati
 have a citation, pointing at the scheme (`case_loc_ratio` → UD;
 `akana_case_loc_ratio` → Akana).
 
-**11 of the 217** Turkish keys have no citation.
+**11 of the 223** Turkish keys have no citation.
 
 ## Building a bibliography for your methods section
 

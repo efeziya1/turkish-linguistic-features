@@ -16,8 +16,8 @@ oz = tlf.analyze(metin, lang="tr")
 tr = tlf.analyze(tr_metin, lang="tr")
 en = tlf.analyze(en_metin, lang="en")
 
-len(tr)   # 217
-len(en)   # 187
+len(tr)   # 223
+len(en)   # 193
 ```
 
 Türkçedeki 30 fazla öznitelik şunlardan gelir:
@@ -44,7 +44,7 @@ katsayıları Türkçe metinlerden yeniden hesaplamıştır. Bu yüzden Türkçe
 
 ## Yalnız bazı grupları isteyin
 
-217 özniteliğin hepsi gerekmiyorsa grup seçilebilir; çıktı yalnız o grupların
+223 özniteliğin hepsi gerekmiyorsa grup seçilebilir; çıktı yalnız o grupların
 anahtarlarını taşır:
 
 ```python
@@ -61,17 +61,17 @@ Gruplar ve Türkçede kaç öznitelik içerdikleri:
 
 | Grup | Ad | İçerik | Öznitelik |
 |---|---|---|---|
-| `lexical` | Sözcüksel zenginlik ve sıklık | sözcüksel çeşitlilik (İng. *lexical diversity*), sözcük sıklığı ve sözcüksel yoğunluk | 35 |
+| `lexical` | Sözcüksel zenginlik ve sıklık | sözcüksel çeşitlilik (İng. *lexical diversity*), sözcük sıklığı ve sözcüksel yoğunluk | 37 |
 | `chars` | Karakter sıklıkları | her harfin oranı | 32 |
 | `morphological_akana` | Biçimbilimsel öznitelikler (Akana) | biçimbirim çözümlemesine dayalı oranlar | 23 |
 | `punctuation` | Noktalama ve yazım | noktalama, büyük harf, rakam | 20 |
 | `morphological` | Biçimbilimsel öznitelikler (spaCy) | durum, zaman, kişi, görünüş, çatı | 19 |
-| `frequency_structure` | Sıklık yapısı | h-noktasına ve Zipf yasasına dayalı sıklık yapısı ölçüleri | 17 |
+| `frequency_structure` | Sıklık yapısı | h-noktasına, Zipf yasasına ve kısalık yasasına dayalı sıklık yapısı ölçüleri | 19 |
 | `pos` | Sözcük türleri | sözcük türlerinin (İng. *parts of speech*) oranları ve çeşitliliği | 17 |
 | `syntactic` | Sözdizimsel öznitelikler | bağımlılık uzaklığı, hiyerarşik uzaklık, tümce sonundaki sözcüğün türü | 16 |
 | `phonological` | Sesbilimsel öznitelikler | ünlü dağılımı, ünlü uyumu, seslem sayısı | 14 |
 | `readability` | Okunabilirlik | okunabilirlik formülleri ve bileşenleri | 13 |
-| `sentence` | Tümce öznitelikleri | tümce sayısı, uzunluğu ve soru tümcesi oranı | 8 |
+| `sentence` | Tümce öznitelikleri | tümce sayısı, uzunluğu ve soru tümcesi oranı | 10 |
 | `paragraph` | Paragraf yapısı | paragraf sayısı ve uzunluğu | 3 |
 
 `chars` yalnız harfleri sayar: İki dilde aynı 32 harfin her biri için bir anahtar (Türkçe ve
@@ -105,6 +105,7 @@ Dizideki her öge şu sırayla yorumlanır:
 |---|---|---|
 | Sözcük türü etiketi (İng. *POS tag*; `NOUN`, `VERB`, `ADJ`…; [liste](#sozcuk-turu-etiketleri)) | O etiketi taşıyan her sözcük | büyük harf (`NOUN`) |
 | Tamamı büyük harf, en az 2 harf (`EV`, `GİT`, `İZMİR`) | Sözlükbirimi (İng. *lemma*) o olan her sözcük | büyük harf (`EV`) |
+| Aynısı, sonunda `+` (`GAZETE+`) | Sözlükbirimi o olan ya da ondan türemiş her sözcük | büyük harf (`GAZETE+`) |
 | Geri kalan her şey (`ev`, `izmir`, `I`) | Küçük harfe indirilmiş yazılı biçim | küçük harf (`ev`) |
 
 **Yazılı biçim araması.** Küçük harfle yazılan öge sözcüğün yazılı biçimiyle eşleşir:
@@ -131,6 +132,9 @@ Ayrıntılar:
   sonra bir sıfat).
 - Sözlükbirimin kaynağı aracın geri kalanıyla aynıdır: Türkçede Akana'nın seçtiği çözümleme,
   İngilizcede spaCy.
+- Türemiş sözcükler için ögenin sonuna `+` konur: `GAZETE` "gazete" ve "gazeteler"i,
+  `GAZETE+` bunlara ek olarak "gazeteci" ve "gazetecilik"i de bulur. `GAZETECİ+` "gazete"yi
+  bulmaz. İngilizcede türev ayrımı yapılmaz, `+` sonucu değiştirmez.
 - Eylemler mastar eki olmadan yazılır: `GİT`, `GO` (`["GO", "home"]` → "went home",
   "goes home").
 - Büyük harfli öge Türkçenin kuralıyla küçültülür: `İZMİR` → izmir, `IRMAK` → ırmak.

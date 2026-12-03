@@ -3,6 +3,7 @@ import math
 import pytest
 
 from turkish_linguistic_features.features.punctuation import (
+    _isaretler,
     all_caps_word_ratio,
     char_freq_vector,
     consecutive_punct_ratio,
@@ -51,9 +52,11 @@ def test_turkce_metinde_w_ingilizce_metinde_s_sayilir():
     assert char_freq_vector("şa", lang="en")["char_ş_ratio"] == 0.5
 
 
-def test_32_harf_disindaki_harf_paydaya_girmez():
-    """é 32 harfin dışında: "éa" → yalnız a sayılır → 1.0."""
-    assert char_freq_vector("éa", lang="tr")["char_a_ratio"] == 1.0
+def test_aksanli_harf_duz_karsiligiyla_sayilir():
+    """``â`` → a, ``é`` → e (2026-11-29, Efe); düz karşılığı 32 harfte olmayan ``ø`` sayılmaz."""
+    assert char_freq_vector("kâr", lang="tr")["char_a_ratio"] == round(1 / 3, 6)
+    assert char_freq_vector("éa", lang="tr")["char_e_ratio"] == 0.5
+    assert char_freq_vector("øa", lang="en")["char_a_ratio"] == 1.0
 
 
 # ── noktalama oranları (işaretler içindeki pay, 2026-10-08) ───────────
@@ -96,6 +99,13 @@ def test_tirnak_genis_kume_kesme_isareti_haric():
     """“ ” « » ve kelime sınırındaki ' ' tırnak: 6, artı , ve . → 6/8. Ankara’ya'daki ’ kesme işareti."""
     metin = "“Ankara’ya” dedi, «evet» 'hayır'."
     assert punctuation_ratios(metin)["punct_quote_ratio"] == 0.75
+
+
+def test_rakamdan_sonra_kesme_isareti():
+    """Rakamdan sonra harften önce gelen ' ya da ’ kesme işaretidir (2026-11-28, Efe)."""
+    for metin in ["1990'da", "5'i", "%50'si", "F1'de", "1990’larda", "the 1990's"]:
+        assert "quote" not in [tur for _, _, tur in _isaretler(metin)], metin
+    assert [tur for _, _, tur in _isaretler("Dersim'38")] == ["quote"]   # sağda rakam: tırnak
 
 
 def test_soru_unlem_iki_nokta_noktali_virgul():

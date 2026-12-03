@@ -1,16 +1,16 @@
 import pytest
 
-from turkish_linguistic_features.birimler.okunus import (
+from turkish_linguistic_features.features.phonetic import (
+    birim_hecesi,
+    hece_say,
+    syllable_count_stats,
+)
+from turkish_linguistic_features.units.spoken_forms import (
     SEMBOLLER,
     read_ordinal,
     read_time,
     sayi_oku,
     sayi_oku_en,
-)
-from turkish_linguistic_features.features.phonetic import (
-    birim_hecesi,
-    hece_say,
-    syllable_count_stats,
 )
 
 # ── Türkçe sayı ───────────────────────────────────────────────────────
@@ -53,6 +53,35 @@ def test_ingilizce_tam_sayi_abd_okunusu():
 def test_ingilizce_ondalik_ve_bastaki_sifir():
     assert sayi_oku_en("3.14") == "three point one four"
     assert sayi_oku_en("007") == "zero zero seven"
+
+
+def test_ingilizce_virgullu_ondalik():
+    # Binlik biçime uymayan tek virgüllü sayı virgüllü yazılmış ondalıktır, noktalı gibi okunur.
+    # 0,500 eskiden int(",") ValueError veriyor, analyze() çöküyordu.
+    for virgullu, noktali in (("0,500", "0.500"), ("3,14", "3.14"), ("0,5", "0.5"),
+                              ("12,75", "12.75"), ("1,0000", "1.0000")):
+        assert sayi_oku_en(virgullu) == sayi_oku_en(noktali), virgullu
+    assert sayi_oku_en("0,500") == "zero point five zero zero"
+    assert sayi_oku_en("3,14") == "three point one four"
+
+
+def test_ingilizce_binlik_virgul_degismez():
+    # Binlik biçime uyan sayı binlik kalır; 1,500 Avrupa usulü 1,5 de olabilir, İngilizce kazanır.
+    assert sayi_oku_en("1,500") == "one thousand five hundred"
+    assert sayi_oku_en("1,000") == "one thousand"
+    assert sayi_oku_en("2,500,000") == "two million five hundred thousand"
+    assert sayi_oku_en("12,345.5") == "twelve thousand three hundred forty five point five"
+
+
+def test_ingilizce_belirsiz_virgullu_okunmaz():
+    for token in ("0,500,000", "0,500.5", "1,2,3", "3,14,15"):
+        assert sayi_oku_en(token) is None, token
+
+
+def test_ingilizce_virgullu_ondalik_hece_sayimi():
+    from turkish_linguistic_features.features.phonetic import hece_say
+
+    assert hece_say("0,500", "en") == hece_say("0.500", "en")
 
 
 def test_ingilizce_okunamayanlar():
@@ -149,7 +178,7 @@ def test_symbol_reading_joins_the_number():
 
 
 def test_symbol_alone_is_not_a_word():
-    from turkish_linguistic_features.birimler.sozcuk import kelime_birimleri
+    from turkish_linguistic_features.units.words import kelime_birimleri
 
     kelimeler, semboller = kelime_birimleri("5 + 3 % oran", "tr")
     assert kelimeler == ["5", "3", "oran"] and semboller == ["+", "%"]

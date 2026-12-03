@@ -11,9 +11,15 @@ import warnings
 from typing import TYPE_CHECKING, Any
 
 from ._warnings import MissingDependencyWarning, ParagraphStructureWarning
-from .alfabe import _ALFABE
-from .features.extractor import _extract_features, _metin_birimleri, _ngram_cumleleri
+from .alphabet import _ALFABE
+from .features.extractor import (
+    _extract_features,
+    _gruplari_denetle,
+    _metin_birimleri,
+    _ngram_cumleleri,
+)
 from .features.phonetic import _cmudict_denetle
+from .features.syntactic import _obekleri_denetle
 
 if TYPE_CHECKING:
     from .params import FeatureParams
@@ -52,11 +58,16 @@ def _get_preprocessor(lang: str, model: str | None) -> Preprocessor:
 _HECE_GRUPLARI = frozenset({"phonological", "readability"})
 
 
-def _dil_verisini_denetle(lang: str, groups: list[str] | None) -> None:
-    """İngilizce hece verisi eksikse spaCy yüklenmeden hata ver (hızlı başarısız).
+def _girdileri_denetle(lang: str, groups: list[str] | None) -> None:
+    """Dil, grup adları ve İngilizce hece verisi; model yüklenmeden, metin ya da korpus
+    okunmadan denetlenir (2026-11-29, Efe).
 
-    Türkçe hece sayımı dış veri kullanmaz; ``lang="tr"`` hiç etkilenmez.
+    Desteklenmeyen dil ya da bilinmeyen grup ``ValueError``; İngilizce hece verisi eksikse
+    ``ModelNotFoundError``. Türkçe hece sayımı dış veri kullanmaz.
     """
+    if lang not in _ALFABE:
+        raise ValueError(f"Unsupported language: {lang!r}. Expected one of: {sorted(_ALFABE)}")
+    _gruplari_denetle(groups)
     if lang == "en" and (groups is None or _HECE_GRUPLARI & set(groups)):
         _cmudict_denetle()
 
@@ -88,7 +99,8 @@ def analyze(text: str, lang: str = "tr", model: str | None = None,
         Metrik sabitleri. ``None`` ise ``DEFAULT_PARAMS``.
     custom_ngrams
         Kendi sözcük, lemma (``EV``) ya da etiket öbekleriniz → ``ngram_{...}_count``
-        sütunları. Taban şemayı **genişletir**; taban bir tavan değildir.
+        sütunları. Taban şemayı **genişletir**; taban bir tavan değildir. ``groups``
+        verilmiş ve ``custom_ngrams`` içinde yazılmamış olsa da sayılır.
     show_progress
         Uzun metin parçalanırken ilerleme yazdırılsın mı. Varsayılan
         ``False`` — kütüphane kendiliğinden ekrana yazmaz.
@@ -100,13 +112,15 @@ def analyze(text: str, lang: str = "tr", model: str | None = None,
     Returns
     -------
     dict[str, float]
-        Öznitelik anahtarı → değer. Taban şema Türkçede 217, İngilizcede 187
+        Öznitelik anahtarı → değer. Taban şema Türkçede 223, İngilizcede 193
         anahtar; ``custom_ngrams`` verilirse üstüne sütun eklenir.
 
     Raises
     ------
     ValueError
-        Desteklenmeyen dil ya da bilinmeyen öznitelik grubu.
+        Desteklenmeyen dil, bilinmeyen öznitelik grubu ya da boş öbek.
+    TypeError
+        ``custom_ngrams`` sözcük listelerinin listesi değilse (``["diye"]`` değil ``[["diye"]]``).
     ModelNotFoundError
         spaCy modeli kurulu değilse; mesaj kurulum komutunu içerir.
 
@@ -116,9 +130,9 @@ def analyze(text: str, lang: str = "tr", model: str | None = None,
     >>> feats["sent_len_mean"]
     3.0
     """
-    if lang not in _ALFABE:
-        raise ValueError(f"Unsupported language: {lang!r}. Expected one of: {sorted(_ALFABE)}")
-    _dil_verisini_denetle(lang, groups)
+    _girdileri_denetle(lang, groups)
+    if custom_ngrams is not None:
+        _obekleri_denetle(custom_ngrams)
 
     islenmis = _get_preprocessor(lang, model).process(text, show_progress=show_progress)
     with warnings.catch_warnings():
@@ -136,7 +150,8 @@ def ngram_matches(text: str, phrase: list[str], lang: str = "tr",
     Eşleştirme ``analyze(..., custom_ngrams=[phrase])`` ile aynıdır: sözcükler küçük harfe
     indirilir, BÜYÜK harfle yazılmış bir UD etiketi (``NOUN``, ``VERB`` …) o etiketi taşıyan
     herhangi bir sözcükle, tamamı BÜYÜK harfle yazılmış öteki bir öge (``EV``) lemması ``ev``
-    olan herhangi bir sözcükle (``eve``, ``evdeki``) eşleşir ve eşleşme tümce sınırını aşmaz.
+    olan herhangi bir sözcükle (``eve``, ``evdeki``) eşleşir; sonuna ``+`` konursa (``EV+``)
+    ``ev``'den türemiş sözcüklerle de (``evli``). Eşleşme tümce sınırını aşmaz.
     Değerlerin toplamı o öbeğin ``ngram_{...}_count`` değeridir.
 
     Returns
@@ -149,6 +164,8 @@ def ngram_matches(text: str, phrase: list[str], lang: str = "tr",
     ------
     ValueError
         Desteklenmeyen dil ya da boş öbek.
+    TypeError
+        ``phrase`` sözcük listesi değilse (``"diye"`` değil ``["diye"]``).
 
     Examples
     --------
@@ -157,12 +174,11 @@ def ngram_matches(text: str, phrase: list[str], lang: str = "tr",
     >>> ngram_matches("Eve gittim. Evden çıktık.", ["EV", "VERB"])  # doctest: +SKIP
     {'eve gittim': 1, 'evden çıktık': 1}
     """
-    from .features.syntactic import word_ngram_matches
+    from .features.syntactic import _obek_denetle, word_ngram_matches
 
     if lang not in _ALFABE:
         raise ValueError(f"Unsupported language: {lang!r}. Expected one of: {sorted(_ALFABE)}")
-    if not phrase:
-        raise ValueError("phrase is empty")
+    _obek_denetle(phrase)
     islenmis = _get_preprocessor(lang, model).process(text)
     return word_ngram_matches(_ngram_cumleleri(**islenmis.to_dict()), phrase, lang)
 

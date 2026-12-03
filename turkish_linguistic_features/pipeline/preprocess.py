@@ -36,6 +36,9 @@ class ProcessedText:
     morph_tags:          tuple[tuple[str, str], ...] = ()
     lang:                str = "tr"
     dep_data:            tuple[tuple[DepToken, ...], ...] | None = None
+    # Türkçe: kalıplaşmış tek parça çözümlenen türcenin çekimli okumalarının kökleri
+    # (``içinde`` → ``("iç",)``), ``surface_tokens`` ile hizalı; öteki türcelerde boş demet.
+    inflected_roots:     tuple[tuple[str, ...], ...] = ()
 
     def to_dict(self) -> dict:
         """``_extract_features(**processed.to_dict())`` için kwargs döndürür.
@@ -53,4 +56,5 @@ class ProcessedText:
             "morph_tags":          [tuple(m) for m in self.morph_tags],
             "lang":                self.lang,
             "dep_data":            self.dep_data,
+            "inflected_roots":     [tuple(k) for k in self.inflected_roots],
         }

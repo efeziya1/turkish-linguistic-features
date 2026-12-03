@@ -45,6 +45,7 @@ ayrı ölçülmüştür — [aşağıda](#tumce-esikleri-dile-gore-uygulanr).
 | `vocd_min_tokens` | 50 | `vocd_d` |
 | `vocd_random_seed` | 42 | `vocd_d` |
 | `heaps_points` | 20 | `heaps_beta` |
+| `brevity_window` | 500 | `brevity_b`, `brevity_b_window` |
 | `brunet_w_a` | 0.172 | `brunet_w` |
 | `brunet_w_b` | 20 | `brunet_w` |
 | `verb_suffix_window` | 10 | `akana_verb_suffix_diversity` |
@@ -58,6 +59,9 @@ ayrı ölçülmüştür — [aşağıda](#tumce-esikleri-dile-gore-uygulanr).
 `akana_verb_suffix_diversity`, metnin eylemlerinden rastgele 10'ar eylem seçip her seçimde
 kaç farklı ek görüldüğünü sayar ve bunun ortalamasını verir; üç `verb_suffix_*` alanı bu
 seçimin boyunu, sayısını ve rastgeleliğin tohumunu belirler.
+
+Pencere ve örneklem boyları ile `max_parse_depth` pozitif olmalı, kısa tümce eşiği de uzun
+eşikten büyük olmamalı; olmazsa `analyze` `ValueError` verir.
 
 ## Tümce eşikleri dile göre uygulanır
 
@@ -73,7 +77,7 @@ eşiği İngilizce köşe yazılarında tümcelerin %54'ünü "uzun" sayar; kend
 
 Değerler gazete köşe yazılarında, varsayılan tümce kuralı ve varsayılan
 sözcükle ölçülen tümce uzunluğu dağılımının 15. ve 85. yüzdeliğinden (İng. *percentile*)
-türetildi (TR: 198.225 tümce; EN: 52.745 tümce). Yöntem: [Eşik kalibrasyonu](../../esik-kalibrasyonu.md).
+türetildi (TR: 198.395 tümce; EN: 52.743 tümce). Yöntem: [Eşik kalibrasyonu](../../esik-kalibrasyonu.md).
 
 ## Hangi öznitelik hangi parametreden etkilenir
 

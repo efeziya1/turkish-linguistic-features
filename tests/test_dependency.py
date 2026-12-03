@@ -63,6 +63,12 @@ def test_derinlik_sinirli():
     assert sonuc["parse_depth_mean"] <= 3
 
 
+def test_derinlik_siniri_en_az_bir():
+    """``max_parse_depth=0`` sessizce 0 değil hata (2026-11-29, Efe)."""
+    with pytest.raises(ValueError, match="max_parse_depth"):
+        dependency_features(((0, "VERB", "root", 0),), FeatureParams(max_parse_depth=0))
+
+
 def test_dongu_sonsuza_girmez():
     """İki token birbirini baş gösteriyor — takılmadan dönmeli."""
     bozuk = ((0, "NOUN", "dep", 1), (1, "NOUN", "dep", 0))

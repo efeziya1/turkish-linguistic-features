@@ -15,8 +15,8 @@ and the default word:
 
 | Language | Columnists | Sentences |
 |---|---:|---:|
-| Turkish | 137 | 198,225 |
-| English | 30 | 52,745 |
+| Turkish | 137 | 198,395 |
+| English | 30 | 52,743 |
 
 A column is a **single genre**. Sentence length also varies with genre, so the thresholds
 may come out differently for novels, technical writing, transcripts, poetry or children's
@@ -87,7 +87,7 @@ names that are ordinary words too: in *Kitabı Sevgi bana verdi* 'Sevgi gave me 
 
 ### Most features have no published example
 
-Of the **136 candidate features, 22 were compared with a published example and all matched** (✅). For **114**, no
+Of the **142 candidate features, 22 were compared with a published example and all matched** (✅). For **120**, no
 published example was found in the sources (🔍 open): most sources publish a formula but
 no example of applying it to a text.
 Details: [The verification system](verification.md).
@@ -133,7 +133,10 @@ counted **as they are read aloud**: `1918` → bin dokuz yüz on sekiz
 `10:30` → on otuz, `3kg` → üç kilogram, `TBMM` → te-be-me-me.
 
 In Turkish, a dot after a number marks an ordinal when a word or a comma
-follows it (`3. kat`); otherwise it ends the sentence (`Sonuç 3.` → üç).
+follows it (`3. kat`); otherwise it ends the sentence (`Sonuç 3.` → üç). A four-digit
+number (`Yıl 1953. Bunun`) or a number after `yüzde`, `bin`, `milyon` or `milyar`
+(`yüzde 26. Genç`) ends the sentence even before a capitalised word. Otherwise a sentence
+end like `Toplam 3. Sonra` is read as an ordinal (üçüncü) and the sentence is not split.
 
 A dot inside a number: with an hour of 0–24 before the dot and two digits of 00–59 after it,
 the number is read as a time (`8.15` → sekiz on beş, `12.30` → on iki otuz); otherwise it is
@@ -149,6 +152,9 @@ More examples:
 |---|---|---:|
 | `ve/veya`, `4+4+4` (joined by a symbol) | ve veya · dört artı dört artı dört | 3 · 7 |
 | `1/2` (fraction) | bir bölü iki | 5 |
+| `2013/2014` (year range) | iki bin on üç iki bin on dört | 10 |
+| `m/s`, `m2` (compound unit) | metre bölü saniye · metrekare | 7 · 4 |
+| `III’te`, `XVI.` (Roman numeral, Turkish; single `I`, `V`, `X` as letters) | üçte · on altıncı | 2 · 4 |
 | `12/05/2020`, `13.3.2008` (date) | on iki sıfır beş iki bin yirmi · on üç üç iki bin sekiz | 11 · 8 |
 | `4x4` (`x` between numbers) | dört çarpı dört | 4 |
 | `F1`, `A2'den` (letters + number) | fe bir · a iki den | 2 · 4 |
@@ -156,9 +162,10 @@ More examples:
 | `Dersim'38` (shortened year) | dersim otuz sekiz | 6 |
 | `tv` (vowelless abbreviation) | te ve | 2 |
 
-Forms whose reading cannot be told from the text are not guessed; they are **left out** of
-the syllable count: a single lowercase consonant on its own, e-mail and web addresses. In the
-newspaper columns, 0.03% of words are left out this way.
+A letter on its own is read by its name (`b` → be; Turkish `ğ` → yumuşak ge, `w` → dabılyu); a lowercase unit written apart after a
+number is read (`10 m` → on metre, `2 s` → iki saniye). Forms whose reading cannot be told from
+the text are not guessed; they are **left out** of the syllable count, such as e-mail and web
+addresses. In the newspaper columns, 0.04% of words are left out this way.
 
 ### Phonological measures are computed from letters
 
@@ -173,6 +180,15 @@ versions.
 1998, p.333), so every text is measured with the same number of points. The value is
 computed for every text of 20 words or more; a shorter text gives `nan`. The law fits large collections well and is not reliable
 on short texts (Manning et al. 2008, p.81).
+
+### The brevity slope depends on text length
+
+`brevity_b` is smaller in longer texts: in a Turkish collection of 159 novels the median is
+0.38 at 200 words and 0.21 at 5,000 words. Do not compare texts of different length with
+`brevity_b`; use `brevity_b_window`, the mean over sliding windows of 500 words. Both give
+`nan` for texts shorter than 500 words. Its value depends on the window size (about 0.33
+with 500 and 0.29 with 1,000 in the same collection), so compare only values computed with
+the same `brevity_window`.
 
 ### Measures that need human judgement are computed approximately
 

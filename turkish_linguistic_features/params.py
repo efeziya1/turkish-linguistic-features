@@ -29,6 +29,9 @@ class FeatureParams:
     # Heaps β ölçüm noktası sayısı: metin boyunca eşit aralıklı (Tweedie & Baayen 1998 s.333;
     # 2026-10-27, Efe). En az uzunluk sınırı yok; bundan kısa metinde NaN.
     heaps_points: int = 20
+    # brevity_b_window pencere boyu (2026-12-02, Efe): roman derleminde 500'lük pencerede b metin
+    # uzunluğundan bağımsız (~0,33). Pencereden kısa metinde ikisi de (brevity_b da) NaN.
+    brevity_window: int = 500
     # Brunet's W sabitleri. Kademe A — Brunet (1978): a s. 49, b s. 65.
     # Bazı ikincil kaynaklar a için 0.165 veriyor; aslı 0,172 der.
     # b = 0, b'siz biçimi verir (s. 49); V ≤ b iken değer NaN (2026-11-04, Efe).
@@ -60,8 +63,8 @@ DEFAULT_PARAMS = FeatureParams()
 
 # Türkçe cümleler İngilizce'den kısa — aynı eşik iki dile uymuyor. Değerler
 # gazete köşe yazılarında, varsayılan cümle kuralı ve varsayılan kelime birimiyle ölçülen cümle
-# uzunluğu dağılımının 15. ve 85. yüzdeliğinden türetildi (2026-10-06, 0.3.0 ile yeniden ölçüldü
-# 2026-11-04; TR: 137 yazar / 4.321 yazı / 198.225 cümle, EN: 30 yazar / 1.485 yazı / 52.745
+# uzunluğu dağılımının 15. ve 85. yüzdeliğinden türetildi (2026-10-06, 0.4.0 ile yeniden ölçüldü
+# 2026-11-30; TR: 137 yazar / 4.321 yazı / 198.395 cümle, EN: 30 yazar / 1.485 yazı / 52.743
 # cümle). Yöntem ve ham yüzdelik tablosu:
 # `docs/esik-kalibrasyonu.md`.
 SENT_THRESHOLDS_BY_LANG: dict[str, tuple[int, int]] = {
@@ -95,8 +98,16 @@ def resolve_sent_thresholds(params: FeatureParams, lang: str) -> tuple[int, int]
     -------
     tuple[int, int]
         Kısa ve uzun cümle eşiği, ikisi de ``int``.
+
+    Raises
+    ------
+    ValueError
+        Kısa eşik uzun eşikten büyükse (2026-11-29, Efe): bir tümce iki tarafa birden girerdi.
     """
     kisa_kalibre, uzun_kalibre = SENT_THRESHOLDS_BY_LANG.get(lang, _KALIBRESIZ_ESIKLER)
     kisa = kisa_kalibre if params.short_sent_threshold is None else params.short_sent_threshold
     uzun = uzun_kalibre if params.long_sent_threshold is None else params.long_sent_threshold
+    if kisa > uzun:
+        raise ValueError(f"short_sent_threshold ({kisa}) must not exceed "
+                         f"long_sent_threshold ({uzun}) for lang={lang!r}")
     return kisa, uzun

@@ -42,11 +42,9 @@ DEFINITION_INFO: dict[tuple[str, str], tuple[str, str]] = {
     ("type", "spacy_lemma"): ("spacy",
         "The lemma the spaCy model gives the word's first non-punctuation token, lowercased."),
     ("type", "akana_lemma"): ("akana",
-        "Dictionary entry of the analysis Akana's disambiguator picks, lowercased, verbs without -mak/-mek; "
-        "unanalysed words keep the part before the apostrophe."),
+        "Akana's dictionary entry plus derivational suffixes, inflection dropped (gazetecilerin → "
+        "gazeteci), lowercased, verbs without -mak/-mek; unanalysed words: part before the apostrophe."),
     # ── token ──
-    ("token", "spacy_token"): ("spacy",
-        "Every spaCy token except whitespace; punctuation and numbers count."),
     # ── syllable (per language) ──
     ("syllable", "vowel_count"): ("tlf",
         "Number of vowels (TDK rule); numbers and listed abbreviations counted as read aloud."),
@@ -58,11 +56,12 @@ DEFINITION_INFO: dict[tuple[str, str], tuple[str, str]] = {
     # ── letter ──
     ("letter", "unicode_letter"): ("tlf",
         "A character for which str.isalpha() is true."),
-    ("letter", "alphabet_letter"): ("tlf",
-        "A letter of the language's alphabet (Turkish 29, English 26) after lowercasing."),
+    ("letter", "latin_letter"): ("tlf",
+        "One of the 32 letters of the two alphabets after lowercasing; accented letters count "
+        "as their plain letter (â → a, é → e)."),
     ("letter", "shared_letter"): ("tlf",
         "One of 32 letters, the Turkish and English alphabets together, after lowercasing; "
-        "the same in both languages."),
+        "accented letters count as their plain letter (â → a)."),
     ("letter", "akana_surface_letter"): ("akana",
         "Characters of the surface strings in Akana's analysis (root and suffixes)."),
     # ── character ──
@@ -72,8 +71,8 @@ DEFINITION_INFO: dict[tuple[str, str], tuple[str, str]] = {
         "Every non-whitespace character of the raw text, punctuation included."),
     ("character", "raw_character"): ("tlf",
         "Every character of the raw text, whitespace included."),
-    ("character", "sentence_joined_character"): ("tlf",
-        "len() of the sentence's tokens joined by single spaces."),
+    ("character", "sentence_text_character"): ("tlf",
+        "Characters of the sentence as written; edge whitespace dropped, whitespace runs count as one."),
     # ── long_word ──
     ("long_word", "7_plus_letters"): ("tlf",
         "A word with seven or more letters (Björnsson 1968)."),
@@ -98,8 +97,8 @@ DEFINITION_INFO: dict[tuple[str, str], tuple[str, str]] = {
         "A suffix in Akana's analysis with a non-empty surface string."),
     # ── Kalyoncu (2025) ──
     ("stem", "akana_lemma_derivations"): ("tlf",
-        "Akana's lemma plus derivational suffixes; stops at voice, compound-verb, copula or "
-        "verbal suffixes; unanalysed words lowercased."),
+        "The word's Turkish lemma (Akana dictionary entry plus derivational suffixes); stops at "
+        "voice, compound-verb, copula or verbal suffixes; unanalysed words lowercased."),
     ("verbal", "akana_verbal_tag"): ("tlf",
         "A word whose Akana analysis has an infinitive, participle or converb tag; noun + -ken "
         "excluded."),

@@ -1,11 +1,13 @@
 # Changelog
 
-## [0.4.0] - 2026-11-25
+## [0.4.0] - 2026-11-29
 
 This release replaces the Turkish morphological analyser: Akana instead of Zeyrek. Keys that
 came from Zeyrek are renamed, and Turkish morphology, lemma and part-of-speech values change.
 Code that reads `zeyrek_*` keys or selects the `morphological_zeyrek` group must be updated.
-Keys: Turkish 217, English 187: both languages now count the same 32 letters (`char_*`).
+Keys: Turkish 223, English 193: both languages now count the same 32 letters (`char_*`).
+The Turkish lemma is now the stem (dictionary entry plus derivational suffixes), so
+lemma-based values change.
 
 ### Added
 
@@ -20,6 +22,14 @@ Keys: Turkish 217, English 187: both languages now count the same 32 letters (`c
   `word_count`, `len(units["sentences"])` equals `sent_count` and the syllables add up to
   `syllable_count`; lemmas, tags and syllables line up with the words (`nan` syllables where
   the reading cannot be taken from the text).
+- **New keys:** `heaps_k` and `heaps_r2` (intercept and fit of the Heaps line, Heaps 1978
+  p.207), `sent_len_std` and `sent_len_iqr` (spread of sentence lengths, Yule 1939). Keys:
+  Turkish 217 → 221, English 187 → 191.
+- **Law of abbreviation:** `brevity_b`, how much shorter the frequent word forms of a text are
+  (Zipf 1935 p.38; measured as in Popescu et al. 2009 pp.198–200: ln L = C − b·ln F, length in
+  syllables, mean length per frequency class). It falls as texts grow, so `brevity_b_window`
+  averages it over sliding windows of `brevity_window` words (500), like `mattr`; both give
+  `nan` for texts shorter than the window. Keys: Turkish 221 → 223, English 191 → 193.
 
 ### Changed
 
@@ -41,7 +51,7 @@ Keys: Turkish 217, English 187: both languages now count the same 32 letters (`c
 - In the `kalyoncu_*` keys, the -ken of a noun with the copula (`öğrenciyken`) counts as a verbal,
   and a written number is a number only if spaCy tags it `NUM` or the root of the chosen analysis
   is `Num`. -alı, -casına and -maksızın now count as verbals (Zeyrek did not produce these tags).
-- **Values change.** On the 57 TOMA texts, 67 of the 214 Turkish keys that 0.3.0 also has change: all 23 `akana_*` keys
+- **Values change.** With the analyser change alone, on the 57 TOMA texts, 67 of the 214 Turkish keys that 0.3.0 also has change: all 23 `akana_*` keys
   (mean plural ratio 0.055 → 0.081, accusative 0.070 → 0.038, -miş 0.071 → 0.129), 13
   part-of-speech keys (`pos_propn_ratio` 0.019 → 0.033), 21 lemma-based lexical and frequency
   measures, 2 `morphological` keys and the 8 `kalyoncu_*` keys. English values are unchanged.
@@ -63,12 +73,6 @@ Keys: Turkish 217, English 187: both languages now count the same 32 letters (`c
   joined by a dash or `_`; apostrophe look-alikes (`´`, `` ` ``, `‘`) count as apostrophes.
   Unsyllabified words in 2,500 Turkish columns: 0.38% → 0.03%. On the 57 TOMA
   texts four texts change slightly (Ateşman by at most 0.27).
-- **Words glued by punctuation are two words** (Turkish). When the space is left out after
-  sentence punctuation (`geldi.Sonra`, `gibi...Bu`, `3.köprü`), the unit is two words. Until now
-  it was one word in `word_count` and `text_units` but two in the sentence-length keys
-  (`Ali eve geldi.Sonra uyudu.`: `word_count` 4, `sent_len_mean` 5/2). Dotted initials
-  (`G.Saray`), addresses, numbers and a suffix after a quote or apostrophe (`“kampusu!”na`) are
-  not split. 265 units in 2,500 Turkish columns; no value changes on the 57 TOMA texts.
 - **One sentence definition.** A sentence with no letter in it (`Bu bir tümce. 1999! Bitti.`)
   now counts as a sentence everywhere. Until now `sent_count`, the sentence-length keys,
   `sents_per_para_mean` and the `kalyoncu_*` keys left it out, while the readability formulas
@@ -78,6 +82,31 @@ Keys: Turkish 217, English 187: both languages now count the same 32 letters (`c
   one (`Dr.`, `Cad.`, `Ltd.`) never does; `bkz.` never does (`bkz. Ek 2'de`). Until now `vb.`
   and the other abbreviations spaCy keeps with their dot never ended a sentence, and a capital
   after `bkz.` did. On the 57 TOMA texts one text changes (62 → 63 sentences).
+- **The Turkish lemma is the stem:** the dictionary entry plus derivational suffixes
+  (`gazetecilerin` → `gazeteci`; `önemli` stays `önemli`, it used to be `önem`). Lemma-based keys
+  change slightly (`wordfreq_*`, `*_variation`, `lemma_count`, frequency-structure keys,
+  `kalyoncu_ttr`). Verbs are still written without -mak/-mek; wordfreq looks them up with it.
+- **n-grams:** an uppercase item with a `+` also matches words derived from it (`GAZETE+` →
+  `gazeteci`, `gazetecilik`); `GAZETE` matches `gazete` and its inflected forms only. `custom_ngrams` are counted even when `groups` leaves them out.
+- **Accented letters** count as their plain letter (`â` → `a`, `é` → `e`) in the vowel,
+  vowel-harmony and `char_*` keys. `vowel_ratio` is computed over all 32 Latin letters.
+- `sent_len_char_mean` counts each sentence's characters as written. It used to put a space
+  between every token, so values drop by about 3.
+- `pandas` is a required dependency; CSV corpora are read with it.
+- **English syllables read more written forms:** possessive `'s` (`Galileo's` = 4), ordinals
+  (`80th`), number plurals (`1990s`), fractions (`1/2` = one over two), dates, year ranges
+  (`2008/09`), times (`3:15`), letters with numbers (`G20`), slashes (`and/or`), units (`kg`,
+  `100m`), money amounts (`£500m`), and capital abbreviations without vowels letter by letter
+  (`NHS` = 3).
+- **More units and numbers are read in both languages:** compound units (`m/s` = metre bölü
+  saniye, meters per second; `m2` = metrekare; in Turkish also with a suffix, `m/s’dir`), and a
+  lowercase unit written apart after a number (`10 m`, `2 s`). A single letter on its own is
+  read by its name (`b` = be; Turkish `ğ` = yumuşak ge and `w` = dabılyu, 3 each).
+- **Turkish Roman numerals** of two or more letters are read as numbers (`III’te` = üçte), and
+  with a dot as ordinals (`XVI. yüzyıl` = on altıncı).
+- **Threshold calibration re-measured with 0.4.0:** Turkish columns now give 198,395 sentences
+  (was 198,225) and English columns 52,743 (was 52,745); the thresholds (TR 4/17, EN 8/32) do
+  not change.
 
 ### Removed
 
@@ -86,11 +115,59 @@ Keys: Turkish 217, English 187: both languages now count the same 32 letters (`c
 - `ProcessedText.morpheme_alternatives` (all analyses per token) and its entry in
   `ProcessedText.to_dict()`.
 
+### Fixed
+
+- `kalyoncu_kl` applies Kalyoncu's rule 2 (an inflected form of a listed word is in the list)
+  to forms Akana reads as one fixed adverb or postposition: `içinde` is found as `iç`,
+  `sırasında` as `sıra`, `dünyada` as `dünya`. Only readings with inflectional suffixes are
+  tried; derived words stay out (rule 3 is not applied). On the 57 TOMA texts the mean distance
+  from the expert values drops: KL 2.72 → 2.15, K2 2.80 → 2.39, K3 2.77 → 2.40, K4 2.75 →
+  2.17.
+- `question_sent_ratio` counts sentences ending in `?!` or `?..`.
+- A number before a capitalised word ends the sentence when it has four digits or follows
+  `yüzde`, `bin`, `milyon` or `milyar` (`Yıl 1953. Bunun…`); it is read as a number, not an
+  ordinal.
+- English: a list number after a sentence end or a colon (`scars. 2. Obama`) is no longer a
+  sentence of its own.
+- Invisible characters (soft hyphen, zero-width space) are removed on input; they split words
+  and left their syllables uncounted.
+- **Words and sentences come from the same boundaries.** Where the sentence rule ends a
+  sentence inside a whitespace unit (`geldi.Sonra`, the space left out), the word ends there
+  too, so `word_count`, the sentence lengths, the readability formulas and `text_units` count
+  the same words in the same sentences. A word goes to the sentence of its first token with a
+  letter or digit (a list number `2-` or a quote before a word no longer pulls it into the
+  sentence before). Glued forms the rule does not end a sentence in (`musun?Sakın`,
+  `Node.js`) stay one word.
+- A year range with a slash (`2013/2014`, `2010/11`) is no longer read as a fraction with
+  "bölü" or "over".
+- An apostrophe between a digit and a letter (`1990'da`) is no longer counted as a quote.
+- English decimals with a comma (`3,14`, `0,500`) are read like `3.14`; `0,500` used to raise an
+  error.
+- CSV corpora with cells longer than 131,072 characters load; an unclosed quote raises
+  `ValueError` naming the file.
+- Folders and files whose names start with a dot are skipped in corpus folders
+  (`.ipynb_checkpoints`, macOS `._x.txt`).
+- Sentence splitting no longer slows down sharply on book-length texts.
+- Install commands for optional packages use double quotes (`pip install "wordfreq>=3.0"`)
+  in the README, the getting-started pages and the `MissingDependencyWarning` hint. With
+  single quotes the command failed in Windows `cmd.exe`, which reads `>` as a redirect.
+- `analyze` and `analyze_corpus` check the language and group names before loading the model
+  or reading the corpus.
+- `analyze_corpus` raises `ValueError` for a file that is not `.csv`/`.tsv`; a single `.txt`
+  used to return an empty list.
+- A phrase that is not a list of words (`custom_ngrams=["diye"]`) raises `TypeError`; it used to
+  be split into letters and counted 0.
+- Non-positive `verb_suffix_window`, `verb_suffix_num_samples` or `max_parse_depth`, and a short
+  sentence threshold above the long one, raise `ValueError`.
+- `entropy` and `sent_len_entropy` no longer return `-0.0`; `yule_k` is a plain `float`.
+- In a text without words, `sent_len_char_mean` and `question_sent_ratio` are NaN, like
+  `sent_count`.
+
 ### Internal
 
 - The word rule, the sentence rule and the readings of numbers and abbreviations moved to a
-  shared package, `turkish_linguistic_features.birimler`, which preprocessing and the features
-  both read. `features.okunus` is now `birimler.okunus`; `kelime_birimleri`, `word_units`,
+  shared package, `turkish_linguistic_features.units`, which preprocessing and the features
+  both read. `features.okunus` is now `units.spoken_forms`; `kelime_birimleri`, `word_units`,
   `cumle_birimleri`, `cumle_sayisi` and `kural_cumleleri` are no longer in
   `features.readability`. None of these is public API.
 
