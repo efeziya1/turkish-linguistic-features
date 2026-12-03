@@ -2342,7 +2342,7 @@
 <p><strong>Öznitelik</strong> (İng. <em>feature</em>), bir metinden çıkarılan tek bir sayıdır. <code>ttr</code>,
 <code>word_len_mean</code>, <code>atesman</code>: her biri bir özniteliktir. Adları küçük harfle, sözcükler alt çizgiyle
 ayrılarak yazılır.</p>
-<p>Türkçedeki 217 öznitelik, dayandıkları kaynak bakımından beş türe ayrılır:</p>
+<p>Türkçedeki 223 öznitelik, dayandıkları kaynak bakımından beş türe ayrılır:</p>
 <table>
 <thead>
 <tr>
@@ -2355,7 +2355,7 @@ ayrılarak yazılır.</p>
 <tbody>
 <tr>
 <td><strong>Alanyazın ölçüsü</strong> (İng. <em>literature measure</em>)</td>
-<td style="text-align: right;">136</td>
+<td style="text-align: right;">142</td>
 <td>Alanyazında önerilmiş bir ölçü; künyesi vardır</td>
 <td><code>mattr</code>, <code>mtld</code>, <code>atesman</code></td>
 </tr>
@@ -2385,7 +2385,7 @@ ayrılarak yazılır.</p>
 </tr>
 </tbody>
 </table>
-<p>217 anahtarın 206'sının künyesi vardır, 11'inin yoktur. Bu ayrım, hangi özniteliğin
+<p>223 anahtarın 212'sinin künyesi vardır, 11'inin yoktur. Bu ayrım, hangi özniteliğin
 kaynağında yayımlanmış bir örnekle sınanabileceğini de belirler
 (<a href="../dogrulama/">Doğrulama sistemi</a>).</p>
 <p>Araç bir okunabilirlik formülünün yalnız sonucunu vermez; formüle giren ölçüleri, sözgelimi
@@ -2727,7 +2727,7 @@ biçimbirim çözümlemesi · Türkçe sözlükbirim · özel adlar
    ↓  3. aracın kuralları
 sözcük ve tümce sınırları; her sözcük etiketini kendi türcesinden alır
    ↓  4. öznitelik hesaplayıcıları
-217 sayı (İngilizcede 187)
+223 sayı (İngilizcede 193)
 </code></pre></div>
 <p>Akana, Türkçe biçimbirim çözümleyicisidir: Zemberek'in kurallarını taşıyan, Rust ile yazılmış ve
 Python'dan çağrılan bir pakettir. Java gibi ek bir ortam gerektirmez. Bir sözcüğün birden çok
@@ -2735,8 +2735,8 @@ Python'dan çağrılan bir pakettir. Java gibi ek bir ortam gerektirmez. Bir sö
 Çözümlemeleri ağaç bankalarından çıkarılmış sıklıklarına göre sıralar ve tümcedeki yakın
 sözcüklere bakan birkaç kuralla düzeltir.</p>
 <p><strong>spaCy modeli ve Akana sonuçların parçasıdır.</strong> Biri değişirse ona dayanan öznitelikler de
-değişir. Türkçedeki 217 öznitelikten 105'i bu iki çözümleyiciden en az birine dayanır; kalan
-112'si yalnız aracın kendi kurallarıyla hesaplanır. Bu yüzden bir sonucu yeniden
+değişir. Türkçedeki 223 öznitelikten 105'i bu iki çözümleyiciden en az birine dayanır; kalan
+118'i yalnız aracın kendi kurallarıyla hesaplanır. Bu yüzden bir sonucu yeniden
 üretebilmek için aracın sürümüyle birlikte spaCy modelinin ve Akana'nın sürümü de verilmelidir.
 Aracın sınandığı sürümler: Python 3.12, spaCy 3.8.16, <code>tr_core_news_md</code> 1.0 (model
 sürümü 3.4.2), <code>en_core_web_sm</code> 3.8.0, Akana 0.12.0.</p>

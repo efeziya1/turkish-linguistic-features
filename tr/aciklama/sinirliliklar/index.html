@@ -1167,6 +1167,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#ksalk-yasas-egimi-metin-uzunluguna-bagl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kısalık yasası eğimi metin uzunluğuna bağlı
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#insan-yargs-gerektiren-olculer-yaklask-hesaplanr" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2336,6 +2347,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#ksalk-yasas-egimi-metin-uzunluguna-bagl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kısalık yasası eğimi metin uzunluğuna bağlı
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#insan-yargs-gerektiren-olculer-yaklask-hesaplanr" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2448,7 +2470,7 @@ yanlıştır: <em>Bakan dün geldi</em> tümcesinde <code>bakan</code> fiilimsi 
 tanıyıcı da aynı zamanda sözcük olan bazı adları kaçırır: <em>Kitabı Sevgi bana verdi</em> tümcesinde
 <code>Sevgi</code> ad (<code>NOUN</code>) sayılır.</p>
 <h3 id="ozniteliklerin-cogu-icin-yaymlanms-ornek-yok">Özniteliklerin çoğu için yayımlanmış örnek yok<a class="headerlink" href="#ozniteliklerin-cogu-icin-yaymlanms-ornek-yok" title="Permanent link">&para;</a></h3>
-<p><strong>136 aday özniteliğin 22'si</strong> yayımlanmış bir örnekle karşılaştırıldı ve hepsi örtüştü (✅). <strong>114'ü</strong> için
+<p><strong>142 aday özniteliğin 22'si</strong> yayımlanmış bir örnekle karşılaştırıldı ve hepsi örtüştü (✅). <strong>120'si</strong> için
 kaynaklarda yayımlanmış bir örnek bulunamadı (🔍 açık): Kaynakların çoğu formülü yayımlar,
 ama formülü bir metne uyguladığı bir örnek vermez. Ayrıntı:
 <a href="../dogrulama/">doğrulama sistemi</a>.</p>
@@ -2573,6 +2595,13 @@ sürümlere bırakıldı.</p>
 metin aynı sayıda noktayla ölçülür. Değer en az 20 sözcüklük her metinde hesaplanır, daha
 kısa metinde <code>nan</code> döner. Yasa büyük derlemlerde iyi
 uyar, kısa metinlerde güvenilir değildir (Manning vd. 2008, s.81).</p>
+<h3 id="ksalk-yasas-egimi-metin-uzunluguna-bagl">Kısalık yasası eğimi metin uzunluğuna bağlı<a class="headerlink" href="#ksalk-yasas-egimi-metin-uzunluguna-bagl" title="Permanent link">&para;</a></h3>
+<p><code>brevity_b</code> uzun metinde daha küçük çıkar: 159 romanlık bir Türkçe derlemde ortanca değer
+200 sözcükte 0,38, 5.000 sözcükte 0,21'dir. Uzunluğu farklı metinler <code>brevity_b</code> ile
+karşılaştırılmaz; bunun için <code>brevity_b_window</code> vardır. Bu ölçü, 500 sözcüklük kayan
+pencerelerin ortalamasıdır. İki ölçü de 500 sözcükten kısa metinde <code>nan</code> döner. Değer pencere boyuna
+bağlıdır (aynı derlemde 500'lük pencerede yaklaşık 0,33, 1.000'likte 0,29); yalnız aynı
+<code>brevity_window</code> ile hesaplanan değerler karşılaştırılır.</p>
 <h3 id="insan-yargs-gerektiren-olculer-yaklask-hesaplanr">İnsan yargısı gerektiren ölçüler yaklaşık hesaplanır<a class="headerlink" href="#insan-yargs-gerektiren-olculer-yaklask-hesaplanr" title="Permanent link">&para;</a></h3>
 <p>Bazı ölçülerin kaynakları sayımı elle, uzman yargısıyla yapmıştır: Bir sözcüğün listede sayılıp
 sayılmayacağına ya da bir tümcenin anlamca nerede bittiğine uzman karar verir. Araç bu kararları

@@ -1755,6 +1755,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#the-brevity-slope-depends-on-text-length" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The brevity slope depends on text length
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#measures-that-need-human-judgement-are-computed-approximately" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2336,6 +2347,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#the-brevity-slope-depends-on-text-length" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The brevity slope depends on text length
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#measures-that-need-human-judgement-are-computed-approximately" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2453,7 +2475,7 @@ as a verbal (bak-an). The named entity recogniser that finds proper nouns also m
 names that are ordinary words too: in <em>Kitabı Sevgi bana verdi</em> 'Sevgi gave me the book'
 <code>Sevgi</code> counts as a noun (<code>NOUN</code>).</p>
 <h3 id="most-features-have-no-published-example">Most features have no published example<a class="headerlink" href="#most-features-have-no-published-example" title="Permanent link">&para;</a></h3>
-<p>Of the <strong>136 candidate features, 22 were compared with a published example and all matched</strong> (✅). For <strong>114</strong>, no
+<p>Of the <strong>142 candidate features, 22 were compared with a published example and all matched</strong> (✅). For <strong>120</strong>, no
 published example was found in the sources (🔍 open): most sources publish a formula but
 no example of applying it to a text.
 Details: <a href="../verification/">The verification system</a>.</p>
@@ -2580,6 +2602,13 @@ versions.</p>
 1998, p.333), so every text is measured with the same number of points. The value is
 computed for every text of 20 words or more; a shorter text gives <code>nan</code>. The law fits large collections well and is not reliable
 on short texts (Manning et al. 2008, p.81).</p>
+<h3 id="the-brevity-slope-depends-on-text-length">The brevity slope depends on text length<a class="headerlink" href="#the-brevity-slope-depends-on-text-length" title="Permanent link">&para;</a></h3>
+<p><code>brevity_b</code> is smaller in longer texts: in a Turkish collection of 159 novels the median is
+0.38 at 200 words and 0.21 at 5,000 words. Do not compare texts of different length with
+<code>brevity_b</code>; use <code>brevity_b_window</code>, the mean over sliding windows of 500 words. Both give
+<code>nan</code> for texts shorter than 500 words. Its value depends on the window size (about 0.33
+with 500 and 0.29 with 1,000 in the same collection), so compare only values computed with
+the same <code>brevity_window</code>.</p>
 <h3 id="measures-that-need-human-judgement-are-computed-approximately">Measures that need human judgement are computed approximately<a class="headerlink" href="#measures-that-need-human-judgement-are-computed-approximately" title="Permanent link">&para;</a></h3>
 <p>The sources of some measures did the counting by hand, with expert judgement: an expert
 decides whether a word counts as being in a list, or where a sentence ends in meaning. The

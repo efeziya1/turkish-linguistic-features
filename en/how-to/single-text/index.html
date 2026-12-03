@@ -2261,8 +2261,8 @@ values are numbers.</p>
 <div class="highlight"><pre><span></span><code><span class="n">tr</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">analyze</span><span class="p">(</span><span class="n">tr_text</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"tr"</span><span class="p">)</span>
 <span class="n">en</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">analyze</span><span class="p">(</span><span class="n">en_text</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"en"</span><span class="p">)</span>
 
-<span class="nb">len</span><span class="p">(</span><span class="n">tr</span><span class="p">)</span>   <span class="c1"># 217</span>
-<span class="nb">len</span><span class="p">(</span><span class="n">en</span><span class="p">)</span>   <span class="c1"># 187</span>
+<span class="nb">len</span><span class="p">(</span><span class="n">tr</span><span class="p">)</span>   <span class="c1"># 223</span>
+<span class="nb">len</span><span class="p">(</span><span class="n">en</span><span class="p">)</span>   <span class="c1"># 193</span>
 </code></pre></div>
 <p>The 30 extra Turkish features come from:</p>
 <ul>
@@ -2284,7 +2284,7 @@ Flesch is not given for Turkish text, nor Ateşman for English text.</p>
 <p>The <code>phonological</code> group has 14 features in Turkish and 12 in English.</p>
 <p><code>lang</code> accepts only <code>"tr"</code> and <code>"en"</code>. Anything else raises <code>ValueError</code>.</p>
 <h2 id="ask-for-specific-groups">Ask for specific groups<a class="headerlink" href="#ask-for-specific-groups" title="Permanent link">&para;</a></h2>
-<p>If you do not need all 217 features, pick groups; the output then carries
+<p>If you do not need all 223 features, pick groups; the output then carries
 only those groups' keys:</p>
 <div class="highlight"><pre><span></span><code><span class="n">oz</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">analyze</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"tr"</span><span class="p">,</span> <span class="n">groups</span><span class="o">=</span><span class="p">[</span><span class="s2">"readability"</span><span class="p">,</span> <span class="s2">"lexical"</span><span class="p">])</span>
 <span class="nb">len</span><span class="p">(</span><span class="n">oz</span><span class="p">)</span>     <span class="c1"># 48</span>
@@ -2308,7 +2308,7 @@ to the features you need.</p>
 <td><code>lexical</code></td>
 <td>Lexical richness &amp; frequency</td>
 <td>lexical diversity, word frequency and lexical density</td>
-<td>35</td>
+<td>37</td>
 </tr>
 <tr>
 <td><code>chars</code></td>
@@ -2337,8 +2337,8 @@ to the features you need.</p>
 <tr>
 <td><code>frequency_structure</code></td>
 <td>Frequency structure</td>
-<td>frequency-structure measures based on the h-point and Zipf's law</td>
-<td>17</td>
+<td>frequency-structure measures based on the h-point, Zipf's law and the law of abbreviation</td>
+<td>19</td>
 </tr>
 <tr>
 <td><code>pos</code></td>
@@ -2368,7 +2368,7 @@ to the features you need.</p>
 <td><code>sentence</code></td>
 <td>Sentence features</td>
 <td>sentence count, length and question share</td>
-<td>8</td>
+<td>10</td>
 </tr>
 <tr>
 <td><code>paragraph</code></td>

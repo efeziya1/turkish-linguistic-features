@@ -2260,8 +2260,8 @@
 <div class="highlight"><pre><span></span><code><span class="n">tr</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">analyze</span><span class="p">(</span><span class="n">tr_metin</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"tr"</span><span class="p">)</span>
 <span class="n">en</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">analyze</span><span class="p">(</span><span class="n">en_metin</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"en"</span><span class="p">)</span>
 
-<span class="nb">len</span><span class="p">(</span><span class="n">tr</span><span class="p">)</span>   <span class="c1"># 217</span>
-<span class="nb">len</span><span class="p">(</span><span class="n">en</span><span class="p">)</span>   <span class="c1"># 187</span>
+<span class="nb">len</span><span class="p">(</span><span class="n">tr</span><span class="p">)</span>   <span class="c1"># 223</span>
+<span class="nb">len</span><span class="p">(</span><span class="n">en</span><span class="p">)</span>   <span class="c1"># 193</span>
 </code></pre></div>
 <p>Türkçedeki 30 fazla öznitelik şunlardan gelir:</p>
 <ul>
@@ -2283,7 +2283,7 @@ katsayıları Türkçe metinlerden yeniden hesaplamıştır. Bu yüzden Türkçe
 <p><code>phonological</code> grubu Türkçede 14, İngilizcede 12 öznitelik içerir.</p>
 <p><code>lang</code> yalnız <code>"tr"</code> ve <code>"en"</code> alır. Başka bir değer <code>ValueError</code> verir.</p>
 <h2 id="yalnz-baz-gruplar-isteyin">Yalnız bazı grupları isteyin<a class="headerlink" href="#yalnz-baz-gruplar-isteyin" title="Permanent link">&para;</a></h2>
-<p>217 özniteliğin hepsi gerekmiyorsa grup seçilebilir; çıktı yalnız o grupların
+<p>223 özniteliğin hepsi gerekmiyorsa grup seçilebilir; çıktı yalnız o grupların
 anahtarlarını taşır:</p>
 <div class="highlight"><pre><span></span><code><span class="n">oz</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">analyze</span><span class="p">(</span><span class="n">metin</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"tr"</span><span class="p">,</span> <span class="n">groups</span><span class="o">=</span><span class="p">[</span><span class="s2">"readability"</span><span class="p">,</span> <span class="s2">"lexical"</span><span class="p">])</span>
 <span class="nb">len</span><span class="p">(</span><span class="n">oz</span><span class="p">)</span>     <span class="c1"># 48</span>
@@ -2307,7 +2307,7 @@ saniye, yalnız <code>readability</code> yaklaşık 0,5 saniye). Grup seçimi, �
 <td><code>lexical</code></td>
 <td>Sözcüksel zenginlik ve sıklık</td>
 <td>sözcüksel çeşitlilik (İng. <em>lexical diversity</em>), sözcük sıklığı ve sözcüksel yoğunluk</td>
-<td>35</td>
+<td>37</td>
 </tr>
 <tr>
 <td><code>chars</code></td>
@@ -2336,8 +2336,8 @@ saniye, yalnız <code>readability</code> yaklaşık 0,5 saniye). Grup seçimi, �
 <tr>
 <td><code>frequency_structure</code></td>
 <td>Sıklık yapısı</td>
-<td>h-noktasına ve Zipf yasasına dayalı sıklık yapısı ölçüleri</td>
-<td>17</td>
+<td>h-noktasına, Zipf yasasına ve kısalık yasasına dayalı sıklık yapısı ölçüleri</td>
+<td>19</td>
 </tr>
 <tr>
 <td><code>pos</code></td>
@@ -2367,7 +2367,7 @@ saniye, yalnız <code>readability</code> yaklaşık 0,5 saniye). Grup seçimi, �
 <td><code>sentence</code></td>
 <td>Tümce öznitelikleri</td>
 <td>tümce sayısı, uzunluğu ve soru tümcesi oranı</td>
-<td>8</td>
+<td>10</td>
 </tr>
 <tr>
 <td><code>paragraph</code></td>
