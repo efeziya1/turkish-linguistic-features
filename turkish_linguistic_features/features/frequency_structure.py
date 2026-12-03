@@ -86,8 +86,15 @@ def repeat_rate(freqs: np.ndarray, N: int) -> dict[str, float]:
     """
     if N == 0:
         return {"repeat_rate": math.nan}
+    return {"repeat_rate": round(_repeat_rate_unrounded(freqs, N), 6)}
+
+
+def _repeat_rate_unrounded(freqs: np.ndarray, N: int) -> float:
+    """``Σ (f/N)²`` before rounding; ``rr_mcintosh`` takes this one (2026-12-03, Efe)."""
+    if N == 0:
+        return math.nan
     p = freqs.astype(np.float64) / N
-    return {"repeat_rate": round(float(np.sum(p * p)), 6)}
+    return float(np.sum(p * p))
 
 
 def rr_mcintosh(RR: float, V: int) -> dict[str, float]:

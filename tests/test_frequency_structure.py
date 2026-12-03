@@ -10,6 +10,7 @@ import math
 import numpy as np
 
 from turkish_linguistic_features.features.frequency_structure import (
+    _repeat_rate_unrounded,
     adjusted_modulus,
     curve_length,
     curve_length_indicator,
@@ -305,3 +306,10 @@ def test_tek_tipte_gercek_sifirlar():
     """Tek tip: eğri bir nokta (L = 0), N = 1'de Λ = 0·log 1 / 1 = 0 — ikisi de tanımlı."""
     assert curve_length(np.array([5]))["curve_length"] == 0.0
     assert lambda_pa(0.0, 1)["lambda_pa"] == 0.0
+
+
+def test_rr_mcintosh_is_1_when_every_type_occurs_once():
+    """The rounded RR gave 1.000001 (2026-12-03, Efe); the unrounded one gives 1."""
+    for n in (3, 7, 11, 13):
+        freqs = np.ones(n, dtype=np.int64)
+        assert rr_mcintosh(_repeat_rate_unrounded(freqs, n), n)["rr_mcintosh"] == 1.0

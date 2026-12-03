@@ -354,8 +354,7 @@ def _quita(anahtar: str, bas: list[int]) -> float:
     if anahtar == "repeat_rate":
         return F.repeat_rate(fr, N)["repeat_rate"]
     if anahtar == "rr_mcintosh":
-        rr = F.repeat_rate(fr, N)["repeat_rate"]
-        return F.rr_mcintosh(rr, V)["rr_mcintosh"]
+        return F.rr_mcintosh(F._repeat_rate_unrounded(fr, N), V)["rr_mcintosh"]
     if anahtar == "hapax_token_ratio":
         return float(np.sum(fr == 1)) / N
     if anahtar == "gini_coef":

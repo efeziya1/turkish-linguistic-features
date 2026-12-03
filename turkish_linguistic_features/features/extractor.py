@@ -32,6 +32,7 @@ from ..units.stems import govde_fiil_mi, govde_gecmisi
 from ..units.words import cumle_birimleri, cumle_metinleri, kelime_birimleri, tumce_kesimleri
 from .dependency import dependency_features
 from .frequency_structure import (
+    _repeat_rate_unrounded,
     adjusted_modulus,
     brevity_law,
     curve_length,
@@ -342,7 +343,9 @@ def _extract_features(
         feats.update(vocab_richness_r4(l_freqs, l_N, l_V))
         rr = repeat_rate(l_freqs, l_N)
         feats.update(rr)
-        feats.update(rr_mcintosh(rr["repeat_rate"], l_V))
+        # Unrounded RR: the rounded one put rr_mcintosh above 1 (1.000001) when every lemma
+        # occurs once (2026-12-03, Efe).
+        feats.update(rr_mcintosh(_repeat_rate_unrounded(l_freqs, l_N), l_V))
         feats.update(gini_coef(l_freqs, l_N, l_V))
         egri = curve_length(l_freqs)
         feats.update(egri)
