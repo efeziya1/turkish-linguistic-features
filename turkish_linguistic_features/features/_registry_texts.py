@@ -1,4 +1,4 @@
-"""Registry metin tabloları — 198 statik anahtarın açıklaması, formülü,
+"""Registry metin tabloları — 201 statik anahtarın açıklaması, formülü,
 ölçüm şartı ve künyesi.
 
 Bu dosya **veridir**, mantık içermez. ``registry.py``'den ayrı durmasının
@@ -254,6 +254,9 @@ FEATURE_DESCRIPTIONS: dict[str, str] = {
     'punct_variety': 'number of punctuation types used (0–10)',
     'uppercase_ratio': 'share of capitalised words',
     'all_caps_word_ratio': 'share of all-caps words',
+    'emoji_count': 'number of emoji',
+    'emoji_ratio': 'emoji per word (0.05 = 5 emoji in 100 words)',
+    'emoji_variety': 'number of distinct emoji',
     # ── chars (dinamik grup) ───────────────────────────────────────
     'chars': 'share of that letter among the 32 letters',
     # ── custom_ngrams (dinamik grup) ───────────────────────────────
@@ -262,7 +265,7 @@ FEATURE_DESCRIPTIONS: dict[str, str] = {
 
 # Anahtar → NASIL hesaplandığı. Anahtarın kendi satırı yoksa describe_feature
 # grup adındaki satıra düşer; bu yalnız dinamik gruplarda (chars, custom_ngrams)
-# var, 198 statik anahtarın hepsinin kendi satırı var.
+# var, 201 statik anahtarın hepsinin kendi satırı var.
 FEATURE_FORMULAS: dict[str, str] = {
     # ── lexical ─────────────────────────────────────────────────
     'lemma_count': 'V over lemmas',
@@ -363,7 +366,7 @@ FEATURE_FORMULAS: dict[str, str] = {
     'posdiv': 'mean over sentences of KL(sentence POS ‖ document POS), nats',
     # ── syntactic ───────────────────────────────────────────
     'arc_len_mean':
-        'mean over sentences of mean abs(word position - head position), punctuation removed, '
+        'mean over sentences of mean abs(word position - head position), non-word tokens removed, '
         'root excluded',
     'parse_depth_mean': 'mean over sentences of mean steps to the root, capped at max_parse_depth',
     'sentfinal_noun_ratio': 'sentences ending in that tag / sentences',
@@ -493,6 +496,9 @@ FEATURE_FORMULAS: dict[str, str] = {
     'punct_variety': 'distinct mark types',
     'uppercase_ratio': 'words whose first letter is upper case / words with a letter',
     'all_caps_word_ratio': 'words with 2+ letters, all upper case / words with a letter',
+    'emoji_count': 'emoji shown as pictures; one per grapheme cluster',
+    'emoji_ratio': 'emoji / words',
+    'emoji_variety': 'distinct emoji, skin tone ignored',
     # ── chars (dinamik grup) ───────────────────────────────────────
     'chars': 'letter count / the 32 letters',
     # ── custom_ngrams (dinamik grup) ───────────────────────────────
@@ -712,6 +718,9 @@ FEATURE_REQUIRES: dict[str, str] = {
     'punct_variety': 'non-empty text',
     'uppercase_ratio': 'at least 1 word with a letter',
     'all_caps_word_ratio': 'at least 1 word with a letter',
+    'emoji_count': 'non-empty text',
+    'emoji_ratio': 'at least 1 word',
+    'emoji_variety': 'non-empty text',
     # ── chars (dinamik grup) ───────────────────────────────────────
     'chars': 'at least 1 of the 32 letters',
     # ── custom_ngrams (dinamik grup) ───────────────────────────────

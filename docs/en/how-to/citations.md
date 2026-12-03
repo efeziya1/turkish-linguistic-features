@@ -95,7 +95,7 @@ measure**; it is a plain definition: `punct_dash_ratio` ("dashes / all punctuati
 have a citation, pointing at the scheme (`case_loc_ratio` → UD;
 `akana_case_loc_ratio` → Akana).
 
-**11 of the 223** Turkish keys have no citation.
+**14 of the 226** Turkish keys have no citation.
 
 ## Building a bibliography for your methods section
 

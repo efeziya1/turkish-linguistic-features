@@ -5,7 +5,7 @@
 This release replaces the Turkish morphological analyser: Akana instead of Zeyrek. Keys that
 came from Zeyrek are renamed, and Turkish morphology, lemma and part-of-speech values change.
 Code that reads `zeyrek_*` keys or selects the `morphological_zeyrek` group must be updated.
-Keys: Turkish 223, English 193: both languages now count the same 32 letters (`char_*`).
+Keys: Turkish 226, English 196: both languages now count the same 32 letters (`char_*`).
 The Turkish lemma is now the stem (dictionary entry plus derivational suffixes), so
 lemma-based values change.
 
@@ -34,6 +34,10 @@ lemma-based values change.
   syllables, mean length per frequency class). It falls as texts grow, so `brevity_b_window`
   averages it over sliding windows of `brevity_window` words (500), like `mattr`; both give
   `nan` for texts shorter than the window. Keys: Turkish 221 → 223, English 191 → 193.
+- **Emoji:** `emoji_count`, `emoji_ratio` (emoji per word) and `emoji_variety` (distinct emoji;
+  skin tone does not make another emoji), in the `punctuation` group. One emoji is what shows
+  as one picture (👍🏽, 🇹🇷, 1️⃣); © ® ™ written plainly display as text and are not counted. No
+  citation: plain definitions. Keys: Turkish 223 → 226, English 193 → 196.
 
 ### Changed
 
@@ -138,6 +142,14 @@ lemma-based values change.
 - A text of only whitespace is empty for every feature: all `nan`, as for `""`. The character
   keys gave numbers for it (`char_count`, `whitespace_ratio = 1.0`) while the word keys gave
   `nan`.
+- **Emoji at a word's edge is removed like punctuation** (`güzel😀` → `güzel`). The emoji made the
+  word unreadable, so its syllables were `nan` and it counted as a different word form. Emoji is
+  Unicode's `Extended_Pictographic` (© ® ™ included, `°` and `₺` not), read through the `regex`
+  package, now a declared dependency (it came with nltk). A keycap (1️⃣) is removed whole, not
+  turned into its digit.
+- `sentfinal_*`, `arc_len_mean` and `parse_depth_mean` use the library's word rule: a token with
+  no letter or digit (an emoji, which spaCy may tag `INTJ`) is not a word. A text of only an
+  emoji gave `sentfinal_intj_ratio = 1.0` with `word_count = 0`.
 - A CSV/TSV corpus without a `source` column, or with an empty `source` cell, gives the row the
   file name and its row number as `source` (`corpus-1`, `corpus-2`…); such rows used to get the
   bare file name or an empty `source`, so they could only be told apart by their order.

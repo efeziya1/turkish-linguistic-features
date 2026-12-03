@@ -37,7 +37,7 @@ published is a separate question — see the
 | `morphological_akana` | 23 | Morphological features (Akana) |
 | `phonological` | 14 | Phonological features |
 | `readability` | 20 | Readability |
-| `punctuation` | 20 | Punctuation & orthography |
+| `punctuation` | 23 | Punctuation & orthography |
 | `chars` | dynamic | Character frequencies |
 | `custom_ngrams` | dynamic | User-defined n-grams |
 
@@ -171,7 +171,7 @@ published is a separate question — see the
 
 | Key | Description | Formula | Requires | Source |
 |---|---|---|---|---|
-| `arc_len_mean` | mean dependency distance (MDD2) | `mean over sentences of mean abs(word position - head position), punctuation removed, root excluded` | at least 1 sentence with 2 words | Liu (2008) eq. (1); text level from Jing & Liu (2015) p.164, eq. (3) (MDD2) |
+| `arc_len_mean` | mean dependency distance (MDD2) | `mean over sentences of mean abs(word position - head position), non-word tokens removed, root excluded` | at least 1 sentence with 2 words | Liu (2008) eq. (1); text level from Jing & Liu (2015) p.164, eq. (3) (MDD2) |
 | `parse_depth_mean` | mean hierarchical distance (MHD2) | `mean over sentences of mean steps to the root, capped at max_parse_depth` | at least 1 sentence with 2 words | Jing & Liu (2015) p.164, eq. (2) and (4) (MHD2) |
 | `sentfinal_noun_ratio` | share of sentences ending in a NOUN | `sentences ending in that tag / sentences` | at least 1 sentence with a word | de Marneffe et al. (2021) Table 1 (UPOS tag set) |
 | `sentfinal_propn_ratio` | share of sentences ending in a PROPN | `sentences ending in that tag / sentences` | at least 1 sentence with a word | de Marneffe et al. (2021) Table 1 (UPOS tag set) |
@@ -294,7 +294,7 @@ published is a separate question — see the
 
 ## `punctuation` — Punctuation & orthography
 
-20 keys.
+23 keys.
 
 | Key | Description | Formula | Requires | Source |
 |---|---|---|---|---|
@@ -318,6 +318,9 @@ published is a separate question — see the
 | `punct_variety` | number of punctuation types used (0–10) | `distinct mark types` | non-empty text | — |
 | `uppercase_ratio` | share of capitalised words | `words whose first letter is upper case / words with a letter` | at least 1 word with a letter | — |
 | `all_caps_word_ratio` | share of all-caps words | `words with 2+ letters, all upper case / words with a letter` | at least 1 word with a letter | — |
+| `emoji_count` | number of emoji | `emoji shown as pictures; one per grapheme cluster` | non-empty text | — |
+| `emoji_ratio` | emoji per word (0.05 = 5 emoji in 100 words) | `emoji / words` | at least 1 word | — |
+| `emoji_variety` | number of distinct emoji | `distinct emoji, skin tone ignored` | non-empty text | — |
 
 ## `chars` — Character frequencies
 

@@ -22,10 +22,10 @@ len(short), len(nans)
 ```
 
 ```text
-(193, 41)
+(196, 41)
 ```
 
-**41 of 193** features are `nan`. Examples:
+**41 of 196** features are `nan`. Examples:
 
 ```text
 ['aspect_imp_ratio', 'aspect_perf_ratio', 'aspect_prog_ratio', 'brevity_b',

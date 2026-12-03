@@ -59,7 +59,7 @@ The numbers in this report are generated from the comparison table the tests che
 report is not edited by hand and always agrees with the tests.
 
 
-## Turkish — 223 keys, 262 rows
+## Turkish — 226 keys, 265 rows
 
 A key may have more than one worked example in its source; each one is its own row.
 
@@ -71,11 +71,11 @@ A key may have more than one worked example in its source; each one is its own r
 | 🔍 open — no worked example in source | 120 |
 
 
-**Not verification candidates — 81 features.** There is no published number to look for in these.
+**Not verification candidates — 84 features.** There is no published number to look for in these.
 
 | Status | Features |
 |---|---|
-| ⚪ plain definition — no source | 11 |
+| ⚪ plain definition — no source | 14 |
 | ⚫ tag ratio — not a measure | 66 |
 | 🔧 tool-specific — the application is this library's | 2 |
 | 📐 calibrated — threshold from this library's calibration | 2 |
@@ -281,7 +281,7 @@ A key may have more than one worked example in its source; each one is its own r
 
 ### Not verification candidates
 
-81 keys. The ⚪ ones are plain definitions (`punct_dash_ratio`, `uppercase_ratio`) — not literature measures. The ⚫ ones are tag ratios: not measures at all but counts of an external tag scheme's categories; a scheme defines categories, it does not publish measurements. The 🔧 tool-specific ones take their formula from a source but their application is this library's; the 📐 calibrated ones take their threshold from this library's calibration. None of them has a number to look for.
+84 keys. The ⚪ ones are plain definitions (`punct_dash_ratio`, `uppercase_ratio`) — not literature measures. The ⚫ ones are tag ratios: not measures at all but counts of an external tag scheme's categories; a scheme defines categories, it does not publish measurements. The 🔧 tool-specific ones take their formula from a source but their application is this library's; the 📐 calibrated ones take their threshold from this library's calibration. None of them has a number to look for.
 
 | Key | Source | Status |
 |---|---|---|
@@ -366,8 +366,11 @@ A key may have more than one worked example in its source; each one is its own r
 | `punct_variety` | — | ⚪ |
 | `uppercase_ratio` | — | ⚪ |
 | `all_caps_word_ratio` | — | ⚪ |
+| `emoji_count` | — | ⚪ |
+| `emoji_ratio` | — | ⚪ |
+| `emoji_variety` | — | ⚪ |
 
-## English — 193 keys, 219 rows
+## English — 196 keys, 222 rows
 
 A key may have more than one worked example in its source; each one is its own row.
 
@@ -380,11 +383,11 @@ A key may have more than one worked example in its source; each one is its own r
 | 🔍 open — no worked example in source | 110 |
 
 
-**Not verification candidates — 61 features.** There is no published number to look for in these.
+**Not verification candidates — 64 features.** There is no published number to look for in these.
 
 | Status | Features |
 |---|---|
-| ⚪ plain definition — no source | 11 |
+| ⚪ plain definition — no source | 14 |
 | ⚫ tag ratio — not a measure | 45 |
 | 🔧 tool-specific — the application is this library's | 3 |
 | 📐 calibrated — threshold from this library's calibration | 2 |
@@ -567,7 +570,7 @@ A key may have more than one worked example in its source; each one is its own r
 
 ### Not verification candidates
 
-61 keys. The ⚪ ones are plain definitions (`punct_dash_ratio`, `uppercase_ratio`) — not literature measures. The ⚫ ones are tag ratios: not measures at all but counts of an external tag scheme's categories; a scheme defines categories, it does not publish measurements. The 🔧 tool-specific ones take their formula from a source but their application is this library's; the 📐 calibrated ones take their threshold from this library's calibration. None of them has a number to look for.
+64 keys. The ⚪ ones are plain definitions (`punct_dash_ratio`, `uppercase_ratio`) — not literature measures. The ⚫ ones are tag ratios: not measures at all but counts of an external tag scheme's categories; a scheme defines categories, it does not publish measurements. The 🔧 tool-specific ones take their formula from a source but their application is this library's; the 📐 calibrated ones take their threshold from this library's calibration. None of them has a number to look for.
 
 | Key | Source | Status |
 |---|---|---|
@@ -632,6 +635,9 @@ A key may have more than one worked example in its source; each one is its own r
 | `punct_variety` | — | ⚪ |
 | `uppercase_ratio` | — | ⚪ |
 | `all_caps_word_ratio` | — | ⚪ |
+| `emoji_count` | — | ⚪ |
+| `emoji_ratio` | — | ⚪ |
+| `emoji_variety` | — | ⚪ |
 
 ## Syllabification — 10/10
 

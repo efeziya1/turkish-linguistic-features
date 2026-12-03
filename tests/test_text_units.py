@@ -178,3 +178,23 @@ def test_sozcuk_ve_tumce_ayni_sinirdan():
                                                abs=1e-4)
     assert b["sentences"][1][0] == "O" and b["sentences"][3][0] == "En"
     assert b["sentences"][-1][0] == "2"
+
+
+# ── emoji at a word's edge (2026-12-03, Efe) ──────────────────────────
+
+
+@pytest.mark.parametrize("birim, beklenen", [
+    ("güzel😀", "güzel"), ("😀güzel", "güzel"), ("güzel!😀", "güzel"), ("güzel👍🏽", "güzel"),
+    ("seni❤️", "seni"), ("Türkiye🇹🇷", "Türkiye"), ("Marka™", "Marka"),
+    ("25°", "25°"), ("100₺", "100₺"), ("gü😀zel", "gü😀zel"), ("1️⃣", ""), ("#️⃣", ""),
+])
+def test_edge_emoji_is_stripped(birim, beklenen):
+    from turkish_linguistic_features.units.words import strip_word_edges
+    assert strip_word_edges(birim) == beklenen
+
+
+def test_emoji_only_units_are_not_words():
+    from turkish_linguistic_features.units.words import is_word_token, kelime_birimleri
+    assert not is_word_token("😀") and not is_word_token("1️⃣") and is_word_token("1")
+    assert kelime_birimleri("Çok güzel😀 1️⃣ madde 👨\u200d👩\u200d👧", "tr")[0] == [
+        "Çok", "güzel", "madde"]

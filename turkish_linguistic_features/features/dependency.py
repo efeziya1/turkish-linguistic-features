@@ -14,6 +14,7 @@ düzeyini tanımlıyor. Kararlar (2026-09-17, Efe):
 - Noktalama ve sembol (``NON_WORD_POS``) atılır ve kelimeler yeniden
   sıralanır ("punctuation marks are rejected", Jing & Liu 2015). Kökün
   mesafesi ve derinliği sayılmaz. Kelimesi kökten ibaret cümle hesaba girmez.
+- Harf ya da rakam içermeyen token (emoji) da sözcük sayılmaz (2026-12-03, Efe).
 - Cümle sonu: noktalama atlanır; 13 türe girmeyen son ``sentfinal_other_ratio``'a
   düşer, 14 oranın toplamı 1.
 - ``dep_*`` oranları, ``_cv``/``_max`` özetleri, bağlaç ve sıfat ayrımı,
@@ -30,6 +31,7 @@ from collections import Counter
 from collections.abc import Sequence
 
 from ..params import DEFAULT_PARAMS, FeatureParams
+from ..units.words import is_word_token
 from ..vocab import NON_WORD_POS, SENT_FINAL_POS
 
 DepToken = tuple[int, str, str, int]   # (sıra, POS, ilişki, baş sırası); kök kendini gösterir
@@ -57,18 +59,31 @@ def _ortalama(degerler: list[float]) -> float:
 
 
 def dependency_features(dep_data: Sequence[Sequence[DepToken]],
-                        params: FeatureParams = DEFAULT_PARAMS) -> dict[str, float]:
+                        params: FeatureParams = DEFAULT_PARAMS,
+                        sentence_tokens: Sequence[Sequence[str]] | None = None,
+                        ) -> dict[str, float]:
     """``syntactic`` grubunun 16 anahtarı; girdi cümle başına token dizisi.
 
     ``params.max_parse_depth`` 1'den küçükse ``ValueError`` (2026-11-29, Efe).
+
+    ``sentence_tokens`` gives the text of each token, aligned with ``dep_data``. When given, a
+    token with no letter or digit is not a word either (an emoji spaCy tags ``INTJ``), as in the
+    library's word unit (2026-12-03, Efe). A sentence whose length differs from its
+    ``dep_data`` sentence is a preprocessing error → ``ValueError``.
     """
     if params.max_parse_depth < 1:
         raise ValueError(f"max_parse_depth must be at least 1: {params.max_parse_depth}")
+    if sentence_tokens is not None and (
+            len(sentence_tokens) != len(dep_data)
+            or any(len(m) != len(c) for m, c in zip(sentence_tokens, dep_data, strict=True))):
+        raise ValueError("sentence_tokens and dep_data are not aligned — preprocessing error")
     mdd: list[float] = []
     mhd: list[float] = []
     sonlar: Counter[str] = Counter()
-    for cumle in dep_data:
-        kelimeler = [t for t in cumle if t[1] not in NON_WORD_POS]
+    for c, cumle in enumerate(dep_data):
+        metinler = sentence_tokens[c] if sentence_tokens is not None else None
+        kelimeler = [t for k, t in enumerate(cumle) if t[1] not in NON_WORD_POS
+                     and (metinler is None or is_word_token(metinler[k]))]
         if not kelimeler:
             continue
         son = kelimeler[-1][1]

@@ -1,4 +1,4 @@
-"""Öznitelik registry — 198 statik anahtarın tek doğruluk kaynağı (T19).
+"""Öznitelik registry — 201 statik anahtarın tek doğruluk kaynağı (T19).
 
 ``describe_feature(key)`` bir anahtar hakkında bilinen her şeyi tek çağrıda
 döndürür: ne ölçtüğü, nasıl hesaplandığı, hangi ölçekte olduğu, hangi
@@ -6,7 +6,7 @@ döndürür: ne ölçtüğü, nasıl hesaplandığı, hangi ölçekte olduğu, h
 kadar metin gerektirdiği ve künyesi. Kullanıcı üç ayrı sözlüğe bakmak zorunda
 kalmasın diye tek giriş noktası budur.
 
-Taban şema **TR 223 · EN 193**: 198 statik anahtardan dile özgü olanlar + iki dilde
+Taban şema **TR 226 · EN 196**: 201 statik anahtardan dile özgü olanlar + iki dilde
 aynı 32 ``char_*``.
 ``custom_ngrams`` istenmedikçe anahtar üretmez, bu yüzden toplama girmez.
 13 grup = 11 statik + 2 dinamik.
@@ -140,7 +140,7 @@ STATIC_GROUP_KEYS: dict[str, tuple[str, ...]] = {
         'punct_exclamation_ratio', 'punct_colon_ratio', 'punct_dash_ratio', 'punct_ellipsis_ratio',
         'punct_paren_ratio', 'punct_quote_ratio', 'punct_question_ratio', 'punct_char_ratio', 'punct_entropy',
         'consecutive_punct_ratio', 'whitespace_ratio', 'punct_variety', 'uppercase_ratio',
-        'all_caps_word_ratio',
+        'all_caps_word_ratio', 'emoji_count', 'emoji_ratio', 'emoji_variety',
     ),
 }
 
@@ -313,6 +313,9 @@ FEATURE_SCALES: dict[str, str] = {
     # punctuation
     "punct_entropy": "nats",
     "punct_variety": "count",
+    "emoji_count": "count",
+    "emoji_variety": "count",
+    "emoji_ratio": "score",            # emoji / words, can exceed 1
 }
 
 

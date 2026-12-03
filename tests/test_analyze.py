@@ -13,8 +13,8 @@ from turkish_linguistic_features import analyze
 tr_model = pytest.mark.tr_model
 en_model = pytest.mark.en_model
 
-TR_TABAN = 223
-EN_TABAN = 193
+TR_TABAN = 226
+EN_TABAN = 196
 
 
 # ── önbellek — model gerektirmez ──────────────────────────────────────

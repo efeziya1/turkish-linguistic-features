@@ -6,7 +6,7 @@ A **feature** is a single number extracted from a text. `ttr`,
 `word_len_mean`, `atesman`: each is one feature. Names are lowercase, with words joined
 by underscores.
 
-By the kind of source they rest on, the 223 Turkish features fall into five types:
+By the kind of source they rest on, the 226 Turkish features fall into five types:
 
 | Type | Count | What | Example |
 |---|---:|---|---|
@@ -16,7 +16,7 @@ By the kind of source they rest on, the 223 Turkish features fall into five type
 | **Tool-specific** | 2 | The formula comes from the literature; what it is applied to is this tool's decision | `sent_len_entropy`: Shannon entropy applied to sentence lengths |
 | **Calibrated** | 2 | The threshold comes from this tool's corpus measurement | `short_sent_ratio`, `long_sent_ratio` |
 
-Of 223 keys, 212 have a citation and 11 do not. The type also decides whether a feature
+Of 226 keys, 212 have a citation and 14 do not. The type also decides whether a feature
 can be checked against a worked example its source published
 ([The verification system](verification.md)).
 
@@ -107,6 +107,7 @@ contains at least one letter or digit**; otherwise it is not counted.
 | `e-mail`, `it's`, `50%` | one word each: marks inside a word stay |
 | `in 1999` | `in`, `1999`: a number is a word |
 | `This — is a test ...` | `This`, `is`, `a`, `test`: `—` and `...` on their own are not words |
+| `So nice😀`, `1️⃣ item` | `So`, `nice`; `item`: emoji at a word's edge is removed like punctuation, and a unit of only emoji (a keycap too) is not a word. Emoji is Unicode's definition: ©, ® and ™ are emoji; `°` and `₺`, which are read aloud, stay |
 | `3. kat` · `Sonuç 3.` | Turkish only: `3.` is one word (an ordinal) when a word or a comma follows it; at the end of a sentence it is `3` |
 | `came.Then` | When the sentence rule ends a sentence inside a unit, the word ends there too: `came` and `Then` are words of two sentences. Glued forms the rule does not end a sentence in (`you?Never`, `Node.js`) stay one word; misspellings are not corrected |
 The ordinal rule is Turkish only because Turkish writes ordinals as a digit followed by a dot;
@@ -174,7 +175,8 @@ Two kinds of feature do not use this rule:
 - some **readability formulas** follow the counting their own source prescribes
   (table below);
 - the **syntactic features** (`syntactic`) use spaCy's tokens and the sentences its
-  parser finds.
+  parser finds. The word rule is the same: punctuation and tokens with no letter or digit
+  (emoji) are not words.
 
 ### Counting in the readability formulas
 
@@ -251,7 +253,7 @@ morpheme analysis · Turkish lemmas · proper nouns
    ↓  3. the tool's own rules
 word and sentence boundaries; each word takes its tags from its own token
    ↓  4. feature calculators
-223 numbers (193 in English)
+226 numbers (196 in English)
 ```
 
 Akana is a Turkish morphological analyser: a port of Zemberek's rules, written in Rust and
@@ -261,7 +263,7 @@ treebanks and corrects the ranking with a few rules that look at nearby words in
 sentence.
 
 **The spaCy model and Akana are part of the result.** If either changes, the features that
-depend on it change too. Of the 223 Turkish features, 105 depend on at least one of the two
+depend on it change too. Of the 226 Turkish features, 105 depend on at least one of the two
 analysers; the other 118 are computed with the tool's own rules alone. To reproduce a
 result, report the versions of the spaCy model and Akana along with the tool's version.
 Versions the tool was tested with: Python 3.12, spaCy 3.8.16, `tr_core_news_md` 1.0 (model

@@ -164,7 +164,7 @@ FEATURE_WORD: dict[str, str | None] = {
     "sent_len_char_mean": None,
     "sent_count": None,
     **_hepsi("space_unit", ("para_len_mean", "harmony_fronting_ratio", "harmony_rounding_ratio",
-                            "uppercase_ratio", "all_caps_word_ratio")),
+                            "uppercase_ratio", "all_caps_word_ratio", "emoji_ratio")),
     **_hepsi("space_unit", _SYLLABLE_PHONETIC + _PUNC),
     **_hepsi("space_unit_with_symbols", ("cetinkaya_uzun", "flesch_reading_ease",
                                          "flesch_kincaid_grade", "ari")),

@@ -33,7 +33,7 @@ yayımladığı sonuç bulunur ve aracın sonucuyla karşılaştırılır. Doğr
 
 ## Önce: her öznitelik doğrulanamaz
 
-223 özniteliğin bir kısmı, tanımı gereği
+226 özniteliğin bir kısmı, tanımı gereği
 **doğrulama adayı bile değildir**:
 
 | | Neden aday değil |

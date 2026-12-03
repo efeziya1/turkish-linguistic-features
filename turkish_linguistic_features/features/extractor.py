@@ -96,6 +96,7 @@ from .punctuation import (
     char_freq_vector,
     consecutive_punct_ratio,
     digit_ratio,
+    emoji_features,
     punct_char_ratio,
     punct_count,
     punct_entropy,
@@ -232,7 +233,7 @@ def _extract_features(
     Returns
     -------
     dict[str, float]
-        Anahtar → değer. Türkçe taban 223, İngilizce 193; ``dep_data``
+        Anahtar → değer. Türkçe taban 226, İngilizce 196; ``dep_data``
         verilmezse her ikisinden de 16 eksik.
 
     Raises
@@ -257,8 +258,8 @@ def _extract_features(
     feats: dict[str, float] = {}
     # Cümle listesi — varsayılan kural (2026-10-06, Efe): `sentence`, `pos` ve `phonological`
     # grupları spaCy'nin ayrıştırıcı cümlelerini değil, okunabilirlik formüllerinin varsayılan
-    # kuralını kullanır. `sentences_as_tokens` (spaCy cümleleri) bu yüzden okunmaz; `syntactic`
-    # kendi cümle-yerel `dep_data`'sını kullanır.
+    # kuralını kullanır. `syntactic` kendi cümle-yerel `dep_data`'sını kullanır; `sentences_as_tokens`
+    # yalnız orada, token metnine bakıp harfsiz/rakamsız tokenı (emoji) atmak için okunur.
     cumleler = kural_cumleleri(surface_tokens, lang)
 
     # Varsayılan kelime tanımı (2026-10-06, Efe): boşlukla ayrılan birim, kenar noktalaması
@@ -381,7 +382,7 @@ def _extract_features(
 
     # ── syntactic (16) — girdi yoksa atlanır ──────────────────────
     if istiyor("syntactic") and dep_data is not None:
-        feats.update(dependency_features(dep_data, params))
+        feats.update(dependency_features(dep_data, params, sentences_as_tokens))
 
     # ── morphological (19) — spaCy tarafı, girdi yoksa atlanır ────────
     # `morph_tags` `pos_data` ile hizalı olmak zorunda; verilmemişse grup
@@ -430,7 +431,7 @@ def _extract_features(
         else:
             feats.update(english_readability_formulas(raw_text, surface_tokens))
 
-    # ── punctuation (20) ──────────────────────────────────────────────
+    # ── punctuation (23) ──────────────────────────────────────────────
     if istiyor("punctuation"):
         feats.update(char_count(raw_text))
         feats.update(digit_ratio(raw_text))
@@ -443,6 +444,7 @@ def _extract_features(
         feats.update(punct_variety(raw_text))
         feats.update(uppercase_ratio(kelimeler))
         feats.update(all_caps_word_ratio(kelimeler))
+        feats.update(emoji_features(raw_text, len(kelimeler)))
 
     # ── chars ─────────────────────────────────────────────────────────
     if istiyor("chars"):

@@ -55,7 +55,7 @@ Bu rapordaki sayılar testlerin denetlediği karşılaştırma tablosundan üret
 düzenlenmez ve her zaman testlerle aynıdır.
 
 
-## Türkçe — 223 anahtar, 262 satır
+## Türkçe — 226 anahtar, 265 satır
 
 Bir anahtarın birden çok kaynak örneği olabilir; her biri ayrı satır.
 
@@ -67,11 +67,11 @@ Bir anahtarın birden çok kaynak örneği olabilir; her biri ayrı satır.
 | 🔍 açık — kaynakta sayısal örnek yok | 120 |
 
 
-**Doğrulama adayı olmayan — 81 öznitelik.** Bunlarda aranacak yayımlanmış bir sayı yoktur.
+**Doğrulama adayı olmayan — 84 öznitelik.** Bunlarda aranacak yayımlanmış bir sayı yoktur.
 
 | Durum | Öznitelik sayısı |
 |---|---|
-| ⚪ yalın tanım — kaynak yok | 11 |
+| ⚪ yalın tanım — kaynak yok | 14 |
 | ⚫ etiket oranı — ölçü değil | 66 |
 | 🔧 araca özgü — uygulaması araca ait | 2 |
 | 📐 kalibre edilmiş — eşiği aracın kalibrasyonundan | 2 |
@@ -277,7 +277,7 @@ Bir anahtarın birden çok kaynak örneği olabilir; her biri ayrı satır.
 
 ### Doğrulama adayı olmayanlar
 
-81 anahtar. ⚪ olanlar yalın tanım (`punct_dash_ratio`, `uppercase_ratio`): alanyazın ölçüsü değil. ⚫ olanlar bir ölçü değil, dış bir etiket şemasının kategorisini sayıyor; şema kategori tanımlar, ölçüm yayımlamaz. 🔧 araca özgü olanların formülü bir kaynaktan gelir ama uygulaması araca aittir; 📐 kalibre edilmiş olanların eşiği aracın kalibrasyonundan gelir. Hiçbirinde aranacak bir sayı yok.
+84 anahtar. ⚪ olanlar yalın tanım (`punct_dash_ratio`, `uppercase_ratio`): alanyazın ölçüsü değil. ⚫ olanlar bir ölçü değil, dış bir etiket şemasının kategorisini sayıyor; şema kategori tanımlar, ölçüm yayımlamaz. 🔧 araca özgü olanların formülü bir kaynaktan gelir ama uygulaması araca aittir; 📐 kalibre edilmiş olanların eşiği aracın kalibrasyonundan gelir. Hiçbirinde aranacak bir sayı yok.
 
 | Anahtar | Kaynak | Durum |
 |---|---|---|
@@ -362,8 +362,11 @@ Bir anahtarın birden çok kaynak örneği olabilir; her biri ayrı satır.
 | `punct_variety` | — | ⚪ |
 | `uppercase_ratio` | — | ⚪ |
 | `all_caps_word_ratio` | — | ⚪ |
+| `emoji_count` | — | ⚪ |
+| `emoji_ratio` | — | ⚪ |
+| `emoji_variety` | — | ⚪ |
 
-## İngilizce — 193 anahtar, 219 satır
+## İngilizce — 196 anahtar, 222 satır
 
 Bir anahtarın birden çok kaynak örneği olabilir; her biri ayrı satır.
 
@@ -376,11 +379,11 @@ Bir anahtarın birden çok kaynak örneği olabilir; her biri ayrı satır.
 | 🔍 açık — kaynakta sayısal örnek yok | 110 |
 
 
-**Doğrulama adayı olmayan — 61 öznitelik.** Bunlarda aranacak yayımlanmış bir sayı yoktur.
+**Doğrulama adayı olmayan — 64 öznitelik.** Bunlarda aranacak yayımlanmış bir sayı yoktur.
 
 | Durum | Öznitelik sayısı |
 |---|---|
-| ⚪ yalın tanım — kaynak yok | 11 |
+| ⚪ yalın tanım — kaynak yok | 14 |
 | ⚫ etiket oranı — ölçü değil | 45 |
 | 🔧 araca özgü — uygulaması araca ait | 3 |
 | 📐 kalibre edilmiş — eşiği aracın kalibrasyonundan | 2 |
@@ -563,7 +566,7 @@ Bir anahtarın birden çok kaynak örneği olabilir; her biri ayrı satır.
 
 ### Doğrulama adayı olmayanlar
 
-61 anahtar. ⚪ olanlar yalın tanım (`punct_dash_ratio`, `uppercase_ratio`): alanyazın ölçüsü değil. ⚫ olanlar bir ölçü değil, dış bir etiket şemasının kategorisini sayıyor; şema kategori tanımlar, ölçüm yayımlamaz. 🔧 araca özgü olanların formülü bir kaynaktan gelir ama uygulaması araca aittir; 📐 kalibre edilmiş olanların eşiği aracın kalibrasyonundan gelir. Hiçbirinde aranacak bir sayı yok.
+64 anahtar. ⚪ olanlar yalın tanım (`punct_dash_ratio`, `uppercase_ratio`): alanyazın ölçüsü değil. ⚫ olanlar bir ölçü değil, dış bir etiket şemasının kategorisini sayıyor; şema kategori tanımlar, ölçüm yayımlamaz. 🔧 araca özgü olanların formülü bir kaynaktan gelir ama uygulaması araca aittir; 📐 kalibre edilmiş olanların eşiği aracın kalibrasyonundan gelir. Hiçbirinde aranacak bir sayı yok.
 
 | Anahtar | Kaynak | Durum |
 |---|---|---|
@@ -628,6 +631,9 @@ Bir anahtarın birden çok kaynak örneği olabilir; her biri ayrı satır.
 | `punct_variety` | — | ⚪ |
 | `uppercase_ratio` | — | ⚪ |
 | `all_caps_word_ratio` | — | ⚪ |
+| `emoji_count` | — | ⚪ |
+| `emoji_ratio` | — | ⚪ |
+| `emoji_variety` | — | ⚪ |
 
 ## Seslemlere ayırma — 10/10
 

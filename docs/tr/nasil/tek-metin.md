@@ -16,8 +16,8 @@ oz = tlf.analyze(metin, lang="tr")
 tr = tlf.analyze(tr_metin, lang="tr")
 en = tlf.analyze(en_metin, lang="en")
 
-len(tr)   # 223
-len(en)   # 193
+len(tr)   # 226
+len(en)   # 196
 ```
 
 Türkçedeki 30 fazla öznitelik şunlardan gelir:
@@ -44,7 +44,7 @@ katsayıları Türkçe metinlerden yeniden hesaplamıştır. Bu yüzden Türkçe
 
 ## Yalnız bazı grupları isteyin
 
-223 özniteliğin hepsi gerekmiyorsa grup seçilebilir; çıktı yalnız o grupların
+226 özniteliğin hepsi gerekmiyorsa grup seçilebilir; çıktı yalnız o grupların
 anahtarlarını taşır:
 
 ```python
@@ -64,7 +64,7 @@ Gruplar ve Türkçede kaç öznitelik içerdikleri:
 | `lexical` | Sözcüksel zenginlik ve sıklık | sözcüksel çeşitlilik (İng. *lexical diversity*), sözcük sıklığı ve sözcüksel yoğunluk | 37 |
 | `chars` | Karakter sıklıkları | her harfin oranı | 32 |
 | `morphological_akana` | Biçimbilimsel öznitelikler (Akana) | biçimbirim çözümlemesine dayalı oranlar | 23 |
-| `punctuation` | Noktalama ve yazım | noktalama, büyük harf, rakam | 20 |
+| `punctuation` | Noktalama ve yazım | noktalama, büyük harf, rakam, emoji | 23 |
 | `morphological` | Biçimbilimsel öznitelikler (spaCy) | durum, zaman, kişi, görünüş, çatı | 19 |
 | `frequency_structure` | Sıklık yapısı | h-noktasına, Zipf yasasına ve kısalık yasasına dayalı sıklık yapısı ölçüleri | 19 |
 | `pos` | Sözcük türleri | sözcük türlerinin (İng. *parts of speech*) oranları ve çeşitliliği | 17 |

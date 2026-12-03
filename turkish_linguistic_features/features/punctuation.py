@@ -2,10 +2,11 @@
 
 Bu modül iki grubun anahtarlarını üretir:
 
-- ``punctuation`` (20): ``char_count``, ``digit_ratio``, ``punct_count``, 10 × ``punct_*_ratio``,
+- ``punctuation`` (23): ``char_count``, ``digit_ratio``, ``punct_count``, 10 × ``punct_*_ratio``,
   ``punct_char_ratio``,
   ``punct_entropy``, ``consecutive_punct_ratio``, ``whitespace_ratio``,
-  ``punct_variety``, ``uppercase_ratio``, ``all_caps_word_ratio``
+  ``punct_variety``, ``uppercase_ratio``, ``all_caps_word_ratio``,
+  ``emoji_count``, ``emoji_ratio``, ``emoji_variety``
 - ``chars`` (dinamik): ``char_{harf}_ratio`` — 32 letters in both languages (2026-11-26)
 
 Noktalama **işaret** düzeyinde sayılır, karakter düzeyinde değil (Efe'nin
@@ -28,6 +29,8 @@ from __future__ import annotations
 
 import math
 from collections import Counter
+
+import regex
 
 from ..alphabet import _ALFABE, _KARAKTER_HARFLERI, _latin_harfleri
 
@@ -216,3 +219,34 @@ def char_freq_vector(text: str, lang: str) -> dict[str, float]:
     toplam = sum(say.values())
     return {f"char_{h}_ratio": round(say.get(h, 0) / toplam, 6) if toplam else math.nan
             for h in harfler}
+
+
+# One emoji = one grapheme cluster (what shows as one picture: 👍🏽, 🇹🇷, 👨‍👩‍👧, 1️⃣) that
+# displays as an emoji (2026-12-03, Efe): it holds a character Unicode shows as a picture
+# (``Emoji_Presentation``), an emoji character followed by U+FE0F, or a keycap (U+20E3).
+# © ® ™ ☺ written plainly display as text and are not counted.
+_SUNUM = regex.compile(r"\p{Emoji_Presentation}")
+_RESIM = regex.compile(r"\p{Extended_Pictographic}")
+# Skin tone and presentation selectors do not make another emoji (👍 = 👍🏽) for the variety.
+_EMOJI_SUSU = regex.compile(r"[\p{Emoji_Modifier}\uFE0E\uFE0F]")
+
+
+def _emoji_mi(kume: str) -> bool:
+    return bool(_SUNUM.search(kume)) or "\u20e3" in kume or (
+        "\ufe0f" in kume and bool(_RESIM.search(kume)))
+
+
+def emoji_features(text: str, word_count: int) -> dict[str, float]:
+    """``emoji_count``, ``emoji_ratio`` (emoji / words) and ``emoji_variety`` (distinct emoji).
+
+    Empty text → all NaN; no words → ``emoji_ratio`` NaN. A text without emoji gives 0.
+    ``emoji_ratio`` can exceed 1 (a short text of emoji), so its scale is ``score``.
+    """
+    if not text:
+        return {"emoji_count": math.nan, "emoji_ratio": math.nan, "emoji_variety": math.nan}
+    emojiler = [k for k in regex.findall(r"\X", text) if _emoji_mi(k)]
+    return {
+        "emoji_count": float(len(emojiler)),
+        "emoji_ratio": round(len(emojiler) / word_count, 6) if word_count else math.nan,
+        "emoji_variety": float(len({_EMOJI_SUSU.sub("", k) for k in emojiler})),
+    }

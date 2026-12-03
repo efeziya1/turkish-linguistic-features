@@ -17,8 +17,8 @@ values are numbers.
 tr = tlf.analyze(tr_text, lang="tr")
 en = tlf.analyze(en_text, lang="en")
 
-len(tr)   # 223
-len(en)   # 193
+len(tr)   # 226
+len(en)   # 196
 ```
 
 The 30 extra Turkish features come from:
@@ -45,7 +45,7 @@ The `phonological` group has 14 features in Turkish and 12 in English.
 
 ## Ask for specific groups
 
-If you do not need all 223 features, pick groups; the output then carries
+If you do not need all 226 features, pick groups; the output then carries
 only those groups' keys:
 
 ```python
@@ -65,7 +65,7 @@ The groups, with their Turkish feature counts:
 | `lexical` | Lexical richness & frequency | lexical diversity, word frequency and lexical density | 37 |
 | `chars` | Character frequencies | the share of each letter | 32 |
 | `morphological_akana` | Morphological features (Akana) | ratios from morpheme analysis | 23 |
-| `punctuation` | Punctuation & orthography | punctuation, capitals, digits | 20 |
+| `punctuation` | Punctuation & orthography | punctuation, capitals, digits, emoji | 23 |
 | `morphological` | Morphological features (spaCy) | case, tense, person, aspect, voice | 19 |
 | `frequency_structure` | Frequency structure | frequency-structure measures based on the h-point, Zipf's law and the law of abbreviation | 19 |
 | `pos` | Parts of speech | part-of-speech shares and variation | 17 |

@@ -35,7 +35,7 @@ not have a questionable formula; only no published example was found to compare 
 
 ## First: not every feature can be verified
 
-By definition, some of the 223 features are **not even candidates** for verification:
+By definition, some of the 226 features are **not even candidates** for verification:
 
 | | Why not a candidate |
 |---|---|
