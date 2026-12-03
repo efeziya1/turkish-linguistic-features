@@ -16,6 +16,9 @@ tlf.describe_feature("mattr")
  'group_label': 'Lexical richness & frequency',
  'description': 'moving-average TTR',
  'formula': 'mean TTR of every sliding window of mattr_window words',
+ 'interpretation': 'TTR in a moving window, so unlike ttr it does not depend on text '
+                   'length; higher = fewer repeated words. The window here is 50 '
+                   'words.',
  'scale': 'ratio_0_1',
  'inputs': ('raw_text',),
  'params': ('mattr_window',),
@@ -45,6 +48,7 @@ tlf.describe_feature("mattr")
 |---|---|
 | `description` | Bir tümcelik tanım |
 | `formula` | Hesabın kendisi, sözel |
+| `interpretation` | Değerin metin hakkında ne söylediği (yüksek değer ne demek, puan aralıkları, sınıf düzeyleri), kaynağına dayanarak. Tanım bunu zaten söylüyorsa ya da kaynak bir yorum vermiyorsa `None` |
 | `scale` | Ölçek: `ratio_0_1`, `score`, `count`… |
 | `inputs` | Hesap için hangi ön işleme çıktısına ihtiyaç duyduğu |
 | `params` | Hangi `FeatureParams` alanının onu etkilediği |

@@ -38,6 +38,10 @@ lemma-based values change.
   skin tone does not make another emoji), in the `punctuation` group. One emoji is what shows
   as one picture (👍🏽, 🇹🇷, 1️⃣); © ® ™ written plainly display as text and are not counted. No
   citation: plain definitions. Keys: Turkish 223 → 226, English 193 → 196.
+- `describe_feature` returns `interpretation`: what a value says about the text, from the cited
+  source (what a higher value means, score bands, grade levels), for 37 measures whose reading is
+  not plain from the description, `None` for the rest. The feature reference shows it in a new
+  column.
 
 ### Changed
 

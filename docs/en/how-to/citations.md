@@ -14,6 +14,9 @@ tlf.describe_feature("mattr")
  'group_label': 'Lexical richness & frequency',
  'description': 'moving-average TTR',
  'formula': 'mean TTR of every sliding window of mattr_window words',
+ 'interpretation': 'TTR in a moving window, so unlike ttr it does not depend on text '
+                   'length; higher = fewer repeated words. The window here is 50 '
+                   'words.',
  'scale': 'ratio_0_1',
  'inputs': ('raw_text',),
  'params': ('mattr_window',),
@@ -43,6 +46,7 @@ tlf.describe_feature("mattr")
 |---|---|
 | `description` | One-sentence definition |
 | `formula` | The computation itself, in words |
+| `interpretation` | What a value says about the text (what a higher value means, score bands, grade levels), from the source. `None` where the description already says it or the source gives no reading |
 | `scale` | `ratio_0_1`, `score`, `count`… |
 | `inputs` | Which preprocessing output the calculation needs |
 | `params` | Which `FeatureParams` field affects it |

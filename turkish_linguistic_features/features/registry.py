@@ -28,6 +28,7 @@ from ._registry_texts import (
     FEATURE_CITATIONS,
     FEATURE_DESCRIPTIONS,
     FEATURE_FORMULAS,
+    FEATURE_INTERPRETATIONS,
     FEATURE_REQUIRES,
 )
 
@@ -445,8 +446,11 @@ def describe_feature(key: str, lang: str | None = None) -> dict:
     -------
     dict
         ``key``, ``group``, ``group_label``, ``description``, ``formula``,
-        ``scale``, ``inputs``, ``params``, ``requires``, ``citation``,
+        ``interpretation``, ``scale``, ``inputs``, ``params``, ``requires``, ``citation``,
         ``references``, ``definitions``.
+        ``interpretation`` says what a value means for the text (higher = …, score bands,
+        grade levels), from the cited source; ``None`` where the description already says it
+        or the source gives no reading (2026-12-03, Efe).
         ``definitions`` = ``{terim: {"name", "source", "description"}}``: formülün
         kullandığı terimlerin (``sentence``, ``word``, ``syllable``…) tlf'deki tanımı,
         kuralı kimin koyduğu (``tlf``, ``spacy``, ``akana``, ``textstat``,
@@ -486,6 +490,7 @@ def describe_feature(key: str, lang: str | None = None) -> dict:
         "group_label": GROUP_LABELS[grup],
         "description": FEATURE_DESCRIPTIONS.get(key) or FEATURE_DESCRIPTIONS.get(grup, ""),
         "formula": FEATURE_FORMULAS.get(key) or FEATURE_FORMULAS.get(grup, ""),
+        "interpretation": FEATURE_INTERPRETATIONS.get(key),
         # 🔴 Köşeli parantez bilerek: eksik bir grup KeyError fırlatmalı.
         # `.get(grup, "")` olsaydı yeni bir grup eklenip kaydı unutulduğunda
         # `scale` sessizce "" olur ve kullanıcının ölçekleme kodu bunu

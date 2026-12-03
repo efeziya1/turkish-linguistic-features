@@ -1156,6 +1156,88 @@ FEATURE_CITATIONS: dict[str, str] = {
 }
 
 
+# ── interpretation ───────────────────────────────────────────────────
+# What a value says about the text, for measures whose reading is not plain from the
+# description (2026-12-03, Efe). Every statement rests on the cited source; where the source
+# gives no reading, the key has none and ``describe_feature`` returns ``None``. Score bands and
+# grade levels are copied from the source tables.
+FEATURE_INTERPRETATIONS: dict[str, str] = {
+    # lexical — Covington & McFall (2010) abstract; McCarthy & Jarvis (2010) pp.381-382, 383;
+    # Malvern et al. (2004) pp.25-29, 188
+    'mattr': 'TTR in a moving window, so unlike ttr it does not depend on text length; higher = '
+             'fewer repeated words. The window here is 50 words.',
+    'mtld': 'Higher = a more varied vocabulary. In McCarthy & Jarvis\'s tests it was the only '
+            'diversity index that did not vary with text length.',
+    'vocd_d': 'Higher = a more varied vocabulary; D values usually fall between 10 and 100. It '
+              'can still vary with text length.',
+    'hdd': 'Higher = a more varied vocabulary; an alternative to vocd_d that gives close results.',
+    'guiraud_r': 'Higher = a more varied vocabulary. It is not independent of text length: it '
+                 'rises over the first few hundred words, then falls.',
+    'cttr': 'Higher = a more varied vocabulary. It is not independent of text length: it rises '
+            'over the first few hundred words, then falls.',
+    'herdan_c': 'Higher = a more varied vocabulary. It is not independent of text length.',
+    'summer_s': 'Higher = a more varied vocabulary. It is not independent of text length.',
+    'dugast_u': 'Higher = a more varied vocabulary. It is not independent of text length.',
+    'brunet_w': 'Lower = a richer vocabulary; values typically fall between 10 and 20. Often said '
+                'to be independent of text length, but it rises in longer texts.',
+    'msttr': 'Higher = a more varied vocabulary. TTR is averaged over segments of the same size '
+             '(100 words), so it depends less on text length than ttr does.',
+    'simpson_d': 'Higher = more repetition, a less varied vocabulary.',
+    'entropy': 'Higher = word use spread more evenly over more words, a more varied vocabulary.',
+    'lexical_density': 'Higher = a larger share of content words (nouns, proper nouns, verbs, '
+                       'adjectives, adverbs): a denser, more informational text.',
+    'heaps_beta': 'Higher = new words keep appearing as the text goes on; near 1, almost every '
+                  'word is new.',
+    # frequency_structure — QUITA §6.1.2, §6.1.7, §6.1.8, §6.2.5; Popescu, Čech & Altmann (2011)
+    'h_point': 'A rank: the word at this rank occurs as many times as its rank (h = 12: the 12th '
+               'most frequent word occurs 12 times). The words up to this rank are mostly '
+               'function words, the words after it mostly content words.',
+    'gini_coef': '0 when every word occurs once (the richest vocabulary); higher = word use '
+                 'concentrated on fewer words.',
+    'lambda_pa': 'Higher = a richer vocabulary; it also reflects how neighbouring frequencies '
+                 'relate, so texts with the same TTR can differ.',
+    'thematic_concentration': 'Higher = the text is more focused on its topic: some content words '
+                              'are used as often as the most common function words.',
+    'zipf_exponent': 'Higher = frequency more concentrated on the few most frequent words.',
+    'brevity_b': 'Higher = frequent words are much shorter than rare ones. It falls as the text '
+                 'grows; compare texts of different length with brevity_b_window.',
+    # pos and syntactic — QUITA §6.2.2; Liu (2008) abstract; Jing & Liu (2015) abstract
+    'activity_ratio': 'Higher = more verbs than adjectives (an active, eventful style); lower = a '
+                      'more descriptive style.',
+    'arc_len_mean': 'Higher = words sit farther from the words they depend on, which makes '
+                    'sentences harder to process. Liu found averages below 3 words across 20 '
+                    'languages.',
+    'parse_depth_mean': 'Higher = deeper sentence trees (syntactic complexity in the hierarchical '
+                        'dimension); like arc_len_mean, it grows with sentence length.',
+    # readability — Ateşman (1997) p.74; Bezirci & Yılmaz (2010) p.371; Çetinkaya (2010) p.88,
+    # Table 13; Kalyoncu (2025) pp.102-105, Tables 36-39; Flesch (1948) p.230, Table 5;
+    # Kincaid et al. (1975); McLaughlin (1969) p.639; Smith & Senter (1967); Coleman & Liau (1975)
+    # p.284; Anderson (1983) p.493, Table 3
+    'atesman': '90-100 very easy, 70-89 easy, 50-69 medium, 30-49 difficult, 1-29 very difficult.',
+    'bezirci_yilmaz': 'Roughly the Turkish school grade the text suits: 7.34 means a 7th-8th '
+                      'grade reader.',
+    'cetinkaya_uzun': '0-34 frustration level (roughly grades 10-12), 35-50 instructional level '
+                      '(grades 8-9), 51 and above independent level (grades 5-7).',
+    'kalyoncu_k1': '<30 below grade 3, 30-40 grades 3-4, 40-50 grades 5-6, 50-60 grades 7-8, '
+                   '60-70 grades 9-10, 70-76 grades 11-12, 76-85 undergraduate, >85 graduate.',
+    'kalyoncu_k2': '<35 below grade 3, 35-45 grades 3-4, 45-55 grades 5-6, 55-60 grades 7-8, '
+                   '60-64 grades 9-10, 64-70 grades 11-12, 70-85 undergraduate, >85 graduate.',
+    'kalyoncu_k3': '<35 below grade 3, 35-45 grades 3-4, 45-55 grades 5-6, 55-60 grades 7-8, '
+                   '60-65 grades 9-10, 65-70 grades 11-12, 70-85 undergraduate, >85 graduate.',
+    'kalyoncu_k4': '<40 below grade 3, 40-50 grades 3-4, 50-55 grades 5-6, 55-59 grades 7-8, '
+                   '59-65 grades 9-10, 65-72 grades 11-12, 72-85 undergraduate, >85 graduate.',
+    'flesch_reading_ease': '0-30 very difficult, 30-50 difficult, 50-60 fairly difficult, 60-70 '
+                           'standard, 70-80 fairly easy, 80-90 easy, 90-100 very easy.',
+    'flesch_kincaid_grade': 'Approximately the US school grade level of the text.',
+    'smog': 'The school grade a reader must have reached to understand the text fully.',
+    'ari': 'Approximately the US school grade level of the text.',
+    'coleman_liau': 'Approximately the US school grade level of the text.',
+    'lix': 'Below 10 grade 1, 10-14 grade 2, 15-19 grade 3, 20-23 grade 4, 24-27 grade 5, 28-31 '
+           'grade 6, 32-35 grade 7, 36-39 grade 8, 40-43 grade 9, 44-47 grade 10, 48-51 grade 11, '
+           '52-55 grade 12, 56 and above college (English texts).',
+}
+
+
 # ── kaynakça ─────────────────────────────────────────────────────────
 # Künye dizeleri kısa işaretçidir; tam bibliyografik kayıt burada durur.
 # Her künye en az bir anahtarı birebir içerir ve her kayıt en az bir

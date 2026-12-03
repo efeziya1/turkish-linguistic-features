@@ -145,11 +145,21 @@ def test_cumle_sonu_anahtarlari_vocab_ile_uyumlu():
 # ── describe_feature ──────────────────────────────────────────────────
 
 
-def test_describe_on_iki_alan():
+def test_describe_on_uc_alan():
     d = describe_feature("mattr")
     assert set(d) == {"key", "group", "group_label", "description",
-                      "formula", "scale", "inputs", "params", "requires",
+                      "formula", "interpretation", "scale", "inputs", "params", "requires",
                       "citation", "references", "definitions"}
+
+
+def test_interpretation_keys_exist_and_are_not_empty():
+    """A typo in FEATURE_INTERPRETATIONS would never be shown (2026-12-03, Efe)."""
+    from turkish_linguistic_features.features._registry_texts import FEATURE_INTERPRETATIONS
+    for k, metin in FEATURE_INTERPRETATIONS.items():
+        get_group(k)                                  # KeyError if not a key
+        assert metin.strip(), k
+    assert describe_feature("mtld")["interpretation"].startswith("Higher")
+    assert describe_feature("pos_noun_ratio")["interpretation"] is None
 
 
 def test_describe_statik_anahtar():
