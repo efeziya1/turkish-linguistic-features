@@ -455,4 +455,9 @@ def _extract_features(
         # Boş metin ölçülemez (K4), `word_count` gibi; kelimesiz metinde 0 gerçek sayımdır.
         feats.update({k: (v if raw_text.strip() else math.nan) for k, v in sayimlar.items()})
 
+    # One meaning of an empty text (2026-12-03, Efe): only whitespace is empty for every group,
+    # so the character keys (char_count 6, whitespace_ratio 1.0) are NaN too, as for "" (K4).
+    # A text of only punctuation is not empty: its word counts stay a real 0.
+    if not raw_text.strip():
+        return {k: math.nan for k in feats}
     return feats

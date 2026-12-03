@@ -121,6 +121,9 @@ lemma-based values change.
 
 ### Fixed
 
+- A text of only whitespace is empty for every feature: all `nan`, as for `""`. The character
+  keys gave numbers for it (`char_count`, `whitespace_ratio = 1.0`) while the word keys gave
+  `nan`.
 - A CSV/TSV corpus without a `source` column, or with an empty `source` cell, gives the row the
   file name and its row number as `source` (`corpus-1`, `corpus-2`…); such rows used to get the
   bare file name or an empty `source`, so they could only be told apart by their order.

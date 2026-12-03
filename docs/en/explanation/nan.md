@@ -97,6 +97,9 @@ A value that cannot be computed is not filled with zero, because zero is a real 
 text with no pronouns has a pronoun share of 0, and that says something about the
 text. Showing an uncomputable value as zero would mix the two cases up.
 
+In an empty text (no characters, or only whitespace) every feature is `nan`. A text of
+only punctuation is not empty: its word count is a real 0.
+
 ## Why `nan` and not `None`
 
 `nan` is itself a number (`float`). So every value in the returned dictionary is a number,

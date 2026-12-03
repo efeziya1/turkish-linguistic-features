@@ -90,6 +90,9 @@ Hesaplanamayan değer sıfırla doldurulmaz, çünkü sıfır gerçek bir değer
 içermeyen bir metnin adıl oranı 0'dır ve bu, metin hakkında bir bilgidir. Hesaplanamayan
 değeri sıfırla göstermek bu iki durumu birbirine karıştırırdı.
 
+Boş metinde (hiç karakter yoksa ya da yalnız boşluk varsa) bütün öznitelikler `nan`'dır.
+Yalnız noktalamadan oluşan bir metin boş değildir: sözcük sayısı gerçek bir 0'dır.
+
 ## `nan` dönmeyen ama yanıltan durum: paragraf
 
 Paragraf sınırı boş satırla bulunur. Metinde boş satır yoksa metnin tamamı tek
