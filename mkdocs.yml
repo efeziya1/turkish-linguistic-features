@@ -63,12 +63,12 @@ nav:
       - Öğretici: tr/baslangic.md
       - Nasıl yapılır:
           - tr/nasil/index.md
-          - Tek metni analiz et: tr/nasil/tek-metin.md
-          - Derlemi CSV'ye çıkar: tr/nasil/korpus.md
-          - Metni parçalara böl: tr/nasil/segmentleme.md
-          - İki sürümü karşılaştır: tr/nasil/karsilastirma.md
-          - Bir özniteliğin kaynağını bul: tr/nasil/kunye.md
-          - Eşikleri değiştir: tr/nasil/parametreler.md
+          - Tek metni analiz etmek: tr/nasil/tek-metin.md
+          - Derlemi CSV'ye çıkarmak: tr/nasil/korpus.md
+          - Metni parçalara bölmek: tr/nasil/segmentleme.md
+          - İki sürümü karşılaştırmak: tr/nasil/karsilastirma.md
+          - Bir özniteliğin kaynağını bulmak: tr/nasil/kunye.md
+          - Eşikleri değiştirmek: tr/nasil/parametreler.md
       - Açıklama:
           - tr/aciklama/index.md
           - Kavramlar: tr/aciklama/kavramlar.md

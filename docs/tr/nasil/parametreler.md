@@ -1,4 +1,4 @@
-# Eşikleri değiştir
+# Eşikleri değiştirmek
 
 Pencere boyları, eşikler (İng. *thresholds*) ve örneklem sayıları `FeatureParams` içinde
 durur. Bunlara parametre (İng. *parameter*) denir; araçta 22 parametre var ve hepsi

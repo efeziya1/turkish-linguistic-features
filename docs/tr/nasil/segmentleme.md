@@ -1,4 +1,4 @@
-# Metni parçalara böl
+# Metni parçalara bölmek
 
 ## Neden gerekli
 
@@ -58,10 +58,10 @@ Artık 75 sözcük, yani parçanın %75'i: `1.0` eşiğinin altında, `0.5`'in
     sözcük gider. Derlemdeki kısa dosyalar hiç parça
     üretmeyebilir.
 
-## Derlemde doğrudan kullanın
+## Derlemde doğrudan kullanmak
 
 Bir derlemi parçalamak için `analyze_corpus`'a `segment_size` vermek yeter:
-[Derlemi CSV'ye çıkar](korpus.md#dosyalar-parcalara-bolerek-analiz-edin).
+[Derlemi CSV'ye çıkarmak](korpus.md#dosyalar-parcalara-bolerek-analiz-etmek).
 
 ## Tam imza
 

@@ -1,4 +1,4 @@
-# Tek metni analiz et
+# Tek metni analiz etmek
 
 ## En kısa hâli
 
@@ -42,7 +42,7 @@ katsayıları Türkçe metinlerden yeniden hesaplamıştır. Bu yüzden Türkçe
 
 `lang` yalnız `"tr"` ve `"en"` alır. Başka bir değer `ValueError` verir.
 
-## Yalnız bazı grupları isteyin
+## Yalnız bazı grupları istemek
 
 226 özniteliğin hepsi gerekmiyorsa grup seçilebilir; çıktı yalnız o grupların
 anahtarlarını taşır:
@@ -81,7 +81,7 @@ Gruplar ve Türkçede kaç öznitelik içerdikleri:
 Bir özniteliğin hangi grupta olduğunu `describe_feature(anahtar)["group"]`
 söyler.
 
-## Kendi sözcük dizilerinizi sayın
+## Kendi sözcük dizilerini saymak
 
 Hazır özniteliklerin dışında bir kalıp aranıyorsa `custom_ngrams` ile
 sözcük dizisi (İng. *n-gram*) olarak verilir:
@@ -213,7 +213,7 @@ aynıdır:
 Noktalama (`PUNCT`) ve simge (`SYM`) sözcük sayılmadığı için dizilerde eşleşmez. Etiketi
 spaCy modeli verir; aynı sözcük tümceye göre farklı etiket alabilir.
 
-## Sayılan birimleri görün
+## Sayılan birimleri görmek
 
 Bir sayının hangi sözcüklerden çıktığını denetlemek ya da kendi sayımını yapmak için
 özniteliklerin saydığı birimlerin kendisi görülebilir. `text_units`, özniteliklerin saydığı
@@ -253,7 +253,7 @@ Uzun metinlerde ilerlemeyi görmek için:
 oz = tlf.analyze(metin, lang="tr", show_progress=True)
 ```
 
-## Uyarıları susturun
+## Uyarıları susturmak
 
 İsteğe bağlı `wordfreq` paketi kurulu değilse araç
 `MissingDependencyWarning` uyarısı verir ve ona bağlı iki özniteliği (`wordfreq_*`)
@@ -266,7 +266,7 @@ oz = tlf.analyze(metin, lang="tr", warn=False)
 `warn=False` **hesaplamayı değiştirmez**, yalnız uyarıyı bastırır. Eksik
 öznitelik yine `nan` döner.
 
-## Farklı bir spaCy modeli kullanın
+## Farklı bir spaCy modeli kullanmak
 
 ```python
 oz = tlf.analyze(metin, lang="tr", model="tr_core_news_trf")
@@ -296,4 +296,4 @@ analyze(
 ) -> dict[str, float]
 ```
 
-`params` için → [Eşikleri değiştir](parametreler.md).
+`params` için → [Eşikleri değiştirmek](parametreler.md).

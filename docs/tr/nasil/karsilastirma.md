@@ -1,4 +1,4 @@
-# İki sürümü karşılaştır
+# İki sürümü karşılaştırmak
 
 Aynı metnin iki hâlini ölçmek — düzenleme öncesi/sonrası, çeviri/asıl,
 taslak/son — aracın en doğrudan kullanımıdır. Karşılaştırma adildir, çünkü iki hâl de
@@ -83,4 +83,4 @@ tlf.save_csv(satirlar, "oncesi-sonrasi.csv")
 ```
 
 Tabloda `label` sütunu `once` ya da `sonra`, `source` sütunu dosya adıdır; aynı `source`
-taşıyan iki satır bir çifttir. Klasör düzeni: [Derlemi CSV'ye çıkar](korpus.md).
+taşıyan iki satır bir çifttir. Klasör düzeni: [Derlemi CSV'ye çıkarmak](korpus.md).

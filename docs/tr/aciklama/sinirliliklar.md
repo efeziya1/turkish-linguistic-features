@@ -30,7 +30,7 @@ MTLD'nin 0,72 eşiği (McCarthy ve Jarvis 2010, s.385), HD-D'nin 42 sözcüklük
 (s.383) ve Brunet ölçüsünün 0,172 değeri (Brunet 1978, s.49) İngilizce ya da Fransızca
 metinlerle belirlendi ve Türkçe metinlerle sınanmadı. Türkçeye aktarılamayacakları
 söylenemez, ama aktarılabildikleri de gösterilmedi. Bir sabitin bir derlemde denenmesi
-için: [Eşikleri değiştir](../nasil/parametreler.md).
+için: [Eşikleri değiştirmek](../nasil/parametreler.md).
 
 ### On üç künye ikincil kaynaktan
 

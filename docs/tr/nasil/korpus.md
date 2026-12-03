@@ -1,4 +1,4 @@
-# Derlemi CSV'ye çıkar
+# Derlemi CSV'ye çıkarmak
 
 Derlem (İng. *corpus*), birlikte çözümlenecek metinlerdir. Bu sayfa bir derlemi tek
 seferde öznitelik tablosuna çevirmeyi anlatır.
@@ -59,7 +59,7 @@ satirlar = tlf.analyze_corpus("derlem/", lang="tr")
 tlf.save_csv(satirlar, "oznitelikler.csv")
 ```
 
-Dosyanın nereye kaydedildiği: [Öğretici, 7. adım](../baslangic.md#7-bir-derlemi-tabloya-cevirin).
+Dosyanın nereye kaydedildiği: [Öğretici, 7. adım](../baslangic.md#7-bir-derlemi-tabloya-cevirmek).
 
 ## Ne çıkıyor
 
@@ -84,7 +84,7 @@ CSV başlığı:
 label,source,segment_id,lemma_count,word_count,word_len_mean,entropy,yu...
 ```
 
-## İlerlemeyi görün
+## İlerlemeyi görmek
 
 Derlem büyükse:
 
@@ -98,7 +98,7 @@ satirlar = tlf.analyze_corpus("derlem/", lang="tr", show_progress=True)
   [3/3] metin3 #0
 ```
 
-## Dosyaları parçalara bölerek analiz edin
+## Dosyaları parçalara bölerek analiz etmek
 
 ```python
 satirlar = tlf.analyze_corpus("derlem/", lang="tr", segment_size=1000)
@@ -131,7 +131,7 @@ Tümce uzunluğu dağılımını etiketlere göre karşılaştıran çalışan �
     varsayılan `min_fill=1.0` ile **atılır**.
 
     Neden ve ne zaman parçalamak gerekir →
-    [Metni parçalara böl](segmentleme.md).
+    [Metni parçalara bölmek](segmentleme.md).
 
 ## Tam imza
 

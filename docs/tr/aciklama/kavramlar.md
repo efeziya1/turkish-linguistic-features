@@ -59,7 +59,7 @@ hesaplatılabilir.
 oz = tlf.analyze(metin, lang="tr", groups=["readability", "lexical"])
 ```
 
-Gruplar, içerikleri ve büyüklükleri [Tek metni analiz et](../nasil/tek-metin.md)
+Gruplar, içerikleri ve büyüklükleri [Tek metni analiz etmek](../nasil/tek-metin.md)
 sayfasındadır.
 
 ## Kalıptan üretilen anahtarlar
@@ -69,7 +69,7 @@ Bazı anahtarlar tek tek yazılmamıştır, kalıptan üretilir:
 - `char_*`: harf sıklık vektörü; iki dilde aynı 32 harfin her biri için bir anahtar
   (Türkçe ve İngilizce alfabelerin birleşimi: `char_a_ratio`, `char_ç_ratio` … `char_z_ratio`)
 - `ngram_*`: `custom_ngrams` ile verilen sözcük dizilerinin (İng. *n-grams*) sayaçları
-  ([nasıl](../nasil/tek-metin.md#kendi-sozcuk-dizilerinizi-sayn))
+  ([nasıl](../nasil/tek-metin.md#kendi-sozcuk-dizilerini-saymak))
 
 `describe_feature("char_a_ratio")` çağrısında `formula` ve `requires` alanları
 **grup düzeyinde** genel ifadedir, tek harfe özel değildir.
@@ -275,7 +275,7 @@ sürümü 3.4.2), `en_core_web_sm` 3.8.0, Akana 0.12.0.
 ## `FeatureParams`
 
 Pencere boyları, eşikler ve örneklem sayıları burada durur. Ayrıntı:
-[Eşikleri değiştir](../nasil/parametreler.md).
+[Eşikleri değiştirmek](../nasil/parametreler.md).
 
 Tümce eşikleri (`short_sent_threshold`, `long_sent_threshold`) **her dil için ayrı
 ölçülmüştür** (TR 4/17, EN 8/32).

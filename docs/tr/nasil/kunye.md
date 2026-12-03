@@ -1,4 +1,4 @@
-# Bir özniteliğin kaynağını bul
+# Bir özniteliğin kaynağını bulmak
 
 Bir çalışmada kullanılan sayının nereden geldiği yazılmalıdır.
 Araç bunu hazır verir: Her özniteliğin tanımı, formülü ve künyesi (İng. *citation*)
