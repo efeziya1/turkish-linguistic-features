@@ -121,6 +121,20 @@ lemma-based values change.
 
 ### Fixed
 
+- **Clear errors for wrong arguments, before any model is loaded or file is read.** A wrong
+  kind of argument raises `TypeError`, a wrong value `ValueError`, and the message shows the
+  right form: a text that is not a `str`, `groups="lexical"` (was split into letters),
+  `params` that is not a `FeatureParams`, `segment_size=True` or `10.5`, `min_fill` outside
+  0–1 (gave an empty list), a `phrase` that is neither a list nor a whole number, `save_csv`
+  given something other than a list of rows. `analyze_corpus` now checks `custom_ngrams` and
+  the segmenting arguments before reading the corpus.
+- **NumPy and pandas inputs.** Phrases, `groups` and `custom_ngrams` may be NumPy arrays or
+  pandas Series, and `n`, `top` NumPy whole numbers. NumPy numbers in `FeatureParams` no
+  longer turn values into `np.float64`.
+- `save_csv([])` gives a `UserWarning` instead of silently writing no file.
+- Two different `custom_ngrams` phrases that make the same key (`["a", "b"]` and `["a_b"]` →
+  `ngram_a_b_count`) raise `ValueError` before the analysis; one count silently overwrote the
+  other.
 - A text of only whitespace is empty for every feature: all `nan`, as for `""`. The character
   keys gave numbers for it (`char_count`, `whitespace_ratio = 1.0`) while the word keys gave
   `nan`.

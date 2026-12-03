@@ -17,8 +17,10 @@ verir — kaynak, dönem, tür, yazar, dil seviyesi. Kütüphane yorumlamaz.
 from __future__ import annotations
 
 import csv
+import warnings
 from pathlib import Path
 
+from ._checks import _check_segmenting, _check_text, _is_list_like
 from .alphabet import _ALFABE
 from .exceptions import LinguisticFeaturesError
 from .units.words import word_units
@@ -68,10 +70,8 @@ def segment_text(text: str, segment_size: int = 1000, min_fill: float = 1.0,
     list[str]
         Parçalar. Hiçbiri ``min_fill`` eşiğinin altında değildir.
     """
-    if unit not in ("word", "char"):
-        raise ValueError(f"unit must be 'word' or 'char', not {unit!r}")
-    if segment_size <= 0:
-        raise ValueError(f"segment_size must be positive: {segment_size}")
+    _check_text(text)
+    _check_segmenting(segment_size, min_fill, unit)
     if lang not in _ALFABE:
         raise ValueError(f"Unsupported language: {lang!r}. Expected one of: {sorted(_ALFABE)}")
 
@@ -273,7 +273,7 @@ def save_csv(records: list[dict[str, object]], output_path: str | Path) -> None:
         rows = analyze_corpus("korpus/")
         save_csv(rows, "sonuc.csv")
 
-    Sütunlar ilk kaydın anahtarlarından alınır. Boş liste hiçbir şey yazmaz.
+    Sütunlar ilk kaydın anahtarlarından alınır. Boş liste dosya yazmaz, ``UserWarning`` verir.
 
     ``csv.DictWriter`` etrafında ince bir sarmalayıcı; tek işi kodlamayı ve
     satır sonlarını doğru ayarlamak.
@@ -285,7 +285,17 @@ def save_csv(records: list[dict[str, object]], output_path: str | Path) -> None:
     output_path
         Hedef dosya. Üst klasörü varsayılmaz, çağıran oluşturur.
     """
+    if not _is_list_like(records) or not all(isinstance(r, dict) for r in records):
+        raise TypeError(
+            "records must be a list of rows, e.g. the output of analyze_corpus() or "
+            f"[analyze(text)], not {type(records).__name__}"
+        )
+    records = list(records)
     if not records:
+        # Nothing to write, but say so: the caller may be looking for the file (2026-12-03, Efe).
+        warnings.warn(f"save_csv: no rows, so {output_path} was not written. If the rows come "
+                      "from analyze_corpus(segment_size=...), every text may be shorter than "
+                      "segment_size.", UserWarning, stacklevel=2)
         return
     with Path(output_path).open("w", encoding="utf-8", newline="") as f:
         yazici = csv.DictWriter(f, fieldnames=list(records[0]))

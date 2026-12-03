@@ -413,18 +413,36 @@ def _obek_denetle(obek: Sequence[str]) -> None:
         raise ValueError("phrase is empty")
 
 
-def _obekleri_denetle(obekler: Sequence[Sequence[str]]) -> None:
+def _obekleri_denetle(obekler: Sequence[Sequence[str]], lang: str = "tr") -> None:
     """``custom_ngrams`` öbek listesi değilse ``TypeError``; her öbek ``_obek_denetle``'den geçer.
 
-    ``["diye"]`` (iç liste unutulmuş) ``[["diye"]]`` diye yazılmalı.
+    ``["diye"]`` (iç liste unutulmuş) ``[["diye"]]`` diye yazılmalı. Two different phrases that
+    make the same key (``["a", "b"]`` and ``["a_b"]`` → ``ngram_a_b_count``) raise
+    ``ValueError``: one count would overwrite the other (2026-12-03, Efe). The same search
+    written twice (``["ev"]``, ``["Ev"]``) is not a clash.
     """
-    if isinstance(obekler, str) or any(isinstance(o, str) for o in obekler):
+    if isinstance(obekler, str) or not isinstance(obekler, Sequence) or any(
+            isinstance(o, str) for o in obekler):
         raise TypeError(
             "custom_ngrams must be a list of phrases, each a list of words, "
             f"e.g. [['diye']], not {obekler!r}"
         )
     for obek in obekler:
         _obek_denetle(obek)
+    goruldu: dict[str, tuple[tuple[str, int], ...]] = {}
+    ilk_obek: dict[str, Sequence[str]] = {}
+    for obek in obekler:
+        ogeler = [_obek_ogesi(o, lang) for o in obek]
+        anahtar = "ngram_" + "_".join(yazim for _, _, yazim in ogeler) + "_count"
+        arama = tuple((aranan, alan) for aranan, alan, _ in ogeler)
+        if anahtar in goruldu and goruldu[anahtar] != arama:
+            raise ValueError(
+                f"custom_ngrams {list(ilk_obek[anahtar])!r} and {list(obek)!r} both make the key "
+                f"{anahtar!r}, so one count would overwrite the other. Count them in separate "
+                "analyze() calls."
+            )
+        goruldu.setdefault(anahtar, arama)
+        ilk_obek.setdefault(anahtar, obek)
 
 
 def word_ngram_counts(

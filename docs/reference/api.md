@@ -45,7 +45,7 @@ Extracts every feature from one text. Returns a flat `dict`; values are
 | `model` | spaCy model name. Defaults: `tr_core_news_md`, `en_core_web_sm` |
 | `groups` | Restrict to these groups; `None` means all |
 | `params` | Thresholds and window sizes. **`None` selects language-calibrated values** |
-| `custom_ngrams` | Word sequences to count, one key `ngram_{...}_count` each. In a phrase, a UD tag (`NOUN`, `VERB` …) matches any word with that tag; any other all-uppercase item of 2+ letters (`EV`, `GO`) matches any word with that lemma; anything else matches the lowercased written form. Matches stay inside a sentence. See `ngram_matches` for what matched |
+| `custom_ngrams` | Word sequences to count, one key `ngram_{...}_count` each. In a phrase, a UD tag (`NOUN`, `VERB` …) matches any word with that tag; any other all-uppercase item of 2+ letters (`EV`, `GO`) matches any word with that lemma; anything else matches the lowercased written form. Matches stay inside a sentence. Two different phrases that make the same key (`["a", "b"]`, `["a_b"]`) raise `ValueError`. See `ngram_matches` for what matched |
 | `show_progress` | Print progress to stdout |
 | `warn` | `False` silences `MissingDependencyWarning` and `ParagraphStructureWarning`; does not change the result |
 
@@ -97,8 +97,9 @@ tlf.ngram_matches("Bir gün geldi. Bir gün gitti. Bir gün döndü.", 2, top=2)
 # {'bir gün': 3, 'gün geldi': 1}
 ```
 
-`n` or `top` below 1 raises `ValueError`; a `top` that is not a whole number
-raises `TypeError`.
+`n` and `top` may be NumPy whole numbers too (`np.arange`, a pandas column).
+Below 1 raises `ValueError`; a value that is not a whole number raises
+`TypeError`.
 
 Sentence and position are not returned. For several texts, add the results up
 (`collections.Counter`). The text goes through the spaCy pipeline, as in
@@ -219,7 +220,8 @@ save_csv(
 ```
 
 Writes rows to CSV, UTF-8. The column order follows the first record's key
-order, so `label`, `source` and `segment_id` come first.
+order, so `label`, `source` and `segment_id` come first. An empty list writes
+no file and gives a `UserWarning`.
 
 ---
 
