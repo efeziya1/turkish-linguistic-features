@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Türkçe metinden 217, İngilizce metinden 187 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 217 quantitative linguistic features from Turkish text and 187 from English text">
+        <meta name="description" content="Türkçe metinden 226, İngilizce metinden 196 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 226 quantitative linguistic features from Turkish text and 196 from English text">
       
       
       
@@ -602,7 +602,7 @@
   <span class="md-ellipsis">
     
   
-    Tek metni analiz et
+    Tek metni analiz etmek
   
 
     
@@ -630,7 +630,7 @@
   <span class="md-ellipsis">
     
   
-    Derlemi CSV'ye çıkar
+    Derlemi CSV'ye çıkarmak
   
 
     
@@ -658,7 +658,7 @@
   <span class="md-ellipsis">
     
   
-    Metni parçalara böl
+    Metni parçalara bölmek
   
 
     
@@ -686,7 +686,7 @@
   <span class="md-ellipsis">
     
   
-    İki sürümü karşılaştır
+    İki sürümü karşılaştırmak
   
 
     
@@ -714,7 +714,7 @@
   <span class="md-ellipsis">
     
   
-    Bir özniteliğin kaynağını bul
+    Bir özniteliğin kaynağını bulmak
   
 
     
@@ -742,7 +742,7 @@
   <span class="md-ellipsis">
     
   
-    Eşikleri değiştir
+    Eşikleri değiştirmek
   
 
     
@@ -2220,9 +2220,9 @@ olmazdı.</p>
 <span class="n">nan_olan</span> <span class="o">=</span> <span class="p">[</span><span class="n">k</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">kisa</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">math</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">v</span><span class="p">)]</span>
 <span class="nb">len</span><span class="p">(</span><span class="n">kisa</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">nan_olan</span><span class="p">)</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code>(223, 44)
+<div class="highlight"><pre><span></span><code>(226, 44)
 </code></pre></div>
-<p>223 öznitelikten <strong>44'ü</strong> <code>nan</code>'dır. Örnekler:</p>
+<p>226 öznitelikten <strong>44'ü</strong> <code>nan</code>'dır. Örnekler:</p>
 <div class="highlight"><pre><span></span><code>['aspect_imp_ratio', 'aspect_perf_ratio', 'aspect_prog_ratio', 'dugast_u',
  'hdd', 'heaps_beta', 'honore_r', 'mattr']
 </code></pre></div>
@@ -2262,6 +2262,8 @@ döner ve araç bir <code>MissingDependencyWarning</code> uyarısı verir.</p>
 <p>Hesaplanamayan değer sıfırla doldurulmaz, çünkü sıfır gerçek bir değerdir: Hiç adıl
 içermeyen bir metnin adıl oranı 0'dır ve bu, metin hakkında bir bilgidir. Hesaplanamayan
 değeri sıfırla göstermek bu iki durumu birbirine karıştırırdı.</p>
+<p>Boş metinde (hiç karakter yoksa ya da yalnız boşluk varsa) bütün öznitelikler <code>nan</code>'dır.
+Yalnız noktalamadan oluşan bir metin boş değildir: sözcük sayısı gerçek bir 0'dır.</p>
 <h2 id="nan-donmeyen-ama-yanltan-durum-paragraf"><code>nan</code> dönmeyen ama yanıltan durum: paragraf<a class="headerlink" href="#nan-donmeyen-ama-yanltan-durum-paragraf" title="Permanent link">&para;</a></h2>
 <p>Paragraf sınırı boş satırla bulunur. Metinde boş satır yoksa metnin tamamı tek
 paragraf sayılır ve <code>para_len_mean</code> bütün metnin sözcük sayısına eşitlenir: değer

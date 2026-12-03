@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Türkçe metinden 217, İngilizce metinden 187 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 217 quantitative linguistic features from Turkish text and 187 from English text">
+        <meta name="description" content="Türkçe metinden 226, İngilizce metinden 196 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 226 quantitative linguistic features from Turkish text and 196 from English text">
       
       
       
@@ -594,7 +594,7 @@
   <span class="md-ellipsis">
     
   
-    Tek metni analiz et
+    Tek metni analiz etmek
   
 
     
@@ -622,7 +622,7 @@
   <span class="md-ellipsis">
     
   
-    Derlemi CSV'ye çıkar
+    Derlemi CSV'ye çıkarmak
   
 
     
@@ -650,7 +650,7 @@
   <span class="md-ellipsis">
     
   
-    Metni parçalara böl
+    Metni parçalara bölmek
   
 
     
@@ -678,7 +678,7 @@
   <span class="md-ellipsis">
     
   
-    İki sürümü karşılaştır
+    İki sürümü karşılaştırmak
   
 
     
@@ -706,7 +706,7 @@
   <span class="md-ellipsis">
     
   
-    Bir özniteliğin kaynağını bul
+    Bir özniteliğin kaynağını bulmak
   
 
     
@@ -734,7 +734,7 @@
   <span class="md-ellipsis">
     
   
-    Eşikleri değiştir
+    Eşikleri değiştirmek
   
 
     
@@ -2422,7 +2422,7 @@ published is a separate question — see the
 </tr>
 <tr>
 <td><code>punctuation</code></td>
-<td>20</td>
+<td>23</td>
 <td>Punctuation &amp; orthography</td>
 </tr>
 <tr>
@@ -3131,7 +3131,7 @@ published is a separate question — see the
 <tr>
 <td><code>arc_len_mean</code></td>
 <td>mean dependency distance (MDD2)</td>
-<td><code>mean over sentences of mean abs(word position - head position), punctuation removed, root excluded</code></td>
+<td><code>mean over sentences of mean abs(word position - head position), non-word tokens removed, root excluded</code></td>
 <td>at least 1 sentence with 2 words</td>
 <td>Liu (2008) eq. (1); text level from Jing &amp; Liu (2015) p.164, eq. (3) (MDD2)</td>
 </tr>
@@ -3835,7 +3835,7 @@ published is a separate question — see the
 </tbody>
 </table>
 <h2 id="punctuation-punctuation-orthography"><code>punctuation</code> — Punctuation &amp; orthography<a class="headerlink" href="#punctuation-punctuation-orthography" title="Permanent link">&para;</a></h2>
-<p>20 keys.</p>
+<p>23 keys.</p>
 <table>
 <thead>
 <tr>
@@ -3985,6 +3985,27 @@ published is a separate question — see the
 <td>share of all-caps words</td>
 <td><code>words with 2+ letters, all upper case / words with a letter</code></td>
 <td>at least 1 word with a letter</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>emoji_count</code></td>
+<td>number of emoji</td>
+<td><code>emoji shown as pictures; one per grapheme cluster</code></td>
+<td>non-empty text</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>emoji_ratio</code></td>
+<td>emoji per word (0.05 = 5 emoji in 100 words)</td>
+<td><code>emoji / words</code></td>
+<td>at least 1 word</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>emoji_variety</code></td>
+<td>number of distinct emoji</td>
+<td><code>distinct emoji, skin tone ignored</code></td>
+<td>non-empty text</td>
 <td>—</td>
 </tr>
 </tbody>

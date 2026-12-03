@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Türkçe metinden 217, İngilizce metinden 187 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 217 quantitative linguistic features from Turkish text and 187 from English text">
+        <meta name="description" content="Türkçe metinden 226, İngilizce metinden 196 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 226 quantitative linguistic features from Turkish text and 196 from English text">
       
       
       
@@ -594,7 +594,7 @@
   <span class="md-ellipsis">
     
   
-    Tek metni analiz et
+    Tek metni analiz etmek
   
 
     
@@ -622,7 +622,7 @@
   <span class="md-ellipsis">
     
   
-    Derlemi CSV'ye çıkar
+    Derlemi CSV'ye çıkarmak
   
 
     
@@ -650,7 +650,7 @@
   <span class="md-ellipsis">
     
   
-    Metni parçalara böl
+    Metni parçalara bölmek
   
 
     
@@ -678,7 +678,7 @@
   <span class="md-ellipsis">
     
   
-    İki sürümü karşılaştır
+    İki sürümü karşılaştırmak
   
 
     
@@ -706,7 +706,7 @@
   <span class="md-ellipsis">
     
   
-    Bir özniteliğin kaynağını bul
+    Bir özniteliğin kaynağını bulmak
   
 
     
@@ -734,7 +734,7 @@
   <span class="md-ellipsis">
     
   
-    Eşikleri değiştir
+    Eşikleri değiştirmek
   
 
     
@@ -2085,7 +2085,7 @@
 
 <h1 id="change-the-thresholds">Change the thresholds<a class="headerlink" href="#change-the-thresholds" title="Permanent link">&para;</a></h1>
 <p>Window sizes, thresholds and sample counts live in <code>FeatureParams</code>. These are the
-parameters; the tool has 21, and you can change all of them.</p>
+parameters; the tool has 22, and you can change all of them.</p>
 <h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">turkish_linguistic_features</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">tlf</span>
 
@@ -2229,8 +2229,12 @@ measured separately for each language — <a href="#the-sentence-thresholds-reso
 <p><code>akana_verb_suffix_diversity</code> picks 10 verbs at random from the text, counts how many
 different suffixes appear among them, and gives the mean over many such picks; the three
 <code>verb_suffix_*</code> fields set the size of a pick, the number of picks and the random seed.</p>
-<p>Window and sample sizes and <code>max_parse_depth</code> must be positive, and the short sentence
-threshold must not exceed the long one; otherwise <code>analyze</code> raises <code>ValueError</code>.</p>
+<p>The values are checked as soon as <code>FeatureParams(...)</code> is written. Window and sample sizes
+and <code>max_parse_depth</code> must be at least 1, <code>heaps_points</code> at least 2, <code>mtld_threshold</code>
+between 0 and 1; <code>vocd_sample_min</code> must not exceed <code>vocd_sample_max</code>, nor the short sentence
+threshold the long one. Otherwise an error is raised, naming the field and its default:</p>
+<div class="highlight"><pre><span></span><code>ValueError: mattr_window must be a whole number of at least 1 (default 50), not 0
+</code></pre></div>
 <h2 id="the-sentence-thresholds-resolve-per-language">The sentence thresholds resolve per language<a class="headerlink" href="#the-sentence-thresholds-resolve-per-language" title="Permanent link">&para;</a></h2>
 <p>These two fields have no single default; it depends on the language. The reason:
 Turkish sentences are shorter than English ones, so one threshold cannot serve both. The Turkish long-sentence threshold of 17 words counts 54% of

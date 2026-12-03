@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Türkçe metinden 217, İngilizce metinden 187 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 217 quantitative linguistic features from Turkish text and 187 from English text">
+        <meta name="description" content="Türkçe metinden 226, İngilizce metinden 196 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 226 quantitative linguistic features from Turkish text and 196 from English text">
       
       
       
@@ -602,7 +602,7 @@
   <span class="md-ellipsis">
     
   
-    Tek metni analiz et
+    Tek metni analiz etmek
   
 
     
@@ -630,7 +630,7 @@
   <span class="md-ellipsis">
     
   
-    Derlemi CSV'ye çıkar
+    Derlemi CSV'ye çıkarmak
   
 
     
@@ -658,7 +658,7 @@
   <span class="md-ellipsis">
     
   
-    Metni parçalara böl
+    Metni parçalara bölmek
   
 
     
@@ -686,7 +686,7 @@
   <span class="md-ellipsis">
     
   
-    İki sürümü karşılaştır
+    İki sürümü karşılaştırmak
   
 
     
@@ -714,7 +714,7 @@
   <span class="md-ellipsis">
     
   
-    Bir özniteliğin kaynağını bul
+    Bir özniteliğin kaynağını bulmak
   
 
     
@@ -742,7 +742,7 @@
   <span class="md-ellipsis">
     
   
-    Eşikleri değiştir
+    Eşikleri değiştirmek
   
 
     
@@ -2005,7 +2005,7 @@
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">turkish_linguistic_features</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">tlf</span>
 
 <span class="n">oz</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">analyze</span><span class="p">(</span><span class="s2">"Renksiz yeşil fikirler öfkeyle uyur."</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"tr"</span><span class="p">)</span>
-<span class="nb">len</span><span class="p">(</span><span class="n">oz</span><span class="p">)</span>               <span class="c1"># 223</span>
+<span class="nb">len</span><span class="p">(</span><span class="n">oz</span><span class="p">)</span>               <span class="c1"># 226</span>
 <span class="n">oz</span><span class="p">[</span><span class="s2">"word_len_mean"</span><span class="p">]</span>   <span class="c1"># 6.2</span>
 </code></pre></div>
 <p>Aracın Python'dan çağrılan <strong>on iki</strong> adı var, hepsi bu kadar:</p>
@@ -2027,7 +2027,7 @@
 </tr>
 <tr>
 <td><code>ngram_matches</code></td>
-<td>Verilen bir sözcük dizisinin (İng. <em>n-gram</em>) metinde neyle eşleştiğini, sıklıklarıyla gösterir; dizi sözcüklerden, sözlükbirimlerden ya da sözcük türü etiketlerinden (<code>["EV", "VERB"]</code>, <code>["ADJ", "NOUN"]</code> gibi) oluşabilir</td>
+<td>Verilen bir sözcük dizisinin (İng. <em>n-gram</em>) metinde neyle eşleştiğini, sıklıklarıyla gösterir; dizi sözcüklerden, sözlükbirimlerden ya da sözcük türü etiketlerinden (<code>["EV", "VERB"]</code>, <code>["ADJ", "NOUN"]</code> gibi) oluşabilir; dizi yerine bir sayı verilirse (<code>2</code>) o uzunluktaki bütün sözcük dizilerini en sık olandan başlayarak listeler</td>
 </tr>
 <tr>
 <td><code>text_units</code></td>

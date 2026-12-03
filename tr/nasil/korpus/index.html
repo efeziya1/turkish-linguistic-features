@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Türkçe metinden 217, İngilizce metinden 187 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 217 quantitative linguistic features from Turkish text and 187 from English text">
+        <meta name="description" content="Türkçe metinden 226, İngilizce metinden 196 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 226 quantitative linguistic features from Turkish text and 196 from English text">
       
       
       
@@ -27,7 +27,7 @@
     
     
       
-        <title>Derlemi CSV'ye çıkar - turkish-linguistic-features</title>
+        <title>Derlemi CSV'ye çıkarmak - turkish-linguistic-features</title>
       
     
     
@@ -78,7 +78,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#derlemi-csvye-ckar" class="md-skip">
+        <a href="#derlemi-csvye-ckarmak" class="md-skip">
           Ana içeriğe geç
         </a>
       
@@ -112,7 +112,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Derlemi CSV'ye çıkar
+              Derlemi CSV'ye çıkarmak
             
           </span>
         </div>
@@ -604,7 +604,7 @@
   <span class="md-ellipsis">
     
   
-    Tek metni analiz et
+    Tek metni analiz etmek
   
 
     
@@ -641,7 +641,7 @@
   <span class="md-ellipsis">
     
   
-    Derlemi CSV'ye çıkar
+    Derlemi CSV'ye çıkarmak
   
 
     
@@ -659,7 +659,7 @@
   <span class="md-ellipsis">
     
   
-    Derlemi CSV'ye çıkar
+    Derlemi CSV'ye çıkarmak
   
 
     
@@ -718,10 +718,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#ilerlemeyi-gorun" class="md-nav__link">
+  <a href="#ilerlemeyi-gormek" class="md-nav__link">
     <span class="md-ellipsis">
       
-        İlerlemeyi görün
+        İlerlemeyi görmek
       
     </span>
   </a>
@@ -729,10 +729,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#dosyalar-parcalara-bolerek-analiz-edin" class="md-nav__link">
+  <a href="#dosyalar-parcalara-bolerek-analiz-etmek" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Dosyaları parçalara bölerek analiz edin
+        Dosyaları parçalara bölerek analiz etmek
       
     </span>
   </a>
@@ -773,7 +773,7 @@
   <span class="md-ellipsis">
     
   
-    Metni parçalara böl
+    Metni parçalara bölmek
   
 
     
@@ -801,7 +801,7 @@
   <span class="md-ellipsis">
     
   
-    İki sürümü karşılaştır
+    İki sürümü karşılaştırmak
   
 
     
@@ -829,7 +829,7 @@
   <span class="md-ellipsis">
     
   
-    Bir özniteliğin kaynağını bul
+    Bir özniteliğin kaynağını bulmak
   
 
     
@@ -857,7 +857,7 @@
   <span class="md-ellipsis">
     
   
-    Eşikleri değiştir
+    Eşikleri değiştirmek
   
 
     
@@ -2075,10 +2075,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#ilerlemeyi-gorun" class="md-nav__link">
+  <a href="#ilerlemeyi-gormek" class="md-nav__link">
     <span class="md-ellipsis">
       
-        İlerlemeyi görün
+        İlerlemeyi görmek
       
     </span>
   </a>
@@ -2086,10 +2086,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#dosyalar-parcalara-bolerek-analiz-edin" class="md-nav__link">
+  <a href="#dosyalar-parcalara-bolerek-analiz-etmek" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Dosyaları parçalara bölerek analiz edin
+        Dosyaları parçalara bölerek analiz etmek
       
     </span>
   </a>
@@ -2127,7 +2127,7 @@
   
 
 
-<h1 id="derlemi-csvye-ckar">Derlemi CSV'ye çıkar<a class="headerlink" href="#derlemi-csvye-ckar" title="Permanent link">&para;</a></h1>
+<h1 id="derlemi-csvye-ckarmak">Derlemi CSV'ye çıkarmak<a class="headerlink" href="#derlemi-csvye-ckarmak" title="Permanent link">&para;</a></h1>
 <p>Derlem (İng. <em>corpus</em>), birlikte çözümlenecek metinlerdir. Bu sayfa bir derlemi tek
 seferde öznitelik tablosuna çevirmeyi anlatır.</p>
 <h2 id="klasor-duzeni">Klasör düzeni<a class="headerlink" href="#klasor-duzeni" title="Permanent link">&para;</a></h2>
@@ -2152,7 +2152,8 @@ etikettir:</strong></p>
 <p><strong>3. Tek bir CSV ya da TSV dosyası</strong> — <code>analyze_corpus("derlem.csv")</code>. Her satır bir
 metindir. Sütun başlıkları <code>text</code> (metin), <code>label</code> (etiket) ve <code>source</code> (kaynak) olur;
 Türkçeleri de kabul edilir (<code>metin</code>, <code>etiket</code>, <code>kaynak</code>). Yalnız metin sütunu zorunludur;
-kaynak sütunu yoksa dosyanın adı kullanılır. <code>.tsv</code> dosyası sekmeyle ayrılmış okunur.</p>
+<code>source</code> sütunu yoksa ya da bir satırın <code>source</code> hücresi boşsa o satırın <code>source</code> değeri, dosyanın
+adı ve başlık sayılmadan satırın numarasıdır (<code>derlem.csv</code> → <code>derlem-1</code>, <code>derlem-2</code>…). <code>.tsv</code> dosyası sekmeyle ayrılmış okunur.</p>
 <details class="note">
 <summary>Kabul edilen bütün başlıklar</summary>
 <table>
@@ -2187,9 +2188,9 @@ Bir metin çözümlenirken hata çıkarsa çalışma durur ve ileti hangi dosyad
 <span class="n">satirlar</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">analyze_corpus</span><span class="p">(</span><span class="s2">"derlem/"</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"tr"</span><span class="p">)</span>
 <span class="n">tlf</span><span class="o">.</span><span class="n">save_csv</span><span class="p">(</span><span class="n">satirlar</span><span class="p">,</span> <span class="s2">"oznitelikler.csv"</span><span class="p">)</span>
 </code></pre></div>
-<p>Dosyanın nereye kaydedildiği: <a href="../../baslangic/#7-bir-derlemi-tabloya-cevirin">Öğretici, 7. adım</a>.</p>
+<p>Dosyanın nereye kaydedildiği: <a href="../../baslangic/#7-bir-derlemi-tabloya-cevirmek">Öğretici, 7. adım</a>.</p>
 <h2 id="ne-ckyor">Ne çıkıyor<a class="headerlink" href="#ne-ckyor" title="Permanent link">&para;</a></h2>
-<p>Her dosya bir satır: 3 satır, 226 sütun. 226 sütun = 223 öznitelik (İng. <em>feature</em>) + üç
+<p>Her dosya bir satır: 3 satır, 229 sütun. 229 sütun = 226 öznitelik (İng. <em>feature</em>) + üç
 kimlik sütunu:</p>
 <div class="highlight"><pre><span></span><code>label=yazar_a  source=metin1     segment_id=0  ttr=1.0
 label=yazar_a  source=metin2     segment_id=0  ttr=1.0
@@ -2220,7 +2221,7 @@ label=yazar_b  source=metin3     segment_id=0  ttr=1.0
 <p>CSV başlığı:</p>
 <div class="highlight"><pre><span></span><code>label,source,segment_id,lemma_count,word_count,word_len_mean,entropy,yu...
 </code></pre></div>
-<h2 id="ilerlemeyi-gorun">İlerlemeyi görün<a class="headerlink" href="#ilerlemeyi-gorun" title="Permanent link">&para;</a></h2>
+<h2 id="ilerlemeyi-gormek">İlerlemeyi görmek<a class="headerlink" href="#ilerlemeyi-gormek" title="Permanent link">&para;</a></h2>
 <p>Derlem büyükse:</p>
 <div class="highlight"><pre><span></span><code><span class="n">satirlar</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">analyze_corpus</span><span class="p">(</span><span class="s2">"derlem/"</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"tr"</span><span class="p">,</span> <span class="n">show_progress</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 </code></pre></div>
@@ -2228,7 +2229,7 @@ label=yazar_b  source=metin3     segment_id=0  ttr=1.0
   [2/3] metin2 #0
   [3/3] metin3 #0
 </code></pre></div>
-<h2 id="dosyalar-parcalara-bolerek-analiz-edin">Dosyaları parçalara bölerek analiz edin<a class="headerlink" href="#dosyalar-parcalara-bolerek-analiz-edin" title="Permanent link">&para;</a></h2>
+<h2 id="dosyalar-parcalara-bolerek-analiz-etmek">Dosyaları parçalara bölerek analiz etmek<a class="headerlink" href="#dosyalar-parcalara-bolerek-analiz-etmek" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="n">satirlar</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">analyze_corpus</span><span class="p">(</span><span class="s2">"derlem/"</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"tr"</span><span class="p">,</span> <span class="n">segment_size</span><span class="o">=</span><span class="mi">1000</span><span class="p">)</span>
 </code></pre></div>
 <p>Örneğin 648 sözcüklük tek bir dosya içeren <code>tek_dosya/</code> klasöründe:</p>
@@ -2249,7 +2250,7 @@ böler. Bütün dosyaları birleştirip baştan sona 1000'er kesmez.
 Dolayısıyla her dosyanın sonunda <code>segment_size</code>'dan kısa bir artık kalır ve
 varsayılan <code>min_fill=1.0</code> ile <strong>atılır</strong>.</p>
 <p>Neden ve ne zaman parçalamak gerekir →
-<a href="../segmentleme/">Metni parçalara böl</a>.</p>
+<a href="../segmentleme/">Metni parçalara bölmek</a>.</p>
 </div>
 <h2 id="tam-imza">Tam imza<a class="headerlink" href="#tam-imza" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="n">analyze_corpus</span><span class="p">(</span>

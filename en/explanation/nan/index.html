@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Türkçe metinden 217, İngilizce metinden 187 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 217 quantitative linguistic features from Turkish text and 187 from English text">
+        <meta name="description" content="Türkçe metinden 226, İngilizce metinden 196 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 226 quantitative linguistic features from Turkish text and 196 from English text">
       
       
       
@@ -594,7 +594,7 @@
   <span class="md-ellipsis">
     
   
-    Tek metni analiz et
+    Tek metni analiz etmek
   
 
     
@@ -622,7 +622,7 @@
   <span class="md-ellipsis">
     
   
-    Derlemi CSV'ye çıkar
+    Derlemi CSV'ye çıkarmak
   
 
     
@@ -650,7 +650,7 @@
   <span class="md-ellipsis">
     
   
-    Metni parçalara böl
+    Metni parçalara bölmek
   
 
     
@@ -678,7 +678,7 @@
   <span class="md-ellipsis">
     
   
-    İki sürümü karşılaştır
+    İki sürümü karşılaştırmak
   
 
     
@@ -706,7 +706,7 @@
   <span class="md-ellipsis">
     
   
-    Bir özniteliğin kaynağını bul
+    Bir özniteliğin kaynağını bulmak
   
 
     
@@ -734,7 +734,7 @@
   <span class="md-ellipsis">
     
   
-    Eşikleri değiştir
+    Eşikleri değiştirmek
   
 
     
@@ -2220,9 +2220,9 @@ to tell.</p>
 <span class="n">nans</span> <span class="o">=</span> <span class="p">[</span><span class="n">k</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">short</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">math</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">v</span><span class="p">)]</span>
 <span class="nb">len</span><span class="p">(</span><span class="n">short</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">nans</span><span class="p">)</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code>(193, 41)
+<div class="highlight"><pre><span></span><code>(196, 41)
 </code></pre></div>
-<p><strong>41 of 193</strong> features are <code>nan</code>. Examples:</p>
+<p><strong>41 of 196</strong> features are <code>nan</code>. Examples:</p>
 <div class="highlight"><pre><span></span><code>['aspect_imp_ratio', 'aspect_perf_ratio', 'aspect_prog_ratio', 'brevity_b',
  'brevity_b_window', 'brunet_w', 'case_abl_ratio', 'case_acc_ratio']
 </code></pre></div>
@@ -2267,6 +2267,8 @@ Details: <a href="../limitations/">Limitations, paragraph features</a>.</p>
 <p>A value that cannot be computed is not filled with zero, because zero is a real value: a
 text with no pronouns has a pronoun share of 0, and that says something about the
 text. Showing an uncomputable value as zero would mix the two cases up.</p>
+<p>In an empty text (no characters, or only whitespace) every feature is <code>nan</code>. A text of
+only punctuation is not empty: its word count is a real 0.</p>
 <h2 id="why-nan-and-not-none">Why <code>nan</code> and not <code>None</code><a class="headerlink" href="#why-nan-and-not-none" title="Permanent link">&para;</a></h2>
 <p><code>nan</code> is itself a number (<code>float</code>). So every value in the returned dictionary is a number,
 and the table goes straight into <code>pandas</code>, <code>numpy</code>, R or CSV. With <code>None</code>, the column would

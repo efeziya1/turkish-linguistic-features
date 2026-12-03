@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Türkçe metinden 217, İngilizce metinden 187 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 217 quantitative linguistic features from Turkish text and 187 from English text">
+        <meta name="description" content="Türkçe metinden 226, İngilizce metinden 196 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 226 quantitative linguistic features from Turkish text and 196 from English text">
       
       
       
@@ -594,7 +594,7 @@
   <span class="md-ellipsis">
     
   
-    Tek metni analiz et
+    Tek metni analiz etmek
   
 
     
@@ -622,7 +622,7 @@
   <span class="md-ellipsis">
     
   
-    Derlemi CSV'ye çıkar
+    Derlemi CSV'ye çıkarmak
   
 
     
@@ -650,7 +650,7 @@
   <span class="md-ellipsis">
     
   
-    Metni parçalara böl
+    Metni parçalara bölmek
   
 
     
@@ -678,7 +678,7 @@
   <span class="md-ellipsis">
     
   
-    İki sürümü karşılaştır
+    İki sürümü karşılaştırmak
   
 
     
@@ -706,7 +706,7 @@
   <span class="md-ellipsis">
     
   
-    Bir özniteliğin kaynağını bul
+    Bir özniteliğin kaynağını bulmak
   
 
     
@@ -734,7 +734,7 @@
   <span class="md-ellipsis">
     
   
-    Eşikleri değiştir
+    Eşikleri değiştirmek
   
 
     
@@ -2227,7 +2227,7 @@ pass <code>lang="en"</code> explicitly.</p>
 </tr>
 <tr>
 <td><code>lang</code></td>
-<td><code>"tr"</code> (default) or <code>"en"</code>. Anything else raises <code>ValueError</code>. Changes the feature set (223 vs 193)</td>
+<td><code>"tr"</code> (default) or <code>"en"</code>. Anything else raises <code>ValueError</code>. Changes the feature set (226 vs 196)</td>
 </tr>
 <tr>
 <td><code>model</code></td>
@@ -2243,7 +2243,7 @@ pass <code>lang="en"</code> explicitly.</p>
 </tr>
 <tr>
 <td><code>custom_ngrams</code></td>
-<td>Word sequences to count, one key <code>ngram_{...}_count</code> each. In a phrase, a UD tag (<code>NOUN</code>, <code>VERB</code> …) matches any word with that tag; any other all-uppercase item of 2+ letters (<code>EV</code>, <code>GO</code>) matches any word with that lemma; anything else matches the lowercased written form. Matches stay inside a sentence. See <code>ngram_matches</code> for what matched</td>
+<td>Word sequences to count, one key <code>ngram_{...}_count</code> each. In a phrase, a UD tag (<code>NOUN</code>, <code>VERB</code> …) matches any word with that tag; any other all-uppercase item of 2+ letters (<code>EV</code>, <code>GO</code>) matches any word with that lemma; anything else matches the lowercased written form. Matches stay inside a sentence. Two different phrases that make the same key (<code>["a", "b"]</code>, <code>["a_b"]</code>) raise <code>ValueError</code>. See <code>ngram_matches</code> for what matched</td>
 </tr>
 <tr>
 <td><code>show_progress</code></td>
@@ -2263,9 +2263,10 @@ corpus is not. The check runs before any model is loaded.</p>
 <h2 id="ngram_matches"><code>ngram_matches</code><a class="headerlink" href="#ngram_matches" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="n">ngram_matches</span><span class="p">(</span>
     <span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
-    <span class="n">phrase</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+    <span class="n">phrase</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="nb">int</span><span class="p">,</span>
     <span class="n">lang</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"tr"</span><span class="p">,</span>
     <span class="n">model</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">top</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span>
 </code></pre></div>
 <p>What one <code>custom_ngrams</code> phrase matched in a text, most frequent first. The
@@ -2279,6 +2280,16 @@ matching is the same as in <code>analyze</code> (words, lemmas and UD tags; see 
 </code></pre></div>
 <div class="highlight"><pre><span></span><code>{'eski ev': 1, 'büyük bahçe': 1}
 </code></pre></div>
+<p>Given a whole number <code>n</code> instead of a phrase, every run of <code>n</code> words in the
+text is listed with its count, by lowercased written form, counted the same way
+(within a sentence, overlaps included). <code>top</code> keeps only the <code>top</code> most frequent
+entries, with a phrase or a number; ties keep the order of first occurrence.</p>
+<div class="highlight"><pre><span></span><code><span class="n">tlf</span><span class="o">.</span><span class="n">ngram_matches</span><span class="p">(</span><span class="s2">"Bir gün geldi. Bir gün gitti. Bir gün döndü."</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">top</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="c1"># {'bir gün': 3, 'gün geldi': 1}</span>
+</code></pre></div>
+<p><code>n</code> and <code>top</code> may be NumPy whole numbers too (<code>np.arange</code>, a pandas column).
+Below 1 raises <code>ValueError</code>; a value that is not a whole number raises
+<code>TypeError</code>.</p>
 <p>Sentence and position are not returned. For several texts, add the results up
 (<code>collections.Counter</code>). The text goes through the spaCy pipeline, as in
 <code>analyze</code>.</p>
@@ -2365,7 +2376,8 @@ such as <code>3.</code> are one word).</p>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span>
 </code></pre></div>
 <p>Writes rows to CSV, UTF-8. The column order follows the first record's key
-order, so <code>label</code>, <code>source</code> and <code>segment_id</code> come first.</p>
+order, so <code>label</code>, <code>source</code> and <code>segment_id</code> come first. An empty list writes
+no file and gives a <code>UserWarning</code>.</p>
 <hr />
 <h2 id="describe_feature"><code>describe_feature</code><a class="headerlink" href="#describe_feature" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="n">describe_feature</span><span class="p">(</span><span class="n">key</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">lang</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span>
@@ -2389,13 +2401,16 @@ that language's entry; without <code>lang</code> you get <code>{"tr": ..., "en":
 <hr />
 <h2 id="featureparams"><code>FeatureParams</code><a class="headerlink" href="#featureparams" title="Permanent link">&para;</a></h2>
 <p>A frozen dataclass (<code>frozen=True</code>) holding thresholds, window sizes and
-sample counts. Twenty-one fields; the full table is in
+sample counts. Twenty-two fields; the full table is in
 <a href="../../tr/nasil/parametreler/">TR</a> · <a href="../../en/how-to/parameters/">EN</a>.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p><code>short_sent_threshold</code> and <code>long_sent_threshold</code> default to <code>None</code>,
 which means "use the calibrated value for <code>lang</code>" (TR 4/17, EN 8/32).</p>
 </div>
+<p>Every field is checked when the object is created: a wrong kind (<code>"50"</code>, <code>2.0</code> for a
+whole number) raises <code>TypeError</code>, a value out of range (<code>mattr_window=0</code>,
+<code>mtld_threshold=2.0</code>) <code>ValueError</code>. The message names the field and its default.</p>
 <hr />
 <h2 id="exceptions-and-warnings">Exceptions and warnings<a class="headerlink" href="#exceptions-and-warnings" title="Permanent link">&para;</a></h2>
 <table>

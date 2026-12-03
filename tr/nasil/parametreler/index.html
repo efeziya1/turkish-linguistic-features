@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Türkçe metinden 217, İngilizce metinden 187 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 217 quantitative linguistic features from Turkish text and 187 from English text">
+        <meta name="description" content="Türkçe metinden 226, İngilizce metinden 196 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 226 quantitative linguistic features from Turkish text and 196 from English text">
       
       
       
@@ -27,7 +27,7 @@
     
     
       
-        <title>Eşikleri değiştir - turkish-linguistic-features</title>
+        <title>Eşikleri değiştirmek - turkish-linguistic-features</title>
       
     
     
@@ -78,7 +78,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#esikleri-degistir" class="md-skip">
+        <a href="#esikleri-degistirmek" class="md-skip">
           Ana içeriğe geç
         </a>
       
@@ -112,7 +112,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Eşikleri değiştir
+              Eşikleri değiştirmek
             
           </span>
         </div>
@@ -604,7 +604,7 @@
   <span class="md-ellipsis">
     
   
-    Tek metni analiz et
+    Tek metni analiz etmek
   
 
     
@@ -632,7 +632,7 @@
   <span class="md-ellipsis">
     
   
-    Derlemi CSV'ye çıkar
+    Derlemi CSV'ye çıkarmak
   
 
     
@@ -660,7 +660,7 @@
   <span class="md-ellipsis">
     
   
-    Metni parçalara böl
+    Metni parçalara bölmek
   
 
     
@@ -688,7 +688,7 @@
   <span class="md-ellipsis">
     
   
-    İki sürümü karşılaştır
+    İki sürümü karşılaştırmak
   
 
     
@@ -716,7 +716,7 @@
   <span class="md-ellipsis">
     
   
-    Bir özniteliğin kaynağını bul
+    Bir özniteliğin kaynağını bulmak
   
 
     
@@ -753,7 +753,7 @@
   <span class="md-ellipsis">
     
   
-    Eşikleri değiştir
+    Eşikleri değiştirmek
   
 
     
@@ -771,7 +771,7 @@
   <span class="md-ellipsis">
     
   
-    Eşikleri değiştir
+    Eşikleri değiştirmek
   
 
     
@@ -2083,9 +2083,9 @@
   
 
 
-<h1 id="esikleri-degistir">Eşikleri değiştir<a class="headerlink" href="#esikleri-degistir" title="Permanent link">&para;</a></h1>
+<h1 id="esikleri-degistirmek">Eşikleri değiştirmek<a class="headerlink" href="#esikleri-degistirmek" title="Permanent link">&para;</a></h1>
 <p>Pencere boyları, eşikler (İng. <em>thresholds</em>) ve örneklem sayıları <code>FeatureParams</code> içinde
-durur. Bunlara parametre (İng. <em>parameter</em>) denir; araçta 21 parametre var ve hepsi
+durur. Bunlara parametre (İng. <em>parameter</em>) denir; araçta 22 parametre var ve hepsi
 değiştirilebilir.</p>
 <h2 id="kullanm">Kullanım<a class="headerlink" href="#kullanm" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">turkish_linguistic_features</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">tlf</span>
@@ -2230,8 +2230,12 @@ ayrı ölçülmüştür — <a href="#tumce-esikleri-dile-gore-uygulanr">aşağ�
 <p><code>akana_verb_suffix_diversity</code>, metnin eylemlerinden rastgele 10'ar eylem seçip her seçimde
 kaç farklı ek görüldüğünü sayar ve bunun ortalamasını verir; üç <code>verb_suffix_*</code> alanı bu
 seçimin boyunu, sayısını ve rastgeleliğin tohumunu belirler.</p>
-<p>Pencere ve örneklem boyları ile <code>max_parse_depth</code> pozitif olmalı, kısa tümce eşiği de uzun
-eşikten büyük olmamalı; olmazsa <code>analyze</code> <code>ValueError</code> verir.</p>
+<p>Değerler <code>FeatureParams(...)</code> yazıldığı anda denetlenir. Pencere ve örneklem boyları ile
+<code>max_parse_depth</code> en az 1, <code>heaps_points</code> en az 2, <code>mtld_threshold</code> 0 ile 1 arasında olmalı;
+<code>vocd_sample_min</code> <code>vocd_sample_max</code>'tan, kısa tümce eşiği de uzun eşikten büyük olmamalı.
+Olmazsa hata verilir; mesaj alanın adını ve varsayılan değerini söyler:</p>
+<div class="highlight"><pre><span></span><code>ValueError: mattr_window must be a whole number of at least 1 (default 50), not 0
+</code></pre></div>
 <h2 id="tumce-esikleri-dile-gore-uygulanr">Tümce eşikleri dile göre uygulanır<a class="headerlink" href="#tumce-esikleri-dile-gore-uygulanr" title="Permanent link">&para;</a></h2>
 <p>Tablodaki iki alanın varsayılanı tek bir sayı değil, dile göre değişir. Nedeni şu: Türkçe
 tümceler İngilizce tümcelerden kısadır, aynı eşik iki dile uymaz. Türkçenin 17 sözcüklük uzun tümce

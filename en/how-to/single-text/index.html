@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Türkçe metinden 217, İngilizce metinden 187 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 217 quantitative linguistic features from Turkish text and 187 from English text">
+        <meta name="description" content="Türkçe metinden 226, İngilizce metinden 196 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 226 quantitative linguistic features from Turkish text and 196 from English text">
       
       
       
@@ -594,7 +594,7 @@
   <span class="md-ellipsis">
     
   
-    Tek metni analiz et
+    Tek metni analiz etmek
   
 
     
@@ -622,7 +622,7 @@
   <span class="md-ellipsis">
     
   
-    Derlemi CSV'ye çıkar
+    Derlemi CSV'ye çıkarmak
   
 
     
@@ -650,7 +650,7 @@
   <span class="md-ellipsis">
     
   
-    Metni parçalara böl
+    Metni parçalara bölmek
   
 
     
@@ -678,7 +678,7 @@
   <span class="md-ellipsis">
     
   
-    İki sürümü karşılaştır
+    İki sürümü karşılaştırmak
   
 
     
@@ -706,7 +706,7 @@
   <span class="md-ellipsis">
     
   
-    Bir özniteliğin kaynağını bul
+    Bir özniteliğin kaynağını bulmak
   
 
     
@@ -734,7 +734,7 @@
   <span class="md-ellipsis">
     
   
-    Eşikleri değiştir
+    Eşikleri değiştirmek
   
 
     
@@ -1294,6 +1294,17 @@
     <span class="md-ellipsis">
       
         What an item matches
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#most-frequent-word-sequences" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Most frequent word sequences
       
     </span>
   </a>
@@ -2159,6 +2170,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#most-frequent-word-sequences" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Most frequent word sequences
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#part-of-speech-tags" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2261,8 +2283,8 @@ values are numbers.</p>
 <div class="highlight"><pre><span></span><code><span class="n">tr</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">analyze</span><span class="p">(</span><span class="n">tr_text</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"tr"</span><span class="p">)</span>
 <span class="n">en</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">analyze</span><span class="p">(</span><span class="n">en_text</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"en"</span><span class="p">)</span>
 
-<span class="nb">len</span><span class="p">(</span><span class="n">tr</span><span class="p">)</span>   <span class="c1"># 223</span>
-<span class="nb">len</span><span class="p">(</span><span class="n">en</span><span class="p">)</span>   <span class="c1"># 193</span>
+<span class="nb">len</span><span class="p">(</span><span class="n">tr</span><span class="p">)</span>   <span class="c1"># 226</span>
+<span class="nb">len</span><span class="p">(</span><span class="n">en</span><span class="p">)</span>   <span class="c1"># 196</span>
 </code></pre></div>
 <p>The 30 extra Turkish features come from:</p>
 <ul>
@@ -2284,7 +2306,7 @@ Flesch is not given for Turkish text, nor Ateşman for English text.</p>
 <p>The <code>phonological</code> group has 14 features in Turkish and 12 in English.</p>
 <p><code>lang</code> accepts only <code>"tr"</code> and <code>"en"</code>. Anything else raises <code>ValueError</code>.</p>
 <h2 id="ask-for-specific-groups">Ask for specific groups<a class="headerlink" href="#ask-for-specific-groups" title="Permanent link">&para;</a></h2>
-<p>If you do not need all 223 features, pick groups; the output then carries
+<p>If you do not need all 226 features, pick groups; the output then carries
 only those groups' keys:</p>
 <div class="highlight"><pre><span></span><code><span class="n">oz</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">analyze</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"tr"</span><span class="p">,</span> <span class="n">groups</span><span class="o">=</span><span class="p">[</span><span class="s2">"readability"</span><span class="p">,</span> <span class="s2">"lexical"</span><span class="p">])</span>
 <span class="nb">len</span><span class="p">(</span><span class="n">oz</span><span class="p">)</span>     <span class="c1"># 48</span>
@@ -2325,8 +2347,8 @@ to the features you need.</p>
 <tr>
 <td><code>punctuation</code></td>
 <td>Punctuation &amp; orthography</td>
-<td>punctuation, capitals, digits</td>
-<td>20</td>
+<td>punctuation, capitals, digits, emoji</td>
+<td>23</td>
 </tr>
 <tr>
 <td><code>morphological</code></td>
@@ -2465,6 +2487,26 @@ matches every word carrying that lemma:</p>
 <p>The most frequent match comes first, and the counts add up to
 <code>ngram_ADJ_NOUN_count</code>. Sentence and position are not returned. Working example:
 <a href="https://github.com/efeziya1/turkish-linguistic-features/blob/main/examples/10_kelime_oruntuleri.py"><code>examples/10_kelime_oruntuleri.py</code></a>.</p>
+<h3 id="most-frequent-word-sequences">Most frequent word sequences<a class="headerlink" href="#most-frequent-word-sequences" title="Permanent link">&para;</a></h3>
+<p>Given a number instead of a phrase, <code>ngram_matches</code> lists every word sequence of that length
+in the text with its count: <code>2</code> gives all two-word sequences, <code>1</code> every word form. <code>top</code> keeps
+only the N most frequent:</p>
+<div class="highlight"><pre><span></span><code><span class="n">text</span> <span class="o">=</span> <span class="s2">"He went home. She went home. They went out."</span>
+<span class="n">tlf</span><span class="o">.</span><span class="n">ngram_matches</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"en"</span><span class="p">,</span> <span class="n">top</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="c1"># {'went home': 2, 'he went': 1}</span>
+</code></pre></div>
+<ul>
+<li>The counting follows the same rules as phrase search: words are lowercased, punctuation is
+  not counted, a sequence never crosses a sentence boundary, and overlapping sequences all
+  count.</li>
+<li>Words are counted by written form: <code>house</code> and <code>houses</code> are separate rows.</li>
+<li>Equal counts keep the order of first occurrence; at the <code>top</code> cut-off the one that occurs
+  first is kept.</li>
+<li><code>top</code> also works with a phrase: <code>tlf.ngram_matches(text, ["ADJ", "NOUN"], top=5)</code>.</li>
+<li>A match found by a phrase never has a higher count than in this list. With a word item the
+  two are equal; with a tag or lemma item the count can be lower, because the same written
+  form can carry another tag or lemma elsewhere.</li>
+</ul>
 <h3 id="part-of-speech-tags">Part-of-speech tags<a class="headerlink" href="#part-of-speech-tags" title="Permanent link">&para;</a></h3>
 <p>The tags come from the Universal Dependencies scheme and are the same in both languages:</p>
 <table>

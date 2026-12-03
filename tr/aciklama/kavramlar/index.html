@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Türkçe metinden 217, İngilizce metinden 187 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 217 quantitative linguistic features from Turkish text and 187 from English text">
+        <meta name="description" content="Türkçe metinden 226, İngilizce metinden 196 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 226 quantitative linguistic features from Turkish text and 196 from English text">
       
       
       
@@ -602,7 +602,7 @@
   <span class="md-ellipsis">
     
   
-    Tek metni analiz et
+    Tek metni analiz etmek
   
 
     
@@ -630,7 +630,7 @@
   <span class="md-ellipsis">
     
   
-    Derlemi CSV'ye çıkar
+    Derlemi CSV'ye çıkarmak
   
 
     
@@ -658,7 +658,7 @@
   <span class="md-ellipsis">
     
   
-    Metni parçalara böl
+    Metni parçalara bölmek
   
 
     
@@ -686,7 +686,7 @@
   <span class="md-ellipsis">
     
   
-    İki sürümü karşılaştır
+    İki sürümü karşılaştırmak
   
 
     
@@ -714,7 +714,7 @@
   <span class="md-ellipsis">
     
   
-    Bir özniteliğin kaynağını bul
+    Bir özniteliğin kaynağını bulmak
   
 
     
@@ -742,7 +742,7 @@
   <span class="md-ellipsis">
     
   
-    Eşikleri değiştir
+    Eşikleri değiştirmek
   
 
     
@@ -2342,7 +2342,7 @@
 <p><strong>Öznitelik</strong> (İng. <em>feature</em>), bir metinden çıkarılan tek bir sayıdır. <code>ttr</code>,
 <code>word_len_mean</code>, <code>atesman</code>: her biri bir özniteliktir. Adları küçük harfle, sözcükler alt çizgiyle
 ayrılarak yazılır.</p>
-<p>Türkçedeki 223 öznitelik, dayandıkları kaynak bakımından beş türe ayrılır:</p>
+<p>Türkçedeki 226 öznitelik, dayandıkları kaynak bakımından beş türe ayrılır:</p>
 <table>
 <thead>
 <tr>
@@ -2367,7 +2367,7 @@ ayrılarak yazılır.</p>
 </tr>
 <tr>
 <td><strong>Yalın tanım</strong> (İng. <em>plain definition</em>)</td>
-<td style="text-align: right;">11</td>
+<td style="text-align: right;">14</td>
 <td>Alanyazında adı olan bir ölçüye dayanmaz; künyesi yoktur</td>
 <td><code>question_sent_ratio</code>: soru işaretiyle biten tümcelerin payı</td>
 </tr>
@@ -2385,7 +2385,7 @@ ayrılarak yazılır.</p>
 </tr>
 </tbody>
 </table>
-<p>223 anahtarın 212'sinin künyesi vardır, 11'inin yoktur. Bu ayrım, hangi özniteliğin
+<p>226 anahtarın 212'sinin künyesi vardır, 14'ünün yoktur. Bu ayrım, hangi özniteliğin
 kaynağında yayımlanmış bir örnekle sınanabileceğini de belirler
 (<a href="../dogrulama/">Doğrulama sistemi</a>).</p>
 <p>Araç bir okunabilirlik formülünün yalnız sonucunu vermez; formüle giren ölçüleri, sözgelimi
@@ -2442,7 +2442,7 @@ anahtarlarıyla 13). Grup hem düzenlemeye hem seçmeye yarar: Yalnız gereken g
 hesaplatılabilir.</p>
 <div class="highlight"><pre><span></span><code><span class="n">oz</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">analyze</span><span class="p">(</span><span class="n">metin</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"tr"</span><span class="p">,</span> <span class="n">groups</span><span class="o">=</span><span class="p">[</span><span class="s2">"readability"</span><span class="p">,</span> <span class="s2">"lexical"</span><span class="p">])</span>
 </code></pre></div>
-<p>Gruplar, içerikleri ve büyüklükleri <a href="../../nasil/tek-metin/">Tek metni analiz et</a>
+<p>Gruplar, içerikleri ve büyüklükleri <a href="../../nasil/tek-metin/">Tek metni analiz etmek</a>
 sayfasındadır.</p>
 <h2 id="kalptan-uretilen-anahtarlar">Kalıptan üretilen anahtarlar<a class="headerlink" href="#kalptan-uretilen-anahtarlar" title="Permanent link">&para;</a></h2>
 <p>Bazı anahtarlar tek tek yazılmamıştır, kalıptan üretilir:</p>
@@ -2450,7 +2450,7 @@ sayfasındadır.</p>
 <li><code>char_*</code>: harf sıklık vektörü; iki dilde aynı 32 harfin her biri için bir anahtar
   (Türkçe ve İngilizce alfabelerin birleşimi: <code>char_a_ratio</code>, <code>char_ç_ratio</code> … <code>char_z_ratio</code>)</li>
 <li><code>ngram_*</code>: <code>custom_ngrams</code> ile verilen sözcük dizilerinin (İng. <em>n-grams</em>) sayaçları
-  (<a href="../../nasil/tek-metin/#kendi-sozcuk-dizilerinizi-sayn">nasıl</a>)</li>
+  (<a href="../../nasil/tek-metin/#kendi-sozcuk-dizilerini-saymak">nasıl</a>)</li>
 </ul>
 <p><code>describe_feature("char_a_ratio")</code> çağrısında <code>formula</code> ve <code>requires</code> alanları
 <strong>grup düzeyinde</strong> genel ifadedir, tek harfe özel değildir.</p>
@@ -2524,6 +2524,10 @@ içeriyorsa sözcüktür</strong> (İng. <em>word</em>); içermiyorsa sayılmaz.
 <tr>
 <td><code>Bu — bir deneme ...</code></td>
 <td><code>Bu</code>, <code>bir</code>, <code>deneme</code>: tek başına duran <code>—</code> ve <code>...</code> sözcük değil</td>
+</tr>
+<tr>
+<td><code>Çok güzel😀</code>, <code>1️⃣ madde</code></td>
+<td><code>Çok</code>, <code>güzel</code>; <code>madde</code>: sözcüğün kenarındaki emoji noktalama gibi atılır, yalnız emojiden oluşan birim (rakam emojisi de) sözcük değil. Emoji Unicode'un tanımıdır: ©, ® ve ™ de emojidir; okunan <code>°</code> ve <code>₺</code> kalır</td>
 </tr>
 <tr>
 <td><code>3. kat</code> · <code>Sonuç 3.</code></td>
@@ -2633,7 +2637,8 @@ sonunu yitirirdi (<code>Cevap tek: o. Başka yok.</code> iki tümcedir).</p>
 <li>bazı <strong>okunabilirlik formülleri</strong> kendi kaynaklarının sayım kuralını izler
   (aşağıdaki tablo);</li>
 <li><strong>sözdizimsel öznitelikler</strong> (<code>syntactic</code>) spaCy'nin türcelerini ve ayrıştırıcısının
-  (İng. <em>parser</em>) bulduğu tümceleri kullanır.</li>
+  (İng. <em>parser</em>) bulduğu tümceleri kullanır. Sözcük kuralı aynıdır: noktalama ve içinde
+  harf ya da rakam olmayan türceler (emoji) sözcük sayılmaz.</li>
 </ul>
 <h3 id="okunabilirlik-formullerinde-saym">Okunabilirlik formüllerinde sayım<a class="headerlink" href="#okunabilirlik-formullerinde-saym" title="Permanent link">&para;</a></h3>
 <p>Bazı okunabilirlik formüllerinin kaynağı sözcüğün ya da tümcenin nasıl sayılacağını kendisi
@@ -2727,7 +2732,7 @@ biçimbirim çözümlemesi · Türkçe sözlükbirim · özel adlar
    ↓  3. aracın kuralları
 sözcük ve tümce sınırları; her sözcük etiketini kendi türcesinden alır
    ↓  4. öznitelik hesaplayıcıları
-223 sayı (İngilizcede 193)
+226 sayı (İngilizcede 196)
 </code></pre></div>
 <p>Akana, Türkçe biçimbirim çözümleyicisidir: Zemberek'in kurallarını taşıyan, Rust ile yazılmış ve
 Python'dan çağrılan bir pakettir. Java gibi ek bir ortam gerektirmez. Bir sözcüğün birden çok
@@ -2735,14 +2740,14 @@ Python'dan çağrılan bir pakettir. Java gibi ek bir ortam gerektirmez. Bir sö
 Çözümlemeleri ağaç bankalarından çıkarılmış sıklıklarına göre sıralar ve tümcedeki yakın
 sözcüklere bakan birkaç kuralla düzeltir.</p>
 <p><strong>spaCy modeli ve Akana sonuçların parçasıdır.</strong> Biri değişirse ona dayanan öznitelikler de
-değişir. Türkçedeki 223 öznitelikten 105'i bu iki çözümleyiciden en az birine dayanır; kalan
+değişir. Türkçedeki 226 öznitelikten 105'i bu iki çözümleyiciden en az birine dayanır; kalan
 118'i yalnız aracın kendi kurallarıyla hesaplanır. Bu yüzden bir sonucu yeniden
 üretebilmek için aracın sürümüyle birlikte spaCy modelinin ve Akana'nın sürümü de verilmelidir.
 Aracın sınandığı sürümler: Python 3.12, spaCy 3.8.16, <code>tr_core_news_md</code> 1.0 (model
 sürümü 3.4.2), <code>en_core_web_sm</code> 3.8.0, Akana 0.12.0.</p>
 <h2 id="featureparams"><code>FeatureParams</code><a class="headerlink" href="#featureparams" title="Permanent link">&para;</a></h2>
 <p>Pencere boyları, eşikler ve örneklem sayıları burada durur. Ayrıntı:
-<a href="../../nasil/parametreler/">Eşikleri değiştir</a>.</p>
+<a href="../../nasil/parametreler/">Eşikleri değiştirmek</a>.</p>
 <p>Tümce eşikleri (<code>short_sent_threshold</code>, <code>long_sent_threshold</code>) <strong>her dil için ayrı
 ölçülmüştür</strong> (TR 4/17, EN 8/32).</p>
 <h2 id="oznitelik-dizini">Öznitelik dizini<a class="headerlink" href="#oznitelik-dizini" title="Permanent link">&para;</a></h2>
