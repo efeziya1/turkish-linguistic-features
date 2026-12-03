@@ -8,6 +8,8 @@ isim demektir, ``["ADJ", "NOUN"]`` sıfat + isim. Eşleşme tümce sınırını 
 ``analyze`` her öbek için bir sayı döndürür (``ngram_bir_NOUN_count``).
 ``ngram_matches`` aynı öbeğin metinde **hangi sözcüklerle** eşleştiğini,
 en sık olandan başlayarak verir; sayıların toplamı ``analyze``'dakiyle aynıdır.
+Öbek yerine bir sayı verilirse (``2``) metindeki bütün ikililer listelenir;
+``top=10`` yalnız en sık 10'unu bırakır.
 
     python examples/10_kelime_oruntuleri.py metin.txt
 
@@ -25,6 +27,7 @@ from _demo import DEMO_METINLER, demo_metni
 DIL = "tr"
 OBEKLER = [["ve"], ["bir", "NOUN"], ["ADJ", "NOUN"], ["NOUN", "VERB"]]
 GOSTERILECEK = 5           # öbek başına gösterilen eşleşme
+EN_SIK = 10                # most frequent two-word sequences shown
 KARSILASTIRILAN = ["ADJ", "NOUN"]
 
 
@@ -56,6 +59,12 @@ def main() -> None:
               f"{len(eslesmeler)} farklı biçim")
         for bicim, sayi in list(eslesmeler.items())[:GOSTERILECEK]:
             print(f"  {bicim:<30}{sayi:>4}")
+
+    # A number instead of a phrase lists every word sequence of that length; `top` keeps
+    # only the most frequent ones.
+    print(f"\n-- En sık {EN_SIK} ikili " + "-" * 36)
+    for dizi, sayi in tlf.ngram_matches(metin, 2, lang=DIL, top=EN_SIK).items():
+        print(f"  {dizi:<30}{sayi:>4}")
 
     # Birden çok metin: her metnin sonucunu Counter ile toplayın.
     print(f"\n-- Etikete göre en sık {' '.join(KARSILASTIRILAN)} " + "-" * 20)

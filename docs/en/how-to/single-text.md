@@ -159,6 +159,29 @@ The most frequent match comes first, and the counts add up to
 `ngram_ADJ_NOUN_count`. Sentence and position are not returned. Working example:
 [`examples/10_kelime_oruntuleri.py`](https://github.com/efeziya1/turkish-linguistic-features/blob/main/examples/10_kelime_oruntuleri.py).
 
+### Most frequent word sequences
+
+Given a number instead of a phrase, `ngram_matches` lists every word sequence of that length
+in the text with its count: `2` gives all two-word sequences, `1` every word form. `top` keeps
+only the N most frequent:
+
+```python
+text = "He went home. She went home. They went out."
+tlf.ngram_matches(text, 2, lang="en", top=2)
+# {'went home': 2, 'he went': 1}
+```
+
+- The counting follows the same rules as phrase search: words are lowercased, punctuation is
+  not counted, a sequence never crosses a sentence boundary, and overlapping sequences all
+  count.
+- Words are counted by written form: `house` and `houses` are separate rows.
+- Equal counts keep the order of first occurrence; at the `top` cut-off the one that occurs
+  first is kept.
+- `top` also works with a phrase: `tlf.ngram_matches(text, ["ADJ", "NOUN"], top=5)`.
+- A match found by a phrase never has a higher count than in this list. With a word item the
+  two are equal; with a tag or lemma item the count can be lower, because the same written
+  form can carry another tag or lemma elsewhere.
+
 ### Part-of-speech tags
 
 The tags come from the Universal Dependencies scheme and are the same in both languages:

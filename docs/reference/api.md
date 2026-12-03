@@ -62,9 +62,10 @@ See: [TR](../tr/nasil/tek-metin.md) · [EN](../en/how-to/single-text.md)
 ```python
 ngram_matches(
     text: str,
-    phrase: list[str],
+    phrase: list[str] | int,
     lang: str = "tr",
     model: str | None = None,
+    top: int | None = None,
 ) -> dict[str, int]
 ```
 
@@ -85,6 +86,19 @@ tlf.ngram_matches("Eski ev yıkıldı. Büyük bahçe kaldı.", ["ADJ", "NOUN"])
 ```text
 {'eski ev': 1, 'büyük bahçe': 1}
 ```
+
+Given a whole number `n` instead of a phrase, every run of `n` words in the
+text is listed with its count, by lowercased written form, counted the same way
+(within a sentence, overlaps included). `top` keeps only the `top` most frequent
+entries, with a phrase or a number; ties keep the order of first occurrence.
+
+```python
+tlf.ngram_matches("Bir gün geldi. Bir gün gitti. Bir gün döndü.", 2, top=2)
+# {'bir gün': 3, 'gün geldi': 1}
+```
+
+`n` or `top` below 1 raises `ValueError`; a `top` that is not a whole number
+raises `TypeError`.
 
 Sentence and position are not returned. For several texts, add the results up
 (`collections.Counter`). The text goes through the spaCy pipeline, as in

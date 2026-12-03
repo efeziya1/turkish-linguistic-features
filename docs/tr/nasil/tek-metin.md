@@ -165,6 +165,28 @@ En sık eşleşme önce gelir; sayıların toplamı `ngram_ADJ_NOUN_count` ile
 aynıdır. Tümce ve konum bilgisi verilmez. Çalışan örnek:
 [`examples/10_kelime_oruntuleri.py`](https://github.com/efeziya1/turkish-linguistic-features/blob/main/examples/10_kelime_oruntuleri.py).
 
+### En sık sözcük dizileri
+
+Dizi yerine bir sayı verilirse metindeki o uzunluktaki bütün sözcük dizileri sıklıklarıyla
+listelenir: `2` bütün ikilileri, `1` her sözcük biçimini verir. `top` yalnız en sık ilk
+N diziyi bırakır:
+
+```python
+metin = "Bir gün geldi. Bir gün gitti. Bir gün döndü."
+tlf.ngram_matches(metin, 2, lang="tr", top=2)
+# {'bir gün': 3, 'gün geldi': 1}
+```
+
+- Sayım dizi aramasıyla aynı kurallara uyar: sözcükler küçük harfe indirilir, noktalama
+  sayılmaz, dizi tümce sınırını aşmaz, üst üste binen diziler de sayılır.
+- Sözcükler yazılı biçimiyle sayılır: `ev` ile `eve` ayrı satırlardır.
+- Eşit sayıda olanlar metindeki ilk geçiş sırasıyla gelir; `top` kesiminde eşit olanlardan
+  önce geçen alınır.
+- `top` diziyle de kullanılır: `tlf.ngram_matches(metin, ["ADJ", "NOUN"], top=5)`.
+- Bir dizinin bulduğu bir eşleşmenin sayısı bu listedeki sayısını geçmez. Sözcük ögesinde
+  ikisi aynıdır; etiket ya da sözlükbirim ögesinde daha az çıkabilir, çünkü aynı yazılı biçim
+  başka bir yerde başka etiket ya da sözlükbirim alabilir.
+
 ### Sözcük türü etiketleri
 
 Etiketler Evrensel Bağımlılıklar (İng. *Universal Dependencies*) şemasından gelir ve iki dilde
