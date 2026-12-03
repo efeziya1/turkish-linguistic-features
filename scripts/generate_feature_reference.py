@@ -22,7 +22,12 @@ from turkish_linguistic_features.features.registry import (
     describe_feature,
 )
 
-BASLIK = """<!-- GENERATED FILE — do not edit by hand.
+BASLIK = """---
+hide:
+  - navigation
+---
+
+<!-- GENERATED FILE — do not edit by hand.
      Source: scripts/generate_feature_reference.py
      To regenerate:
        python scripts/generate_feature_reference.py -->

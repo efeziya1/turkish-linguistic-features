@@ -1,3 +1,8 @@
+---
+hide:
+  - navigation
+---
+
 <!-- GENERATED FILE — do not edit by hand.
      Source: scripts/generate_feature_reference.py
      To regenerate:
