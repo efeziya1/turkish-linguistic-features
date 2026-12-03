@@ -4,6 +4,7 @@ import pytest
 
 from turkish_linguistic_features.features.phonetic import (
     _syllabify_tr,
+    birim_heceleri_sirayla,
     birim_hecesi,
     hece_say,
     sentence_syllable_stats,
@@ -47,6 +48,21 @@ def test_ingilizce_unluler_yaziya_gore():
     assert vowel_ratios("boat", "en")["back_vowel_ratio"] == 0.5
     assert vowel_ratios("see", "en")["front_vowel_ratio"] == pytest.approx(2 / 3, abs=1e-4)
     assert vowel_ratios("sky", "en")["vowel_ratio"] == 0.0
+
+
+def test_aksanli_harf_duz_karsiligiyla_sayilir():
+    """``kâr`` = k, a, r; ``café`` = c, a, f, e; ``w`` paydada (2026-11-29, Efe)."""
+    assert vowel_ratios("kâr", "tr") == {"vowel_ratio": round(1 / 3, 5),
+                                         "front_vowel_ratio": 0.0,
+                                         "back_vowel_ratio": round(1 / 3, 5)}
+    assert vowel_ratios("café", "en")["vowel_ratio"] == 0.5
+    assert vowel_ratios("Show", "tr")["vowel_ratio"] == 0.25
+    assert vowel_ratios("Müller", "en")["front_vowel_ratio"] == round(2 / 6, 5)
+
+
+def test_unlu_uyumu_aksanli_unlu():
+    """``kâğıt`` a, ı → kalın, uyumlu; önce tek ünlülü sayılıp dışarıda kalıyordu."""
+    assert vowel_harmony_ratios(["kâğıt"])["harmony_fronting_ratio"] == 1.0
 
 
 # ── ünlü uyumu ────────────────────────────────────────────────────────
@@ -249,6 +265,48 @@ def test_hece_say_ingilizce_textstat():
 
 
 @pytest.mark.cmudict            # İngilizce hece sayımı
+@pytest.mark.parametrize(("sozcuk", "hece"), [
+    ("Galileo's", 4), ("Galileo’s", 4), ("Elena’s", 3), ("it's", 1), ("students'", 2),
+    ("James's", 1),                 # s sesinden sonraki ek hecesi sayılmaz (2026-11-29, Efe)
+])
+def test_hece_say_ingilizce_iyelik(sozcuk, hece):
+    """İyelik ``'s`` ayrılır, yalnız sözcük sayılır."""
+    assert hece_say(sozcuk, "en") == hece
+
+
+@pytest.mark.cmudict            # İngilizce hece sayımı
+@pytest.mark.parametrize(("sozcuk", "hece"), [
+    ("1st", 1), ("2nd", 2), ("3rd", 1), ("21st", 3), ("80th", 3), ("100th", 3), ("12TH", 1),
+    ("1990s", 4), ("80s", 2), ("1990's", 4), ("2000s", 3), ("18s", 2), ("2008's", 4),
+    ("6s", 2), ("2006's", 5),
+])
+def test_hece_say_ingilizce_sira_sayisi_ve_onyil(sozcuk, hece):
+    """Sıra sayısı ve on yıl sayının okunuşundan (2026-11-29, Efe)."""
+    assert hece_say(sozcuk, "en") == hece
+
+
+@pytest.mark.cmudict            # İngilizce hece sayımı
+@pytest.mark.parametrize(("birim", "hece"), [
+    ("and/or", 2), ("Hypothesize/Predict", 6),          # eğik çizgi okunmaz
+    ("X1", 2), ("H0", 3),                                # harf + sayı
+    ("1/2", 4), ("45/224", 11),                          # kesir: "over"
+    ("2008/09", 7), ("2011/2012", 8),                    # yıl aralığı
+    ("3/13/2008", 7),                                    # tarih
+    ("3:15", 3), ("2:1", 2),                             # saat, skor
+    ("4x4", 3), ("4+4", 3),                              # "by", "plus"
+    ("https://x.org/a/b", None),
+    ("DF", 2), ("NHS", 3), ("NASA", 2),                  # ünlüsüz büyük harf: harf harf
+    ("kg", 3), ("cm", 4), ("mph", 4),                    # birim kısaltması
+    ("100m", 5), ("5kg", 4), ("10p", 2), ("2.5l", 5),    # sayıya bitişik birim
+    ("£500m", 6), ("$5bn", 5), ("£50k", 5),              # tutar
+    ("30s", 2), ("5G", None),                            # 30s = thirties; 5G okunmaz
+])
+def test_ingilizce_yazimdan_okunabilen_bicimler(birim, hece):
+    """Türkçedeki yazım kurallarının İngilizce karşılıkları (2026-11-29, Efe)."""
+    assert birim_hecesi(birim, "en") == hece
+
+
+@pytest.mark.cmudict            # İngilizce hece sayımı
 def test_hece_say_ingilizce_unlusuz_kelime():
     """textstat 0 verirse 1 sayılır (2026-09-16, Efe)."""
     assert hece_say("shh", "en") == 1
@@ -400,6 +458,7 @@ def test_rounding_bos_girdi_nan():
     ("tv", 2), ("Hz", 2), ("Cgt", 3),   # ünlüsüz kısaltma her yazımda harf harf
     ("G.Saray", 3),              # noktalı baş harf + sözcük: ge + saray (doğrusu 5, kabul)
     ("F.Bahçe'nin", 4), ("T.S.K.'leri", 5),
+    ("2013/2014", 10), ("2010/11", 6), ("5281/14", 12),    # yıl aralığı; kanun numarası kesir
 ])
 def test_yazimdan_okunabilen_bicimler(birim, hece):
     assert birim_hecesi(birim, "tr") == hece
@@ -412,9 +471,18 @@ def test_okunusu_belirsiz_bicim_sayilmaz(birim):
 
 
 @pytest.mark.parametrize("birim", ["s", "b", "m", "x"])
-def test_tek_kucuk_unsuz_harf_sayilmaz(birim):
-    """Tek başına küçük ünsüz harf okunmaz: ``m`` metre de olabilir harf de (2026-11-26, Efe)."""
-    assert birim_hecesi(birim, "tr") is None
+def test_tek_kucuk_unsuz_harf_harf_adiyla(birim):
+    """Tek başına küçük ünsüz harf adıyla okunur, 1 hece (2026-11-29, Efe; önce okunmuyordu).
+    Sayıdan sonraki birim (``10 m``) ``birim_heceleri_sirayla`` ile okunur."""
+    assert birim_hecesi(birim, "tr") == 1
+
+
+@pytest.mark.parametrize(("birim", "hece"), [
+    ("ğ", 3), ("w", 3), ("W", 3), ("WWF", 7), ("W.", 3), ("b", 1),
+])
+def test_uzun_harf_adlari_turkce(birim, hece):
+    """Türkçede ğ yumuşak ge, w dabılyu: 3 hece; öteki harf adları 1 (2026-11-30, Efe)."""
+    assert birim_hecesi(birim, "tr") == hece
 
 
 @pytest.mark.parametrize("birim", ["rhythm", "ntvmsnbc"])
@@ -423,3 +491,38 @@ def test_dort_harften_uzun_unsuz_sozcuk_sayilmaz(birim):
     yabancı sözcüktür ve sayılmaz (2026-11-26, Efe)."""
     assert birim_hecesi(birim, "tr") is None
     assert birim_hecesi("Mszp", "tr") == 4 and birim_hecesi("TBMMKK", "tr") == 6
+
+
+@pytest.mark.cmudict            # İngilizce hece sayımı
+@pytest.mark.parametrize(("birim", "tr", "en"), [
+    ("m/s", 7, 5), ("m/s2", 9, 6), ("kg/m3", 8, 7), ("km/h", 8, 7), ("J/kg", 6, 5),
+    ("m2", 4, 3), ("m³", 3, 3),
+    ("h2", 3, 2),                                        # tek başına h2 değişken: ha iki
+    ("m/s’dir", 8, 2), ("m2'lik", 5, None),              # Türkçede ek de okunur
+])
+def test_bilesik_birimler_iki_dilde(birim, tr, en):
+    """Bileşik birim: metre bölü saniye, meters per second (2026-11-29, Efe)."""
+    assert (birim_hecesi(birim, "tr"), birim_hecesi(birim, "en")) == (tr, en)
+
+
+@pytest.mark.parametrize(("birim", "hece"), [
+    ("III", 1), ("IX", 2), ("XIX", 3), ("III’teki", 3), ("XIX'uncu", 5),   # sayı gibi
+    ("II.", 3), ("XVI.", 4),                                              # sıra sayısı
+    ("V", 1), ("I.", 1),                                                  # tek harf aynı kalır
+])
+def test_roma_rakami_turkcede_sayi_gibi(birim, hece):
+    """İki ve daha çok harfli Roma rakamı sayı, noktalısı sıra sayısı (2026-11-29, Efe)."""
+    assert birim_hecesi(birim, "tr") == hece
+
+
+@pytest.mark.cmudict            # İngilizce hece sayımı
+@pytest.mark.parametrize(("birimler", "lang", "heceler"), [
+    (["10", "m", "yol"], "tr", [1, 2, 1]),               # sayıdan sonra birim: metre
+    (["06", "J", "0749"], "tr", [4, 1, 7]),              # büyük harf: harf adı (plaka)
+    (["2", "s"], "en", [1, 2]),                          # seconds
+    (["b", "bendi"], "tr", [1, 2]),                      # tek harf: harf adı
+    (["kütle", "m"], "tr", [2, 1]),                      # sayıdan sonra değil: harf adı
+])
+def test_sayidan_sonra_ayri_birim_ve_tek_harf(birimler, lang, heceler):
+    """Sayıdan sonra ayrı yazılmış birim okunur; tek harf harf adıyla (2026-11-29, Efe)."""
+    assert birim_heceleri_sirayla(birimler, lang) == heceler

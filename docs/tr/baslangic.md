@@ -29,7 +29,7 @@ python -m spacy download en_core_web_sm
 python -m nltk.downloader cmudict
 
 # İsteğe bağlı — iki wordfreq_* özniteliği için
-pip install 'wordfreq>=3.0'
+pip install "wordfreq>=3.0"
 ```
 
 Akana (Türkçe biçimbirim çözümleyicisi) araçla birlikte kendiliğinden kurulur.
@@ -61,7 +61,7 @@ print(len(oz))
 ```
 
 ```text
-217
+223
 ```
 
 Metnin ilk tümcesi Chomsky'nin *Syntactic Structures* (1957) kitabındandır.
@@ -110,8 +110,8 @@ nan
 Metin 25 sözcük; `mattr` en az 100 sözcük ister. Araç eksik veriyle
 sayı **uydurmaz**, `nan` (İng. *not a number*, "sayı değil") döndürür.
 
-Metin kısaldıkça `nan` artar: Üç sözcüklük bir metinde (`Kısa bir tümce.`) 217
-öznitelikten **38'i** `nan` döner. Bu bir hata değildir. Ayrıntı: **[NaN ne demek](aciklama/nan.md)**.
+Metin kısaldıkça `nan` artar: Üç sözcüklük bir metinde (`Kısa bir tümce.`) 223
+öznitelikten **44'ü** `nan` döner. Bu bir hata değildir. Ayrıntı: **[NaN ne demek](aciklama/nan.md)**.
 
 ## 6. Bir özniteliğin kaynağını görün
 
@@ -158,7 +158,7 @@ komutunun verildiği klasör, Jupyter'de defterin bulunduğu klasör. Başka bir
 kaydetmek için tam yol yazılır: `"C:/Users/adiniz/Desktop/oznitelikler.csv"`. Aynı
 adda bir dosya varsa üzerine yazılır. `"derlem/"` de aynı kuralla aranır.
 
-Tabloda her dosya bir satır olur: 3 satır, 220 sütun. 220 sütun = 217 öznitelik + üç
+Tabloda her dosya bir satır olur: 3 satır, 226 sütun. 226 sütun = 223 öznitelik + üç
 kimlik sütunu:
 
 ```text

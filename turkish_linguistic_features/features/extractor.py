@@ -25,13 +25,15 @@ from __future__ import annotations
 import math
 from typing import Any
 
-from ..alfabe import _kucuk_harf
-from ..birimler.sozcuk import cumle_birimleri, kelime_birimleri
-from ..birimler.tumce import kural_cumleleri
+from ..alphabet import _kucuk_harf
 from ..params import DEFAULT_PARAMS, FeatureParams, resolve_sent_thresholds
+from ..units.sentences import kural_cumleleri
+from ..units.stems import govde_fiil_mi, govde_gecmisi
+from ..units.words import cumle_birimleri, cumle_metinleri, kelime_birimleri, tumce_kesimleri
 from .dependency import dependency_features
 from .frequency_structure import (
     adjusted_modulus,
+    brevity_law,
     curve_length,
     curve_length_indicator,
     gini_coef,
@@ -79,7 +81,7 @@ from .lexical import (
 )
 from .morphological import akana_morfoloji, spacy_morph_ratios, surface_per_lemma
 from .phonetic import (
-    birim_hecesi,
+    birim_heceleri_sirayla,
     sentence_syllable_stats,
     syllable_count,
     syllable_count_stats,
@@ -122,7 +124,7 @@ from .syntactic import (
     verb_distance_stats,
     word_ngram_counts,
 )
-from .word_alignment import WordView, word_view
+from .word_alignment import WordView, word_token_indices, word_view
 
 __all__ = ["_extract_features"]
 
@@ -143,25 +145,31 @@ def _lemma_pos(lemma_tokens: list[str],
     return list(zip(lemma_tokens, _hizala(lemma_tokens, pos_data), strict=False))
 
 
-def _etiketli_cumleler(wv: WordView) -> list[list[tuple[str, str, str]]]:
-    """Kelime + etiket + lemma, cümle cümle: n-gram öbeği cümle sınırını aşmaz (2026-10-08, Efe)."""
+def _etiketli_cumleler(wv: WordView) -> list[list[tuple[str, str, tuple[str, ...]]]]:
+    """Kelime + etiket + gövdeler, cümle cümle: n-gram öbeği cümle sınırını aşmaz (2026-10-08, Efe).
+
+    Gövdeler lemma ve türediği gövdelerdir (``units.stems.govde_gecmisi``): ``GAZETE+``
+    ``gazetecilik``'le de eşleşir (2026-11-30, Efe). Akana çözümlemesi yoksa yalnız lemma.
+    """
+    morfemler = wv.morphemes if wv.morphemes is not None else [None] * len(wv.lemmas)
     etiketli, i = [], 0
     for cumle in wv.sentences:
         j = i + len(cumle)
-        etiketli.append([(k, p, lem) for (k, p), lem in
-                         zip(wv.pos[i:j], wv.lemmas[i:j], strict=True)])
+        etiketli.append([(k, p, govde_gecmisi(m, lem)) for (k, p), lem, m in
+                         zip(wv.pos[i:j], wv.lemmas[i:j], morfemler[i:j], strict=True)])
         i = j
     return etiketli
 
 
 def _ngram_cumleleri(raw_text: str, surface_tokens: list[str], lemma_tokens: list[str],
                      pos_data: list[tuple[str, str]], lang: str = "tr",
-                     **_: Any) -> list[list[tuple[str, str, str]]]:
+                     morpheme_lists: list[Any] | None = None,
+                     **_: Any) -> list[list[tuple[str, str, tuple[str, ...]]]]:
     """``ngram_matches`` için: ``_extract_features``'la aynı kelime ve cümleler, etiketli."""
     cumleler = kural_cumleleri(surface_tokens, lang)
-    kelimeler = kelime_birimleri(raw_text, lang)[0]
+    kelimeler = kelime_birimleri(raw_text, lang, tumce_kesimleri(raw_text, cumleler))[0]
     wv = word_view(raw_text, kelimeler, surface_tokens, pos_data, lemma_tokens,
-                   None, None, cumleler, lang)
+                   None, morpheme_lists, cumleler, lang)
     return _etiketli_cumleler(wv)
 
 
@@ -169,11 +177,13 @@ def _metin_birimleri(raw_text: str, surface_tokens: list[str], lemma_tokens: lis
                      pos_data: list[tuple[str, str]], lang: str = "tr",
                      **_: Any) -> dict[str, list[Any]]:
     """``text_units`` için: ``_extract_features``'ın saydığı sözcükler ve tümceler."""
-    wv = word_view(raw_text, kelime_birimleri(raw_text, lang)[0], surface_tokens, pos_data,
-                   lemma_tokens, None, None, kural_cumleleri(surface_tokens, lang), lang)
+    cumleler = kural_cumleleri(surface_tokens, lang)
+    kelimeler = kelime_birimleri(raw_text, lang, tumce_kesimleri(raw_text, cumleler))[0]
+    wv = word_view(raw_text, kelimeler, surface_tokens, pos_data,
+                   lemma_tokens, None, None, cumleler, lang)
     # Syllables of each word, as the syllable keys count them; NaN where the reading cannot be
     # taken from the text (2026-11-26, Efe).
-    heceler = [birim_hecesi(w, lang) for w in wv.words]
+    heceler = birim_heceleri_sirayla(wv.words, lang)
     return {
         "words": wv.words,
         "lemmas": wv.lemmas,
@@ -181,6 +191,13 @@ def _metin_birimleri(raw_text: str, surface_tokens: list[str], lemma_tokens: lis
         "syllables": [float(h) if h is not None else math.nan for h in heceler],
         "sentences": wv.sentences,
     }
+
+
+def _gruplari_denetle(groups: list[str] | None) -> None:
+    """Bilinmeyen grup adı için ``ValueError``; ``None`` hepsi demektir."""
+    bilinmeyen = [g for g in groups or [] if g not in GROUP_LABELS]
+    if bilinmeyen:
+        raise ValueError(f"Unknown group(s): {bilinmeyen}. Available: {list(GROUP_LABELS)}")
 
 
 def _extract_features(
@@ -196,6 +213,7 @@ def _extract_features(
     groups: list[str] | None = None,
     params: FeatureParams | None = None,
     dep_data: Any = None,
+    inflected_roots: list[tuple[str, ...]] | None = None,
 ) -> dict[str, float]:
     """Registry'de kayıtlı öznitelikleri üretir.
 
@@ -213,7 +231,7 @@ def _extract_features(
     Returns
     -------
     dict[str, float]
-        Anahtar → değer. Türkçe taban 217, İngilizce 187; ``dep_data``
+        Anahtar → değer. Türkçe taban 223, İngilizce 193; ``dep_data``
         verilmezse her ikisinden de 16 eksik.
 
     Raises
@@ -229,15 +247,8 @@ def _extract_features(
     # düşmesin (2026-09-24, Efe).
     kisa_esik, uzun_esik = resolve_sent_thresholds(params, lang)
 
-    if groups is None:
-        secili: frozenset[str] | None = None
-    else:
-        bilinmeyen = [g for g in groups if g not in GROUP_LABELS]
-        if bilinmeyen:
-            raise ValueError(
-                f"Unknown group(s): {bilinmeyen}. Available: {list(GROUP_LABELS)}"
-            )
-        secili = frozenset(groups)
+    _gruplari_denetle(groups)
+    secili = None if groups is None else frozenset(groups)
 
     def istiyor(grup: str) -> bool:
         return secili is None or grup in secili
@@ -252,7 +263,9 @@ def _extract_features(
     # Varsayılan kelime tanımı (2026-10-06, Efe): boşlukla ayrılan birim, kenar noktalaması
     # atılır, harf ya da rakam içeren birim kelimedir (`kelime_birimleri`; okunabilirlik
     # formülleriyle aynı, TOMA uzman sayımıyla 57/57 metinde birebir).
-    kelimeler = kelime_birimleri(raw_text, lang)[0]
+    # Tümce kuralının sözcük içine düşen sınırında sözcük de bölünür (2026-11-30, Efe).
+    kesimler = tumce_kesimleri(raw_text, cumleler)
+    kelimeler = kelime_birimleri(raw_text, lang, kesimler)[0]
     cumle_kelimeleri = cumle_birimleri(raw_text, cumleler, lang)
     # Tek kelime tanımı (2026-10-07, Efe): etiket isteyen öznitelikler de varsayılan kelimeyi
     # sayar; etiket kelimenin içindeki ilk kelime tokenından gelir (`word_alignment`).
@@ -263,7 +276,7 @@ def _extract_features(
     # birleşik nokta (U+0307) ekler — ttr ve kelime uzunluğu kayardı.
     kucuk_kelimeler = [_kucuk_harf(tok, lang) for tok in kelimeler]
 
-    # ── lexical (35) — yüzey biçim sayar ──────────────────────────────
+    # ── lexical (37) — yüzey biçim sayar ──────────────────────────────
     if istiyor("lexical"):
         freqs, N, V, items = rank_word_freq_table(kucuk_kelimeler, lang)
         feats.update({
@@ -298,7 +311,9 @@ def _extract_features(
         feats.update(heaps_beta(kucuk_kelimeler, params.heaps_points))
         feats.update(rare_word_metrics(kucuk_kelimeler))
         feats.update(pos_lexical_variation(wv.lemmas, wv.pos))
-        feats.update(reference_frequency_sophistication(wv.lemmas, wv.pos, lang))
+        fiiller = ([govde_fiil_mi(m) for m in wv.morphemes]
+                   if lang == "tr" and wv.morphemes is not None else None)
+        feats.update(reference_frequency_sophistication(wv.lemmas, wv.pos, lang, fiiller))
         feats.update(vocd_d(kucuk_kelimeler, params.vocd_sample_min, params.vocd_sample_max,
                             params.vocd_num_samples, params.vocd_num_runs,
                             params.vocd_min_tokens, params.vocd_random_seed))
@@ -306,13 +321,17 @@ def _extract_features(
         feats.update(msttr(kucuk_kelimeler, params.msttr_segment_size))
         feats.update(lexical_density(wv.pos))
 
-    # ── frequency_structure (17) — lemma sıklıkları ───────────────────
+    # ── frequency_structure (19) — lemma sıklıkları ───────────────────
     # Birim h-point ailesinde tek olmak zorunda: TC h-point'i kullanıyor. Zipf ölçüleri
     # (2026-10-26, Efe: içeriğe göre bu grupta, değerleri değişmez) sözcük biçimi sıklığından.
+    # Kısalık yasası da sözcük biçimi sayar (Popescu et al. 2009 s.199 "word forms");
+    # hece, hece anahtarlarıyla aynı yoldan (2026-12-02, Efe).
     if istiyor("frequency_structure"):
         k_freqs = rank_word_freq_table(kucuk_kelimeler, lang)[0]
         feats.update(zipf(k_freqs))
         feats.update(zipf_mandelbrot(k_freqs))
+        feats.update(brevity_law(kucuk_kelimeler, birim_heceleri_sirayla(kelimeler, lang),
+                                 params.brevity_window))
         lemma_pos = _lemma_pos(wv.lemmas, wv.pos)
         lemmalar = [lem for lem, _ in lemma_pos]
         l_freqs, l_N, l_V, l_items = rank_word_freq_table(lemmalar, lang)
@@ -334,17 +353,20 @@ def _extract_features(
         feats.update(thematic_concentration(l_items, lemma_pos, h, lang))
         feats.update(secondary_thematic_concentration(l_items, lemma_pos, h, lang))
 
-    # ── sentence (8) ──────────────────────────────────────────────────
+    # ── sentence (10) ─────────────────────────────────────────────────
     if istiyor("sentence"):
         feats.update(sentence_stats(cumle_kelimeleri))
-        feats.update(sent_len_char_mean(cumleler))
+        # Sözcüksüz tümce (yalnız "?" ya da "...") sayılmaz, `sent_count` gibi (2026-11-29, Efe).
+        sozcuklu = [i for i, k in enumerate(cumle_kelimeleri) if k]
+        metinler = cumle_metinleri(raw_text, cumleler)
+        feats.update(sent_len_char_mean([metinler[i] for i in sozcuklu]))
         feats.update(sentence_distribution_stats(cumle_kelimeleri, kisa_esik, uzun_esik))
         feats.update(sent_len_entropy(cumle_kelimeleri))
-        feats.update(question_sent_ratio(cumleler))
+        feats.update(question_sent_ratio([cumleler[i] for i in sozcuklu]))
 
     # ── paragraph (3) ─────────────────────────────────────────────────
     if istiyor("paragraph"):
-        feats.update(paragraph_stats(raw_text, cumle_kelimeleri, lang))
+        feats.update(paragraph_stats(raw_text, cumle_kelimeleri, lang, kesimler))
 
     # ── pos (17) — sözcük türü etiketinin metin genelindeki dağılımı (2026-10-26, Efe) ──
     if istiyor("pos"):
@@ -392,8 +414,14 @@ def _extract_features(
             feats.update(turkish_readability_formulas(raw_text, surface_tokens))
             # Kalyoncu (2025) K1–K4 Akana ister; girdi yoksa ölçülemez (K4), anahtar yine üretilir.
             if wv.morphemes is not None:
+                # Kalıplaşmış biçimin çekimli kökleri, sözcüğün etiketli tokenından (KL, 2. kural).
+                kokler = None
+                if inflected_roots:
+                    kokler = [inflected_roots[i] if i is not None else ()
+                              for i in word_token_indices(raw_text, surface_tokens, pos_data,
+                                                          lang, kesimler)]
                 feats.update(kalyoncu_features(wv.words, wv.pos, wv.lemmas, wv.morphemes,
-                                               wv.sentences, params))
+                                               wv.sentences, params, kokler))
             else:
                 feats.update(dict.fromkeys(KALYONCU_KEYS, math.nan))
         else:
@@ -413,12 +441,13 @@ def _extract_features(
         feats.update(uppercase_ratio(kelimeler))
         feats.update(all_caps_word_ratio(kelimeler))
 
-    # ── chars (dinamik: TR 29 · EN 26) ────────────────────────────────
+    # ── chars ─────────────────────────────────────────────────────────
     if istiyor("chars"):
         feats.update(char_freq_vector(raw_text, lang))
 
     # ── custom_ngrams (dinamik, taban şemada yok) ─────────────────────
-    if istiyor("custom_ngrams") and custom_ngrams:
+    # Verilen öbekler grup listesinde yazılmasa da sayılır (2026-11-29, Efe).
+    if custom_ngrams:
         sayimlar = word_ngram_counts(_etiketli_cumleler(wv), custom_ngrams, lang)
         # Boş metin ölçülemez (K4), `word_count` gibi; kelimesiz metinde 0 gerçek sayımdır.
         feats.update({k: (v if raw_text.strip() else math.nan) for k, v in sayimlar.items()})

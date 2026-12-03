@@ -99,6 +99,17 @@ def test_processed_text_to_dict_anahtarlari():
     assert set(d) == {
         "raw_text", "surface_tokens", "lemma_tokens", "pos_data",
         "sentences_as_tokens", "morpheme_lists", "morph_tags", "lang", "dep_data",
+        "inflected_roots",
     }
     assert isinstance(d["surface_tokens"], list)   # dışarıda liste
     assert d["dep_data"] is None
+
+
+def test_kisa_esik_uzundan_buyukse_hata():
+    """Kısa eşik uzundan büyükse bir tümce iki tarafa girerdi; hata (2026-11-29, Efe).
+    Kalibre edilmiş öteki eşikle karşılaştırılır: TR uzun eşik 17."""
+    with pytest.raises(ValueError, match="short_sent_threshold"):
+        resolve_sent_thresholds(FeatureParams(short_sent_threshold=50, long_sent_threshold=3), "tr")
+    with pytest.raises(ValueError, match="short_sent_threshold"):
+        resolve_sent_thresholds(FeatureParams(short_sent_threshold=20), "tr")
+    assert resolve_sent_thresholds(FeatureParams(short_sent_threshold=17), "tr") == (17, 17)

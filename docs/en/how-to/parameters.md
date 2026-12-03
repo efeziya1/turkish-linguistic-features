@@ -44,6 +44,7 @@ measured separately for each language — [below](#the-sentence-thresholds-resol
 | `vocd_min_tokens` | 50 | `vocd_d` |
 | `vocd_random_seed` | 42 | `vocd_d` |
 | `heaps_points` | 20 | `heaps_beta` |
+| `brevity_window` | 500 | `brevity_b`, `brevity_b_window` |
 | `brunet_w_a` | 0.172 | `brunet_w` |
 | `brunet_w_b` | 20 | `brunet_w` |
 | `verb_suffix_window` | 10 | `akana_verb_suffix_diversity` |
@@ -58,6 +59,9 @@ measured separately for each language — [below](#the-sentence-thresholds-resol
 different suffixes appear among them, and gives the mean over many such picks; the three
 `verb_suffix_*` fields set the size of a pick, the number of picks and the random seed.
 
+Window and sample sizes and `max_parse_depth` must be positive, and the short sentence
+threshold must not exceed the long one; otherwise `analyze` raises `ValueError`.
+
 ## The sentence thresholds resolve per language
 
 These two fields have no single default; it depends on the language. The reason:
@@ -71,7 +75,7 @@ sentences in English columns as long; in its own language the share is 15%.
 
 They were derived from the 15th and 85th percentiles of the sentence-length
 distribution in newspaper columns, measured with the default sentence rule and
-the default word (Turkish: 198,225 sentences; English: 52,745 sentences). Method:
+the default word (Turkish: 198,395 sentences; English: 52,743 sentences). Method:
 [Threshold calibration](../../threshold-calibration.md).
 
 ## Which feature depends on which parameter

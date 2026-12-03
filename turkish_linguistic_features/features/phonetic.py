@@ -24,22 +24,37 @@ from __future__ import annotations
 import math
 import re
 from collections import Counter
+from collections.abc import Sequence
 
 import numpy as np
 import textstat
 
-from ..alfabe import _ALFABE, _dil_denetle, _kucuk_harf
-from ..birimler.okunus import SEMBOLLER, UNITS_AFTER_NUMBER, okunus, sayi_oku, sayi_oku_en
+from ..alphabet import _dil_denetle, _kucuk_harf, _latin_harfleri
 from ..exceptions import ModelNotFoundError
+from ..units.spoken_forms import (
+    AREA_UNITS,
+    COMPOUND_UNITS,
+    COMPOUND_WORDS,
+    EN_AMOUNTS,
+    EN_UNITS,
+    EN_UNITS_AFTER_NUMBER,
+    SEMBOLLER,
+    UNITS_AFTER_NUMBER,
+    UNITS_AFTER_NUMBER_SPACED,
+    okunus,
+    sayi_oku,
+    sayi_oku_en,
+)
 
-_UNLULER: dict[str, str] = {"tr": "aeıioöuü", "en": "aeiou"}
-_ON: dict[str, str] = {"tr": "eiöü", "en": "ei"}
-_ARKA: dict[str, str] = {"tr": "aıou", "en": "aou"}
-# Küçük ünlü uyumu (Göksel & Kerslake 2005 s.22). İngilizcede böyle bir olgu
-# yok; kümeler yalnız grubun iki dilde de üretilmesi için tanımlı.
-_YUVARLAK: dict[str, str] = {"tr": "oöuü", "en": "ou"}
-_DAR_YUVARLAK: dict[str, str] = {"tr": "uü", "en": "u"}
-_GENIS_DUZ: dict[str, str] = {"tr": "ae", "en": "ae"}
+# Ünlü kümeleri iki dilde aynı: harfler ``_latin_harfleri``'nden gelir, İngilizce metindeki
+# ``ö``, ``ü`` (Müller) da ünlüdür (2026-11-29, Efe). Küçük ünlü uyumu (Göksel & Kerslake
+# 2005 s.22) İngilizcede yok; uyum kümeleri yalnız grubun iki dilde de üretilmesi için.
+_UNLULER = frozenset("aeıioöuü")
+_ON = frozenset("eiöü")
+_ARKA = frozenset("aıou")
+_YUVARLAK = frozenset("oöuü")
+_DAR_YUVARLAK = frozenset("uü")
+_GENIS_DUZ = frozenset("ae")
 
 
 # İngilizce hece sayımı (textstat ≥ 0.7.10) NLTK'nın `cmudict` verisini ister
@@ -74,21 +89,21 @@ def _cmudict_denetle() -> None:
 def vowel_ratios(text: str, lang: str = "tr") -> dict[str, float]:
     """Ünlü, ince ünlü ve kalın ünlü oranları.
 
-    Payda dilin alfabesindeki harf sayısıdır; boşluk, rakam, noktalama ve
-    alfabe dışı harfler sayılmaz. İnce ve kalın oranları **tüm harflere**
+    Payda Latin harflerinin sayısıdır (``alphabet._latin_harfleri``: iki alfabenin 32 harfi,
+    aksanlı harf düz karşılığıyla, ``â`` → ``a``, ``é`` → ``e``; 2026-11-29, Efe). Boşluk,
+    rakam, noktalama ve öteki harfler sayılmaz. İnce ve kalın oranları **tüm harflere**
     bölünür (2026-09-16, Efe): ünlülere bölünseydi toplamları hep 1 olur,
     biri öbürünü tekrarlardı. Bu yüzden ``front + back = vowel_ratio``.
-    Alfabe harfi yoksa üçü de NaN.
+    Latin harfi yoksa üçü de NaN.
     """
     _dil_denetle(lang)
-    alfabe = _ALFABE[lang]
-    harfler = [c for c in _kucuk_harf(text, lang) if c in alfabe]
+    harfler = _latin_harfleri(text, lang)
     if not harfler:
         return {"vowel_ratio": math.nan, "front_vowel_ratio": math.nan, "back_vowel_ratio": math.nan}
     n = len(harfler)
-    on = sum(1 for c in harfler if c in _ON[lang])
-    arka = sum(1 for c in harfler if c in _ARKA[lang])
-    unlu = sum(1 for c in harfler if c in _UNLULER[lang])
+    on = sum(1 for c in harfler if c in _ON)
+    arka = sum(1 for c in harfler if c in _ARKA)
+    unlu = sum(1 for c in harfler if c in _UNLULER)
     return {"vowel_ratio": round(unlu / n, 5),
             "front_vowel_ratio": round(on / n, 5),
             "back_vowel_ratio": round(arka / n, 5)}
@@ -111,7 +126,8 @@ def vowel_harmony_ratios(surface_tokens: list[str], lang: str = "tr") -> dict[st
         *"'o' and 'ö' only occur in the initial syllable"*. İkisi birlikte:
         düz ünlüden sonra düz; yuvarlaktan sonra ya dar yuvarlak ya geniş düz.
 
-    En az iki ünlüsü olmayan kelime (``ev``, noktalama, sayı) **iki ölçüde
+    Ünlüler ``alphabet._latin_harfleri``'nden alınır: ``kâğıt``'ın ``â``'sı ``a`` sayılır
+    (2026-11-29, Efe). En az iki ünlüsü olmayan kelime (``ev``, noktalama, sayı) **iki ölçüde
     de** paydaya girmez — uyum onlar için tanımsız; hiç sayılacak kelime
     yoksa NaN.
 
@@ -128,15 +144,13 @@ def vowel_harmony_ratios(surface_tokens: list[str], lang: str = "tr") -> dict[st
     bir basitleştirmedir.
     """
     _dil_denetle(lang)
-    on, arka = set(_ON[lang]), set(_ARKA[lang])
-    unluler = set(_UNLULER[lang])
-    yuvarlak = set(_YUVARLAK[lang])
-    yuvarlak_sonrasi = set(_DAR_YUVARLAK[lang]) | set(_GENIS_DUZ[lang])
+    on, arka, unluler, yuvarlak = _ON, _ARKA, _UNLULER, _YUVARLAK
+    yuvarlak_sonrasi = _DAR_YUVARLAK | _GENIS_DUZ
     ince_kalin = 0
     duz_yuvarlak = 0
     sayilan = 0
     for token in surface_tokens:
-        v = [c for c in _kucuk_harf(token, lang) if c in unluler]
+        v = [c for c in _latin_harfleri(token, lang) if c in unluler]
         if len(v) < 2:
             continue
         sayilan += 1
@@ -165,6 +179,26 @@ def vowel_harmony_ratios(surface_tokens: list[str], lang: str = "tr") -> dict[st
 # â î û are vowels: the circumflex is placed over a vowel (Göksel & Kerslake 2005, p.xxiii).
 _TR_HECE_UNLULERI = frozenset("aeıioöuüâîû")
 _KESMELER = str.maketrans("", "", "'’")
+# English possessive 's: only the word is counted, the ending adds no syllable (Galileo's = 4).
+# After an s-like sound it is one more syllable (James's), which the spelling cannot show
+# reliably (Bach's, Bruce's); about 3% of 's in English columns, left one short (2026-11-29, Efe).
+_EN_IYELIK = re.compile(r"(.+)['’][sS]")
+# English ordinals and decades are read from the number (2026-11-29, Efe). Only the syllable count
+# is needed: an ordinal has the number's syllables, one more when the last word ends in -ty
+# (twenty → twentieth) or is "two" (second); 80th = 3, 21st = 3. A number + s or 's (1990s,
+# under-18s, 2008's) has the number's syllables, one more after "six" (sixes).
+_EN_SIRA = re.compile(r"(\d+)(?:st|nd|rd|th)", re.IGNORECASE)
+_EN_SAYI_S = re.compile(r"(\d+)['’]?[sS]")
+
+
+# Letter names of more than one syllable (2026-11-30, Efe): English w = double-u; Turkish
+# w = dabılyu, ğ = yumuşak ge. Every other letter name has one syllable (be, ce, iks).
+_UZUN_HARF_ADLARI: dict[str, dict[str, int]] = {"tr": {"w": 3, "ğ": 3}, "en": {"w": 3}}
+
+
+def _harf_hecesi(harf: str, lang: str) -> int:
+    """Syllables of a letter read by its name (``b`` = be, ``w`` = dabılyu / double-u)."""
+    return _UZUN_HARF_ADLARI[lang].get(_kucuk_harf(harf, lang), 1)
 
 
 def _syllabify_tr(word: str) -> list[str]:
@@ -212,9 +246,12 @@ def _tr_kok_hecesi(kok: str) -> int | None:
         return n
     # A vowelless abbreviation is read letter by letter: all capitals at any length (TBMM),
     # other spellings at 2-4 letters (tv, Hz, Mszp). Longer vowelless strings are foreign
-    # words (rhythm) and a single lower-case consonant may be a unit (m): both stay unread
-    # (2026-11-26, Efe).
-    return len(kok) if kok.isupper() or 1 < len(kok) <= 4 else None
+    # words (rhythm) and stay unread; a single lower-case consonant before an apostrophe stays
+    # unread too, so elisions (n'olur) are read with their word (2026-11-26, Efe). A single
+    # letter on its own is read in ``birim_hecesi`` (2026-11-29, Efe).
+    if kok.isupper() or 1 < len(kok) <= 4:
+        return sum(_harf_hecesi(c, "tr") for c in kok)
+    return None
 
 
 def hece_say(word: str, lang: str = "tr") -> int | None:
@@ -229,21 +266,35 @@ def hece_say(word: str, lang: str = "tr") -> int | None:
       Saat ve skor (``10:30`` → 3), sıra sayısı (``3.`` → üçüncü → 3) ve
       harfe bitişik sayı (``3kg`` → 4, ``100m`` → 3, ``3G`` → 2) okunuşuyla
       (2026-10-01, Efe). Tek başına ``3.`` sıra sayısı sayılır; cümle sonundaki
-      sayıyı ayırmak bağlam ister (``birimler.sozcuk.kelime_birimleri``). Okunuşu çıkarılamayan
-      biçimler (``4x4``, tek başına ``m``) ve noktalama → ``None``.
+      sayıyı ayırmak bağlam ister (``units.words.kelime_birimleri``). Okunuşu çıkarılamayan
+      biçimler (``4x4``) ve noktalama → ``None``; tek başına harf ``birim_hecesi``'nde okunur.
     - EN — harflerden oluşan tokenler ``textstat.syllable_count`` ile, 0 verirse
-      1 (``shh``). Sayılar okunuşuyla (``1918`` → nineteen eighteen → 4;
-      Kincaid ve ark. 1975, 2026-09-17, Efe).
+      1 (``shh``). İyelik ``'s`` ayrılır, yalnız sözcük sayılır (``Galileo's`` → 4).
+      Sayılar okunuşuyla (``1918`` → nineteen eighteen → 4; Kincaid ve ark. 1975,
+      2026-09-17, Efe); sıra sayısı ve on yıl da (``80th`` → 3, ``1990s`` → 4). Birim
+      kısaltması açılımıyla (``kg`` → kilograms → 3); ünlüsüz, tamamı büyük harfli kısaltma
+      harf harf (``DF`` → 2, ``W`` → 3; 2026-11-29, Efe).
     """
     _dil_denetle(lang)
     if lang == "en":
         _cmudict_denetle()           # textstat'ı verisiz çağırma: indirme tetikler
-        sayi = sayi_oku_en(word)
+        sira = _EN_SIRA.fullmatch(word)
+        sayi_s = _EN_SAYI_S.fullmatch(word)
+        sayi_bicimi = sira or sayi_s
+        sayi = sayi_oku_en(sayi_bicimi.group(1) if sayi_bicimi else word)
         if sayi is not None:
-            return sum(max(1, int(textstat.syllable_count(k))) for k in sayi.split())
-        yalin = word.translate(_KESMELER)
+            hece = sum(max(1, int(textstat.syllable_count(k))) for k in sayi.split())
+            son = sayi.split()[-1]
+            return (hece + bool(sira and (son.endswith("ty") or son == "two"))
+                    + bool(sayi_s and son == "six"))
+        iyelik = _EN_IYELIK.fullmatch(word)
+        yalin = (iyelik.group(1) if iyelik else word).translate(_KESMELER)
         if not yalin or not yalin.isalpha():
             return None
+        if yalin.lower() in EN_UNITS:
+            return _okunus_hecesi(EN_UNITS[yalin.lower()], "en")
+        if yalin.isupper() and not any(c in "AEIOUY" for c in yalin):
+            return sum(_harf_hecesi(c, "en") for c in yalin)    # letter names: DF, NHS
         return max(1, int(textstat.syllable_count(yalin)))
     kok, _, ek = word.replace("’", "'").partition("'")
     ek = ek.replace("'", "")
@@ -288,6 +339,10 @@ _KENAR_ISARET = ".,;:!?…\"'“”‘’«»()[]{}–—-/*_"
 # three numbers it is a date and is not read (12/05/2020), nor between words (ve/veya)
 # (2026-11-26, Efe).
 _KESIR = re.compile(r"(\d+)/(\d+)")
+# A year, a slash and a year or its last two digits is a year range, not a fraction (2013/2014,
+# 2010/11): the slash is not read (2026-11-29, Efe). The first number must look like a year
+# (1000-2099), so a law number (5281/14) stays a fraction. English uses the same rule.
+_YIL_ARALIGI = re.compile(r"(1\d{3}|20\d{2})/(\d{2}|\d{4})")
 # A date with dots is read like one with slashes: the dots are not read and each part is a
 # number (13.3.2008 = on üç üç iki bin sekiz). The middle part has at most two digits, so a
 # thousands group (12.500.000) never matches (2026-11-27, Efe).
@@ -302,10 +357,11 @@ def _tr_yazim_hecesi(birim: str) -> int | None:
 
     Order: apostrophe look-alikes and quotes as apostrophes, brackets dropped, one elided
     letter (``n'olmuş``), ``x``/``*`` between numbers (``4x4``), letters + number (``F1``),
-    dotted initials before a word, a date with dots (``13.3.2008``), a fraction of two numbers
-    (``1/2`` = bir bölü iki), split at gluing punctuation, dashes and ``_``, then split at
-    ``/`` (not read: ``ve/veya`` = ve + veya) and at listed symbols (read: ``4+4+4`` = dört artı
-    dört artı dört). Every part must be readable, otherwise the unit stays unread.
+    dotted initials before a word, a date with dots (``13.3.2008``), a year range
+    (``2013/2014``), a fraction of two numbers (``1/2`` = bir bölü iki), split at gluing
+    punctuation, dashes and ``_``, then split at ``/`` (not read: ``ve/veya`` = ve + veya) and
+    at listed symbols (read: ``4+4+4`` = dört artı dört artı dört). Every part must be readable,
+    otherwise the unit stays unread.
     """
     if _ADRES.search(birim):
         return None
@@ -349,6 +405,10 @@ def _tr_yazim_hecesi(birim: str) -> int | None:
         if None in heceler:
             return None
         return sum(h for h in heceler if h is not None) + (_unlu_sayisi(ek) if ek else 0)
+    yil_araligi = _YIL_ARALIGI.fullmatch(birim)
+    if yil_araligi is not None:
+        heceler = [birim_hecesi(x, "tr") for x in yil_araligi.groups()]
+        return None if None in heceler else sum(h for h in heceler if h is not None)
     kesir = _KESIR.fullmatch(birim)
     if kesir is not None:
         pay, payda = (birim_hecesi(x, "tr") for x in kesir.groups())
@@ -371,20 +431,115 @@ def _tr_yazim_hecesi(birim: str) -> int | None:
     return None
 
 
+# English written forms (2026-11-29, Efe): the Turkish rules above, English readings.
+# Three numbers with slashes are a date (3/13/2008), read one after another.
+_EN_TARIH = re.compile(r"(\d{1,2})/(\d{1,2})/(\d{2}|\d{4})")
+# Two numbers with a slash are a fraction, read "over" (1/6, 45/224, 1/0.88). 9/11 and 24/7 come
+# out two syllables long; in English columns and a statistics textbook fractions far outnumber
+# them.
+_EN_KESIR = re.compile(r"(\d+(?:\.\d+)?)/(\d+(?:\.\d+)?)")
+# A time or score: the colon is not read (3:15 = three fifteen, 2:1 = two one).
+_EN_SAAT = re.compile(r"(\d{1,2}):(\d{1,2})")
+# An x or * between numbers is read "by" (4x4 = four by four).
+_EN_CARPI = re.compile(r"(\d+)[xX*](\d+)")
+# Letters and a number written together (X1, H0, COVID19).
+_EN_HARF_RAKAM = re.compile(r"([^\W\d_]+)(\d+)")
+# A number and a unit written together (100m, 5kg, 10p, 5bn); lowercase only (5G is letters).
+_EN_SAYI_BIRIM = re.compile(
+    r"(\d+(?:\.\d+)?)(" + "|".join(sorted(EN_UNITS_AFTER_NUMBER, key=len, reverse=True)) + ")")
+# A currency sign, a number and m, bn or k: an amount (£500m, $5bn, £50k).
+_EN_TUTAR = re.compile(r"([£$€])(\d+(?:\.\d+)?)(" + "|".join(EN_AMOUNTS) + ")")
+
+
+def _en_yazim_hecesi(birim: str) -> int | None:
+    """Syllables of an English unit after the written-form rules above; ``None`` if none apply.
+
+    Order: year range (``_YIL_ARALIGI``, as in Turkish), date, fraction (``over``), time or
+    score, ``x`` between numbers (``by``), letters + number, number + unit (``100m`` = one
+    hundred meters), then split at gluing punctuation and at ``/`` (not read: ``and/or`` = and +
+    or) and at listed symbols (read: ``4+4`` = four plus four). Every part must be readable,
+    otherwise the unit stays unread.
+    """
+    if _ADRES.search(birim):
+        return None
+
+    def toplam(parcalar: Sequence[str], ek: int = 0) -> int | None:
+        heceler = [birim_hecesi(x, "en") for x in parcalar]
+        return None if None in heceler else sum(h for h in heceler if h is not None) + ek
+
+    for kural, okunan in ((_YIL_ARALIGI, ""), (_EN_TARIH, ""), (_EN_KESIR, "over"),
+                          (_EN_SAAT, ""), (_EN_CARPI, "by"), (_EN_HARF_RAKAM, "")):
+        m = kural.fullmatch(birim)
+        if m is not None:
+            return toplam(m.groups(), _okunus_hecesi(okunan, "en"))
+    sayi_birim = _EN_SAYI_BIRIM.fullmatch(birim)
+    if sayi_birim is not None:
+        sayi, birim_adi = sayi_birim.groups()
+        return toplam([sayi], _okunus_hecesi(EN_UNITS_AFTER_NUMBER[birim_adi], "en"))
+    for ayirici in (_BITISTIREN, re.compile(r"/")):
+        parcalar = [q for q in (p.strip(_KENAR_ISARET) for p in ayirici.split(birim)) if q]
+        if len(parcalar) > 1:
+            return toplam(parcalar)
+    semboller = SEMBOLLER["en"]
+    if any(c in semboller for c in birim):
+        parcalar = [p for p in re.split("(" + "|".join(re.escape(c) for c in semboller) + ")",
+                                         birim) if p]
+        heceler = [_okunus_hecesi(semboller[p], "en") if p in semboller else birim_hecesi(p, "en")
+                   for p in parcalar]
+        return None if None in heceler else sum(h for h in heceler if h is not None)
+    return None
+
+
 def _okunus_hecesi(okunus_: str, lang: str) -> int:
     return sum(hece_say(k, lang) or 0 for k in okunus_.split())
 
 
-def birim_hecesi(birim: str, lang: str) -> int | None:
-    """Kelime biriminin (``birimler.sozcuk.kelime_birimleri``) hecesi; hecelenemiyorsa ``None``.
+_BILESIK_BIRIM = re.compile(r"([A-Za-z]+)([23²³])?(?:/([A-Za-z]+)([23²³])?)?(['’][^\W\d_]+)?")
+_UST = str.maketrans("²³", "23")
 
-    Sırayla: ``hece_say`` (kelime, sayı, listedeki kısaltma) → kenardaki
+
+def _bilesik_birim_hecesi(birim: str, lang: str) -> int | None:
+    """Compound unit: two units with a slash (``m/s``, ``kg/m3``, ``km/h``) or a length with an
+    exponent (``m2``, ``cm3``); ``None`` otherwise (2026-11-29, Efe). In Turkish a suffix after
+    an apostrophe is read too (``m/s’dir`` = metre bölü saniyedir, ``m2'lik``)."""
+    m = _BILESIK_BIRIM.fullmatch(birim.translate(_UST))
+    if m is None:
+        return None
+    pay, us1, payda, us2, ek = m.groups()
+    if ek and lang != "tr":
+        return None
+    birimler, sozler = COMPOUND_UNITS[lang], COMPOUND_WORDS[lang]
+    if pay not in birimler or (payda is None and (us1 is None or pay not in AREA_UNITS)):
+        return None
+    if payda is not None and payda not in birimler:
+        return None
+    okunus_ = [birimler[pay], sozler.get(us1 or "", "")]
+    if payda is not None:
+        okunus_ += [sozler["/"], birimler[payda], sozler.get(us2 or "", "")]
+    return _okunus_hecesi(" ".join(k for k in okunus_ if k), lang) + (_unlu_sayisi(ek) if ek else 0)
+
+
+def birim_hecesi(birim: str, lang: str) -> int | None:
+    """Kelime biriminin (``units.words.kelime_birimleri``) hecesi; hecelenemiyorsa ``None``.
+
+    Sırayla: ``hece_say`` (kelime, sayı, listedeki kısaltma) → bileşik birim (``m/s``,
+    ``m2``) → kenardaki
     listedeki semboller okunur (``%50`` → yüzde elli) → tireli kelime
     parçaların toplamı → noktalı baş harfler harf harf (İngilizcede W üç hece).
     """
     h = hece_say(birim, lang)
     if h is not None:
         return h
+    h = _bilesik_birim_hecesi(birim, lang)
+    if h is not None:
+        return h
+    if lang == "en":
+        tutar = _EN_TUTAR.fullmatch(birim)
+        if tutar is not None:
+            para, sayi, buyukluk = tutar.groups()
+            h_sayi = hece_say(sayi, "en")
+            return None if h_sayi is None else (
+                h_sayi + _okunus_hecesi(EN_AMOUNTS[buyukluk] + " " + SEMBOLLER["en"][para], "en"))
     semboller = SEMBOLLER[lang]
     bas, son = 0, len(birim)
     while bas < son and birim[bas] in semboller:
@@ -405,13 +560,37 @@ def birim_hecesi(birim: str, lang: str) -> int | None:
         return None
     if _BAS_HARFLER.fullmatch(birim):
         harfler = [c for c in birim if c.isalpha()]
-        return sum(3 if lang == "en" and c.lower() == "w" else 1 for c in harfler)
-    return _tr_yazim_hecesi(birim) if lang == "tr" else None
+        return sum(_harf_hecesi(c, lang) for c in harfler)
+    if len(birim) == 1 and birim.isalpha():
+        # a letter on its own is read by its name: b = be, x = iks (2026-11-29, Efe)
+        return _harf_hecesi(birim, lang)
+    return _tr_yazim_hecesi(birim) if lang == "tr" else _en_yazim_hecesi(birim)
+
+
+# A number as a word unit: 10, 9,8, 1.5, -3.
+_SAYI_BIRIMI = re.compile(r"[-−]?\d+(?:[.,]\d+)*")
+
+
+def birim_heceleri_sirayla(birimler: list[str], lang: str) -> list[int | None]:
+    """Her kelime biriminin hecesi, sırasıyla; hecelenemeyen ``None``.
+
+    ``birim_hecesi`` gibi, bir farkla: sayıdan hemen sonra ayrı yazılmış küçük harfli birim
+    okunur (``10 m`` = on metre, ``2 s`` = iki saniye; 2026-11-29, Efe). Tek başına ``m`` ve
+    büyük harfler (``220 V``, plakadaki ``06 J``) harf adıyla okunur.
+    """
+    birim_adlari = UNITS_AFTER_NUMBER_SPACED[lang]
+    out: list[int | None] = []
+    for i, b in enumerate(birimler):
+        if b in birim_adlari and i and _SAYI_BIRIMI.fullmatch(birimler[i - 1]):
+            out.append(_okunus_hecesi(birim_adlari[b], lang))
+        else:
+            out.append(birim_hecesi(b, lang))
+    return out
 
 
 def birim_heceleri(birimler: list[str], lang: str) -> list[int]:
     """Hecelenebilen kelime birimlerinin hece sayıları (hecelenemeyen atlanır)."""
-    return [h for h in (birim_hecesi(b, lang) for b in birimler) if h is not None]
+    return [h for h in birim_heceleri_sirayla(birimler, lang) if h is not None]
 
 
 def _ortalama(degerler: list[int]) -> float:
@@ -424,7 +603,7 @@ def _ortalama(degerler: list[int]) -> float:
 def syllable_count_stats(birimler: list[str], lang: str = "tr") -> dict[str, float]:
     """Kelime başına ortalama hece.
 
-    Kelime = varsayılan kelime birimi (``birimler.sozcuk.kelime_birimleri``, 2026-10-06, Efe);
+    Kelime = varsayılan kelime birimi (``units.words.kelime_birimleri``, 2026-10-06, Efe);
     yalnız hecelenebilen birimler sayılır (``birim_hecesi``).
     """
     return {"syllable_mean": _ortalama(birim_heceleri(birimler, lang))}
@@ -460,13 +639,18 @@ def syllable_length_distribution(birimler: list[str], lang: str = "tr") -> dict[
 def sentence_syllable_stats(cumleler: list[list[str]], lang: str = "tr") -> dict[str, float]:
     """Cümle başına ortalama hece.
 
-    ``cumleler`` cümle başına kelime birimleridir (``birimler.sozcuk.cumle_birimleri``).
+    ``cumleler`` cümle başına kelime birimleridir (``units.words.cumle_birimleri``).
     Cümlenin hecesi, hecelenebilen birimlerinin toplamıdır. Hiç hecelenebilen
     birimi olmayan cümle ölçülemez, hesaba girmez. Cümle yoksa NaN.
+
+    Heceler bütün metinden alınıp cümlelere bölünür: sayıdan sonraki birim (``10 m``) öteki
+    hece anahtarları ve ``text_units`` ile aynı okunur, cümle sınırında da (2026-11-29, Efe).
     """
-    heceler = []
+    hepsi = birim_heceleri_sirayla([b for cumle in cumleler for b in cumle], lang)
+    heceler, i = [], 0
     for cumle in cumleler:
-        sayilar = birim_heceleri(cumle, lang)
+        sayilar = [h for h in hepsi[i:i + len(cumle)] if h is not None]
+        i += len(cumle)
         if sayilar:
             heceler.append(sum(sayilar))
     return {"sent_syllable_mean": _ortalama(heceler)}

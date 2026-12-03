@@ -29,11 +29,13 @@ from collections.abc import Sequence
 
 import numpy as np
 
-from ..alfabe import _kucuk_harf
-from ..birimler.sozcuk import kelime_birimleri
+from ..alphabet import _kucuk_harf
+from ..units.words import kelime_birimleri
 from ..vocab import LEXICAL_POS, NON_WORD_POS, POS_TAGS, UPOS_TAGS
 
 _PARA_SPLIT = re.compile(r"\n[ \t]*\n")   # boş satır = paragraf sınırı
+# Aynısı ham metinde, ``\r\n`` ile: paragrafın metindeki yeri korunur.
+_PARA_SPLIT_HAM = re.compile(r"\r?\n[ \t]*\r?\n")
 
 # Tek paragraf çıkan metinde uyarı eşiği, kelime (2026-09-24, Efe). Kısa
 # metnin gerçekten tek paragraf olması normaldir; uyarı orada gürültü olur.
@@ -49,7 +51,7 @@ def _entropy_nats(sayimlar: Counter) -> float:
     toplam = sum(sayimlar.values())
     if toplam == 0:
         return math.nan
-    return -sum((c / toplam) * math.log(c / toplam) for c in sayimlar.values())
+    return -sum((c / toplam) * math.log(c / toplam) for c in sayimlar.values()) + 0.0
 
 
 def _noktalama_mi(token: str) -> bool:
@@ -71,7 +73,7 @@ def _cumle_kelimeleri(cumleler: list[list[str]]) -> list[list[str]]:
 
     Cümle uzunluğu literatürde kelimeyle ölçülür. ``_extract_features`` bu
     fonksiyonlara 2026-10-06'dan beri (Efe) cümle başına varsayılan kelime
-    birimlerini verir (``birimler.sozcuk.cumle_birimleri``); onlarda noktalama zaten
+    birimlerini verir (``units.words.cumle_birimleri``); onlarda noktalama zaten
     yoktur, token süzgeci yalnız token listesi verilirse iş görür.
     ``pos_distribution_stats`` bu yardımcıyı **kullanmaz**: orada cümleler
     ``pos_data`` ile token token dilimlenir, süzülmüş liste hizayı bozar.
@@ -206,20 +208,34 @@ def pos_distribution_stats(pos_data: list[tuple[str, str]],
 
 
 def sentence_stats(cumleler: list[list[str]]) -> dict[str, float]:
-    """Cümle uzunluğu (**kelime** sayısı): ortalama, medyan ve cümle sayısı.
+    """Cümle uzunluğu (**kelime** sayısı): ortalama, medyan, yayılım ve cümle sayısı.
 
     Uzunluk ``_cumle_kelimeleri`` üzerinden ölçülür — noktalama tokenı
     kelime sayılmaz, kelimesiz cümle cümle sayılmaz. Cümle yoksa NaN.
     ``sentence_length_cv`` (2026-10-07) ve ``sent_len_skewness`` (2026-10-08)
     kaldırıldı (Efe).
+
+    Yayılım (2026-11-27, Efe): ``sent_len_std`` evren formülü (n'e bölünür;
+    Moyano-Moreno 2026'nın kodu da ``np.std``), ``sent_len_iqr`` = Q3 − Q1,
+    numpy'nin varsayılan doğrusal ara değeriyle. Yule (1939) çeyrekleri 5
+    kelimelik sınıflar içinde ara değerle buldu (s.369); ham uzunluklarla o
+    kural yeniden üretilmez. Tek cümleden yayılım ölçülmez → NaN (K4).
     """
     kelimeler = _cumle_kelimeleri(cumleler)
     if not kelimeler:
-        return {"sent_len_mean": math.nan, "sent_len_median": math.nan, "sent_count": math.nan}
+        return {"sent_len_mean": math.nan, "sent_len_median": math.nan,
+                "sent_len_std": math.nan, "sent_len_iqr": math.nan, "sent_count": math.nan}
     u = np.array([len(c) for c in kelimeler], dtype=np.float64)
+    if len(u) > 1:
+        q1, q3 = np.percentile(u, [25, 75])
+        std, iqr = round(float(u.std()), 4), round(float(q3 - q1), 4)
+    else:
+        std = iqr = math.nan
     return {
         "sent_len_mean": round(float(u.mean()), 4),
         "sent_len_median": round(float(np.median(u)), 4),
+        "sent_len_std": std,
+        "sent_len_iqr": iqr,
         # Cümle sayısı (2026-10-08, Efe): ortalamanın saydığı cümleler.
         "sent_count": float(len(kelimeler)),
     }
@@ -246,11 +262,16 @@ def sentence_distribution_stats(cumleler: list[list[str]], short_threshold: int,
     return {"short_sent_ratio": round(kisa / n, 6), "long_sent_ratio": round(uzun / n, 6)}
 
 
-def sent_len_char_mean(cumleler: list[list[str]]) -> dict[str, float]:
-    """Cümle başına ortalama karakter, tokenler arasındaki tek boşluklar dahil. Cümle yoksa NaN."""
-    if not cumleler:
+def sent_len_char_mean(cumle_metinleri: list[str]) -> dict[str, float]:
+    """Cümle başına ortalama karakter. Cümle yoksa NaN.
+
+    Karakterler cümlenin metindeki yazılışından sayılır (``units.words.cumle_metinleri``);
+    baştaki ve sondaki boşluk atılır, art arda boşluklar bir sayılır (2026-11-29, Efe; önce
+    spaCy tokenları arasına birer boşluk konup sayılıyordu, ``geldi .`` gibi).
+    """
+    if not cumle_metinleri:
         return {"sent_len_char_mean": math.nan}
-    uzunluklar = [len(" ".join(c)) for c in cumleler]
+    uzunluklar = [len(" ".join(m.split())) for m in cumle_metinleri]
     return {"sent_len_char_mean": round(sum(uzunluklar) / len(uzunluklar), 4)}
 
 
@@ -271,11 +292,11 @@ def sent_len_entropy(cumleler: list[list[str]]) -> dict[str, float]:
 
 
 def paragraph_stats(raw_text: str, cumleler: list[list[str]],
-                    lang: str = "tr") -> dict[str, float]:
+                    lang: str = "tr", kesimler: Sequence[int] = ()) -> dict[str, float]:
     """Paragraf sayısı, paragraf uzunluğu ve paragraf başına cümle.
 
     Üç kural: paragraf = boş satır (tek satır sonu saymaz); paragraf başına
-    kelime = varsayılan kelime birimi (``birimler.sozcuk.kelime_birimleri``: boşlukla
+    kelime = varsayılan kelime birimi (``units.words.kelime_birimleri``: boşlukla
     ayrılan birim, kenar noktalaması atılır, yalnız noktalamadan oluşan birim
     sayılmaz; 2026-10-06, Efe); paragraf başına cümle = ``sent_count`` /
     ``para_count``. ``\\r\\n`` önce ``\\n``'e çevrilir — aksi halde Windows'ta
@@ -297,12 +318,19 @@ def paragraph_stats(raw_text: str, cumleler: list[list[str]],
     olmaması yaygın: PDF/EPUB dökümlerinde satır sonları silinmiş oluyor ve
     ``para_len_mean`` sessizce bütün metnin kelime sayısına eşitleniyor.
     """
-    paras = [p for p in _PARA_SPLIT.split(raw_text.replace("\r\n", "\n")) if p.strip()]
+    # Paragraflar ham metindeki yerleriyle: ``kesimler`` (tümce kuralının sözcük içine düşen
+    # sınırları, ``units.words.tumce_kesimleri``) o paragrafın sözcüklerini böler.
+    sinirlar = [0, *(k for m in _PARA_SPLIT_HAM.finditer(raw_text) for k in m.span()),
+                len(raw_text)]
+    paras = [(a, raw_text[a:b]) for a, b in zip(sinirlar[::2], sinirlar[1::2], strict=False)
+             if raw_text[a:b].strip()]
     if not paras:
         return {"para_count": math.nan, "para_len_mean": math.nan,
                 "sents_per_para_mean": math.nan}
     # K11 istisnası: yerel sayım — paragrafı token akışına hizalamak ikinci geçiş ister
-    kelime = np.array([len(kelime_birimleri(p, lang)[0]) for p in paras], dtype=np.float64)
+    kelime = np.array([len(kelime_birimleri(p, lang, [k - a for k in kesimler
+                                                      if a < k < a + len(p)])[0])
+                       for a, p in paras], dtype=np.float64)
     cumle_sayisi = len(_cumle_kelimeleri(cumleler))
     if len(paras) == 1 and kelime[0] > _PARA_UYARI_KELIME:
         from .._warnings import uyar_paragraf_yok
@@ -328,21 +356,33 @@ def question_sent_ratio(sentences_as_tokens: list[list[str]]) -> dict[str, float
     işaret ``?`` içeriyorsa (``?``, ``?!``, ``!?``, ``…?``) cümle soru sayılır
     (2026-09-15, Efe). Yalnız noktalamaya bakılır: ``?`` taşımayan ``mı``lı
     cümle sayılmaz, cümle ortasındaki ``?`` sayılmaz. Cümle yoksa NaN.
+
+    Son işaret tokenlara bölünmüş olsa da bütün olarak okunur (2026-11-29, Efe): spaCy
+    ``?!``'i ``?`` ve ``!`` diye ayırıyor, ``Neden?!`` önce soru sayılmıyordu.
     """
     if not sentences_as_tokens:
         return {"question_sent_ratio": math.nan}
     soru = 0
     for cumle in sentences_as_tokens:
-        for token in reversed(cumle):
-            kalan = token.rstrip(_KAPANIS)
-            if not kalan:
-                continue
-            i = len(kalan)
-            while i and not kalan[i - 1].isalnum():   # sondaki işaret öbeği
-                i -= 1
-            soru += "?" in kalan[i:]
-            break
+        soru += "?" in _son_isaret(cumle)
     return {"question_sent_ratio": round(soru / len(sentences_as_tokens), 5)}
+
+
+def _son_isaret(cumle: list[str]) -> str:
+    """Cümlenin sondaki işaret öbeği, kapanan tırnak ve parantezler atılmış: ``mi?!")`` → ``?!``."""
+    son = ""
+    for token in reversed(cumle):
+        i = len(token)
+        while i and not token[i - 1].isalnum():
+            i -= 1
+        son = token[i:] + son
+        if i:
+            break
+    son = son.rstrip(_KAPANIS)
+    i = len(son)
+    while i and son[i - 1] not in _KAPANIS:
+        i -= 1
+    return son[i:]
 
 
 def pronoun_ratio(pos_data: list[tuple[str, str]]) -> dict[str, float]:
@@ -356,8 +396,39 @@ def pronoun_ratio(pos_data: list[tuple[str, str]]) -> dict[str, float]:
     return {"pronoun_ratio": round(pron / len(pos_data), 5)}
 
 
+
+# n-gram cümle ögesi: (kelime, etiket) ya da (kelime, etiket, gövdeler); gövdeler bir lemma ya da
+# lemma ile türediği gövdeler (``extractor._etiketli_cumleler``).
+NgramOgesi = tuple[str, str] | tuple[str, str, str | tuple[str, ...]]
+
+
+def _obek_denetle(obek: Sequence[str]) -> None:
+    """Öbek sözcük listesi değilse ``TypeError``, boşsa ``ValueError`` (2026-11-29, Efe).
+
+    Liste yerine verilen metin (``"diye"``) harflerine bölünüp sessizce 0 sayılıyordu.
+    """
+    if isinstance(obek, str) or not all(isinstance(o, str) for o in obek):
+        raise TypeError(f"a phrase must be a list of words, e.g. ['diye'], not {obek!r}")
+    if not obek:
+        raise ValueError("phrase is empty")
+
+
+def _obekleri_denetle(obekler: Sequence[Sequence[str]]) -> None:
+    """``custom_ngrams`` öbek listesi değilse ``TypeError``; her öbek ``_obek_denetle``'den geçer.
+
+    ``["diye"]`` (iç liste unutulmuş) ``[["diye"]]`` diye yazılmalı.
+    """
+    if isinstance(obekler, str) or any(isinstance(o, str) for o in obekler):
+        raise TypeError(
+            "custom_ngrams must be a list of phrases, each a list of words, "
+            f"e.g. [['diye']], not {obekler!r}"
+        )
+    for obek in obekler:
+        _obek_denetle(obek)
+
+
 def word_ngram_counts(
-    sentences: Sequence[Sequence[tuple[str, ...]]], ngrams: list[list[str]], lang: str = "tr",
+    sentences: Sequence[Sequence[NgramOgesi]], ngrams: list[list[str]], lang: str = "tr",
 ) -> dict[str, float]:
     """Kullanıcı tanımlı n-gramların metindeki sayısı → ``ngram_{...}_count``.
 
@@ -370,8 +441,11 @@ def word_ngram_counts(
     - Öbekteki büyük harfli bir UD etiketi (``NOUN``, ``VERB`` …, ``UPOS_TAGS``)
       o etiketli herhangi bir kelimeyle eşleşir; tamamı büyük harfle yazılmış, en az
       iki harfli öteki bir öge (``EV``) lemması o olan her kelimeyle eşleşir (``eve``,
-      ``evdeki``, ``evlerimizden``; 2026-11-06, hocanın önerisi); geri kalan her öge
-      kelimedir ve dile göre küçük harfe inen yazılı biçimle eşleşir.
+      ``evdeki``, ``evlerimizden``; 2026-11-06, hocanın önerisi). Sonuna ``+`` konan lemma
+      ögesi lemmadan türemiş sözcükleri de sayar: ``GAZETE+`` ``gazeteci``, ``gazetecilik``'le
+      de eşleşir, ``GAZETE`` eşleşmez (2026-11-30, Efe; 2026-11-29'da türevler hep
+      sayılıyordu). Geri kalan her öge kelimedir ve dile göre küçük harfe inen yazılı biçimle
+      eşleşir.
       ``["ADJ", "NOUN"]`` = bir sıfat ve hemen ardından bir isim.
       Lemma ``lemma_tokens``'takiyle aynıdır: Türkçede Akana'nın seçtiği çözümleme,
       İngilizcede spaCy; fiilde mastar eki yok (``GİT``). Etiket adıyla aynı yazılan
@@ -381,9 +455,10 @@ def word_ngram_counts(
     - Anahtarda kelimeler küçük harf, etiketler ve lemmalar büyük harf kalır:
       ``ngram_ne_var_ki_count``, ``ngram_ADJ_NOUN_count``, ``ngram_EV_VERB_count``.
 
-    ``sentences`` her cümlenin ``(kelime, etiket, lemma)`` listesidir (``WordView``).
-    Boş öbek → ``ValueError``. ``custom_ngrams`` verilmezse **boş sözlük**
-    döner — bu grup taban şemanın parçası değildir.
+    ``sentences`` her cümlenin ``(kelime, etiket, gövdeler)`` listesidir (``WordView``);
+    gövdeler tek bir lemma da olabilir.
+    Boş öbek → ``ValueError``; sözcük listesi olmayan öbek (``"diye"``) → ``TypeError``.
+    ``custom_ngrams`` verilmezse **boş sözlük** döner — bu grup taban şemanın parçası değildir.
     """
     sonuc: dict[str, float] = {}
     for obek in ngrams:
@@ -392,7 +467,7 @@ def word_ngram_counts(
     return sonuc
 
 
-def word_ngram_matches(sentences: Sequence[Sequence[tuple[str, ...]]], phrase: list[str],
+def word_ngram_matches(sentences: Sequence[Sequence[NgramOgesi]], phrase: list[str],
                        lang: str = "tr") -> dict[str, int]:
     """Bir öbeğin eşleşmeleri ve sıklıkları → ``{"eski ev": 2, …}``.
 
@@ -405,8 +480,15 @@ def word_ngram_matches(sentences: Sequence[Sequence[tuple[str, ...]]], phrase: l
     return dict(sayim.most_common())
 
 
-# Öbek ögesinin karşılaştırıldığı alan: 0 yazılı biçim, 1 etiket, 2 lemma.
-_KELIME, _ETIKET, _LEMMA_ALANI = 0, 1, 2
+# Öbek ögesinin karşılaştırıldığı alan: 0 yazılı biçim, 1 etiket, 2 lemma, 3 lemma ve türediği
+# gövdeler (``GAZETE+``).
+_KELIME, _ETIKET, _LEMMA_ALANI, _AILE_ALANI = 0, 1, 2, 3
+# Lemma ögesinin sonundaki bu işaret türevleri de katar (2026-11-30, Efe).
+_AILE_ISARETI = "+"
+
+
+def _lemma_ogesi_mi(oge: str) -> bool:
+    return oge not in UPOS_TAGS and oge.isupper() and sum(ch.isalpha() for ch in oge) >= 2
 
 
 def _ngram_kucuk(metin: str, lang: str) -> str:
@@ -425,25 +507,28 @@ def _obek_ogesi(oge: str, lang: str) -> tuple[str, int, str]:
     ``NOUN`` gibi bir UD etiketi etiketle; tamamı büyük harfle yazılmış, en az iki harfli
     öteki ögeler (``EV``, ``GİT``) lemmayla; geri kalan her şey küçük harfe inen yazılı
     biçimle karşılaştırılır. Tek harfli öge (``I``, ``O``) kelimedir. Lemma ve etiket
-    anahtarda yazıldığı gibi büyük harf kalır.
+    anahtarda yazıldığı gibi büyük harf kalır. Lemma ögesinin sonundaki ``+`` (``GAZETE+``)
+    lemmadan türemiş sözcükleri de katar.
     """
     if oge in UPOS_TAGS:
         return oge, _ETIKET, oge
-    if oge.isupper() and sum(ch.isalpha() for ch in oge) >= 2:
+    if oge.endswith(_AILE_ISARETI) and _lemma_ogesi_mi(oge[:-1]):
+        return _ngram_kucuk(oge[:-1], lang), _AILE_ALANI, oge
+    if _lemma_ogesi_mi(oge):
         return _ngram_kucuk(oge, lang), _LEMMA_ALANI, oge
     kelime = _ngram_kucuk(oge, lang)
     return kelime, _KELIME, kelime
 
 
-def _ngram_eslesmeleri(sentences: Sequence[Sequence[tuple[str, ...]]], obek: list[str],
+def _ngram_eslesmeleri(sentences: Sequence[Sequence[NgramOgesi]], obek: list[str],
                        lang: str) -> tuple[str, list[tuple[str, ...]]]:
     """Öbeğin anahtarı ve metin sırasıyla eşleşen kelime dizileri (küçük harf).
 
-    Cümle ögeleri ``(kelime, etiket)`` ya da ``(kelime, etiket, lemma)``; lemma yoksa
-    küçük harfli kelime lemma sayılır.
+    Cümle ögeleri ``(kelime, etiket)`` ya da ``(kelime, etiket, gövdeler)``; gövdeler bir
+    lemma ya da türediği gövdeler ve en sonda lemma. Yoksa küçük harfli kelime lemma sayılır.
+    Lemma ögesi yalnız lemmayla, ``+``'lı öge gövdelerin herhangi biriyle eşleşir.
     """
-    if not obek:
-        raise ValueError("custom_ngrams contains an empty phrase")
+    _obek_denetle(obek)
     aranan = [_obek_ogesi(o, lang) for o in obek]
     n = len(aranan)
     anahtar = "ngram_" + "_".join(yazim for _, _, yazim in aranan) + "_count"
@@ -452,8 +537,12 @@ def _ngram_eslesmeleri(sentences: Sequence[Sequence[tuple[str, ...]]], obek: lis
         c = []
         for t in cumle:
             kelime = _ngram_kucuk(t[0], lang)
-            c.append((kelime, t[1], _ngram_kucuk(t[2], lang) if len(t) > 2 else kelime))
+            alan3 = t[2] if len(t) > 2 else kelime
+            govdeler = (alan3,) if isinstance(alan3, str) else alan3
+            aile = {_ngram_kucuk(g, lang) for g in govdeler}
+            c.append((kelime, t[1], _ngram_kucuk(govdeler[-1], lang), aile))
         for i in range(len(c) - n + 1):
-            if all(c[i + j][alan] == o for j, (o, alan, _) in enumerate(aranan)):
+            if all(o in c[i + j][alan] if alan == _AILE_ALANI else c[i + j][alan] == o
+                   for j, (o, alan, _) in enumerate(aranan)):
                 eslesmeler.append(tuple(t[0] for t in c[i:i + n]))
     return anahtar, eslesmeler

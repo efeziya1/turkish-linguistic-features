@@ -20,13 +20,13 @@ def test_hata_hiyerarsisi():
 
 def test_kurulum_ipucu_bilinen_paket():
     # Paket PyPI'da yok: ekstra değil paketin kendisi önerilir (2026-10-06).
-    assert kurulum_ipucu("wordfreq") == "pip install 'wordfreq>=3.0'"
+    assert kurulum_ipucu("wordfreq") == 'pip install "wordfreq>=3.0"'
 
 
 def test_zorunlu_paketler_tabloda_degil():
-    """numpy/spacy/akana/textstat zorunlu — ipucu tablosunda yer almamalı."""
+    """numpy/spacy/akana/textstat/pandas zorunlu — ipucu tablosunda yer almamalı."""
     from turkish_linguistic_features._warnings import _KURULUM_KOMUTU
-    for paket in ("numpy", "spacy", "akana", "textstat"):
+    for paket in ("numpy", "spacy", "akana", "textstat", "pandas"):
         assert paket not in _KURULUM_KOMUTU, f"{paket} zorunlu, tabloda olmamalı"
 
 

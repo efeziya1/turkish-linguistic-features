@@ -13,8 +13,8 @@ from turkish_linguistic_features import analyze
 tr_model = pytest.mark.tr_model
 en_model = pytest.mark.en_model
 
-TR_TABAN = 217
-EN_TABAN = 187
+TR_TABAN = 223
+EN_TABAN = 193
 
 
 # ── önbellek — model gerektirmez ──────────────────────────────────────
@@ -92,8 +92,14 @@ def test_gruplar_parametresi_daraltir():
     assert len(analyze(metin, lang="tr", groups=["lexical"])) < len(analyze(metin, lang="tr"))
 
 
-@tr_model
-def test_bilinmeyen_grup_hata():
+def test_bilinmeyen_grup_hata_model_yuklenmeden(monkeypatch):
+    """Bilinmeyen grup metin işlenmeden yakalanır: model yüklenmez (2026-11-29, Efe)."""
+    import turkish_linguistic_features._analyze as analiz_modulu
+
+    def yuklenmemeli(*_):
+        raise AssertionError("model yüklenmemeliydi")
+
+    monkeypatch.setattr(analiz_modulu, "_get_preprocessor", yuklenmemeli)
     with pytest.raises(ValueError, match="lexical"):
         analyze("Deneme.", lang="tr", groups=["boyle_bir_grup_yok"])
 
@@ -124,6 +130,45 @@ def test_ngram_lemma_turkce_uctan_uca():
     sayim = analyze(metin, custom_ngrams=[["EV", "VERB"]], groups=["custom_ngrams"])
     assert eslesme == {"eve gittim": 1, "evden çıktık": 1}
     assert sayim == {"ngram_EV_VERB_count": 2.0}
+
+
+@tr_model
+def test_ngram_arti_turemis_sozcukleri_de_yakalar():
+    """``GAZETE`` yalnız lemmayı, ``GAZETE+`` türemiş sözcükleri de bulur; ``GAZETECİ+``
+    türediği sözcüğü bulmaz (2026-11-30, Efe)."""
+    metin = "Gazete okudum. Gazeteler geldi. Gazeteciler geldi. Gazetecilik zor."
+    assert tlf.ngram_matches(metin, ["GAZETE"]) == {"gazete": 1, "gazeteler": 1}
+    assert tlf.ngram_matches(metin, ["GAZETE+"]) == {
+        "gazete": 1, "gazeteler": 1, "gazeteciler": 1, "gazetecilik": 1}
+    assert tlf.ngram_matches(metin, ["GAZETECİ"]) == {"gazeteciler": 1}
+    assert tlf.ngram_matches(metin, ["GAZETECİ+"]) == {"gazeteciler": 1, "gazetecilik": 1}
+    sayim = tlf.analyze(metin, custom_ngrams=[["GAZETE+"]], groups=["custom_ngrams"])
+    assert sayim == {"ngram_GAZETE+_count": 4.0}
+
+
+@tr_model
+def test_custom_ngrams_grup_listesinde_yazilmasa_da_sayilir():
+    """``groups`` verilip ``custom_ngrams`` yazılmasa da öbek sayılır (2026-11-29, Efe)."""
+    sonuc = analyze("Eve gittim.", groups=["sentence"], custom_ngrams=[["EV"]])
+    assert sonuc["ngram_EV_count"] == 1.0
+    assert "sent_count" in sonuc
+
+@pytest.mark.parametrize("cagri", [
+    lambda: analyze("Diye.", custom_ngrams=["diye"]),
+    lambda: analyze("Diye.", custom_ngrams="diye"),
+    lambda: tlf.ngram_matches("Diye.", "diye"),
+    lambda: tlf.ngram_matches("Diye.", [["diye"]]),
+])
+def test_obek_bicimi_model_yuklenmeden_denetlenir(monkeypatch, cagri):
+    """Sözcük listesi olmayan öbek ``TypeError``; metin işlenmeden (2026-11-29, Efe)."""
+    import turkish_linguistic_features._analyze as analiz_modulu
+
+    def yuklenmemeli(*_):
+        raise AssertionError("model yüklenmemeliydi")
+
+    monkeypatch.setattr(analiz_modulu, "_get_preprocessor", yuklenmemeli)
+    with pytest.raises(TypeError):
+        cagri()
 
 
 def test_ngram_matches_bos_obek_ve_dil_hatasi():
@@ -239,3 +284,12 @@ def test_analyze_model_yoksa_kurulum_komutunu_soyler(lang, komut):
     """
     with pytest.raises(tlf.ModelNotFoundError, match=komut):
         analyze("Deneme.", lang=lang, model="boyle_bir_model_yok", groups=["lexical"])
+
+
+@en_model
+@pytest.mark.cmudict
+def test_gorunmez_karakterler_silinir():
+    """Yumuşak tire ve sıfır genişlikli boşluk sözcüğü bölmez (2026-11-29, Efe)."""
+    birimler = tlf.text_units("The man\u00adager went\u200b home.", lang="en")
+    assert birimler["words"] == ["The", "manager", "went", "home"]
+    assert birimler["syllables"][1] == 3.0

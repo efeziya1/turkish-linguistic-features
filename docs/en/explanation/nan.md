@@ -22,15 +22,14 @@ len(short), len(nans)
 ```
 
 ```text
-(187, 35)
+(193, 41)
 ```
 
-**35 of 187** features are `nan`. Examples:
+**41 of 193** features are `nan`. Examples:
 
 ```text
-['aspect_imp_ratio', 'aspect_perf_ratio', 'aspect_prog_ratio',
- 'case_abl_ratio', 'case_acc_ratio', 'case_dat_ratio', 'case_gen_ratio',
- 'case_loc_ratio']
+['aspect_imp_ratio', 'aspect_perf_ratio', 'aspect_prog_ratio', 'brevity_b',
+ 'brevity_b_window', 'brunet_w', 'case_abl_ratio', 'case_acc_ratio']
 ```
 
 In the same text, `ttr` still returns a number:

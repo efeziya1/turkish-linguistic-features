@@ -22,6 +22,7 @@ from turkish_linguistic_features.features.syntactic import (
     word_ngram_counts,
     word_ngram_matches,
 )
+from turkish_linguistic_features.units.words import cumle_metinleri
 from turkish_linguistic_features.vocab import (
     LEXICAL_POS,
     NOUN_POS,
@@ -172,7 +173,43 @@ def test_pos_dagilim_hizalama_bozuksa_hata():
 def test_cumle_istatistikleri_elle():
     """Uzunluklar 2, 4 → ort 3, medyan 3; çarpıklık ve CV kalktı (Efe)."""
     sonuc = sentence_stats([["a", "b"], ["c", "d", "e", "f"]])
-    assert sonuc == {"sent_len_mean": 3.0, "sent_len_median": 3.0, "sent_count": 2.0}
+    assert sonuc == {"sent_len_mean": 3.0, "sent_len_median": 3.0, "sent_len_std": 1.0,
+                     "sent_len_iqr": 1.0, "sent_count": 2.0}
+
+
+def test_sent_len_std_evren_formulu():
+    """Uzunluklar 2, 4, 4, 4, 5, 5, 7, 9: ort 5, kareler toplamı 32, /n = 4 → σ = 2 (n−1 olsa 2.138)."""
+    uz = [2, 4, 4, 4, 5, 5, 7, 9]
+    assert sentence_stats([["a"] * n for n in uz])["sent_len_std"] == 2.0
+
+
+def test_sent_len_iqr_dogrusal_ara_deger():
+    """5, 8, 10, 12, 30: Q1 = 8, Q3 = 12 (konumlar 1 ve 3 tam) → 4; uç değer (30) etkilemez."""
+    sonuc = sentence_stats([["a"] * n for n in (5, 8, 10, 12, 30)])
+    assert sonuc["sent_len_iqr"] == 4.0
+    sonuc2 = sentence_stats([["a"] * n for n in (5, 8, 10, 12, 300)])
+    assert sonuc2["sent_len_iqr"] == 4.0
+    assert sonuc2["sent_len_std"] > sonuc["sent_len_std"]
+
+
+def test_sent_len_iqr_ara_konum():
+    """1, 2, 3, 4: Q1 konumu 0.75 → 1.75, Q3 konumu 2.25 → 3.25 → 1.5."""
+    assert sentence_stats([["a"] * n for n in (1, 2, 3, 4)])["sent_len_iqr"] == 1.5
+
+
+def test_sent_len_yayilim_tek_cumlede_nan():
+    """Tek değerden yayılım ölçülmez (K4); iki eşit cümlede gerçek 0."""
+    sonuc = sentence_stats([["a", "b", "c"]])
+    assert math.isnan(sonuc["sent_len_std"]) and math.isnan(sonuc["sent_len_iqr"])
+    sonuc = sentence_stats([["a", "b"], ["c", "d"]])
+    assert sonuc["sent_len_std"] == 0.0 and sonuc["sent_len_iqr"] == 0.0
+    bos = sentence_stats([])
+    assert math.isnan(bos["sent_len_std"]) and math.isnan(bos["sent_len_iqr"])
+
+
+def test_sent_len_yayilim_noktalamayi_saymaz():
+    """["a", "b", "."] 2 kelime: uzunluklar 2, 4 → σ = 1."""
+    assert sentence_stats([["a", "b", "."], ["c", "d", "e", "f", "!"]])["sent_len_std"] == 1.0
 
 
 def test_kisa_uzun_cumle_orani_esik_kullanir():
@@ -189,14 +226,35 @@ def test_esik_sinirinda_kesin_kucukluk():
 
 
 def test_avg_sent_len_char_bosluklar_dahil():
-    """"a bb" = 4, "abc" = 3 → 3.5"""
-    assert sent_len_char_mean([["a", "bb"], ["abc"]])["sent_len_char_mean"] == 3.5
+    """"a bb" = 4, "abc" = 3 → 3.5; baştaki, sondaki ve art arda boşluk bir sayılır."""
+    assert sent_len_char_mean(["a bb ", "\n abc"])["sent_len_char_mean"] == 3.5
+    assert sent_len_char_mean(["a  \n bb"])["sent_len_char_mean"] == 4
+
+
+def test_sent_len_char_metindeki_yazilistan():
+    """Tırnak ve noktalama metinde nasılsa öyle sayılır: 38 karakter, token birleşimi 43 verirdi."""
+    metin = "Ankara'da \"güzel\" bir gün (dün) geçti."
+    tok = ["Ankara'da", '"', "güzel", '"', "bir", "gün", "(", "dün", ")", "geçti", "."]
+    assert sent_len_char_mean(cumle_metinleri(metin, [tok]))["sent_len_char_mean"] == 38
+
+
+@pytest.mark.parametrize(("cumle", "soru"), [
+    (["Neden", "?", "!"], True),                 # spaCy ?!'i ikiye böler
+    (["Peki", "?", ".."], True),
+    (["Geldi", "mi", "?", '"', ")"], True),      # kapanan tırnak ve parantez atlanır
+    (["Bilmem", "...", "?"], True),
+    (["Ne", "?", '"', "."], False),              # tırnaktan sonraki nokta son işarettir
+    (["Geldi", "mi", "."], False),
+])
+def test_soru_son_isaret_bolunse_de(cumle, soru):
+    assert question_sent_ratio([cumle])["question_sent_ratio"] == float(soru)
 
 
 def test_sent_len_entropy_elle():
     iki_uzunluk = [["a"] * 2, ["a"] * 2, ["a"] * 4, ["a"] * 4]
     assert sent_len_entropy(iki_uzunluk)["sent_len_entropy"] == round(math.log(2), 5)
-    assert sent_len_entropy([["a"] * 3] * 3)["sent_len_entropy"] == 0.0
+    sifir = sent_len_entropy([["a"] * 3] * 3)["sent_len_entropy"]
+    assert sifir == 0.0 and math.copysign(1, sifir) == 1     # -0.0 değil (2026-11-29, Efe)
     assert _nan(sent_len_entropy([["a"] * 3])["sent_len_entropy"])   # tek cümle
 
 
@@ -336,8 +394,9 @@ def test_alfabesiz_cumle_sayilmaz():
 def test_rakam_kelimedir_tek_basina_da_cumledir():
     """Sayı kelime sayılır (isalnum); harfsiz ama kelimeli tümce de tümcedir (2026-11-26, Efe)."""
     assert sentence_stats([["Yıl", "1999", "."]])["sent_len_mean"] == 2.0
-    assert sentence_stats([["1999", "."]]) == {"sent_len_mean": 1.0, "sent_len_median": 1.0,
-                                               "sent_count": 1.0}
+    sonuc = sentence_stats([["1999", "."]])
+    assert sonuc["sent_len_mean"] == 1.0 and sonuc["sent_len_median"] == 1.0
+    assert sonuc["sent_count"] == 1.0
 
 
 def test_yalniz_noktalama_cumlesi_hepsi_nan():
@@ -462,6 +521,17 @@ def test_ngram_metinden_uzun_obek_sifir():
 def test_ngram_bos_obek_hata():
     with pytest.raises(ValueError):
         word_ngram_counts([_c("tek")], [[]])
+
+
+def test_ngram_metin_obek_harflerine_bolunmez():
+    """Liste yerine metin verilen öbek ``TypeError`` verir; harflerine bölünüp 0 sayılmaz
+    (2026-11-29, Efe)."""
+    with pytest.raises(TypeError, match=r"\['diye'\]"):
+        word_ngram_counts([_c("diye")], ["diye"])
+    with pytest.raises(TypeError):
+        word_ngram_matches([_c("diye")], "diye")
+    with pytest.raises(TypeError):
+        word_ngram_matches([_c("diye")], [["diye"]])
 
 
 def test_ngram_eslesmeleri_sikliga_gore_sirali():

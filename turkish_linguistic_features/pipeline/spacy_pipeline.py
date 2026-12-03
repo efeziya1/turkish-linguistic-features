@@ -5,10 +5,10 @@
 ``dep_data`` eğitilmiş spaCy modelinden gelir; ``lemma_tokens`` İngilizcede de.
 
 İki istisna Türkçede ``AkanaBackend``'den gelir: ``morpheme_lists`` (spaCy
-morfolojik **ek bölütlemesi** üretmiyor, K11) ve ``lemma_tokens`` (2026-10-07,
-Efe: çözümleyicinin sözlük maddesi). İngilizcede ``morpheme_lists`` boş kalır. Akana her sözcüğün
-çözümlemesini belirsizlik gidericisiyle seçer; gidericiye aracın tümce kuralının
-tümceleri gider (``birimler.tumce.kural_cumleleri``; 0.4.0, Efe).
+morfolojik **ek bölütlemesi** üretmiyor, K11) ve ``lemma_tokens`` (2026-10-07, Efe;
+2026-11-29'dan beri gövde: sözlük maddesi + yapım ekleri). İngilizcede ``morpheme_lists`` boş
+kalır. Akana her sözcüğün çözümlemesini belirsizlik gidericisiyle seçer; gidericiye aracın
+tümce kuralının tümceleri gider (``units.sentences.kural_cumleleri``; 0.4.0, Efe).
 
 Katman **sessiz**: varsayılan çağrıda hiçbir şey yazdırmaz, uyarı vermez
 (2026-08-25).
@@ -20,9 +20,9 @@ from typing import TYPE_CHECKING
 
 import spacy
 
-from ..alfabe import _kucuk_harf
-from ..birimler.tumce import kural_cumleleri
+from ..alphabet import _gorunmezleri_sil, _kucuk_harf
 from ..exceptions import ModelNotFoundError
+from ..units.sentences import kural_cumleleri
 from ..vocab import NON_WORD_POS
 from .preprocess import Morpheme, ProcessedText
 
@@ -163,8 +163,8 @@ class Preprocessor:
         return (surface_tokens, pos_data, morph_tags, sentences_as_tokens,
                 lemma_tokens, dep_data)
 
-    def _akana(self, surface: list[str],
-               pos: list[tuple[str, str]]) -> tuple[tuple[tuple[Morpheme, ...], ...], list[str]]:
+    def _akana(self, surface: list[str], pos: list[tuple[str, str]]
+               ) -> tuple[tuple[tuple[Morpheme, ...], ...], list[str], tuple[tuple[str, ...], ...]]:
         """Turkish ``morpheme_lists`` and ``lemma_tokens`` from Akana, sentence by sentence.
 
         Akana's disambiguator picks each token's analysis within a sentence of the library's
@@ -174,8 +174,9 @@ class Preprocessor:
 
         ``morpheme_lists`` is aligned with ``surface_tokens``; ``lemma_tokens`` with
         its word tokens (punctuation and symbols left out, T21). spaCy's Turkish lemma left
-        inflected forms as lemmas (15 % of words in TOMA); the analyser's dictionary entry
-        replaces it (2026-10-07, Efe). ``akana`` is a required dependency (K1).
+        inflected forms as lemmas (15 % of words in TOMA); the stem from the analyser (dictionary
+        entry plus derivational suffixes, ``units.stems.govde``) replaces it (2026-11-29, Efe).
+        ``akana`` is a required dependency (K1).
         """
         cumleler = kural_cumleleri(surface, "tr")
         morf = self._morph()
@@ -183,7 +184,7 @@ class Preprocessor:
         morfemler = tuple(m for m, _ in secilen)
         lemmas = [_kucuk_harf(lem, "tr")
                   for (_, lem), (_, p) in zip(secilen, pos, strict=True) if p not in NON_WORD_POS]
-        return morfemler, lemmas
+        return morfemler, lemmas, tuple(morf.inflected_roots(surface, secilen))
 
     def _morph(self) -> AkanaBackend:
         if self._morph_backend is None:
@@ -237,9 +238,10 @@ class Preprocessor:
             dep += d
 
         morfemler: tuple[tuple[Morpheme, ...], ...] = ()
+        kokler: tuple[tuple[str, ...], ...] = ()
         if self.lang == "tr":
             # İngilizcede morpheme_lists boş (K11), lemma spaCy'nin.
-            morfemler, lemma = self._akana(surface, pos)
+            morfemler, lemma, kokler = self._akana(surface, pos)
 
         return ProcessedText(
             raw_text=raw_text,
@@ -251,16 +253,20 @@ class Preprocessor:
             morph_tags=tuple(morph),
             lang=self.lang,
             dep_data=tuple(dep),
+            inflected_roots=kokler,
         )
 
     def process(self, text: str, show_progress: bool = False) -> ProcessedText:
         """Tek metni işler.
 
         Uzun metin ``_DEFAULT_CHUNK_CHARS`` sınırında cümle sınırından
-        parçalanır, parçalar ayrı ayrı işlenip tek çıktıda birleştirilir.
+        parçalanır, parçalar ayrı ayrı işlenip tek çıktıda birleştirilir. Önce anlam
+        taşımayan görünmez karakterler silinir (yumuşak tire, sıfır genişlikli boşluk;
+        ``alphabet._gorunmezleri_sil``, 2026-11-29, Efe).
         """
         self._ensure_loaded()
         assert self._nlp is not None                   # _ensure_loaded doldurdu
+        text = _gorunmezleri_sil(text)
 
         parcalar = _split_chunks(text, _DEFAULT_CHUNK_CHARS) if text.strip() else []
         dokumanlar = []

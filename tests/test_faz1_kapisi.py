@@ -14,7 +14,7 @@ import pytest
 
 MODULLER = ("features.dependency", "features.frequency_structure", "features.lexical",
             "features.morphological", "features.phonetic", "features.punctuation",
-            "features.readability", "features.syntactic", "birimler.sozcuk", "birimler.tumce")
+            "features.readability", "features.syntactic", "units.words", "units.sentences")
 
 BOS = np.array([], dtype=float)
 BIR = np.array([1.0])
@@ -30,6 +30,7 @@ ZEYREK_EV = [[("Noun", "ev", False), ("A3sg", "", False)]]
 DURUMLAR: dict[str, tuple[tuple, tuple]] = {
     "dependency.dependency_features": (((),), ((((0, "VERB", "root", 0),),),)),
     "frequency_structure.adjusted_modulus": ((0, 0, 0.0, 0), (1, 1, 1.0, 1)),
+    "frequency_structure.brevity_law": (([], [], 500), (["ev"], [1], 1)),
     "frequency_structure.curve_length": ((BOS,), (BIR,)),
     "frequency_structure.curve_length_indicator": ((BOS, 0.0), (BIR, 1.0)),
     "frequency_structure.gini_coef": ((BOS, 0, 0), (BIR, 1, 1)),
@@ -72,6 +73,7 @@ DURUMLAR: dict[str, tuple[tuple, tuple]] = {
     "lexical.zipf_mandelbrot": ((BOS,), (BIR,)),
     "morphological.spacy_morph_ratios": (([], []), ([("ev", "Case=Nom")], POS_EV)),
     "morphological.surface_per_lemma": (([], [], []), (["ev"], POS_EV, ["ev"])),
+    "phonetic.birim_heceleri_sirayla": (([], "tr"), (["ev"], "tr")),
     "phonetic.birim_hecesi": (("", "tr"), ("ev", "tr")),
     "phonetic.birim_heceleri": (([], "tr"), (["ev"], "tr")),
     "phonetic.hece_say": (("",), ("ev",)),
@@ -93,16 +95,18 @@ DURUMLAR: dict[str, tuple[tuple, tuple]] = {
     "punctuation.punctuation_ratios": (("",), ("ev.",)),
     "punctuation.uppercase_ratio": (([],), (["Ev"],)),
     "punctuation.whitespace_ratio": (("",), (" ",)),
-    "sozcuk.cumle_birimleri": (("", [], "tr"), ("Ev.", [["Ev", "."]], "tr")),
-    "tumce.cumle_sayisi": (([], ".?!", "tr"), (["ev"], ".?!", "tr")),
+    "words.cumle_birimleri": (("", [], "tr"), ("Ev.", [["Ev", "."]], "tr")),
+    "words.cumle_metinleri": (("", []), ("Ev.", [["Ev", "."]])),
+    "sentences.cumle_sayisi": (([], ".?!", "tr"), (["ev"], ".?!", "tr")),
     "readability.english_readability_formulas": (("", []), ("Home.", ["Home", "."])),
     "readability.general_readability_formulas": (("", [], "tr"), ("Ev.", ["Ev", "."], "tr")),
-    "sozcuk.kelime_birimleri": (("", "tr"), ("ev", "tr")),
-    "tumce.kural_cumleleri": (([], "tr"), (["Ev", "."], "tr")),
+    "words.kelime_birimleri": (("", "tr"), ("ev", "tr")),
+    "words.tumce_kesimleri": (("", []), ("Ev.", [["Ev", "."]])),
+    "sentences.kural_cumleleri": (([], "tr"), (["Ev", "."], "tr")),
     "readability.turkish_readability_formulas": (("", []), ("Ev.", ["Ev", "."])),
-    "sozcuk.word_units": (("", "tr"), ("ev", "tr")),
+    "words.word_units": (("", "tr"), ("ev", "tr")),
     "syntactic.activity_ratio": (([],), (POS_EV,)),
-    "syntactic.sent_len_char_mean": (([],), ([["ev"]],)),
+    "syntactic.sent_len_char_mean": (([],), (["ev"],)),
     "syntactic.lexical_density": (([],), (POS_EV,)),
     "syntactic.paragraph_stats": (("", []), ("ev", [["ev"]])),
     "syntactic.pos_distribution_stats": (([], []), (POS_EV, [["ev"]])),

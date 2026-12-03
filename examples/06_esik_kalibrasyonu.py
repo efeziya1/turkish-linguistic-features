@@ -24,13 +24,6 @@ from pathlib import Path
 
 import turkish_linguistic_features as tlf
 from _demo import demo_korpus_yaz
-
-# Kütüphanenin tümce ve sözcük kuralı genel API'de ayrı bir fonksiyon olarak
-# yok; eşiği aynı kuralla türetmek için iç yardımcıları doğrudan çağırıyoruz.
-from turkish_linguistic_features._analyze import _get_preprocessor
-from turkish_linguistic_features.birimler.sozcuk import cumle_birimleri
-from turkish_linguistic_features.birimler.tumce import kural_cumleleri
-from turkish_linguistic_features.features.syntactic import _cumle_kelimeleri
 from turkish_linguistic_features.params import DEFAULT_PARAMS, resolve_sent_thresholds
 
 DIL = "tr"
@@ -48,11 +41,9 @@ def orta_dilim(metin: str, karakter: int) -> str:
 
 
 def cumle_uzunluklari(metin: str) -> list[int]:
-    """Kütüphanenin kuralı: varsayılan tümce kuralı ve varsayılan sözcük
-    (boşlukla ayrılan, kenar noktalaması atılan birim); harfsiz tümce sayılmaz."""
-    tokenlar = _get_preprocessor(DIL, None).process(metin).to_dict()["surface_tokens"]
-    cumleler = cumle_birimleri(metin, kural_cumleleri(tokenlar, DIL), DIL)
-    return [len(c) for c in _cumle_kelimeleri(cumleler)]
+    """Kütüphanenin kuralı: ``text_units`` tümceleri öznitelikler nasıl sayıyorsa öyle,
+    sözcükleriyle verir."""
+    return [len(c) for c in tlf.text_units(metin, lang=DIL)["sentences"]]
 
 
 def yuzdelik(sirali: list[int], p: float) -> int:

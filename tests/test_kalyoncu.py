@@ -9,7 +9,6 @@ from turkish_linguistic_features.features.kalyoncu import (
     KALYONCU_KEYS,
     _bir_kez_oran,
     fiilimsi_mi,
-    govde,
     kalyoncu_features,
     kalyoncu_list,
     okunus_sozcukleri,
@@ -18,6 +17,7 @@ from turkish_linguistic_features.features.kalyoncu import (
 )
 from turkish_linguistic_features.features.registry import STATIC_GROUP_KEYS, describe_feature
 from turkish_linguistic_features.params import FeatureParams
+from turkish_linguistic_features.units.stems import govde, govde_gecmisi, govde_zinciri
 
 EV = (("Noun", "ev", False), ("A3sg", "", False))
 EVE = (("Noun", "ev", False), ("A3sg", "", False), ("Dat", "e", False))
@@ -91,7 +91,7 @@ def test_rakamli_sozcuk_okunusunun_sozcukleriyle_sayilir(birim, sayi):
 @pytest.mark.parametrize(("m", "lemma", "kelime", "beklenen"), [
     (EVE, "ev", "eve", ("ev", False)),                          # çekim atılır
     (KITAPCILAR, "kitap", "kitapçılar", ("kitapçı", False)),    # yapım eki kalır
-    (OGRETMENLIGI, "öğretmen", "öğretmenliği", ("öğretmenliğ", False)),
+    (OGRETMENLIGI, "öğretmen", "öğretmenliği", ("öğretmenlik", False)),  # yumuşama geri alınır
     (KUCULTULMEK, "küçül", "küçültülmek", ("küçül", True)),     # çatıda durulur
     (GELEBILDI, "gel", "gelebildi", ("gel", True)),             # birleşik fiilde durulur
     (EVDEYDI, "ev", "evdeydi", ("ev", False)),                  # ek eylemde durulur
@@ -100,6 +100,20 @@ def test_rakamli_sozcuk_okunusunun_sozcukleriyle_sayilir(birim, sayi):
 def test_govde(m, lemma, kelime, beklenen):
     assert govde(m, lemma, kelime) == beklenen
 
+
+GAZETECILIGI = (("Noun", "gazete", False), ("A3sg", "", False), ("Agt", "ci", True),
+                ("Noun", "", False), ("A3sg", "", False), ("Ness", "liğ", True),
+                ("Noun", "", False), ("A3sg", "", False), ("Acc", "i", False))
+
+
+def test_govde_zinciri_ve_gecmisi():
+    """Türeme zinciri: her adımda bir yapım eki, ekle biten adım sertleşir (2026-11-29, Efe)."""
+    assert govde_zinciri("gazete", ["ci", "liğ"]) == ("gazete", "gazeteci", "gazetecilik")
+    assert govde(GAZETECILIGI, "gazete", "gazeteciliği") == ("gazetecilik", False)
+    assert govde_gecmisi(GAZETECILIGI, "gazetecilik") == ("gazete", "gazeteci", "gazetecilik")
+    assert govde_gecmisi(EVE, "ev") == ("ev",)
+    assert govde_gecmisi(BILINMEYEN, "xqzt") == ("xqzt",)
+    assert govde_gecmisi(None, "house") == ("house",)
 
 ORADAKI = (("Noun", "ora", False), ("A3sg", "", False), ("Loc", "da", False),
            ("Rel", "ki", True), ("Adj", "", False))
@@ -152,17 +166,38 @@ def test_kl_ozel_ad_ve_sayi_liste_ici_sapka_silinir():
                     ("eve", "NOUN", "ev", EVE),
                     ("hikaye", "NOUN", "hikâye", HIKAYE),
                     ("12", "NUM", "12", (("Num", "12", False),)),
-                    ("kitapçılar", "NOUN", "kitap", KITAPCILAR),
+                    ("kitapçılar", "NOUN", "kitapçı", KITAPCILAR),
                     ("geldi", "VERB", "gel", GELDI)])
     sonuc = kalyoncu_features(*girdi)
     # 7 sözcük (12 = on iki); liste dışı yalnız "kitapçılar" (gövde kitapçı listede yok).
     assert sonuc["kalyoncu_kl"] == round(100 / 7, 4)
 
 
+def test_kl_kaliplasmis_bicimin_cekimli_koku_liste_ici():
+    """Akana "içinde"yi tek parça belirteç çözümler; çekimli okumanın kökü "iç" listede: 2. kural
+    çekimli hâli liste içi sayar (2026-12-01, Efe). Kök verilmezse liste dışıdır."""
+    icinde = (("Adv", "içinde", False),)
+    girdi = _girdi([("içinde", "ADV", "içinde", icinde), ("geldi", "VERB", "gel", GELDI)])
+    assert kalyoncu_features(*girdi)["kalyoncu_kl"] == 50.0
+    assert kalyoncu_features(*girdi, None, [("iç",), ()])["kalyoncu_kl"] == 0.0
+    assert kalyoncu_features(*girdi, None, [("xqzt",), ()])["kalyoncu_kl"] == 50.0
+
+
+@pytest.mark.tr_model
+def test_kl_kaliplasmis_bicim_uctan_uca():
+    """Ön işleme "içinde"nin çekimli kökünü verir; KL'de liste içi sayılır (2026-12-01, Efe)."""
+    import turkish_linguistic_features as tlf
+    from turkish_linguistic_features._analyze import _get_preprocessor
+    p = _get_preprocessor("tr", None).process("Evin içinde oturduk.")
+    i = list(p.surface_tokens).index("içinde")
+    assert "iç" in p.inflected_roots[i]
+    assert tlf.analyze("Evin içinde oturduk.", lang="tr")["kalyoncu_kl"] == 0.0
+
+
 def test_kl_fiil_mastarla_ve_yumusamis_unsuz_sertlesmis_bulunur():
     girdi = _girdi([("gelebildi", "VERB", "gel", GELEBILDI),
                     ("küçültülmek", "VERB", "küçül", KUCULTULMEK),
-                    ("öğretmenliği", "NOUN", "öğretmen", OGRETMENLIGI)])
+                    ("öğretmenliği", "NOUN", "öğretmenlik", OGRETMENLIGI)])
     assert kalyoncu_features(*girdi)["kalyoncu_kl"] == 0.0
 
 

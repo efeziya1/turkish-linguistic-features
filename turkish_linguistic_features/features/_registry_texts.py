@@ -1,4 +1,4 @@
-"""Registry metin tabloları — 192 statik anahtarın açıklaması, formülü,
+"""Registry metin tabloları — 198 statik anahtarın açıklaması, formülü,
 ölçüm şartı ve künyesi.
 
 Bu dosya **veridir**, mantık içermez. ``registry.py``'den ayrı durmasının
@@ -65,6 +65,8 @@ FEATURE_DESCRIPTIONS: dict[str, str] = {
     'herdan_vm': "Herdan's Vm; higher = more repetitive",
     'honore_r': "Honoré's R; higher = more words used once, richer vocabulary",
     'heaps_beta': 'vocabulary growth rate',
+    'heaps_k': "Heaps' k: the level vocabulary growth starts from",
+    'heaps_r2': 'fit quality of the Heaps line',
     'entropy': 'Shannon entropy of word frequencies',
     'yule_k': "Yule's K; higher = more repetitive",
     'simpson_d': 'chance that two words drawn without replacement are the same type',
@@ -99,6 +101,8 @@ FEATURE_DESCRIPTIONS: dict[str, str] = {
     'zipf_r2': 'fit quality of the Zipf line',
     'zipf_mandelbrot_q': 'Zipf-Mandelbrot shift',
     'zipf_mandelbrot_s': 'Zipf-Mandelbrot slope',
+    'brevity_b': 'how much shorter frequent words are (law of abbreviation)',
+    'brevity_b_window': 'brevity_b averaged over sliding windows',
     # ── sentence ────────────────────────────────────────────────
     'sent_len_mean': 'mean sentence length in words',
     'sent_count': 'number of sentences',
@@ -106,6 +110,8 @@ FEATURE_DESCRIPTIONS: dict[str, str] = {
     'short_sent_ratio': 'share of short sentences',
     'long_sent_ratio': 'share of long sentences',
     'sent_len_median': 'median sentence length',
+    'sent_len_std': 'spread of sentence lengths (standard deviation)',
+    'sent_len_iqr': 'range covered by the middle half of sentence lengths (Q3 - Q1)',
     'sent_len_entropy': 'variety of sentence lengths',
     'question_sent_ratio': 'share of sentences ending in "?"',
     # ── paragraph ───────────────────────────────────────────────
@@ -256,7 +262,7 @@ FEATURE_DESCRIPTIONS: dict[str, str] = {
 
 # Anahtar → NASIL hesaplandığı. Anahtarın kendi satırı yoksa describe_feature
 # grup adındaki satıra düşer; bu yalnız dinamik gruplarda (chars, custom_ngrams)
-# var, 192 statik anahtarın hepsinin kendi satırı var.
+# var, 198 statik anahtarın hepsinin kendi satırı var.
 FEATURE_FORMULAS: dict[str, str] = {
     # ── lexical ─────────────────────────────────────────────────
     'lemma_count': 'V over lemmas',
@@ -280,6 +286,8 @@ FEATURE_FORMULAS: dict[str, str] = {
     'heaps_beta':
         'least-squares slope of log V ~ log N over heaps_points equally spaced prefixes '
         '(k * N / heaps_points), not clipped',
+    'heaps_k': 'exp(intercept) of the heaps_beta fit, so that V ≈ heaps_k * N^heaps_beta',
+    'heaps_r2': 'R² of the heaps_beta fit',
     'entropy': '-sum(p * ln p)',
     'yule_k': '10000 * (sum(f^2) - N) / N^2',
     'simpson_d': 'sum(f(f-1)) / (N(N-1))',
@@ -317,13 +325,18 @@ FEATURE_FORMULAS: dict[str, str] = {
     'zipf_r2': 'R² of that fit',
     'zipf_mandelbrot_q': 'q minimising the residual of log f ~ log(r + q), grid 0–10 step 0.1',
     'zipf_mandelbrot_s': 'abs(slope) at that q',
+    'brevity_b': '-(slope) of least-squares fit ln L ~ ln F, L = mean syllables of the word '
+                 'forms in frequency class F; classes of 5 or fewer forms are merged upwards',
+    'brevity_b_window': 'mean brevity_b of every sliding window of brevity_window words',
     # ── sentence ────────────────────────────────────────────────
     'sent_len_mean': 'mean words per sentence',
     'sent_count': 'sentences',
-    'sent_len_char_mean': 'mean len(tokens joined by single spaces)',
+    'sent_len_char_mean': 'mean characters per sentence as written (whitespace runs = 1)',
     'short_sent_ratio': 'sentences with fewer than short_sent_threshold words / sentences',
     'long_sent_ratio': 'sentences with more than long_sent_threshold words / sentences',
     'sent_len_median': 'median words per sentence',
+    'sent_len_std': 'population standard deviation of words per sentence (divided by n)',
+    'sent_len_iqr': 'Q3 - Q1 of words per sentence, linear interpolation between values',
     'sent_len_entropy': 'Shannon entropy (nats) of the distribution of words per sentence',
     'question_sent_ratio': 'sentences whose final mark contains "?" / sentences',
     # ── paragraph ───────────────────────────────────────────────
@@ -509,7 +522,9 @@ FEATURE_REQUIRES: dict[str, str] = {
     'maas_a2': 'at least 2 words',
     'herdan_vm': 'at least 1 word',
     'honore_r': 'at least 1 word occurring more than once',
-    'heaps_beta': 'at least 20 words (heaps_points); unreliable on short texts',
+    'heaps_beta': 'at least 20 words (heaps_points)',
+    'heaps_k': 'at least 20 words (heaps_points)',
+    'heaps_r2': 'at least 20 words (heaps_points), and new words must appear after the first point',
     'entropy': 'at least 1 word',
     'yule_k': 'at least 1 word',
     'simpson_d': 'at least 2 words',
@@ -544,6 +559,8 @@ FEATURE_REQUIRES: dict[str, str] = {
     'zipf_r2': 'at least 10 distinct words, not all equally frequent',
     'zipf_mandelbrot_q': 'at least 10 distinct words',
     'zipf_mandelbrot_s': 'at least 10 distinct words',
+    'brevity_b': 'at least 500 words (brevity_window) and 3 frequency classes after merging',
+    'brevity_b_window': 'at least 500 words (brevity_window) and 3 frequency classes after merging',
     # ── sentence ────────────────────────────────────────────────
     'sent_len_mean': 'at least 1 sentence',
     'sent_count': 'at least 1 sentence',
@@ -551,6 +568,8 @@ FEATURE_REQUIRES: dict[str, str] = {
     'short_sent_ratio': 'at least 1 sentence',
     'long_sent_ratio': 'at least 1 sentence',
     'sent_len_median': 'at least 1 sentence',
+    'sent_len_std': 'at least 2 sentences',
+    'sent_len_iqr': 'at least 2 sentences',
     'sent_len_entropy': 'at least 2 sentences',
     'question_sent_ratio': 'at least 1 sentence',
     # ── paragraph ───────────────────────────────────────────────
@@ -737,9 +756,12 @@ FEATURE_CITATIONS: dict[str, str] = {
     'herdan_vm': 'Herdan (1955), as cited in Tweedie & Baayen (1998) p.330, eq. (18)',
     'honore_r': 'Honoré (1979), as cited in Tweedie & Baayen (1998) p.329, eq. (11)',
     'heaps_beta':
-        'Heaps (1978), as cited in Manning et al. (2008) §5.1.1; the law fits large '
-        'collections well (p.81, print edition), not short texts; measured at 20 equally '
-        'spaced points through the text as in Tweedie & Baayen (1998) p.333',
+        'Heaps (1978) p.207, eq. (7.12)–(7.13); measured at 20 equally spaced points '
+        'through the text as in Tweedie & Baayen (1998) p.333',
+    'heaps_k':
+        'Heaps (1978) p.207, eq. (7.12)–(7.13), where k and β are "constants that depend on '
+        'the particular text"',
+    'heaps_r2': 'Heaps (1978) p.207, eq. (7.13)',
     # Shannon entropisi beş anahtarda kullanılıyor. Formülün kaynağı hepsinde
     # aynı (Shannon 1948); ayrıldıkları yer formülün NEYE uygulandığı. Künye
     # bunu tek tek söylüyor — "Shannon (1948)" deyip bırakmak, dağılımın
@@ -823,6 +845,17 @@ FEATURE_CITATIONS: dict[str, str] = {
     'zipf_mandelbrot_s':
         'Piantadosi (2014) eq. (2); the same source criticises estimating r and f(r) '
         'from the same corpus',
+    'brevity_b':
+        'Zipf (1935) p.38 names the law of abbreviation and gives no formula; measured as in '
+        'Popescu et al. (2009) pp.198–200, ln L = C − b·ln F: length of word forms in syllables, '
+        'mean length per frequency class, classes of 5 or fewer words merged. The source merges '
+        'by hand; the rule here (merge upwards, leftover into the previous group) is consistent '
+        'with its Table 10.1. The source does not say how it fits; least squares on ln–ln as in '
+        'zipf_exponent',
+    'brevity_b_window':
+        'Zipf (1935) p.38; Popescu et al. (2009) pp.198–200, as in brevity_b, averaged over '
+        'sliding windows as mattr does; the windowing and the window of 500 are chosen by this '
+        'library, because the whole-text b falls as texts grow',
     # ── pos ─────────────────────────────────────────────────
     'pos_noun_ratio': 'de Marneffe et al. (2021) Table 1 (UPOS tag set)',
     'pos_propn_ratio': 'de Marneffe et al. (2021) Table 1 (UPOS tag set)',
@@ -1016,7 +1049,7 @@ FEATURE_CITATIONS: dict[str, str] = {
         'Coleman & Liau (1975) p.284; the formula is a composition of two equations, '
         'it does not appear in this form in the article',
     'lix':
-        'Björnsson (1968), as cited in Anderson (1983) p.490; long word = 7+ letters',
+        'Björnsson (1968), as cited in Anderson (1983) p.491; long word = 7+ letters',
     'long_word_ratio': 'Anderson (1983) p.491; long word = 7+ letters',
     'kalyoncu_kl':
         'Kalyoncu (2025) p.71-72, nine counting rules; word list Appendix 1, pp.129-160; '
@@ -1040,6 +1073,12 @@ FEATURE_CITATIONS: dict[str, str] = {
     'word_len_mean':
         'Mendenhall (1887) p.237 "mean word-length"; computed as letters per word, p.241',
     'sent_len_median': 'Yule (1939) p.369, median sentence length alongside the mean',
+    'sent_len_std':
+        'Yule (1939) p.371, standard deviation of the sentence-length distributions; '
+        'Yule worked from 5-word classes, this library from raw lengths',
+    'sent_len_iqr':
+        'Yule (1939) p.369, interquartile range as the measure of dispersion; Yule '
+        'interpolated the quartiles within 5-word classes, this library uses raw lengths',
     # Chain traced: Deutsch et al. -> Vajjala Balakrishna (2015) software ("several other POS tag
     # density features", no source) -> nothing further (2026-10-07, Efe).
     'pronoun_ratio':
@@ -1125,8 +1164,8 @@ BIBLIOGRAPHY: dict[str, str] = {
         "This library's own measurement, not a published source. short_sent_threshold "
         'and long_sent_threshold were derived from the 15th and 85th percentiles of '
         'the sentence-length distribution of newspaper columns under the default sentence '
-        'and word rules: TR 137 columnists / 4,321 articles / 198,225 sentences, EN 30 columnists / '
-        '1,485 articles / 52,745 sentences. Method and raw percentile '
+        'and word rules: TR 137 columnists / 4,321 articles / 198,395 sentences, EN 30 columnists / '
+        '1,485 articles / 52,743 sentences. Method and raw percentile '
         'table: docs/threshold-calibration.md.',
     'Ateşman (1997)':
         'Ateşman, E. (1997). Türkçede okunabilirliğin ölçülmesi. Dil Dergisi, 58, '
@@ -1198,7 +1237,7 @@ BIBLIOGRAPHY: dict[str, str] = {
         'London & New York: Routledge. 535 pp. ISBN 0-415-11494-2 (pbk), 0-415-21761-X (hbk).',
     'Heaps (1978)':
         'Heaps, H. S. (1978). Information Retrieval: Computational and Theoretical '
-        'Aspects. New York: Academic Press.',
+        'Aspects. New York: Academic Press. ISBN 0-12-335750-0.',
     'Herdan (1955)':
         "Herdan, G. (1955). A new derivation and interpretation of Yule's characteristic K. "
         'Zeitschrift für Angewandte Mathematik und Physik, 6. The record was verified from the '
@@ -1242,10 +1281,6 @@ BIBLIOGRAPHY: dict[str, str] = {
         'Malvern, D., Richards, B., Chipere, N., & Durán, P. (2004). Lexical '
         'Diversity and Language Development: Quantification and Assessment. '
         'Basingstoke: Palgrave Macmillan. ISBN 978-1-4039-0232-0. DOI 10.1057/9780230511804.',
-    'Manning et al. (2008)':
-        'Manning, C. D., Raghavan, P., & Schütze, H. (2008). Introduction to '
-        'Information Retrieval. Cambridge University Press. (The file in the archive '
-        'is the 2009 online edition.) DOI 10.1017/CBO9780511809071',
     'McCarthy & Jarvis (2007)':
         'McCarthy, P. M., & Jarvis, S. (2007). vocd: A theoretical and empirical '
         'evaluation. Language Testing, 24(4), 459–488. DOI 10.1177/0265532207080767',
@@ -1329,6 +1364,9 @@ BIBLIOGRAPHY: dict[str, str] = {
         'Akana — a Rust port of the Zemberek morphological analyser, with Python '
         'bindings (Altai Yapay Zeka Teknolojileri A.Ş.). Version 0.12.0. '
         'github.com/altaidevorg/akana',
+    'Zipf (1935)':
+        'Zipf, G. K. (1935). The Psycho-Biology of Language: An Introduction to Dynamic '
+        'Philology. Boston: Houghton Mifflin.',
     'Zheng et al. (2006)':
         'Zheng, R., Li, J., Chen, H., & Huang, Z. (2006). A framework for authorship identification '
         'of online messages: Writing-style features and classification techniques. Journal of the '

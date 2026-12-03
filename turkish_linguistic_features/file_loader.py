@@ -19,9 +19,9 @@ from __future__ import annotations
 import csv
 from pathlib import Path
 
-from .alfabe import _ALFABE
-from .birimler.sozcuk import word_units
+from .alphabet import _ALFABE
 from .exceptions import LinguisticFeaturesError
+from .units.words import word_units
 
 __all__ = ["segment_text", "save_csv"]
 
@@ -106,18 +106,32 @@ def _kodlama_hatasi(hatalar: list[tuple[Path, UnicodeDecodeError]]) -> Linguisti
 
 
 def _csv_kayitlari(yol: Path) -> list[tuple[str, str, str]]:
-    """CSV/TSV'den ``(etiket, kaynak, metin)`` üçlüleri."""
+    """CSV/TSV'den ``(etiket, kaynak, metin)`` üçlüleri.
+
+    pandas ile okunur (2026-11-27, Efe): standart ``csv`` modülünün hücre sınırı (131.072
+    karakter) uzun metni okutmuyordu. Her hücre metin olarak alınır, pandas'ın tür ve eksik
+    değer tahmini kapalıdır: ``001`` etiketi ``1`` olmaz, ``NA`` yazısı boşalmaz. Kapanmamış
+    tırnak gibi bozuk dosya ``ValueError`` verir.
+    """
+    import pandas as pd
+
     ayirac = "\t" if yol.suffix.lower() == ".tsv" else ","
     try:
-        with yol.open(encoding=_KODLAMA, newline="") as f:
-            satirlar = list(csv.DictReader(f, delimiter=ayirac))
+        tablo = pd.read_csv(yol, sep=ayirac, encoding=_KODLAMA, dtype=str,
+                            keep_default_na=False, index_col=False)
     except UnicodeDecodeError as h:
         raise _kodlama_hatasi([(yol, h)]) from h
-    if not satirlar:
+    except pd.errors.EmptyDataError:
         return []
+    except pd.errors.ParserError as h:
+        raise ValueError(f"{yol.name}: not a valid CSV file: {h}") from h
+    if tablo.empty:
+        return []
+    sutunlar = list(tablo.columns)
+    satirlar = tablo.fillna("").to_dict("records")
 
     def bul(adaylar: tuple[str, ...]) -> str | None:
-        return next((a for a in adaylar if a in satirlar[0]), None)
+        return next((a for a in adaylar if a in sutunlar), None)
 
     metin_sutunu = bul(_TEXT_KEYS)
     if metin_sutunu is None:
@@ -140,6 +154,10 @@ def _klasor_kayitlari(kok: Path) -> list[tuple[str, str, str]]:
 
     Okunamayan dosyada durmaz: hepsini dener, bozukları toplar ve sonunda tek
     hata verir. Bozuk dosyayı atlayıp sürmek korpusu sessizce eksiltirdi.
+
+    Adı nokta ile başlayan klasör ve dosya atlanır (2026-11-28, Efe):
+    ``.ipynb_checkpoints`` her metni ikinci bir etiketle çoğaltıyor, macOS'un
+    ``._dosya.txt`` eşleri metin olmadığı için okumayı durduruyordu.
     """
     out: list[tuple[str, str, str]] = []
     hatalar: list[tuple[Path, UnicodeDecodeError]] = []
@@ -151,12 +169,15 @@ def _klasor_kayitlari(kok: Path) -> list[tuple[str, str, str]]:
             hatalar.append((dosya, h))
             return ""
 
+    def txtler(klasor: Path) -> list[Path]:
+        return sorted(d for d in klasor.glob("*.txt") if not d.name.startswith("."))
+
     # Düzen 2: etiket alt klasörü
-    for alt in sorted(p for p in kok.iterdir() if p.is_dir()):
-        for dosya in sorted(alt.glob("*.txt")):
+    for alt in sorted(p for p in kok.iterdir() if p.is_dir() and not p.name.startswith(".")):
+        for dosya in txtler(alt):
             out.append((alt.name, dosya.stem, oku(dosya)))
     # Düzen 1: düz dosya, "Etiket_Başlık.txt"
-    for dosya in sorted(kok.glob("*.txt")):
+    for dosya in txtler(kok):
         etiket, _, baslik = dosya.stem.partition("_")
         # Alt çizgi yoksa etiket bilgisi yok demektir; uydurmuyoruz.
         out.append((etiket if baslik else "", baslik or dosya.stem, oku(dosya)))
@@ -211,11 +232,18 @@ def _load_corpus(path: str | Path, segment_size: int | None = None,
     ``analyze_corpus("korpus/")[:200]``.
 
     Yalnız ``.txt`` okunur. ``.epub``/``.pdf`` kapsam dışı (2026-08-25);
-    kullanıcı metni kendisi çıkarır.
+    kullanıcı metni kendisi çıkarır. Yol bir dosyaysa ``.csv`` ya da ``.tsv`` olmalı, değilse
+    ``ValueError``: tek metin ``analyze()`` ile ölçülür.
     """
     kok = Path(path)
     if not kok.exists():
         raise FileNotFoundError(f"Path not found: {kok}")
+    # Tek bir .txt dosyası CSV sanılıp sessizce boş liste veriyordu (2026-11-29, Efe).
+    if kok.is_file() and kok.suffix.lower() not in (".csv", ".tsv"):
+        raise ValueError(
+            f"{kok.name}: a corpus path must be a folder or a .csv/.tsv file. "
+            "For a single text, read it and call analyze()."
+        )
 
     ham = _csv_kayitlari(kok) if kok.is_file() else _klasor_kayitlari(kok)
 

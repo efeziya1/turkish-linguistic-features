@@ -14,8 +14,8 @@ tümce uzunluğu dağılımının 15. ve 85. yüzdeliğinden türetildi:
 
 | Dil | Yazar | Tümce |
 |---|---:|---:|
-| Türkçe | 137 | 198.225 |
-| İngilizce | 30 | 52.745 |
+| Türkçe | 137 | 198.395 |
+| İngilizce | 30 | 52.743 |
 
 Köşe yazısı **tek bir tür**. Tümce uzunluğu metin türüne göre de değiştiği için roman,
 teknik metin, konuşma dökümü, şiir ya da çocuk kitabında eşikler farklı çıkabilir. İki
@@ -82,7 +82,7 @@ tanıyıcı da aynı zamanda sözcük olan bazı adları kaçırır: *Kitabı Se
 
 ### Özniteliklerin çoğu için yayımlanmış örnek yok
 
-**136 aday özniteliğin 22'si** yayımlanmış bir örnekle karşılaştırıldı ve hepsi örtüştü (✅). **114'ü** için
+**142 aday özniteliğin 22'si** yayımlanmış bir örnekle karşılaştırıldı ve hepsi örtüştü (✅). **120'si** için
 kaynaklarda yayımlanmış bir örnek bulunamadı (🔍 açık): Kaynakların çoğu formülü yayımlar,
 ama formülü bir metne uyguladığı bir örnek vermez. Ayrıntı:
 [doğrulama sistemi](dogrulama.md).
@@ -127,7 +127,10 @@ santimetre, `%50` → yüzde elli, `3. kat` → üçüncü kat, `10:30` → on o
 kilogram, `TBMM` → te-be-me-me.
 
 Sayıdan sonraki nokta, ardından sözcük ya da virgül geliyorsa sıra sayısıdır
-(`3. kat`); gelmiyorsa tümce sonudur (`Sonuç 3.` → üç).
+(`3. kat`); gelmiyorsa tümce sonudur (`Sonuç 3.` → üç). Dört basamaklı sayı
+(`Yıl 1953. Bunun`) ya da önünde `yüzde`, `bin`, `milyon`, `milyar` olan sayı
+(`yüzde 26. Genç`) büyük harften önce de tümce sonudur. Bunların dışında `Toplam 3. Sonra`
+gibi bir tümce sonu sıra sayısı okunur (üçüncü) ve tümce bölünmez.
 
 Sayının içindeki nokta: Noktadan önce 0–24 arası bir saat, sonra 00–59 arası iki basamak varsa
 saat okunur (`8.15` → sekiz on beş, `12.30` → on iki otuz); yoksa ondalıktır ve "nokta" diye
@@ -142,6 +145,9 @@ Başka örnekler:
 |---|---|---:|
 | `ve/veya`, `4+4+4` (simgeyle birleşik) | ve veya · dört artı dört artı dört | 3 · 7 |
 | `1/2` (kesir) | bir bölü iki | 5 |
+| `2013/2014` (yıl aralığı) | iki bin on üç iki bin on dört | 10 |
+| `m/s`, `m2` (bileşik birim) | metre bölü saniye · metrekare | 7 · 4 |
+| `III’te`, `XVI.` (Roma rakamı; tek harfli `I`, `V`, `X` harf gibi) | üçte · on altıncı | 2 · 4 |
 | `12/05/2020`, `13.3.2008` (tarih) | on iki sıfır beş iki bin yirmi · on üç üç iki bin sekiz | 11 · 8 |
 | `4x4` (sayılar arasında `x`) | dört çarpı dört | 4 |
 | `F1`, `A2'den` (harf + rakam) | fe bir · a iki den | 2 · 4 |
@@ -149,9 +155,10 @@ Başka örnekler:
 | `Dersim'38` (kısaltılmış yıl) | dersim otuz sekiz | 6 |
 | `tv` (ünlüsüz kısaltma) | te ve | 2 |
 
-Okunuşu metinden belirlenemeyen biçimler tahmin edilmez, seslem sayımından **atlanır**: tek
-başına küçük ünsüz harf, e-posta ve web adresleri. Köşe yazılarında sözcüklerin %0,03'ü böyle
-atlanır.
+Tek başına harf adıyla okunur (`b` → be; `ğ` → yumuşak ge, `w` → dabılyu); sayıdan sonra ayrı yazılmış küçük harfli birim
+okunur (`10 m` → on metre, `2 s` → iki saniye). Okunuşu metinden belirlenemeyen biçimler
+tahmin edilmez, seslem sayımından **atlanır**: e-posta ve web adresleri gibi. Köşe yazılarında
+sözcüklerin %0,04'ü böyle atlanır.
 
 ### Sesbilimsel ölçüler harfle hesaplanır
 
@@ -166,6 +173,15 @@ sürümlere bırakıldı.
 metin aynı sayıda noktayla ölçülür. Değer en az 20 sözcüklük her metinde hesaplanır, daha
 kısa metinde `nan` döner. Yasa büyük derlemlerde iyi
 uyar, kısa metinlerde güvenilir değildir (Manning vd. 2008, s.81).
+
+### Kısalık yasası eğimi metin uzunluğuna bağlı
+
+`brevity_b` uzun metinde daha küçük çıkar: 159 romanlık bir Türkçe derlemde ortanca değer
+200 sözcükte 0,38, 5.000 sözcükte 0,21'dir. Uzunluğu farklı metinler `brevity_b` ile
+karşılaştırılmaz; bunun için `brevity_b_window` vardır. Bu ölçü, 500 sözcüklük kayan
+pencerelerin ortalamasıdır. İki ölçü de 500 sözcükten kısa metinde `nan` döner. Değer pencere boyuna
+bağlıdır (aynı derlemde 500'lük pencerede yaklaşık 0,33, 1.000'likte 0,29); yalnız aynı
+`brevity_window` ile hesaplanan değerler karşılaştırılır.
 
 ### İnsan yargısı gerektiren ölçüler yaklaşık hesaplanır
 

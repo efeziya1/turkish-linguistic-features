@@ -47,8 +47,8 @@ def test_grup_sayilari():
 
 
 def test_statik_anahtar_sayisi():
-    """Statik anahtar sayısı (TR 217, EN 187 dinamikle)."""
-    assert len(TUM_STATIK) == 192
+    """Statik anahtar sayısı (TR 223, EN 193 dinamikle)."""
+    assert len(TUM_STATIK) == 198
 
 
 def test_anahtarlar_gruplar_arasi_tekrarlanmaz():
@@ -188,7 +188,7 @@ def test_describe_bilinmeyen_anahtar():
 
 
 def test_her_statik_anahtar_describe_edilebiliyor():
-    """192 statik anahtarın hiçbiri boş alan döndürmemeli."""
+    """198 statik anahtarın hiçbiri boş alan döndürmemeli."""
     for k in TUM_STATIK:
         d = describe_feature(k)
         assert d["description"], f"{k}: açıklama boş"
@@ -472,7 +472,7 @@ def test_definitions_formulde_gecen_terim_kayitli(anahtar):
     ("wordfreq_mean", {"word": "space_unit", "type": "akana_lemma",
                        "lexical_word": "noun_propn_verb_adj_adv", "pos_tag": "spacy_upos",
                        "zipf_score": "wordfreq_zipf"}),
-    ("vowel_ratio", {"letter": "alphabet_letter"}),
+    ("vowel_ratio", {"letter": "latin_letter"}),
     ("char_a_ratio", {"letter": "shared_letter"}),
     ("question_sent_ratio", {"sentence": "default"}),
 ])
