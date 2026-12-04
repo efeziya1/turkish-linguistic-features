@@ -54,18 +54,12 @@ POS tags, morphological tags and the dependency features come from the spaCy mod
 languages; Turkish lemmas and proper nouns come from Akana (below). If the model changes,
 these numbers change.
 
-As reported by Altinok (2023, p.13747), the Turkish spaCy model (`tr_core_news_md`) gets the
-part of speech right for 90% of words. In dependency parsing the share is 63%; here both the
-word a word attaches to and the type of the relation must be right. The model was trained on
-formal written texts, so accuracy may differ on other kinds of text. Interpret the dependency
-measures (`syntactic`) with particular care.
+The Turkish spaCy model was trained on formal written texts; on other kinds of text its
+tags may be less accurate.
 
 Words and sentences are counted with the tool's own rules
 ([Concepts](concepts.md#word-and-sentence)).
 `describe_feature(key)["definitions"]["word"]` names the word each feature uses.
-
-Tested versions: spaCy 3.8.16, `en_core_web_sm` 3.8.0,
-`tr_core_news_md` 1.0 (model version 3.4.2), Akana 0.12.0.
 
 ### Split words
 
@@ -113,12 +107,7 @@ this tool made. Their citations say so plainly:
 - `polysyllabic_word_ratio`: the ratio form of SMOG's input. Not a measure
   McLaughlin defines.
 - `harmony_rounding_ratio`: the rounding harmony rule is from Göksel & Kerslake (2005, §3.1);
-  measuring the share of words that follow it is the tool's decision. Vowel harmony measures
-  in the literature count rounding by whether all vowels of a word agree in rounding, not by
-  this rule, so they cannot be compared with it.
-
-There is nothing wrong with using them; cite the source of the formula, but do not present
-the measure as that source's own.
+  measuring the share of words that follow it is the tool's decision.
 
 ### Paragraph features depend on how the input is formatted
 

@@ -148,12 +148,6 @@ Türkçede kısaltmadan sonraki nokta:
 | `Ayrıntı için bkz. Ek 2.` | 1: `bkz.` tümce bitirmez |
 | `Geldi ve gitti` | 1: işaret yok, metin bitiyor |
 
-İki noktaya bu koşulun konmasının nedeni, iki noktanın her zaman tümce sınırı olmamasıdır.
-Türkçe köşe yazılarında (4.321 yazı) iki noktaların %93,9'undan sonraki türce büyük harf,
-tırnak, çizgi ya da açılış ayracıyla başlar; İngilizce köşe yazılarında (1.485 yazı) bu oran
-%62,4'tür. Koşul, ardından küçük harfle başlayan bir liste ya da açıklama gelen iki noktayı
-tümce sonu saymamak için konmuştur. Kural iki dilde aynıdır.
-
 Tümce uzunluğu tümcedeki sözcük sayısıdır. Yalnız sayıdan oluşan tümce de tümcedir:
 `Bu bir tümce. 1999! Bitti.` 3 tümcedir. Bütün öznitelikler ve `text_units` tümceyi aynı
 biçimde sayar.
@@ -166,8 +160,7 @@ bitirir. Bunların dışında `Toplam 3. Sonra geldi.` tek tümcedir: Yazıda
 
 Tümce sonundan ya da `:` işaretinden sonra gelen liste numarası tümce bitirmez: İngilizcede
 `Why? 2. So.` iki tümcedir (Türkçe `2.`'yi zaten tek birim tutar). Harf ve Roma rakamı liste
-işareti sayılmaz: köşe yazılarında hiç liste olarak geçmediler, tek harfli sözcük de tümce
-sonunu yitirirdi (`Cevap tek: o. Başka yok.` iki tümcedir).
+işareti sayılmaz (`Cevap tek: o. Başka yok.` iki tümcedir).
 
 İki tür öznitelik bu kuralı kullanmaz:
 
@@ -200,8 +193,7 @@ kullanır. Seslemler (İng. *syllables*) bütün formüllerde okunuşa göre say
 spaCy metni kendi kurallarıyla böldüğü için bir sözcük birden çok türceye denk gelebilir:
 `Ankara-İstanbul` sözcüğü `Ankara`, `-` ve `İstanbul` türcelerine ayrılır. Bu durumda sözcük
 bir kez sayılır; sözcük türü etiketi (İng. *POS tag*), biçimbilimsel etiketleri ve
-sözlükbirimi (İng. *lemma*) içindeki noktalama olmayan ilk türceden alınır. Çift tırnak
-(`"` `“` `”` `«` `»`) modelin verdiği etiketten bağımsız olarak burada hep noktalama sayılır.
+sözlükbirimi (İng. *lemma*) içindeki noktalama olmayan ilk türceden alınır.
 Türkçe sözlükbirim gövdedir: Akana'nın sözlük maddesine yapım ekleri eklenir, çekim ekleri
 atılır (`gazetecilerin` → `gazeteci`, `önemli` → `önemli`); fiil -mak/-mek'siz yazılır (`gel`).
 İngilizce sözlükbirim spaCy'ninkidir.
@@ -209,8 +201,7 @@ atılır (`gazetecilerin` → `gazeteci`, `önemli` → `önemli`); fiil -mak/-m
 Türkçede özel adları Akana'nın ad tanıyıcısı (İng. *named entity recognizer*) bulur. Ad
 tanıyıcının kişi, yer ya da kurum adı dediği her sözcük, spaCy hangi etiketi vermiş olursa
 olsun özel ad (`PROPN`) sayılır; `Mustafa Kemal` gibi birden çok sözcüklü bir adın her sözcüğü
-de öyle sayılır. Bunun nedeni, spaCy Türkçe modelinin `Derya`, `Almanya'da` gibi sözcükleri çoğu zaman
-`PROPN` etiketlememesidir. Bağımlılık çözümlemesine dayanan `syntactic` grubu spaCy'nin türcelerini okuduğu
+de öyle sayılır. Bağımlılık çözümlemesine dayanan `syntactic` grubu spaCy'nin türcelerini okuduğu
 için bundan etkilenmez.
 
 ### Çeşitlilik ölçülerinin sayım birimi
@@ -234,10 +225,7 @@ ya da `ADV` olan sözcüktür: ad, özel ad, eylem, sıfat ve belirteç. Yardım
 çeşitliliği, tematik yoğunlaşma ve sıklık ölçüleri kullanır.
 
 Tanım Lu'nun (2012) tanımıdır, bir farkla: Lu (2012, s.192) belirteçlerden yalnız sıfattan
-türeyenleri sayar; araç bütün belirteçleri sayar, çünkü sözcük türü etiketleyicisi
-(İng. *tagger*) belirteçlerin türünü ayırmaz ve bu ayrım bir sözcük listesi ya da
-biçimbirime dayalı bir kural gerektirir. QUITA ise hangi sözcüklerin içeriksel sayılacağını
-araştırmacıya bırakır (Kubát vd. 2014, s.50–51).
+türeyenleri sayar, araç bütün belirteçleri sayar.
 
 Bir özniteliğin hangi kuralı kullandığını
 `describe_feature(anahtar)["definitions"]` söyler.

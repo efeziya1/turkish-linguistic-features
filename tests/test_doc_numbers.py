@@ -97,6 +97,8 @@ def facts() -> dict[str, int]:
         # Groups of a Turkish analysis; `custom_ngrams` is the 13th, only when asked for.
         f["groups"] = sum(1 for k in f if k.startswith("tr_group_"))
         f["params"] = len(dataclasses.fields(tlf.FeatureParams))
+        from turkish_linguistic_features.features._registry_texts import BIBLIOGRAPHY
+        f["bibliography"] = len(BIBLIOGRAPHY)
         f["readability_lexical"] = len(tlf.analyze("Kısa bir tümce. " * 5,
                                                    groups=["readability", "lexical"]))
         f["tr_short_nan"] = sum(math.isnan(v) for v in tlf.analyze("Kısa bir tümce.").values())
@@ -185,6 +187,8 @@ CLAIMS = [
                                           r"(?P<tr_secondary>\d+)\) `as cited in`"),
     ("docs/en/explanation/limitations.md", r"\*\*(?P<secondary>\d+)\*\* citations \("
                                            r"(?P<tr_secondary>\d+) in Turkish\) carry"),
+    ("docs/tr/nasil/kunye.md", r"kaynakçasını verir — (?P<bibliography>\d+)"),
+    ("docs/en/how-to/citations.md", r"not all (?P<bibliography>\d+) works"),
     ("docs/tr/nasil/parametreler.md", r"araçta (?P<params>\d+) parametre var"),
     ("docs/en/how-to/parameters.md", r"the tool has (?P<params>\d+), and"),
     # ── explanation ────────────────────────────────────────────────────

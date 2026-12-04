@@ -139,8 +139,6 @@ Details:
   tag, not the English lemma *part*. To search for such a word, use its lowercase written form
   (`part`).
 - A match never crosses a sentence boundary: `down. A` is not adjacent.
-
-Other notes:
 - The value is a plain count. To compare texts of different lengths, divide by
   `word_count` (`oz["ngram_ADJ_NOUN_count"] / oz["word_count"]`) or bring the texts to the
   same size first (`segment_size`).
@@ -178,9 +176,6 @@ tlf.ngram_matches(text, 2, lang="en", top=2)
 - Equal counts keep the order of first occurrence; at the `top` cut-off the one that occurs
   first is kept.
 - `top` also works with a phrase: `tlf.ngram_matches(text, ["ADJ", "NOUN"], top=5)`.
-- A match found by a phrase never has a higher count than in this list. With a word item the
-  two are equal; with a tag or lemma item the count can be lower, because the same written
-  form can carry another tag or lemma elsewhere.
 
 ### Part-of-speech tags
 

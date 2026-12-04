@@ -59,10 +59,7 @@ A **word** here is the library's default word
 ([Concepts](concepts.md#word-and-sentence)). `segment_text`'s `segment_size` counts the
 same word, so a 100-word segment meets a 100-word minimum.
 
-Below the minimum you get `nan`. Some minimums come from the source
-(`mtld`: "texts as short as 100 tokens can be used"), others from the
-mathematics: with a single window, `mattr` collapses to plain TTR and stops
-being a moving average — hence the `2 × window` threshold.
+Below the minimum you get `nan`.
 
 ### 2. The required structure is absent
 

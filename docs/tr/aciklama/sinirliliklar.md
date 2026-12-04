@@ -51,18 +51,12 @@ Sözcük türü etiketleri, biçimbilimsel etiketler ve bağımlılık özniteli
 spaCy modelinden gelir; Türkçe sözlükbirimler ve özel adlar Akana'dan (aşağıda). Model
 değişirse bu sayılar değişir.
 
-Altinok'un (2023, s.13747) bildirdiğine göre spaCy'nin Türkçe modeli (`tr_core_news_md`)
-sözcüklerin %90'ının türünü doğru bulur. Bağımlılık çözümlemesinde bu oran %63'tür; burada bir
-sözcüğün hangi sözcüğe bağlandığı ve bağın türü birlikte doğru olmalıdır. Model resmî yazılı
-metinlerle eğitildiği için başka türden metinlerde doğruluk farklı olabilir. Bağımlılık
-ölçüleri (`syntactic`) özellikle dikkatle yorumlanmalıdır.
+spaCy'nin Türkçe modeli resmî yazılı metinlerle eğitilmiştir; başka türden metinlerde
+etiketler daha az doğru olabilir.
 
 Sözcük ve tümce aracın kendi kuralıyla sayılır
 ([Kavramlar](kavramlar.md#sozcuk-ve-tumce)). Hangi özniteliğin hangi sözcüğü kullandığını
 `describe_feature(key)["definitions"]["word"]` söyler.
-
-Sınanan sürümler: spaCy 3.8.16, `en_core_web_sm` 3.8.0,
-`tr_core_news_md` 1.0 (model sürümü 3.4.2), Akana 0.12.0.
 
 ### Bölünen sözcükler
 
@@ -108,12 +102,7 @@ yazar:
 - `polysyllabic_word_ratio`: SMOG'un girdisinin oran biçimidir. McLaughlin'in
   kendi ölçüsü değildir.
 - `harmony_rounding_ratio`: küçük ünlü uyumu kuralı Göksel ve Kerslake'tendir (2005, §3.1);
-  kurala uyan sözcüklerin payını ölçmek aracın kararıdır. Alanyazındaki ünlü uyumu ölçüleri
-  (Harrison vd. 2002) yuvarlaklığı bu kuralla değil, "bütün ünlüler aynı yuvarlaklıkta mı"
-  diye sayar; bu yüzden onlarla karşılaştırılamaz.
-
-Bunları kullanmakta sakınca yok; formülün kaynağı verilmeli, ama ölçü o
-kaynağın ölçüsü gibi gösterilmemelidir.
+  kurala uyan sözcüklerin payını ölçmek aracın kararıdır.
 
 ### Paragraf öznitelikleri girdinin biçimlendirmesine bağlı
 

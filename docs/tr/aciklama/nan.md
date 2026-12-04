@@ -59,10 +59,7 @@ Buradaki **sözcük** aracın varsayılan sözcüğüdür
 ([Kavramlar](kavramlar.md#sozcuk-ve-tumce)). `segment_text`'in `segment_size` değeri de
 aynı sözcüğü sayar: 100 sözcüklük parça 100 sözcük isteyen bir ölçüye yeter.
 
-Metin sınırın altındaysa `nan` döner. Sınırların bir kısmı kaynaktan gelir
-(`mtld` için "texts as short as 100 tokens can be used"), bir kısmı
-matematikten: `mattr` tek pencerede düz TTR'ye döner, yani "hareketli
-ortalama" olmaktan çıkar — o yüzden eşik `2 × pencere`dir.
+Metin sınırın altındaysa `nan` döner.
 
 ### 2. Gereken yapı yok
 

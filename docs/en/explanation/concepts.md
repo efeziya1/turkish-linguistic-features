@@ -149,12 +149,6 @@ In English, an abbreviation written as one unit, such as `Dr.`, does not end a s
 | `Elma, armut vb. Sonra eve döndük.` | 2: a capital after `vb.` |
 | `He came and went` | 1: no mark; the text ends |
 
-The colon has this condition because a colon is not always a sentence boundary. In Turkish
-newspaper columns (4,321 articles), the token after 93.9% of colons starts with a capital, a
-quote, a dash or an opening bracket; in English columns (1,485 articles) the share is 62.4%.
-The condition keeps a colon followed by a lowercase list or explanation from ending a
-sentence. The rule is the same in both languages.
-
 A sentence's length is the number of words in it. A sentence made only of a number is a
 sentence too: `This is one. 1999! Done.` has 3 sentences. Every feature and `text_units`
 count sentences the same way.
@@ -167,8 +161,7 @@ capitalised word. Otherwise `Toplam 3. Sonra geldi.` is one sentence: in writing
 
 A list number after a sentence end or a `:` does not end a sentence: in English `Why? 2. So.`
 is two sentences (Turkish keeps `2.` as one unit anyway). Letters and Roman numerals are not
-list markers: in newspaper columns they never were, and a one-letter word would lose its
-sentence end (`Cevap tek: o. Başka yok.` is two sentences).
+list markers (`Cevap tek: o. Başka yok.` is two sentences).
 
 Two kinds of feature do not use this rule:
 
@@ -201,16 +194,14 @@ yüz on sekiz", is 7 syllables; `%50` and `TBMM` are 4 each. Details:
 spaCy splits text by its own rules, so one word can span several tokens: `Ankara-İstanbul`
 becomes the tokens `Ankara`, `-` and `İstanbul`. The word is then counted once; its part of
 speech, morphological tags and lemma come from the first token inside it that is not
-punctuation. A double quote (`"` `“` `”` `«` `»`) is always punctuation here, whatever tag the
-model gave it. The Turkish lemma is the stem: Akana's dictionary entry plus derivational
+punctuation. The Turkish lemma is the stem: Akana's dictionary entry plus derivational
 suffixes, with inflection dropped (`gazetecilerin` → `gazeteci`, `önemli` → `önemli`); verbs
 are written without -mak/-mek (`gel`). English lemmas are spaCy's.
 
 In Turkish, proper nouns are found by Akana's named entity recogniser. Every word the
 recogniser calls part of a person, place or organisation name counts as a proper noun
 (`PROPN`), whatever tag spaCy gave it; so does every word of a multi-word name such as
-`Mustafa Kemal`. The reason is that the spaCy Turkish model often does not tag words like
-`Derya` or `Almanya'da` as `PROPN`. The
+`Mustafa Kemal`. The
 `syntactic` group reads spaCy's tokens for the dependency parse and is not affected.
 
 ### Counting unit of the diversity measures
@@ -233,10 +224,7 @@ is used by `lexical_density`, the part-of-speech variation measures, thematic co
 and the frequency measures.
 
 The definition is Lu's (2012), with one difference: Lu (2012, p.192) counts only the adverbs
-derived from adjectives; the tool counts all adverbs, because the part-of-speech tagger does
-not tell adverb types apart and that distinction would need a word list or a morpheme-based
-rule. QUITA leaves the choice of content words to the researcher (Kubát et al. 2014,
-pp.50–51).
+derived from adjectives; the tool counts all adverbs.
 
 `describe_feature(key)["definitions"]` names the rule each feature uses.
 

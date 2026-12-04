@@ -145,8 +145,6 @@ Ayrıntılar:
   etiketidir, İngilizce *part* sözlükbirimi değildir. Böyle bir sözcük küçük harfle, yazılı
   biçimiyle aranır (`part`).
 - Eşleşme tümce sınırını aşmaz: `kaldı. Ne` yan yana sayılmaz.
-
-Diğer notlar:
 - Değer düz sayımdır. Uzunlukları farklı metinler karşılaştırılırken değer `word_count`'a
   bölünmeli (`oz["ngram_ADJ_NOUN_count"] / oz["word_count"]`) ya da metinler aynı boya
   getirilmelidir (`segment_size`).
@@ -183,9 +181,6 @@ tlf.ngram_matches(metin, 2, lang="tr", top=2)
 - Eşit sayıda olanlar metindeki ilk geçiş sırasıyla gelir; `top` kesiminde eşit olanlardan
   önce geçen alınır.
 - `top` diziyle de kullanılır: `tlf.ngram_matches(metin, ["ADJ", "NOUN"], top=5)`.
-- Bir dizinin bulduğu bir eşleşmenin sayısı bu listedeki sayısını geçmez. Sözcük ögesinde
-  ikisi aynıdır; etiket ya da sözlükbirim ögesinde daha az çıkabilir, çünkü aynı yazılı biçim
-  başka bir yerde başka etiket ya da sözlükbirim alabilir.
 
 ### Sözcük türü etiketleri
 
