@@ -20,7 +20,7 @@ Künyesi olan bütün özniteliklerin formülü kaynağıyla karşılaştırıla
 edildi; kaynak çoğunlukla birincil, Türkçede 11 künyede ikincildir (aktaran, İng. *as cited in*).
 Her künye, formülün kaynakta geçtiği sayfayı ve numarasını gösterir (örneğin
 `p.327, eq. (5)`). Testler formülü ve sınır durumlarını sınar.
-Künyesi olmayan 14 öznitelik yalın tanımdır; karşılaştırılacak bir kaynakları yoktur.
+Künyesi olmayan 17 öznitelik yalın tanımdır; karşılaştırılacak bir kaynakları yoktur.
 
 ### 2. Kaynak sayısı doğrulaması
 
@@ -33,7 +33,7 @@ yayımladığı sonuç bulunur ve aracın sonucuyla karşılaştırılır. Doğr
 
 ## Önce: her öznitelik doğrulanamaz
 
-226 özniteliğin bir kısmı, tanımı gereği
+229 özniteliğin bir kısmı, tanımı gereği
 **doğrulama adayı bile değildir**:
 
 | | Neden aday değil |
@@ -43,7 +43,7 @@ yayımladığı sonuç bulunur ve aracın sonucuyla karşılaştırılır. Doğr
 | 🔧 **araca özgü** (İng. *tool-specific*) | Formül bir kaynaktan, **nereye uygulanacağı araçtan**. `sent_len_entropy` Shannon'ın entropisidir, ama tümce uzunluklarına uygulanması aracın kararıdır. Bu ölçüyü kimse yayımlamadı. |
 | 📐 **kalibre edilmiş** (İng. *calibrated*) | Eşik aracın kendi kalibrasyonundan gelir: `long_sent_ratio`. Aracı kendi kalibrasyonuyla sınamak, cevabı yine kendisinden almak olurdu. |
 
-Türkçede **84 öznitelik** bu dört türden biridir; kalan **142 öznitelik** doğrulama adayıdır.
+Türkçede **87 öznitelik** bu dört türden biridir; kalan **142 öznitelik** doğrulama adayıdır.
 Bir öznitelik, mümkün olduğunda birden çok yayımlanmış örnekle sınanmıştır.
 
 ## Adayların dört durumu

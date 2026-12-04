@@ -233,7 +233,7 @@ def _extract_features(
     Returns
     -------
     dict[str, float]
-        Anahtar → değer. Türkçe taban 226, İngilizce 196; ``dep_data``
+        Anahtar → değer. Türkçe taban 229, İngilizce 199; ``dep_data``
         verilmezse her ikisinden de 16 eksik.
 
     Raises

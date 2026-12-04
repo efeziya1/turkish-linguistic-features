@@ -55,7 +55,7 @@ Bu rapordaki sayılar testlerin denetlediği karşılaştırma tablosundan üret
 düzenlenmez ve her zaman testlerle aynıdır.
 
 
-## Türkçe — 226 anahtar, 265 satır
+## Türkçe — 229 anahtar, 268 satır
 
 Bir anahtarın birden çok kaynak örneği olabilir; her biri ayrı satır.
 
@@ -67,11 +67,11 @@ Bir anahtarın birden çok kaynak örneği olabilir; her biri ayrı satır.
 | 🔍 açık — kaynakta sayısal örnek yok | 119 |
 
 
-**Doğrulama adayı olmayan — 84 öznitelik.** Bunlarda aranacak yayımlanmış bir sayı yoktur.
+**Doğrulama adayı olmayan — 87 öznitelik.** Bunlarda aranacak yayımlanmış bir sayı yoktur.
 
 | Durum | Öznitelik sayısı |
 |---|---|
-| ⚪ yalın tanım — kaynak yok | 14 |
+| ⚪ yalın tanım — kaynak yok | 17 |
 | ⚫ etiket oranı — ölçü değil | 65 |
 | 🔧 araca özgü — uygulaması araca ait | 3 |
 | 📐 kalibre edilmiş — eşiği aracın kalibrasyonundan | 2 |
@@ -277,7 +277,7 @@ Bir anahtarın birden çok kaynak örneği olabilir; her biri ayrı satır.
 
 ### Doğrulama adayı olmayanlar
 
-84 anahtar. ⚪ olanlar yalın tanım (`punct_dash_ratio`, `uppercase_ratio`): alanyazın ölçüsü değil. ⚫ olanlar bir ölçü değil, dış bir etiket şemasının kategorisini sayıyor; şema kategori tanımlar, ölçüm yayımlamaz. 🔧 araca özgü olanların formülü bir kaynaktan gelir ama uygulaması araca aittir; 📐 kalibre edilmiş olanların eşiği aracın kalibrasyonundan gelir. Hiçbirinde aranacak bir sayı yok.
+87 anahtar. ⚪ olanlar yalın tanım (`punct_dash_ratio`, `uppercase_ratio`): alanyazın ölçüsü değil. ⚫ olanlar bir ölçü değil, dış bir etiket şemasının kategorisini sayıyor; şema kategori tanımlar, ölçüm yayımlamaz. 🔧 araca özgü olanların formülü bir kaynaktan gelir ama uygulaması araca aittir; 📐 kalibre edilmiş olanların eşiği aracın kalibrasyonundan gelir. Hiçbirinde aranacak bir sayı yok.
 
 | Anahtar | Kaynak | Durum |
 |---|---|---|
@@ -352,6 +352,9 @@ Bir anahtarın birden çok kaynak örneği olabilir; her biri ayrı satır.
 | `akana_causative_suffix_ratio` | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) | ⚫ |
 | `akana_question_particle_ratio` | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) | ⚫ |
 | `vowel_ratio` | — | ⚪ |
+| `vowel_count` | — | ⚪ |
+| `consonant_count` | — | ⚪ |
+| `consonant_ratio` | — | ⚪ |
 | `harmony_rounding_ratio` | Göksel & Kerslake (2005) §3.1 — rounding harmony, strictly a suffix phenomenon; measuring the share of words that obey it as a whole-word pattern is this library's own decision | 🔧 |
 | `sent_syllable_mean` | — | ⚪ |
 | `punct_dash_ratio` | — | ⚪ |
@@ -366,7 +369,7 @@ Bir anahtarın birden çok kaynak örneği olabilir; her biri ayrı satır.
 | `emoji_ratio` | — | ⚪ |
 | `emoji_variety` | — | ⚪ |
 
-## İngilizce — 196 anahtar, 222 satır
+## İngilizce — 199 anahtar, 225 satır
 
 Bir anahtarın birden çok kaynak örneği olabilir; her biri ayrı satır.
 
@@ -379,11 +382,11 @@ Bir anahtarın birden çok kaynak örneği olabilir; her biri ayrı satır.
 | 🔍 açık — kaynakta sayısal örnek yok | 110 |
 
 
-**Doğrulama adayı olmayan — 63 öznitelik.** Bunlarda aranacak yayımlanmış bir sayı yoktur.
+**Doğrulama adayı olmayan — 66 öznitelik.** Bunlarda aranacak yayımlanmış bir sayı yoktur.
 
 | Durum | Öznitelik sayısı |
 |---|---|
-| ⚪ yalın tanım — kaynak yok | 14 |
+| ⚪ yalın tanım — kaynak yok | 17 |
 | ⚫ etiket oranı — ölçü değil | 44 |
 | 🔧 araca özgü — uygulaması araca ait | 3 |
 | 📐 kalibre edilmiş — eşiği aracın kalibrasyonundan | 2 |
@@ -567,7 +570,7 @@ Bir anahtarın birden çok kaynak örneği olabilir; her biri ayrı satır.
 
 ### Doğrulama adayı olmayanlar
 
-63 anahtar. ⚪ olanlar yalın tanım (`punct_dash_ratio`, `uppercase_ratio`): alanyazın ölçüsü değil. ⚫ olanlar bir ölçü değil, dış bir etiket şemasının kategorisini sayıyor; şema kategori tanımlar, ölçüm yayımlamaz. 🔧 araca özgü olanların formülü bir kaynaktan gelir ama uygulaması araca aittir; 📐 kalibre edilmiş olanların eşiği aracın kalibrasyonundan gelir. Hiçbirinde aranacak bir sayı yok.
+66 anahtar. ⚪ olanlar yalın tanım (`punct_dash_ratio`, `uppercase_ratio`): alanyazın ölçüsü değil. ⚫ olanlar bir ölçü değil, dış bir etiket şemasının kategorisini sayıyor; şema kategori tanımlar, ölçüm yayımlamaz. 🔧 araca özgü olanların formülü bir kaynaktan gelir ama uygulaması araca aittir; 📐 kalibre edilmiş olanların eşiği aracın kalibrasyonundan gelir. Hiçbirinde aranacak bir sayı yok.
 
 | Anahtar | Kaynak | Durum |
 |---|---|---|
@@ -621,6 +624,9 @@ Bir anahtarın birden çok kaynak örneği olabilir; her biri ayrı satır.
 | `number_plur_ratio` | de Marneffe et al. (2021) Table 2 (universal morphological features) | ⚫ |
 | `voice_pass_ratio` | de Marneffe et al. (2021) Table 2 (universal morphological features) | ⚫ |
 | `vowel_ratio` | — | ⚪ |
+| `vowel_count` | — | ⚪ |
+| `consonant_count` | — | ⚪ |
+| `consonant_ratio` | — | ⚪ |
 | `sent_syllable_mean` | — | ⚪ |
 | `polysyllabic_word_ratio` | McLaughlin (1969) p.641; polysyllabic = 3+ syllables — the ratio form of SMOG's input, not the source's own measure | 🔧 |
 | `punct_dash_ratio` | — | ⚪ |

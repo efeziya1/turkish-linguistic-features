@@ -47,8 +47,8 @@ def test_grup_sayilari():
 
 
 def test_statik_anahtar_sayisi():
-    """Statik anahtar sayısı (TR 226, EN 196 dinamikle)."""
-    assert len(TUM_STATIK) == 201
+    """Statik anahtar sayısı (TR 229, EN 199 dinamikle)."""
+    assert len(TUM_STATIK) == 204
 
 
 def test_anahtarlar_gruplar_arasi_tekrarlanmaz():

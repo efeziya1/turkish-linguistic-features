@@ -20,7 +20,7 @@ The result: [verification report](../../verification-report.md)
 The formula of every feature with a citation was checked against its
 source; the source is mostly primary, secondary in 11 Turkish citations (`as cited in`). Each
 citation shows the page and number of the formula in the source (e.g.
-`p.327, eq. (5)`). Tests exercise the formula and its edge cases. The 14 features without a citation are plain definitions; there is no
+`p.327, eq. (5)`). Tests exercise the formula and its edge cases. The 17 features without a citation are plain definitions; there is no
 source to check them against.
 
 ### 2. Source-number verification
@@ -35,7 +35,7 @@ not have a questionable formula; only no published example was found to compare 
 
 ## First: not every feature can be verified
 
-By definition, some of the 226 features are **not even candidates** for verification:
+By definition, some of the 229 features are **not even candidates** for verification:
 
 | | Why not a candidate |
 |---|---|
@@ -44,7 +44,7 @@ By definition, some of the 226 features are **not even candidates** for verifica
 | 🔧 **tool-specific** | The formula is from a source, **what it is applied to is the tool's**. `sent_len_entropy` is Shannon's entropy, but applying it to sentence lengths is the tool's decision. Nobody has published this measure. |
 | 📐 **calibrated** | The threshold comes from the tool's own calibration: `long_sent_ratio`. Testing the tool against its own calibration would be reading its own answer sheet. |
 
-In Turkish, **84 features** are one of these four; the remaining **142 features** are
+In Turkish, **87 features** are one of these four; the remaining **142 features** are
 verification candidates. Where possible, a feature was tested against more than one
 published example.
 

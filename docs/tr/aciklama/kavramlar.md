@@ -6,17 +6,17 @@
 `word_len_mean`, `atesman`: her biri bir özniteliktir. Adları küçük harfle, sözcükler alt çizgiyle
 ayrılarak yazılır.
 
-Türkçedeki 226 öznitelik, dayandıkları kaynak bakımından beş türe ayrılır:
+Türkçedeki 229 öznitelik, dayandıkları kaynak bakımından beş türe ayrılır:
 
 | Tür | Sayı | Ne | Örnek |
 |---|---:|---|---|
 | **Alanyazın ölçüsü** (İng. *literature measure*) | 142 | Alanyazında önerilmiş bir ölçü; künyesi vardır | `mattr`, `mtld`, `atesman` |
 | **Etiket oranı** (İng. *tag ratio*) | 65 | spaCy'nin ya da Akana'nın sözcüklere verdiği bir etiketin metindeki payı; künyesi etiketi tanımlayan şemadır, ölçünün kendisi değil | `pos_noun_ratio` (Evrensel Bağımlılıklar), `akana_case_loc_ratio` (Akana) |
-| **Yalın tanım** (İng. *plain definition*) | 14 | Alanyazında adı olan bir ölçüye dayanmaz; künyesi yoktur | `question_sent_ratio`: soru işaretiyle biten tümcelerin payı |
+| **Yalın tanım** (İng. *plain definition*) | 17 | Alanyazında adı olan bir ölçüye dayanmaz; künyesi yoktur | `question_sent_ratio`: soru işaretiyle biten tümcelerin payı |
 | **Araca özgü** (İng. *tool-specific*) | 3 | Formülü alanyazından alınmıştır; hangi veriye uygulanacağını araç belirler | `sent_len_entropy`: Shannon entropisinin tümce uzunluklarına uygulanması |
 | **Kalibre edilmiş** (İng. *calibrated*) | 2 | Eşiği bu aracın derlemlerde yaptığı ölçümden gelir | `short_sent_ratio`, `long_sent_ratio` |
 
-226 anahtarın 212'sinin künyesi vardır, 14'ünün yoktur. Bu ayrım, hangi özniteliğin
+229 anahtarın 212'sinin künyesi vardır, 17'sinin yoktur. Bu ayrım, hangi özniteliğin
 kaynağında yayımlanmış bir örnekle sınanabileceğini de belirler
 ([Doğrulama sistemi](dogrulama.md)).
 
@@ -256,7 +256,7 @@ biçimbirim çözümlemesi · Türkçe sözlükbirim · özel adlar
    ↓  3. aracın kuralları
 sözcük ve tümce sınırları; her sözcük etiketini kendi türcesinden alır
    ↓  4. öznitelik hesaplayıcıları
-226 sayı (İngilizcede 196)
+229 sayı (İngilizcede 199)
 ```
 
 Akana, Türkçe biçimbirim çözümleyicisidir: Zemberek'in kurallarını taşıyan, Rust ile yazılmış ve
@@ -266,8 +266,8 @@ Python'dan çağrılan bir pakettir. Java gibi ek bir ortam gerektirmez. Bir sö
 sözcüklere bakan birkaç kuralla düzeltir.
 
 **spaCy modeli ve Akana sonuçların parçasıdır.** Biri değişirse ona dayanan öznitelikler de
-değişir. Türkçedeki 226 öznitelikten 105'i bu iki çözümleyiciden en az birine dayanır; kalan
-121'i yalnız aracın kendi kurallarıyla hesaplanır. Bu yüzden bir sonucu yeniden
+değişir. Türkçedeki 229 öznitelikten 105'i bu iki çözümleyiciden en az birine dayanır; kalan
+124'ü yalnız aracın kendi kurallarıyla hesaplanır. Bu yüzden bir sonucu yeniden
 üretebilmek için aracın sürümüyle birlikte spaCy modelinin ve Akana'nın sürümü de verilmelidir.
 Aracın sınandığı sürümler: Python 3.12, spaCy 3.8.16, `tr_core_news_md` 1.0 (model
 sürümü 3.4.2), `en_core_web_sm` 3.8.0, Akana 0.12.0.

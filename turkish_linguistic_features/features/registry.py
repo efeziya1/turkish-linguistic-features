@@ -6,7 +6,7 @@ döndürür: ne ölçtüğü, nasıl hesaplandığı, hangi ölçekte olduğu, h
 kadar metin gerektirdiği ve künyesi. Kullanıcı üç ayrı sözlüğe bakmak zorunda
 kalmasın diye tek giriş noktası budur.
 
-Taban şema **TR 226 · EN 196**: 201 statik anahtardan dile özgü olanlar + iki dilde
+Taban şema **TR 229 · EN 199**: 204 statik anahtardan dile özgü olanlar + iki dilde
 aynı 32 ``char_*``.
 ``custom_ngrams`` istenmedikçe anahtar üretmez, bu yüzden toplama girmez.
 13 grup = 11 statik + 2 dinamik.
@@ -123,6 +123,7 @@ STATIC_GROUP_KEYS: dict[str, tuple[str, ...]] = {
     ),
     "phonological": (
         'vowel_ratio', 'front_vowel_ratio', 'back_vowel_ratio',
+        'vowel_count', 'consonant_count', 'consonant_ratio',
         'harmony_fronting_ratio', 'harmony_rounding_ratio',
         'syllable_count', 'syllable_mean', 'syllable_1_ratio', 'syllable_2_ratio',
         'syllable_3_ratio', 'syllable_4_ratio', 'syllable_5_ratio', 'syllable_6plus_ratio',
@@ -256,6 +257,8 @@ FEATURE_SCALES: dict[str, str] = {
     "dislegomena_count": "count",
     "para_count": "count",
     "syllable_count": "count",
+    "vowel_count": "count",
+    "consonant_count": "count",
     "punct_count": "count",
     "word_len_mean": "length",
     "entropy": "nats",

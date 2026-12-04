@@ -62,7 +62,7 @@ Where the file is saved: [Tutorial, step 7](../getting-started.md#7-turn-a-corpu
 
 ## What comes out
 
-One row per file: 3 rows, 229 columns. 229 columns = 226 features plus three identity
+One row per file: 3 rows, 232 columns. 232 columns = 229 features plus three identity
 columns:
 
 ```text

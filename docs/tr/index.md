@@ -18,7 +18,7 @@ Araca yeni başlayanlar için en uygun başlangıç öğreticidir: Kurulumdan il
 import turkish_linguistic_features as tlf
 
 oz = tlf.analyze("Renksiz yeşil fikirler öfkeyle uyur.", lang="tr")
-len(oz)               # 226
+len(oz)               # 229
 oz["word_len_mean"]   # 6.2
 ```
 

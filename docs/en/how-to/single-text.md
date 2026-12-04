@@ -17,8 +17,8 @@ values are numbers.
 tr = tlf.analyze(tr_text, lang="tr")
 en = tlf.analyze(en_text, lang="en")
 
-len(tr)   # 226
-len(en)   # 196
+len(tr)   # 229
+len(en)   # 199
 ```
 
 The 30 extra Turkish features come from:
@@ -39,13 +39,13 @@ coefficients are set from texts in its own language; Ateşman (1997) likewise re
 the coefficients of the Flesch formula from Turkish texts when applying it to Turkish. So
 Flesch is not given for Turkish text, nor Ateşman for English text.
 
-The `phonological` group has 14 features in Turkish and 12 in English.
+The `phonological` group has 17 features in Turkish and 15 in English.
 
 `lang` accepts only `"tr"` and `"en"`. Anything else raises `ValueError`.
 
 ## Ask for specific groups
 
-If you do not need all 226 features, pick groups; the output then carries
+If you do not need all 229 features, pick groups; the output then carries
 only those groups' keys:
 
 ```python
@@ -70,7 +70,7 @@ The groups, with their Turkish feature counts:
 | `frequency_structure` | Frequency structure | frequency-structure measures based on the h-point, Zipf's law and the law of abbreviation | 19 |
 | `pos` | Parts of speech | part-of-speech shares and variation | 17 |
 | `syntactic` | Syntactic features | dependency distance, hierarchical distance, part of speech of the sentence-final word | 16 |
-| `phonological` | Phonological features | vowel distribution, vowel harmony, syllable count | 14 |
+| `phonological` | Phonological features | vowel and consonant distribution, vowel harmony, syllable count | 17 |
 | `readability` | Readability | readability formulas and their components | 13 |
 | `sentence` | Sentence features | sentence count, length and question share | 10 |
 | `paragraph` | Paragraph structure | paragraph count and length | 3 |

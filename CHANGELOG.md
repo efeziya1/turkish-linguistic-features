@@ -5,7 +5,7 @@
 This release replaces the Turkish morphological analyser: Akana instead of Zeyrek. Keys that
 came from Zeyrek are renamed, and Turkish morphology, lemma and part-of-speech values change.
 Code that reads `zeyrek_*` keys or selects the `morphological_zeyrek` group must be updated.
-Keys: Turkish 226, English 196: both languages now count the same 32 letters (`char_*`).
+Keys: Turkish 229, English 199: both languages now count the same 32 letters (`char_*`).
 The Turkish lemma is now the stem (dictionary entry plus derivational suffixes), so
 lemma-based values change.
 
@@ -38,6 +38,10 @@ lemma-based values change.
   skin tone does not make another emoji), in the `punctuation` group. One emoji is what shows
   as one picture (👍🏽, 🇹🇷, 1️⃣); © ® ™ written plainly display as text and are not counted. No
   citation: plain definitions. Keys: Turkish 223 → 226, English 193 → 196.
+- **Vowels and consonants:** `vowel_count`, `consonant_count` and `consonant_ratio`
+  (consonants / letters; with `vowel_ratio` it adds up to 1), in the `phonological` group. A
+  consonant is a letter that is not a vowel (`y` too, in English). No citation: plain
+  definitions. Keys: Turkish 226 → 229, English 196 → 199.
 - `describe_feature` returns `interpretation`: what a value says about the text, from the cited
   source (what a higher value means, score bands, grade levels), for 37 measures whose reading is
   not plain from the description, `None` for the rest. The feature reference shows it in a new

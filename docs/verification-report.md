@@ -59,7 +59,7 @@ The numbers in this report are generated from the comparison table the tests che
 report is not edited by hand and always agrees with the tests.
 
 
-## Turkish — 226 keys, 265 rows
+## Turkish — 229 keys, 268 rows
 
 A key may have more than one worked example in its source; each one is its own row.
 
@@ -71,11 +71,11 @@ A key may have more than one worked example in its source; each one is its own r
 | 🔍 open — no worked example in source | 119 |
 
 
-**Not verification candidates — 84 features.** There is no published number to look for in these.
+**Not verification candidates — 87 features.** There is no published number to look for in these.
 
 | Status | Features |
 |---|---|
-| ⚪ plain definition — no source | 14 |
+| ⚪ plain definition — no source | 17 |
 | ⚫ tag ratio — not a measure | 65 |
 | 🔧 tool-specific — the application is this library's | 3 |
 | 📐 calibrated — threshold from this library's calibration | 2 |
@@ -281,7 +281,7 @@ A key may have more than one worked example in its source; each one is its own r
 
 ### Not verification candidates
 
-84 keys. The ⚪ ones are plain definitions (`punct_dash_ratio`, `uppercase_ratio`) — not literature measures. The ⚫ ones are tag ratios: not measures at all but counts of an external tag scheme's categories; a scheme defines categories, it does not publish measurements. The 🔧 tool-specific ones take their formula from a source but their application is this library's; the 📐 calibrated ones take their threshold from this library's calibration. None of them has a number to look for.
+87 keys. The ⚪ ones are plain definitions (`punct_dash_ratio`, `uppercase_ratio`) — not literature measures. The ⚫ ones are tag ratios: not measures at all but counts of an external tag scheme's categories; a scheme defines categories, it does not publish measurements. The 🔧 tool-specific ones take their formula from a source but their application is this library's; the 📐 calibrated ones take their threshold from this library's calibration. None of them has a number to look for.
 
 | Key | Source | Status |
 |---|---|---|
@@ -356,6 +356,9 @@ A key may have more than one worked example in its source; each one is its own r
 | `akana_causative_suffix_ratio` | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) | ⚫ |
 | `akana_question_particle_ratio` | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) | ⚫ |
 | `vowel_ratio` | — | ⚪ |
+| `vowel_count` | — | ⚪ |
+| `consonant_count` | — | ⚪ |
+| `consonant_ratio` | — | ⚪ |
 | `harmony_rounding_ratio` | Göksel & Kerslake (2005) §3.1 — rounding harmony, strictly a suffix phenomenon; measuring the share of words that obey it as a whole-word pattern is this library's own decision | 🔧 |
 | `sent_syllable_mean` | — | ⚪ |
 | `punct_dash_ratio` | — | ⚪ |
@@ -370,7 +373,7 @@ A key may have more than one worked example in its source; each one is its own r
 | `emoji_ratio` | — | ⚪ |
 | `emoji_variety` | — | ⚪ |
 
-## English — 196 keys, 222 rows
+## English — 199 keys, 225 rows
 
 A key may have more than one worked example in its source; each one is its own row.
 
@@ -383,11 +386,11 @@ A key may have more than one worked example in its source; each one is its own r
 | 🔍 open — no worked example in source | 110 |
 
 
-**Not verification candidates — 63 features.** There is no published number to look for in these.
+**Not verification candidates — 66 features.** There is no published number to look for in these.
 
 | Status | Features |
 |---|---|
-| ⚪ plain definition — no source | 14 |
+| ⚪ plain definition — no source | 17 |
 | ⚫ tag ratio — not a measure | 44 |
 | 🔧 tool-specific — the application is this library's | 3 |
 | 📐 calibrated — threshold from this library's calibration | 2 |
@@ -571,7 +574,7 @@ A key may have more than one worked example in its source; each one is its own r
 
 ### Not verification candidates
 
-63 keys. The ⚪ ones are plain definitions (`punct_dash_ratio`, `uppercase_ratio`) — not literature measures. The ⚫ ones are tag ratios: not measures at all but counts of an external tag scheme's categories; a scheme defines categories, it does not publish measurements. The 🔧 tool-specific ones take their formula from a source but their application is this library's; the 📐 calibrated ones take their threshold from this library's calibration. None of them has a number to look for.
+66 keys. The ⚪ ones are plain definitions (`punct_dash_ratio`, `uppercase_ratio`) — not literature measures. The ⚫ ones are tag ratios: not measures at all but counts of an external tag scheme's categories; a scheme defines categories, it does not publish measurements. The 🔧 tool-specific ones take their formula from a source but their application is this library's; the 📐 calibrated ones take their threshold from this library's calibration. None of them has a number to look for.
 
 | Key | Source | Status |
 |---|---|---|
@@ -625,6 +628,9 @@ A key may have more than one worked example in its source; each one is its own r
 | `number_plur_ratio` | de Marneffe et al. (2021) Table 2 (universal morphological features) | ⚫ |
 | `voice_pass_ratio` | de Marneffe et al. (2021) Table 2 (universal morphological features) | ⚫ |
 | `vowel_ratio` | — | ⚪ |
+| `vowel_count` | — | ⚪ |
+| `consonant_count` | — | ⚪ |
+| `consonant_ratio` | — | ⚪ |
 | `sent_syllable_mean` | — | ⚪ |
 | `polysyllabic_word_ratio` | McLaughlin (1969) p.641; polysyllabic = 3+ syllables — the ratio form of SMOG's input, not the source's own measure | 🔧 |
 | `punct_dash_ratio` | — | ⚪ |

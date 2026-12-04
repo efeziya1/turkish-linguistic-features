@@ -16,8 +16,8 @@ oz = tlf.analyze(metin, lang="tr")
 tr = tlf.analyze(tr_metin, lang="tr")
 en = tlf.analyze(en_metin, lang="en")
 
-len(tr)   # 226
-len(en)   # 196
+len(tr)   # 229
+len(en)   # 199
 ```
 
 Türkçedeki 30 fazla öznitelik şunlardan gelir:
@@ -38,13 +38,13 @@ dilin metinlerinden belirlenir; Ateşman (1997) da Flesch formülünü Türkçey
 katsayıları Türkçe metinlerden yeniden hesaplamıştır. Bu yüzden Türkçe metinde Flesch,
 İngilizce metinde Ateşman verilmez.
 
-`phonological` grubu Türkçede 14, İngilizcede 12 öznitelik içerir.
+`phonological` grubu Türkçede 17, İngilizcede 15 öznitelik içerir.
 
 `lang` yalnız `"tr"` ve `"en"` alır. Başka bir değer `ValueError` verir.
 
 ## Yalnız bazı grupları istemek
 
-226 özniteliğin hepsi gerekmiyorsa grup seçilebilir; çıktı yalnız o grupların
+229 özniteliğin hepsi gerekmiyorsa grup seçilebilir; çıktı yalnız o grupların
 anahtarlarını taşır:
 
 ```python
@@ -69,7 +69,7 @@ Gruplar ve Türkçede kaç öznitelik içerdikleri:
 | `frequency_structure` | Sıklık yapısı | h-noktasına, Zipf yasasına ve kısalık yasasına dayalı sıklık yapısı ölçüleri | 19 |
 | `pos` | Sözcük türleri | sözcük türlerinin (İng. *parts of speech*) oranları ve çeşitliliği | 17 |
 | `syntactic` | Sözdizimsel öznitelikler | bağımlılık uzaklığı, hiyerarşik uzaklık, tümce sonundaki sözcüğün türü | 16 |
-| `phonological` | Sesbilimsel öznitelikler | ünlü dağılımı, ünlü uyumu, seslem sayısı | 14 |
+| `phonological` | Sesbilimsel öznitelikler | ünlü ve ünsüz dağılımı, ünlü uyumu, seslem sayısı | 17 |
 | `readability` | Okunabilirlik | okunabilirlik formülleri ve bileşenleri | 13 |
 | `sentence` | Tümce öznitelikleri | tümce sayısı, uzunluğu ve soru tümcesi oranı | 10 |
 | `paragraph` | Paragraf yapısı | paragraf sayısı ve uzunluğu | 3 |

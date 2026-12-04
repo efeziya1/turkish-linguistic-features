@@ -41,7 +41,7 @@ published is a separate question — see the
 | `syntactic` | 16 | Syntactic features |
 | `morphological` | 19 | Morphological features (spaCy) |
 | `morphological_akana` | 23 | Morphological features (Akana) |
-| `phonological` | 14 | Phonological features |
+| `phonological` | 17 | Phonological features |
 | `readability` | 20 | Readability |
 | `punctuation` | 23 | Punctuation & orthography |
 | `chars` | dynamic | Character frequencies |
@@ -252,13 +252,16 @@ published is a separate question — see the
 
 ## `phonological` — Phonological features
 
-14 keys.
+17 keys.
 
 | Key | Description | Interpretation | Formula | Requires | Source |
 |---|---|---|---|---|---|
 | `vowel_ratio` | share of vowels |  | `vowels / alphabet letters` | at least 1 alphabet letter | — |
 | `front_vowel_ratio` | share of front vowels among vowels |  | `front vowels / vowels (front + back = 1)` | at least 1 vowel | Harrison, Dras & Kapicioglu (2002) p.222, (6), vowel frequencies by front and back class; vowel classes as in Göksel & Kerslake (2005) ch. 2 |
 | `back_vowel_ratio` | share of back vowels among vowels |  | `back vowels / vowels (front + back = 1)` | at least 1 vowel | Harrison, Dras & Kapicioglu (2002) p.222, (6), vowel frequencies by front and back class; vowel classes as in Göksel & Kerslake (2005) ch. 2 |
+| `vowel_count` | number of vowel letters |  | `vowels among the alphabet letters` | non-empty text (0 when it has no alphabet letters) | — |
+| `consonant_count` | number of consonant letters |  | `alphabet letters that are not vowels` | non-empty text (0 when it has no alphabet letters) | — |
+| `consonant_ratio` | share of consonants |  | `consonants / alphabet letters (vowel_ratio + consonant_ratio = 1)` | at least 1 alphabet letter | — |
 | `harmony_fronting_ratio` | share of words obeying front/back vowel harmony (TR only) |  | `words whose vowels are all front or all back / words with 2+ vowels` | at least 1 word with 2 vowels | Harrison, Dras & Kapicioglu (2002) p.220, (2), level of backness harmony (share of harmonic words), and p.222, fn. 4, monosyllables excluded; the same measure as the "percentage of harmonic words" of their harmony calculator, Mayer et al. (2010) p.10; fronting harmony as in Göksel & Kerslake (2005) §3.1, the exceptions of §3.4 count as disharmonic |
 | `harmony_rounding_ratio` | share of words obeying rounding vowel harmony (TR only) |  | `words where every vowel after an unrounded one is unrounded and every vowel after a rounded one is close-rounded or open-unrounded / words with 2+ vowels` | at least 1 word with 2 vowels | Göksel & Kerslake (2005) §3.1 — rounding harmony, strictly a suffix phenomenon; measuring the share of words that obey it as a whole-word pattern is this library's own decision |
 | `syllable_count` | number of syllables |  | `sum of syllables over syllabifiable words` | non-empty text (0 when it has no syllabifiable words) | Kincaid et al. (1975) p.38, "Instructions for Recalculated Flesch Formula", step 3 "Count the number of syllables" |

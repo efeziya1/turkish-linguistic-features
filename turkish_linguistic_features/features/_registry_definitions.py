@@ -194,7 +194,8 @@ TERMS: dict[str, tuple[dict[str, str | None], dict[str, str | None]]] = {
     "polysyllable": ({}, _hepsi("3_plus_syllables", ("smog", "polysyllabic_word_ratio"))),
     "letter": (
         {"chars": "shared_letter"},
-        {**_hepsi("latin_letter", ("vowel_ratio", "front_vowel_ratio", "back_vowel_ratio")),
+        {**_hepsi("latin_letter", ("vowel_ratio", "front_vowel_ratio", "back_vowel_ratio",
+                                   "vowel_count", "consonant_count", "consonant_ratio")),
          **_hepsi("unicode_letter", ("coleman_liau", "lix", "long_word_ratio", "uppercase_ratio",
                                      "all_caps_word_ratio")),
          "akana_suffix_char_length_ratio": "akana_surface_letter"},

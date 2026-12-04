@@ -1,13 +1,13 @@
 # turkish-linguistic-features
 
-Türkçe metinden **226**, İngilizce metinden **196 nicel dilbilimsel öznitelik**
-çıkarır. Her özniteliğin formülü yazılıdır; Türkçedeki 226 özniteliğin 212'si,
-İngilizcedeki 196 özniteliğin 182'si alanyazında bir kaynağa dayanır, geri
+Türkçe metinden **229**, İngilizce metinden **199 nicel dilbilimsel öznitelik**
+çıkarır. Her özniteliğin formülü yazılıdır; Türkçedeki 229 özniteliğin 212'si,
+İngilizcedeki 199 özniteliğin 182'si alanyazında bir kaynağa dayanır, geri
 kalanı yalın tanımdır (örneğin tirenin noktalama işaretleri içindeki payı).
 [Doğrulama raporu](dogrulama-raporu.md), hangilerinin kaynağın yayımladığı bir
 sayıyla karşılaştırıldığını gösterir.
 
-Extracts 226 quantitative linguistic features from Turkish text and 196 from
+Extracts 229 quantitative linguistic features from Turkish text and 199 from
 English. Every feature has its formula written out; 212 of the Turkish features
 and 182 of the English ones cite a source in the literature, and the rest are
 plain definitions (such as the dash's share of punctuation marks). The
@@ -38,7 +38,7 @@ oz["atesman"]         # 89.355  (Ateşman 1997 okunabilirlik)
 
 - **[Başvuru · Reference →](reference/index.md)**
 
-    226 özniteliğin tam listesi ve Python'dan çağrılan adlar (İngilizce).
+    229 özniteliğin tam listesi ve Python'dan çağrılan adlar (İngilizce).
 
 - **[Doğrulama · Verification →](dogrulama-raporu.md)**
 
@@ -61,9 +61,9 @@ oz["atesman"]         # 89.355  (Ateşman 1997 okunabilirlik)
 
 | | Türkçe (TR) | İngilizce (EN) |
 |---|---:|---:|
-| Öznitelik | 226 | 196 |
+| Öznitelik | 229 | 199 |
 | Künyesi olan öznitelik | 212 | 182 |
-| Künyesi olmayan, yalın tanım | 14 | 14 |
+| Künyesi olmayan, yalın tanım | 17 | 17 |
 | Yayımlanmış bir örnekle sınanan öznitelik | 23 | 23 |
 | — örtüşen (✅) | 23 | 21 |
 | — tolerans dışında, nedeni açıklanmış (🟡) | 0 | 2 |
