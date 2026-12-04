@@ -2110,10 +2110,10 @@
 <h1 id="metni-parcalara-bolmek">Metni parçalara bölmek<a class="headerlink" href="#metni-parcalara-bolmek" title="Permanent link">&para;</a></h1>
 <h2 id="neden-gerekli">Neden gerekli<a class="headerlink" href="#neden-gerekli" title="Permanent link">&para;</a></h2>
 <p>Sözcüksel zenginlik (İng. <em>lexical richness</em>) öznitelikleri <strong>metin uzunluğundan
-etkilenir.</strong> TTR uzun metinde mutlaka düşer, <code>hapax_ratio</code> düşer, <code>yule_k</code> değişir. 50.000
+etkilenir.</strong> TTR uzun metinde mutlaka düşer, <code>hapax_ratio</code> da düşer. 50.000
 sözcüklük bir romanla 800 sözcüklük bir köşe yazısı aynı tabloda karşılaştırılırsa
 ölçülen şey üslup değil, uzunluk olur. <code>mattr</code>, <code>mtld</code> ve <code>vocd_d</code> TTR'den
-daha az etkilenir ama uzunluktan bağımsız değildir
+daha az etkilenir
 (<a href="https://github.com/efeziya1/turkish-linguistic-features/blob/main/examples/09_uzunluk_duyarliligi.py">ölçüm örneği</a>).</p>
 <p>Çözüm: hepsini aynı boya getirmek.</p>
 <div class="highlight"><pre><span></span><code><span class="n">parcalar</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">segment_text</span><span class="p">(</span><span class="n">metin</span><span class="p">,</span> <span class="n">segment_size</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"tr"</span><span class="p">)</span>

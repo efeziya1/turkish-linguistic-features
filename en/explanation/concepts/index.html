@@ -2552,7 +2552,9 @@ contains at least one letter or digit</strong>; otherwise it is not counted.</p>
 </tbody>
 </table>
 <p>When counting words, the tool removes punctuation by stripping the marks at the edges of the
-word, not by looking at tags. Every feature except the <code>syntactic</code> group counts this word.</p>
+word, not by looking at tags. Most features count this word; the <code>syntactic</code> group counts spaCy's tokens, some readability
+formulas follow their source's rule (below), and the <code>morphological_akana</code> group counts the
+words Akana can analyse.</p>
 <h3 id="sentence">Sentence<a class="headerlink" href="#sentence" title="Permanent link">&para;</a></h3>
 <p>A sentence ends at:</p>
 <ul>

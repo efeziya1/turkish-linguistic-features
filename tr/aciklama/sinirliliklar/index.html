@@ -2459,7 +2459,7 @@ etiketler daha az doğru olabilir.</p>
 biçimbilimsel etiketlerini ilk türceden alır. Sözgelimi <code>sosyo-ekonomik</code> sıfat olduğu halde
 ad sayılır. Bu yalnız bu etiketleri kullanan öznitelikleri etkiler; sözcük, seslem ve tümce
 sayımlarına ve okunabilirlik formüllerine dokunmaz. Köşe yazılarında sözcüklerin Türkçede
-%0,65'i, İngilizcede %2,70'i birden çok türceye bölünür.</p>
+%0,47'si, İngilizcede %2,55'i birden çok türceye bölünür.</p>
 <h3 id="turkce-bicimbilim-akanaya-bagl">Türkçe biçimbilim Akana'ya bağlı<a class="headerlink" href="#turkce-bicimbilim-akanaya-bagl" title="Permanent link">&para;</a></h3>
 <p><code>morphological_akana</code> grubundaki 23 öznitelik, Türkçe sözlükbirimler ve özel adlar Akana'dan
 gelir. Bir sözcüğün birden çok çözümlemesi varsa Akana tümceye bakarak birini seçer; seçim bazen
@@ -2581,7 +2581,7 @@ sayılmaz (<code>0.25</code> → sıfır nokta yirmi beş; gece yarısı <code>0
 <p>Tek başına harf adıyla okunur (<code>b</code> → be; <code>ğ</code> → yumuşak ge, <code>w</code> → dabılyu); sayıdan sonra ayrı yazılmış küçük harfli birim
 okunur (<code>10 m</code> → on metre, <code>2 s</code> → iki saniye). Okunuşu metinden belirlenemeyen biçimler
 tahmin edilmez, seslem sayımından <strong>atlanır</strong>: e-posta ve web adresleri gibi. Köşe yazılarında
-sözcüklerin %0,04'ü böyle atlanır.</p>
+sözcüklerin Türkçede yaklaşık %0,01'i, İngilizcede %0,03'ü böyle atlanır.</p>
 <h3 id="sesbilimsel-olculer-harfle-hesaplanr">Sesbilimsel ölçüler harfle hesaplanır<a class="headerlink" href="#sesbilimsel-olculer-harfle-hesaplanr" title="Permanent link">&para;</a></h3>
 <p><code>phonological</code> grubunun ölçüleri (ünlü oranları, ünlü uyumu) sesbirimlerden
 (İng. <em>phonemes</em>) değil, yazıdaki harflerden hesaplanır; ön ve art ünlüler gibi sınıflar
@@ -2593,12 +2593,10 @@ metin aynı sayıda noktayla ölçülür. Değer en az 20 sözcüklük her metin
 kısa metinde <code>nan</code> döner. Yasa büyük derlemlerde iyi
 uyar, kısa metinlerde güvenilir değildir (Manning vd. 2008, s.81).</p>
 <h3 id="ksalk-yasas-egimi-metin-uzunluguna-bagl">Kısalık yasası eğimi metin uzunluğuna bağlı<a class="headerlink" href="#ksalk-yasas-egimi-metin-uzunluguna-bagl" title="Permanent link">&para;</a></h3>
-<p><code>brevity_b</code> uzun metinde daha küçük çıkar: 159 romanlık bir Türkçe derlemde ortanca değer
-200 sözcükte 0,38, 5.000 sözcükte 0,21'dir. Uzunluğu farklı metinler <code>brevity_b</code> ile
+<p><code>brevity_b</code> uzun metinde daha küçük çıkar. Uzunluğu farklı metinler <code>brevity_b</code> ile
 karşılaştırılmaz; bunun için <code>brevity_b_window</code> vardır. Bu ölçü, 500 sözcüklük kayan
 pencerelerin ortalamasıdır. İki ölçü de 500 sözcükten kısa metinde <code>nan</code> döner. Değer pencere boyuna
-bağlıdır (aynı derlemde 500'lük pencerede yaklaşık 0,33, 1.000'likte 0,29); yalnız aynı
-<code>brevity_window</code> ile hesaplanan değerler karşılaştırılır.</p>
+bağlıdır; yalnız aynı <code>brevity_window</code> ile hesaplanan değerler karşılaştırılır.</p>
 <h3 id="insan-yargs-gerektiren-olculer-yaklask-hesaplanr">İnsan yargısı gerektiren ölçüler yaklaşık hesaplanır<a class="headerlink" href="#insan-yargs-gerektiren-olculer-yaklask-hesaplanr" title="Permanent link">&para;</a></h3>
 <p>Bazı ölçülerin kaynakları sayımı elle, uzman yargısıyla yapmıştır: Bir sözcüğün listede sayılıp
 sayılmayacağına ya da bir tümcenin anlamca nerede bittiğine uzman karar verir. Araç bu kararları

@@ -2110,9 +2110,9 @@
 <h1 id="split-a-text-into-segments">Split a text into segments<a class="headerlink" href="#split-a-text-into-segments" title="Permanent link">&para;</a></h1>
 <h2 id="why-it-matters">Why it matters<a class="headerlink" href="#why-it-matters" title="Permanent link">&para;</a></h2>
 <p>Lexical richness features are <strong>sensitive to text length</strong>. TTR always
-falls as a text gets longer, <code>hapax_ratio</code> falls, <code>yule_k</code> changes. Put a 50,000-word novel
+falls as a text gets longer, and so does <code>hapax_ratio</code>. Put a 50,000-word novel
 and an 800-word column in the same table, and what you measure is not style but length. <code>mattr</code>, <code>mtld</code> and <code>vocd_d</code> are less
-sensitive than TTR but not independent of length
+sensitive than TTR
 (<a href="https://github.com/efeziya1/turkish-linguistic-features/blob/main/examples/09_uzunluk_duyarliligi.py">measured example</a>).</p>
 <p>The fix is to bring everything to the same size.</p>
 <div class="highlight"><pre><span></span><code><span class="n">segments</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">segment_text</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">segment_size</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"en"</span><span class="p">)</span>

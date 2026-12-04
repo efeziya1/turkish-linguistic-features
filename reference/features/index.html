@@ -2523,7 +2523,7 @@ published is a separate question — see the
 <tr>
 <td><code>mattr</code></td>
 <td>moving-average TTR</td>
-<td>TTR in a moving window, so unlike ttr it does not depend on text length; higher = fewer repeated words. The window here is 50 words.</td>
+<td>TTR in a moving window, so it is much less affected by text length than ttr; higher = fewer repeated words. The window here is 50 words.</td>
 <td><code>mean TTR of every sliding window of mattr_window words</code></td>
 <td>at least 100 words (2 x mattr_window)</td>
 <td>Covington &amp; McFall (2010); default window 50 — C&amp;M recommend a window of 500 (p.97); 50 is used here so that texts of 100+ words can be measured (mattr needs 2 × window)</td>
