@@ -163,6 +163,10 @@ lemma-based values change.
 - `surface_per_lemma` cites Xanthos & Gillis (2010), whose mean size of paradigm it computes; it
   cited the Universal Dependencies feature table, which defines tags, not this measure. It is now
   a literature measure and is verified against the source's worked example (1.5).
+- `akana_verb_suffix_diversity` has the scale `score`, not `count`: it is a mean over samples
+  and is not a whole number.
+- The `hapax_ratio` citation says that de Vel (2000) counts only words of 3 or more characters
+  and this library counts all words.
 - `rr_mcintosh` is computed from the unrounded repeat rate; the rounded one gave 1.000001
   when every lemma occurs once, above the documented [0, 1].
 - `kalyoncu_kl` applies Kalyoncu's rule 2 (an inflected form of a listed word is in the list)

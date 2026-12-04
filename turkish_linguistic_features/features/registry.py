@@ -303,7 +303,7 @@ FEATURE_SCALES: dict[str, str] = {
     # morphological_akana
     "akana_agglutination_depth": "length",
     "akana_suffix_bigram_entropy": "nats",
-    "akana_verb_suffix_diversity": "count",
+    "akana_verb_suffix_diversity": "score",     # mean of sample counts, not whole
     # phonological
     "syllable_mean": "length",
     "sent_syllable_mean": "length",

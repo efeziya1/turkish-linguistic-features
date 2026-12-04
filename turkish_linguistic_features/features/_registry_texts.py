@@ -1098,7 +1098,8 @@ FEATURE_CITATIONS: dict[str, str] = {
         'features; original source not traced',
     'hapax_ratio':
         'de Vel (2000) Table 2, attribute 14 "Ratio of words used once to total number of '
-        'vocabulary words"',
+        'vocabulary words"; de Vel counts only words of 3 or more characters (p.3), this '
+        'library counts all words',
     'word_count':
         'de Vel (2000) Table 2, attribute 1 "Total number of words"; Zheng et al. (2006) '
         'Table 3, p.385, no. 54 "Total number of words (M)"',

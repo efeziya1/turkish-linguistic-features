@@ -66,8 +66,8 @@ That is: the method is Covington & McFall's, **but the default window size
 is not theirs.** Being able to read that distinction off the citation is
 deliberate.
 
-A citation gives not only the source but **where** in it the formula is: 188 of the 212
-Turkish citations give a page, table, equation or section number (`p.97`, `eq. (5)`). So
+A citation gives not only the source but **where** in it the formula is
+(`p.97`, `eq. (5)`). So
 you can find the formula in its source and compare it with the tool's implementation.
 
 Other forms of the same pattern:

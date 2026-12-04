@@ -67,8 +67,7 @@ Yukarıdaki örnekte künye şunu yazıyor:
 Yani: yöntem Covington & McFall'ın, **ama varsayılan pencere boyu onlardan
 gelmiyor.** Bu ayrımın künyeden okunabilmesi kasıtlıdır.
 
-Künye kaynağın yalnız adını değil, formülün kaynakta **nerede** olduğunu da gösterir:
-Türkçedeki 212 künyenin 188'i sayfa, tablo, denklem ya da bölüm numarası verir
+Künye kaynağın yalnız adını değil, formülün kaynakta **nerede** olduğunu da gösterir
 (`p.97`, `eq. (5)`). Böylece formül kaynağında bulunup aracın uygulamasıyla
 karşılaştırılabilir.
 
