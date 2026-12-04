@@ -49,7 +49,7 @@ anahtarlarını taşır:
 
 ```python
 oz = tlf.analyze(metin, lang="tr", groups=["readability", "lexical"])
-len(oz)     # 48
+len(oz)     # 50
 ```
 
 Grup seçmek hızı pek değiştirmez: Sürenin çoğu spaCy ve Akana ön işlemesinde geçer ve

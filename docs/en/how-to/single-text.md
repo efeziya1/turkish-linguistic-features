@@ -50,7 +50,7 @@ only those groups' keys:
 
 ```python
 oz = tlf.analyze(text, lang="tr", groups=["readability", "lexical"])
-len(oz)     # 48
+len(oz)     # 50
 ```
 
 Picking groups hardly changes the speed: most of the time goes to the spaCy and Akana

@@ -18,9 +18,9 @@ The result: [verification report](../../verification-report.md)
 ### 1. Formula equivalence
 
 The formula of every feature with a citation was checked against its
-source; the source is mostly primary, secondary in 12 Turkish citations (`as cited in`). Each
+source; the source is mostly primary, secondary in 11 Turkish citations (`as cited in`). Each
 citation shows the page and number of the formula in the source (e.g.
-`p.327, eq. (5)`). Tests exercise the formula and its edge cases. The 11 features without a citation are plain definitions; there is no
+`p.327, eq. (5)`). Tests exercise the formula and its edge cases. The 14 features without a citation are plain definitions; there is no
 source to check them against.
 
 ### 2. Source-number verification

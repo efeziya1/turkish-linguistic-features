@@ -12,7 +12,7 @@ By the kind of source they rest on, the 226 Turkish features fall into five type
 |---|---:|---|---|
 | **Literature measure** | 143 | A measure proposed in the literature; it has a citation | `mattr`, `mtld`, `atesman` |
 | **Tag ratio** | 65 | The share of a tag that spaCy or Akana gives to words; the citation points at the scheme that defines the tag, not at a measure | `pos_noun_ratio` (Universal Dependencies), `akana_case_loc_ratio` (Akana) |
-| **Plain definition** | 11 | Not based on a named measure in the literature; no citation | `question_sent_ratio`: the share of sentences ending in a question mark |
+| **Plain definition** | 14 | Not based on a named measure in the literature; no citation | `question_sent_ratio`: the share of sentences ending in a question mark |
 | **Tool-specific** | 2 | The formula comes from the literature; what it is applied to is this tool's decision | `sent_len_entropy`: Shannon entropy applied to sentence lengths |
 | **Calibrated** | 2 | The threshold comes from this tool's corpus measurement | `short_sent_ratio`, `long_sent_ratio` |
 
@@ -264,7 +264,7 @@ sentence.
 
 **The spaCy model and Akana are part of the result.** If either changes, the features that
 depend on it change too. Of the 226 Turkish features, 105 depend on at least one of the two
-analysers; the other 118 are computed with the tool's own rules alone. To reproduce a
+analysers; the other 121 are computed with the tool's own rules alone. To reproduce a
 result, report the versions of the spaCy model and Akana along with the tool's version.
 Versions the tool was tested with: Python 3.12, spaCy 3.8.16, `tr_core_news_md` 1.0 (model
 version 3.4.2), `en_core_web_sm` 3.8.0, Akana 0.12.0.

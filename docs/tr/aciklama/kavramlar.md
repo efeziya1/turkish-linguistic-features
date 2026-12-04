@@ -267,7 +267,7 @@ sözcüklere bakan birkaç kuralla düzeltir.
 
 **spaCy modeli ve Akana sonuçların parçasıdır.** Biri değişirse ona dayanan öznitelikler de
 değişir. Türkçedeki 226 öznitelikten 105'i bu iki çözümleyiciden en az birine dayanır; kalan
-118'i yalnız aracın kendi kurallarıyla hesaplanır. Bu yüzden bir sonucu yeniden
+121'i yalnız aracın kendi kurallarıyla hesaplanır. Bu yüzden bir sonucu yeniden
 üretebilmek için aracın sürümüyle birlikte spaCy modelinin ve Akana'nın sürümü de verilmelidir.
 Aracın sınandığı sürümler: Python 3.12, spaCy 3.8.16, `tr_core_news_md` 1.0 (model
 sürümü 3.4.2), `en_core_web_sm` 3.8.0, Akana 0.12.0.

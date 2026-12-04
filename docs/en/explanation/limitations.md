@@ -34,9 +34,9 @@ been tested on Turkish texts. It cannot be said that they do not carry over to T
 has not been shown that they do. To try a constant on your own corpus:
 [Change the thresholds](../how-to/parameters.md).
 
-### Thirteen citations are secondary
+### Twelve citations are secondary
 
-**13** citations (12 in Turkish) carry `as cited in`: the primary source could not
+**12** citations (11 in Turkish) carry `as cited in`: the primary source could not
 be obtained and the formula was taken from the citing work. For example:
 
 ```text

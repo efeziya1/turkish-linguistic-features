@@ -32,9 +32,9 @@ metinlerle belirlendi ve Türkçe metinlerle sınanmadı. Türkçeye aktarılama
 söylenemez, ama aktarılabildikleri de gösterilmedi. Bir sabitin bir derlemde denenmesi
 için: [Eşikleri değiştirmek](../nasil/parametreler.md).
 
-### On üç künye ikincil kaynaktan
+### On iki künye ikincil kaynaktan
 
-**13** künye (Türkçede 12) `as cited in` ile işaretlidir: Birincil kaynağa (İng. *primary
+**12** künye (Türkçede 11) `as cited in` ile işaretlidir: Birincil kaynağa (İng. *primary
 source*) ulaşılamadı, formül aktaran kaynaktan alındı. Örnek:
 
 ```text

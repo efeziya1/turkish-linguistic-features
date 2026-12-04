@@ -167,6 +167,8 @@ lemma-based values change.
   and is not a whole number.
 - The `hapax_ratio` citation says that de Vel (2000) counts only words of 3 or more characters
   and this library counts all words.
+- Stale counts in the docs corrected (features without a citation, secondary citations,
+  verified features, the group example); a test now checks every count against the code.
 - `rr_mcintosh` is computed from the unrounded repeat rate; the rounded one gave 1.000001
   when every lemma occurs once, above the documented [0, 1].
 - `kalyoncu_kl` applies Kalyoncu's rule 2 (an inflected form of a listed word is in the list)

@@ -17,10 +17,10 @@ Sonuç: [doğrulama raporu](../../dogrulama-raporu.md)
 ### 1. Formül eşdeğerliği
 
 Künyesi olan bütün özniteliklerin formülü kaynağıyla karşılaştırılarak kontrol
-edildi; kaynak çoğunlukla birincil, Türkçede 12 künyede ikincildir (aktaran, İng. *as cited in*).
+edildi; kaynak çoğunlukla birincil, Türkçede 11 künyede ikincildir (aktaran, İng. *as cited in*).
 Her künye, formülün kaynakta geçtiği sayfayı ve numarasını gösterir (örneğin
 `p.327, eq. (5)`). Testler formülü ve sınır durumlarını sınar.
-Künyesi olmayan 11 öznitelik yalın tanımdır; karşılaştırılacak bir kaynakları yoktur.
+Künyesi olmayan 14 öznitelik yalın tanımdır; karşılaştırılacak bir kaynakları yoktur.
 
 ### 2. Kaynak sayısı doğrulaması
 

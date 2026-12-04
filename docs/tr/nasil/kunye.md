@@ -75,7 +75,7 @@ Aynı kalıbın başka biçimleri:
 
 - `"Herdan (1960/1964), as cited in Tweedie & Baayen (1998) p.327, eq. (5)"`
   — **birincil kaynağa ulaşılamadı**, formül aktaran kaynaktan (İng. *as cited in*)
-  alındı. İki dilde **13** künye böyledir (Türkçede 12; on üçüncüsü yalnız İngilizcede
+  alındı. İki dilde **12** künye böyledir (Türkçede 11; on ikincisi yalnız İngilizcede
   hesaplanan LIX) ve hepsi `as cited in` ile işaretlidir.
 - `"McLaughlin (1969) p.641; polysyllabic = 3+ syllables — the ratio form of
   SMOG's input, not the source's own measure"` — ölçü kaynaktan türetilmiş
