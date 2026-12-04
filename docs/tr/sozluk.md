@@ -82,7 +82,7 @@ Belgeler boyunca bu karşılıklar kullanılır. Her sayfada bir terim ilk geçt
 | **alanyazın ölçüsü** | literature measure | Alanyazında adı olan, künyeli ölçü |
 | **etiket oranı** | tag ratio | Dış bir etiket şemasının bir kategorisinin payı |
 | **yalın tanım** | plain definition | Kaynağı olmayan tanım |
-| **araca özgü** | tool-specific | Formülü kaynaktan, hangi veriye uygulanacağı bu araçtan |
+| **araca özgü** | tool-specific | Formülü ya da kavramı kaynaktan, ölçünün kendisi ve hangi veriye uygulanacağı bu araçtan |
 | **kalibre edilmiş** | calibrated | Eşiği bu aracın derlemlerde yaptığı ölçümden gelir |
 | **birincil kaynak** | primary source | Ölçüyü öneren yayının kendisi |
 | **ikincil kaynak** | secondary source | Ölçüyü başka bir yayından aktaran kaynak |

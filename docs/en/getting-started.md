@@ -59,7 +59,7 @@ print(len(oz))
 ```
 
 ```text
-193
+199
 ```
 
 The first sentence is from Chomsky's *Syntactic Structures* (1957).
@@ -90,7 +90,7 @@ What a few features say:
 |---|---|---|
 | `ttr` | 0.923 | Type-token ratio. 24 of the 26 words are distinct; only `this` and `sentence` occur twice. A short text stays close to 1; the ratio falls as a text grows. |
 | `word_len_mean` | 5.54 | 5.54 characters per word. |
-| `flesch_reading_ease` | 51.6 | Ordinary prose falls between 0 and 100, but that is not a hard limit; 50–60 is "fairly difficult", roughly high-school level. |
+| `flesch_reading_ease` | 51.6 | Ordinary prose falls between 0 and 100, but that is not a hard limit; 50–60 is "fairly difficult" (Flesch 1948, Table 5). |
 | `flesch_kincaid_grade` | 8.21 | US grade level. |
 | `ari` | 10.08 | Automated Readability Index, also a grade level. |
 | `coleman_liau` | 13.35 | Another grade level, from letters and sentences per 100 words. |
@@ -116,7 +116,7 @@ The text has 26 words; `mattr` requires at least 100. The library does not
 invent a number from insufficient data — it returns `nan`.
 
 The shorter the text, the more `nan`: in a three-word text (`A short sentence.`) **41 of
-193** features return `nan`. That is not an error. See **[What NaN means](explanation/nan.md)**.
+199** features return `nan`. That is not an error. See **[What NaN means](explanation/nan.md)**.
 
 ## 6. See where a feature comes from
 
@@ -163,7 +163,7 @@ or the notebook's folder in Jupyter. To save it elsewhere, give the full path:
 `"C:/Users/yourname/Desktop/features.csv"`. A file with the same name is overwritten.
 `"corpus/"` is looked up by the same rule.
 
-Each file becomes one row: 3 rows, 196 columns, that is 193 features plus three identity
+Each file becomes one row: 3 rows, 202 columns, that is 199 features plus three identity
 columns:
 
 ```text

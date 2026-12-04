@@ -34,9 +34,9 @@ been tested on Turkish texts. It cannot be said that they do not carry over to T
 has not been shown that they do. To try a constant on your own corpus:
 [Change the thresholds](../how-to/parameters.md).
 
-### Thirteen citations are secondary
+### Twelve citations are secondary
 
-**13** citations (12 in Turkish) carry `as cited in`: the primary source could not
+**12** citations (11 in Turkish) carry `as cited in`: the primary source could not
 be obtained and the formula was taken from the citing work. For example:
 
 ```text
@@ -54,18 +54,12 @@ POS tags, morphological tags and the dependency features come from the spaCy mod
 languages; Turkish lemmas and proper nouns come from Akana (below). If the model changes,
 these numbers change.
 
-As reported by Altinok (2023, p.13747), the Turkish spaCy model (`tr_core_news_md`) gets the
-part of speech right for 90% of words. In dependency parsing the share is 63%; here both the
-word a word attaches to and the type of the relation must be right. The model was trained on
-formal written texts, so accuracy may differ on other kinds of text. Interpret the dependency
-measures (`syntactic`) with particular care.
+The Turkish spaCy model was trained on formal written texts; on other kinds of text its
+tags may be less accurate.
 
 Words and sentences are counted with the tool's own rules
 ([Concepts](concepts.md#word-and-sentence)).
 `describe_feature(key)["definitions"]["word"]` names the word each feature uses.
-
-Tested versions: spaCy 3.8.16, `en_core_web_sm` 3.8.0,
-`tr_core_news_md` 1.0 (model version 3.4.2), Akana 0.12.0.
 
 ### Split words
 
@@ -73,7 +67,7 @@ When spaCy splits a word into several tokens, the tool takes the word's part of 
 morphological tags from the first token. For example, `sosyo-ekonomik` is an adjective but
 is counted as a noun. This only affects the features that use these tags; it does not
 touch the word, syllable and sentence counts or the readability formulas. In the newspaper
-columns, 0.65% of Turkish words and 2.70% of English words are split into more than one
+columns, 0.47% of Turkish words and 2.55% of English words are split into more than one
 token.
 
 ### Turkish morphology depends on Akana
@@ -87,7 +81,7 @@ names that are ordinary words too: in *Kitabı Sevgi bana verdi* 'Sevgi gave me 
 
 ### Most features have no published example
 
-Of the **142 candidate features, 22 were compared with a published example and all matched** (✅). For **120**, no
+Of the **142 candidate features, 23 were compared with a published example and all matched** (✅). For **119**, no
 published example was found in the sources (🔍 open): most sources publish a formula but
 no example of applying it to a text.
 Details: [The verification system](verification.md).
@@ -112,9 +106,8 @@ this tool made. Their citations say so plainly:
   Shannon's; where it is applied is the tool's decision.
 - `polysyllabic_word_ratio`: the ratio form of SMOG's input. Not a measure
   McLaughlin defines.
-
-There is nothing wrong with using them; cite the source of the formula, but do not present
-the measure as that source's own.
+- `harmony_rounding_ratio`: the rounding harmony rule is from Göksel & Kerslake (2005, §3.1);
+  measuring the share of words that follow it is the tool's decision.
 
 ### Paragraph features depend on how the input is formatted
 
@@ -165,7 +158,8 @@ More examples:
 A letter on its own is read by its name (`b` → be; Turkish `ğ` → yumuşak ge, `w` → dabılyu); a lowercase unit written apart after a
 number is read (`10 m` → on metre, `2 s` → iki saniye). Forms whose reading cannot be told from
 the text are not guessed; they are **left out** of the syllable count, such as e-mail and web
-addresses. In the newspaper columns, 0.04% of words are left out this way.
+addresses. In the newspaper columns, about 0.01% of Turkish words and 0.03% of English words are left out
+this way.
 
 ### Phonological measures are computed from letters
 
@@ -183,12 +177,10 @@ on short texts (Manning et al. 2008, p.81).
 
 ### The brevity slope depends on text length
 
-`brevity_b` is smaller in longer texts: in a Turkish collection of 159 novels the median is
-0.38 at 200 words and 0.21 at 5,000 words. Do not compare texts of different length with
+`brevity_b` is smaller in longer texts. Do not compare texts of different length with
 `brevity_b`; use `brevity_b_window`, the mean over sliding windows of 500 words. Both give
-`nan` for texts shorter than 500 words. Its value depends on the window size (about 0.33
-with 500 and 0.29 with 1,000 in the same collection), so compare only values computed with
-the same `brevity_window`.
+`nan` for texts shorter than 500 words. Its value depends on the window size, so compare only values
+computed with the same `brevity_window`.
 
 ### Measures that need human judgement are computed approximately
 

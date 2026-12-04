@@ -164,7 +164,7 @@ FEATURE_WORD: dict[str, str | None] = {
     "sent_len_char_mean": None,
     "sent_count": None,
     **_hepsi("space_unit", ("para_len_mean", "harmony_fronting_ratio", "harmony_rounding_ratio",
-                            "uppercase_ratio", "all_caps_word_ratio")),
+                            "uppercase_ratio", "all_caps_word_ratio", "emoji_ratio")),
     **_hepsi("space_unit", _SYLLABLE_PHONETIC + _PUNC),
     **_hepsi("space_unit_with_symbols", ("cetinkaya_uzun", "flesch_reading_ease",
                                          "flesch_kincaid_grade", "ari")),
@@ -194,7 +194,8 @@ TERMS: dict[str, tuple[dict[str, str | None], dict[str, str | None]]] = {
     "polysyllable": ({}, _hepsi("3_plus_syllables", ("smog", "polysyllabic_word_ratio"))),
     "letter": (
         {"chars": "shared_letter"},
-        {**_hepsi("latin_letter", ("vowel_ratio", "front_vowel_ratio", "back_vowel_ratio")),
+        {**_hepsi("latin_letter", ("vowel_ratio", "front_vowel_ratio", "back_vowel_ratio",
+                                   "vowel_count", "consonant_count", "consonant_ratio")),
          **_hepsi("unicode_letter", ("coleman_liau", "lix", "long_word_ratio", "uppercase_ratio",
                                      "all_caps_word_ratio")),
          "akana_suffix_char_length_ratio": "akana_surface_letter"},

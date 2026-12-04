@@ -1,4 +1,4 @@
-# Bir özniteliğin kaynağını bul
+# Bir özniteliğin kaynağını bulmak
 
 Bir çalışmada kullanılan sayının nereden geldiği yazılmalıdır.
 Araç bunu hazır verir: Her özniteliğin tanımı, formülü ve künyesi (İng. *citation*)
@@ -16,6 +16,9 @@ tlf.describe_feature("mattr")
  'group_label': 'Lexical richness & frequency',
  'description': 'moving-average TTR',
  'formula': 'mean TTR of every sliding window of mattr_window words',
+ 'interpretation': 'TTR in a moving window, so it is much less affected by text '
+                   'length than ttr; higher = fewer repeated words. The window here '
+                   'is 50 words.',
  'scale': 'ratio_0_1',
  'inputs': ('raw_text',),
  'params': ('mattr_window',),
@@ -45,6 +48,7 @@ tlf.describe_feature("mattr")
 |---|---|
 | `description` | Bir tümcelik tanım |
 | `formula` | Hesabın kendisi, sözel |
+| `interpretation` | Değerin metin hakkında ne söylediği (yüksek değer ne demek, puan aralıkları, sınıf düzeyleri), kaynağına dayanarak. Tanım bunu zaten söylüyorsa ya da kaynak bir yorum vermiyorsa `None` |
 | `scale` | Ölçek: `ratio_0_1`, `score`, `count`… |
 | `inputs` | Hesap için hangi ön işleme çıktısına ihtiyaç duyduğu |
 | `params` | Hangi `FeatureParams` alanının onu etkilediği |
@@ -63,8 +67,7 @@ Yukarıdaki örnekte künye şunu yazıyor:
 Yani: yöntem Covington & McFall'ın, **ama varsayılan pencere boyu onlardan
 gelmiyor.** Bu ayrımın künyeden okunabilmesi kasıtlıdır.
 
-Künye kaynağın yalnız adını değil, formülün kaynakta **nerede** olduğunu da gösterir:
-Türkçedeki 212 künyenin 188'i sayfa, tablo, denklem ya da bölüm numarası verir
+Künye kaynağın yalnız adını değil, formülün kaynakta **nerede** olduğunu da gösterir
 (`p.97`, `eq. (5)`). Böylece formül kaynağında bulunup aracın uygulamasıyla
 karşılaştırılabilir.
 
@@ -72,7 +75,7 @@ Aynı kalıbın başka biçimleri:
 
 - `"Herdan (1960/1964), as cited in Tweedie & Baayen (1998) p.327, eq. (5)"`
   — **birincil kaynağa ulaşılamadı**, formül aktaran kaynaktan (İng. *as cited in*)
-  alındı. İki dilde **13** künye böyledir (Türkçede 12; on üçüncüsü yalnız İngilizcede
+  alındı. İki dilde **12** künye böyledir (Türkçede 11; on ikincisi yalnız İngilizcede
   hesaplanan LIX) ve hepsi `as cited in` ile işaretlidir.
 - `"McLaughlin (1969) p.641; polysyllabic = 3+ syllables — the ratio form of
   SMOG's input, not the source's own measure"` — ölçü kaynaktan türetilmiş
@@ -97,7 +100,7 @@ Bir dış etiket şemasının kategorisini sayan anahtarların künyesi ise `Non
 değildir, şemayı gösterir (`case_loc_ratio` → UD; `akana_case_loc_ratio` →
 Akana).
 
-Türkçedeki 223 anahtarın **11'inin** künyesi yoktur.
+Türkçedeki 229 anahtarın **17'sinin** künyesi yoktur.
 
 ## Kaynakçayı oluşturmak
 
@@ -112,7 +115,7 @@ for r in sorted(kaynaklar):
     print(r)
 ```
 
-Bu yalnız **kullanılan** özniteliklerin kaynakçasını verir — 58
+Bu yalnız **kullanılan** özniteliklerin kaynakçasını verir — 61
 eserin tamamını değil.
 
 ## Sayı gerçekten tutuyor mu

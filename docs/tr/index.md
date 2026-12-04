@@ -18,7 +18,7 @@ Araca yeni başlayanlar için en uygun başlangıç öğreticidir: Kurulumdan il
 import turkish_linguistic_features as tlf
 
 oz = tlf.analyze("Renksiz yeşil fikirler öfkeyle uyur.", lang="tr")
-len(oz)               # 223
+len(oz)               # 229
 oz["word_len_mean"]   # 6.2
 ```
 
@@ -28,7 +28,7 @@ Aracın Python'dan çağrılan **on iki** adı var, hepsi bu kadar:
 |---|---|
 | `analyze` | Bir metinden bütün öznitelikleri (İng. *features*) çıkarır |
 | `analyze_corpus` | Bir klasördeki her metin için `analyze` çalıştırır |
-| `ngram_matches` | Verilen bir sözcük dizisinin (İng. *n-gram*) metinde neyle eşleştiğini, sıklıklarıyla gösterir; dizi sözcüklerden, sözlükbirimlerden ya da sözcük türü etiketlerinden (`["EV", "VERB"]`, `["ADJ", "NOUN"]` gibi) oluşabilir |
+| `ngram_matches` | Verilen bir sözcük dizisinin (İng. *n-gram*) metinde neyle eşleştiğini, sıklıklarıyla gösterir; dizi sözcüklerden, sözlükbirimlerden ya da sözcük türü etiketlerinden (`["EV", "VERB"]`, `["ADJ", "NOUN"]` gibi) oluşabilir; dizi yerine bir sayı verilirse (`2`) o uzunluktaki bütün sözcük dizilerini en sık olandan başlayarak listeler |
 | `text_units` | Metnin sözcüklerini, sözlükbirimlerini (İng. *lemmas*), sözcük türü etiketlerini, seslem sayılarını ve tümcelerini ayrı listeler hâlinde verir; bunlar özniteliklerin saydığı birimlerdir |
 | `segment_text` | Metni eşit büyüklükte parçalara böler |
 | `save_csv` | Çıkan satırları CSV'ye yazar |

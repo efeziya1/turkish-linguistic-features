@@ -1,8 +1,9 @@
 """Ses ve yazı örüntüleri: ünlü oranları ile büyük ve küçük ünlü uyumu.
 
-Bu modül ``phonological`` grubunun 14 anahtarını üretir (İngilizcede ünlü uyumu yok, 12):
+Bu modül ``phonological`` grubunun 17 anahtarını üretir (İngilizcede ünlü uyumu yok, 15):
 
-- T09 (5): ``vowel_ratio`` · ``front_vowel_ratio`` · ``back_vowel_ratio`` ·
+- T09 (8): ``vowel_ratio`` · ``front_vowel_ratio`` · ``back_vowel_ratio`` ·
+  ``vowel_count`` · ``consonant_count`` · ``consonant_ratio`` (2026-12-04, Efe) ·
   ``harmony_fronting_ratio`` · ``harmony_rounding_ratio``
 - T10 (9): ``syllable_count`` · ``syllable_mean`` · ``syllable_1_ratio`` … ``syllable_5_ratio`` ·
   ``syllable_6plus_ratio`` · ``sent_syllable_mean``
@@ -91,22 +92,31 @@ def vowel_ratios(text: str, lang: str = "tr") -> dict[str, float]:
 
     Payda Latin harflerinin sayısıdır (``alphabet._latin_harfleri``: iki alfabenin 32 harfi,
     aksanlı harf düz karşılığıyla, ``â`` → ``a``, ``é`` → ``e``; 2026-11-29, Efe). Boşluk,
-    rakam, noktalama ve öteki harfler sayılmaz. İnce ve kalın oranları **tüm harflere**
-    bölünür (2026-09-16, Efe): ünlülere bölünseydi toplamları hep 1 olur,
-    biri öbürünü tekrarlardı. Bu yüzden ``front + back = vowel_ratio``.
-    Latin harfi yoksa üçü de NaN.
+    rakam, noktalama ve öteki harfler sayılmaz. İnce ve kalın oranlarının paydası
+    **ünlülerdir** (2026-12-04, Efe; Harrison, Dras & Kapicioglu 2002 s.222 gibi); her ünlü
+    ya ince ya kalın olduğu için ``front + back = 1``. İkisi de verilir: hangisini
+    kullanacağını kullanıcı seçer. 2026-09-16 kararında payda bütün harflerdi.
+    Ünsüz = ünlü olmayan Latin harfi (İngilizcede ``y`` de ünsüz); ``vowel_ratio +
+    consonant_ratio = 1``. Sayımlar harf yoksa 0 (boş metni NaN'a ``extractor`` çevirir, K4).
+    Latin harfi yoksa oranlar NaN; harf var ama ünlü yoksa ince ve kalın NaN.
     """
     _dil_denetle(lang)
     harfler = _latin_harfleri(text, lang)
     if not harfler:
-        return {"vowel_ratio": math.nan, "front_vowel_ratio": math.nan, "back_vowel_ratio": math.nan}
+        return {"vowel_ratio": math.nan, "front_vowel_ratio": math.nan, "back_vowel_ratio": math.nan,
+                "vowel_count": 0.0, "consonant_count": 0.0, "consonant_ratio": math.nan}
     n = len(harfler)
     on = sum(1 for c in harfler if c in _ON)
     arka = sum(1 for c in harfler if c in _ARKA)
     unlu = sum(1 for c in harfler if c in _UNLULER)
+    sayim = {"vowel_count": float(unlu), "consonant_count": float(n - unlu),
+             "consonant_ratio": round((n - unlu) / n, 5)}
+    if not unlu:
+        return {"vowel_ratio": 0.0, "front_vowel_ratio": math.nan, "back_vowel_ratio": math.nan,
+                **sayim}
     return {"vowel_ratio": round(unlu / n, 5),
-            "front_vowel_ratio": round(on / n, 5),
-            "back_vowel_ratio": round(arka / n, 5)}
+            "front_vowel_ratio": round(on / unlu, 5),
+            "back_vowel_ratio": round(arka / unlu, 5), **sayim}
 
 
 def vowel_harmony_ratios(surface_tokens: list[str], lang: str = "tr") -> dict[str, float]:

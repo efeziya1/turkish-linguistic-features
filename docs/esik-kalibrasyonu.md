@@ -109,7 +109,7 @@ Roman, teknik metin, konuşma dökümü, şiir, hukuk metni ya da ders kitabınd
 uygun olacağı **garanti değildir**.
 
 Ayrıca `short_sent_ratio` ve `long_sent_ratio` **iki dilde kıyaslanamaz**: aynı
-isimli sütun iki dilde farklı eşikle ölçülür. Ortak eşik isterseniz **iki alanı
-da** açıkça verin, örneğin `FeatureParams(short_sent_threshold=5,
-long_sent_threshold=30)`, ve aynı nesneyi iki dile geçirin. Yalnız birini
-verirseniz öteki yine dile göre uygulanır.
+isimli sütun iki dilde farklı eşikle ölçülür. Ortak eşik isteniyorsa **iki alan
+da** açıkça verilmeli, örneğin `FeatureParams(short_sent_threshold=5,
+long_sent_threshold=30)`, ve aynı nesne iki dile geçirilmelidir. Yalnız biri
+verilirse öteki yine dile göre uygulanır.

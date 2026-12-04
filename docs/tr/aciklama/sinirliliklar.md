@@ -30,11 +30,11 @@ MTLD'nin 0,72 eşiği (McCarthy ve Jarvis 2010, s.385), HD-D'nin 42 sözcüklük
 (s.383) ve Brunet ölçüsünün 0,172 değeri (Brunet 1978, s.49) İngilizce ya da Fransızca
 metinlerle belirlendi ve Türkçe metinlerle sınanmadı. Türkçeye aktarılamayacakları
 söylenemez, ama aktarılabildikleri de gösterilmedi. Bir sabitin bir derlemde denenmesi
-için: [Eşikleri değiştir](../nasil/parametreler.md).
+için: [Eşikleri değiştirmek](../nasil/parametreler.md).
 
-### On üç künye ikincil kaynaktan
+### On iki künye ikincil kaynaktan
 
-**13** künye (Türkçede 12) `as cited in` ile işaretlidir: Birincil kaynağa (İng. *primary
+**12** künye (Türkçede 11) `as cited in` ile işaretlidir: Birincil kaynağa (İng. *primary
 source*) ulaşılamadı, formül aktaran kaynaktan alındı. Örnek:
 
 ```text
@@ -51,18 +51,12 @@ Sözcük türü etiketleri, biçimbilimsel etiketler ve bağımlılık özniteli
 spaCy modelinden gelir; Türkçe sözlükbirimler ve özel adlar Akana'dan (aşağıda). Model
 değişirse bu sayılar değişir.
 
-Altinok'un (2023, s.13747) bildirdiğine göre spaCy'nin Türkçe modeli (`tr_core_news_md`)
-sözcüklerin %90'ının türünü doğru bulur. Bağımlılık çözümlemesinde bu oran %63'tür; burada bir
-sözcüğün hangi sözcüğe bağlandığı ve bağın türü birlikte doğru olmalıdır. Model resmî yazılı
-metinlerle eğitildiği için başka türden metinlerde doğruluk farklı olabilir. Bağımlılık
-ölçüleri (`syntactic`) özellikle dikkatle yorumlanmalıdır.
+spaCy'nin Türkçe modeli resmî yazılı metinlerle eğitilmiştir; başka türden metinlerde
+etiketler daha az doğru olabilir.
 
 Sözcük ve tümce aracın kendi kuralıyla sayılır
 ([Kavramlar](kavramlar.md#sozcuk-ve-tumce)). Hangi özniteliğin hangi sözcüğü kullandığını
 `describe_feature(key)["definitions"]["word"]` söyler.
-
-Sınanan sürümler: spaCy 3.8.16, `en_core_web_sm` 3.8.0,
-`tr_core_news_md` 1.0 (model sürümü 3.4.2), Akana 0.12.0.
 
 ### Bölünen sözcükler
 
@@ -70,7 +64,7 @@ spaCy bir sözcüğü birden çok türceye (İng. *token*) ayırdığında araç
 biçimbilimsel etiketlerini ilk türceden alır. Sözgelimi `sosyo-ekonomik` sıfat olduğu halde
 ad sayılır. Bu yalnız bu etiketleri kullanan öznitelikleri etkiler; sözcük, seslem ve tümce
 sayımlarına ve okunabilirlik formüllerine dokunmaz. Köşe yazılarında sözcüklerin Türkçede
-%0,65'i, İngilizcede %2,70'i birden çok türceye bölünür.
+%0,47'si, İngilizcede %2,55'i birden çok türceye bölünür.
 
 ### Türkçe biçimbilim Akana'ya bağlı
 
@@ -82,7 +76,7 @@ tanıyıcı da aynı zamanda sözcük olan bazı adları kaçırır: *Kitabı Se
 
 ### Özniteliklerin çoğu için yayımlanmış örnek yok
 
-**142 aday özniteliğin 22'si** yayımlanmış bir örnekle karşılaştırıldı ve hepsi örtüştü (✅). **120'si** için
+**142 aday özniteliğin 23'ü** yayımlanmış bir örnekle karşılaştırıldı ve hepsi örtüştü (✅). **119'u** için
 kaynaklarda yayımlanmış bir örnek bulunamadı (🔍 açık): Kaynakların çoğu formülü yayımlar,
 ama formülü bir metne uyguladığı bir örnek vermez. Ayrıntı:
 [doğrulama sistemi](dogrulama.md).
@@ -92,7 +86,7 @@ ama formülü bir metne uyguladığı bir örnek vermez. Ayrıntı:
 1.0'a kadar anahtar adları ve Python'dan çağrılan adlar değişebilir; değişiklikler sürüm
 notlarında duyurulur.
 
-## Kullanırken bilmeniz gerekenler
+## Kullanırken bilinmesi gerekenler
 
 Bunlar aracın eksiği değildir: ölçülerin kendi davranışı, girdi
 gereksinimi ya da künye kuralıdır. Yine de sonuçları etkiler.
@@ -107,9 +101,8 @@ yazar:
   aracın kararıdır.
 - `polysyllabic_word_ratio`: SMOG'un girdisinin oran biçimidir. McLaughlin'in
   kendi ölçüsü değildir.
-
-Bunları kullanmakta sakınca yok; formülün kaynağı verilmeli, ama ölçü o
-kaynağın ölçüsü gibi gösterilmemelidir.
+- `harmony_rounding_ratio`: küçük ünlü uyumu kuralı Göksel ve Kerslake'tendir (2005, §3.1);
+  kurala uyan sözcüklerin payını ölçmek aracın kararıdır.
 
 ### Paragraf öznitelikleri girdinin biçimlendirmesine bağlı
 
@@ -158,7 +151,7 @@ Başka örnekler:
 Tek başına harf adıyla okunur (`b` → be; `ğ` → yumuşak ge, `w` → dabılyu); sayıdan sonra ayrı yazılmış küçük harfli birim
 okunur (`10 m` → on metre, `2 s` → iki saniye). Okunuşu metinden belirlenemeyen biçimler
 tahmin edilmez, seslem sayımından **atlanır**: e-posta ve web adresleri gibi. Köşe yazılarında
-sözcüklerin %0,04'ü böyle atlanır.
+sözcüklerin Türkçede yaklaşık %0,01'i, İngilizcede %0,03'ü böyle atlanır.
 
 ### Sesbilimsel ölçüler harfle hesaplanır
 
@@ -176,12 +169,10 @@ uyar, kısa metinlerde güvenilir değildir (Manning vd. 2008, s.81).
 
 ### Kısalık yasası eğimi metin uzunluğuna bağlı
 
-`brevity_b` uzun metinde daha küçük çıkar: 159 romanlık bir Türkçe derlemde ortanca değer
-200 sözcükte 0,38, 5.000 sözcükte 0,21'dir. Uzunluğu farklı metinler `brevity_b` ile
+`brevity_b` uzun metinde daha küçük çıkar. Uzunluğu farklı metinler `brevity_b` ile
 karşılaştırılmaz; bunun için `brevity_b_window` vardır. Bu ölçü, 500 sözcüklük kayan
 pencerelerin ortalamasıdır. İki ölçü de 500 sözcükten kısa metinde `nan` döner. Değer pencere boyuna
-bağlıdır (aynı derlemde 500'lük pencerede yaklaşık 0,33, 1.000'likte 0,29); yalnız aynı
-`brevity_window` ile hesaplanan değerler karşılaştırılır.
+bağlıdır; yalnız aynı `brevity_window` ile hesaplanan değerler karşılaştırılır.
 
 ### İnsan yargısı gerektiren ölçüler yaklaşık hesaplanır
 

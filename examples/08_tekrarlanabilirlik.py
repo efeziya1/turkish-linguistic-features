@@ -1,8 +1,8 @@
 """Tekrarlanabilirlik — aynı metin yarın da aynı sayıları verir mi?
 
 Bazı ölçüler örnekleme yapar: ``vocd_d`` metinden rastgele örnekler çeker.
-Rastgelelik sabitlenmemiş olsaydı tablonuz her çalıştırmada değişir,
-makaledeki hiçbir sayı yeniden üretilemezdi. Bu script aynı metni birkaç kez
+Rastgelelik sabitlenmemiş olsaydı tablo her çalıştırmada değişir,
+makaledeki hiçbir sayı yeniden üretilemezdi. Bu betik aynı metni birkaç kez
 analiz edip **hiçbir özniteliğin oynamadığını** denetler, sonra rastgelelik
 tohumunu (``vocd_random_seed``) değiştirip hangi ölçülerin ona bağlı olduğunu
 gösterir.
@@ -56,7 +56,7 @@ def main() -> None:
         print(f"  {a:<12} {varsayilan[a]:>12.4f} -> {baska[a]:>12.4f}")
 
     print("\nVarsayılan ayarlarla çıktı tekrarlanabilir. Tohuma bağlı ölçüleri "
-          "raporlarken\nkullandığınız vocd_random_seed değerini yöntem bölümüne yazın.")
+          "raporlanırken\nkullanılan vocd_random_seed değeri yöntem bölümüne yazılmalıdır.")
 
 
 if __name__ == "__main__":

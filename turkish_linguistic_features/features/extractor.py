@@ -32,6 +32,7 @@ from ..units.stems import govde_fiil_mi, govde_gecmisi
 from ..units.words import cumle_birimleri, cumle_metinleri, kelime_birimleri, tumce_kesimleri
 from .dependency import dependency_features
 from .frequency_structure import (
+    _repeat_rate_unrounded,
     adjusted_modulus,
     brevity_law,
     curve_length,
@@ -95,6 +96,7 @@ from .punctuation import (
     char_freq_vector,
     consecutive_punct_ratio,
     digit_ratio,
+    emoji_features,
     punct_char_ratio,
     punct_count,
     punct_entropy,
@@ -231,7 +233,7 @@ def _extract_features(
     Returns
     -------
     dict[str, float]
-        Anahtar → değer. Türkçe taban 223, İngilizce 193; ``dep_data``
+        Anahtar → değer. Türkçe taban 229, İngilizce 199; ``dep_data``
         verilmezse her ikisinden de 16 eksik.
 
     Raises
@@ -256,8 +258,8 @@ def _extract_features(
     feats: dict[str, float] = {}
     # Cümle listesi — varsayılan kural (2026-10-06, Efe): `sentence`, `pos` ve `phonological`
     # grupları spaCy'nin ayrıştırıcı cümlelerini değil, okunabilirlik formüllerinin varsayılan
-    # kuralını kullanır. `sentences_as_tokens` (spaCy cümleleri) bu yüzden okunmaz; `syntactic`
-    # kendi cümle-yerel `dep_data`'sını kullanır.
+    # kuralını kullanır. `syntactic` kendi cümle-yerel `dep_data`'sını kullanır; `sentences_as_tokens`
+    # yalnız orada, token metnine bakıp harfsiz/rakamsız tokenı (emoji) atmak için okunur.
     cumleler = kural_cumleleri(surface_tokens, lang)
 
     # Varsayılan kelime tanımı (2026-10-06, Efe): boşlukla ayrılan birim, kenar noktalaması
@@ -342,7 +344,9 @@ def _extract_features(
         feats.update(vocab_richness_r4(l_freqs, l_N, l_V))
         rr = repeat_rate(l_freqs, l_N)
         feats.update(rr)
-        feats.update(rr_mcintosh(rr["repeat_rate"], l_V))
+        # Unrounded RR: the rounded one put rr_mcintosh above 1 (1.000001) when every lemma
+        # occurs once (2026-12-03, Efe).
+        feats.update(rr_mcintosh(_repeat_rate_unrounded(l_freqs, l_N), l_V))
         feats.update(gini_coef(l_freqs, l_N, l_V))
         egri = curve_length(l_freqs)
         feats.update(egri)
@@ -378,7 +382,7 @@ def _extract_features(
 
     # ── syntactic (16) — girdi yoksa atlanır ──────────────────────
     if istiyor("syntactic") and dep_data is not None:
-        feats.update(dependency_features(dep_data, params))
+        feats.update(dependency_features(dep_data, params, sentences_as_tokens))
 
     # ── morphological (19) — spaCy tarafı, girdi yoksa atlanır ────────
     # `morph_tags` `pos_data` ile hizalı olmak zorunda; verilmemişse grup
@@ -427,7 +431,7 @@ def _extract_features(
         else:
             feats.update(english_readability_formulas(raw_text, surface_tokens))
 
-    # ── punctuation (20) ──────────────────────────────────────────────
+    # ── punctuation (23) ──────────────────────────────────────────────
     if istiyor("punctuation"):
         feats.update(char_count(raw_text))
         feats.update(digit_ratio(raw_text))
@@ -440,6 +444,7 @@ def _extract_features(
         feats.update(punct_variety(raw_text))
         feats.update(uppercase_ratio(kelimeler))
         feats.update(all_caps_word_ratio(kelimeler))
+        feats.update(emoji_features(raw_text, len(kelimeler)))
 
     # ── chars ─────────────────────────────────────────────────────────
     if istiyor("chars"):
@@ -452,4 +457,9 @@ def _extract_features(
         # Boş metin ölçülemez (K4), `word_count` gibi; kelimesiz metinde 0 gerçek sayımdır.
         feats.update({k: (v if raw_text.strip() else math.nan) for k, v in sayimlar.items()})
 
+    # One meaning of an empty text (2026-12-03, Efe): only whitespace is empty for every group,
+    # so the character keys (char_count 6, whitespace_ratio 1.0) are NaN too, as for "" (K4).
+    # A text of only punctuation is not empty: its word counts stay a real 0.
+    if not raw_text.strip():
+        return {k: math.nan for k in feats}
     return feats

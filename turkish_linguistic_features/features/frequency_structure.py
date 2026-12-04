@@ -86,8 +86,15 @@ def repeat_rate(freqs: np.ndarray, N: int) -> dict[str, float]:
     """
     if N == 0:
         return {"repeat_rate": math.nan}
+    return {"repeat_rate": round(_repeat_rate_unrounded(freqs, N), 6)}
+
+
+def _repeat_rate_unrounded(freqs: np.ndarray, N: int) -> float:
+    """``Σ (f/N)²`` before rounding; ``rr_mcintosh`` takes this one (2026-12-03, Efe)."""
+    if N == 0:
+        return math.nan
     p = freqs.astype(np.float64) / N
-    return {"repeat_rate": round(float(np.sum(p * p)), 6)}
+    return float(np.sum(p * p))
 
 
 def rr_mcintosh(RR: float, V: int) -> dict[str, float]:
@@ -313,8 +320,7 @@ def secondary_thematic_concentration(items: list[tuple[str, int]],
 # sınıfları sırayla topla, grup 5 sözcüğü geçince kapat, sonda yetişmeyen artığı önceki gruba
 # kat. Grubun F'si sözcük başına ortalama sıklık (kaynakta 8–76 için 27,28, aralığın ortası
 # değil). Uydurma yöntemi kaynakta yazmıyor: zipf_exponent gibi ln–ln en küçük kareler.
-# Roman derleminde tüm metin b'si metin uzadıkça düşüyor (200 sözcükte 0,38, 5.000'de 0,21);
-# pencereli ortalama bunu gideriyor (500'lük pencerede 500–10.000 sözcükte ~0,33).
+# Roman derleminde tüm metin b'si metin uzadıkça düşüyor; pencereli ortalama bunu gideriyor.
 
 _KISALIK_EN_AZ_SOZCUK = 5     # kaynağın "5 or fewer cases are not quite reliable" sınırı
 _KISALIK_EN_AZ_NOKTA = 3      # iki noktadan geçen doğru her zaman tam oturur
@@ -334,7 +340,7 @@ def _kisalik_egimi(siniflar: dict[int, list[int]]) -> float:
             acik = [0, 0, 0]
     if acik[0]:
         if gruplar:
-            gruplar[-1] = [a + b for a, b in zip(gruplar[-1], acik)]
+            gruplar[-1] = [a + b for a, b in zip(gruplar[-1], acik, strict=True)]
         else:
             gruplar.append(acik)
     if len(gruplar) < _KISALIK_EN_AZ_NOKTA:
@@ -343,13 +349,14 @@ def _kisalik_egimi(siniflar: dict[int, list[int]]) -> float:
     y = [math.log(h / n) for n, _, h in gruplar]
     xo, yo = sum(x) / len(x), sum(y) / len(y)
     sxx = sum((a - xo) ** 2 for a in x)
-    sxy = sum((a - xo) * (b - yo) for a, b in zip(x, y))
+    sxy = sum((a - xo) * (b - yo) for a, b in zip(x, y, strict=True))
     return -sxy / sxx                      # gruplar farklı F'li, sxx > 0
 
 
 def _bicim_heceleri(bicimler: list[str], heceler: list[int | None]) -> tuple[list[str], dict[str, int]]:
     """Hecelenebilen sözcükler ve her biçimin hecesi (metindeki ilk geçişinden)."""
-    sozcukler, hece = [], {}
+    sozcukler: list[str] = []
+    hece: dict[str, int] = {}
     for b, h in zip(bicimler, heceler, strict=True):
         if h is None:
             continue

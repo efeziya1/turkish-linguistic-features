@@ -5,7 +5,7 @@ yok; seçenekler [Nasıl yapılır](nasil/index.md) bölümündedir.
 
 Süre: yaklaşık 15 dakika, çoğu model indirmekle geçer.
 
-## 1. Aracı kurun
+## 1. Aracı kurmak
 
 Araç bir Python kütüphanesi olarak dağıtılır:
 
@@ -13,7 +13,7 @@ Araç bir Python kütüphanesi olarak dağıtılır:
 pip install turkish-linguistic-features
 ```
 
-## 2. Dil verisini kurun
+## 2. Dil verisini kurmak
 
 `pip install` Python bağımlılıklarını kurar, dil verisini kurmaz.
 Kullanılacak dilin verisi bir kez kurulur:
@@ -61,7 +61,7 @@ print(len(oz))
 ```
 
 ```text
-223
+229
 ```
 
 Metnin ilk tümcesi Chomsky'nin *Syntactic Structures* (1957) kitabındandır.
@@ -72,7 +72,7 @@ yazılmalıdır.
 `analyze` **düz bir sözlük** döndürür: anahtarlar öznitelik (İng. *feature*) adları,
 değerler sayılar. İç içe yapı yoktur; sonucu kullanmak için `pandas` gerekmez.
 
-## 4. Çıktıyı okuyun
+## 4. Çıktıyı okumak
 
 Bir özniteliğin değeri adıyla alınır:
 
@@ -110,10 +110,10 @@ nan
 Metin 25 sözcük; `mattr` en az 100 sözcük ister. Araç eksik veriyle
 sayı **uydurmaz**, `nan` (İng. *not a number*, "sayı değil") döndürür.
 
-Metin kısaldıkça `nan` artar: Üç sözcüklük bir metinde (`Kısa bir tümce.`) 223
+Metin kısaldıkça `nan` artar: Üç sözcüklük bir metinde (`Kısa bir tümce.`) 229
 öznitelikten **44'ü** `nan` döner. Bu bir hata değildir. Ayrıntı: **[NaN ne demek](aciklama/nan.md)**.
 
-## 6. Bir özniteliğin kaynağını görün
+## 6. Bir özniteliğin kaynağını görmek
 
 Bir çalışmada kullanılacak sayının nereden geldiği bilinmelidir:
 
@@ -134,7 +134,7 @@ yukarıdaki örnekte varsayılan pencere boyunun kaynaktan gelmediğini açıkç
 `describe_feature`'ın verdiği öbür alanlar (formül, ölçek, gereken en az veri…): [Bir özniteliğin kaynağını
 bul](nasil/kunye.md).
 
-## 7. Bir derlemi tabloya çevirin
+## 7. Bir derlemi tabloya çevirmek
 
 Tek metin nadiren yeterlidir. Örnek bir derlemin (İng. *corpus*) klasör yapısı şöyledir:
 
@@ -158,7 +158,7 @@ komutunun verildiği klasör, Jupyter'de defterin bulunduğu klasör. Başka bir
 kaydetmek için tam yol yazılır: `"C:/Users/adiniz/Desktop/oznitelikler.csv"`. Aynı
 adda bir dosya varsa üzerine yazılır. `"derlem/"` de aynı kuralla aranır.
 
-Tabloda her dosya bir satır olur: 3 satır, 226 sütun. 226 sütun = 223 öznitelik + üç
+Tabloda her dosya bir satır olur: 3 satır, 232 sütun. 232 sütun = 229 öznitelik + üç
 kimlik sütunu:
 
 ```text
@@ -182,7 +182,7 @@ Bu noktada çalışan bir kurulum ve bir öznitelik tablosu hazır. Sonraki adı
 
 - Belirli bir iş için → **[Nasıl yapılır](nasil/index.md)**
 - Uzun metinleri parçalamak için →
-  **[Metni parçalara böl](nasil/segmentleme.md)**
+  **[Metni parçalara bölmek](nasil/segmentleme.md)**
 - Sayıların ne kadar güvenilir olduğu için →
   **[Doğrulama sistemi](aciklama/dogrulama.md)** ve
   **[Sınırlılıklar](aciklama/sinirliliklar.md)**

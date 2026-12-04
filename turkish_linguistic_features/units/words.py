@@ -14,14 +14,40 @@ from __future__ import annotations
 import re
 from collections.abc import Sequence
 
+import regex
+
 from ..alphabet import _dil_denetle, _kucuk_harf
 from .spoken_forms import SEMBOLLER, roma_sayi
 
-__all__ = ["cumle_birimleri", "cumle_metinleri", "kelime_birimleri", "tumce_kesimleri",
-           "word_units"]
+__all__ = ["cumle_birimleri", "cumle_metinleri", "is_word_token", "kelime_birimleri",
+           "strip_word_edges", "tumce_kesimleri", "word_units"]
 
 # Kelime biriminin kenarından atılan noktalama.
 _KENAR = ".,;:!?…\"'“”‘’«»()[]{}–—-/*"
+
+# Emoji at a word's edge is dropped like edge punctuation (2026-12-03, Efe): ``güzel😀`` is the
+# word ``güzel``. Emoji is Unicode's own ``Extended_Pictographic`` (😀 ❤ ⚽ © ™, not ° or ₺,
+# which are read aloud), with the parts that build one emoji: skin tone, flag letters, the
+# joiner U+200D and the variation selectors. A keycap (1️⃣ #️⃣) is an emoji as a whole and is
+# not turned into its digit.
+_EMOJI_PARCA = (r"(?:[0-9#*]\uFE0F?\u20E3|[\p{Extended_Pictographic}\p{Emoji_Modifier}"
+                r"\p{Regional_Indicator}\u200D\uFE0E\uFE0F\u20E3])+")
+_EMOJI_KENAR = regex.compile(rf"^{_EMOJI_PARCA}|{_EMOJI_PARCA}$")
+
+
+def strip_word_edges(birim: str) -> str:
+    """Edge punctuation and edge emoji off a unit, until neither is left (``"güzel!😀"`` →
+    ``güzel``)."""
+    while True:
+        yeni = _EMOJI_KENAR.sub("", birim.strip(_KENAR))
+        if yeni == birim:
+            return birim
+        birim = yeni
+
+
+def is_word_token(token: str) -> bool:
+    """A token is a word when, edges stripped, a letter or digit is left: not ``😀`` or ``1️⃣``."""
+    return any(c.isalnum() for c in strip_word_edges(token))
 
 def kelime_birimleri(raw_text: str, lang: str,
                      kesimler: Sequence[int] = ()) -> tuple[list[str], list[str]]:
@@ -66,7 +92,7 @@ def word_units(raw_text: str, lang: str,
                 for p, b in _kesimden_bol(m.group(), m.start(), kesimler)]
     out: list[tuple[str, bool, int, int]] = []
     for i, (ham, bas, son) in enumerate(parcalar):
-        birim = ham.strip(_KENAR)
+        birim = strip_word_edges(ham)
         if not birim:
             continue
         sonrakiler = [p for p, _, _ in parcalar[i + 1:i + 2]]

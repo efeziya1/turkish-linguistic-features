@@ -1,4 +1,4 @@
-# Tek metni analiz et
+# Tek metni analiz etmek
 
 ## En kısa hâli
 
@@ -16,8 +16,8 @@ oz = tlf.analyze(metin, lang="tr")
 tr = tlf.analyze(tr_metin, lang="tr")
 en = tlf.analyze(en_metin, lang="en")
 
-len(tr)   # 223
-len(en)   # 193
+len(tr)   # 229
+len(en)   # 199
 ```
 
 Türkçedeki 30 fazla öznitelik şunlardan gelir:
@@ -38,18 +38,18 @@ dilin metinlerinden belirlenir; Ateşman (1997) da Flesch formülünü Türkçey
 katsayıları Türkçe metinlerden yeniden hesaplamıştır. Bu yüzden Türkçe metinde Flesch,
 İngilizce metinde Ateşman verilmez.
 
-`phonological` grubu Türkçede 14, İngilizcede 12 öznitelik içerir.
+`phonological` grubu Türkçede 17, İngilizcede 15 öznitelik içerir.
 
 `lang` yalnız `"tr"` ve `"en"` alır. Başka bir değer `ValueError` verir.
 
-## Yalnız bazı grupları isteyin
+## Yalnız bazı grupları istemek
 
-223 özniteliğin hepsi gerekmiyorsa grup seçilebilir; çıktı yalnız o grupların
+229 özniteliğin hepsi gerekmiyorsa grup seçilebilir; çıktı yalnız o grupların
 anahtarlarını taşır:
 
 ```python
 oz = tlf.analyze(metin, lang="tr", groups=["readability", "lexical"])
-len(oz)     # 48
+len(oz)     # 50
 ```
 
 Grup seçmek hızı pek değiştirmez: Sürenin çoğu spaCy ve Akana ön işlemesinde geçer ve
@@ -64,12 +64,12 @@ Gruplar ve Türkçede kaç öznitelik içerdikleri:
 | `lexical` | Sözcüksel zenginlik ve sıklık | sözcüksel çeşitlilik (İng. *lexical diversity*), sözcük sıklığı ve sözcüksel yoğunluk | 37 |
 | `chars` | Karakter sıklıkları | her harfin oranı | 32 |
 | `morphological_akana` | Biçimbilimsel öznitelikler (Akana) | biçimbirim çözümlemesine dayalı oranlar | 23 |
-| `punctuation` | Noktalama ve yazım | noktalama, büyük harf, rakam | 20 |
+| `punctuation` | Noktalama ve yazım | noktalama, büyük harf, rakam, emoji | 23 |
 | `morphological` | Biçimbilimsel öznitelikler (spaCy) | durum, zaman, kişi, görünüş, çatı | 19 |
 | `frequency_structure` | Sıklık yapısı | h-noktasına, Zipf yasasına ve kısalık yasasına dayalı sıklık yapısı ölçüleri | 19 |
 | `pos` | Sözcük türleri | sözcük türlerinin (İng. *parts of speech*) oranları ve çeşitliliği | 17 |
 | `syntactic` | Sözdizimsel öznitelikler | bağımlılık uzaklığı, hiyerarşik uzaklık, tümce sonundaki sözcüğün türü | 16 |
-| `phonological` | Sesbilimsel öznitelikler | ünlü dağılımı, ünlü uyumu, seslem sayısı | 14 |
+| `phonological` | Sesbilimsel öznitelikler | ünlü ve ünsüz dağılımı, ünlü uyumu, seslem sayısı | 17 |
 | `readability` | Okunabilirlik | okunabilirlik formülleri ve bileşenleri | 13 |
 | `sentence` | Tümce öznitelikleri | tümce sayısı, uzunluğu ve soru tümcesi oranı | 10 |
 | `paragraph` | Paragraf yapısı | paragraf sayısı ve uzunluğu | 3 |
@@ -81,7 +81,7 @@ Gruplar ve Türkçede kaç öznitelik içerdikleri:
 Bir özniteliğin hangi grupta olduğunu `describe_feature(anahtar)["group"]`
 söyler.
 
-## Kendi sözcük dizilerinizi sayın
+## Kendi sözcük dizilerini saymak
 
 Hazır özniteliklerin dışında bir kalıp aranıyorsa `custom_ngrams` ile
 sözcük dizisi (İng. *n-gram*) olarak verilir:
@@ -145,8 +145,6 @@ Ayrıntılar:
   etiketidir, İngilizce *part* sözlükbirimi değildir. Böyle bir sözcük küçük harfle, yazılı
   biçimiyle aranır (`part`).
 - Eşleşme tümce sınırını aşmaz: `kaldı. Ne` yan yana sayılmaz.
-
-Diğer notlar:
 - Değer düz sayımdır. Uzunlukları farklı metinler karşılaştırılırken değer `word_count`'a
   bölünmeli (`oz["ngram_ADJ_NOUN_count"] / oz["word_count"]`) ya da metinler aynı boya
   getirilmelidir (`segment_size`).
@@ -164,6 +162,25 @@ tlf.ngram_matches(metin, ["ADJ", "NOUN"], lang="tr")
 En sık eşleşme önce gelir; sayıların toplamı `ngram_ADJ_NOUN_count` ile
 aynıdır. Tümce ve konum bilgisi verilmez. Çalışan örnek:
 [`examples/10_kelime_oruntuleri.py`](https://github.com/efeziya1/turkish-linguistic-features/blob/main/examples/10_kelime_oruntuleri.py).
+
+### En sık sözcük dizileri
+
+Dizi yerine bir sayı verilirse metindeki o uzunluktaki bütün sözcük dizileri sıklıklarıyla
+listelenir: `2` bütün ikilileri, `1` her sözcük biçimini verir. `top` yalnız en sık ilk
+N diziyi bırakır:
+
+```python
+metin = "Bir gün geldi. Bir gün gitti. Bir gün döndü."
+tlf.ngram_matches(metin, 2, lang="tr", top=2)
+# {'bir gün': 3, 'gün geldi': 1}
+```
+
+- Sayım dizi aramasıyla aynı kurallara uyar: sözcükler küçük harfe indirilir, noktalama
+  sayılmaz, dizi tümce sınırını aşmaz, üst üste binen diziler de sayılır.
+- Sözcükler yazılı biçimiyle sayılır: `ev` ile `eve` ayrı satırlardır.
+- Eşit sayıda olanlar metindeki ilk geçiş sırasıyla gelir; `top` kesiminde eşit olanlardan
+  önce geçen alınır.
+- `top` diziyle de kullanılır: `tlf.ngram_matches(metin, ["ADJ", "NOUN"], top=5)`.
 
 ### Sözcük türü etiketleri
 
@@ -191,7 +208,7 @@ aynıdır:
 Noktalama (`PUNCT`) ve simge (`SYM`) sözcük sayılmadığı için dizilerde eşleşmez. Etiketi
 spaCy modeli verir; aynı sözcük tümceye göre farklı etiket alabilir.
 
-## Sayılan birimleri görün
+## Sayılan birimleri görmek
 
 Bir sayının hangi sözcüklerden çıktığını denetlemek ya da kendi sayımını yapmak için
 özniteliklerin saydığı birimlerin kendisi görülebilir. `text_units`, özniteliklerin saydığı
@@ -231,7 +248,7 @@ Uzun metinlerde ilerlemeyi görmek için:
 oz = tlf.analyze(metin, lang="tr", show_progress=True)
 ```
 
-## Uyarıları susturun
+## Uyarıları susturmak
 
 İsteğe bağlı `wordfreq` paketi kurulu değilse araç
 `MissingDependencyWarning` uyarısı verir ve ona bağlı iki özniteliği (`wordfreq_*`)
@@ -244,7 +261,7 @@ oz = tlf.analyze(metin, lang="tr", warn=False)
 `warn=False` **hesaplamayı değiştirmez**, yalnız uyarıyı bastırır. Eksik
 öznitelik yine `nan` döner.
 
-## Farklı bir spaCy modeli kullanın
+## Farklı bir spaCy modeli kullanmak
 
 ```python
 oz = tlf.analyze(metin, lang="tr", model="tr_core_news_trf")
@@ -274,4 +291,4 @@ analyze(
 ) -> dict[str, float]
 ```
 
-`params` için → [Eşikleri değiştir](parametreler.md).
+`params` için → [Eşikleri değiştirmek](parametreler.md).

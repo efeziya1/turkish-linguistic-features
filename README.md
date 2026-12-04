@@ -3,7 +3,7 @@
 [![CI](https://github.com/efeziya1/turkish-linguistic-features/actions/workflows/ci.yml/badge.svg)](https://github.com/efeziya1/turkish-linguistic-features/actions/workflows/ci.yml)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23009540.svg)](https://doi.org/10.5281/zenodo.23009540)
 
-Extracts 223 quantitative linguistic features from Turkish text and 193 from
+Extracts 229 quantitative linguistic features from Turkish text and 199 from
 English. Every feature has its formula written out; 212 of the Turkish features
 and 182 of the English ones cite a source in the literature, and the rest are
 plain definitions (such as the dash's share of punctuation marks). The
@@ -73,7 +73,7 @@ loading it prints a `W094` warning; both are harmless
 Twelve public names:
 
 ```python
-tlf.analyze(text, lang="tr")                     # 223 features (TR) / 193 (EN)
+tlf.analyze(text, lang="tr")                     # 229 features (TR) / 199 (EN)
 tlf.analyze(text, groups=["readability"])        # one group only
 tlf.analyze_corpus("corpus/")                    # one row per file
 tlf.analyze_corpus("corpus/", segment_size=1000) # or split into chunks
@@ -81,6 +81,7 @@ tlf.save_csv(rows, "features.csv")               # write them out
 tlf.segment_text(text, segment_size=1000, lang="tr")  # split a single text
 tlf.analyze(text, custom_ngrams=[["ADJ", "NOUN"], ["EV", "VERB"]])  # count your own phrases (UPPERCASE = lemma)
 tlf.ngram_matches(text, ["ADJ", "NOUN"])         # ...and see what they matched
+tlf.ngram_matches(text, 2, top=20)               # the 20 most frequent two-word sequences
 tlf.text_units(text)                             # the words, lemmas, tags, syllables and sentences counted
 tlf.describe_feature("mtld")                     # what a key measures, and its source
 tlf.FeatureParams(mattr_window=100)              # metric constants
@@ -100,6 +101,10 @@ ruff check .
 python scripts/generate_verification_report.py  # regenerate the verification reports
 python scripts/generate_feature_reference.py    # regenerate the feature reference
 ```
+
+`tests/test_doc_numbers.py` checks every count written in the docs (features, citations,
+verification statuses, group sizes) against the code. After adding or reclassifying a
+feature, regenerate the two files above and update the counts it reports.
 
 ## License
 

@@ -22,7 +22,12 @@ from turkish_linguistic_features.features.registry import (
     describe_feature,
 )
 
-BASLIK = """<!-- GENERATED FILE — do not edit by hand.
+BASLIK = """---
+hide:
+  - navigation
+---
+
+<!-- GENERATED FILE — do not edit by hand.
      Source: scripts/generate_feature_reference.py
      To regenerate:
        python scripts/generate_feature_reference.py -->
@@ -39,6 +44,7 @@ with what `describe_feature()` returns.
 |---|---|
 | Key | The `dict` key `analyze()` returns |
 | Description | One-sentence definition |
+| Interpretation | What a value says about the text, from the source; empty where the description already says it |
 | Formula | The computation, in words |
 | Requires | Minimum data needed; below it the feature returns `nan`. A "word" is the library's default word ([Concepts](../en/explanation/concepts.md#word)) |
 | Source | Short citation. `—` means it is not a named measure from the literature |
@@ -56,8 +62,8 @@ DINAMIK_ORNEK = {"chars": "char_a_ratio", "custom_ngrams": None}
 def _satir(anahtar: str) -> str:
     d = describe_feature(anahtar)
     kunye = d["citation"] or "—"
-    return (f"| `{d['key']}` | {d['description']} | `{d['formula']}` "
-            f"| {d['requires']} | {kunye} |\n")
+    return (f"| `{d['key']}` | {d['description']} | {d['interpretation'] or ''} "
+            f"| `{d['formula']}` | {d['requires']} | {kunye} |\n")
 
 
 def uret() -> str:
@@ -80,8 +86,8 @@ def uret() -> str:
                      f"`{onek}`. The description, formula and requirement "
                      f"below are stated at the group level, not per key.\n\n")
             if ornek:
-                p.append("| Key | Description | Formula | Requires | Source |\n")
-                p.append("|---|---|---|---|---|\n")
+                p.append("| Key | Description | Interpretation | Formula | Requires | Source |\n")
+                p.append("|---|---|---|---|---|---|\n")
                 p.append(_satir(ornek).replace(f"`{ornek}`",
                                                f"`{onek}…`"))
                 p.append("\n")
@@ -93,8 +99,8 @@ def uret() -> str:
             continue
         p.append(f"\n## `{g}` — {etiket}\n\n")
         p.append(f"{len(anahtarlar)} keys.\n\n")
-        p.append("| Key | Description | Formula | Requires | Source |\n")
-        p.append("|---|---|---|---|---|\n")
+        p.append("| Key | Description | Interpretation | Formula | Requires | Source |\n")
+        p.append("|---|---|---|---|---|---|\n")
         for k in anahtarlar:
             p.append(_satir(k))
 

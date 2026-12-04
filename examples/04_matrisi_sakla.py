@@ -1,7 +1,7 @@
-"""Matrisi sakla — pahalı adımı bir kez öde.
+"""Matrisi saklamak — pahalı adımı bir kez ödemek.
 
-Öznitelik çıkarımı kütüphanenin en pahalı adımıdır (spaCy + Akana). Çıkarımı
-bir döngünün içine koyarsanız korpus her turda yeniden işlenir. Kalıp şudur:
+Öznitelik çıkarımı kütüphanenin en pahalı adımıdır (spaCy + Akana). Çıkarım
+bir döngünün içine konursa derlem her turda yeniden işlenir. Kalıp şudur:
 **çıkar → kaydet → tekrar tekrar yükle.**
 
 🔴 **Neden önbelleğe almak güvenli?** Çıkarım metin başına bağımsızdır: bir
@@ -13,8 +13,8 @@ yüzden sürüm de yanına yazılıyor.)
 
 🔴 **Sütun adları matrisin yanında saklanır.** Adları olmayan bir matris
 anlamsızdır: ``analyze()`` sözlük döndürür, ``.npy`` ise adsız bir sayı
-dizisi. İkisini ayrı ayrı kaydetmezseniz hangi sütunun hangi öznitelik
-olduğunu geri kurtaramazsınız.
+dizisi. İkisi ayrı ayrı kaydedilmezse hangi sütunun hangi öznitelik
+olduğu geri kurtarılamaz.
 
 numpy zorunlu bağımlılıktır (K1), bu blok koşulsuz çalışır.
 

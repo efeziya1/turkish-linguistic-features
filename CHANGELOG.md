@@ -5,7 +5,7 @@
 This release replaces the Turkish morphological analyser: Akana instead of Zeyrek. Keys that
 came from Zeyrek are renamed, and Turkish morphology, lemma and part-of-speech values change.
 Code that reads `zeyrek_*` keys or selects the `morphological_zeyrek` group must be updated.
-Keys: Turkish 223, English 193: both languages now count the same 32 letters (`char_*`).
+Keys: Turkish 229, English 199: both languages now count the same 32 letters (`char_*`).
 The Turkish lemma is now the stem (dictionary entry plus derivational suffixes), so
 lemma-based values change.
 
@@ -22,6 +22,10 @@ lemma-based values change.
   `word_count`, `len(units["sentences"])` equals `sent_count` and the syllables add up to
   `syllable_count`; lemmas, tags and syllables line up with the words (`nan` syllables where
   the reading cannot be taken from the text).
+- `ngram_matches(text, n)`: given a whole number instead of a phrase, lists every run of `n`
+  words in the text with its count, most frequent first (`1`: word forms, `2`: two-word
+  sequences). Counted like phrases: lowercased written forms, within a sentence, overlaps
+  included. New `top=` keeps only the most frequent entries, with a number or a phrase.
 - **New keys:** `heaps_k` and `heaps_r2` (intercept and fit of the Heaps line, Heaps 1978
   p.207), `sent_len_std` and `sent_len_iqr` (spread of sentence lengths, Yule 1939). Keys:
   Turkish 217 → 221, English 187 → 191.
@@ -30,6 +34,18 @@ lemma-based values change.
   syllables, mean length per frequency class). It falls as texts grow, so `brevity_b_window`
   averages it over sliding windows of `brevity_window` words (500), like `mattr`; both give
   `nan` for texts shorter than the window. Keys: Turkish 221 → 223, English 191 → 193.
+- **Emoji:** `emoji_count`, `emoji_ratio` (emoji per word) and `emoji_variety` (distinct emoji;
+  skin tone does not make another emoji), in the `punctuation` group. One emoji is what shows
+  as one picture (👍🏽, 🇹🇷, 1️⃣); © ® ™ written plainly display as text and are not counted. No
+  citation: plain definitions. Keys: Turkish 223 → 226, English 193 → 196.
+- **Vowels and consonants:** `vowel_count`, `consonant_count` and `consonant_ratio`
+  (consonants / letters; with `vowel_ratio` it adds up to 1), in the `phonological` group. A
+  consonant is a letter that is not a vowel (`y` too, in English). No citation: plain
+  definitions. Keys: Turkish 226 → 229, English 196 → 199.
+- `describe_feature` returns `interpretation`: what a value says about the text, from the cited
+  source (what a higher value means, score bands, grade levels), for 37 measures whose reading is
+  not plain from the description, `None` for the rest. The feature reference shows it in a new
+  column.
 
 ### Changed
 
@@ -117,6 +133,53 @@ lemma-based values change.
 
 ### Fixed
 
+- **Clear errors for wrong arguments, before any model is loaded or file is read.** A wrong
+  kind of argument raises `TypeError`, a wrong value `ValueError`, and the message shows the
+  right form: a text that is not a `str`, `groups="lexical"` (was split into letters),
+  `params` that is not a `FeatureParams`, `segment_size=True` or `10.5`, `min_fill` outside
+  0–1 (gave an empty list), a `phrase` that is neither a list nor a whole number, `save_csv`
+  given something other than a list of rows. `analyze_corpus` now checks `custom_ngrams` and
+  the segmenting arguments before reading the corpus.
+- **NumPy and pandas inputs.** Phrases, `groups` and `custom_ngrams` may be NumPy arrays or
+  pandas Series, and `n`, `top` NumPy whole numbers. NumPy numbers in `FeatureParams` no
+  longer turn values into `np.float64`.
+- `save_csv([])` gives a `UserWarning` instead of silently writing no file.
+- Two different `custom_ngrams` phrases that make the same key (`["a", "b"]` and `["a_b"]` →
+  `ngram_a_b_count`) raise `ValueError` before the analysis; one count silently overwrote the
+  other.
+- A text of only whitespace is empty for every feature: all `nan`, as for `""`. The character
+  keys gave numbers for it (`char_count`, `whitespace_ratio = 1.0`) while the word keys gave
+  `nan`.
+- **Emoji at a word's edge is removed like punctuation** (`güzel😀` → `güzel`). The emoji made the
+  word unreadable, so its syllables were `nan` and it counted as a different word form. Emoji is
+  Unicode's `Extended_Pictographic` (© ® ™ included, `°` and `₺` not), read through the `regex`
+  package, now a declared dependency (it came with nltk). A keycap (1️⃣) is removed whole, not
+  turned into its digit.
+- `sentfinal_*`, `arc_len_mean` and `parse_depth_mean` use the library's word rule: a token with
+  no letter or digit (an emoji, which spaCy may tag `INTJ`) is not a word. A text of only an
+  emoji gave `sentfinal_intj_ratio = 1.0` with `word_count = 0`.
+- A CSV/TSV corpus without a `source` column, or with an empty `source` cell, gives the row the
+  file name and its row number as `source` (`corpus-1`, `corpus-2`…); such rows used to get the
+  bare file name or an empty `source`, so they could only be told apart by their order.
+- `FeatureParams` checks every field when created. A wrong value used to fail later inside
+  `analyze` with a message that did not name the field (`window must be positive: 0`), or gave
+  a silent `nan` (`mtld_threshold=2.0`).
+- `surface_per_lemma` cites Xanthos & Gillis (2010), whose mean size of paradigm it computes; it
+  cited the Universal Dependencies feature table, which defines tags, not this measure. It is now
+  a literature measure and is verified against the source's worked example (1.5).
+- `akana_verb_suffix_diversity` has the scale `score`, not `count`: it is a mean over samples
+  and is not a whole number.
+- `front_vowel_ratio` and `back_vowel_ratio` are shares of the vowels, not of all letters, as in
+  Harrison, Dras & Kapicioglu (2002); the two add up to 1, and both are kept. With no vowel they
+  are NaN. They and `harmony_fronting_ratio` now cite Harrison, Dras & Kapicioglu (2002) and are
+  literature measures; `harmony_rounding_ratio` is tool-specific: the rule is from Göksel &
+  Kerslake (2005), the measure is the library's.
+- The `hapax_ratio` citation says that de Vel (2000) counts only words of 3 or more characters
+  and this library counts all words.
+- Stale counts in the docs corrected (features without a citation, secondary citations,
+  verified features, the group example); a test now checks every count against the code.
+- `rr_mcintosh` is computed from the unrounded repeat rate; the rounded one gave 1.000001
+  when every lemma occurs once, above the documented [0, 1].
 - `kalyoncu_kl` applies Kalyoncu's rule 2 (an inflected form of a listed word is in the list)
   to forms Akana reads as one fixed adverb or postposition: `içinde` is found as `iç`,
   `sırasında` as `sıra`, `dünyada` as `dünya`. Only readings with inflectional suffixes are

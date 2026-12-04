@@ -1,7 +1,7 @@
-# Eşikleri değiştir
+# Eşikleri değiştirmek
 
 Pencere boyları, eşikler (İng. *thresholds*) ve örneklem sayıları `FeatureParams` içinde
-durur. Bunlara parametre (İng. *parameter*) denir; araçta 21 parametre var ve hepsi
+durur. Bunlara parametre (İng. *parameter*) denir; araçta 22 parametre var ve hepsi
 değiştirilebilir.
 
 ## Kullanım
@@ -60,8 +60,14 @@ ayrı ölçülmüştür — [aşağıda](#tumce-esikleri-dile-gore-uygulanr).
 kaç farklı ek görüldüğünü sayar ve bunun ortalamasını verir; üç `verb_suffix_*` alanı bu
 seçimin boyunu, sayısını ve rastgeleliğin tohumunu belirler.
 
-Pencere ve örneklem boyları ile `max_parse_depth` pozitif olmalı, kısa tümce eşiği de uzun
-eşikten büyük olmamalı; olmazsa `analyze` `ValueError` verir.
+Değerler `FeatureParams(...)` yazıldığı anda denetlenir. Pencere ve örneklem boyları ile
+`max_parse_depth` en az 1, `heaps_points` en az 2, `mtld_threshold` 0 ile 1 arasında olmalı;
+`vocd_sample_min` `vocd_sample_max`'tan, kısa tümce eşiği de uzun eşikten büyük olmamalı.
+Olmazsa hata verilir; mesaj alanın adını ve varsayılan değerini söyler:
+
+```text
+ValueError: mattr_window must be a whole number of at least 1 (default 50), not 0
+```
 
 ## Tümce eşikleri dile göre uygulanır
 

@@ -1,11 +1,11 @@
 """Düzenleme öncesi / sonrası — aynı metnin iki sürümü.
 
-Bir metni düzenlediniz, çevirdiniz ya da sadeleştirdiniz. Ölçülebilir olarak
-**ne değişti?** Script iki sürümü yan yana koyar, farkı hesaplar ve mutlak
+Bir metin düzenlendi, çevrildi ya da sadeleştirildi. Ölçülebilir olarak
+**ne değişti?** Betik iki sürümü yan yana koyar, farkı hesaplar ve mutlak
 farka göre en çok kayan öznitelikleri açıklamalarıyla birlikte basar.
 
-🔴 Script yalnız **betimler**. "Daha iyi", "daha kötü", "aynı yazar" gibi bir
-yargı ya da bir benzerlik skoru üretmez — kütüphane ölçer, karar vermez (K10).
+🔴 Betik yalnız **betimler**. "Daha iyi", "daha kötü", "aynı yazar" gibi bir
+yargı ya da bir benzerlik puanı üretmez — kütüphane ölçer, karar vermez (K10).
 Sayının ne anlama geldiğine okuyucu karar verir.
 
 Çalıştırma::
@@ -79,7 +79,7 @@ def main() -> None:
 
     print(f"\n{len(farklar)} öznitelik karşılaştırıldı, {atlanan} tanesi "
           "ölçülemediği için atlandı.")
-    print("Sayılar betimlemedir; hangisinin önemli olduğuna siz karar verirsiniz.")
+    print("Sayılar betimlemedir; hangisinin önemli olduğuna okuyucu karar verir.")
 
 
 if __name__ == "__main__":

@@ -1,4 +1,4 @@
-"""Registry metin tabloları — 198 statik anahtarın açıklaması, formülü,
+"""Registry metin tabloları — 201 statik anahtarın açıklaması, formülü,
 ölçüm şartı ve künyesi.
 
 Bu dosya **veridir**, mantık içermez. ``registry.py``'den ayrı durmasının
@@ -199,8 +199,11 @@ FEATURE_DESCRIPTIONS: dict[str, str] = {
     'akana_question_particle_ratio': 'share of question particles',
     # ── phonological ────────────────────────────────────────────────
     'vowel_ratio': 'share of vowels',
-    'front_vowel_ratio': 'share of front vowels',
-    'back_vowel_ratio': 'share of back vowels',
+    'front_vowel_ratio': 'share of front vowels among vowels',
+    'back_vowel_ratio': 'share of back vowels among vowels',
+    'vowel_count': 'number of vowel letters',
+    'consonant_count': 'number of consonant letters',
+    'consonant_ratio': 'share of consonants',
     'harmony_fronting_ratio': 'share of words obeying front/back vowel harmony (TR only)',
     'harmony_rounding_ratio': 'share of words obeying rounding vowel harmony (TR only)',
     'syllable_count': 'number of syllables',
@@ -254,6 +257,9 @@ FEATURE_DESCRIPTIONS: dict[str, str] = {
     'punct_variety': 'number of punctuation types used (0–10)',
     'uppercase_ratio': 'share of capitalised words',
     'all_caps_word_ratio': 'share of all-caps words',
+    'emoji_count': 'number of emoji',
+    'emoji_ratio': 'emoji per word (0.05 = 5 emoji in 100 words)',
+    'emoji_variety': 'number of distinct emoji',
     # ── chars (dinamik grup) ───────────────────────────────────────
     'chars': 'share of that letter among the 32 letters',
     # ── custom_ngrams (dinamik grup) ───────────────────────────────
@@ -262,7 +268,7 @@ FEATURE_DESCRIPTIONS: dict[str, str] = {
 
 # Anahtar → NASIL hesaplandığı. Anahtarın kendi satırı yoksa describe_feature
 # grup adındaki satıra düşer; bu yalnız dinamik gruplarda (chars, custom_ngrams)
-# var, 198 statik anahtarın hepsinin kendi satırı var.
+# var, 201 statik anahtarın hepsinin kendi satırı var.
 FEATURE_FORMULAS: dict[str, str] = {
     # ── lexical ─────────────────────────────────────────────────
     'lemma_count': 'V over lemmas',
@@ -363,7 +369,7 @@ FEATURE_FORMULAS: dict[str, str] = {
     'posdiv': 'mean over sentences of KL(sentence POS ‖ document POS), nats',
     # ── syntactic ───────────────────────────────────────────
     'arc_len_mean':
-        'mean over sentences of mean abs(word position - head position), punctuation removed, '
+        'mean over sentences of mean abs(word position - head position), non-word tokens removed, '
         'root excluded',
     'parse_depth_mean': 'mean over sentences of mean steps to the root, capped at max_parse_depth',
     'sentfinal_noun_ratio': 'sentences ending in that tag / sentences',
@@ -428,8 +434,11 @@ FEATURE_FORMULAS: dict[str, str] = {
     'akana_question_particle_ratio': 'words with root Ques / analysed words',
     # ── phonological ────────────────────────────────────────────────
     'vowel_ratio': 'vowels / alphabet letters',
-    'front_vowel_ratio': 'front vowels / alphabet letters',
-    'back_vowel_ratio': 'back vowels / alphabet letters',
+    'front_vowel_ratio': 'front vowels / vowels (front + back = 1)',
+    'back_vowel_ratio': 'back vowels / vowels (front + back = 1)',
+    'vowel_count': 'vowels among the alphabet letters',
+    'consonant_count': 'alphabet letters that are not vowels',
+    'consonant_ratio': 'consonants / alphabet letters (vowel_ratio + consonant_ratio = 1)',
     'harmony_fronting_ratio':
         'words whose vowels are all front or all back / words with 2+ vowels',
     'harmony_rounding_ratio':
@@ -493,6 +502,9 @@ FEATURE_FORMULAS: dict[str, str] = {
     'punct_variety': 'distinct mark types',
     'uppercase_ratio': 'words whose first letter is upper case / words with a letter',
     'all_caps_word_ratio': 'words with 2+ letters, all upper case / words with a letter',
+    'emoji_count': 'emoji shown as pictures; one per grapheme cluster',
+    'emoji_ratio': 'emoji / words',
+    'emoji_variety': 'distinct emoji, skin tone ignored',
     # ── chars (dinamik grup) ───────────────────────────────────────
     'chars': 'letter count / the 32 letters',
     # ── custom_ngrams (dinamik grup) ───────────────────────────────
@@ -657,8 +669,11 @@ FEATURE_REQUIRES: dict[str, str] = {
     'akana_question_particle_ratio': 'at least 1 analysed word',
     # ── phonological ────────────────────────────────────────────────
     'vowel_ratio': 'at least 1 alphabet letter',
-    'front_vowel_ratio': 'at least 1 alphabet letter',
-    'back_vowel_ratio': 'at least 1 alphabet letter',
+    'front_vowel_ratio': 'at least 1 vowel',
+    'back_vowel_ratio': 'at least 1 vowel',
+    'vowel_count': 'non-empty text (0 when it has no alphabet letters)',
+    'consonant_count': 'non-empty text (0 when it has no alphabet letters)',
+    'consonant_ratio': 'at least 1 alphabet letter',
     'harmony_fronting_ratio': 'at least 1 word with 2 vowels',
     'harmony_rounding_ratio': 'at least 1 word with 2 vowels',
     'syllable_count': 'non-empty text (0 when it has no syllabifiable words)',
@@ -712,6 +727,9 @@ FEATURE_REQUIRES: dict[str, str] = {
     'punct_variety': 'non-empty text',
     'uppercase_ratio': 'at least 1 word with a letter',
     'all_caps_word_ratio': 'at least 1 word with a letter',
+    'emoji_count': 'non-empty text',
+    'emoji_ratio': 'at least 1 word',
+    'emoji_variety': 'non-empty text',
     # ── chars (dinamik grup) ───────────────────────────────────────
     'chars': 'at least 1 of the 32 letters',
     # ── custom_ngrams (dinamik grup) ───────────────────────────────
@@ -896,8 +914,11 @@ FEATURE_CITATIONS: dict[str, str] = {
     'sentfinal_pron_ratio': 'de Marneffe et al. (2021) Table 1 (UPOS tag set)',
     'sentfinal_other_ratio': 'de Marneffe et al. (2021) Table 1 (UPOS tag set)',
     # ── morphological ───────────────────────────────────────
+    # Was de Marneffe et al. (2021) Table 2, which defines tags, not this measure (2026-12-04, Efe).
     'surface_per_lemma':
-        'de Marneffe et al. (2021) Table 2 (universal morphological features)',
+        'Xanthos & Gillis (2010) eq. (3) and Appendix eq. (5): unweighted variety-based mean '
+        'size of paradigm (MSP), distinct forms of each lemma averaged over lemmas; applied to '
+        'all words, not to one word class',
     'tense_past_ratio':
         'de Marneffe et al. (2021) Table 2 (universal morphological features)',
     'tense_pres_ratio':
@@ -1008,15 +1029,24 @@ FEATURE_CITATIONS: dict[str, str] = {
         "Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın "
         '(2007)',
     # ── phonological ────────────────────────────────────────────
+    # Literature measure, share among vowels as in the source (2026-12-04, Efe).
     'front_vowel_ratio':
-        'Göksel & Kerslake (2005) ch. 2 (the vowel system, front/back)',
-    'back_vowel_ratio': 'Göksel & Kerslake (2005) ch. 2 (the vowel system, front/back)',
+        'Harrison, Dras & Kapicioglu (2002) p.222, (6), vowel frequencies by front and back '
+        'class; vowel classes as in Göksel & Kerslake (2005) ch. 2',
+    'back_vowel_ratio':
+        'Harrison, Dras & Kapicioglu (2002) p.222, (6), vowel frequencies by front and back '
+        'class; vowel classes as in Göksel & Kerslake (2005) ch. 2',
+    # Literature measure: Harrison et al. publish it for Turkic corpora (2026-12-04, Efe).
     'harmony_fronting_ratio':
-        'Göksel & Kerslake (2005) §3.1 (fronting harmony); exceptions §3.4 — the '
-        'measure counts them as disharmonic',
+        'Harrison, Dras & Kapicioglu (2002) p.220, (2), level of backness harmony (share of '
+        'harmonic words), and p.222, fn. 4, monosyllables excluded; the same measure as the '
+        '"percentage of harmonic words" of their harmony calculator, Mayer et al. (2010) p.10; '
+        'fronting harmony as in Göksel & Kerslake (2005) §3.1, the exceptions of §3.4 count as '
+        'disharmonic',
     'harmony_rounding_ratio':
-        'Göksel & Kerslake (2005) §3.1 (rounding harmony); strictly a suffix '
-        'phenomenon, measured here as a whole-word pattern',
+        'Göksel & Kerslake (2005) §3.1 — rounding harmony, strictly a suffix phenomenon; '
+        "measuring the share of words that obey it as a whole-word pattern is this library's "
+        'own decision',
     # Flesch (1948) p.223 defines "average word length in syllables" as an
     # element of its own; Ateşman (1997) p.73 adapts Flesch's formula. The
     # measure is not language-specific. The CV of syllables is not a named
@@ -1086,7 +1116,8 @@ FEATURE_CITATIONS: dict[str, str] = {
         'features; original source not traced',
     'hapax_ratio':
         'de Vel (2000) Table 2, attribute 14 "Ratio of words used once to total number of '
-        'vocabulary words"',
+        'vocabulary words"; de Vel counts only words of 3 or more characters (p.3), this '
+        'library counts all words',
     'word_count':
         'de Vel (2000) Table 2, attribute 1 "Total number of words"; Zheng et al. (2006) '
         'Table 3, p.385, no. 54 "Total number of words (M)"',
@@ -1144,6 +1175,91 @@ FEATURE_CITATIONS: dict[str, str] = {
     'punct_quote_ratio':
         'Zheng et al. (2006) Table 3, p.385, no. 88-95 (frequencies of eight marks, this one among them); '
         "here the share among all marks",
+}
+
+
+# ── interpretation ───────────────────────────────────────────────────
+# What a value says about the text, for measures whose reading is not plain from the
+# description (2026-12-03, Efe). Every statement rests on the cited source; where the source
+# gives no reading, the key has none and ``describe_feature`` returns ``None``. Score bands and
+# grade levels are copied from the source tables.
+FEATURE_INTERPRETATIONS: dict[str, str] = {
+    # lexical — Covington & McFall (2010) abstract; McCarthy & Jarvis (2010) pp.381-382, 383;
+    # Malvern et al. (2004) pp.25-29, 188
+    'mattr': 'TTR in a moving window, so it is much less affected by text length than ttr; '
+             'higher = fewer repeated words. The window here is 50 words.',
+    'mtld': 'Higher = a more varied vocabulary. In McCarthy & Jarvis\'s tests it was the only '
+            'diversity index that did not vary with text length.',
+    'vocd_d': 'Higher = a more varied vocabulary; D values usually fall between 10 and 100. It '
+              'can still vary with text length.',
+    'hdd': 'Higher = a more varied vocabulary; an alternative to vocd_d that gives close results.',
+    'guiraud_r': 'Higher = a more varied vocabulary. It is not independent of text length: it '
+                 'rises over the first few hundred words, then falls.',
+    'cttr': 'Higher = a more varied vocabulary. It is not independent of text length: it rises '
+            'over the first few hundred words, then falls.',
+    'herdan_c': 'Higher = a more varied vocabulary. It is not independent of text length.',
+    'summer_s': 'Higher = a more varied vocabulary. It is not independent of text length.',
+    'dugast_u': 'Higher = a more varied vocabulary. It is not independent of text length.',
+    'brunet_w': 'Lower = a richer vocabulary; values typically fall between 10 and 20. Often said '
+                'to be independent of text length, but it rises in longer texts.',
+    'msttr': 'Higher = a more varied vocabulary. TTR is averaged over segments of the same size '
+             '(100 words), so it depends less on text length than ttr does.',
+    'simpson_d': 'Higher = more repetition, a less varied vocabulary.',
+    'entropy': 'Higher = word use spread more evenly over more words, a more varied vocabulary.',
+    # morphological — Xanthos & Gillis (2010) pp.12-13, 18-19 (preprint)
+    'surface_per_lemma': 'Higher = more inflected forms per lemma, a richer use of inflection. It '
+                         'depends on text length.',
+    'lexical_density': 'Higher = a larger share of content words (nouns, proper nouns, verbs, '
+                       'adjectives, adverbs): a denser, more informational text.',
+    'heaps_beta': 'Higher = new words keep appearing as the text goes on; near 1, almost every '
+                  'word is new.',
+    # frequency_structure — QUITA §6.1.2, §6.1.7, §6.1.8, §6.2.5; Popescu, Čech & Altmann (2011)
+    'h_point': 'A rank: the word at this rank occurs as many times as its rank (h = 12: the 12th '
+               'most frequent word occurs 12 times). The words up to this rank are mostly '
+               'function words, the words after it mostly content words.',
+    'gini_coef': '0 when every word occurs once (the richest vocabulary); higher = word use '
+                 'concentrated on fewer words.',
+    'lambda_pa': 'Higher = a richer vocabulary; it also reflects how neighbouring frequencies '
+                 'relate, so texts with the same TTR can differ.',
+    'thematic_concentration': 'Higher = the text is more focused on its topic: some content words '
+                              'are used as often as the most common function words.',
+    'zipf_exponent': 'Higher = frequency more concentrated on the few most frequent words.',
+    'brevity_b': 'Higher = frequent words are much shorter than rare ones. It falls as the text '
+                 'grows; compare texts of different length with brevity_b_window.',
+    # pos and syntactic — QUITA §6.2.2; Liu (2008) abstract; Jing & Liu (2015) abstract
+    'activity_ratio': 'Higher = more verbs than adjectives (an active, eventful style); lower = a '
+                      'more descriptive style.',
+    'arc_len_mean': 'Higher = words sit farther from the words they depend on, which makes '
+                    'sentences harder to process. Liu found averages below 3 words across 20 '
+                    'languages.',
+    'parse_depth_mean': 'Higher = deeper sentence trees (syntactic complexity in the hierarchical '
+                        'dimension); like arc_len_mean, it grows with sentence length.',
+    # readability — Ateşman (1997) p.74; Bezirci & Yılmaz (2010) p.371; Çetinkaya (2010) p.88,
+    # Table 13; Kalyoncu (2025) pp.102-105, Tables 36-39; Flesch (1948) p.230, Table 5;
+    # Kincaid et al. (1975); McLaughlin (1969) p.639; Smith & Senter (1967); Coleman & Liau (1975)
+    # p.284; Anderson (1983) p.493, Table 3
+    'atesman': '90-100 very easy, 70-89 easy, 50-69 medium, 30-49 difficult, 1-29 very difficult.',
+    'bezirci_yilmaz': 'Roughly the Turkish school grade the text suits: 7.34 means a 7th-8th '
+                      'grade reader.',
+    'cetinkaya_uzun': '0-34 frustration level (roughly grades 10-12), 35-50 instructional level '
+                      '(grades 8-9), 51 and above independent level (grades 5-7).',
+    'kalyoncu_k1': '<30 below grade 3, 30-40 grades 3-4, 40-50 grades 5-6, 50-60 grades 7-8, '
+                   '60-70 grades 9-10, 70-76 grades 11-12, 76-85 undergraduate, >85 graduate.',
+    'kalyoncu_k2': '<35 below grade 3, 35-45 grades 3-4, 45-55 grades 5-6, 55-60 grades 7-8, '
+                   '60-64 grades 9-10, 64-70 grades 11-12, 70-85 undergraduate, >85 graduate.',
+    'kalyoncu_k3': '<35 below grade 3, 35-45 grades 3-4, 45-55 grades 5-6, 55-60 grades 7-8, '
+                   '60-65 grades 9-10, 65-70 grades 11-12, 70-85 undergraduate, >85 graduate.',
+    'kalyoncu_k4': '<40 below grade 3, 40-50 grades 3-4, 50-55 grades 5-6, 55-59 grades 7-8, '
+                   '59-65 grades 9-10, 65-72 grades 11-12, 72-85 undergraduate, >85 graduate.',
+    'flesch_reading_ease': '0-30 very difficult, 30-50 difficult, 50-60 fairly difficult, 60-70 '
+                           'standard, 70-80 fairly easy, 80-90 easy, 90-100 very easy.',
+    'flesch_kincaid_grade': 'Approximately the US school grade level of the text.',
+    'smog': 'The school grade a reader must have reached to understand the text fully.',
+    'ari': 'Approximately the US school grade level of the text.',
+    'coleman_liau': 'Approximately the US school grade level of the text.',
+    'lix': 'Below 10 grade 1, 10-14 grade 2, 15-19 grade 3, 20-23 grade 4, 24-27 grade 5, 28-31 '
+           'grade 6, 32-35 grade 7, 36-39 grade 8, 40-43 grade 9, 44-47 grade 10, 48-51 grade 11, '
+           '52-55 grade 12, 56 and above college (English texts).',
 }
 
 
@@ -1235,6 +1351,10 @@ BIBLIOGRAPHY: dict[str, str] = {
     'Göksel & Kerslake (2005)':
         'Göksel, A., & Kerslake, C. (2005). Turkish: A Comprehensive Grammar. '
         'London & New York: Routledge. 535 pp. ISBN 0-415-11494-2 (pbk), 0-415-21761-X (hbk).',
+    'Harrison, Dras & Kapicioglu (2002)':
+        'Harrison, K. D., Dras, M., & Kapicioglu, B. (2002). Agent-based modeling of the '
+        'evolution of vowel harmony. Proceedings of the North East Linguistic Society 32, '
+        '217–236. hdl 20.500.14394/37069',
     'Heaps (1978)':
         'Heaps, H. S. (1978). Information Retrieval: Computational and Theoretical '
         'Aspects. New York: Academic Press. ISBN 0-12-335750-0.',
@@ -1281,6 +1401,10 @@ BIBLIOGRAPHY: dict[str, str] = {
         'Malvern, D., Richards, B., Chipere, N., & Durán, P. (2004). Lexical '
         'Diversity and Language Development: Quantification and Assessment. '
         'Basingstoke: Palgrave Macmillan. ISBN 978-1-4039-0232-0. DOI 10.1057/9780230511804.',
+    'Mayer et al. (2010)':
+        'Mayer, T., Rohrdantz, C., Butt, M., Plank, F., & Keim, D. A. (2010). Visualizing '
+        'vowel harmony. Linguistic Issues in Language Technology, 4(2). '
+        'DOI 10.33011/lilt.v4i.1223',
     'McCarthy & Jarvis (2007)':
         'McCarthy, P. M., & Jarvis, S. (2007). vocd: A theoretical and empirical '
         'evaluation. Language Testing, 24(4), 459–488. DOI 10.1177/0265532207080767',
@@ -1353,6 +1477,9 @@ BIBLIOGRAPHY: dict[str, str] = {
         'SUBTLEX-UK: A new and improved word frequency database for British '
         'English. Quarterly Journal of Experimental Psychology, 67(6), 1176–1190. '
         'DOI 10.1080/17470218.2013.850521',
+    'Xanthos & Gillis (2010)':
+        'Xanthos, A., & Gillis, S. (2010). Quantifying the development of inflectional '
+        'diversity. First Language, 30(2), 175–198. DOI 10.1177/0142723709359236',
     'Yule (1939)':
         'Yule, G. U. (1939). On sentence-length as a statistical characteristic of style in prose: '
         'With application to two cases of disputed authorship. Biometrika, 30(3/4), 363–390. '

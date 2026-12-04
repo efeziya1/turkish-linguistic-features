@@ -22,10 +22,10 @@ len(short), len(nans)
 ```
 
 ```text
-(193, 41)
+(199, 41)
 ```
 
-**41 of 193** features are `nan`. Examples:
+**41 of 199** features are `nan`. Examples:
 
 ```text
 ['aspect_imp_ratio', 'aspect_perf_ratio', 'aspect_prog_ratio', 'brevity_b',
@@ -59,15 +59,12 @@ A **word** here is the library's default word
 ([Concepts](concepts.md#word-and-sentence)). `segment_text`'s `segment_size` counts the
 same word, so a 100-word segment meets a 100-word minimum.
 
-Below the minimum you get `nan`. Some minimums come from the source
-(`mtld`: "texts as short as 100 tokens can be used"), others from the
-mathematics: with a single window, `mattr` collapses to plain TTR and stops
-being a moving average — hence the `2 × window` threshold.
+Below the minimum you get `nan`.
 
 ### 2. The required structure is absent
 
 `akana_derivational_suffix_ratio` has a zero denominator if the text contains no
-derivational suffixes. `parse_depth_mean` cannot produce a value if no
+suffixes. `parse_depth_mean` cannot produce a value if no
 sentence parses. `verb_dist_mean` cannot be measured unless the text has at least two verbs. In a text
 with no verbs, the tense and aspect shares of verbs cannot be computed.
 The `punct_…_ratio` features cannot be computed if the text has no punctuation marks.
@@ -96,6 +93,9 @@ Details: [Limitations, paragraph features](limitations.md).
 A value that cannot be computed is not filled with zero, because zero is a real value: a
 text with no pronouns has a pronoun share of 0, and that says something about the
 text. Showing an uncomputable value as zero would mix the two cases up.
+
+In an empty text (no characters, or only whitespace) every feature is `nan`. A text of
+only punctuation is not empty: its word count is a real 0.
 
 ## Why `nan` and not `None`
 
