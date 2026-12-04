@@ -2617,11 +2617,6 @@ atarak ayıklar. <code>syntactic</code> grubu dışındaki her öznitelik bu sö
 </tr>
 </tbody>
 </table>
-<p>İki noktaya bu koşulun konmasının nedeni, iki noktanın her zaman tümce sınırı olmamasıdır.
-Türkçe köşe yazılarında (4.321 yazı) iki noktaların %93,9'undan sonraki türce büyük harf,
-tırnak, çizgi ya da açılış ayracıyla başlar; İngilizce köşe yazılarında (1.485 yazı) bu oran
-%62,4'tür. Koşul, ardından küçük harfle başlayan bir liste ya da açıklama gelen iki noktayı
-tümce sonu saymamak için konmuştur. Kural iki dilde aynıdır.</p>
 <p>Tümce uzunluğu tümcedeki sözcük sayısıdır. Yalnız sayıdan oluşan tümce de tümcedir:
 <code>Bu bir tümce. 1999! Bitti.</code> 3 tümcedir. Bütün öznitelikler ve <code>text_units</code> tümceyi aynı
 biçimde sayar.</p>
@@ -2632,8 +2627,7 @@ bitirir. Bunların dışında <code>Toplam 3. Sonra geldi.</code> tek tümcedir:
 <code>3. Sonra</code> ile <code>2. Dünya Savaşı</code> aynı biçimdedir ve kural ikisini ayırt edemez.</p>
 <p>Tümce sonundan ya da <code>:</code> işaretinden sonra gelen liste numarası tümce bitirmez: İngilizcede
 <code>Why? 2. So.</code> iki tümcedir (Türkçe <code>2.</code>'yi zaten tek birim tutar). Harf ve Roma rakamı liste
-işareti sayılmaz: köşe yazılarında hiç liste olarak geçmediler, tek harfli sözcük de tümce
-sonunu yitirirdi (<code>Cevap tek: o. Başka yok.</code> iki tümcedir).</p>
+işareti sayılmaz (<code>Cevap tek: o. Başka yok.</code> iki tümcedir).</p>
 <p>İki tür öznitelik bu kuralı kullanmaz:</p>
 <ul>
 <li>bazı <strong>okunabilirlik formülleri</strong> kendi kaynaklarının sayım kuralını izler
@@ -2690,16 +2684,14 @@ kullanır. Seslemler (İng. <em>syllables</em>) bütün formüllerde okunuşa g�
 <p>spaCy metni kendi kurallarıyla böldüğü için bir sözcük birden çok türceye denk gelebilir:
 <code>Ankara-İstanbul</code> sözcüğü <code>Ankara</code>, <code>-</code> ve <code>İstanbul</code> türcelerine ayrılır. Bu durumda sözcük
 bir kez sayılır; sözcük türü etiketi (İng. <em>POS tag</em>), biçimbilimsel etiketleri ve
-sözlükbirimi (İng. <em>lemma</em>) içindeki noktalama olmayan ilk türceden alınır. Çift tırnak
-(<code>"</code> <code>“</code> <code>”</code> <code>«</code> <code>»</code>) modelin verdiği etiketten bağımsız olarak burada hep noktalama sayılır.
+sözlükbirimi (İng. <em>lemma</em>) içindeki noktalama olmayan ilk türceden alınır.
 Türkçe sözlükbirim gövdedir: Akana'nın sözlük maddesine yapım ekleri eklenir, çekim ekleri
 atılır (<code>gazetecilerin</code> → <code>gazeteci</code>, <code>önemli</code> → <code>önemli</code>); fiil -mak/-mek'siz yazılır (<code>gel</code>).
 İngilizce sözlükbirim spaCy'ninkidir.</p>
 <p>Türkçede özel adları Akana'nın ad tanıyıcısı (İng. <em>named entity recognizer</em>) bulur. Ad
 tanıyıcının kişi, yer ya da kurum adı dediği her sözcük, spaCy hangi etiketi vermiş olursa
 olsun özel ad (<code>PROPN</code>) sayılır; <code>Mustafa Kemal</code> gibi birden çok sözcüklü bir adın her sözcüğü
-de öyle sayılır. Bunun nedeni, spaCy Türkçe modelinin <code>Derya</code>, <code>Almanya'da</code> gibi sözcükleri çoğu zaman
-<code>PROPN</code> etiketlememesidir. Bağımlılık çözümlemesine dayanan <code>syntactic</code> grubu spaCy'nin türcelerini okuduğu
+de öyle sayılır. Bağımlılık çözümlemesine dayanan <code>syntactic</code> grubu spaCy'nin türcelerini okuduğu
 için bundan etkilenmez.</p>
 <h3 id="cesitlilik-olculerinin-saym-birimi">Çeşitlilik ölçülerinin sayım birimi<a class="headerlink" href="#cesitlilik-olculerinin-saym-birimi" title="Permanent link">&para;</a></h3>
 <p>Sözcüksel çeşitlilik (İng. <em>lexical diversity</em>) ölçülerinde tür (İng. <em>type</em>), sözcüğün
@@ -2717,10 +2709,7 @@ ya da <code>ADV</code> olan sözcüktür: ad, özel ad, eylem, sıfat ve belirte
 (<code>AUX</code>) eylem sayılmaz. Bu tanımı sözcüksel yoğunluk (<code>lexical_density</code>), sözcük türü
 çeşitliliği, tematik yoğunlaşma ve sıklık ölçüleri kullanır.</p>
 <p>Tanım Lu'nun (2012) tanımıdır, bir farkla: Lu (2012, s.192) belirteçlerden yalnız sıfattan
-türeyenleri sayar; araç bütün belirteçleri sayar, çünkü sözcük türü etiketleyicisi
-(İng. <em>tagger</em>) belirteçlerin türünü ayırmaz ve bu ayrım bir sözcük listesi ya da
-biçimbirime dayalı bir kural gerektirir. QUITA ise hangi sözcüklerin içeriksel sayılacağını
-araştırmacıya bırakır (Kubát vd. 2014, s.50–51).</p>
+türeyenleri sayar, araç bütün belirteçleri sayar.</p>
 <p>Bir özniteliğin hangi kuralı kullandığını
 <code>describe_feature(anahtar)["definitions"]</code> söyler.</p>
 <h2 id="cozumleme-hatt">Çözümleme hattı<a class="headerlink" href="#cozumleme-hatt" title="Permanent link">&para;</a></h2>

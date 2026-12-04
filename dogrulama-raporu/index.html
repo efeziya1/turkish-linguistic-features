@@ -2297,15 +2297,15 @@ değerle tuttuğunun görülebilmesidir.</p>
 <tbody>
 <tr>
 <td>✅ <strong>örtüşen</strong></td>
-<td>Kaynağın yayımladığı sayıyla tolerans içinde aynı. Küçük bir farkın nedeni biliniyorsa karşılaştırmanın altında not olarak yazılır.</td>
+<td>Kaynağın yayımladığı sayıyla tolerans içinde aynıdır. Küçük bir farkın nedeni biliniyorsa karşılaştırmanın altında not olarak yazılır.</td>
 </tr>
 <tr>
 <td>🟡 <strong>belgelenmiş sapma</strong></td>
-<td>Fark <strong>toleransın dışında</strong> ve <strong>nedeni yazılı</strong>. Kaynağın ara değerleri yuvarlaması, ya da kaynağın sayılarının elle üretilmiş olması gibi. Sapmanın sonuca etkisi karşılaştırmada anlatılır.</td>
+<td>Fark <strong>toleransın dışındadır</strong> ve <strong>nedeni yazılıdır</strong>. Kaynağın ara değerleri yuvarlaması, ya da kaynağın sayılarının elle üretilmiş olması gibi. Sapmanın sonuca etkisi karşılaştırmada anlatılır.</td>
 </tr>
 <tr>
 <td>🔍 <strong>açık</strong></td>
-<td>Kaynak formülü veriyor ama uygulanmış bir örnek vermiyor. Doğrulanabilir, henüz doğrulanmadı; formül ve sınır durumları kendi test dosyalarında sınanıyor.</td>
+<td>Kaynak formülü verir ama uygulanmış bir örnek vermez. Doğrulanabilir, henüz doğrulanmadı; formül ve sınır durumları kendi test dosyalarında sınanır.</td>
 </tr>
 <tr>
 <td>❌ <strong>uyuşmazlık</strong></td>
@@ -2324,15 +2324,15 @@ değerle tuttuğunun görülebilmesidir.</p>
 <tbody>
 <tr>
 <td>⚪ <strong>yalın tanım</strong></td>
-<td>Alanyazın ölçüsü değil; kaynağı olmayan tanım (<code>punct_dash_ratio</code>, <code>uppercase_ratio</code>).</td>
+<td>Alanyazın ölçüsü değildir, kaynağı olmayan bir tanımdır (<code>punct_dash_ratio</code>, <code>uppercase_ratio</code>).</td>
 </tr>
 <tr>
 <td>⚫ <strong>etiket oranı</strong></td>
-<td>Bir ölçü değil, dış bir şemanın kategorisini sayıyor (<code>pos_noun_ratio</code> → UD; <code>akana_case_loc_ratio</code> → Akana). Şema kategori tanımlar, ölçüm yayımlamaz.</td>
+<td>Ölçü değildir, dış bir şemanın kategorisini sayar (<code>pos_noun_ratio</code> → UD; <code>akana_case_loc_ratio</code> → Akana). Şema kategori tanımlar, ölçüm yayımlamaz.</td>
 </tr>
 <tr>
 <td>🔧 <strong>araca özgü</strong></td>
-<td>Formül bir kaynaktan, <strong>nereye uygulanacağı araçtan</strong>. <code>sent_len_entropy</code> Shannon'ın entropisidir ama tümce uzunluklarına uygulanması aracın kararıdır. Kimse bu ölçüyü yayımlamadı, dolayısıyla karşılaştırılacak sayı da yok.</td>
+<td>Formül bir kaynaktandır, <strong>nereye uygulanacağını araç belirler</strong>. <code>sent_len_entropy</code> Shannon'ın entropisidir, ama tümce uzunluklarına uygulanması aracın kararıdır.</td>
 </tr>
 <tr>
 <td>📐 <strong>kalibre edilmiş</strong></td>
@@ -3657,7 +3657,7 @@ düzenlenmez ve her zaman testlerle aynıdır.</p>
 </tbody>
 </table>
 <h3 id="dogrulama-aday-olmayanlar">Doğrulama adayı olmayanlar<a class="headerlink" href="#dogrulama-aday-olmayanlar" title="Permanent link">&para;</a></h3>
-<p>87 anahtar. ⚪ olanlar yalın tanım (<code>punct_dash_ratio</code>, <code>uppercase_ratio</code>): alanyazın ölçüsü değil. ⚫ olanlar bir ölçü değil, dış bir etiket şemasının kategorisini sayıyor; şema kategori tanımlar, ölçüm yayımlamaz. 🔧 araca özgü olanların formülü bir kaynaktan gelir ama uygulaması araca aittir; 📐 kalibre edilmiş olanların eşiği aracın kalibrasyonundan gelir. Hiçbirinde aranacak bir sayı yok.</p>
+<p>87 anahtar. ⚪ olanlar yalın tanımdır (<code>punct_dash_ratio</code>, <code>uppercase_ratio</code>): alanyazın ölçüsü değildir. ⚫ olanlar ölçü değildir, dış bir etiket şemasının kategorisini sayar; şema kategori tanımlar, ölçüm yayımlamaz. 🔧 araca özgü olanların formülü bir kaynaktan gelir ama uygulaması araca aittir; 📐 kalibre edilmiş olanların eşiği aracın kalibrasyonundan gelir. Hiçbirinde aranacak bir sayı yok.</p>
 <table>
 <thead>
 <tr>
@@ -5230,7 +5230,7 @@ düzenlenmez ve her zaman testlerle aynıdır.</p>
 </tbody>
 </table>
 <h3 id="dogrulama-aday-olmayanlar_1">Doğrulama adayı olmayanlar<a class="headerlink" href="#dogrulama-aday-olmayanlar_1" title="Permanent link">&para;</a></h3>
-<p>66 anahtar. ⚪ olanlar yalın tanım (<code>punct_dash_ratio</code>, <code>uppercase_ratio</code>): alanyazın ölçüsü değil. ⚫ olanlar bir ölçü değil, dış bir etiket şemasının kategorisini sayıyor; şema kategori tanımlar, ölçüm yayımlamaz. 🔧 araca özgü olanların formülü bir kaynaktan gelir ama uygulaması araca aittir; 📐 kalibre edilmiş olanların eşiği aracın kalibrasyonundan gelir. Hiçbirinde aranacak bir sayı yok.</p>
+<p>66 anahtar. ⚪ olanlar yalın tanımdır (<code>punct_dash_ratio</code>, <code>uppercase_ratio</code>): alanyazın ölçüsü değildir. ⚫ olanlar ölçü değildir, dış bir etiket şemasının kategorisini sayar; şema kategori tanımlar, ölçüm yayımlamaz. 🔧 araca özgü olanların formülü bir kaynaktan gelir ama uygulaması araca aittir; 📐 kalibre edilmiş olanların eşiği aracın kalibrasyonundan gelir. Hiçbirinde aranacak bir sayı yok.</p>
 <table>
 <thead>
 <tr>

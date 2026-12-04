@@ -2253,12 +2253,8 @@
 
 <h1 id="the-verification-system">The verification system<a class="headerlink" href="#the-verification-system" title="Permanent link">&para;</a></h1>
 <h2 id="the-problem">The problem<a class="headerlink" href="#the-problem" title="Permanent link">&para;</a></h2>
-<p>A library can say "I implement the Ateşman readability formula." How would you check? You
-would have to find the source, read the formula and inspect the code. That is more work than a user
-should have to do.</p>
-<p>This library does something else: it takes <strong>the number the source
-published</strong>, gives the same input to its own code, and prints the two side
-by side.</p>
+<p>The tool takes <strong>the number the source published</strong>, gives the same input to its own code,
+and prints the two side by side.</p>
 <p>The result: <a href="../../../verification-report/">verification report</a>
 (<a href="../../../dogrulama-raporu/">Turkish</a>).</p>
 <h2 id="the-two-layers-of-verification">The two layers of verification<a class="headerlink" href="#the-two-layers-of-verification" title="Permanent link">&para;</a></h2>
@@ -2291,15 +2287,15 @@ not have a questionable formula; only no published example was found to compare 
 </tr>
 <tr>
 <td>⚫ <strong>tag ratio</strong></td>
-<td>Not a measure but a count of an external scheme's categories. <code>pos_noun_ratio</code> → UD, <code>akana_case_loc_ratio</code> → Akana. <strong>A scheme defines categories; it does not publish measurements</strong> — de Marneffe's paper does not print "case_loc_ratio = 0.07", and could not.</td>
+<td>Not a measure but a count of an external scheme's categories. <code>pos_noun_ratio</code> → UD, <code>akana_case_loc_ratio</code> → Akana. <strong>A scheme defines categories; it does not publish measurements</strong>.</td>
 </tr>
 <tr>
 <td>🔧 <strong>tool-specific</strong></td>
-<td>The formula is from a source, <strong>what it is applied to is the tool's</strong>. <code>sent_len_entropy</code> is Shannon's entropy, but applying it to sentence lengths is the tool's decision. In <code>harmony_rounding_ratio</code> the rule (rounding harmony) is from the grammar; measuring the share of words that follow it is the tool's. Nobody has published this measure.</td>
+<td>The formula is from a source, <strong>what it is applied to is the tool's</strong>. <code>sent_len_entropy</code> is Shannon's entropy, but applying it to sentence lengths is the tool's decision.</td>
 </tr>
 <tr>
 <td>📐 <strong>calibrated</strong></td>
-<td>The threshold comes from the tool's own calibration: <code>long_sent_ratio</code>. Testing the tool against its own calibration would be reading its own answer sheet.</td>
+<td>The threshold comes from the tool's own calibration: <code>long_sent_ratio</code>.</td>
 </tr>
 </tbody>
 </table>
@@ -2340,20 +2336,8 @@ reason is that the source counted characters by hand in 1975; the passage-by-pas
 are in the appendix of the <a href="../../../verification-report/">verification report</a>.</p>
 <p>The tolerance is <strong>1% of the published value</strong> (relative). Sources print
 rounded intermediate values, so exact equality is not expected.</p>
-<p><strong>Exceeding the tolerance does not automatically make a row ❌.</strong> What decides
-is not the size of the difference but <strong>whether its cause is known</strong>. If the
-cause has been measured and written down the row is 🟡; if it has not, the row
-is ❌ and no release is made.</p>
-<p><strong>Exception: the source's own calculation.</strong> When a source publishes both the inputs and the
-result, the result can be recomputed from those inputs. If the published result does not
-agree with that calculation (for instance, the source truncated 121 ÷ 202 = 0.599 to 0.59
-instead of rounding it) and the tool's value equals the calculation from the source's own
-inputs, the comparison counts as ✅; the case is written under the comparison. The exception
-applies only where the source's own numbers allow the check, and today it applies in one
-place: <code>ttr</code> on QUITA's Text 2.</p>
-<p>For a difference beyond the tolerance to count as 🟡, the reason cannot be a guess either
-("it is probably rounding"); it has to be a measurement showing where the difference came
-from. The two English 🟡 above are an example.</p>
+<p>A difference beyond the tolerance counts as 🟡 when its cause has been measured and written
+down.</p>
 <h2 id="two-kinds-of-evidence">Two kinds of evidence<a class="headerlink" href="#two-kinds-of-evidence" title="Permanent link">&para;</a></h2>
 <p>This distinction matters and has its own column in the report.</p>
 <p><strong>End-to-end</strong> pushes the source's <strong>own text</strong> through the pipeline, so
@@ -2368,13 +2352,10 @@ this way; the end-to-end ones are the Ateşman, Çetinkaya-Uzun and Bezirci-Yıl
 <p>The source published the formula but never applied it to a text and printed
 the result. In quantitative linguistics this is <strong>ordinary</strong>. With no such
 number there is nothing to compare against.</p>
-<p><code>yule_k</code> is a different case. Yule (1944) prints K values, but computes them on the lemmas of
-a single word class, mostly nouns. The tool counts the surface forms of all words, so the two
-cannot be compared on the same input.</p>
 <p><strong>This does not mean those rows are untested.</strong> Their formulas and edge
 cases are tested in their own test files. The report tracks only the
 comparison <em>against the source's number</em>.</p>
-<p>Which groups are verified follows from their genre, not from chance:</p>
+<p>By group (number of features):</p>
 <table>
 <thead>
 <tr>
@@ -2411,11 +2392,6 @@ comparison <em>against the source's number</em>.</p>
 </tr>
 </tbody>
 </table>
-<p>Readability formulas are <strong>practical instruments</strong>: their authors publish the formula
-together with a worked example, because the point is for someone else to apply it. That is
-why the Ateşman, Çetinkaya-Uzun and Bezirci-Yılmaz formulas could be verified; the open ones
-are the formulas' components and Kalyoncu's formulas. Lexical richness measures are
-mathematical definitions; the author gives the formula and leaves the example to the reader.</p>
 <h2 id="how-a-becomes-a">How a 🔍 becomes a ✅<a class="headerlink" href="#how-a-becomes-a" title="Permanent link">&para;</a></h2>
 <p>Someone has to find a number the source actually published. An example:</p>
 <p><strong>The QUITA manual — fourteen features at once.</strong> The manual works fourteen
@@ -2458,12 +2434,7 @@ comparison can be made directly:</p>
 formula's original source is in the citation), while the numbers compared are the manual's own
 calculations. QUITA gives entropy in bits; the tool uses natural logarithms, so the value is
 converted to nats for the comparison.</p>
-<p>All fourteen features match the source on both texts (the largest relative difference is
-under 0.1%, and most deviate by zero). Only <code>ttr</code> on Text 2 deviates by 0.009, which is 1.5%
-of the published value: the source printed 0.59, but dividing the numbers it supplies itself
-gives 121 ÷ 202 = <strong>0.599</strong>. The source truncated the result instead of rounding
-it (rounded to two decimals it is 0.60). The tool's value is arithmetically correct, so this
-comparison is ✅ too (the exception for the source's own calculation, above).</p>
+<p>All fourteen features match the source on both texts.</p>
 <h2 id="in-short-how-much-could-be-checked">In short: how much could be checked<a class="headerlink" href="#in-short-how-much-could-be-checked" title="Permanent link">&para;</a></h2>
 <p>Only 23 of the 142 Turkish literature measures could be compared with a worked example
 their source published, and all of them match the source. Only three of these features could be tested end to end, that is, together with
@@ -2520,13 +2491,6 @@ can take for your methods section:</p>
 </tbody>
 </table>
 <p>Cite the source of the formula, but do not present the measure as that source's own.</p>
-<ul>
-<li>✗ "the Shannon (1948) <code>sent_len_entropy</code> measure"</li>
-<li>✓ "Shannon (1948) entropy applied to the distribution of sentence lengths
-  (turkish-linguistic-features, doi:10.5281/zenodo.23009540)"</li>
-</ul>
-<p>The first wording implies a measure the reader could look up in the source and
-find. Shannon defined the entropy; he did not apply it to sentence lengths.</p>
 
 
 

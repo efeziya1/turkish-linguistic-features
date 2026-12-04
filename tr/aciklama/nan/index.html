@@ -2243,10 +2243,7 @@ ttr    = 1.0   (her uzunlukta hesaplanır)
 <p>Buradaki <strong>sözcük</strong> aracın varsayılan sözcüğüdür
 (<a href="../kavramlar/#sozcuk-ve-tumce">Kavramlar</a>). <code>segment_text</code>'in <code>segment_size</code> değeri de
 aynı sözcüğü sayar: 100 sözcüklük parça 100 sözcük isteyen bir ölçüye yeter.</p>
-<p>Metin sınırın altındaysa <code>nan</code> döner. Sınırların bir kısmı kaynaktan gelir
-(<code>mtld</code> için "texts as short as 100 tokens can be used"), bir kısmı
-matematikten: <code>mattr</code> tek pencerede düz TTR'ye döner, yani "hareketli
-ortalama" olmaktan çıkar — o yüzden eşik <code>2 × pencere</code>dir.</p>
+<p>Metin sınırın altındaysa <code>nan</code> döner.</p>
 <h3 id="2-gereken-yap-yok">2. Gereken yapı yok<a class="headerlink" href="#2-gereken-yap-yok" title="Permanent link">&para;</a></h3>
 <p><code>akana_derivational_suffix_ratio</code> metinde hiç türetme eki bulamazsa paydası sıfır
 olur. <code>parse_depth_mean</code> tümce ayrıştırılamazsa değer üretemez.

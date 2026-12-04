@@ -2476,11 +2476,10 @@ matches every word carrying that lemma:</p>
   tag, not the English lemma <em>part</em>. To search for such a word, use its lowercase written form
   (<code>part</code>).</li>
 <li>A match never crosses a sentence boundary: <code>down. A</code> is not adjacent.</li>
-</ul>
-<p>Other notes:
-- The value is a plain count. To compare texts of different lengths, divide by
+<li>The value is a plain count. To compare texts of different lengths, divide by
   <code>word_count</code> (<code>oz["ngram_ADJ_NOUN_count"] / oz["word_count"]</code>) or bring the texts to the
-  same size first (<code>segment_size</code>).</p>
+  same size first (<code>segment_size</code>).</li>
+</ul>
 <p>The count answers "how often". To see <strong>what</strong> the phrase matched:</p>
 <div class="highlight"><pre><span></span><code><span class="n">tlf</span><span class="o">.</span><span class="n">ngram_matches</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="p">[</span><span class="s2">"ADJ"</span><span class="p">,</span> <span class="s2">"NOUN"</span><span class="p">],</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"en"</span><span class="p">)</span>
 </code></pre></div>
@@ -2505,9 +2504,6 @@ only the N most frequent:</p>
 <li>Equal counts keep the order of first occurrence; at the <code>top</code> cut-off the one that occurs
   first is kept.</li>
 <li><code>top</code> also works with a phrase: <code>tlf.ngram_matches(text, ["ADJ", "NOUN"], top=5)</code>.</li>
-<li>A match found by a phrase never has a higher count than in this list. With a word item the
-  two are equal; with a tag or lemma item the count can be lower, because the same written
-  form can carry another tag or lemma elsewhere.</li>
 </ul>
 <h3 id="part-of-speech-tags">Part-of-speech tags<a class="headerlink" href="#part-of-speech-tags" title="Permanent link">&para;</a></h3>
 <p>The tags come from the Universal Dependencies scheme and are the same in both languages:</p>

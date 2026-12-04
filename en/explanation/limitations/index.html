@@ -2452,16 +2452,11 @@ itself</strong>.</p>
 <p>POS tags, morphological tags and the dependency features come from the spaCy model in both
 languages; Turkish lemmas and proper nouns come from Akana (below). If the model changes,
 these numbers change.</p>
-<p>As reported by Altinok (2023, p.13747), the Turkish spaCy model (<code>tr_core_news_md</code>) gets the
-part of speech right for 90% of words. In dependency parsing the share is 63%; here both the
-word a word attaches to and the type of the relation must be right. The model was trained on
-formal written texts, so accuracy may differ on other kinds of text. Interpret the dependency
-measures (<code>syntactic</code>) with particular care.</p>
+<p>The Turkish spaCy model was trained on formal written texts; on other kinds of text its
+tags may be less accurate.</p>
 <p>Words and sentences are counted with the tool's own rules
 (<a href="../concepts/#word-and-sentence">Concepts</a>).
 <code>describe_feature(key)["definitions"]["word"]</code> names the word each feature uses.</p>
-<p>Tested versions: spaCy 3.8.16, <code>en_core_web_sm</code> 3.8.0,
-<code>tr_core_news_md</code> 1.0 (model version 3.4.2), Akana 0.12.0.</p>
 <h3 id="split-words">Split words<a class="headerlink" href="#split-words" title="Permanent link">&para;</a></h3>
 <p>When spaCy splits a word into several tokens, the tool takes the word's part of speech and
 morphological tags from the first token. For example, <code>sosyo-ekonomik</code> is an adjective but
@@ -2497,12 +2492,8 @@ this tool made. Their citations say so plainly:</p>
 <li><code>polysyllabic_word_ratio</code>: the ratio form of SMOG's input. Not a measure
   McLaughlin defines.</li>
 <li><code>harmony_rounding_ratio</code>: the rounding harmony rule is from Göksel &amp; Kerslake (2005, §3.1);
-  measuring the share of words that follow it is the tool's decision. Vowel harmony measures
-  in the literature count rounding by whether all vowels of a word agree in rounding, not by
-  this rule, so they cannot be compared with it.</li>
+  measuring the share of words that follow it is the tool's decision.</li>
 </ul>
-<p>There is nothing wrong with using them; cite the source of the formula, but do not present
-the measure as that source's own.</p>
 <h3 id="paragraph-features-depend-on-how-the-input-is-formatted">Paragraph features depend on how the input is formatted<a class="headerlink" href="#paragraph-features-depend-on-how-the-input-is-formatted" title="Permanent link">&para;</a></h3>
 <p>The three <code>paragraph</code> features find paragraph boundaries from blank lines; a
 single line break does not count. If the text has no blank lines, the whole

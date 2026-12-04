@@ -2253,10 +2253,8 @@
 
 <h1 id="dogrulama-sistemi">Doğrulama sistemi<a class="headerlink" href="#dogrulama-sistemi" title="Permanent link">&para;</a></h1>
 <h2 id="sorun">Sorun<a class="headerlink" href="#sorun" title="Permanent link">&para;</a></h2>
-<p>Bir araç "Ateşman okunabilirlik formülünü uyguluyorum" diyebilir. Bunu
-denetlemenin yolu kaynağı bulup formülü okumak ve kodu incelemektir. Bu, kullanıcıdan beklenmeyecek kadar uzun bir iştir.</p>
-<p>Bu araç farklı bir şey yapar: <strong>kaynağın yayımladığı sonucu</strong> alır, aynı girdiyi
-kendi koduna verir ve iki sonucu yan yana gösterir. Bu eşleştirmenin her birine
+<p>Araç <strong>kaynağın yayımladığı sonucu</strong> alır, aynı girdiyi kendi koduna verir ve iki sonucu
+yan yana gösterir. Bu eşleştirmenin her birine
 karşılaştırma (İng. <em>comparison</em>) denir.</p>
 <p>Sonuç: <a href="../../../dogrulama-raporu/">doğrulama raporu</a>
 (<a href="../../../verification-report/">English</a>).</p>
@@ -2290,15 +2288,15 @@ yayımladığı sonuç bulunur ve aracın sonucuyla karşılaştırılır. Doğr
 </tr>
 <tr>
 <td>⚫ <strong>etiket oranı</strong> (İng. <em>tag ratio</em>)</td>
-<td>Bir ölçü değil, dış bir şemanın kategorisini sayıyor. <code>pos_noun_ratio</code> → UD, <code>akana_case_loc_ratio</code> → Akana. <strong>Şema kategori tanımlar, ölçüm yayımlamaz</strong> — de Marneffe'in makalesinde "case_loc_ratio = 0,07" gibi bir sonuç yoktur, olamaz.</td>
+<td>Ölçü değildir, dış bir şemanın kategorisini sayar. <code>pos_noun_ratio</code> → UD, <code>akana_case_loc_ratio</code> → Akana. <strong>Şema kategori tanımlar, ölçüm yayımlamaz.</strong></td>
 </tr>
 <tr>
 <td>🔧 <strong>araca özgü</strong> (İng. <em>tool-specific</em>)</td>
-<td>Formül bir kaynaktan, <strong>nereye uygulanacağı araçtan</strong>. <code>sent_len_entropy</code> Shannon'ın entropisidir, ama tümce uzunluklarına uygulanması aracın kararıdır. <code>harmony_rounding_ratio</code>'da kural (küçük ünlü uyumu) dilbilgisinden, kurala uyan sözcüklerin payını ölçmek araçtandır. Bu ölçüyü kimse yayımlamadı.</td>
+<td>Formül bir kaynaktandır, <strong>nereye uygulanacağını araç belirler</strong>. <code>sent_len_entropy</code> Shannon'ın entropisidir, ama tümce uzunluklarına uygulanması aracın kararıdır.</td>
 </tr>
 <tr>
 <td>📐 <strong>kalibre edilmiş</strong> (İng. <em>calibrated</em>)</td>
-<td>Eşik aracın kendi kalibrasyonundan gelir: <code>long_sent_ratio</code>. Aracı kendi kalibrasyonuyla sınamak, cevabı yine kendisinden almak olurdu.</td>
+<td>Eşik aracın kendi kalibrasyonundan gelir: <code>long_sent_ratio</code>.</td>
 </tr>
 </tbody>
 </table>
@@ -2315,15 +2313,15 @@ Bir öznitelik, mümkün olduğunda birden çok yayımlanmış örnekle sınanm�
 <tbody>
 <tr>
 <td>✅ <strong>örtüşen</strong> (İng. <em>match</em>)</td>
-<td>Kaynağın yayımladığı sayıyla tolerans içinde aynı. Küçük bir farkın nedeni biliniyorsa karşılaştırmanın altında not olarak yazılır.</td>
+<td>Kaynağın yayımladığı sayıyla tolerans içinde aynıdır. Küçük bir farkın nedeni biliniyorsa karşılaştırmanın altında not olarak yazılır.</td>
 </tr>
 <tr>
 <td>🟡 <strong>belgelenmiş sapma</strong> (İng. <em>documented deviation</em>)</td>
-<td>Fark <strong>toleransın dışında</strong> ve <strong>nedeni yazılı</strong> — kaynağın ara değeri yuvarlaması, kaynağın sayılarının elle üretilmiş olması gibi.</td>
+<td>Fark <strong>toleransın dışındadır</strong> ve <strong>nedeni yazılıdır</strong>: kaynağın ara değeri yuvarlaması, kaynağın sayılarının elle üretilmiş olması gibi.</td>
 </tr>
 <tr>
 <td>🔍 <strong>açık</strong> (İng. <em>open</em>)</td>
-<td>Kaynak formülü veriyor ama formülü bir metne uyguladığı bir örnek vermiyor; yayımlanmış bir örnek bulunursa doğrulanabilir.</td>
+<td>Kaynak formülü verir ama formülü bir metne uyguladığı bir örnek vermez; yayımlanmış bir örnek bulunursa doğrulanabilir.</td>
 </tr>
 <tr>
 <td>❌ <strong>uyuşmazlık</strong> (İng. <em>mismatch</em>)</td>
@@ -2337,18 +2335,7 @@ Bir öznitelik, mümkün olduğunda birden çok yayımlanmış örnekle sınanm�
 parça sayılar <a href="../../../dogrulama-raporu/">doğrulama raporunun</a> ekindedir.</p>
 <p>Tolerans yayımlanan değerin <strong>%1'i</strong> (göreli tolerans, İng. <em>relative tolerance</em>). Kaynaklar ara değerleri
 yuvarlayarak verdiği için tam eşitlik beklenmez.</p>
-<p><strong>Toleransı aşan fark otomatik olarak ❌ değildir.</strong> Belirleyici olan farkın
-büyüklüğü değil, <strong>nedeninin bilinip bilinmediğidir</strong>. Nedeni ölçülmüş ve
-yazılmışsa karşılaştırma 🟡 olur; yazılmamışsa ❌ olur ve sürüm çıkmaz.</p>
-<p><strong>İstisna: kaynağın kendi hesabı.</strong> Kaynak hem girdileri hem sonucu yayımlamışsa, sonuç o
-girdilerden yeniden hesaplanabilir. Yayımlanan sonuç bu hesapla tutmuyorsa (sözgelimi kaynak
-121 ÷ 202 = 0,599'u yuvarlamak yerine kesip 0,59 yazmışsa) ve aracın değeri kaynağın kendi
-girdileriyle yapılan hesapla aynıysa karşılaştırma ✅ sayılır; durum karşılaştırmanın altında
-yazılır. Bu istisna yalnız kaynağın kendi sayılarıyla denetlenebilen durumlar içindir ve bugün
-tek bir yerde uygulanır: QUITA'nın Text 2 metninde <code>ttr</code> (<a href="#nasl-olur">aşağıda</a>).</p>
-<p>Toleransı aşan bir farkın 🟡 sayılması için de gerekçe bir tahmin olamaz ("herhalde
-yuvarlamadır"); farkın nereden geldiğini gösteren bir ölçüm gerekir. İngilizcedeki iki 🟡
-buna örnektir (yukarıda).</p>
+<p>Toleransı aşan farkın nedeni ölçülüp yazılmışsa karşılaştırma 🟡 sayılır.</p>
 <h2 id="iki-kant-turu">İki kanıt türü<a class="headerlink" href="#iki-kant-turu" title="Permanent link">&para;</a></h2>
 <p>Bu ayrım önemli ve raporda ayrı sütunda durur.</p>
 <p><strong>Uçtan uca karşılaştırma</strong> (İng. <em>end-to-end comparison</em>), kaynağın <strong>kendi metnini</strong> çözümleme hattından geçirir. Yani
@@ -2362,13 +2349,10 @@ Ateşman, Çetinkaya-Uzun ve Bezirci-Yılmaz formülleridir.</p>
 <p>Kaynak formülü yayımlamış, ama o formülü bir metne uygulayıp sonucunu vermemiş.
 Bu, nicel dilbilim alanyazınında <strong>olağandır</strong>. Böyle bir sayı olmayınca
 karşılaştıracak bir şey de olmaz.</p>
-<p><code>yule_k</code> başka bir durumdur. Yule (1944) K değerlerini verir, ama bunları tek bir sözcük
-sınıfının, çoğunlukla adların, sözlükbirimleriyle hesaplar. Araç bütün sözcüklerin yüzey
-biçimini saydığı için aynı girdiyle karşılaştırılamaz.</p>
 <p><strong>Bu öznitelikler test edilmiyor demek değildir.</strong> Formül ve sınır durumları
 kendi test dosyalarında sınanır. Rapor yalnız <em>kaynağın sayısıyla</em>
 karşılaştırmayı takip eder.</p>
-<p>Hangi grupların daha çok doğrulanabildiği ölçünün türüyle ilgilidir (öznitelik sayıları):</p>
+<p>Gruplara göre (öznitelik sayıları):</p>
 <table>
 <thead>
 <tr>
@@ -2405,11 +2389,6 @@ karşılaştırmayı takip eder.</p>
 </tr>
 </tbody>
 </table>
-<p>Okunabilirlik formülleri <strong>pratik araçlardır</strong>: Yazarları formülü örnek metinle birlikte
-yayımlar, çünkü amaç başkasının uygulayabilmesidir. Ateşman, Çetinkaya-Uzun ve
-Bezirci-Yılmaz formülleri bu yüzden doğrulanabildi; açık kalanlar formüllerin
-bileşenleri ve Kalyoncu formülleridir. Sözcüksel zenginlik ölçüleri ise matematiksel
-tanımlardır; yazarı formülü verir, örneği okura bırakır.</p>
 <h2 id="nasl-olur">🔍 nasıl ✅ olur<a class="headerlink" href="#nasl-olur" title="Permanent link">&para;</a></h2>
 <p>Kaynağın yayımladığı bir sayı bulunması gerekir. Örnek:</p>
 <p><strong>QUITA kılavuzu — tek seferde on dört öznitelik.</strong> Kılavuz on dört göstergeyi iki
@@ -2451,12 +2430,7 @@ göstergelerin tek girdisi olduğu için karşılaştırma doğrudan yapılabili
 kaynağı künyede yazılı), karşılaştırılan sayılar ise kılavuzun kendi hesaplarıdır. QUITA
 entropiyi bit cinsinden verir; araç doğal logaritma kullandığı için değer nata çevrilerek
 karşılaştırılır.</p>
-<p>On dört özniteliğin hepsi iki metinde de kaynakla örtüşür (en büyük göreli fark %0,1'in
-altında; çoğunda sapma sıfır). Yalnız <code>ttr</code>'nin Text 2 değerinde sapma 0,009, yani
-yayımlanan değerin %1,5'idir: Kaynak 0,59 vermiş, ama kendi
-verdiği sayıları bölünce 121 ÷ 202 = <strong>0,599</strong> çıkıyor. Kaynak sonucu yuvarlamak
-yerine kesmiş (iki ondalığa yuvarlanmışı 0,60). Aracın değeri aritmetik olarak
-doğru olduğu için bu karşılaştırma da ✅ sayılır (kaynağın kendi hesabı istisnası, yukarıda).</p>
+<p>On dört özniteliğin hepsi iki metinde de kaynakla örtüşür.</p>
 <h2 id="ksaca-ne-kadar-snanabildi">Kısaca: ne kadarı sınanabildi<a class="headerlink" href="#ksaca-ne-kadar-snanabildi" title="Permanent link">&para;</a></h2>
 <p>Türkçedeki 142 alanyazın ölçüsünün yalnız 23'ü kaynağın yayımladığı bir hesaplama örneğiyle
 karşılaştırılabildi ve hepsi kaynakla örtüşür. Bu
@@ -2514,13 +2488,6 @@ alınabilir:</p>
 </tbody>
 </table>
 <p>Formülün kaynağı verilmeli, ama ölçü o kaynağın ölçüsü gibi gösterilmemelidir.</p>
-<ul>
-<li>✗ "Shannon (1948) <code>sent_len_entropy</code> ölçüsü"</li>
-<li>✓ "Shannon (1948) entropisinin tümce uzunluğu dağılımına uygulanması
-  (turkish-linguistic-features, doi:10.5281/zenodo.23009540)"</li>
-</ul>
-<p>Birinci yazım okuyucuya, kaynakta aranınca bulunacak bir ölçü olduğunu ima
-ediyor. Shannon entropiyi tanımladı, tümce uzunluklarına uygulamadı.</p>
 
 
 

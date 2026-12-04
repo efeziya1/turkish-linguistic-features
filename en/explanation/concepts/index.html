@@ -2615,11 +2615,6 @@ word, not by looking at tags. Every feature except the <code>syntactic</code> gr
 </tr>
 </tbody>
 </table>
-<p>The colon has this condition because a colon is not always a sentence boundary. In Turkish
-newspaper columns (4,321 articles), the token after 93.9% of colons starts with a capital, a
-quote, a dash or an opening bracket; in English columns (1,485 articles) the share is 62.4%.
-The condition keeps a colon followed by a lowercase list or explanation from ending a
-sentence. The rule is the same in both languages.</p>
 <p>A sentence's length is the number of words in it. A sentence made only of a number is a
 sentence too: <code>This is one. 1999! Done.</code> has 3 sentences. Every feature and <code>text_units</code>
 count sentences the same way.</p>
@@ -2630,8 +2625,7 @@ capitalised word. Otherwise <code>Toplam 3. Sonra geldi.</code> is one sentence:
 <code>2. Dünya Savaşı</code> have the same form, and the rule cannot tell them apart.</p>
 <p>A list number after a sentence end or a <code>:</code> does not end a sentence: in English <code>Why? 2. So.</code>
 is two sentences (Turkish keeps <code>2.</code> as one unit anyway). Letters and Roman numerals are not
-list markers: in newspaper columns they never were, and a one-letter word would lose its
-sentence end (<code>Cevap tek: o. Başka yok.</code> is two sentences).</p>
+list markers (<code>Cevap tek: o. Başka yok.</code> is two sentences).</p>
 <p>Two kinds of feature do not use this rule:</p>
 <ul>
 <li>some <strong>readability formulas</strong> follow the counting their own source prescribes
@@ -2688,15 +2682,13 @@ yüz on sekiz", is 7 syllables; <code>%50</code> and <code>TBMM</code> are 4 eac
 <p>spaCy splits text by its own rules, so one word can span several tokens: <code>Ankara-İstanbul</code>
 becomes the tokens <code>Ankara</code>, <code>-</code> and <code>İstanbul</code>. The word is then counted once; its part of
 speech, morphological tags and lemma come from the first token inside it that is not
-punctuation. A double quote (<code>"</code> <code>“</code> <code>”</code> <code>«</code> <code>»</code>) is always punctuation here, whatever tag the
-model gave it. The Turkish lemma is the stem: Akana's dictionary entry plus derivational
+punctuation. The Turkish lemma is the stem: Akana's dictionary entry plus derivational
 suffixes, with inflection dropped (<code>gazetecilerin</code> → <code>gazeteci</code>, <code>önemli</code> → <code>önemli</code>); verbs
 are written without -mak/-mek (<code>gel</code>). English lemmas are spaCy's.</p>
 <p>In Turkish, proper nouns are found by Akana's named entity recogniser. Every word the
 recogniser calls part of a person, place or organisation name counts as a proper noun
 (<code>PROPN</code>), whatever tag spaCy gave it; so does every word of a multi-word name such as
-<code>Mustafa Kemal</code>. The reason is that the spaCy Turkish model often does not tag words like
-<code>Derya</code> or <code>Almanya'da</code> as <code>PROPN</code>. The
+<code>Mustafa Kemal</code>. The
 <code>syntactic</code> group reads spaCy's tokens for the dependency parse and is not affected.</p>
 <h3 id="counting-unit-of-the-diversity-measures">Counting unit of the diversity measures<a class="headerlink" href="#counting-unit-of-the-diversity-measures" title="Permanent link">&para;</a></h3>
 <p>In the lexical diversity measures, a type is the word's lowercased surface form, so a word
@@ -2713,10 +2705,7 @@ noun, verb, adjective or adverb. Auxiliaries (<code>AUX</code>) do not count as 
 is used by <code>lexical_density</code>, the part-of-speech variation measures, thematic concentration
 and the frequency measures.</p>
 <p>The definition is Lu's (2012), with one difference: Lu (2012, p.192) counts only the adverbs
-derived from adjectives; the tool counts all adverbs, because the part-of-speech tagger does
-not tell adverb types apart and that distinction would need a word list or a morpheme-based
-rule. QUITA leaves the choice of content words to the researcher (Kubát et al. 2014,
-pp.50–51).</p>
+derived from adjectives; the tool counts all adverbs.</p>
 <p><code>describe_feature(key)["definitions"]</code> names the rule each feature uses.</p>
 <h2 id="the-pipeline">The pipeline<a class="headerlink" href="#the-pipeline" title="Permanent link">&para;</a></h2>
 <p>When you call <code>analyze</code>, the text goes through four stages:</p>

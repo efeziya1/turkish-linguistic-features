@@ -2482,11 +2482,10 @@ yazılır; o sözlükbirimi taşıyan her sözcükle eşleşir:</p>
   etiketidir, İngilizce <em>part</em> sözlükbirimi değildir. Böyle bir sözcük küçük harfle, yazılı
   biçimiyle aranır (<code>part</code>).</li>
 <li>Eşleşme tümce sınırını aşmaz: <code>kaldı. Ne</code> yan yana sayılmaz.</li>
-</ul>
-<p>Diğer notlar:
-- Değer düz sayımdır. Uzunlukları farklı metinler karşılaştırılırken değer <code>word_count</code>'a
+<li>Değer düz sayımdır. Uzunlukları farklı metinler karşılaştırılırken değer <code>word_count</code>'a
   bölünmeli (<code>oz["ngram_ADJ_NOUN_count"] / oz["word_count"]</code>) ya da metinler aynı boya
-  getirilmelidir (<code>segment_size</code>).</p>
+  getirilmelidir (<code>segment_size</code>).</li>
+</ul>
 <p>Sayı "kaç kez" sorusunu cevaplar. Dizinin <strong>neyle</strong> eşleştiğini görmek için:</p>
 <div class="highlight"><pre><span></span><code><span class="n">tlf</span><span class="o">.</span><span class="n">ngram_matches</span><span class="p">(</span><span class="n">metin</span><span class="p">,</span> <span class="p">[</span><span class="s2">"ADJ"</span><span class="p">,</span> <span class="s2">"NOUN"</span><span class="p">],</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"tr"</span><span class="p">)</span>
 </code></pre></div>
@@ -2510,9 +2509,6 @@ N diziyi bırakır:</p>
 <li>Eşit sayıda olanlar metindeki ilk geçiş sırasıyla gelir; <code>top</code> kesiminde eşit olanlardan
   önce geçen alınır.</li>
 <li><code>top</code> diziyle de kullanılır: <code>tlf.ngram_matches(metin, ["ADJ", "NOUN"], top=5)</code>.</li>
-<li>Bir dizinin bulduğu bir eşleşmenin sayısı bu listedeki sayısını geçmez. Sözcük ögesinde
-  ikisi aynıdır; etiket ya da sözlükbirim ögesinde daha az çıkabilir, çünkü aynı yazılı biçim
-  başka bir yerde başka etiket ya da sözlükbirim alabilir.</li>
 </ul>
 <h3 id="sozcuk-turu-etiketleri">Sözcük türü etiketleri<a class="headerlink" href="#sozcuk-turu-etiketleri" title="Permanent link">&para;</a></h3>
 <p>Etiketler Evrensel Bağımlılıklar (İng. <em>Universal Dependencies</em>) şemasından gelir ve iki dilde

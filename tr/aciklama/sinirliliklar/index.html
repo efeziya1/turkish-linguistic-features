@@ -2449,16 +2449,11 @@ kaynakla karşılaştırıldı, ama <strong>birincil kaynağın kendisiyle</stro
 <p>Sözcük türü etiketleri, biçimbilimsel etiketler ve bağımlılık öznitelikleri iki dilde de
 spaCy modelinden gelir; Türkçe sözlükbirimler ve özel adlar Akana'dan (aşağıda). Model
 değişirse bu sayılar değişir.</p>
-<p>Altinok'un (2023, s.13747) bildirdiğine göre spaCy'nin Türkçe modeli (<code>tr_core_news_md</code>)
-sözcüklerin %90'ının türünü doğru bulur. Bağımlılık çözümlemesinde bu oran %63'tür; burada bir
-sözcüğün hangi sözcüğe bağlandığı ve bağın türü birlikte doğru olmalıdır. Model resmî yazılı
-metinlerle eğitildiği için başka türden metinlerde doğruluk farklı olabilir. Bağımlılık
-ölçüleri (<code>syntactic</code>) özellikle dikkatle yorumlanmalıdır.</p>
+<p>spaCy'nin Türkçe modeli resmî yazılı metinlerle eğitilmiştir; başka türden metinlerde
+etiketler daha az doğru olabilir.</p>
 <p>Sözcük ve tümce aracın kendi kuralıyla sayılır
 (<a href="../kavramlar/#sozcuk-ve-tumce">Kavramlar</a>). Hangi özniteliğin hangi sözcüğü kullandığını
 <code>describe_feature(key)["definitions"]["word"]</code> söyler.</p>
-<p>Sınanan sürümler: spaCy 3.8.16, <code>en_core_web_sm</code> 3.8.0,
-<code>tr_core_news_md</code> 1.0 (model sürümü 3.4.2), Akana 0.12.0.</p>
 <h3 id="bolunen-sozcukler">Bölünen sözcükler<a class="headerlink" href="#bolunen-sozcukler" title="Permanent link">&para;</a></h3>
 <p>spaCy bir sözcüğü birden çok türceye (İng. <em>token</em>) ayırdığında araç sözcüğün türünü ve
 biçimbilimsel etiketlerini ilk türceden alır. Sözgelimi <code>sosyo-ekonomik</code> sıfat olduğu halde
@@ -2492,12 +2487,8 @@ yazar:</p>
 <li><code>polysyllabic_word_ratio</code>: SMOG'un girdisinin oran biçimidir. McLaughlin'in
   kendi ölçüsü değildir.</li>
 <li><code>harmony_rounding_ratio</code>: küçük ünlü uyumu kuralı Göksel ve Kerslake'tendir (2005, §3.1);
-  kurala uyan sözcüklerin payını ölçmek aracın kararıdır. Alanyazındaki ünlü uyumu ölçüleri
-  (Harrison vd. 2002) yuvarlaklığı bu kuralla değil, "bütün ünlüler aynı yuvarlaklıkta mı"
-  diye sayar; bu yüzden onlarla karşılaştırılamaz.</li>
+  kurala uyan sözcüklerin payını ölçmek aracın kararıdır.</li>
 </ul>
-<p>Bunları kullanmakta sakınca yok; formülün kaynağı verilmeli, ama ölçü o
-kaynağın ölçüsü gibi gösterilmemelidir.</p>
 <h3 id="paragraf-oznitelikleri-girdinin-bicimlendirmesine-bagl">Paragraf öznitelikleri girdinin biçimlendirmesine bağlı<a class="headerlink" href="#paragraf-oznitelikleri-girdinin-bicimlendirmesine-bagl" title="Permanent link">&para;</a></h3>
 <p><code>paragraph</code> grubunun üç özniteliği paragraf sınırını boş satırdan bulur; tek
 satır sonu paragraf saymaz. Metinde boş satır yoksa metnin tamamı tek paragraf

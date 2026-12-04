@@ -2243,10 +2243,7 @@ ttr    = 1.0   (computable at any length)
 <p>A <strong>word</strong> here is the library's default word
 (<a href="../concepts/#word-and-sentence">Concepts</a>). <code>segment_text</code>'s <code>segment_size</code> counts the
 same word, so a 100-word segment meets a 100-word minimum.</p>
-<p>Below the minimum you get <code>nan</code>. Some minimums come from the source
-(<code>mtld</code>: "texts as short as 100 tokens can be used"), others from the
-mathematics: with a single window, <code>mattr</code> collapses to plain TTR and stops
-being a moving average — hence the <code>2 × window</code> threshold.</p>
+<p>Below the minimum you get <code>nan</code>.</p>
 <h3 id="2-the-required-structure-is-absent">2. The required structure is absent<a class="headerlink" href="#2-the-required-structure-is-absent" title="Permanent link">&para;</a></h3>
 <p><code>akana_derivational_suffix_ratio</code> has a zero denominator if the text contains no
 derivational suffixes. <code>parse_depth_mean</code> cannot produce a value if no
