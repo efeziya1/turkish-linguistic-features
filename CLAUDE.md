@@ -9,16 +9,16 @@ Türkçe (208) ve İngilizce (180) metinden nicel dilbilimsel öznitelik çıkar
 kullanıcıların çoğu yalnız `tlf.analyze()` çağırır.
 
 **Yön (2026-09-29; aday kaynağı 2026-11-11):** Türkçe derin yol + çok dilli genel yol. Türkçe spaCy'siz
-kendi yoluna geçiyor: Akana'nın aday listesi + ELECTRA-small seçici (`plan/2026-10-06-ferhat-yol-haritasi.md`,
-`plan/2026-09-28-in-house-turkce-on-isleme.md`).
+kendi yoluna geçiyor: Akana'nın aday listesi + ELECTRA-small seçici (`plan/yol-haritasi/2026-10-06-ferhat-yol-haritasi.md`,
+`plan/yol-haritasi/2026-09-28-in-house-turkce-on-isleme.md`).
 İngilizce kalkmıyor, ilk genel yol dili oluyor; dil profili + ön işleyici mimarisi
-`plan/2026-09-29-cok-dilli-mimari.md`'de (Ferhat onayladı 2026-09-29; Efe'nin onayı bekleniyor).
+`plan/ozellikler/cok-dilli/spec.md`'de (Ferhat onayladı 2026-09-29; Efe'nin onayı bekleniyor).
 In-house planın "Paralel: EN" adımının yerini "Paralel: çok dilli iskelet" aldı. İş listesi `plan/todo.md`.
 
 **Çözümleyici:** Efe'nin kendi çözümleyici planı iptal (2026-11-11, Efe); belgesi masaüstünde `askıya alınmış çözümleyici planı/`.
-Aday kaynağı Akana, yalnız aday listesi (`plan/2026-11-10-cozumleyici-secimi.md`); seçici Ferhat'ın
+Aday kaynağı Akana, yalnız aday listesi (`plan/kararlar/2026-11-10-cozumleyici-secimi.md`); seçici Ferhat'ın
 yol haritasında. Geliştirme `dev` dalında, `main`'e doğrudan yapılmaz. Birleşik banka planı repoda
-(`plan/2026-10-03-birlesik-banka.md`), şimdilik yapılmıyor.
+(`plan/ozellikler/birlesik-banka/spec.md`), şimdilik yapılmıyor.
 
 ## Kim ve nasıl çalışılır
 
@@ -27,8 +27,8 @@ yol haritasında. Geliştirme `dev` dalında, `main`'e doğrudan yapılmaz. Birl
 - **Ferhat** (model): ön işleme modeli (seçici ve etiket başlıkları), "yalnızca model" kıyas noktası, tlf
   entegrasyonu, çok dilli mimari, paketleme; model kararları.
 - **Karar:** seçenek sun, önerini belirt, kararı sahibi verir. Kararı ilgili plan belgesine yaz
-  (aday kaynağı → `plan/2026-11-10-cozumleyici-secimi.md`; seçici → `plan/2026-10-06-ferhat-yol-haritasi.md`;
-  birleşik banka → `plan/2026-10-03-birlesik-banka.md`; tlf → ilgili plan) ve `plan/todo.md`'yi aynı
+  (aday kaynağı → `plan/kararlar/2026-11-10-cozumleyici-secimi.md`; seçici → `plan/yol-haritasi/2026-10-06-ferhat-yol-haritasi.md`;
+  birleşik banka → `plan/ozellikler/birlesik-banka/spec.md`; tlf → ilgili plan) ve `plan/todo.md`'yi aynı
   turda güncelle.
 - **Varsayma, doğrula:** bir lisansı ya da bir kaynağın ne dediğini varsayma; dosyayı açıp doğrula.
 - **Yazım:** kısa yaz: 1 cümle sonuç + birkaç madde + tek soru. UD etiketlerini ilk geçtiği yerde Türkçe
