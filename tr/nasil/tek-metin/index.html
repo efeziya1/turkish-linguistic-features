@@ -2284,8 +2284,8 @@
 <div class="highlight"><pre><span></span><code><span class="n">tr</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">analyze</span><span class="p">(</span><span class="n">tr_metin</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"tr"</span><span class="p">)</span>
 <span class="n">en</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">analyze</span><span class="p">(</span><span class="n">en_metin</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"en"</span><span class="p">)</span>
 
-<span class="nb">len</span><span class="p">(</span><span class="n">tr</span><span class="p">)</span>   <span class="c1"># 226</span>
-<span class="nb">len</span><span class="p">(</span><span class="n">en</span><span class="p">)</span>   <span class="c1"># 196</span>
+<span class="nb">len</span><span class="p">(</span><span class="n">tr</span><span class="p">)</span>   <span class="c1"># 229</span>
+<span class="nb">len</span><span class="p">(</span><span class="n">en</span><span class="p">)</span>   <span class="c1"># 199</span>
 </code></pre></div>
 <p>Türkçedeki 30 fazla öznitelik şunlardan gelir:</p>
 <ul>
@@ -2304,13 +2304,13 @@
 dilin metinlerinden belirlenir; Ateşman (1997) da Flesch formülünü Türkçeye uygularken
 katsayıları Türkçe metinlerden yeniden hesaplamıştır. Bu yüzden Türkçe metinde Flesch,
 İngilizce metinde Ateşman verilmez.</p>
-<p><code>phonological</code> grubu Türkçede 14, İngilizcede 12 öznitelik içerir.</p>
+<p><code>phonological</code> grubu Türkçede 17, İngilizcede 15 öznitelik içerir.</p>
 <p><code>lang</code> yalnız <code>"tr"</code> ve <code>"en"</code> alır. Başka bir değer <code>ValueError</code> verir.</p>
 <h2 id="yalnz-baz-gruplar-istemek">Yalnız bazı grupları istemek<a class="headerlink" href="#yalnz-baz-gruplar-istemek" title="Permanent link">&para;</a></h2>
-<p>226 özniteliğin hepsi gerekmiyorsa grup seçilebilir; çıktı yalnız o grupların
+<p>229 özniteliğin hepsi gerekmiyorsa grup seçilebilir; çıktı yalnız o grupların
 anahtarlarını taşır:</p>
 <div class="highlight"><pre><span></span><code><span class="n">oz</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">analyze</span><span class="p">(</span><span class="n">metin</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"tr"</span><span class="p">,</span> <span class="n">groups</span><span class="o">=</span><span class="p">[</span><span class="s2">"readability"</span><span class="p">,</span> <span class="s2">"lexical"</span><span class="p">])</span>
-<span class="nb">len</span><span class="p">(</span><span class="n">oz</span><span class="p">)</span>     <span class="c1"># 48</span>
+<span class="nb">len</span><span class="p">(</span><span class="n">oz</span><span class="p">)</span>     <span class="c1"># 50</span>
 </code></pre></div>
 <p>Grup seçmek hızı pek değiştirmez: Sürenin çoğu spaCy ve Akana ön işlemesinde geçer ve
 bu her durumda bir kez yapılır (1000 sözcüklük bir metinde bütün gruplar yaklaşık 0,6
@@ -2378,8 +2378,8 @@ saniye, yalnız <code>readability</code> yaklaşık 0,5 saniye). Grup seçimi, �
 <tr>
 <td><code>phonological</code></td>
 <td>Sesbilimsel öznitelikler</td>
-<td>ünlü dağılımı, ünlü uyumu, seslem sayısı</td>
-<td>14</td>
+<td>ünlü ve ünsüz dağılımı, ünlü uyumu, seslem sayısı</td>
+<td>17</td>
 </tr>
 <tr>
 <td><code>readability</code></td>

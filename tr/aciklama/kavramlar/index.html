@@ -2344,7 +2344,7 @@
 <p><strong>Öznitelik</strong> (İng. <em>feature</em>), bir metinden çıkarılan tek bir sayıdır. <code>ttr</code>,
 <code>word_len_mean</code>, <code>atesman</code>: her biri bir özniteliktir. Adları küçük harfle, sözcükler alt çizgiyle
 ayrılarak yazılır.</p>
-<p>Türkçedeki 226 öznitelik, dayandıkları kaynak bakımından beş türe ayrılır:</p>
+<p>Türkçedeki 229 öznitelik, dayandıkları kaynak bakımından beş türe ayrılır:</p>
 <table>
 <thead>
 <tr>
@@ -2363,21 +2363,21 @@ ayrılarak yazılır.</p>
 </tr>
 <tr>
 <td><strong>Etiket oranı</strong> (İng. <em>tag ratio</em>)</td>
-<td style="text-align: right;">66</td>
+<td style="text-align: right;">65</td>
 <td>spaCy'nin ya da Akana'nın sözcüklere verdiği bir etiketin metindeki payı; künyesi etiketi tanımlayan şemadır, ölçünün kendisi değil</td>
 <td><code>pos_noun_ratio</code> (Evrensel Bağımlılıklar), <code>akana_case_loc_ratio</code> (Akana)</td>
 </tr>
 <tr>
 <td><strong>Yalın tanım</strong> (İng. <em>plain definition</em>)</td>
-<td style="text-align: right;">14</td>
+<td style="text-align: right;">17</td>
 <td>Alanyazında adı olan bir ölçüye dayanmaz; künyesi yoktur</td>
 <td><code>question_sent_ratio</code>: soru işaretiyle biten tümcelerin payı</td>
 </tr>
 <tr>
 <td><strong>Araca özgü</strong> (İng. <em>tool-specific</em>)</td>
-<td style="text-align: right;">2</td>
-<td>Formülü alanyazından alınmıştır; hangi veriye uygulanacağını araç belirler</td>
-<td><code>sent_len_entropy</code>: Shannon entropisinin tümce uzunluklarına uygulanması</td>
+<td style="text-align: right;">3</td>
+<td>Formülü ya da kavramı alanyazından alınmıştır; ölçüyü ve hangi veriye uygulanacağını araç belirler</td>
+<td><code>sent_len_entropy</code>: Shannon entropisinin tümce uzunluklarına uygulanması; <code>harmony_rounding_ratio</code>: küçük ünlü uyumu kuralına uyan sözcüklerin payı</td>
 </tr>
 <tr>
 <td><strong>Kalibre edilmiş</strong> (İng. <em>calibrated</em>)</td>
@@ -2387,7 +2387,7 @@ ayrılarak yazılır.</p>
 </tr>
 </tbody>
 </table>
-<p>226 anahtarın 212'sinin künyesi vardır, 14'ünün yoktur. Bu ayrım, hangi özniteliğin
+<p>229 anahtarın 212'sinin künyesi vardır, 17'sinin yoktur. Bu ayrım, hangi özniteliğin
 kaynağında yayımlanmış bir örnekle sınanabileceğini de belirler
 (<a href="../dogrulama/">Doğrulama sistemi</a>).</p>
 <p>Araç bir okunabilirlik formülünün yalnız sonucunu vermez; formüle giren ölçüleri, sözgelimi
@@ -2734,7 +2734,7 @@ biçimbirim çözümlemesi · Türkçe sözlükbirim · özel adlar
    ↓  3. aracın kuralları
 sözcük ve tümce sınırları; her sözcük etiketini kendi türcesinden alır
    ↓  4. öznitelik hesaplayıcıları
-226 sayı (İngilizcede 196)
+229 sayı (İngilizcede 199)
 </code></pre></div>
 <p>Akana, Türkçe biçimbirim çözümleyicisidir: Zemberek'in kurallarını taşıyan, Rust ile yazılmış ve
 Python'dan çağrılan bir pakettir. Java gibi ek bir ortam gerektirmez. Bir sözcüğün birden çok
@@ -2742,8 +2742,8 @@ Python'dan çağrılan bir pakettir. Java gibi ek bir ortam gerektirmez. Bir sö
 Çözümlemeleri ağaç bankalarından çıkarılmış sıklıklarına göre sıralar ve tümcedeki yakın
 sözcüklere bakan birkaç kuralla düzeltir.</p>
 <p><strong>spaCy modeli ve Akana sonuçların parçasıdır.</strong> Biri değişirse ona dayanan öznitelikler de
-değişir. Türkçedeki 226 öznitelikten 105'i bu iki çözümleyiciden en az birine dayanır; kalan
-118'i yalnız aracın kendi kurallarıyla hesaplanır. Bu yüzden bir sonucu yeniden
+değişir. Türkçedeki 229 öznitelikten 105'i bu iki çözümleyiciden en az birine dayanır; kalan
+124'ü yalnız aracın kendi kurallarıyla hesaplanır. Bu yüzden bir sonucu yeniden
 üretebilmek için aracın sürümüyle birlikte spaCy modelinin ve Akana'nın sürümü de verilmelidir.
 Aracın sınandığı sürümler: Python 3.12, spaCy 3.8.16, <code>tr_core_news_md</code> 1.0 (model
 sürümü 3.4.2), <code>en_core_web_sm</code> 3.8.0, Akana 0.12.0.</p>

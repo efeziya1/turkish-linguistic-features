@@ -2285,8 +2285,8 @@ values are numbers.</p>
 <div class="highlight"><pre><span></span><code><span class="n">tr</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">analyze</span><span class="p">(</span><span class="n">tr_text</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"tr"</span><span class="p">)</span>
 <span class="n">en</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">analyze</span><span class="p">(</span><span class="n">en_text</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"en"</span><span class="p">)</span>
 
-<span class="nb">len</span><span class="p">(</span><span class="n">tr</span><span class="p">)</span>   <span class="c1"># 226</span>
-<span class="nb">len</span><span class="p">(</span><span class="n">en</span><span class="p">)</span>   <span class="c1"># 196</span>
+<span class="nb">len</span><span class="p">(</span><span class="n">tr</span><span class="p">)</span>   <span class="c1"># 229</span>
+<span class="nb">len</span><span class="p">(</span><span class="n">en</span><span class="p">)</span>   <span class="c1"># 199</span>
 </code></pre></div>
 <p>The 30 extra Turkish features come from:</p>
 <ul>
@@ -2305,13 +2305,13 @@ values are numbers.</p>
 coefficients are set from texts in its own language; Ateşman (1997) likewise recomputed
 the coefficients of the Flesch formula from Turkish texts when applying it to Turkish. So
 Flesch is not given for Turkish text, nor Ateşman for English text.</p>
-<p>The <code>phonological</code> group has 14 features in Turkish and 12 in English.</p>
+<p>The <code>phonological</code> group has 17 features in Turkish and 15 in English.</p>
 <p><code>lang</code> accepts only <code>"tr"</code> and <code>"en"</code>. Anything else raises <code>ValueError</code>.</p>
 <h2 id="ask-for-specific-groups">Ask for specific groups<a class="headerlink" href="#ask-for-specific-groups" title="Permanent link">&para;</a></h2>
-<p>If you do not need all 226 features, pick groups; the output then carries
+<p>If you do not need all 229 features, pick groups; the output then carries
 only those groups' keys:</p>
 <div class="highlight"><pre><span></span><code><span class="n">oz</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">analyze</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"tr"</span><span class="p">,</span> <span class="n">groups</span><span class="o">=</span><span class="p">[</span><span class="s2">"readability"</span><span class="p">,</span> <span class="s2">"lexical"</span><span class="p">])</span>
-<span class="nb">len</span><span class="p">(</span><span class="n">oz</span><span class="p">)</span>     <span class="c1"># 48</span>
+<span class="nb">len</span><span class="p">(</span><span class="n">oz</span><span class="p">)</span>     <span class="c1"># 50</span>
 </code></pre></div>
 <p>Picking groups hardly changes the speed: most of the time goes to the spaCy and Akana
 preprocessing, which runs once in any case (on a 1000-word text all groups take about 0.6
@@ -2379,8 +2379,8 @@ to the features you need.</p>
 <tr>
 <td><code>phonological</code></td>
 <td>Phonological features</td>
-<td>vowel distribution, vowel harmony, syllable count</td>
-<td>14</td>
+<td>vowel and consonant distribution, vowel harmony, syllable count</td>
+<td>17</td>
 </tr>
 <tr>
 <td><code>readability</code></td>
