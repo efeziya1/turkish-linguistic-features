@@ -59,20 +59,20 @@ düzenlenmez ve her zaman testlerle aynıdır.
 
 Bir anahtarın birden çok kaynak örneği olabilir; her biri ayrı satır.
 
-**Doğrulama adayı — 142 öznitelik** (61 karşılaştırma: bir öznitelik, mümkün olduğunda birden çok yayımlanmış örnekle sınanmıştır)
+**Doğrulama adayı — 143 öznitelik** (62 karşılaştırma: bir öznitelik, mümkün olduğunda birden çok yayımlanmış örnekle sınanmıştır)
 
 | Durum | Öznitelik sayısı |
 |---|---|
-| ✅ örtüşen | 22 |
+| ✅ örtüşen | 23 |
 | 🔍 açık — kaynakta sayısal örnek yok | 120 |
 
 
-**Doğrulama adayı olmayan — 84 öznitelik.** Bunlarda aranacak yayımlanmış bir sayı yoktur.
+**Doğrulama adayı olmayan — 83 öznitelik.** Bunlarda aranacak yayımlanmış bir sayı yoktur.
 
 | Durum | Öznitelik sayısı |
 |---|---|
 | ⚪ yalın tanım — kaynak yok | 14 |
-| ⚫ etiket oranı — ölçü değil | 66 |
+| ⚫ etiket oranı — ölçü değil | 65 |
 | 🔧 araca özgü — uygulaması araca ait | 2 |
 | 📐 kalibre edilmiş — eşiği aracın kalibrasyonundan | 2 |
 
@@ -124,6 +124,7 @@ Bir anahtarın birden çok kaynak örneği olabilir; her biri ayrı satır.
 | `arc_len_mean` | Jing & Liu (2015) p.164 | Figure 3 · 'Mr. Nixon was to…' | formül | 1.167 | 1.167 | +0.000 | ✅ |
 | `arc_len_mean` | Liu (2008) eq. (1) | 'I actually live in Beijing' · 5/4 | formül | 1.250 | 1.250 | +0.000 | ✅ |
 | `parse_depth_mean` | Jing & Liu (2015) p.164 | Figure 3 · MHD = 12/6 | formül | 2.000 | 2.000 | +0.000 | ✅ |
+| `surface_per_lemma` | Xanthos & Gillis (2010) p.12 | have, are, have, am, are (HAVE, BE) | formül | 1.500 | 1.500 | +0.000 | ✅ |
 | `atesman` | Ateşman (1997) | Kalyoncu & Memiş (2024) Table 9 · Text 1 | uçtan uca | 35.946 | 35.920 | -0.026 | ✅ |
 | `atesman` | Ateşman (1997) | Kalyoncu & Memiş (2024) Table 9 · Text 2 | uçtan uca | 23.094 | 23.094 | -0.000 | ✅ |
 | `atesman` | Ateşman (1997) | Kalyoncu & Memiş (2024) Table 9 · Text 3 | uçtan uca | 41.393 | 41.365 | -0.028 | ✅ |
@@ -277,7 +278,7 @@ Bir anahtarın birden çok kaynak örneği olabilir; her biri ayrı satır.
 
 ### Doğrulama adayı olmayanlar
 
-84 anahtar. ⚪ olanlar yalın tanım (`punct_dash_ratio`, `uppercase_ratio`): alanyazın ölçüsü değil. ⚫ olanlar bir ölçü değil, dış bir etiket şemasının kategorisini sayıyor; şema kategori tanımlar, ölçüm yayımlamaz. 🔧 araca özgü olanların formülü bir kaynaktan gelir ama uygulaması araca aittir; 📐 kalibre edilmiş olanların eşiği aracın kalibrasyonundan gelir. Hiçbirinde aranacak bir sayı yok.
+83 anahtar. ⚪ olanlar yalın tanım (`punct_dash_ratio`, `uppercase_ratio`): alanyazın ölçüsü değil. ⚫ olanlar bir ölçü değil, dış bir etiket şemasının kategorisini sayıyor; şema kategori tanımlar, ölçüm yayımlamaz. 🔧 araca özgü olanların formülü bir kaynaktan gelir ama uygulaması araca aittir; 📐 kalibre edilmiş olanların eşiği aracın kalibrasyonundan gelir. Hiçbirinde aranacak bir sayı yok.
 
 | Anahtar | Kaynak | Durum |
 |---|---|---|
@@ -312,7 +313,6 @@ Bir anahtarın birden çok kaynak örneği olabilir; her biri ayrı satır.
 | `sentfinal_aux_ratio` | de Marneffe et al. (2021) Table 1 (UPOS tag set) | ⚫ |
 | `sentfinal_pron_ratio` | de Marneffe et al. (2021) Table 1 (UPOS tag set) | ⚫ |
 | `sentfinal_other_ratio` | de Marneffe et al. (2021) Table 1 (UPOS tag set) | ⚫ |
-| `surface_per_lemma` | de Marneffe et al. (2021) Table 2 (universal morphological features) | ⚫ |
 | `tense_past_ratio` | de Marneffe et al. (2021) Table 2 (universal morphological features) | ⚫ |
 | `tense_pres_ratio` | de Marneffe et al. (2021) Table 2 (universal morphological features) | ⚫ |
 | `tense_fut_ratio` | de Marneffe et al. (2021) Table 2 (universal morphological features) | ⚫ |
@@ -370,21 +370,21 @@ Bir anahtarın birden çok kaynak örneği olabilir; her biri ayrı satır.
 
 Bir anahtarın birden çok kaynak örneği olabilir; her biri ayrı satır.
 
-**Doğrulama adayı — 132 öznitelik** (48 karşılaştırma: bir öznitelik, mümkün olduğunda birden çok yayımlanmış örnekle sınanmıştır)
+**Doğrulama adayı — 133 öznitelik** (49 karşılaştırma: bir öznitelik, mümkün olduğunda birden çok yayımlanmış örnekle sınanmıştır)
 
 | Durum | Öznitelik sayısı |
 |---|---|
-| ✅ örtüşen | 20 |
+| ✅ örtüşen | 21 |
 | 🟡 belgelenmiş sapma | 2 |
 | 🔍 açık — kaynakta sayısal örnek yok | 110 |
 
 
-**Doğrulama adayı olmayan — 64 öznitelik.** Bunlarda aranacak yayımlanmış bir sayı yoktur.
+**Doğrulama adayı olmayan — 63 öznitelik.** Bunlarda aranacak yayımlanmış bir sayı yoktur.
 
 | Durum | Öznitelik sayısı |
 |---|---|
 | ⚪ yalın tanım — kaynak yok | 14 |
-| ⚫ etiket oranı — ölçü değil | 45 |
+| ⚫ etiket oranı — ölçü değil | 44 |
 | 🔧 araca özgü — uygulaması araca ait | 3 |
 | 📐 kalibre edilmiş — eşiği aracın kalibrasyonundan | 2 |
 
@@ -436,6 +436,7 @@ Bir anahtarın birden çok kaynak örneği olabilir; her biri ayrı satır.
 | `arc_len_mean` | Jing & Liu (2015) p.164 | Figure 3 · 'Mr. Nixon was to…' | formül | 1.167 | 1.167 | +0.000 | ✅ |
 | `arc_len_mean` | Liu (2008) eq. (1) | 'I actually live in Beijing' · 5/4 | formül | 1.250 | 1.250 | +0.000 | ✅ |
 | `parse_depth_mean` | Jing & Liu (2015) p.164 | Figure 3 · MHD = 12/6 | formül | 2.000 | 2.000 | +0.000 | ✅ |
+| `surface_per_lemma` | Xanthos & Gillis (2010) p.12 | have, are, have, am, are (HAVE, BE) | formül | 1.500 | 1.500 | +0.000 | ✅ |
 | `ari` | Kincaid et al. (1975) p.8, Table 1 | Appendix A · 18 passages, mean | uçtan uca | 12.300 | 11.763 | -0.537 | 🟡 |
 | `coleman_liau` | Coleman & Liau (1975) p.284 | iki denklemin bileşimi · 13 sözcük, 2 tümce | formül | 7.704 | 7.705 | +0.000 | ✅ |
 | `coleman_liau` | Coleman & Liau (1975) p.284, Table 1 | cloze 40.4% → 12. sınıf | formül | 12.000 | 11.994 | -0.006 | ✅ |
@@ -566,7 +567,7 @@ Bir anahtarın birden çok kaynak örneği olabilir; her biri ayrı satır.
 
 ### Doğrulama adayı olmayanlar
 
-64 anahtar. ⚪ olanlar yalın tanım (`punct_dash_ratio`, `uppercase_ratio`): alanyazın ölçüsü değil. ⚫ olanlar bir ölçü değil, dış bir etiket şemasının kategorisini sayıyor; şema kategori tanımlar, ölçüm yayımlamaz. 🔧 araca özgü olanların formülü bir kaynaktan gelir ama uygulaması araca aittir; 📐 kalibre edilmiş olanların eşiği aracın kalibrasyonundan gelir. Hiçbirinde aranacak bir sayı yok.
+63 anahtar. ⚪ olanlar yalın tanım (`punct_dash_ratio`, `uppercase_ratio`): alanyazın ölçüsü değil. ⚫ olanlar bir ölçü değil, dış bir etiket şemasının kategorisini sayıyor; şema kategori tanımlar, ölçüm yayımlamaz. 🔧 araca özgü olanların formülü bir kaynaktan gelir ama uygulaması araca aittir; 📐 kalibre edilmiş olanların eşiği aracın kalibrasyonundan gelir. Hiçbirinde aranacak bir sayı yok.
 
 | Anahtar | Kaynak | Durum |
 |---|---|---|
@@ -601,7 +602,6 @@ Bir anahtarın birden çok kaynak örneği olabilir; her biri ayrı satır.
 | `sentfinal_aux_ratio` | de Marneffe et al. (2021) Table 1 (UPOS tag set) | ⚫ |
 | `sentfinal_pron_ratio` | de Marneffe et al. (2021) Table 1 (UPOS tag set) | ⚫ |
 | `sentfinal_other_ratio` | de Marneffe et al. (2021) Table 1 (UPOS tag set) | ⚫ |
-| `surface_per_lemma` | de Marneffe et al. (2021) Table 2 (universal morphological features) | ⚫ |
 | `tense_past_ratio` | de Marneffe et al. (2021) Table 2 (universal morphological features) | ⚫ |
 | `tense_pres_ratio` | de Marneffe et al. (2021) Table 2 (universal morphological features) | ⚫ |
 | `tense_fut_ratio` | de Marneffe et al. (2021) Table 2 (universal morphological features) | ⚫ |

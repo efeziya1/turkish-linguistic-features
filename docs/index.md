@@ -64,8 +64,8 @@ oz["atesman"]         # 89.355  (Ateşman 1997 okunabilirlik)
 | Öznitelik | 226 | 196 |
 | Künyesi olan öznitelik | 212 | 182 |
 | Künyesi olmayan, yalın tanım | 14 | 14 |
-| Yayımlanmış bir örnekle sınanan öznitelik | 22 | 22 |
-| — örtüşen (✅) | 22 | 20 |
+| Yayımlanmış bir örnekle sınanan öznitelik | 23 | 23 |
+| — örtüşen (✅) | 23 | 21 |
 | — tolerans dışında, nedeni açıklanmış (🟡) | 0 | 2 |
 | Yayımlanmış örnek bulunamadığı için sınanamayan öznitelik (🔍) | 120 | 110 |
 

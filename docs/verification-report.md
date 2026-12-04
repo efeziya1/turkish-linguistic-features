@@ -63,20 +63,20 @@ report is not edited by hand and always agrees with the tests.
 
 A key may have more than one worked example in its source; each one is its own row.
 
-**Verification candidates — 142 features** (61 comparisons: where possible, a feature was tested against more than one published example)
+**Verification candidates — 143 features** (62 comparisons: where possible, a feature was tested against more than one published example)
 
 | Status | Features |
 |---|---|
-| ✅ match | 22 |
+| ✅ match | 23 |
 | 🔍 open — no worked example in source | 120 |
 
 
-**Not verification candidates — 84 features.** There is no published number to look for in these.
+**Not verification candidates — 83 features.** There is no published number to look for in these.
 
 | Status | Features |
 |---|---|
 | ⚪ plain definition — no source | 14 |
-| ⚫ tag ratio — not a measure | 66 |
+| ⚫ tag ratio — not a measure | 65 |
 | 🔧 tool-specific — the application is this library's | 2 |
 | 📐 calibrated — threshold from this library's calibration | 2 |
 
@@ -128,6 +128,7 @@ A key may have more than one worked example in its source; each one is its own r
 | `arc_len_mean` | Jing & Liu (2015) p.164 | Figure 3 · 'Mr. Nixon was to…' | formula | 1.167 | 1.167 | +0.000 | ✅ |
 | `arc_len_mean` | Liu (2008) eq. (1) | 'I actually live in Beijing' · 5/4 | formula | 1.250 | 1.250 | +0.000 | ✅ |
 | `parse_depth_mean` | Jing & Liu (2015) p.164 | Figure 3 · MHD = 12/6 | formula | 2.000 | 2.000 | +0.000 | ✅ |
+| `surface_per_lemma` | Xanthos & Gillis (2010) p.12 | have, are, have, am, are (HAVE, BE) | formula | 1.500 | 1.500 | +0.000 | ✅ |
 | `atesman` | Ateşman (1997) | Kalyoncu & Memiş (2024) Table 9 · Text 1 | end-to-end | 35.946 | 35.920 | -0.026 | ✅ |
 | `atesman` | Ateşman (1997) | Kalyoncu & Memiş (2024) Table 9 · Text 2 | end-to-end | 23.094 | 23.094 | -0.000 | ✅ |
 | `atesman` | Ateşman (1997) | Kalyoncu & Memiş (2024) Table 9 · Text 3 | end-to-end | 41.393 | 41.365 | -0.028 | ✅ |
@@ -281,7 +282,7 @@ A key may have more than one worked example in its source; each one is its own r
 
 ### Not verification candidates
 
-84 keys. The ⚪ ones are plain definitions (`punct_dash_ratio`, `uppercase_ratio`) — not literature measures. The ⚫ ones are tag ratios: not measures at all but counts of an external tag scheme's categories; a scheme defines categories, it does not publish measurements. The 🔧 tool-specific ones take their formula from a source but their application is this library's; the 📐 calibrated ones take their threshold from this library's calibration. None of them has a number to look for.
+83 keys. The ⚪ ones are plain definitions (`punct_dash_ratio`, `uppercase_ratio`) — not literature measures. The ⚫ ones are tag ratios: not measures at all but counts of an external tag scheme's categories; a scheme defines categories, it does not publish measurements. The 🔧 tool-specific ones take their formula from a source but their application is this library's; the 📐 calibrated ones take their threshold from this library's calibration. None of them has a number to look for.
 
 | Key | Source | Status |
 |---|---|---|
@@ -316,7 +317,6 @@ A key may have more than one worked example in its source; each one is its own r
 | `sentfinal_aux_ratio` | de Marneffe et al. (2021) Table 1 (UPOS tag set) | ⚫ |
 | `sentfinal_pron_ratio` | de Marneffe et al. (2021) Table 1 (UPOS tag set) | ⚫ |
 | `sentfinal_other_ratio` | de Marneffe et al. (2021) Table 1 (UPOS tag set) | ⚫ |
-| `surface_per_lemma` | de Marneffe et al. (2021) Table 2 (universal morphological features) | ⚫ |
 | `tense_past_ratio` | de Marneffe et al. (2021) Table 2 (universal morphological features) | ⚫ |
 | `tense_pres_ratio` | de Marneffe et al. (2021) Table 2 (universal morphological features) | ⚫ |
 | `tense_fut_ratio` | de Marneffe et al. (2021) Table 2 (universal morphological features) | ⚫ |
@@ -374,21 +374,21 @@ A key may have more than one worked example in its source; each one is its own r
 
 A key may have more than one worked example in its source; each one is its own row.
 
-**Verification candidates — 132 features** (48 comparisons: where possible, a feature was tested against more than one published example)
+**Verification candidates — 133 features** (49 comparisons: where possible, a feature was tested against more than one published example)
 
 | Status | Features |
 |---|---|
-| ✅ match | 20 |
+| ✅ match | 21 |
 | 🟡 documented deviation | 2 |
 | 🔍 open — no worked example in source | 110 |
 
 
-**Not verification candidates — 64 features.** There is no published number to look for in these.
+**Not verification candidates — 63 features.** There is no published number to look for in these.
 
 | Status | Features |
 |---|---|
 | ⚪ plain definition — no source | 14 |
-| ⚫ tag ratio — not a measure | 45 |
+| ⚫ tag ratio — not a measure | 44 |
 | 🔧 tool-specific — the application is this library's | 3 |
 | 📐 calibrated — threshold from this library's calibration | 2 |
 
@@ -440,6 +440,7 @@ A key may have more than one worked example in its source; each one is its own r
 | `arc_len_mean` | Jing & Liu (2015) p.164 | Figure 3 · 'Mr. Nixon was to…' | formula | 1.167 | 1.167 | +0.000 | ✅ |
 | `arc_len_mean` | Liu (2008) eq. (1) | 'I actually live in Beijing' · 5/4 | formula | 1.250 | 1.250 | +0.000 | ✅ |
 | `parse_depth_mean` | Jing & Liu (2015) p.164 | Figure 3 · MHD = 12/6 | formula | 2.000 | 2.000 | +0.000 | ✅ |
+| `surface_per_lemma` | Xanthos & Gillis (2010) p.12 | have, are, have, am, are (HAVE, BE) | formula | 1.500 | 1.500 | +0.000 | ✅ |
 | `ari` | Kincaid et al. (1975) p.8, Table 1 | Appendix A · 18 passages, mean | end-to-end | 12.300 | 11.763 | -0.537 | 🟡 |
 | `coleman_liau` | Coleman & Liau (1975) p.284 | composition of the two equations · 13 words, 2 sentences | formula | 7.704 | 7.705 | +0.000 | ✅ |
 | `coleman_liau` | Coleman & Liau (1975) p.284, Table 1 | cloze 40.4% → grade 12 | formula | 12.000 | 11.994 | -0.006 | ✅ |
@@ -570,7 +571,7 @@ A key may have more than one worked example in its source; each one is its own r
 
 ### Not verification candidates
 
-64 keys. The ⚪ ones are plain definitions (`punct_dash_ratio`, `uppercase_ratio`) — not literature measures. The ⚫ ones are tag ratios: not measures at all but counts of an external tag scheme's categories; a scheme defines categories, it does not publish measurements. The 🔧 tool-specific ones take their formula from a source but their application is this library's; the 📐 calibrated ones take their threshold from this library's calibration. None of them has a number to look for.
+63 keys. The ⚪ ones are plain definitions (`punct_dash_ratio`, `uppercase_ratio`) — not literature measures. The ⚫ ones are tag ratios: not measures at all but counts of an external tag scheme's categories; a scheme defines categories, it does not publish measurements. The 🔧 tool-specific ones take their formula from a source but their application is this library's; the 📐 calibrated ones take their threshold from this library's calibration. None of them has a number to look for.
 
 | Key | Source | Status |
 |---|---|---|
@@ -605,7 +606,6 @@ A key may have more than one worked example in its source; each one is its own r
 | `sentfinal_aux_ratio` | de Marneffe et al. (2021) Table 1 (UPOS tag set) | ⚫ |
 | `sentfinal_pron_ratio` | de Marneffe et al. (2021) Table 1 (UPOS tag set) | ⚫ |
 | `sentfinal_other_ratio` | de Marneffe et al. (2021) Table 1 (UPOS tag set) | ⚫ |
-| `surface_per_lemma` | de Marneffe et al. (2021) Table 2 (universal morphological features) | ⚫ |
 | `tense_past_ratio` | de Marneffe et al. (2021) Table 2 (universal morphological features) | ⚫ |
 | `tense_pres_ratio` | de Marneffe et al. (2021) Table 2 (universal morphological features) | ⚫ |
 | `tense_fut_ratio` | de Marneffe et al. (2021) Table 2 (universal morphological features) | ⚫ |

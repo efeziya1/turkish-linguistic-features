@@ -905,8 +905,11 @@ FEATURE_CITATIONS: dict[str, str] = {
     'sentfinal_pron_ratio': 'de Marneffe et al. (2021) Table 1 (UPOS tag set)',
     'sentfinal_other_ratio': 'de Marneffe et al. (2021) Table 1 (UPOS tag set)',
     # ── morphological ───────────────────────────────────────
+    # Was de Marneffe et al. (2021) Table 2, which defines tags, not this measure (2026-12-04, Efe).
     'surface_per_lemma':
-        'de Marneffe et al. (2021) Table 2 (universal morphological features)',
+        'Xanthos & Gillis (2010) eq. (3) and Appendix eq. (5): unweighted variety-based mean '
+        'size of paradigm (MSP), distinct forms of each lemma averaged over lemmas; applied to '
+        'all words, not to one word class',
     'tense_past_ratio':
         'de Marneffe et al. (2021) Table 2 (universal morphological features)',
     'tense_pres_ratio':
@@ -1184,6 +1187,9 @@ FEATURE_INTERPRETATIONS: dict[str, str] = {
              '(100 words), so it depends less on text length than ttr does.',
     'simpson_d': 'Higher = more repetition, a less varied vocabulary.',
     'entropy': 'Higher = word use spread more evenly over more words, a more varied vocabulary.',
+    # morphological — Xanthos & Gillis (2010) pp.12-13, 18-19 (preprint)
+    'surface_per_lemma': 'Higher = more inflected forms per lemma, a richer use of inflection. It '
+                         'depends on text length.',
     'lexical_density': 'Higher = a larger share of content words (nouns, proper nouns, verbs, '
                        'adjectives, adverbs): a denser, more informational text.',
     'heaps_beta': 'Higher = new words keep appearing as the text goes on; near 1, almost every '
@@ -1444,6 +1450,9 @@ BIBLIOGRAPHY: dict[str, str] = {
         'SUBTLEX-UK: A new and improved word frequency database for British '
         'English. Quarterly Journal of Experimental Psychology, 67(6), 1176–1190. '
         'DOI 10.1080/17470218.2013.850521',
+    'Xanthos & Gillis (2010)':
+        'Xanthos, A., & Gillis, S. (2010). Quantifying the development of inflectional '
+        'diversity. First Language, 30(2), 175–198. DOI 10.1177/0142723709359236',
     'Yule (1939)':
         'Yule, G. U. (1939). On sentence-length as a statistical characteristic of style in prose: '
         'With application to two cases of disputed authorship. Biometrika, 30(3/4), 363–390. '

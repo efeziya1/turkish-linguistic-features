@@ -179,6 +179,14 @@ class Karsilastirma:
         self.aritmetik = aritmetik
 
 
+def _msp_ornegi() -> float:
+    """Xanthos & Gillis (2010) p.12, example (2): MSP of five English verb tokens."""
+    from turkish_linguistic_features.features.morphological import surface_per_lemma
+    bicimler = ["have", "are", "have", "am", "are"]
+    return surface_per_lemma(bicimler, [(b, "VERB") for b in bicimler],
+                             ["have", "be", "have", "be", "be"], "en")["surface_per_lemma"]
+
+
 def _kalyoncu_metin(no: int) -> dict[str, float]:
     """Ek-1'deki metinlerden birinin özniteliklerini verir."""
     return tlf.analyze((METIN_1, METIN_2, METIN_3)[no - 1], lang="tr")
@@ -503,6 +511,13 @@ _KINCAID_GEREKCE_FKGL = _iki(
 # Anahtar → karşılaştırma listesi. Bir anahtarın birden çok kaynak örneği
 # olabilir; hepsi rapora ayrı satır olarak girer.
 KARSILASTIRMALAR: dict[str, list[Karsilastirma]] = {
+    # Xanthos & Gillis (2010) p.12, example (2)-(3): five verb tokens, 3 forms / 2 lemmas = 1.5
+    # (2026-12-04, Efe). The source's own tokens and lemmas go in, so this checks the formula.
+    "surface_per_lemma": [
+        Karsilastirma("Xanthos & Gillis (2010) p.12",
+                      "have, are, have, am, are (HAVE, BE)", 1.5,
+                      lambda: _msp_ornegi(), tur=FORMUL),
+    ],
     "atesman": [
         # Metin 1 ve 3 (2026-10-27, Efe): testler dokuz değeri zaten sınıyordu, rapor yalnız
         # Metin 2'yi gösteriyordu.

@@ -200,7 +200,7 @@ published is a separate question — see the
 
 | Key | Description | Interpretation | Formula | Requires | Source |
 |---|---|---|---|---|---|
-| `surface_per_lemma` | distinct forms per lemma |  | `distinct (lemma, form) pairs / distinct lemmas, lowercased` | at least 1 word | de Marneffe et al. (2021) Table 2 (universal morphological features) |
+| `surface_per_lemma` | distinct forms per lemma | Higher = more inflected forms per lemma, a richer use of inflection. It depends on text length. | `distinct (lemma, form) pairs / distinct lemmas, lowercased` | at least 1 word | Xanthos & Gillis (2010) eq. (3) and Appendix eq. (5): unweighted variety-based mean size of paradigm (MSP), distinct forms of each lemma averaged over lemmas; applied to all words, not to one word class |
 | `tense_past_ratio` | share of words tagged Tense=Past |  | `words with Tense=X / words with any Tense` | at least 1 word with a Tense tag | de Marneffe et al. (2021) Table 2 (universal morphological features) |
 | `tense_pres_ratio` | share of words tagged Tense=Pres |  | `words with Tense=X / words with any Tense` | at least 1 word with a Tense tag | de Marneffe et al. (2021) Table 2 (universal morphological features) |
 | `tense_fut_ratio` | share of words tagged Tense=Fut |  | `words with Tense=X / words with any Tense` | at least 1 word with a Tense tag | de Marneffe et al. (2021) Table 2 (universal morphological features) |
@@ -346,7 +346,7 @@ Created only when you pass `custom_ngrams` to `analyze()`.
 
 ## Bibliography
 
-58 works. Every citation above names at least one of these verbatim, and every entry here is named by at least one citation — both directions are tested.
+59 works. Every citation above names at least one of these verbatim, and every entry here is named by at least one citation — both directions are tested.
 
 **Akana**
 :   Akana — a Rust port of the Zemberek morphological analyser, with Python bindings (Altai Yapay Zeka Teknolojileri A.Ş.). Version 0.12.0. github.com/altaidevorg/akana
@@ -494,6 +494,9 @@ Created only when you pass `custom_ngrams` to `analyze()`.
 
 **Tweedie & Baayen (1998)**
 :   Tweedie, F. J., & Baayen, R. H. (1998). How variable may a constant be? Measures of lexical richness in perspective. Computers and the Humanities, 32(5), 323–352. DOI 10.1023/A:1001749303137
+
+**Xanthos & Gillis (2010)**
+:   Xanthos, A., & Gillis, S. (2010). Quantifying the development of inflectional diversity. First Language, 30(2), 175–198. DOI 10.1177/0142723709359236
 
 **Yule (1939)**
 :   Yule, G. U. (1939). On sentence-length as a statistical characteristic of style in prose: With application to two cases of disputed authorship. Biometrika, 30(3/4), 363–390. JSTOR 2332655.

@@ -160,6 +160,9 @@ lemma-based values change.
 - `FeatureParams` checks every field when created. A wrong value used to fail later inside
   `analyze` with a message that did not name the field (`window must be positive: 0`), or gave
   a silent `nan` (`mtld_threshold=2.0`).
+- `surface_per_lemma` cites Xanthos & Gillis (2010), whose mean size of paradigm it computes; it
+  cited the Universal Dependencies feature table, which defines tags, not this measure. It is now
+  a literature measure and is verified against the source's worked example (1.5).
 - `rr_mcintosh` is computed from the unrounded repeat rate; the rounded one gave 1.000001
   when every lemma occurs once, above the documented [0, 1].
 - `kalyoncu_kl` applies Kalyoncu's rule 2 (an inflected form of a listed word is in the list)
