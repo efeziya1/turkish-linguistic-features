@@ -1,8 +1,8 @@
-# Örnek scriptler
+# Örnek betikler
 
-On çalışan script. Her biri ayrı bir soruya cevap verir.
+On çalışan betik. Her biri ayrı bir soruya cevap verir.
 
-| Script | Soru | Ayrıntılı anlatım |
+| Betik | Soru | Ayrıntılı anlatım |
 |---|---|---|
 | `01_hizli_baslangic.py` | Tek metinden sayıları nasıl alırım? | [Öğretici](../docs/tr/baslangic.md) |
 | `02_korpus_analizi.py` | Bir klasörü nasıl CSV'ye çeviririm? | [Derlemi CSV'ye çıkarmak](../docs/tr/nasil/korpus.md) |
@@ -40,7 +40,7 @@ Hepsi temel kurulumla çalışır.
 `05`–`10` bir derlemi ya da bir metni argüman olarak alır
 (`python examples/05_cumle_ritmi.py derlem/`, `python examples/07_nan_haritasi.py metin.txt`).
 Argüman verilmezse `_demo.py`'deki küçük demo metinler kullanılır; bunlar
-script'in nasıl çalıştığını gösterir, sayılarını yorumlamak için değildir.
+betiğin nasıl çalıştığını gösterir, sayılarını yorumlamak için değildir.
 
 Çıktılar `examples/output/` altına yazılır ve depoya girmez.
 

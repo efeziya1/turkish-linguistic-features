@@ -1,20 +1,20 @@
-"""Sözcük örüntüleri — kendi öbeklerinizi sayın, neyle eşleştiklerini görün.
+"""Sözcük örüntüleri — kendi sözcük dizilerini saymak, neyle eşleştiklerini görmek.
 
-``custom_ngrams`` kütüphanenin hazır öznitelikleri dışında **sizin**
-aradığınız kalıbı sayar. Öbekte sözcük de yazabilirsiniz, büyük harfle bir UD
+``custom_ngrams`` kütüphanenin hazır öznitelikleri dışında **aranan**
+kalıbı sayar. Dizide sözcük de yazılabilir, büyük harfle bir UD
 sözcük türü etiketi de: ``["bir", "NOUN"]`` "bir" ve hemen ardından herhangi bir
-isim demektir, ``["ADJ", "NOUN"]`` sıfat + isim. Eşleşme tümce sınırını aşmaz.
+ad demektir, ``["ADJ", "NOUN"]`` sıfat + ad. Eşleşme tümce sınırını aşmaz.
 
-``analyze`` her öbek için bir sayı döndürür (``ngram_bir_NOUN_count``).
-``ngram_matches`` aynı öbeğin metinde **hangi sözcüklerle** eşleştiğini,
+``analyze`` her dizi için bir sayı döndürür (``ngram_bir_NOUN_count``).
+``ngram_matches`` aynı dizinin metinde **hangi sözcüklerle** eşleştiğini,
 en sık olandan başlayarak verir; sayıların toplamı ``analyze``'dakiyle aynıdır.
-Öbek yerine bir sayı verilirse (``2``) metindeki bütün ikililer listelenir;
+Dizi yerine bir sayı verilirse (``2``) metindeki bütün ikililer listelenir;
 ``top=10`` yalnız en sık 10'unu bırakır.
 
     python examples/10_kelime_oruntuleri.py metin.txt
 
 Argüman verilmezse demo metni kullanılır. Sondaki etiket karşılaştırması her
-zaman demo korpusla yapılır.
+zaman demo derlemle yapılır.
 """
 
 import sys
@@ -26,7 +26,7 @@ from _demo import DEMO_METINLER, demo_metni
 
 DIL = "tr"
 OBEKLER = [["ve"], ["bir", "NOUN"], ["ADJ", "NOUN"], ["NOUN", "VERB"]]
-GOSTERILECEK = 5           # öbek başına gösterilen eşleşme
+GOSTERILECEK = 5           # dizi başına gösterilen eşleşme
 EN_SIK = 10                # most frequent two-word sequences shown
 KARSILASTIRILAN = ["ADJ", "NOUN"]
 
@@ -41,7 +41,7 @@ def main() -> None:
         print("Metin verilmedi; demo metni kullanılıyor.\n")
         metin = demo_metni()
 
-    # Yalnız `custom_ngrams` grubu: öbek sayımı için bütün öznitelikleri
+    # Yalnız `custom_ngrams` grubu: dizi sayımı için bütün öznitelikleri
     # hesaplamaya gerek yok.
     oz = tlf.analyze(metin, lang=DIL, custom_ngrams=OBEKLER,
                      groups=["custom_ngrams", "lexical"])
@@ -78,7 +78,7 @@ def main() -> None:
         print(f"  {etiket:<10}{ilk}")
 
     print("\nSayımlar düz sayıdır; uzunlukları farklı metinleri karşılaştırırken "
-          "word_count'a\nbölün ya da metinleri aynı boya getirin (segment_size).")
+          "word_count'a\nbölünmeli ya da metinler aynı boya getirilmelidir (segment_size).")
 
 
 if __name__ == "__main__":

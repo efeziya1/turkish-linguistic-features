@@ -1,9 +1,9 @@
 """Uzunluk duyarlılığı — hangi zenginlik ölçüsü metin boyundan bağımsız?
 
 ``ttr`` (farklı sözcük / toplam sözcük) metin uzadıkça düşer: yeni sözcük
-çıkma olasılığı azalır. Uzunlukları farklı metinleri ``ttr`` ile
-karşılaştırırsanız ölçtüğünüz şey üslup değil metin boyu olur. ``mattr``,
-``hdd``, ``msttr`` gibi ölçüler bu etkiye karşı tasarlanmıştır. Bu script
+çıkma olasılığı azalır. Uzunlukları farklı metinler ``ttr`` ile
+karşılaştırılırsa ölçülen şey üslup değil metin boyu olur. ``mattr``,
+``hdd``, ``msttr`` gibi ölçüler bu etkiye karşı tasarlanmıştır. Bu betik
 aynı metinden artan uzunlukta parçalar alıp ölçülerin ne kadar kaydığını
 gösterir.
 
@@ -47,7 +47,7 @@ def main() -> None:
         satirlar.append({"sözcük": boy, **{o: oz[o] for o in OLCULER}})
 
     if len(satirlar) < 2:
-        sys.exit("Karşılaştırma için en az iki boy gerekiyor; daha uzun bir metin verin.")
+        sys.exit("Karşılaştırma için en az iki boy gerekiyor; daha uzun bir metin gerekli.")
 
     print(f"{'sözcük':>7}" + "".join(f"{o:>10}" for o in OLCULER))
     for s in satirlar:
@@ -64,8 +64,8 @@ def main() -> None:
         durum = "dayanıklı" if yayilim < DAYANIKLI_ESIK else "uzunluğa duyarlı"
         print(f"{o:<10}{yayilim:>9.1f}%   {durum}")
 
-    print("\nUzunlukları eşit olmayan metinleri karşılaştıracaksanız ya parçaları "
-          "eşitleyin\n(analyze_corpus(..., segment_size=...)) ya da dayanıklı bir ölçü seçin.")
+    print("\nUzunlukları eşit olmayan metinler karşılaştırılacaksa ya parçalar "
+          "eşitlenmeli\n(analyze_corpus(..., segment_size=...)) ya da dayanıklı bir ölçü seçilmelidir.")
 
     CIKTI_DIZINI.mkdir(parents=True, exist_ok=True)
     yol = CIKTI_DIZINI / "uzunluk_duyarliligi.csv"

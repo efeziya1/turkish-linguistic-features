@@ -1,10 +1,10 @@
-"""Örneklerin ortak demo korpusu.
+"""Örneklerin ortak demo derlemi.
 
-Depoda korpus yok. Bir örnek korpus ya da dosya argümanı almadan
+Depoda derlem yok. Bir örnek derlem ya da dosya argümanı almadan
 çalıştırılırsa bu küçük metinler kullanılır. İçerik bu depo için yazıldı;
 telif sorunu yok.
 
-İki etiket, ikişer metin, her biri ~100 sözcük. Gerçek bir korpusun yerini
+İki etiket, ikişer metin, her biri ~100 sözcük. Gerçek bir derlemin yerini
 tutmaz — örneklerin **nasıl çalıştığını** göstermek için var, sayıları
 yorumlamak için değil.
 """
@@ -59,7 +59,7 @@ DEMO_METINLER = {
 
 
 def demo_korpus_yaz(dizin: Path) -> None:
-    """Demo korpusu ``Etiket_Başlık.txt`` düzeninde diske yazar."""
+    """Demo derlemi ``Etiket_Başlık.txt`` düzeninde diske yazar."""
     dizin.mkdir(parents=True, exist_ok=True)
     for ad, metin in DEMO_METINLER.items():
         (dizin / f"{ad}.txt").write_text(metin, encoding="utf-8")
