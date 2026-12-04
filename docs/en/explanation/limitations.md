@@ -67,7 +67,7 @@ When spaCy splits a word into several tokens, the tool takes the word's part of 
 morphological tags from the first token. For example, `sosyo-ekonomik` is an adjective but
 is counted as a noun. This only affects the features that use these tags; it does not
 touch the word, syllable and sentence counts or the readability formulas. In the newspaper
-columns, 0.65% of Turkish words and 2.70% of English words are split into more than one
+columns, 0.47% of Turkish words and 2.55% of English words are split into more than one
 token.
 
 ### Turkish morphology depends on Akana
@@ -158,7 +158,8 @@ More examples:
 A letter on its own is read by its name (`b` → be; Turkish `ğ` → yumuşak ge, `w` → dabılyu); a lowercase unit written apart after a
 number is read (`10 m` → on metre, `2 s` → iki saniye). Forms whose reading cannot be told from
 the text are not guessed; they are **left out** of the syllable count, such as e-mail and web
-addresses. In the newspaper columns, 0.04% of words are left out this way.
+addresses. In the newspaper columns, about 0.01% of Turkish words and 0.03% of English words are left out
+this way.
 
 ### Phonological measures are computed from letters
 
@@ -176,12 +177,10 @@ on short texts (Manning et al. 2008, p.81).
 
 ### The brevity slope depends on text length
 
-`brevity_b` is smaller in longer texts: in a Turkish collection of 159 novels the median is
-0.38 at 200 words and 0.21 at 5,000 words. Do not compare texts of different length with
+`brevity_b` is smaller in longer texts. Do not compare texts of different length with
 `brevity_b`; use `brevity_b_window`, the mean over sliding windows of 500 words. Both give
-`nan` for texts shorter than 500 words. Its value depends on the window size (about 0.33
-with 500 and 0.29 with 1,000 in the same collection), so compare only values computed with
-the same `brevity_window`.
+`nan` for texts shorter than 500 words. Its value depends on the window size, so compare only values
+computed with the same `brevity_window`.
 
 ### Measures that need human judgement are computed approximately
 

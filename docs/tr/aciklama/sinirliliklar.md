@@ -64,7 +64,7 @@ spaCy bir sözcüğü birden çok türceye (İng. *token*) ayırdığında araç
 biçimbilimsel etiketlerini ilk türceden alır. Sözgelimi `sosyo-ekonomik` sıfat olduğu halde
 ad sayılır. Bu yalnız bu etiketleri kullanan öznitelikleri etkiler; sözcük, seslem ve tümce
 sayımlarına ve okunabilirlik formüllerine dokunmaz. Köşe yazılarında sözcüklerin Türkçede
-%0,65'i, İngilizcede %2,70'i birden çok türceye bölünür.
+%0,47'si, İngilizcede %2,55'i birden çok türceye bölünür.
 
 ### Türkçe biçimbilim Akana'ya bağlı
 
@@ -151,7 +151,7 @@ Başka örnekler:
 Tek başına harf adıyla okunur (`b` → be; `ğ` → yumuşak ge, `w` → dabılyu); sayıdan sonra ayrı yazılmış küçük harfli birim
 okunur (`10 m` → on metre, `2 s` → iki saniye). Okunuşu metinden belirlenemeyen biçimler
 tahmin edilmez, seslem sayımından **atlanır**: e-posta ve web adresleri gibi. Köşe yazılarında
-sözcüklerin %0,04'ü böyle atlanır.
+sözcüklerin Türkçede yaklaşık %0,01'i, İngilizcede %0,03'ü böyle atlanır.
 
 ### Sesbilimsel ölçüler harfle hesaplanır
 
@@ -169,12 +169,10 @@ uyar, kısa metinlerde güvenilir değildir (Manning vd. 2008, s.81).
 
 ### Kısalık yasası eğimi metin uzunluğuna bağlı
 
-`brevity_b` uzun metinde daha küçük çıkar: 159 romanlık bir Türkçe derlemde ortanca değer
-200 sözcükte 0,38, 5.000 sözcükte 0,21'dir. Uzunluğu farklı metinler `brevity_b` ile
+`brevity_b` uzun metinde daha küçük çıkar. Uzunluğu farklı metinler `brevity_b` ile
 karşılaştırılmaz; bunun için `brevity_b_window` vardır. Bu ölçü, 500 sözcüklük kayan
 pencerelerin ortalamasıdır. İki ölçü de 500 sözcükten kısa metinde `nan` döner. Değer pencere boyuna
-bağlıdır (aynı derlemde 500'lük pencerede yaklaşık 0,33, 1.000'likte 0,29); yalnız aynı
-`brevity_window` ile hesaplanan değerler karşılaştırılır.
+bağlıdır; yalnız aynı `brevity_window` ile hesaplanan değerler karşılaştırılır.
 
 ### İnsan yargısı gerektiren ölçüler yaklaşık hesaplanır
 
