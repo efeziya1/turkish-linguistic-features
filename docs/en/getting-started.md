@@ -90,7 +90,7 @@ What a few features say:
 |---|---|---|
 | `ttr` | 0.923 | Type-token ratio. 24 of the 26 words are distinct; only `this` and `sentence` occur twice. A short text stays close to 1; the ratio falls as a text grows. |
 | `word_len_mean` | 5.54 | 5.54 characters per word. |
-| `flesch_reading_ease` | 51.6 | Ordinary prose falls between 0 and 100, but that is not a hard limit; 50–60 is "fairly difficult", roughly high-school level. |
+| `flesch_reading_ease` | 51.6 | Ordinary prose falls between 0 and 100, but that is not a hard limit; 50–60 is "fairly difficult" (Flesch 1948, Table 5). |
 | `flesch_kincaid_grade` | 8.21 | US grade level. |
 | `ari` | 10.08 | Automated Readability Index, also a grade level. |
 | `coleman_liau` | 13.35 | Another grade level, from letters and sentences per 100 words. |

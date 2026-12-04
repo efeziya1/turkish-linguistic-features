@@ -114,7 +114,9 @@ The ordinal rule is Turkish only because Turkish writes ordinals as a digit foll
 English writes `3rd`, so it needs no such rule.
 
 When counting words, the tool removes punctuation by stripping the marks at the edges of the
-word, not by looking at tags. Every feature except the `syntactic` group counts this word.
+word, not by looking at tags. Most features count this word; the `syntactic` group counts spaCy's tokens, some readability
+formulas follow their source's rule (below), and the `morphological_akana` group counts the
+words Akana can analyse.
 
 ### Sentence
 

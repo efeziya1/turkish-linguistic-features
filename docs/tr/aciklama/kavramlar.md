@@ -112,7 +112,9 @@ Sıra sayısı kuralı Türkçeye özgüdür, çünkü Türkçede sıra sayısı
 yazılır; İngilizcede `3rd` yazıldığı için bu kurala gerek yoktur.
 
 Araç sözcük sayarken noktalamayı etikete bakarak değil, sözcüğün kenarındaki işaretleri
-atarak ayıklar. `syntactic` grubu dışındaki her öznitelik bu sözcüğü sayar.
+atarak ayıklar. Özniteliklerin çoğu bu sözcüğü sayar; `syntactic` grubu spaCy'nin türcelerini, bazı okunabilirlik
+formülleri kendi kaynaklarının kuralını (aşağıda), `morphological_akana` grubu Akana'nın
+çözümleyebildiği sözcükleri sayar.
 
 ### Tümce
 

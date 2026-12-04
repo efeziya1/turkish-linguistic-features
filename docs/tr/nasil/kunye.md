@@ -16,9 +16,9 @@ tlf.describe_feature("mattr")
  'group_label': 'Lexical richness & frequency',
  'description': 'moving-average TTR',
  'formula': 'mean TTR of every sliding window of mattr_window words',
- 'interpretation': 'TTR in a moving window, so unlike ttr it does not depend on text '
-                   'length; higher = fewer repeated words. The window here is 50 '
-                   'words.',
+ 'interpretation': 'TTR in a moving window, so it is much less affected by text '
+                   'length than ttr; higher = fewer repeated words. The window here '
+                   'is 50 words.',
  'scale': 'ratio_0_1',
  'inputs': ('raw_text',),
  'params': ('mattr_window',),

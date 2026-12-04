@@ -64,7 +64,7 @@ Below the minimum you get `nan`.
 ### 2. The required structure is absent
 
 `akana_derivational_suffix_ratio` has a zero denominator if the text contains no
-derivational suffixes. `parse_depth_mean` cannot produce a value if no
+suffixes. `parse_depth_mean` cannot produce a value if no
 sentence parses. `verb_dist_mean` cannot be measured unless the text has at least two verbs. In a text
 with no verbs, the tense and aspect shares of verbs cannot be computed.
 The `punct_…_ratio` features cannot be computed if the text has no punctuation marks.

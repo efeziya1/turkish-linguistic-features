@@ -1186,8 +1186,8 @@ FEATURE_CITATIONS: dict[str, str] = {
 FEATURE_INTERPRETATIONS: dict[str, str] = {
     # lexical — Covington & McFall (2010) abstract; McCarthy & Jarvis (2010) pp.381-382, 383;
     # Malvern et al. (2004) pp.25-29, 188
-    'mattr': 'TTR in a moving window, so unlike ttr it does not depend on text length; higher = '
-             'fewer repeated words. The window here is 50 words.',
+    'mattr': 'TTR in a moving window, so it is much less affected by text length than ttr; '
+             'higher = fewer repeated words. The window here is 50 words.',
     'mtld': 'Higher = a more varied vocabulary. In McCarthy & Jarvis\'s tests it was the only '
             'diversity index that did not vary with text length.',
     'vocd_d': 'Higher = a more varied vocabulary; D values usually fall between 10 and 100. It '

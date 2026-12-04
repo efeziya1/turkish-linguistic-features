@@ -63,7 +63,7 @@ Metin sınırın altındaysa `nan` döner.
 
 ### 2. Gereken yapı yok
 
-`akana_derivational_suffix_ratio` metinde hiç türetme eki bulamazsa paydası sıfır
+`akana_derivational_suffix_ratio` metinde hiç ek bulamazsa paydası sıfır
 olur. `parse_depth_mean` tümce ayrıştırılamazsa değer üretemez.
 `verb_dist_mean` metinde en az iki eylem yoksa ölçülemez. Hiç eylem içermeyen bir metinde
 eylemlerin zaman ve görünüş oranları hesaplanamaz.
