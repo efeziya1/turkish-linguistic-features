@@ -59,21 +59,21 @@ düzenlenmez ve her zaman testlerle aynıdır.
 
 Bir anahtarın birden çok kaynak örneği olabilir; her biri ayrı satır.
 
-**Doğrulama adayı — 143 öznitelik** (62 karşılaştırma: bir öznitelik, mümkün olduğunda birden çok yayımlanmış örnekle sınanmıştır)
+**Doğrulama adayı — 142 öznitelik** (62 karşılaştırma: bir öznitelik, mümkün olduğunda birden çok yayımlanmış örnekle sınanmıştır)
 
 | Durum | Öznitelik sayısı |
 |---|---|
 | ✅ örtüşen | 23 |
-| 🔍 açık — kaynakta sayısal örnek yok | 120 |
+| 🔍 açık — kaynakta sayısal örnek yok | 119 |
 
 
-**Doğrulama adayı olmayan — 83 öznitelik.** Bunlarda aranacak yayımlanmış bir sayı yoktur.
+**Doğrulama adayı olmayan — 84 öznitelik.** Bunlarda aranacak yayımlanmış bir sayı yoktur.
 
 | Durum | Öznitelik sayısı |
 |---|---|
 | ⚪ yalın tanım — kaynak yok | 14 |
 | ⚫ etiket oranı — ölçü değil | 65 |
-| 🔧 araca özgü — uygulaması araca ait | 2 |
+| 🔧 araca özgü — uygulaması araca ait | 3 |
 | 📐 kalibre edilmiş — eşiği aracın kalibrasyonundan | 2 |
 
 ### Sayısal karşılaştırması olanlar
@@ -151,7 +151,7 @@ Bir anahtarın birden çok kaynak örneği olabilir; her biri ayrı satır.
 
 ### 🔍 Açık — doğrulanabilir, henüz doğrulanmadı
 
-120 anahtar. Kaynak formülü yayımlamış ama o formülün uygulandığı bir sayısal örnek vermemiş. Nicel dilbilimde bu olağandır. `yule_k` başka bir durumdur: Yule (1944) K değerlerini basar, ama bunları tek bir sözcük sınıfının, çoğunlukla adların, sözlükbirimleriyle hesaplar. Araç bütün sözcüklerin yüzey biçimini saydığı için aynı girdiyle karşılaştırılamaz. Bu öznitelikler **test edilmiyor demek değildir** — formül ve sınır durumları kendi test dosyalarında sınanıyor; burada takip edilen yalnız *kaynağın sayısıyla* karşılaştırma.
+119 anahtar. Kaynak formülü yayımlamış ama o formülün uygulandığı bir sayısal örnek vermemiş. Nicel dilbilimde bu olağandır. `yule_k` başka bir durumdur: Yule (1944) K değerlerini basar, ama bunları tek bir sözcük sınıfının, çoğunlukla adların, sözlükbirimleriyle hesaplar. Araç bütün sözcüklerin yüzey biçimini saydığı için aynı girdiyle karşılaştırılamaz. Bu öznitelikler **test edilmiyor demek değildir** — formül ve sınır durumları kendi test dosyalarında sınanıyor; burada takip edilen yalnız *kaynağın sayısıyla* karşılaştırma.
 
 | Anahtar | Kaynak | Durum |
 |---|---|---|
@@ -209,10 +209,9 @@ Bir anahtarın birden çok kaynak örneği olabilir; her biri ayrı satır.
 | `posdiv` | Deutsch, Jasbi & Shieber (2020) Definition 3.4 (POSdiv); natural logarithm (nats), the source uses bits | 🔍 |
 | `akana_suffix_bigram_entropy` | Shannon (1948) — the entropy formula; Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) | 🔍 |
 | `akana_verb_suffix_diversity` | Brezina & Pallotti (2019) p.107 (MC10: 10-verb samples; the authors call 10 arbitrary and give MC5 for short texts) and p.108 (100 random samples); only the within-sample variety is measured (close to MC10a, no between-sample component); suffixes from Akana (a Rust port of Zemberek's morphotactics), tag set from Akın & Akın (2007) | 🔍 |
-| `front_vowel_ratio` | Göksel & Kerslake (2005) ch. 2 (the vowel system, front/back) | 🔍 |
-| `back_vowel_ratio` | Göksel & Kerslake (2005) ch. 2 (the vowel system, front/back) | 🔍 |
-| `harmony_fronting_ratio` | Göksel & Kerslake (2005) §3.1 (fronting harmony); exceptions §3.4 — the measure counts them as disharmonic | 🔍 |
-| `harmony_rounding_ratio` | Göksel & Kerslake (2005) §3.1 (rounding harmony); strictly a suffix phenomenon, measured here as a whole-word pattern | 🔍 |
+| `front_vowel_ratio` | Harrison, Dras & Kapicioglu (2002) p.222, (6), vowel frequencies by front and back class; vowel classes as in Göksel & Kerslake (2005) ch. 2 | 🔍 |
+| `back_vowel_ratio` | Harrison, Dras & Kapicioglu (2002) p.222, (6), vowel frequencies by front and back class; vowel classes as in Göksel & Kerslake (2005) ch. 2 | 🔍 |
+| `harmony_fronting_ratio` | Harrison, Dras & Kapicioglu (2002) p.220, (2), level of backness harmony (share of harmonic words), and p.222, fn. 4, monosyllables excluded; the same measure as the "percentage of harmonic words" of their harmony calculator, Mayer et al. (2010) p.10; fronting harmony as in Göksel & Kerslake (2005) §3.1, the exceptions of §3.4 count as disharmonic | 🔍 |
 | `syllable_count` | Kincaid et al. (1975) p.38, "Instructions for Recalculated Flesch Formula", step 3 "Count the number of syllables" | 🔍 |
 | `syllable_mean` | Flesch (1948) Formula A, wl; unit there = syllables per 100 words, here per word | 🔍 |
 | `syllable_1_ratio` | Bezirci & Yılmaz (2010) Table 1-c | 🔍 |
@@ -278,7 +277,7 @@ Bir anahtarın birden çok kaynak örneği olabilir; her biri ayrı satır.
 
 ### Doğrulama adayı olmayanlar
 
-83 anahtar. ⚪ olanlar yalın tanım (`punct_dash_ratio`, `uppercase_ratio`): alanyazın ölçüsü değil. ⚫ olanlar bir ölçü değil, dış bir etiket şemasının kategorisini sayıyor; şema kategori tanımlar, ölçüm yayımlamaz. 🔧 araca özgü olanların formülü bir kaynaktan gelir ama uygulaması araca aittir; 📐 kalibre edilmiş olanların eşiği aracın kalibrasyonundan gelir. Hiçbirinde aranacak bir sayı yok.
+84 anahtar. ⚪ olanlar yalın tanım (`punct_dash_ratio`, `uppercase_ratio`): alanyazın ölçüsü değil. ⚫ olanlar bir ölçü değil, dış bir etiket şemasının kategorisini sayıyor; şema kategori tanımlar, ölçüm yayımlamaz. 🔧 araca özgü olanların formülü bir kaynaktan gelir ama uygulaması araca aittir; 📐 kalibre edilmiş olanların eşiği aracın kalibrasyonundan gelir. Hiçbirinde aranacak bir sayı yok.
 
 | Anahtar | Kaynak | Durum |
 |---|---|---|
@@ -353,6 +352,7 @@ Bir anahtarın birden çok kaynak örneği olabilir; her biri ayrı satır.
 | `akana_causative_suffix_ratio` | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) | ⚫ |
 | `akana_question_particle_ratio` | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) | ⚫ |
 | `vowel_ratio` | — | ⚪ |
+| `harmony_rounding_ratio` | Göksel & Kerslake (2005) §3.1 — rounding harmony, strictly a suffix phenomenon; measuring the share of words that obey it as a whole-word pattern is this library's own decision | 🔧 |
 | `sent_syllable_mean` | — | ⚪ |
 | `punct_dash_ratio` | — | ⚪ |
 | `punct_ellipsis_ratio` | — | ⚪ |
@@ -506,8 +506,8 @@ Bir anahtarın birden çok kaynak örneği olabilir; her biri ayrı satır.
 | `verb_dist_mean` | QUITA §6.2.1 | 🔍 |
 | `posddev` | Deutsch, Jasbi & Shieber (2020) Definition 3.3 (POSDdev); computed over ratios, 12 UD tags | 🔍 |
 | `posdiv` | Deutsch, Jasbi & Shieber (2020) Definition 3.4 (POSdiv); natural logarithm (nats), the source uses bits | 🔍 |
-| `front_vowel_ratio` | Göksel & Kerslake (2005) ch. 2 (the vowel system, front/back) | 🔍 |
-| `back_vowel_ratio` | Göksel & Kerslake (2005) ch. 2 (the vowel system, front/back) | 🔍 |
+| `front_vowel_ratio` | Harrison, Dras & Kapicioglu (2002) p.222, (6), vowel frequencies by front and back class; vowel classes as in Göksel & Kerslake (2005) ch. 2 | 🔍 |
+| `back_vowel_ratio` | Harrison, Dras & Kapicioglu (2002) p.222, (6), vowel frequencies by front and back class; vowel classes as in Göksel & Kerslake (2005) ch. 2 | 🔍 |
 | `syllable_count` | Kincaid et al. (1975) p.38, "Instructions for Recalculated Flesch Formula", step 3 "Count the number of syllables" | 🔍 |
 | `syllable_mean` | Flesch (1948) Formula A, wl; unit there = syllables per 100 words, here per word | 🔍 |
 | `syllable_1_ratio` | Bezirci & Yılmaz (2010) Table 1-c | 🔍 |

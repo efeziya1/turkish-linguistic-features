@@ -67,7 +67,7 @@ oz["atesman"]         # 89.355  (Ateşman 1997 okunabilirlik)
 | Yayımlanmış bir örnekle sınanan öznitelik | 23 | 23 |
 | — örtüşen (✅) | 23 | 21 |
 | — tolerans dışında, nedeni açıklanmış (🟡) | 0 | 2 |
-| Yayımlanmış örnek bulunamadığı için sınanamayan öznitelik (🔍) | 120 | 110 |
+| Yayımlanmış örnek bulunamadığı için sınanamayan öznitelik (🔍) | 119 | 110 |
 
 Bir öznitelik, mümkün olduğunda birden çok yayımlanmış örnekle sınanmıştır.
 

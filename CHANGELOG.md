@@ -165,6 +165,11 @@ lemma-based values change.
   a literature measure and is verified against the source's worked example (1.5).
 - `akana_verb_suffix_diversity` has the scale `score`, not `count`: it is a mean over samples
   and is not a whole number.
+- `front_vowel_ratio` and `back_vowel_ratio` are shares of the vowels, not of all letters, as in
+  Harrison, Dras & Kapicioglu (2002); the two add up to 1, and both are kept. With no vowel they
+  are NaN. They and `harmony_fronting_ratio` now cite Harrison, Dras & Kapicioglu (2002) and are
+  literature measures; `harmony_rounding_ratio` is tool-specific: the rule is from Göksel &
+  Kerslake (2005), the measure is the library's.
 - The `hapax_ratio` citation says that de Vel (2000) counts only words of 3 or more characters
   and this library counts all words.
 - Stale counts in the docs corrected (features without a citation, secondary citations,

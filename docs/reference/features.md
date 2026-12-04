@@ -257,10 +257,10 @@ published is a separate question — see the
 | Key | Description | Interpretation | Formula | Requires | Source |
 |---|---|---|---|---|---|
 | `vowel_ratio` | share of vowels |  | `vowels / alphabet letters` | at least 1 alphabet letter | — |
-| `front_vowel_ratio` | share of front vowels |  | `front vowels / alphabet letters` | at least 1 alphabet letter | Göksel & Kerslake (2005) ch. 2 (the vowel system, front/back) |
-| `back_vowel_ratio` | share of back vowels |  | `back vowels / alphabet letters` | at least 1 alphabet letter | Göksel & Kerslake (2005) ch. 2 (the vowel system, front/back) |
-| `harmony_fronting_ratio` | share of words obeying front/back vowel harmony (TR only) |  | `words whose vowels are all front or all back / words with 2+ vowels` | at least 1 word with 2 vowels | Göksel & Kerslake (2005) §3.1 (fronting harmony); exceptions §3.4 — the measure counts them as disharmonic |
-| `harmony_rounding_ratio` | share of words obeying rounding vowel harmony (TR only) |  | `words where every vowel after an unrounded one is unrounded and every vowel after a rounded one is close-rounded or open-unrounded / words with 2+ vowels` | at least 1 word with 2 vowels | Göksel & Kerslake (2005) §3.1 (rounding harmony); strictly a suffix phenomenon, measured here as a whole-word pattern |
+| `front_vowel_ratio` | share of front vowels among vowels |  | `front vowels / vowels (front + back = 1)` | at least 1 vowel | Harrison, Dras & Kapicioglu (2002) p.222, (6), vowel frequencies by front and back class; vowel classes as in Göksel & Kerslake (2005) ch. 2 |
+| `back_vowel_ratio` | share of back vowels among vowels |  | `back vowels / vowels (front + back = 1)` | at least 1 vowel | Harrison, Dras & Kapicioglu (2002) p.222, (6), vowel frequencies by front and back class; vowel classes as in Göksel & Kerslake (2005) ch. 2 |
+| `harmony_fronting_ratio` | share of words obeying front/back vowel harmony (TR only) |  | `words whose vowels are all front or all back / words with 2+ vowels` | at least 1 word with 2 vowels | Harrison, Dras & Kapicioglu (2002) p.220, (2), level of backness harmony (share of harmonic words), and p.222, fn. 4, monosyllables excluded; the same measure as the "percentage of harmonic words" of their harmony calculator, Mayer et al. (2010) p.10; fronting harmony as in Göksel & Kerslake (2005) §3.1, the exceptions of §3.4 count as disharmonic |
+| `harmony_rounding_ratio` | share of words obeying rounding vowel harmony (TR only) |  | `words where every vowel after an unrounded one is unrounded and every vowel after a rounded one is close-rounded or open-unrounded / words with 2+ vowels` | at least 1 word with 2 vowels | Göksel & Kerslake (2005) §3.1 — rounding harmony, strictly a suffix phenomenon; measuring the share of words that obey it as a whole-word pattern is this library's own decision |
 | `syllable_count` | number of syllables |  | `sum of syllables over syllabifiable words` | non-empty text (0 when it has no syllabifiable words) | Kincaid et al. (1975) p.38, "Instructions for Recalculated Flesch Formula", step 3 "Count the number of syllables" |
 | `syllable_mean` | mean syllables per word |  | `mean syllables per syllabifiable word` | at least 1 syllabifiable word | Flesch (1948) Formula A, wl; unit there = syllables per 100 words, here per word |
 | `syllable_1_ratio` | share of words with 1 syllable |  | `words with 1 syllable / syllabifiable words` | at least 1 syllabifiable word | Bezirci & Yılmaz (2010) Table 1-c |
@@ -346,7 +346,7 @@ Created only when you pass `custom_ngrams` to `analyze()`.
 
 ## Bibliography
 
-59 works. Every citation above names at least one of these verbatim, and every entry here is named by at least one citation — both directions are tested.
+61 works. Every citation above names at least one of these verbatim, and every entry here is named by at least one citation — both directions are tested.
 
 **Akana**
 :   Akana — a Rust port of the Zemberek morphological analyser, with Python bindings (Altai Yapay Zeka Teknolojileri A.Ş.). Version 0.12.0. github.com/altaidevorg/akana
@@ -402,6 +402,9 @@ Created only when you pass `custom_ngrams` to `analyze()`.
 **Göksel & Kerslake (2005)**
 :   Göksel, A., & Kerslake, C. (2005). Turkish: A Comprehensive Grammar. London & New York: Routledge. 535 pp. ISBN 0-415-11494-2 (pbk), 0-415-21761-X (hbk).
 
+**Harrison, Dras & Kapicioglu (2002)**
+:   Harrison, K. D., Dras, M., & Kapicioglu, B. (2002). Agent-based modeling of the evolution of vowel harmony. Proceedings of the North East Linguistic Society 32, 217–236. hdl 20.500.14394/37069
+
 **Heaps (1978)**
 :   Heaps, H. S. (1978). Information Retrieval: Computational and Theoretical Aspects. New York: Academic Press. ISBN 0-12-335750-0.
 
@@ -437,6 +440,9 @@ Created only when you pass `custom_ngrams` to `analyze()`.
 
 **Malvern et al. (2004)**
 :   Malvern, D., Richards, B., Chipere, N., & Durán, P. (2004). Lexical Diversity and Language Development: Quantification and Assessment. Basingstoke: Palgrave Macmillan. ISBN 978-1-4039-0232-0. DOI 10.1057/9780230511804.
+
+**Mayer et al. (2010)**
+:   Mayer, T., Rohrdantz, C., Butt, M., Plank, F., & Keim, D. A. (2010). Visualizing vowel harmony. Linguistic Issues in Language Technology, 4(2). DOI 10.33011/lilt.v4i.1223
 
 **McCarthy & Jarvis (2007)**
 :   McCarthy, P. M., & Jarvis, S. (2007). vocd: A theoretical and empirical evaluation. Language Testing, 24(4), 459–488. DOI 10.1177/0265532207080767

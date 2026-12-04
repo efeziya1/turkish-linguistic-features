@@ -199,8 +199,8 @@ FEATURE_DESCRIPTIONS: dict[str, str] = {
     'akana_question_particle_ratio': 'share of question particles',
     # ── phonological ────────────────────────────────────────────────
     'vowel_ratio': 'share of vowels',
-    'front_vowel_ratio': 'share of front vowels',
-    'back_vowel_ratio': 'share of back vowels',
+    'front_vowel_ratio': 'share of front vowels among vowels',
+    'back_vowel_ratio': 'share of back vowels among vowels',
     'harmony_fronting_ratio': 'share of words obeying front/back vowel harmony (TR only)',
     'harmony_rounding_ratio': 'share of words obeying rounding vowel harmony (TR only)',
     'syllable_count': 'number of syllables',
@@ -431,8 +431,8 @@ FEATURE_FORMULAS: dict[str, str] = {
     'akana_question_particle_ratio': 'words with root Ques / analysed words',
     # ── phonological ────────────────────────────────────────────────
     'vowel_ratio': 'vowels / alphabet letters',
-    'front_vowel_ratio': 'front vowels / alphabet letters',
-    'back_vowel_ratio': 'back vowels / alphabet letters',
+    'front_vowel_ratio': 'front vowels / vowels (front + back = 1)',
+    'back_vowel_ratio': 'back vowels / vowels (front + back = 1)',
     'harmony_fronting_ratio':
         'words whose vowels are all front or all back / words with 2+ vowels',
     'harmony_rounding_ratio':
@@ -663,8 +663,8 @@ FEATURE_REQUIRES: dict[str, str] = {
     'akana_question_particle_ratio': 'at least 1 analysed word',
     # ── phonological ────────────────────────────────────────────────
     'vowel_ratio': 'at least 1 alphabet letter',
-    'front_vowel_ratio': 'at least 1 alphabet letter',
-    'back_vowel_ratio': 'at least 1 alphabet letter',
+    'front_vowel_ratio': 'at least 1 vowel',
+    'back_vowel_ratio': 'at least 1 vowel',
     'harmony_fronting_ratio': 'at least 1 word with 2 vowels',
     'harmony_rounding_ratio': 'at least 1 word with 2 vowels',
     'syllable_count': 'non-empty text (0 when it has no syllabifiable words)',
@@ -1020,15 +1020,24 @@ FEATURE_CITATIONS: dict[str, str] = {
         "Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın "
         '(2007)',
     # ── phonological ────────────────────────────────────────────
+    # Literature measure, share among vowels as in the source (2026-12-04, Efe).
     'front_vowel_ratio':
-        'Göksel & Kerslake (2005) ch. 2 (the vowel system, front/back)',
-    'back_vowel_ratio': 'Göksel & Kerslake (2005) ch. 2 (the vowel system, front/back)',
+        'Harrison, Dras & Kapicioglu (2002) p.222, (6), vowel frequencies by front and back '
+        'class; vowel classes as in Göksel & Kerslake (2005) ch. 2',
+    'back_vowel_ratio':
+        'Harrison, Dras & Kapicioglu (2002) p.222, (6), vowel frequencies by front and back '
+        'class; vowel classes as in Göksel & Kerslake (2005) ch. 2',
+    # Literature measure: Harrison et al. publish it for Turkic corpora (2026-12-04, Efe).
     'harmony_fronting_ratio':
-        'Göksel & Kerslake (2005) §3.1 (fronting harmony); exceptions §3.4 — the '
-        'measure counts them as disharmonic',
+        'Harrison, Dras & Kapicioglu (2002) p.220, (2), level of backness harmony (share of '
+        'harmonic words), and p.222, fn. 4, monosyllables excluded; the same measure as the '
+        '"percentage of harmonic words" of their harmony calculator, Mayer et al. (2010) p.10; '
+        'fronting harmony as in Göksel & Kerslake (2005) §3.1, the exceptions of §3.4 count as '
+        'disharmonic',
     'harmony_rounding_ratio':
-        'Göksel & Kerslake (2005) §3.1 (rounding harmony); strictly a suffix '
-        'phenomenon, measured here as a whole-word pattern',
+        'Göksel & Kerslake (2005) §3.1 — rounding harmony, strictly a suffix phenomenon; '
+        "measuring the share of words that obey it as a whole-word pattern is this library's "
+        'own decision',
     # Flesch (1948) p.223 defines "average word length in syllables" as an
     # element of its own; Ateşman (1997) p.73 adapts Flesch's formula. The
     # measure is not language-specific. The CV of syllables is not a named
@@ -1333,6 +1342,10 @@ BIBLIOGRAPHY: dict[str, str] = {
     'Göksel & Kerslake (2005)':
         'Göksel, A., & Kerslake, C. (2005). Turkish: A Comprehensive Grammar. '
         'London & New York: Routledge. 535 pp. ISBN 0-415-11494-2 (pbk), 0-415-21761-X (hbk).',
+    'Harrison, Dras & Kapicioglu (2002)':
+        'Harrison, K. D., Dras, M., & Kapicioglu, B. (2002). Agent-based modeling of the '
+        'evolution of vowel harmony. Proceedings of the North East Linguistic Society 32, '
+        '217–236. hdl 20.500.14394/37069',
     'Heaps (1978)':
         'Heaps, H. S. (1978). Information Retrieval: Computational and Theoretical '
         'Aspects. New York: Academic Press. ISBN 0-12-335750-0.',
@@ -1379,6 +1392,10 @@ BIBLIOGRAPHY: dict[str, str] = {
         'Malvern, D., Richards, B., Chipere, N., & Durán, P. (2004). Lexical '
         'Diversity and Language Development: Quantification and Assessment. '
         'Basingstoke: Palgrave Macmillan. ISBN 978-1-4039-0232-0. DOI 10.1057/9780230511804.',
+    'Mayer et al. (2010)':
+        'Mayer, T., Rohrdantz, C., Butt, M., Plank, F., & Keim, D. A. (2010). Visualizing '
+        'vowel harmony. Linguistic Issues in Language Technology, 4(2). '
+        'DOI 10.33011/lilt.v4i.1223',
     'McCarthy & Jarvis (2007)':
         'McCarthy, P. M., & Jarvis, S. (2007). vocd: A theoretical and empirical '
         'evaluation. Language Testing, 24(4), 459–488. DOI 10.1177/0265532207080767',

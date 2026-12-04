@@ -87,7 +87,7 @@ names that are ordinary words too: in *Kitabı Sevgi bana verdi* 'Sevgi gave me 
 
 ### Most features have no published example
 
-Of the **143 candidate features, 23 were compared with a published example and all matched** (✅). For **120**, no
+Of the **142 candidate features, 23 were compared with a published example and all matched** (✅). For **119**, no
 published example was found in the sources (🔍 open): most sources publish a formula but
 no example of applying it to a text.
 Details: [The verification system](verification.md).

@@ -91,10 +91,11 @@ def vowel_ratios(text: str, lang: str = "tr") -> dict[str, float]:
 
     Payda Latin harflerinin sayısıdır (``alphabet._latin_harfleri``: iki alfabenin 32 harfi,
     aksanlı harf düz karşılığıyla, ``â`` → ``a``, ``é`` → ``e``; 2026-11-29, Efe). Boşluk,
-    rakam, noktalama ve öteki harfler sayılmaz. İnce ve kalın oranları **tüm harflere**
-    bölünür (2026-09-16, Efe): ünlülere bölünseydi toplamları hep 1 olur,
-    biri öbürünü tekrarlardı. Bu yüzden ``front + back = vowel_ratio``.
-    Latin harfi yoksa üçü de NaN.
+    rakam, noktalama ve öteki harfler sayılmaz. İnce ve kalın oranlarının paydası
+    **ünlülerdir** (2026-12-04, Efe; Harrison, Dras & Kapicioglu 2002 s.222 gibi); her ünlü
+    ya ince ya kalın olduğu için ``front + back = 1``. İkisi de verilir: hangisini
+    kullanacağını kullanıcı seçer. 2026-09-16 kararında payda bütün harflerdi.
+    Latin harfi yoksa üçü de NaN; harf var ama ünlü yoksa ince ve kalın NaN.
     """
     _dil_denetle(lang)
     harfler = _latin_harfleri(text, lang)
@@ -104,9 +105,11 @@ def vowel_ratios(text: str, lang: str = "tr") -> dict[str, float]:
     on = sum(1 for c in harfler if c in _ON)
     arka = sum(1 for c in harfler if c in _ARKA)
     unlu = sum(1 for c in harfler if c in _UNLULER)
+    if not unlu:
+        return {"vowel_ratio": 0.0, "front_vowel_ratio": math.nan, "back_vowel_ratio": math.nan}
     return {"vowel_ratio": round(unlu / n, 5),
-            "front_vowel_ratio": round(on / n, 5),
-            "back_vowel_ratio": round(arka / n, 5)}
+            "front_vowel_ratio": round(on / unlu, 5),
+            "back_vowel_ratio": round(arka / unlu, 5)}
 
 
 def vowel_harmony_ratios(surface_tokens: list[str], lang: str = "tr") -> dict[str, float]:

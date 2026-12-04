@@ -116,6 +116,8 @@ ARACA_OZGU_ANAHTARLARI = frozenset({
     "punct_entropy",            # Shannon'ın formülü, noktalamaya uygulama bizim
     "sent_len_entropy",         # Shannon'ın formülü, cümle uzunluğuna bizim
     "polysyllabic_word_ratio",  # SMOG'un girdisinin oran biçimi, McLaughlin'in değil
+    # Kavram dilbilgisinden (ön/art ünlü, uyum), ölçü bizim (2026-12-04, Efe).
+    "harmony_rounding_ratio",
 })
 KALIBRE_ANAHTARLARI = frozenset({
     "short_sent_ratio",         # eşik kendi kalibrasyonumuzdan
