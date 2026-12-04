@@ -41,7 +41,7 @@ By definition, some of the 229 features are **not even candidates** for verifica
 |---|---|
 | ⚪ **plain definition** | No source. `punct_dash_ratio` means "dashes / all punctuation marks"; there is no number in the literature to look for. |
 | ⚫ **tag ratio** | Not a measure but a count of an external scheme's categories. `pos_noun_ratio` → UD, `akana_case_loc_ratio` → Akana. **A scheme defines categories; it does not publish measurements** — de Marneffe's paper does not print "case_loc_ratio = 0.07", and could not. |
-| 🔧 **tool-specific** | The formula is from a source, **what it is applied to is the tool's**. `sent_len_entropy` is Shannon's entropy, but applying it to sentence lengths is the tool's decision. Nobody has published this measure. |
+| 🔧 **tool-specific** | The formula is from a source, **what it is applied to is the tool's**. `sent_len_entropy` is Shannon's entropy, but applying it to sentence lengths is the tool's decision. In `harmony_rounding_ratio` the rule (rounding harmony) is from the grammar; measuring the share of words that follow it is the tool's. Nobody has published this measure. |
 | 📐 **calibrated** | The threshold comes from the tool's own calibration: `long_sent_ratio`. Testing the tool against its own calibration would be reading its own answer sheet. |
 
 In Turkish, **87 features** are one of these four; the remaining **142 features** are

@@ -40,7 +40,7 @@ yayımladığı sonuç bulunur ve aracın sonucuyla karşılaştırılır. Doğr
 |---|---|
 | ⚪ **yalın tanım** (İng. *plain definition*) | Kaynağı yoktur. `punct_dash_ratio` "tire / bütün noktalama işaretleri" demektir; alanyazında aranacak bir sayı yoktur. |
 | ⚫ **etiket oranı** (İng. *tag ratio*) | Bir ölçü değil, dış bir şemanın kategorisini sayıyor. `pos_noun_ratio` → UD, `akana_case_loc_ratio` → Akana. **Şema kategori tanımlar, ölçüm yayımlamaz** — de Marneffe'in makalesinde "case_loc_ratio = 0,07" gibi bir sonuç yoktur, olamaz. |
-| 🔧 **araca özgü** (İng. *tool-specific*) | Formül bir kaynaktan, **nereye uygulanacağı araçtan**. `sent_len_entropy` Shannon'ın entropisidir, ama tümce uzunluklarına uygulanması aracın kararıdır. Bu ölçüyü kimse yayımlamadı. |
+| 🔧 **araca özgü** (İng. *tool-specific*) | Formül bir kaynaktan, **nereye uygulanacağı araçtan**. `sent_len_entropy` Shannon'ın entropisidir, ama tümce uzunluklarına uygulanması aracın kararıdır. `harmony_rounding_ratio`'da kural (küçük ünlü uyumu) dilbilgisinden, kurala uyan sözcüklerin payını ölçmek araçtandır. Bu ölçüyü kimse yayımlamadı. |
 | 📐 **kalibre edilmiş** (İng. *calibrated*) | Eşik aracın kendi kalibrasyonundan gelir: `long_sent_ratio`. Aracı kendi kalibrasyonuyla sınamak, cevabı yine kendisinden almak olurdu. |
 
 Türkçede **87 öznitelik** bu dört türden biridir; kalan **142 öznitelik** doğrulama adayıdır.

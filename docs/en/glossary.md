@@ -82,7 +82,7 @@ documentation.
 | **literature measure** | alanyazın ölçüsü | A measure with a name in the literature; it has a citation |
 | **tag ratio** | etiket oranı | The share of one category of an external tag scheme |
 | **plain definition** | yalın tanım | A definition without a source |
-| **tool-specific** | araca özgü | Formula from a source; what it is applied to, from this tool |
+| **tool-specific** | araca özgü | Formula or concept from a source; the measure and what it is applied to, from this tool |
 | **calibrated** | kalibre edilmiş | Threshold from this tool's own corpus measurement |
 | **primary source** | birincil kaynak | The publication that proposed the measure |
 | **secondary source** | ikincil kaynak | A source that reports the measure from another publication |

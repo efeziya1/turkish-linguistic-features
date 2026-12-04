@@ -13,7 +13,7 @@ By the kind of source they rest on, the 229 Turkish features fall into five type
 | **Literature measure** | 142 | A measure proposed in the literature; it has a citation | `mattr`, `mtld`, `atesman` |
 | **Tag ratio** | 65 | The share of a tag that spaCy or Akana gives to words; the citation points at the scheme that defines the tag, not at a measure | `pos_noun_ratio` (Universal Dependencies), `akana_case_loc_ratio` (Akana) |
 | **Plain definition** | 17 | Not based on a named measure in the literature; no citation | `question_sent_ratio`: the share of sentences ending in a question mark |
-| **Tool-specific** | 3 | The formula comes from the literature; what it is applied to is this tool's decision | `sent_len_entropy`: Shannon entropy applied to sentence lengths |
+| **Tool-specific** | 3 | The formula or the concept comes from the literature; the measure and what it is applied to are this tool's decision | `sent_len_entropy`: Shannon entropy applied to sentence lengths; `harmony_rounding_ratio`: the share of words that follow the rounding harmony rule |
 | **Calibrated** | 2 | The threshold comes from this tool's corpus measurement | `short_sent_ratio`, `long_sent_ratio` |
 
 Of 229 keys, 212 have a citation and 17 do not. The type also decides whether a feature

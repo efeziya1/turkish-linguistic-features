@@ -112,6 +112,10 @@ this tool made. Their citations say so plainly:
   Shannon's; where it is applied is the tool's decision.
 - `polysyllabic_word_ratio`: the ratio form of SMOG's input. Not a measure
   McLaughlin defines.
+- `harmony_rounding_ratio`: the rounding harmony rule is from Göksel & Kerslake (2005, §3.1);
+  measuring the share of words that follow it is the tool's decision. Vowel harmony measures
+  in the literature count rounding by whether all vowels of a word agree in rounding, not by
+  this rule, so they cannot be compared with it.
 
 There is nothing wrong with using them; cite the source of the formula, but do not present
 the measure as that source's own.

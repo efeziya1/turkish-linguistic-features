@@ -92,7 +92,7 @@ ama formülü bir metne uyguladığı bir örnek vermez. Ayrıntı:
 1.0'a kadar anahtar adları ve Python'dan çağrılan adlar değişebilir; değişiklikler sürüm
 notlarında duyurulur.
 
-## Kullanırken bilmeniz gerekenler
+## Kullanırken bilinmesi gerekenler
 
 Bunlar aracın eksiği değildir: ölçülerin kendi davranışı, girdi
 gereksinimi ya da künye kuralıdır. Yine de sonuçları etkiler.
@@ -107,6 +107,10 @@ yazar:
   aracın kararıdır.
 - `polysyllabic_word_ratio`: SMOG'un girdisinin oran biçimidir. McLaughlin'in
   kendi ölçüsü değildir.
+- `harmony_rounding_ratio`: küçük ünlü uyumu kuralı Göksel ve Kerslake'tendir (2005, §3.1);
+  kurala uyan sözcüklerin payını ölçmek aracın kararıdır. Alanyazındaki ünlü uyumu ölçüleri
+  (Harrison vd. 2002) yuvarlaklığı bu kuralla değil, "bütün ünlüler aynı yuvarlaklıkta mı"
+  diye sayar; bu yüzden onlarla karşılaştırılamaz.
 
 Bunları kullanmakta sakınca yok; formülün kaynağı verilmeli, ama ölçü o
 kaynağın ölçüsü gibi gösterilmemelidir.

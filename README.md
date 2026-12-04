@@ -102,6 +102,10 @@ python scripts/generate_verification_report.py  # regenerate the verification re
 python scripts/generate_feature_reference.py    # regenerate the feature reference
 ```
 
+`tests/test_doc_numbers.py` checks every count written in the docs (features, citations,
+verification statuses, group sizes) against the code. After adding or reclassifying a
+feature, regenerate the two files above and update the counts it reports.
+
 ## License
 
 MIT — see `LICENSE`. The word list `turkish_linguistic_features/data/kalyoncu_2025_ek1.txt`
