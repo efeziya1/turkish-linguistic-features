@@ -8,8 +8,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Literal, cast
 
-REPO_ROOT = Path(__file__).resolve().parents[1]
-MANIFEST = REPO_ROOT / "training/manifest.json"
+REPO_ROOT = Path(__file__).resolve().parents[2]
+MANIFEST = REPO_ROOT / "training/data/manifest.json"
 UD_DIR = REPO_ROOT / "plan/data/raw/ud-2.18"
 UD_VERSION = "2.18"
 TRAIN_BANKS = ("BOUN", "Penn", "Kenet", "Tourism", "FrameNet", "Atis")

@@ -6,7 +6,7 @@ için.
 
 Çalıştırma::
 
-    python scripts/kincaid_olcum.py
+    python scripts/olcum/kincaid_olcum.py
 
 Bu bir **test değil**, ölçüm aracı. Sonuçlar %1 göreli toleransı tutmuyor;
 nedeni doğrulama raporundaki `ari` sapma notunda yazılı.
@@ -18,7 +18,7 @@ from pathlib import Path
 
 import turkish_linguistic_features as tlf
 
-VERI = Path(__file__).resolve().parents[1] / "tests" / "veri" / "kincaid"
+VERI = Path(__file__).resolve().parents[2] / "tests" / "veri" / "kincaid"
 
 # Tablo 1 (basılı s.8-9) — ESKİ formüller: ARI, Fog Count, Flesch bandı.
 TABLO1: dict[int, tuple[float, float, str | None]] = {

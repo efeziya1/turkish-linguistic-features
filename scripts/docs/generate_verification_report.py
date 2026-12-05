@@ -6,7 +6,7 @@ tablolar. Kapsam listesi registry'den üretilir — elle tutulmaz, yani hiçbir
 
 Kullanım::
 
-    python scripts/generate_verification_report.py
+    python scripts/docs/generate_verification_report.py
 
 Bu dosya elle DÜZENLENMEZ. Karşılaştırma eklemek için aşağıdaki
 ``KARSILASTIRMALAR`` tablosuna satır yazın; testler
@@ -250,7 +250,7 @@ def _jing_liu(alan: str) -> float:
 # V=119/121 çıkıyor — kılavuzun bastığı değerlerin aynısı. Kural tire ve
 # kesme işaretini böler (``forty-five`` → ``forty`` + ``five``); kılavuzun
 # kelime listesinde hiç tireli ya da kesmeli madde yok.
-# Aynı veri ``tests/test_frequency_structure.py``'de de duruyor
+# Aynı veri ``tests/features/test_frequency_structure.py``'de de duruyor
 # (``ORWELL_1984`` / ``ANIMAL_FARM``); ``test_quita_spektrumlari_ayni``
 # ikisinin ayrışmadığını sınıyor.
 def _rle(ciftler: list[tuple[int, int]]) -> list[int]:
@@ -409,7 +409,7 @@ def _cl_bizim() -> float:
 # Telif: ABD Donanması teknik raporu = ABD hükümet eseri, kamu malı.
 # Pasajlar tests/veri/kincaid/ altında; gerekçe o dizinin README'sinde.
 
-_KINCAID_VERI = Path(__file__).resolve().parents[1] / "tests" / "veri" / "kincaid"
+_KINCAID_VERI = Path(__file__).resolve().parents[2] / "tests" / "veri" / "kincaid"
 
 # Tablo 1, basılı s.8-9 — ESKİ formüller. (ARI, Flesch sınıf bandı)
 _KINCAID_T1_ARI = {
@@ -825,9 +825,9 @@ def rapor_satirlari(lang: str = "tr") -> list[dict[str, object]]:
 
 
 _BASLIK = """<!-- ÜRETİLMİŞ DOSYA — elle düzenlemeyin.
-     Kaynak: scripts/generate_verification_report.py
+     Kaynak: scripts/docs/generate_verification_report.py
      Yeniden üretmek için:
-       python scripts/generate_verification_report.py -->
+       python scripts/docs/generate_verification_report.py -->
 
 # Doğrulama raporu
 
@@ -843,9 +843,9 @@ Sayılar testlerin denetlediği karşılaştırma tablosundan üretilir; rapor e
 """
 
 _BASLIK_EN = """<!-- GENERATED FILE — do not edit by hand.
-     Source: scripts/generate_verification_report.py
+     Source: scripts/docs/generate_verification_report.py
      To regenerate:
-       python scripts/generate_verification_report.py -->
+       python scripts/docs/generate_verification_report.py -->
 
 # Verification report
 
@@ -933,7 +933,7 @@ _METIN = {
                    "basıyor (`8-9` = FRE 60-70 gibi). Aracın FRE'si bandın "
                    "içine düşüyor mu, ona bakıyor.\n\n"
                    "Pasaj metinleri `tests/veri/kincaid/`, ölçüm "
-                   "`scripts/kincaid_olcum.py`.\n\n"
+                   "`scripts/olcum/kincaid_olcum.py`.\n\n"
                    "| # | Vuruş | Sözcük | ARI kaynak | ARI araç | Fark "
                    "| FKGL kaynak | FKGL araç | Fark | FRE bandı |\n"
                    "|---|---|---|---|---|---|---|---|---|---|\n",
@@ -988,7 +988,7 @@ _METIN = {
                    "grade band (`8-9` = FRE 60-70, and so on). It asks whether "
                    "the tool's FRE falls inside that band.\n\n"
                    "Passage texts: `tests/veri/kincaid/`. Measurement: "
-                   "`scripts/kincaid_olcum.py`.\n\n"
+                   "`scripts/olcum/kincaid_olcum.py`.\n\n"
                    "| # | Strokes | Words | ARI source | ARI tool | Diff "
                    "| FKGL source | FKGL tool | Diff | FRE band |\n"
                    "|---|---|---|---|---|---|---|---|---|---|\n",
@@ -1171,7 +1171,7 @@ def uret(dil: str = "tr") -> str:
 DOSYA_ADI = {"tr": "dogrulama-raporu.md", "en": "verification-report.md"}
 
 if __name__ == "__main__":
-    belgeler = Path(__file__).resolve().parents[1] / "docs"
+    belgeler = Path(__file__).resolve().parents[2] / "docs"
     belgeler.mkdir(exist_ok=True)
     for _dil, _ad in DOSYA_ADI.items():
         _hedef = belgeler / _ad

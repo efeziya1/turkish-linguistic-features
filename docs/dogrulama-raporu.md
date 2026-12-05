@@ -1,7 +1,7 @@
 <!-- ÜRETİLMİŞ DOSYA — elle düzenlemeyin.
-     Kaynak: scripts/generate_verification_report.py
+     Kaynak: scripts/docs/generate_verification_report.py
      Yeniden üretmek için:
-       python scripts/generate_verification_report.py -->
+       python scripts/docs/generate_verification_report.py -->
 
 # Doğrulama raporu
 
@@ -435,7 +435,7 @@ Ana tablodaki iki 🟡 karşılaştırmanın (`ari`, `flesch_kincaid_grade`) day
 
 **FRE bandı** sütunu ayrı bir kontrol: Tablo 1'in Flesch sütunu 0-100 puanı değil, Flesch'in kendi sınıf bandını basıyor (`8-9` = FRE 60-70 gibi). Aracın FRE'si bandın içine düşüyor mu, ona bakıyor.
 
-Pasaj metinleri `tests/veri/kincaid/`, ölçüm `scripts/kincaid_olcum.py`.
+Pasaj metinleri `tests/veri/kincaid/`, ölçüm `scripts/olcum/kincaid_olcum.py`.
 
 | # | Vuruş | Sözcük | ARI kaynak | ARI araç | Fark | FKGL kaynak | FKGL araç | Fark | FRE bandı |
 |---|---|---|---|---|---|---|---|---|---|

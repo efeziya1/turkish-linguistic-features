@@ -1,7 +1,7 @@
 <!-- GENERATED FILE — do not edit by hand.
-     Source: scripts/generate_verification_report.py
+     Source: scripts/docs/generate_verification_report.py
      To regenerate:
-       python scripts/generate_verification_report.py -->
+       python scripts/docs/generate_verification_report.py -->
 
 # Verification report
 
@@ -436,7 +436,7 @@ The 18 comparisons behind the two 🟡 rows in the main table (`ari`, `flesch_ki
 
 The **FRE band** column is a separate check: Table 1's Flesch column prints not a 0-100 score but Flesch's own grade band (`8-9` = FRE 60-70, and so on). It asks whether the tool's FRE falls inside that band.
 
-Passage texts: `tests/veri/kincaid/`. Measurement: `scripts/kincaid_olcum.py`.
+Passage texts: `tests/veri/kincaid/`. Measurement: `scripts/olcum/kincaid_olcum.py`.
 
 | # | Strokes | Words | ARI source | ARI tool | Diff | FKGL source | FKGL tool | Diff | FRE band |
 |---|---|---|---|---|---|---|---|---|---|

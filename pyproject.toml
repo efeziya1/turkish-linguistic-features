@@ -100,8 +100,8 @@ ignore = ["UP038"]
 [tool.ruff.lint.per-file-ignores]
 # Üreticilerdeki uzun satırlar üretilen Markdown tablolarının kendisi;
 # bölmek rapor çıktısını değiştirir.
-"scripts/generate_verification_report.py" = ["E501"]
-"scripts/generate_feature_reference.py" = ["E501"]
+"scripts/docs/generate_verification_report.py" = ["E501"]
+"scripts/docs/generate_feature_reference.py" = ["E501"]
 
 [tool.mypy]
 packages = ["turkish_linguistic_features", "training"]

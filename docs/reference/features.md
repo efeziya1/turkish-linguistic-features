@@ -4,9 +4,9 @@ hide:
 ---
 
 <!-- GENERATED FILE — do not edit by hand.
-     Source: scripts/generate_feature_reference.py
+     Source: scripts/docs/generate_feature_reference.py
      To regenerate:
-       python scripts/generate_feature_reference.py -->
+       python scripts/docs/generate_feature_reference.py -->
 
 # Feature reference
 

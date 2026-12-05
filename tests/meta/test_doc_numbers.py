@@ -25,11 +25,11 @@ from pathlib import Path
 import pytest
 
 import turkish_linguistic_features as tlf
-from scripts import generate_verification_report as G
+from scripts.docs import generate_verification_report as G
 
 pytestmark = [pytest.mark.tr_model, pytest.mark.en_model, pytest.mark.cmudict]
 
-KOK = Path(__file__).resolve().parents[1]
+KOK = Path(__file__).resolve().parents[2]
 
 COZUMLEYICI_GIRDILERI = {"pos_data", "lemma_tokens", "morph_tags", "morpheme_lists", "dep_data"}
 

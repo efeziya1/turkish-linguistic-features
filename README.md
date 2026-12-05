@@ -98,11 +98,11 @@ Full signatures: [Public API](https://efeziya1.github.io/turkish-linguistic-feat
 pip install -r requirements.txt
 pytest                          # pytest -m "" also runs the slow test
 ruff check .
-python scripts/generate_verification_report.py  # regenerate the verification reports
-python scripts/generate_feature_reference.py    # regenerate the feature reference
+python scripts/docs/generate_verification_report.py  # regenerate the verification reports
+python scripts/docs/generate_feature_reference.py    # regenerate the feature reference
 ```
 
-`tests/test_doc_numbers.py` checks every count written in the docs (features, citations,
+`tests/meta/test_doc_numbers.py` checks every count written in the docs (features, citations,
 verification statuses, group sizes) against the code. After adding or reclassifying a
 feature, regenerate the two files above and update the counts it reports.
 

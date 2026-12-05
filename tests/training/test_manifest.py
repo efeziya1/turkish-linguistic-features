@@ -1,6 +1,6 @@
 import pytest
 
-from training.manifest import ManifestError, build_manifest, load_manifest, select, write_manifest
+from training.data.manifest import ManifestError, build_manifest, load_manifest, select, write_manifest
 
 
 def _setup(tmp_path):

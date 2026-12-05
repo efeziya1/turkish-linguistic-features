@@ -12,5 +12,5 @@ repos:
       - id: plan-encrypted
         name: plan/ git-crypt ile şifreli mi
         language: python
-        entry: python scripts/check_plan_encrypted.py
+        entry: python scripts/hooks/check_plan_encrypted.py
         files: ^plan/

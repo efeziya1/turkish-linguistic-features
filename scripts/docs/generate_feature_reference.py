@@ -6,7 +6,7 @@ kaynağı okur.
 
 Kullanım::
 
-    python scripts/generate_feature_reference.py
+    python scripts/docs/generate_feature_reference.py
 
 Bu dosya elle DÜZENLENMEZ.
 """
@@ -28,9 +28,9 @@ hide:
 ---
 
 <!-- GENERATED FILE — do not edit by hand.
-     Source: scripts/generate_feature_reference.py
+     Source: scripts/docs/generate_feature_reference.py
      To regenerate:
-       python scripts/generate_feature_reference.py -->
+       python scripts/docs/generate_feature_reference.py -->
 
 # Feature reference
 
@@ -117,7 +117,7 @@ def uret() -> str:
 
 
 if __name__ == "__main__":
-    hedef = Path(__file__).resolve().parents[1] / "docs" / "reference"
+    hedef = Path(__file__).resolve().parents[2] / "docs" / "reference"
     hedef.mkdir(parents=True, exist_ok=True)
     yol = hedef / "features.md"
     yol.write_text(uret(), encoding="utf-8")

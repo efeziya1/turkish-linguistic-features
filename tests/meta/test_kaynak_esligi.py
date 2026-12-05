@@ -20,7 +20,7 @@ import math
 
 import pytest
 
-from scripts.generate_verification_report import METIN_1, METIN_2, METIN_3
+from scripts.docs.generate_verification_report import METIN_1, METIN_2, METIN_3
 from turkish_linguistic_features import analyze
 
 # Rapor iki dilde tam analiz yapıyor (conftest.py'deki kural).
@@ -88,7 +88,7 @@ def test_raporda_her_taban_anahtar_var(lang):
     Kapsam listesi ``analyze()``dan okunuyor, elle tutulmuyor — registry'ye
     yeni bir anahtar girdiğinde rapor kendiliğinden büyür.
     """
-    from scripts.generate_verification_report import ORNEK_METIN, rapor_satirlari
+    from scripts.docs.generate_verification_report import ORNEK_METIN, rapor_satirlari
     anahtarlar = {s["anahtar"] for s in rapor_satirlari(lang)}
     assert anahtarlar == set(analyze(ORNEK_METIN[lang], lang=lang))
 
@@ -96,7 +96,7 @@ def test_raporda_her_taban_anahtar_var(lang):
 @pytest.mark.parametrize("lang", ("tr", "en"))
 def test_raporda_uyusmazlik_yok(lang):
     """🔴 Yayın kapısı: açıklanmamış bir fark varsa T30 başlamaz."""
-    from scripts.generate_verification_report import UYUSMAZLIK, rapor_satirlari
+    from scripts.docs.generate_verification_report import UYUSMAZLIK, rapor_satirlari
     kotu = [s for s in rapor_satirlari(lang) if s["durum"] == UYUSMAZLIK]
     assert not kotu, f"açıklanmamış fark: {[s['anahtar'] for s in kotu]}"
 
@@ -104,7 +104,7 @@ def test_raporda_uyusmazlik_yok(lang):
 @pytest.mark.parametrize("lang", ("tr", "en"))
 def test_sapma_satirlarinin_gerekcesi_var(lang):
     """🟡 sayılmak için sapmanın NEDENİ yazılı olmalı — yoksa o bir ❌."""
-    from scripts.generate_verification_report import SAPMA, rapor_satirlari
+    from scripts.docs.generate_verification_report import SAPMA, rapor_satirlari
     gerekcesiz = [s["anahtar"] for s in rapor_satirlari(lang)
                   if s["durum"] == SAPMA and not s["gerekce"]]
     assert not gerekcesiz, f"gerekçesiz sapma: {gerekcesiz}"
@@ -115,7 +115,7 @@ def test_aritmetik_istisnasi_quita_ttr():
 
     İstisna yalnız gerekçe yazılıysa ve bizim değer kaynağın kendi aritmetiğini veriyorsa işler.
     """
-    from scripts.generate_verification_report import BIREBIR, rapor_satirlari
+    from scripts.docs.generate_verification_report import BIREBIR, rapor_satirlari
     ttr = [s for s in rapor_satirlari("tr") if s["anahtar"] == "ttr" and s["beklenen"] == 0.59]
     assert len(ttr) == 1
     s = ttr[0]
@@ -131,12 +131,12 @@ def test_rapor_guncel():
     """
     from pathlib import Path
 
-    from scripts.generate_verification_report import DOSYA_ADI, uret
-    belgeler = Path(__file__).resolve().parents[1] / "docs"
+    from scripts.docs.generate_verification_report import DOSYA_ADI, uret
+    belgeler = Path(__file__).resolve().parents[2] / "docs"
     for dil, ad in DOSYA_ADI.items():
         yol = belgeler / ad
         assert yol.read_text(encoding="utf-8") == uret(dil), (
-            f"docs/{ad} bayat — python scripts/generate_verification_report.py"
+            f"docs/{ad} bayat — python scripts/docs/generate_verification_report.py"
         )
 
 
@@ -147,7 +147,7 @@ def test_araca_ozgu_ve_kalibre_kunyeleri_isaretli():
     sözcük değişince sessizce kayar). Bunun bedeli listenin künyeden
     ayrışabilmesi; bu test onu yakalar.
     """
-    from scripts.generate_verification_report import (
+    from scripts.docs.generate_verification_report import (
         ARACA_OZGU_ANAHTARLARI,
         KALIBRE_ANAHTARLARI,
     )
@@ -172,11 +172,11 @@ def test_basvuru_guncel():
     """
     from pathlib import Path
 
-    from scripts.generate_feature_reference import uret as referans_uret
-    yol = (Path(__file__).resolve().parents[1] / "docs" / "reference"
+    from scripts.docs.generate_feature_reference import uret as referans_uret
+    yol = (Path(__file__).resolve().parents[2] / "docs" / "reference"
            / "features.md")
     assert yol.read_text(encoding="utf-8") == referans_uret(), (
-        "docs/reference/features.md bayat — python scripts/generate_feature_reference.py"
+        "docs/reference/features.md bayat — python scripts/docs/generate_feature_reference.py"
     )
 
 
@@ -189,7 +189,7 @@ def test_tdk_heceleme():
     Sayı karşılaştırması yetmez: yanlış yerden bölünmüş bir kelime doğru
     sayıda hece verebilir. Burada bölütlemenin kendisi sınanıyor.
     """
-    from scripts.generate_verification_report import UYUSMAZLIK, heceleme_satirlari
+    from scripts.docs.generate_verification_report import UYUSMAZLIK, heceleme_satirlari
     kotu = [(s["kelime"], s["bizim"], s["beklenen"])
             for s in heceleme_satirlari() if s["durum"] == UYUSMAZLIK]
     assert not kotu, f"TDK ile uyuşmayan heceleme: {kotu}"

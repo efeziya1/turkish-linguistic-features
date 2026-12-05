@@ -49,7 +49,7 @@ pip install -r requirements.txt      # -e . + pytest, mypy, ruff, pandas, wordfr
 
 python -m pytest                                  # slow testler hariç (addopts: -m 'not slow')
 python -m pytest -m ""                            # slow dahil (5 MB metin, ~18 dk)
-python -m pytest tests/test_lexical.py::test_adi  # tek test
+python -m pytest tests/features/test_lexical.py::test_adi  # tek test
 TLF_REQUIRE_MODELS=1 python -m pytest             # eksik dil verisi skip değil fail (CI böyle koşar)
 ruff check .
 mypy                                              # ayar: pyproject [tool.mypy]
@@ -60,10 +60,10 @@ Dil verisine ihtiyaç duyan testler `tr_model` / `en_model` / `cmudict` işaretl
 atlanır (`tests/conftest.py`).
 
 **Üretilen dosyalar elle düzenlenmez.** Registry ya da doğrulama tablosu değişince üreticiyi koş —
-`tests/test_kaynak_esligi.py` commit'lenmiş dosya bayatsa kırılır:
+`tests/meta/test_kaynak_esligi.py` commit'lenmiş dosya bayatsa kırılır:
 
-- `docs/reference/features.md` ← `python scripts/generate_feature_reference.py`
-- `docs/dogrulama-raporu.md`, `docs/verification-report.md` ← `python scripts/generate_verification_report.py`
+- `docs/reference/features.md` ← `python scripts/docs/generate_feature_reference.py`
+- `docs/dogrulama-raporu.md`, `docs/verification-report.md` ← `python scripts/docs/generate_verification_report.py`
 
 ## Mimari
 
@@ -84,7 +84,7 @@ Akış: `analyze()` (`_analyze.py`) → `Preprocessor.process()` (`pipeline/spac
   `requires` ve künye metinleri `features/_registry_texts.py`'de (yalnız veri). `describe_feature()`
   hepsini birleştirir.
 
-### Katman kuralı — `tests/test_import_katmanlari.py` denetler
+### Katman kuralı — `tests/meta/test_import_katmanlari.py` denetler
 
 - L0 (`alfabe`, `vocab`, `params`, `exceptions`, `_warnings`): paket içinden hiçbir şey import etmez.
 - L0b `birimler/` (sözcük `sozcuk.py`, tümce `tumce.py`, okunuş `okunus.py`): aracın tek sözcük ve tek
@@ -101,7 +101,7 @@ Test denetler. Kural Zeyrek döneminden kalma (2026-11-10'da Zeyrek kalktı); bo
 
 - **NaN (K4):** ölçülemeyen değer `math.nan`; sonsuz ya da istisna yok, boş metinde her şey NaN. Girdi
   listelerinin birbirine hizasızlığı ise ön işleme hatasıdır → `ValueError`.
-  `tests/test_faz1_kapisi.py` her public öznitelik fonksiyonunu boş ve tek elemanlı girdiyle çağırır; yeni
+  `tests/meta/test_faz1_kapisi.py` her public öznitelik fonksiyonunu boş ve tek elemanlı girdiyle çağırır; yeni
   fonksiyon `DURUMLAR` tablosuna eklenmezse `test_tablo_eksiksiz` kırılır.
 - **Küçük harf:** `alfabe._kucuk_harf(metin, lang)` — `str.lower()` Türkçe I/İ'yi bozar.
 - **Kelime:** POS'u `vocab.NON_WORD_POS` (PUNCT, SYM) dışında kalan token. `surface_tokens` noktalama
@@ -127,14 +127,14 @@ Test denetler. Kural Zeyrek döneminden kalma (2026-11-10'da Zeyrek kalktı); bo
    ekle. Ölçek grup varsayılanından farklıysa `FEATURE_SCALES`'e yaz (aynıysa yazma — test yasaklar);
    `FeatureParams` alanı kullanıyorsa `FEATURE_PARAMS`'a ekle.
 3. `test_faz1_kapisi.DURUMLAR`'a satır ekle.
-4. Anahtar sayıları (183 statik / TR 208 / EN 180) `tests/test_registry.py`, README, `CITATION.cff`,
+4. Anahtar sayıları (183 statik / TR 208 / EN 180) `tests/features/test_registry.py`, README, `CITATION.cff`,
    `mkdocs.yml` ve `docs/` altında geçiyor — birlikte güncelle, sonra iki üreticiyi koş.
-5. Kaynağın yayımladığı bir sayı varsa `scripts/generate_verification_report.py`'deki
-   `KARSILASTIRMALAR`'a ekle; rapor ve `tests/test_kaynak_esligi.py` aynı modülü okur.
+5. Kaynağın yayımladığı bir sayı varsa `scripts/docs/generate_verification_report.py`'deki
+   `KARSILASTIRMALAR`'a ekle; rapor ve `tests/meta/test_kaynak_esligi.py` aynı modülü okur.
 
 ## Depo notları
 
-- `plan/` git-crypt ile şifreli (`.gitattributes`); pre-commit hook'u (`scripts/check_plan_encrypted.py`)
+- `plan/` git-crypt ile şifreli (`.gitattributes`); pre-commit hook'u (`scripts/hooks/check_plan_encrypted.py`)
   düz metin plan dosyasının commit'ini engeller. `plan/benchmark/onnx/` ve `plan/benchmark/veri/` depoya
   girmez; ruff `plan/`'ı denetlemez.
 - Sürüm numarası yalnız `__init__.py` (`__version__`, hatch buradan okur), `CITATION.cff` ve

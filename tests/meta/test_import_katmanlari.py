@@ -6,7 +6,7 @@ Kural yazılı olmadığı sürece ihlal fark edilmiyor; bu dosya onu kodda tutu
 import ast
 from pathlib import Path
 
-KOK = Path(__file__).parent.parent / "turkish_linguistic_features"
+KOK = Path(__file__).parent.parent.parent / "turkish_linguistic_features"
 
 # L0 = paylaşılan çekirdek. Paket içinden hiçbir şey import etmez, yalnız stdlib.
 L0 = {"alphabet", "vocab", "params", "exceptions", "_warnings"}
