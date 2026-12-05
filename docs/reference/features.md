@@ -350,7 +350,7 @@ Created only when you pass `custom_ngrams` to `analyze()`.
 
 ## Bibliography
 
-64 works. Every citation above names at least one of these verbatim, and every entry here is named by at least one citation or a page of these docs — both directions are tested.
+63 works. Every citation above names at least one of these verbatim, and every entry here is named by at least one citation or a page of these docs — both directions are tested.
 
 **Akana**
 :   Akana — a Rust port of the Zemberek morphological analyzer, with Python bindings (Altai Yapay Zeka Teknolojileri A.Ş.). Version 0.12.0. github.com/altaidevorg/akana
@@ -450,9 +450,6 @@ Created only when you pass `custom_ngrams` to `analyze()`.
 
 **Malvern et al. (2004)**
 :   Malvern, D., Richards, B., Chipere, N., & Durán, P. (2004). Lexical Diversity and Language Development: Quantification and Assessment. Basingstoke: Palgrave Macmillan. ISBN 978-1-4039-0232-0. DOI 10.1057/9780230511804.
-
-**Manning et al. (2008)**
-:   Manning, C. D., Raghavan, P., & Schütze, H. (2008). Introduction to information retrieval. Cambridge University Press.
 
 **Mayer et al. (2010)**
 :   Mayer, T., Rohrdantz, C., Butt, M., Plank, F., & Keim, D. A. (2010). Visualizing vowel harmony. Linguistic Issues in Language Technology, 4(2). DOI 10.33011/lilt.v4i.1223

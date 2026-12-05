@@ -196,8 +196,8 @@ lemma-based values change.
 - The threshold calibration page says that repeated articles were removed from the corpora.
 - The limitations page explains syllable counting in both languages: the forms read aloud the
   same way, then what is specific to Turkish and to English.
-- The bibliography also lists the works the docs cite: Kalyoncu & Memiş (2024), Kalyoncu et al.
-  (2026) and Manning et al. (2008).
+- The bibliography also lists the works the docs cite: Kalyoncu & Memiş (2024) and Kalyoncu et
+  al. (2026).
 - Docs corrections: `describe_feature`'s `lang` defaults to `None`; the verification table by
   group lists every group; `guiraud_r`, not `heaps_beta`, is a secondary citation; TTR tends to
   fall with length rather than always falling; a corpus's `label` and `source` columns; the `+`

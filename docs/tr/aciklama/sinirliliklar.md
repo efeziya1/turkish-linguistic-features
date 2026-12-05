@@ -198,12 +198,11 @@ Yalnız İngilizcede okunan başka biçimler aşağıdaki tablodadır.
 birer harf listesidir. IPA çevriyazısıyla (İng. *transcription*) çalışılmaz; bu, ileriki
 sürümlere bırakıldı.
 
-### Heaps β kısa metinde güvenilir değil
+### Heaps β metin uzunluğundan etkilenir
 
 `heaps_beta` metin boyunca 20 eşit noktada ölçülür (Tweedie ve Baayen 1998, s.333); her
 metin aynı sayıda noktayla ölçülür. Değer en az 20 sözcüklük her metinde hesaplanır, daha
-kısa metinde `nan` döner. Yasa büyük derlemlerde iyi
-uyar, kısa metinlerde güvenilir değildir (Manning vd. 2008, s.81).
+kısa metinde `nan` döner. Değeri metin uzunluğundan etkilenir.
 
 ### Kısalık yasası eğimi metin uzunluğuna bağlı
 

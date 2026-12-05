@@ -207,12 +207,11 @@ the letters of the written text, not from phonemes; classes such as front and ba
 are letter lists. They do not work with IPA transcription; that is left for later
 versions.
 
-### Heaps β is unreliable on short texts
+### Heaps β is affected by text length
 
 `heaps_beta` is measured at 20 equally spaced points through the text (Tweedie & Baayen
 1998, p.333), so every text is measured with the same number of points. The value is
-computed for every text of 20 words or more; a shorter text gives `nan`. The law fits large collections well and is not reliable
-on short texts (Manning et al. 2008, p.81).
+computed for every text of 20 words or more; a shorter text gives `nan`. Its value is affected by text length.
 
 ### The brevity slope depends on text length
 

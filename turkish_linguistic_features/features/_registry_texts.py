@@ -1425,10 +1425,6 @@ BIBLIOGRAPHY: dict[str, str] = {
         'Malvern, D., Richards, B., Chipere, N., & Durán, P. (2004). Lexical '
         'Diversity and Language Development: Quantification and Assessment. '
         'Basingstoke: Palgrave Macmillan. ISBN 978-1-4039-0232-0. DOI 10.1057/9780230511804.',
-    # Cited in the docs (Heaps' law on short texts), not in a feature citation (2026-12-05, Efe).
-    'Manning et al. (2008)':
-        'Manning, C. D., Raghavan, P., & Schütze, H. (2008). Introduction to information '
-        'retrieval. Cambridge University Press.',
     'Mayer et al. (2010)':
         'Mayer, T., Rohrdantz, C., Butt, M., Plank, F., & Keim, D. A. (2010). Visualizing '
         'vowel harmony. Linguistic Issues in Language Technology, 4(2). '
