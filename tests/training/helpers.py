@@ -53,7 +53,12 @@ def tiny_encoder() -> ElectraModel:
 
 
 def tiny_vocab():
-    return build_vocab([sent_2_words()])
+    # The extra word lifts candidate lemma "yüz" to the count-2 threshold; its gold lemma is unique,
+    # so lemmas_out stays empty (no lemma aux head in the tiny model).
+    t = (("Noun", 0),)
+    word = WordExample("yüzü", (t, t), ("yüz", "yüz"), (0,), "NOUN", "_", "zz")
+    extra = SentenceExample("BOUN", "t2", (word,))
+    return build_vocab([sent_2_words(), extra])
 
 
 def tiny_batch():
@@ -67,4 +72,13 @@ def tiny_scorer(**kw):
 
 
 def tiny_run_dir(tmp_path: Path) -> Path:
-    raise NotImplementedError("Task 8")
+    from training.data.examples import write_examples
+    from training.train.loop import Recipe, train
+
+    data_dir = tmp_path / "data"
+    data_dir.mkdir()
+    for split in ("train", "dev"):
+        write_examples(data_dir / f"examples_{split}.jsonl.gz", [sent_2_words()])
+    train(Recipe("tiny", epochs=1, batch_sentences=1), 0, data_dir, tmp_path / "run",
+          encoder_factory=tiny_encoder, tokenizer=FakeTokenizer())
+    return tmp_path / "run"

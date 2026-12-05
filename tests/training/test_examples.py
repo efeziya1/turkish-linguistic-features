@@ -6,6 +6,7 @@ pytest.importorskip("transformers")
 from training.data.examples import (  # noqa: E402
     UPOS,
     Collator,
+    SentenceExample,
     WordExample,
     assign_window,
     build_vocab,
@@ -73,9 +74,17 @@ def test_collator_pads_with_false_masks():
 def test_encode_long_sentence_scores_every_word_in_one_window():
     words = tuple(WordExample(f"w{i}", ((("Noun", 0),),) * 2, ("a", "a"), (0,), "NOUN", "_", "a")
                   for i in range(700))
-    from training.data.examples import SentenceExample
     sent = SentenceExample("BOUN", "long", words)
     enc = encode(sent, FakeTokenizer(), build_vocab([sent]))
     assert len(enc) == 2
     assert sum(sum(r["train_mask"]) for r in enc) == 700
     assert all(len(r["input_ids"]) <= 512 for r in enc)
+
+
+def test_build_vocab_counts_lemma_once_per_word():
+    t = (("Noun", 0),)
+    twin = WordExample("x", (t, t), ("yüz", "yüz"), (0,), "NOUN", "_", "x")  # two candidates, same lemma
+    v = build_vocab([SentenceExample("BOUN", "s", (twin,))])
+    assert "yüz" not in v.lemmas_in
+    v = build_vocab([SentenceExample("BOUN", "s", (twin, twin))])
+    assert "yüz" in v.lemmas_in

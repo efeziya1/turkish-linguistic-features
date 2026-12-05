@@ -142,7 +142,7 @@ def build_vocab(train: Iterable[SentenceExample]) -> Vocab:
     for s in train:
         for w in s.words:
             tags.update(t for c in w.cands for t, _ in c)
-            cand_lemmas.update(w.cand_lemmas)
+            cand_lemmas.update(set(w.cand_lemmas))  # once per word
             for name, value in _feat_pairs(w.feats):
                 values.setdefault(name, set()).add(value)
             if w.upos != "PUNCT":

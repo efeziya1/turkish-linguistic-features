@@ -98,7 +98,8 @@ def test_scorer_aux_heads_and_loss():
     m = tiny_scorer(aux=sizes).eval()
     _, aux = m(**model_inputs(b))
     assert "upos" in aux and "feats:Case" in aux and aux["upos"].shape == (1, 2, sizes.upos)
-    assert aux_loss(aux, {k: b[k.replace("upos", "upos_label")] for k in aux}).item() > 0
+    labels = {k: b[{"upos": "upos_label", "lemma": "lemma_label"}.get(k, k)] for k in aux}
+    assert aux_loss(aux, labels).item() > 0
 
 
 def test_aux_loss_all_ignored_is_zero():

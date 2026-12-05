@@ -48,3 +48,21 @@ def smoke_remote() -> tuple[str, list[int]]:
 @app.local_entrypoint()
 def smoke() -> None:
     print(smoke_remote.remote())
+
+
+@app.function(gpu="T4", image=image, volumes={"/data": volume}, timeout=6 * 3600)
+def train_remote(recipe: str, seed: int, overrides: list[str]) -> dict:
+    from pathlib import Path
+
+    from training.train.loop import RECIPES, apply_overrides, train
+
+    run_name = recipe + ("+" + "+".join(overrides) if overrides else "")
+    out_dir = Path(f"/data/runs/{run_name}/seed{seed}")
+    metrics = train(apply_overrides(RECIPES[recipe], overrides), seed, Path("/data/examples"), out_dir)
+    volume.commit()
+    return metrics
+
+
+@app.local_entrypoint()
+def train(recipe: str, seed: int = 0, override: str = "") -> None:
+    print(train_remote.remote(recipe, seed, [o for o in override.split(",") if o]))
