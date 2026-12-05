@@ -189,6 +189,7 @@ lemma-based values change.
   verification table by group. The test checks these too.
 - The docs give the supported versions (Python 3.10 and later, spaCy 3.8 and later 3.x)
   instead of the versions the tool was tested with.
+- The threshold calibration page says that repeated articles were removed from the corpora.
 - `rr_mcintosh` is computed from the unrounded repeat rate; the rounded one gave 1.000001
   when every lemma occurs once, above the documented [0, 1].
 - `kalyoncu_kl` applies Kalyoncu's rule 2 (an inflected form of a listed word is in the list)

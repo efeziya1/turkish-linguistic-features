@@ -5,7 +5,7 @@
 Sözcüksel zenginlik (İng. *lexical richness*) öznitelikleri **metin uzunluğundan
 etkilenir.** TTR uzun metinde mutlaka düşer, `hapax_ratio` da düşer. 50.000
 sözcüklük bir romanla 800 sözcüklük bir köşe yazısı aynı tabloda karşılaştırılırsa
-ölçülen şey üslup değil, uzunluk olur. `mattr`, `mtld` ve `vocd_d` TTR'den
+ölçülen şey üslup değil, uzunluk olur. `mattr`, `hdd` ve `msttr` TTR'den
 daha az etkilenir
 ([ölçüm örneği](https://github.com/efeziya1/turkish-linguistic-features/blob/main/examples/09_uzunluk_duyarliligi.py)).
 

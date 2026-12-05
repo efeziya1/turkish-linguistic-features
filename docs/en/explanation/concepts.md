@@ -46,8 +46,9 @@ the universal tags do not: the -DI past and the -mIş past are separate
 `tense_past_ratio`.
 
 The ten `punct_…_ratio` keys (`punct_comma_ratio`, `punct_dash_ratio` …) are each
-mark type's share of all punctuation marks, so together they add up to 1. How much
-punctuation a text has is `punct_char_ratio` (punctuation marks / characters).
+mark type's share of all punctuation marks, so together they add up to 1. How many
+punctuation marks a text has is `punct_count`; how much punctuation it has for its
+length is `punct_char_ratio` (punctuation marks / characters).
 
 ## Group
 

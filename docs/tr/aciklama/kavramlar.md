@@ -46,8 +46,9 @@ evrensel etiketlerin ayırmadığı ayrımları da verir: -DI ve -mIş geçmişi
 `tense_past_ratio`'dur.
 
 On `punct_…_ratio` anahtarı (`punct_comma_ratio`, `punct_dash_ratio` …) her işaret
-türünün bütün noktalama işaretleri içindeki payıdır; toplamları 1 eder. Metinde ne
-kadar noktalama olduğunu `punct_char_ratio` söyler (noktalama işaretleri / karakterler).
+türünün bütün noktalama işaretleri içindeki payıdır; toplamları 1 eder. Metinde kaç
+noktalama işareti olduğunu `punct_count`, metnin uzunluğuna göre ne kadar noktalama
+olduğunu `punct_char_ratio` söyler (noktalama işaretleri / karakterler).
 
 ## Grup
 

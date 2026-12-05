@@ -30,8 +30,8 @@ Türkçe yazar sayısı, kümelerdeki yazar klasörü adları büyük-küçük h
 boşluk farkları birleştirilerek sayıldı; aynı yazar kümeler arasında farklı yazılmış
 olabiliyor (`canDundar` / `candundar`), ham adlarla sayım 162 verir.
 
-Tam derlem kullanıldı, örnekleme yapılmadı. Metinler paylaşılmaz, yalnız sayılar
-yayımlanır. Tümceler ve sözcükler `sentence` grubunun saydığı gibi, aracın varsayılan
+Tam derlem kullanıldı, örnekleme yapılmadı; tekrarlanan yazılar çıkarıldı. Metinler
+paylaşılmaz, yalnız sayılar yayımlanır. Tümceler ve sözcükler `sentence` grubunun saydığı gibi, aracın varsayılan
 tümce kuralı ve varsayılan sözcüğüyle sayıldı; ikisinin örnekli tanımı
 [Kavramlar](tr/aciklama/kavramlar.md#sozcuk-ve-tumce) sayfasında. Bir tümcenin uzunluğu
 içindeki sözcük sayısıdır. Yalnız bu uzunluklar gerektiği için başka öznitelik hesaplanmadı.
