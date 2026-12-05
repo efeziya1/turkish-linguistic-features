@@ -32,7 +32,7 @@ from collections import Counter
 
 import regex
 
-from ..alphabet import _ALFABE, _KARAKTER_HARFLERI, _latin_harfleri
+from ..alphabet import _KARAKTER_HARFLERI, _dil_denetle, _latin_harfleri
 
 # Karakter → işaret türü. Tür adları punct_{tür}_ratio anahtarlarının ortasıdır.
 _TUR: dict[str, str] = {
@@ -212,8 +212,7 @@ def char_freq_vector(text: str, lang: str) -> dict[str, float]:
     ValueError
         ``lang`` ``"tr"`` ya da ``"en"`` değilse.
     """
-    if lang not in _ALFABE:
-        raise ValueError(f"Unsupported language: {lang!r}. Expected one of: {sorted(_ALFABE)}")
+    _dil_denetle(lang)
     harfler = _KARAKTER_HARFLERI
     say = Counter(_latin_harfleri(text, lang))
     toplam = sum(say.values())

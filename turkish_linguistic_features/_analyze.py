@@ -21,7 +21,7 @@ from ._checks import (
     _is_list_like,
 )
 from ._warnings import MissingDependencyWarning, ParagraphStructureWarning
-from .alphabet import _ALFABE
+from .alphabet import _dil_denetle
 from .features.extractor import (
     _extract_features,
     _gruplari_denetle,
@@ -75,8 +75,7 @@ def _girdileri_denetle(lang: str, groups: list[str] | None) -> list[str] | None:
     Desteklenmeyen dil ya da bilinmeyen grup ``ValueError``; İngilizce hece verisi eksikse
     ``ModelNotFoundError``. Türkçe hece sayımı dış veri kullanmaz.
     """
-    if lang not in _ALFABE:
-        raise ValueError(f"Unsupported language: {lang!r}. Expected one of: {sorted(_ALFABE)}")
+    _dil_denetle(lang)
     groups = _check_groups(groups)
     _gruplari_denetle(groups)
     if lang == "en" and (groups is None or _HECE_GRUPLARI & set(groups)):
@@ -202,8 +201,7 @@ def ngram_matches(text: str, phrase: list[str] | int, lang: str = "tr",
     from .features.syntactic import _obek_denetle, word_ngram_frequencies, word_ngram_matches
 
     _check_text(text)
-    if lang not in _ALFABE:
-        raise ValueError(f"Unsupported language: {lang!r}. Expected one of: {sorted(_ALFABE)}")
+    _dil_denetle(lang)
     # A NumPy whole number counts as n too (np.arange, a pandas column; 2026-12-03, Efe).
     uzunluk = None
     if isinstance(phrase, Integral) and not isinstance(phrase, bool):
@@ -258,7 +256,6 @@ def text_units(text: str, lang: str = "tr", model: str | None = None) -> dict[st
     [['Kitabı', 'okudu'], ['Sonra', 'uyudu']]
     """
     _check_text(text)
-    if lang not in _ALFABE:
-        raise ValueError(f"Unsupported language: {lang!r}. Expected one of: {sorted(_ALFABE)}")
+    _dil_denetle(lang)
     islenmis = _get_preprocessor(lang, model).process(text)
     return _metin_birimleri(**islenmis.to_dict())
