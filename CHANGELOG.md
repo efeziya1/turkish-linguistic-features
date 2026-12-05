@@ -189,6 +189,8 @@ lemma-based values change.
   tried; derived words stay out (rule 3 is not applied). On the 57 TOMA texts the mean distance
   from the expert values drops: KL 2.72 → 2.15, K2 2.80 → 2.39, K3 2.77 → 2.40, K4 2.75 →
   2.17.
+- Kalyoncu values: words written with a capital İ or I (`İçinde`, `HAKKINDA`, `2-Işık`) are
+  lowercased the Turkish way, so they are found like their lowercase forms.
 - `question_sent_ratio` counts sentences ending in `?!` or `?..`.
 - A number before a capitalised word ends the sentence when it has four digits or follows
   `yüzde`, `bin`, `milyon` or `milyar` (`Yıl 1953. Bunun…`); it is read as a number, not an
