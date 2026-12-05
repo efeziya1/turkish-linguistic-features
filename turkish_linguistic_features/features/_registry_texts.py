@@ -225,6 +225,7 @@ FEATURE_DESCRIPTIONS: dict[str, str] = {
     'ari': 'Automated Readability Index (EN)',
     'coleman_liau': 'Coleman-Liau index (EN)',
     'lix': "Björnsson's LIX (EN)",
+    'rix': "Anderson's RIX (EN)",
     'polysyllabic_word_ratio': 'share of 3+ syllable words (EN)',
     'long_word_ratio': 'share of 7+ letter words',
     'kalyoncu_kl': "share of words not in Kalyoncu's familiarity word list (%)",
@@ -466,6 +467,8 @@ FEATURE_FORMULAS: dict[str, str] = {
     'ari': '4.71 * strokes/word + 0.5 * words/sentence - 21.43',
     'coleman_liau': '0.0588 * letters per 100 words - 0.296 * sentences per 100 words - 15.8',
     'lix': 'words/sentence + 100 * long words/words, long = 7+ letters',
+    'rix': 'long words / sentences, long = 7+ characters without hyphens, punctuation and '
+           'brackets; 2 decimals',
     'polysyllabic_word_ratio': '3+ syllable words / syllabifiable words',
     'long_word_ratio': 'long words / words',
     'kalyoncu_kl':
@@ -695,6 +698,7 @@ FEATURE_REQUIRES: dict[str, str] = {
     'ari': 'at least 1 word',
     'coleman_liau': 'at least 1 word',
     'lix': 'at least 1 word',
+    'rix': 'at least 1 word',
     'polysyllabic_word_ratio': 'at least 1 syllabifiable word',
     'long_word_ratio': 'at least 1 word',
     'kalyoncu_kl': 'at least 1 word; Akana',
@@ -1080,6 +1084,13 @@ FEATURE_CITATIONS: dict[str, str] = {
         'it does not appear in this form in the article',
     'lix':
         'Björnsson (1968), as cited in Anderson (1983) p.491; long word = 7+ letters',
+    'rix':
+        'Anderson (1983) pp.495–496, Figure; a word is a piece bounded by white space, long = 7+ '
+        'characters once hyphens, punctuation and brackets are left out; a sentence ends at . ? ! '
+        ': ;, and direct speech such as "Where?" he asked. is one sentence; 2 decimals. Not '
+        'applied: headings and captions are not left out, the whole text is counted instead of '
+        'samples, and direct speech going on with a capitalized word ("Where?" Tom asked.) '
+        'still ends the sentence',
     'long_word_ratio': 'Anderson (1983) p.491; long word = 7+ letters',
     'kalyoncu_kl':
         'Kalyoncu (2025) p.71-72, nine counting rules; word list Appendix 1, pp.129-160; '
@@ -1260,6 +1271,9 @@ FEATURE_INTERPRETATIONS: dict[str, str] = {
     'lix': 'Below 10 grade 1, 10-14 grade 2, 15-19 grade 3, 20-23 grade 4, 24-27 grade 5, 28-31 '
            'grade 6, 32-35 grade 7, 36-39 grade 8, 40-43 grade 9, 44-47 grade 10, 48-51 grade 11, '
            '52-55 grade 12, 56 and above college (English texts).',
+    'rix': 'Below 0.2 grade 1, from 0.2 grade 2, 0.5 grade 3, 0.8 grade 4, 1.3 grade 5, 1.8 '
+           'grade 6, 2.4 grade 7, 3.0 grade 8, 3.7 grade 9, 4.5 grade 10, 5.3 grade 11, 6.2 grade '
+           '12, 7.2 and above college (English texts).',
 }
 
 

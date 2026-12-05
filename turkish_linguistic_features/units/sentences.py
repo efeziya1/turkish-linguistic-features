@@ -35,9 +35,17 @@ _CUMLE_SONU = {
     # tümce"; parantezin içi ayrı cümle. Ünlem listede yok ama "dilbilgisel olarak bağımsız
     # her birim tümcedir" ölçütüne girer (2026-09-17, Efe). Kaynak ":" için koşul koymuyor.
     "cetinkaya": ".?!:()…",
+    # Anderson (1983) s.495, Rix yönergesi: nokta, soru, ünlem, iki nokta ya da noktalı virgül
+    # tümce bitirir; iki nokta koşulsuz. Üç nokta noktalardan oluştuğu için tam durak sayılır.
+    "anderson": ".?!:;…",
 }
 # Koşullu cümle bitiren işaretler (kümenin kendi işaretlerine ek).
-_CUMLE_KOSULLU = {"varsayilan": ":", "kincaid": ":", "cetinkaya": ""}
+_CUMLE_KOSULLU = {"varsayilan": ":", "kincaid": ":", "cetinkaya": "", "anderson": ""}
+# Doğrudan konuşma istisnasını uygulayan kurallar: Anderson (1983) s.495 ``"Where?" he asked.``
+# ve ``"Go!" he ordered.`` dizilerini tek tümce sayar (2026-12-05, Efe). Varsayılan kurala
+# eklenmesi ölçüldü, sonraki sürüme bırakıldı.
+_DOGRUDAN_KONUSMA = {"varsayilan": False, "kincaid": False, "cetinkaya": False, "anderson": True}
+_KAPANAN_TIRNAK = "\"”’'»"
 
 # Koşullu işaretten sonra yeni cümleyi gösteren açılış karakterleri (büyük harf ayrıca denetlenir).
 _YENI_CUMLE_ACILIS = "\"'“”‘’«»‹›—–-(["
@@ -119,9 +127,31 @@ def _liste_numarasi(surface_tokens: list[str], i: int, isaretler: str) -> bool:
     return _isaret_mi(once) and any(c in isaretler or c == ":" for c in once)
 
 
+def _dogrudan_konusma_suruyor(surface_tokens: list[str], i: int) -> bool:
+    """``. ? ! …`` inside a closing quote, then a lowercase word: the direct speech goes on and
+    the sentence does not end (``"Where?" he asked.``, Anderson 1983 p.495). A capital after the
+    quote still ends it: a name (``"Where?" Tom asked.``) cannot be told from a new sentence."""
+    token = surface_tokens[i]
+    if not any(c in ".?!…" for c in token):
+        return False
+    tirnak = any(c in _KAPANAN_TIRNAK for c in token)
+    j = i + 1
+    while j < len(surface_tokens) and surface_tokens[j] and all(
+            c in _KAPANAN_TIRNAK for c in surface_tokens[j]):
+        tirnak = True
+        j += 1
+    if not tirnak or j >= len(surface_tokens):
+        return False
+    ilk = surface_tokens[j][:1]
+    return ilk.isalpha() and ilk.islower()
+
+
 def _sinirlar(surface_tokens: list[str], isaretler: str, lang: str,
-              kosullu: str = "") -> tuple[list[int], bool]:
-    """Cümle bitiren işaret tokenlarının indeksleri ve metnin açık cümleyle bitip bitmediği."""
+              kosullu: str = "", dogrudan_konusma: bool = False) -> tuple[list[int], bool]:
+    """Cümle bitiren işaret tokenlarının indeksleri ve metnin açık cümleyle bitip bitmediği.
+
+    ``dogrudan_konusma``: tırnak içindeki doğrudan konuşma küçük harfle sürüyorsa tümce bitmez
+    (``_dogrudan_konusma_suruyor``); yalnız Anderson kuralında açık (``_DOGRUDAN_KONUSMA``)."""
     sinirlar: list[int] = []
     acik = False
     onceki = ""
@@ -145,6 +175,8 @@ def _sinirlar(surface_tokens: list[str], isaretler: str, lang: str,
         if not acik:
             continue
         if any(c in isaretler for c in token):
+            if dogrudan_konusma and _dogrudan_konusma_suruyor(surface_tokens, i):
+                continue
             if token == "." and _liste_numarasi(surface_tokens, i, isaretler):
                 continue
             if (lang == "tr" and token == "." and i >= 2
@@ -170,7 +202,8 @@ def _sinirlar(surface_tokens: list[str], isaretler: str, lang: str,
     return sinirlar, acik
 
 
-def cumle_sayisi(surface_tokens: list[str], isaretler: str, lang: str, kosullu: str = "") -> int:
+def cumle_sayisi(surface_tokens: list[str], isaretler: str, lang: str, kosullu: str = "",
+                 dogrudan_konusma: bool = False) -> int:
     """``isaretler``den biriyle biten cümle sayısı; işaretsiz biten metin +1.
 
     Ardışık işaret tokenları (``?!``, ``."``) tek sınırdır. spaCy'nin tek token
@@ -184,8 +217,10 @@ def cumle_sayisi(surface_tokens: list[str], isaretler: str, lang: str, kosullu: 
     ``kosullu``: yalnız sonrası yeni bir cümle gibi başlıyorsa (büyük harf, tırnak, tire, açılış
     parantezi) cümle bitiren işaretler (varsayılan kuralda ``":"``). ``10:30`` gibi rakamlar arası
     iki nokta tek token olduğundan hiç sınır olmaz.
+
+    ``dogrudan_konusma``: ``"Where?" he asked.`` tek tümce (Anderson kuralı, ``_sinirlar``).
     """
-    sinirlar, acik = _sinirlar(surface_tokens, isaretler, lang, kosullu)
+    sinirlar, acik = _sinirlar(surface_tokens, isaretler, lang, kosullu, dogrudan_konusma)
     return len(sinirlar) + (1 if acik else 0)
 
 

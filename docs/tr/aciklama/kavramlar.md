@@ -184,6 +184,7 @@ kaynağın hesapladığı biçimde hesaplanır.
 | Çetinkaya-Uzun | Tek başına duran simgeler (`%`, `$`, `+` gibi) de sözcüktür | İki nokta her durumda, ayraçlar da tümce bitirir | Çetinkaya (2010) s.93 |
 | Flesch, Flesch-Kincaid | Tek başına duran simgeler de sözcüktür | Noktalı virgül de tümce bitirir | Kincaid vd. (1975) s.38 |
 | ARI | Tek başına duran simgeler de sözcüktür | Genel kural | Kincaid vd. (1975) s.33 |
+| RIX | Boşlukla sınırlanan her parça sözcüktür; tire, noktalama ve ayraç atılınca 7 ya da daha fazla karakteri olan sözcük uzundur | İki nokta ve noktalı virgül de tümce bitirir; `"Where?" he asked.` tek tümcedir | Anderson (1983) s.495 |
 | Kalyoncu'nun dört formülü ve bileşenleri | Sayı, okunuşundaki sözcüklerle sayılır: `1968`, "bin dokuz yüz altmış sekiz" olarak 5 sözcüktür | Genel kural | Kalyoncu (2025) s.xiii |
 
 Tabloda olmayan formüller (Ateşman, Bezirci-Yılmaz, SMOG, Coleman-Liau, LIX) genel kuralı
@@ -247,7 +248,7 @@ biçimbirim çözümlemesi · Türkçe sözlükbirim · özel adlar
    ↓  3. aracın kuralları
 sözcük ve tümce sınırları; her sözcük etiketini kendi türcesinden alır
    ↓  4. öznitelik hesaplayıcıları
-229 sayı (İngilizcede 199)
+229 sayı (İngilizcede 200)
 ```
 
 Akana, Türkçe biçimbirim çözümleyicisidir: Zemberek'in kurallarını taşıyan, Rust ile yazılmış ve

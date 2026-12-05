@@ -18,20 +18,20 @@ tr = tlf.analyze(tr_text, lang="tr")
 en = tlf.analyze(en_text, lang="en")
 
 len(tr)   # 229
-len(en)   # 199
+len(en)   # 200
 ```
 
-The 30 extra Turkish features come from:
+The 29 extra Turkish features come from:
 
 - **+23** Akana suffix analysis: the `morphological_akana` group (suffix
   chain, case markers, mood and tense; every key starts with `akana_`) —
   Turkish only.
 - **+2** vowel harmony (`harmony_fronting_ratio`, `harmony_rounding_ratio`) —
   a property of Turkish; not produced for English.
-- **+5** readability: 12 Turkish-only features (the Ateşman, Çetinkaya-Uzun and
+- **+4** readability: 12 Turkish-only features (the Ateşman, Çetinkaya-Uzun and
   Bezirci-Yılmaz formulas; Kalyoncu's four formulas and five
-  components), 7 English-only features (the Flesch, Flesch-Kincaid,
-  SMOG, ARI, Coleman-Liau and LIX formulas and the polysyllabic word ratio); the
+  components), 8 English-only features (the Flesch, Flesch-Kincaid,
+  SMOG, ARI, Coleman-Liau, LIX and RIX formulas and the polysyllabic word ratio); the
   shared `long_word_ratio` exists in both.
 
 A readability formula is computed only in the language it was built for. A formula's

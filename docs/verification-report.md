@@ -37,15 +37,15 @@ edited by hand.
 | 🔧 tool-specific — the application is this library's | 3 |
 | 📐 calibrated — threshold from this library's calibration | 2 |
 
-### English — 199 keys
+### English — 200 keys
 
-**Verification candidates — 133 features** (49 comparisons: where possible, a feature was tested against more than one published example)
+**Verification candidates — 134 features** (49 comparisons: where possible, a feature was tested against more than one published example)
 
 | Status | Features |
 |---|---|
 | ✅ match | 21 |
 | 🟡 documented deviation | 2 |
-| 🔍 open — no worked example in source | 110 |
+| 🔍 open — no worked example in source | 111 |
 
 
 **Not verification candidates — 66 features.** There is no published number to look for in these.
@@ -377,7 +377,7 @@ These rows do not depend on the language and give the same result in both. A key
 | `akana_question_particle_ratio` | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) | ⚫ |
 | `harmony_rounding_ratio` | Göksel & Kerslake (2005) §3.1 — rounding harmony, strictly a suffix phenomenon; measuring the share of words that obey it as a whole-word pattern is this library's own decision | 🔧 |
 
-## English only — 7 keys
+## English only — 8 keys
 
 
 ### Keys with a numeric comparison
@@ -395,11 +395,12 @@ These rows do not depend on the language and give the same result in both. A key
 
 ### 🔍 Open — verifiable, not yet verified
 
-3 keys. The source published the formula but did not apply it to a text and print the result.
+4 keys. The source published the formula but did not apply it to a text and print the result.
 
 | Key | Source | Status |
 |---|---|---|
 | `lix` | Björnsson (1968), as cited in Anderson (1983) p.491; long word = 7+ letters | 🔍 |
+| `rix` | Anderson (1983) pp.495–496, Figure; a word is a piece bounded by white space, long = 7+ characters once hyphens, punctuation and brackets are left out; a sentence ends at . ? ! : ;, and direct speech such as "Where?" he asked. is one sentence; 2 decimals. Not applied: headings and captions are not left out, the whole text is counted instead of samples, and direct speech going on with a capitalized word ("Where?" Tom asked.) still ends the sentence | 🔍 |
 | `flesch_reading_ease` | Flesch (1948) Formula A; coefficient .846, unit = syllables per 100 words | 🔍 |
 | `smog` | McLaughlin (1969) p.643, Table 1, eq. (d); p = polysyllabic words in a 30-sentence sample | 🔍 |
 

@@ -5,12 +5,16 @@
 This release replaces the Turkish morphological analyser: Akana instead of Zeyrek. Keys that
 came from Zeyrek are renamed, and Turkish morphology, lemma and part-of-speech values change.
 Code that reads `zeyrek_*` keys or selects the `morphological_zeyrek` group must be updated.
-Keys: Turkish 229, English 199: both languages now count the same 32 letters (`char_*`).
+Keys: Turkish 229, English 200: both languages now count the same 32 letters (`char_*`).
 The Turkish lemma is now the stem (dictionary entry plus derivational suffixes), so
 lemma-based values change.
 
 ### Added
 
+- `rix` (English): Anderson's (1983) Rix, long words per sentence, with the source's own rules:
+  a word is any piece bounded by white space, a long word has 7 or more characters besides
+  hyphens, punctuation and brackets, and a colon or semicolon also ends a sentence. English
+  keys: 199 → 200.
 - **The same 32 letters in both languages.** `char_*` counts the Turkish and English alphabets
   together in both languages: Turkish gains `char_q_ratio`, `char_w_ratio`, `char_x_ratio`,
   English gains `char_ç_ratio`, `char_ğ_ratio`, `char_ı_ratio`, `char_ö_ratio`, `char_ş_ratio`,

@@ -185,6 +185,7 @@ formula is computed the way its source computed it.
 | Çetinkaya-Uzun | Symbols standing alone (`%`, `$`, `+`) are words too | A colon always, and brackets, also end a sentence | Çetinkaya (2010) p.93 |
 | Flesch, Flesch-Kincaid | Symbols standing alone are words too | A semicolon also ends a sentence | Kincaid et al. (1975) p.38 |
 | ARI | Symbols standing alone are words too | General rule | Kincaid et al. (1975) p.33 |
+| RIX | Any piece bounded by white space is a word; a word is long with 7 or more characters once hyphens, punctuation and brackets are left out | A colon and a semicolon also end a sentence; `"Where?" he asked.` is one sentence | Anderson (1983) p.495 |
 | Kalyoncu's four formulas and their components | A number counts as the words of its reading: `1968`, "bin dokuz yüz altmış sekiz", is 5 words | General rule | Kalyoncu (2025) p.xiii |
 
 The formulas not in the table (Ateşman, Bezirci-Yılmaz, SMOG, Coleman-Liau, LIX) use the
@@ -244,7 +245,7 @@ morpheme analysis · Turkish lemmas · proper nouns
    ↓  3. the tool's own rules
 word and sentence boundaries; each word takes its tags from its own token
    ↓  4. feature calculators
-229 numbers (199 in English)
+229 numbers (200 in English)
 ```
 
 Akana is a Turkish morphological analyzer: a port of Zemberek's rules, written in Rust and

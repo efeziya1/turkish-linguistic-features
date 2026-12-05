@@ -14,7 +14,7 @@ tr_model = pytest.mark.tr_model
 en_model = pytest.mark.en_model
 
 TR_TABAN = 229
-EN_TABAN = 199
+EN_TABAN = 200
 
 
 # ── önbellek — model gerektirmez ──────────────────────────────────────

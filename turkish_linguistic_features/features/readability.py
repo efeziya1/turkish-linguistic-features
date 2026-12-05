@@ -1,18 +1,18 @@
-"""Okunabilirlik formülleri — ``readability`` grubu (TR 13 · EN 8).
+"""Okunabilirlik formülleri — ``readability`` grubu (TR 13 · EN 9).
 
 - Türkçe: ``atesman`` · ``cetinkaya_uzun`` · ``bezirci_yilmaz``; Kalyoncu (2025) K1–K4 ve
   bileşenleri (9) ayrı modülde, ``kalyoncu``
 - İngilizce: ``flesch_reading_ease`` · ``flesch_kincaid_grade`` · ``smog`` ·
   ``polysyllabic_word_ratio`` (Türkçe eşiği belirlenene kadar yalnız EN) ·
-  ``ari`` · ``coleman_liau`` · ``lix``
+  ``ari`` · ``coleman_liau`` · ``lix`` · ``rix``
 - İki dilde: ``long_word_ratio``
 
 Dil ayrımı T20'nin birleştiricisinde yapılır (2026-09-15, Efe).
 
 **Okunabilirlik formülü yalnız kurulduğu dilde hesaplanır (ilke D; 2026-10-15, Efe).**
 Formül bir okur kitlesinin anlamasını kestiren modeldir; kitle değişince sonucun
-karşılığı kalmaz. ARI, Coleman-Liau ve LIX İngilizce için kuruldu (LIX'in İngilizce
-normları Anderson 1983'te), Türkçede hesaplanmaz. Betimleyici ölçü (``long_word_ratio``)
+karşılığı kalmaz. ARI, Coleman-Liau, LIX ve RIX İngilizce için kuruldu (LIX'in İngilizce
+normları ve RIX Anderson 1983'te), Türkçede hesaplanmaz. Betimleyici ölçü (``long_word_ratio``)
 metnin özelliğini verir, iki dilde kalır.
 
 **Sayım kuralları kaynaklara göre (2026-09-17, Efe).** Bu grup kütüphanenin
@@ -38,8 +38,15 @@ Katsayılar birincil kaynaklardan (K12, ``tlf-kaynaklar``). Fonksiyonlar saftır
 from __future__ import annotations
 
 import math
+import unicodedata
 
-from ..units.sentences import _CUMLE_KOSULLU, _CUMLE_SONU, cumle_sayisi, kural_cumleleri
+from ..units.sentences import (
+    _CUMLE_KOSULLU,
+    _CUMLE_SONU,
+    _DOGRUDAN_KONUSMA,
+    cumle_sayisi,
+    kural_cumleleri,
+)
 from ..units.words import kelime_birimleri, tumce_kesimleri
 from .phonetic import birim_heceleri, birim_heceleri_sirayla
 
@@ -57,8 +64,10 @@ _BEZIRCI_KATSAYI = {3: 0.84, 4: 1.5, 5: 3.5, 6: 26.25}
 
 
 def _sayim(surface_tokens: list[str], kume: str, lang: str) -> int:
-    """Adlandırılmış kuralla cümle sayısı (``_CUMLE_SONU`` + ``_CUMLE_KOSULLU``)."""
-    return cumle_sayisi(surface_tokens, _CUMLE_SONU[kume], lang, _CUMLE_KOSULLU[kume])
+    """Adlandırılmış kuralla cümle sayısı (``_CUMLE_SONU`` + ``_CUMLE_KOSULLU``,
+    ``_DOGRUDAN_KONUSMA``)."""
+    return cumle_sayisi(surface_tokens, _CUMLE_SONU[kume], lang, _CUMLE_KOSULLU[kume],
+                        _DOGRUDAN_KONUSMA[kume])
 
 
 def _birimler(raw_text: str, surface_tokens: list[str], lang: str) -> tuple[list[str], list[str]]:
@@ -77,6 +86,13 @@ def _sembol_heceleri(semboller: list[str], lang: str) -> list[int]:
     """Syllables of stand-alone symbols (``%``, ``+``). A symbol is never a unit name, so the
     word before it does not change how it is read: it can be counted apart from the words."""
     return birim_heceleri(semboller, lang)
+
+
+def _anderson_uzun_mu(parca: str) -> bool:
+    """Rix's long word (Anderson 1983 p.495): a piece bounded by white space with seven or more
+    characters once hyphens, punctuation marks and brackets are left out. Digits and symbols
+    count (``(1981-1982)`` is long, ``1,461`` is not); punctuation is Unicode category P."""
+    return sum(1 for c in parca if not unicodedata.category(c).startswith("P")) >= 7
 
 
 def _harf_sayisi(kelime: str) -> int:
@@ -181,19 +197,24 @@ def _english_formulas(kelimeler: list[str], semboller: list[str],
 def general_readability_formulas(
     raw_text: str, surface_tokens: list[str], lang: str,
 ) -> dict[str, float]:
-    """ARI (Smith & Senter 1967), Coleman-Liau (1975), LIX (Björnsson 1968); yalnız İngilizce.
+    """ARI (Smith & Senter 1967), Coleman-Liau (1975), LIX (Björnsson 1968), RIX (Anderson 1983);
+    yalnız İngilizce.
 
     - ari = 4.71·(vuruş/kelime) + 0.5·(kelime/cümle) − 21.43 — vuruş = boşluk
       dışı her karakter, sembol kelime sayılır (Kincaid ve ark. 1975 s.14, s.33)
     - coleman_liau = 0.0588·L − 0.296·S − 15.8; L = 100 kelimedeki harf,
       S = 100 kelimedeki cümle (Coleman & Liau 1975 s.284)
     - lix = kelime/cümle + 100·uzun kelime/kelime; uzun = 7 veya daha fazla harf
+    - rix = uzun parça / tümce, iki ondalık (Anderson 1983 s.495–496). Kaynağın kendi
+      tanımları: parça boşlukla sınırlanır, tire, noktalama ve parantez atılınca 7+ karakterse
+      uzundur; tümce . ? ! : ; ile biter, ``"Where?" he asked.`` tek tümcedir
+      (``_CUMLE_SONU["anderson"]``)
     - long_word_ratio = uzun kelime / kelime (LIX'in tanımı)
 
     Cümle sayan üçünde (ARI, Coleman-Liau, LIX) cümle varsayılan kuraldan: ``. ? ! …``
     her zaman, ``:`` yalnız ardından yeni cümle başlıyorsa.
 
-    Türkçede (``lang="tr"``) yalnız ``long_word_ratio`` döner: üç formül yalnız kurulduğu
+    Türkçede (``lang="tr"``) yalnız ``long_word_ratio`` döner: dört formül yalnız kurulduğu
     dilde hesaplanır (ilke D, modül başı).
     """
     kelimeler, semboller = _birimler(raw_text, surface_tokens, lang)
@@ -206,7 +227,8 @@ def _general_formulas(raw_text: str, kelimeler: list[str], semboller: list[str],
     cumle = _sayim(surface_tokens, "varsayilan", lang)
     sonuc = {"long_word_ratio": math.nan}
     if lang == "en":
-        sonuc.update({"ari": math.nan, "coleman_liau": math.nan, "lix": math.nan})
+        sonuc.update({"ari": math.nan, "coleman_liau": math.nan, "lix": math.nan,
+                      "rix": math.nan})
     if not kelimeler:
         return sonuc
 
@@ -222,4 +244,9 @@ def _general_formulas(raw_text: str, kelimeler: list[str], semboller: list[str],
         a_kelime = len(kelimeler) + len(semboller)
         vurus = sum(len(parca) for parca in raw_text.split())
         sonuc["ari"] = round(4.71 * vurus / a_kelime + 0.5 * a_kelime / cumle - 21.43, 4)
+    # RIX counts with its own source's rules, not the tool's word and sentence (2026-12-05, Efe).
+    rix_cumle = _sayim(surface_tokens, "anderson", lang)
+    if rix_cumle:
+        rix_uzun = sum(1 for parca in raw_text.split() if _anderson_uzun_mu(parca))
+        sonuc["rix"] = round(rix_uzun / rix_cumle, 2)
     return sonuc

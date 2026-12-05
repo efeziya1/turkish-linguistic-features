@@ -42,7 +42,7 @@ published is a separate question — see the
 | `morphological` | 19 | Morphological features (spaCy) |
 | `morphological_akana` | 23 | Morphological features (Akana) |
 | `phonological` | 17 | Phonological features |
-| `readability` | 20 | Readability |
+| `readability` | 21 | Readability |
 | `punctuation` | 23 | Punctuation & orthography |
 | `chars` | dynamic | Character frequencies |
 | `custom_ngrams` | dynamic | User-defined n-grams |
@@ -276,7 +276,7 @@ published is a separate question — see the
 
 ## `readability` — Readability
 
-20 keys.
+21 keys.
 
 | Key | Description | Interpretation | Formula | Requires | Source |
 |---|---|---|---|---|---|
@@ -289,6 +289,7 @@ published is a separate question — see the
 | `ari` | Automated Readability Index (EN) | Approximately the US school grade level of the text. | `4.71 * strokes/word + 0.5 * words/sentence - 21.43` | at least 1 word | Smith & Senter (1967) p.8, AMRL-TR-66-220; reproduced verbatim in Kincaid et al. (1975) p.14, Table 3 ("Old") |
 | `coleman_liau` | Coleman-Liau index (EN) | Approximately the US school grade level of the text. | `0.0588 * letters per 100 words - 0.296 * sentences per 100 words - 15.8` | at least 1 word | Coleman & Liau (1975) p.284; the formula is a composition of two equations, it does not appear in this form in the article |
 | `lix` | Björnsson's LIX (EN) | Below 10 grade 1, 10-14 grade 2, 15-19 grade 3, 20-23 grade 4, 24-27 grade 5, 28-31 grade 6, 32-35 grade 7, 36-39 grade 8, 40-43 grade 9, 44-47 grade 10, 48-51 grade 11, 52-55 grade 12, 56 and above college (English texts). | `words/sentence + 100 * long words/words, long = 7+ letters` | at least 1 word | Björnsson (1968), as cited in Anderson (1983) p.491; long word = 7+ letters |
+| `rix` | Anderson's RIX (EN) | Below 0.2 grade 1, from 0.2 grade 2, 0.5 grade 3, 0.8 grade 4, 1.3 grade 5, 1.8 grade 6, 2.4 grade 7, 3.0 grade 8, 3.7 grade 9, 4.5 grade 10, 5.3 grade 11, 6.2 grade 12, 7.2 and above college (English texts). | `long words / sentences, long = 7+ characters without hyphens, punctuation and brackets; 2 decimals` | at least 1 word | Anderson (1983) pp.495–496, Figure; a word is a piece bounded by white space, long = 7+ characters once hyphens, punctuation and brackets are left out; a sentence ends at . ? ! : ;, and direct speech such as "Where?" he asked. is one sentence; 2 decimals. Not applied: headings and captions are not left out, the whole text is counted instead of samples, and direct speech going on with a capitalized word ("Where?" Tom asked.) still ends the sentence |
 | `polysyllabic_word_ratio` | share of 3+ syllable words (EN) |  | `3+ syllable words / syllabifiable words` | at least 1 syllabifiable word | McLaughlin (1969) p.641; polysyllabic = 3+ syllables — the ratio form of SMOG's input, not the source's own measure |
 | `long_word_ratio` | share of 7+ letter words |  | `long words / words` | at least 1 word | Anderson (1983) p.491; long word = 7+ letters |
 | `kalyoncu_kl` | share of words not in Kalyoncu's familiarity word list (%) |  | `100 * words not in the list / words; a word is in the list if its form, stem or stem + -mak/-mek is, circumflexes ignored; proper nouns and numbers count as in the list` | at least 1 word; Akana | Kalyoncu (2025) p.71-72, nine counting rules; word list Appendix 1, pp.129-160; rules 3, 5, 6 and 8 are not applied |

@@ -1,15 +1,15 @@
 # turkish-linguistic-features
 
-Türkçe metinden **229**, İngilizce metinden **199 nicel dilbilimsel öznitelik**
+Türkçe metinden **229**, İngilizce metinden **200 nicel dilbilimsel öznitelik**
 çıkarır. Her özniteliğin formülü yazılıdır; Türkçedeki 229 özniteliğin 212'si,
-İngilizcedeki 199 özniteliğin 182'si alanyazında bir kaynağa dayanır, geri
+İngilizcedeki 200 özniteliğin 183'ü alanyazında bir kaynağa dayanır, geri
 kalanı yalın tanımdır (örneğin tirenin noktalama işaretleri içindeki payı).
 [Doğrulama raporu](dogrulama-raporu.md), hangilerinin kaynağın yayımladığı bir
 sayıyla karşılaştırıldığını gösterir.
 
-Extracts 229 quantitative linguistic features from Turkish text and 199 from
+Extracts 229 quantitative linguistic features from Turkish text and 200 from
 English. Every feature has its formula written out; 212 of the Turkish features
-and 182 of the English ones cite a source in the literature, and the rest are
+and 183 of the English ones cite a source in the literature, and the rest are
 plain definitions (such as the dash's share of punctuation marks). The
 [verification report](verification-report.md) shows which ones have been
 checked against a number their source published.
@@ -67,13 +67,13 @@ oz["atesman"]         # 89.355  (Ateşman 1997 okunabilirlik)
 
 | | Türkçe · Turkish (TR) | İngilizce · English (EN) |
 |---|---:|---:|
-| Öznitelik · Features | 229 | 199 |
-| Künyesi olan öznitelik · With a citation | 212 | 182 |
+| Öznitelik · Features | 229 | 200 |
+| Künyesi olan öznitelik · With a citation | 212 | 183 |
 | Künyesi olmayan, yalın tanım · Plain definition, no citation | 17 | 17 |
 | Yayımlanmış bir örnekle sınanan öznitelik · Tested against a published example | 23 | 23 |
 | — örtüşen (✅) · matching | 23 | 21 |
 | — tolerans dışında, nedeni açıklanmış (🟡) · outside the tolerance, reason documented | 0 | 2 |
-| Yayımlanmış örnek bulunamadığı için sınanamayan öznitelik (🔍) · Not tested, no published example found | 119 | 110 |
+| Yayımlanmış örnek bulunamadığı için sınanamayan öznitelik (🔍) · Not tested, no published example found | 119 | 111 |
 | Künyesi olan ama doğrulama adayı olmayan öznitelik (⚫ 🔧 📐) · Cited, not a verification candidate | 70 | 49 |
 
 Bir öznitelik, mümkün olduğunda birden çok yayımlanmış örnekle sınanmıştır.

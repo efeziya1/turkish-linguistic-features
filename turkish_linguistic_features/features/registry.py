@@ -1,4 +1,4 @@
-"""Öznitelik registry — 204 statik anahtarın tek doğruluk kaynağı (T19).
+"""Öznitelik registry — 205 statik anahtarın tek doğruluk kaynağı (T19).
 
 ``describe_feature(key)`` bir anahtar hakkında bilinen her şeyi tek çağrıda
 döndürür: ne ölçtüğü, nasıl hesaplandığı, hangi ölçekte olduğu, hangi
@@ -131,7 +131,7 @@ STATIC_GROUP_KEYS: dict[str, tuple[str, ...]] = {
     ),
     "readability": (
         'bezirci_yilmaz', 'atesman', 'cetinkaya_uzun', 'flesch_reading_ease',
-        'flesch_kincaid_grade', 'smog', 'ari', 'coleman_liau', 'lix',
+        'flesch_kincaid_grade', 'smog', 'ari', 'coleman_liau', 'lix', 'rix',
         'polysyllabic_word_ratio', 'long_word_ratio',
         'kalyoncu_kl', 'kalyoncu_ttr', 'kalyoncu_kco', 'kalyoncu_yco', 'kalyoncu_ocu',
         'kalyoncu_k1', 'kalyoncu_k2', 'kalyoncu_k3', 'kalyoncu_k4',

@@ -4,7 +4,7 @@ Look-up material. Not meant to be read front to back.
 
 | Page | Contents |
 |---|---|
-| [Feature reference](features.md) | Every feature key (204 fixed keys and the dynamic `char_` and `ngram_` families): description, formula, requirement, source |
+| [Feature reference](features.md) | Every feature key (205 fixed keys and the dynamic `char_` and `ngram_` families): description, formula, requirement, source |
 | [Public API](api.md) | The twelve public names, with full signatures |
 
 `features.md` is generated from the registry, the same source the
