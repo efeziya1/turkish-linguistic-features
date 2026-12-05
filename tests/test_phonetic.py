@@ -507,7 +507,7 @@ def test_tek_kucuk_unsuz_harf_harf_adiyla(birim):
 
 
 @pytest.mark.parametrize(("birim", "hece"), [
-    ("ğ", 3), ("w", 3), ("W", 3), ("WWF", 7), ("W.", 3), ("b", 1),
+    ("ğ", 4), ("w", 3), ("W", 3), ("WWF", 7), ("W.", 3), ("b", 1),
 ])
 def test_uzun_harf_adlari_turkce(birim, hece):
     """Türkçede ğ yumuşak ge, w dabılyu: 3 hece; öteki harf adları 1 (2026-11-30, Efe)."""

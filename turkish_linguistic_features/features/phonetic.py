@@ -203,8 +203,9 @@ _EN_SAYI_S = re.compile(r"(\d+)['’]?[sS]")
 
 
 # Letter names of more than one syllable (2026-11-30, Efe): English w = double-u; Turkish
-# w = dabılyu, ğ = yumuşak ge. Every other letter name has one syllable (be, ce, iks).
-_UZUN_HARF_ADLARI: dict[str, dict[str, int]] = {"tr": {"w": 3, "ğ": 3}, "en": {"w": 3}}
+# w = dabılyu, ğ = yumuşak ge (yu-mu-şak ge: 4; was 3 until 2026-12-05). Every other letter
+# name has one syllable (be, ce, iks).
+_UZUN_HARF_ADLARI: dict[str, dict[str, int]] = {"tr": {"w": 3, "ğ": 4}, "en": {"w": 3}}
 
 
 def _harf_hecesi(harf: str, lang: str) -> int:
