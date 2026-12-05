@@ -964,11 +964,11 @@ _METIN = {
         "sapma": "\n**`{anahtar}` deviation:** {gerekce}\n",
         "not": "\n**`{anahtar}` note:** {gerekce}\n",
         "kalan_basligi": "\n### 🔍 Open — verifiable, not yet verified\n\n",
-        "kalan_ozet": "{n} keys. The source published the formula but did not apply it "
+        "kalan_ozet": "{n} {keys}. The source published the formula but did not apply it "
                       "to a text and print the result.\n\n",
         "kalan_sutun": "| Key | Source | Status |\n|---|---|---|\n",
         "disi_basligi": "\n### Not verification candidates\n\n",
-        "disi_ozet": "{n} keys. There is no published number to look for in these.\n\n",
+        "disi_ozet": "{n} {keys}. There is no published number to look for in these.\n\n",
         "hece": "\n## Syllabification — {tam}/{top}\n\n"
                 "Syllabification feeds eight `syllable_*` keys and all three "
                 "Turkish readability formulas at once. The comparison below "
@@ -1132,7 +1132,8 @@ def uret(dil: str = "tr") -> str:
             if not alt:
                 continue
             parcalar.append(alt_baslik)
-            parcalar.append(ozet.format(n=len(alt)))
+            # "1 key", "3 keys"; the Turkish templates have no {keys} and ignore it.
+            parcalar.append(ozet.format(n=len(alt), keys="key" if len(alt) == 1 else "keys"))
             parcalar.append(m["kalan_sutun"])
             for s in alt:
                 parcalar.append(f"| `{s['anahtar']}` | {s['kaynak']} "

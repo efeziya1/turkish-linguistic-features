@@ -405,7 +405,7 @@ These rows do not depend on the language and give the same result in both. A key
 
 ### Not verification candidates
 
-1 keys. There is no published number to look for in these.
+1 key. There is no published number to look for in these.
 
 | Key | Source | Status |
 |---|---|---|
