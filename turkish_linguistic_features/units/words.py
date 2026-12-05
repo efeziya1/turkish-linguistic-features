@@ -92,12 +92,17 @@ def word_units(raw_text: str, lang: str,
     parcalar = [(p, b, b + len(p)) for m in re.finditer(r"\S+", raw_text)
                 for p, b in _kesimden_bol(m.group(), m.start(), kesimler)]
     out: list[tuple[str, bool, int, int]] = []
+    # The word before a number is the last chunk with a letter or digit, as in the sentence
+    # rule: ``yüzde ? 26. Genç`` reads ``yüzde``, not ``?`` (2026-12-05, Efe).
+    onceki_sozcuk = ""
     for i, (ham, bas, son) in enumerate(parcalar):
+        onceki = onceki_sozcuk
+        if any(c.isalnum() for c in ham):
+            onceki_sozcuk = ham
         birim = strip_word_edges(ham)
         if not birim:
             continue
         sonrakiler = [p for p, _, _ in parcalar[i + 1:i + 2]]
-        onceki = parcalar[i - 1][0] if i else ""
         sayi_mi = birim.isdigit() or roma_sayi(birim) is not None       # 3. kat, XVI. yüzyıl
         if lang == "tr" and sayi_mi and _ordinal_dot(ham, birim, onceki, sonrakiler):
             birim += "."

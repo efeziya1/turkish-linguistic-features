@@ -97,6 +97,8 @@ def test_turkish_ordinal_keeps_its_dot_when_a_word_or_comma_follows():
     ("1990. yılda geldi.", ["1990.", "yılda", "geldi"], 1),          # küçük harf: sıra sayısı
     ("2. Dünya Savaşı bitti.", ["2.", "Dünya", "Savaşı", "bitti"], 1),  # ad: sıra sayısı
     ("Oran yüzde 26. Genç işsiz çok.", ["Oran", "yüzde", "26", "Genç", "işsiz", "çok"], 2),
+    ("Oran yüzde – 26. Genç işsiz çok.",                            # işaret atlanır
+     ["Oran", "yüzde", "26", "Genç", "işsiz", "çok"], 2),
     ("Sayı 372 bin 262. Kayıtlı olan az.",
      ["Sayı", "372", "bin", "262", "Kayıtlı", "olan", "az"], 2),
     ("Toplam 2 milyon 5. Sonra arttı.",

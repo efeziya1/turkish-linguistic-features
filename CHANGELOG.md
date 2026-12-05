@@ -193,6 +193,8 @@ lemma-based values change.
   lowercased the Turkish way, so they are found like their lowercase forms.
 - An ordinal after an opening quote or bracket (`(III. Selim`, `(10. madde)`, `"1. Şube`) no
   longer ends a sentence; it used to split the sentence in two.
+- A punctuation mark between `yüzde`, `bin`, `milyon` or `milyar` and the number
+  (`yüzde – 26. Genç`) no longer makes the number an ordinal word in a sentence that ends there.
 - `question_sent_ratio` counts sentences ending in `?!` or `?..`.
 - A number before a capitalised word ends the sentence when it has four digits or follows
   `yüzde`, `bin`, `milyon` or `milyar` (`Yıl 1953. Bunun…`); it is read as a number, not an
