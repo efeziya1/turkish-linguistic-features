@@ -71,7 +71,7 @@ oz["atesman"]         # 89.355  (Ateşman 1997 okunabilirlik)
 
 Bir öznitelik, mümkün olduğunda birden çok yayımlanmış örnekle sınanmıştır.
 
-Kaynakçada 58 eser var (iki dil için tek kaynakça).
+Kaynakçada 61 eser var (iki dil için tek kaynakça).
 
 Künye, formülün kaynağını sayfa ve formül numarasıyla verir. Doğrulama
 raporu ise aracın sonucunu, kaynağın aynı girdi için yayımladığı sonuçla karşılaştırır. İkisinin farkı ve raporun nasıl okunacağı:

@@ -54,7 +54,7 @@ published example.
 
 Where things stand today: **23 of the 142 candidate features are verified** (✅),
 119 are 🔍 open. Turkish has no 🟡; in English two features are 🟡: `ari` deviates from the
-source by 4.4% (0.54 points), `flesch_kincaid_grade` by 3.5% (0.37 points). For both, the
+source by 4.4% (0.54 points), `flesch_kincaid_grade` by 3.4% (0.37 points). For both, the
 reason is that the source counted characters by hand in 1975; the passage-by-passage numbers
 are in the appendix of the [verification report](../../verification-report.md).
 
@@ -93,10 +93,11 @@ By group (number of features):
 | Group | ✅ | 🔍 |
 |---|---:|---:|
 | `frequency_structure` | 11 | 8 |
-| `lexical` | 5 | 29 |
+| `lexical` | 5 | 31 |
 | `readability` | 3 | 10 |
 | `syntactic` | 2 | 0 |
 | `pos` | 1 | 4 |
+| `morphological` | 1 | 0 |
 
 ## How a 🔍 becomes a ✅
 

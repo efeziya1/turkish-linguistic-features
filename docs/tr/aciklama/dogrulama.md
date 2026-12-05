@@ -53,7 +53,7 @@ Bir öznitelik, mümkün olduğunda birden çok yayımlanmış örnekle sınanm�
 | ❌ **uyuşmazlık** (İng. *mismatch*) | **Açıklanmamış** fark. **Yayın kapısı (İng. *release gate*): bir tane bile varsa sürüm çıkmaz.** |
 
 Bugünkü durum: **142 aday özniteliğin 23'ü doğrulanmış** (✅), 119'u 🔍 açıktır. Türkçede 🟡 yoktur;
-İngilizcede iki öznitelik 🟡: `ari` kaynaktan %4,4 (0,54 puan), `flesch_kincaid_grade` %3,5
+İngilizcede iki öznitelik 🟡: `ari` kaynaktan %4,4 (0,54 puan), `flesch_kincaid_grade` %3,4
 (0,37 puan) sapar. İkisinin de nedeni, kaynağın 1975'te karakterleri elle saymasıdır; parça
 parça sayılar [doğrulama raporunun](../../dogrulama-raporu.md) ekindedir.
 
@@ -90,10 +90,11 @@ Gruplara göre (öznitelik sayıları):
 | Grup | ✅ | 🔍 |
 |---|---:|---:|
 | `frequency_structure` | 11 | 8 |
-| `lexical` | 5 | 29 |
+| `lexical` | 5 | 31 |
 | `readability` | 3 | 10 |
 | `syntactic` | 2 | 0 |
 | `pos` | 1 | 4 |
+| `morphological` | 1 | 0 |
 
 ## 🔍 nasıl ✅ olur
 

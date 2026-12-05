@@ -58,7 +58,7 @@ How to read it:
 - **Mean sentence length 26.5 → 8 words.** This is the real change; two long
   sentences became three short ones.
 - **Flesch Reading Ease 10.7 → 68.3.** On Flesch's bands, 10.7 is
-  "very difficult" (postgraduate) and 68.3 is "standard". A 57-point jump.
+  "very difficult" (postgraduate) and 68.3 is "standard". A 58-point jump.
 - **All three grade-level formulas agree on the direction** and roughly on
   the size: FKGL −12.6, ARI −15.0, Coleman-Liau −10.1. Agreement in direction
   is reassuring, but not proof: all three rest on word and sentence length.
