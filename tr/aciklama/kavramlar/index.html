@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Türkçe metinden 226, İngilizce metinden 196 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 226 quantitative linguistic features from Turkish text and 196 from English text">
+        <meta name="description" content="Türkçe metinden 229, İngilizce metinden 199 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 229 quantitative linguistic features from Turkish text and 199 from English text">
       
       
       
@@ -2436,8 +2436,9 @@ evrensel etiketlerin ayırmadığı ayrımları da verir: -DI ve -mIş geçmişi
 (<code>akana_tense_past_def_ratio</code>, <code>akana_tense_past_nar_ratio</code>); spaCy'de ikisi tek
 <code>tense_past_ratio</code>'dur.</p>
 <p>On <code>punct_…_ratio</code> anahtarı (<code>punct_comma_ratio</code>, <code>punct_dash_ratio</code> …) her işaret
-türünün bütün noktalama işaretleri içindeki payıdır; toplamları 1 eder. Metinde ne
-kadar noktalama olduğunu <code>punct_char_ratio</code> söyler (noktalama işaretleri / karakterler).</p>
+türünün bütün noktalama işaretleri içindeki payıdır; toplamları 1 eder. Metinde kaç
+noktalama işareti olduğunu <code>punct_count</code>, metnin uzunluğuna göre ne kadar noktalama
+olduğunu <code>punct_char_ratio</code> söyler (noktalama işaretleri / karakterler).</p>
 <h2 id="grup">Grup<a class="headerlink" href="#grup" title="Permanent link">&para;</a></h2>
 <p>Öznitelikler 12 gruba ayrılır (<code>custom_ngrams</code> verilince oluşan <code>ngram_*</code>
 anahtarlarıyla 13). Grup hem düzenlemeye hem seçmeye yarar: Yalnız gereken gruplar
@@ -2736,8 +2737,8 @@ sözcüklere bakan birkaç kuralla düzeltir.</p>
 değişir. Türkçedeki 229 öznitelikten 105'i bu iki çözümleyiciden en az birine dayanır; kalan
 124'ü yalnız aracın kendi kurallarıyla hesaplanır. Bu yüzden bir sonucu yeniden
 üretebilmek için aracın sürümüyle birlikte spaCy modelinin ve Akana'nın sürümü de verilmelidir.
-Aracın sınandığı sürümler: Python 3.12, spaCy 3.8.16, <code>tr_core_news_md</code> 1.0 (model
-sürümü 3.4.2), <code>en_core_web_sm</code> 3.8.0, Akana 0.12.0.</p>
+Araç Python 3.10 ve sonrasıyla, spaCy 3.8 ve sonraki 3.x sürümleriyle ve Akana 0.12.0 ile
+çalışır.</p>
 <h2 id="featureparams"><code>FeatureParams</code><a class="headerlink" href="#featureparams" title="Permanent link">&para;</a></h2>
 <p>Pencere boyları, eşikler ve örneklem sayıları burada durur. Ayrıntı:
 <a href="../../nasil/parametreler/">Eşikleri değiştirmek</a>.</p>

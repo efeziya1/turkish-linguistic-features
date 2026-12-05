@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Türkçe metinden 226, İngilizce metinden 196 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 226 quantitative linguistic features from Turkish text and 196 from English text">
+        <meta name="description" content="Türkçe metinden 229, İngilizce metinden 199 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 229 quantitative linguistic features from Turkish text and 199 from English text">
       
       
       
@@ -2436,8 +2436,9 @@ the universal tags do not: the -DI past and the -mIş past are separate
 (<code>akana_tense_past_def_ratio</code>, <code>akana_tense_past_nar_ratio</code>); in spaCy both are
 <code>tense_past_ratio</code>.</p>
 <p>The ten <code>punct_…_ratio</code> keys (<code>punct_comma_ratio</code>, <code>punct_dash_ratio</code> …) are each
-mark type's share of all punctuation marks, so together they add up to 1. How much
-punctuation a text has is <code>punct_char_ratio</code> (punctuation marks / characters).</p>
+mark type's share of all punctuation marks, so together they add up to 1. How many
+punctuation marks a text has is <code>punct_count</code>; how much punctuation it has for its
+length is <code>punct_char_ratio</code> (punctuation marks / characters).</p>
 <h2 id="group">Group<a class="headerlink" href="#group" title="Permanent link">&para;</a></h2>
 <p>Features are organised into 12 groups (13 with the <code>ngram_*</code> keys created when
 you pass <code>custom_ngrams</code>). A group serves both to organise and to select: you can compute
@@ -2730,8 +2731,8 @@ sentence.</p>
 depend on it change too. Of the 229 Turkish features, 105 depend on at least one of the two
 analysers; the other 124 are computed with the tool's own rules alone. To reproduce a
 result, report the versions of the spaCy model and Akana along with the tool's version.
-Versions the tool was tested with: Python 3.12, spaCy 3.8.16, <code>tr_core_news_md</code> 1.0 (model
-version 3.4.2), <code>en_core_web_sm</code> 3.8.0, Akana 0.12.0.</p>
+The tool works with Python 3.10 and later, spaCy 3.8 and later 3.x versions, and Akana
+0.12.0.</p>
 <h2 id="featureparams"><code>FeatureParams</code><a class="headerlink" href="#featureparams" title="Permanent link">&para;</a></h2>
 <p>Window sizes, thresholds and sample counts live here. Details:
 <a href="../../how-to/parameters/">Change the thresholds</a>.</p>

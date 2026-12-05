@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Türkçe metinden 226, İngilizce metinden 196 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 226 quantitative linguistic features from Turkish text and 196 from English text">
+        <meta name="description" content="Türkçe metinden 229, İngilizce metinden 199 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 229 quantitative linguistic features from Turkish text and 199 from English text">
       
       
       
@@ -2635,7 +2635,8 @@ warning. The feature is still <code>nan</code>.</p>
 <div class="highlight"><pre><span></span><code><span class="n">oz</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">analyze</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"en"</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="s2">"en_core_web_trf"</span><span class="p">)</span>
 </code></pre></div>
 <p>The defaults are <code>tr_core_news_md</code> and <code>en_core_web_sm</code>. If the model is not installed,
-you get <code>ModelNotFoundError</code>; the message contains the install command.</p>
+you get <code>ModelNotFoundError</code>; the message contains the install command, or the known models if
+the name is not one of them.</p>
 <div class="admonition warning">
 <p class="admonition-title">Changing the model changes the numbers</p>
 <p>Tokenisation, part-of-speech tags, morphological tags and the
