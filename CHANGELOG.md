@@ -194,6 +194,17 @@ lemma-based values change.
 - The docs give the supported versions (Python 3.10 and later, spaCy 3.8 and later 3.x)
   instead of the versions the tool was tested with.
 - The threshold calibration page says that repeated articles were removed from the corpora.
+- The limitations page explains syllable counting in both languages: the forms read aloud the
+  same way, then what is specific to Turkish and to English.
+- The bibliography also lists the works the docs cite: Kalyoncu & Memiş (2024), Kalyoncu et al.
+  (2026) and Manning et al. (2008).
+- Docs corrections: `describe_feature`'s `lang` defaults to `None`; the verification table by
+  group lists every group; `guiraud_r`, not `heaps_beta`, is a secondary citation; TTR tends to
+  fall with length rather than always falling; a corpus's `label` and `source` columns; the `+`
+  in `custom_ngrams` works in Turkish only.
+- The README says how to cite the tool, the landing page is in both languages throughout, and
+  English text in the docs uses American spelling.
+- The letter `ğ` read on its own counts four syllables (yumuşak ge), not three.
 - `rr_mcintosh` is computed from the unrounded repeat rate; the rounded one gave 1.000001
   when every lemma occurs once, above the documented [0, 1].
 - `kalyoncu_kl` applies Kalyoncu's rule 2 (an inflected form of a listed word is in the list)
