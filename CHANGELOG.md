@@ -206,6 +206,8 @@ lemma-based values change.
   sentence of its own.
 - Invisible characters (soft hyphen, zero-width space) are removed on input; they split words
   and left their syllables uncounted.
+- `segment_text` finds a sentence end the same way `analyze` does when an invisible character
+  (soft hyphen, zero-width space) sits next to it.
 - **Words and sentences come from the same boundaries.** Where the sentence rule ends a
   sentence inside a whitespace unit (`geldi.Sonra`, the space left out), the word ends there
   too, so `word_count`, the sentence lengths, the readability formulas and `text_units` count

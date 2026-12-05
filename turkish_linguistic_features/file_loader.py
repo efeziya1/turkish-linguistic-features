@@ -21,7 +21,7 @@ import warnings
 from pathlib import Path
 
 from ._checks import _check_segmenting, _check_text, _is_list_like
-from .alphabet import _dil_denetle
+from .alphabet import _dil_denetle, _gorunmezleri_sil
 from .exceptions import LinguisticFeaturesError
 from .units.sentences import kural_cumleleri
 from .units.words import tumce_kesimleri, word_units
@@ -88,13 +88,22 @@ def segment_text(text: str, segment_size: int = 1000, min_fill: float = 1.0,
 
 def _sentence_cuts(text: str, lang: str, model: str | None) -> list[int]:
     """Where the sentence rule ends a sentence inside a whitespace unit, as ``analyze`` finds
-    them (``units.words.tumce_kesimleri``). ``model`` is the spaCy model ``analyze`` will use."""
+    them (``units.words.tumce_kesimleri``). ``model`` is the spaCy model ``analyze`` will use.
+
+    ``analyze`` reads the text with invisible characters removed (``_gorunmezleri_sil``), so the
+    cuts are found on that text too and mapped back to ``text``: ``geldi\\u200b.Sonra`` is cut
+    where ``geldi.Sonra`` is, as in ``analyze`` (2026-12-05, Efe)."""
     if not text.strip():
         return []
     from ._analyze import _get_preprocessor
 
-    tokens = _get_preprocessor(lang, model).tokenize(text)
-    return tumce_kesimleri(text, kural_cumleleri(tokens, lang))
+    temiz = _gorunmezleri_sil(text)
+    tokens = _get_preprocessor(lang, model).tokenize(temiz)
+    kesimler = tumce_kesimleri(temiz, kural_cumleleri(tokens, lang))
+    if temiz == text:
+        return kesimler
+    konum = [i for i, c in enumerate(text) if _gorunmezleri_sil(c)]    # text index of each kept char
+    return [konum[k] for k in kesimler]
 
 
 def _segment(text: str, segment_size: int, min_fill: float, unit: str, lang: str,

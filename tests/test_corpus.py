@@ -46,6 +46,17 @@ def test_unit_split_at_sentence_end_as_in_analyze():
 
 
 @pytest.mark.tr_model
+def test_unit_split_with_invisible_char_as_in_analyze():
+    """An invisible character at the glued sentence end (``geldi​.Sonra``) is removed
+    before reading, as ``analyze`` does: the unit is still cut where it is without the
+    character, and the segments keep the original text."""
+    metin = "Eve geldi​.Sonra uyudu."
+    parcalar = segment_text(metin, segment_size=2, lang="tr")
+    assert parcalar == ["Eve geldi​", ".Sonra uyudu."]
+    assert [len(tlf.text_units(p)["words"]) for p in parcalar] == [2, 2]
+
+
+@pytest.mark.tr_model
 def test_satir_sonu_ve_tireli_kelime():
     """Satır sonu kelime ayırır ama kelime sayılmaz; ``e-posta`` tek kelime."""
     metin = "\n".join(["Ben e-posta yazdım ve sonra yemek yedim bugün"] * 50)
