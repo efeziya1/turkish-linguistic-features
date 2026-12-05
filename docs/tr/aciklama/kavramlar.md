@@ -157,7 +157,7 @@ biçimde sayar.
 
 Türkçede rakamdan sonraki nokta, ardından bir sözcük geliyorsa sıra sayısının noktası sayılır
 ve tümce bitirmez (`3. kat`). Dört basamaklı sayı (`Yıl 1999. Bitti.`) ya da önünde
-`yüzde`, `bin`, `milyon`, `milyar` olan sayı (`yüzde 26. Genç`) büyük harften önce tümce
+`yüzde`, `bin`, `milyon`, `milyar`, `sayısı`, `ortalaması` olan sayı (`yüzde 26. Genç`) büyük harften önce tümce
 bitirir. Bunların dışında `Toplam 3. Sonra geldi.` tek tümcedir: Yazıda
 `3. Sonra` ile `2. Dünya Savaşı` aynı biçimdedir ve kural ikisini ayırt edemez.
 

@@ -158,7 +158,7 @@ count sentences the same way.
 
 In Turkish, a dot after digits is the dot of an ordinal when a word follows it, and does not
 end a sentence (`3. kat`). A four-digit number (`Yıl 1999. Bitti.`) or a number after
-`yüzde`, `bin`, `milyon` or `milyar` (`yüzde 26. Genç`) ends the sentence before a
+`yüzde`, `bin`, `milyon`, `milyar`, `sayısı` or `ortalaması` (`yüzde 26. Genç`) ends the sentence before a
 capitalised word. Otherwise `Toplam 3. Sonra geldi.` is one sentence: in writing, `3. Sonra` and
 `2. Dünya Savaşı` have the same form, and the rule cannot tell them apart.
 

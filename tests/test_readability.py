@@ -103,6 +103,10 @@ def test_turkish_ordinal_keeps_its_dot_when_a_word_or_comma_follows():
      ["Sayı", "372", "bin", "262", "Kayıtlı", "olan", "az"], 2),
     ("Toplam 2 milyon 5. Sonra arttı.",
      ["Toplam", "2", "milyon", "5", "Sonra", "arttı"], 2),
+    ("Tanıyanların sayısı 19. Bazıları iki kez tanıdı.",             # değer: tümce sonu
+     ["Tanıyanların", "sayısı", "19", "Bazıları", "iki", "kez", "tanıdı"], 2),
+    ("Yaş ortalaması 24. Erkeklerde 27.",
+     ["Yaş", "ortalaması", "24", "Erkeklerde", "27"], 2),
     ("İstanbul 6. Ağır Ceza Mahkemesi karar verdi.",                 # ad: sıra sayısı
      ["İstanbul", "6.", "Ağır", "Ceza", "Mahkemesi", "karar", "verdi"], 1),
 ])

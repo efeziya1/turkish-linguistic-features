@@ -120,7 +120,7 @@ lemma-based values change.
   read by its name (`b` = be; Turkish `ğ` = yumuşak ge and `w` = dabılyu, 3 each).
 - **Turkish Roman numerals** of two or more letters are read as numbers (`III’te` = üçte), and
   with a dot as ordinals (`XVI. yüzyıl` = on altıncı).
-- **Threshold calibration re-measured with 0.4.0:** Turkish columns now give 198,349 sentences
+- **Threshold calibration re-measured with 0.4.0:** Turkish columns now give 198,358 sentences
   (was 198,225) and English columns 52,743 (was 52,745); the thresholds (TR 4/17, EN 8/32) do
   not change.
 - **Faster analysis**, Turkish above all: spaCy's Turkish lemmatizer is no longer loaded (the
@@ -206,8 +206,8 @@ lemma-based values change.
   (`yüzde – 26. Genç`) no longer makes the number an ordinal word in a sentence that ends there.
 - `question_sent_ratio` counts sentences ending in `?!` or `?..`.
 - A number before a capitalised word ends the sentence when it has four digits or follows
-  `yüzde`, `bin`, `milyon` or `milyar` (`Yıl 1953. Bunun…`); it is read as a number, not an
-  ordinal.
+  `yüzde`, `bin`, `milyon`, `milyar`, `sayısı` or `ortalaması` (`Yıl 1953. Bunun…`); it is
+  read as a number, not an ordinal.
 - English: a list number after a sentence end or a colon (`scars. 2. Obama`) is no longer a
   sentence of its own.
 - Invisible characters (soft hyphen, zero-width space) are removed on input; they split words

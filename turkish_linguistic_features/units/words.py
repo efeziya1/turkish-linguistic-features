@@ -113,17 +113,20 @@ def word_units(raw_text: str, lang: str,
     return out
 
 
-# Words before a number that is a quantity, never an ordinal: ``yüzde 26.``, ``372 bin 262.``.
-_MIKTAR_ONU = frozenset({"yüzde", "bin", "milyon", "milyar"})
+# Words before a number that is a quantity, never an ordinal: ``yüzde 26.``, ``372 bin 262.``,
+# ``parlamentoların sayısı 19.``, ``yaş ortalaması 24.``. "sayısı" and "ortalaması" were added
+# after a count in the column corpus: every number after them before a capital ended a
+# sentence (5 and 1 cases; 2026-12-05, Efe).
+_MIKTAR_ONU = frozenset({"yüzde", "bin", "milyon", "milyar", "sayısı", "ortalaması"})
 
 
 def _sayi_tumce_sonu(sayi: str, onceki: str, sonraki: str) -> bool:
     """A number, a dot, then a capitalised word: the dot ends the sentence, not an ordinal.
 
     It does when the number has four digits (``Yıl 1953. Bunun``) or comes after ``yüzde``,
-    ``bin``, ``milyon`` or ``milyar`` (``yüzde 26. Genç``). In KEMİK columns and news every
-    sampled case ended a sentence (2026-11-29, Efe). The word rule and the sentence rule both
-    use this.
+    ``bin``, ``milyon``, ``milyar``, ``sayısı`` or ``ortalaması`` (``yüzde 26. Genç``). In
+    KEMİK columns and news every sampled case ended a sentence (2026-11-29, Efe). The word rule
+    and the sentence rule both use this.
     """
     if not (sayi.isdigit() and sonraki.lstrip(_KENAR)[:1].isupper()):
         return False
