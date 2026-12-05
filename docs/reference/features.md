@@ -108,15 +108,15 @@ published is a separate question — see the
 | `gini_coef` | inequality of word use | 0 when every word occurs once (the richest vocabulary); higher = word use concentrated on fewer words. | `(V + 1 - 2 * sum(r * f(r)) / N) / V, rank 1 = most frequent` | at least 1 word | QUITA §6.1.8 |
 | `curve_length` | arc length of the rank-frequency curve |  | `sum(sqrt((f(r) - f(r+1))^2 + 1))` | at least 1 word | QUITA §6.1.10 |
 | `curve_length_r` | share of the curve length below the h-point |  | `1 - L(h) / L` | at least 2 distinct words | QUITA §6.1.11 |
-| `lambda_pa` | length-normalised curve length | Higher = a richer vocabulary; it also reflects how neighbouring frequencies relate, so texts with the same TTR can differ. | `L * ln(N) / N` | at least 1 word | QUITA §6.1.7; Popescu, Čech & Altmann (2011) |
+| `lambda_pa` | length-normalized curve length | Higher = a richer vocabulary; it also reflects how neighbouring frequencies relate, so texts with the same TTR can differ. | `L * ln(N) / N` | at least 1 word | QUITA §6.1.7; Popescu, Čech & Altmann (2011) |
 | `adjusted_modulus` | distance from the h-point to the curve ends |  | `sqrt((f1/h)^2 + (V/h)^2) / ln(N)` | at least 2 words | QUITA §6.1.13 |
 | `writers_view_alpha` | angle at the h-point, in radians |  | `arccos of the angle between (1, f1) and (V, 1) seen from (h, h)` | at least 1 word; undefined when the h-point meets a curve end | Popescu, Mačutek & Altmann (2009) eq. 4.5 |
 | `thematic_concentration` | weight of lexical words above the h-point | Higher = the text is more focused on its topic: some content words are used as often as the most common function words. | `sum(2(h - r') f(r')) / (h(h-1) f1), lexical words with r' < h` | at least one repeated word | QUITA §6.2.5; thematic words = lexical words (NOUN, PROPN, VERB, ADJ, ADV), QUITA pp.50-51 leaves the choice to the researcher |
 | `secondary_thematic_concentration` | weight of lexical words up to rank 2h |  | `sum((2h - r') f(r')) / (h(2h-1) f1), lexical words with r' <= 2h` | at least 1 word | QUITA §6.2.6; thematic words as in thematic_concentration |
-| `zipf_exponent` | Zipf slope | Higher = frequency more concentrated on the few most frequent words. | `abs(slope) of least-squares fit log f(r) ~ log r` | at least 10 distinct words | Piantadosi (2014) eq. (2); the same source criticises estimating r and f(r) from the same corpus |
-| `zipf_r2` | fit quality of the Zipf line |  | `R² of that fit` | at least 10 distinct words, not all equally frequent | Piantadosi (2014) eq. (2); the same source criticises estimating r and f(r) from the same corpus |
-| `zipf_mandelbrot_q` | Zipf-Mandelbrot shift |  | `q minimising the residual of log f ~ log(r + q), grid 0–10 step 0.1` | at least 10 distinct words | Piantadosi (2014) eq. (2); the same source criticises estimating r and f(r) from the same corpus |
-| `zipf_mandelbrot_s` | Zipf-Mandelbrot slope |  | `abs(slope) at that q` | at least 10 distinct words | Piantadosi (2014) eq. (2); the same source criticises estimating r and f(r) from the same corpus |
+| `zipf_exponent` | Zipf slope | Higher = frequency more concentrated on the few most frequent words. | `abs(slope) of least-squares fit log f(r) ~ log r` | at least 10 distinct words | Piantadosi (2014) eq. (2); the same source criticizes estimating r and f(r) from the same corpus |
+| `zipf_r2` | fit quality of the Zipf line |  | `R² of that fit` | at least 10 distinct words, not all equally frequent | Piantadosi (2014) eq. (2); the same source criticizes estimating r and f(r) from the same corpus |
+| `zipf_mandelbrot_q` | Zipf-Mandelbrot shift |  | `q minimizing the residual of log f ~ log(r + q), grid 0–10 step 0.1` | at least 10 distinct words | Piantadosi (2014) eq. (2); the same source criticizes estimating r and f(r) from the same corpus |
+| `zipf_mandelbrot_s` | Zipf-Mandelbrot slope |  | `abs(slope) at that q` | at least 10 distinct words | Piantadosi (2014) eq. (2); the same source criticizes estimating r and f(r) from the same corpus |
 | `brevity_b` | how much shorter frequent words are (law of abbreviation) | Higher = frequent words are much shorter than rare ones. It falls as the text grows; compare texts of different length with brevity_b_window. | `-(slope) of least-squares fit ln L ~ ln F, L = mean syllables of the word forms in frequency class F; classes of 5 or fewer forms are merged upwards` | at least 500 words (brevity_window) and 3 frequency classes after merging | Zipf (1935) p.38 names the law of abbreviation and gives no formula; measured as in Popescu et al. (2009) pp.198–200, ln L = C − b·ln F: length of word forms in syllables, mean length per frequency class, classes of 5 or fewer words merged. The source merges by hand; the rule here (merge upwards, leftover into the previous group) is consistent with its Table 10.1. The source does not say how it fits; least squares on ln–ln as in zipf_exponent |
 | `brevity_b_window` | brevity_b averaged over sliding windows |  | `mean brevity_b of every sliding window of brevity_window words` | at least 500 words (brevity_window) and 3 frequency classes after merging | Zipf (1935) p.38; Popescu et al. (2009) pp.198–200, as in brevity_b, averaged over sliding windows as mattr does; the windowing and the window of 500 are chosen by this library, because the whole-text b falls as texts grow |
 
@@ -226,8 +226,8 @@ published is a separate question — see the
 
 | Key | Description | Interpretation | Formula | Requires | Source |
 |---|---|---|---|---|---|
-| `akana_agglutination_depth` | visible suffixes per word |  | `visible suffixes / analysed words` | at least 1 analysed word | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) |
-| `akana_suffix_char_length_ratio` | share of word letters in suffixes |  | `suffix letters / word letters` | at least 1 analysed word | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) |
+| `akana_agglutination_depth` | visible suffixes per word |  | `visible suffixes / analyzed words` | at least 1 analyzed word | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) |
+| `akana_suffix_char_length_ratio` | share of word letters in suffixes |  | `suffix letters / word letters` | at least 1 analyzed word | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) |
 | `akana_suffix_bigram_entropy` | variety of suffix sequences |  | `Shannon entropy (nats) of within-word visible suffix pairs` | at least 1 word with 2 visible suffixes | Shannon (1948) — the entropy formula; Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) |
 | `akana_derivational_suffix_ratio` | share of derivational suffixes |  | `derivational / visible suffixes` | at least 1 visible suffix | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) |
 | `akana_verb_suffix_diversity` | suffix variety on verbs |  | `mean distinct visible suffix tags over verb_suffix_num_samples random samples of verb_suffix_window verbs (no repeats within a sample)` | at least 10 verbs (verb_suffix_window) | Brezina & Pallotti (2019) p.107 (MC10: 10-verb samples; the authors call 10 arbitrary and give MC5 for short texts) and p.108 (100 random samples); only the within-sample variety is measured (close to MC10a, no between-sample component); suffixes from Akana (a Rust port of Zemberek's morphotactics), tag set from Akın & Akın (2007) |
@@ -237,18 +237,18 @@ published is a separate question — see the
 | `akana_tense_future_ratio` | share of verbs in the future (-AcAk) |  | `verbs whose last tense tag is X / verbs` | at least 1 verb | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) |
 | `akana_negation_ratio` | share of negative verbs |  | `verbs with Neg or Unable / verbs` | at least 1 verb | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) |
 | `akana_passive_ratio` | share of passive verbs |  | `verbs with Pass / verbs` | at least 1 verb | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) |
-| `akana_plural_ratio` | share of plural nominals |  | `words with A3pl on a non-verb part / analysed words` | at least 1 analysed word | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) |
-| `akana_case_acc_ratio` | share of words in the accusative case |  | `words with Acc … Ins / analysed words` | at least 1 analysed word | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) |
-| `akana_case_dat_ratio` | share of words in the dative case |  | `words with Acc … Ins / analysed words` | at least 1 analysed word | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) |
-| `akana_case_loc_ratio` | share of words in the locative case |  | `words with Acc … Ins / analysed words` | at least 1 analysed word | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) |
-| `akana_case_abl_ratio` | share of words in the ablative case |  | `words with Acc … Ins / analysed words` | at least 1 analysed word | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) |
-| `akana_case_gen_ratio` | share of words in the genitive case |  | `words with Acc … Ins / analysed words` | at least 1 analysed word | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) |
-| `akana_case_ins_ratio` | share of words in the instrumental case |  | `words with Acc … Ins / analysed words` | at least 1 analysed word | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) |
+| `akana_plural_ratio` | share of plural nominals |  | `words with A3pl on a non-verb part / analyzed words` | at least 1 analyzed word | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) |
+| `akana_case_acc_ratio` | share of words in the accusative case |  | `words with Acc … Ins / analyzed words` | at least 1 analyzed word | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) |
+| `akana_case_dat_ratio` | share of words in the dative case |  | `words with Acc … Ins / analyzed words` | at least 1 analyzed word | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) |
+| `akana_case_loc_ratio` | share of words in the locative case |  | `words with Acc … Ins / analyzed words` | at least 1 analyzed word | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) |
+| `akana_case_abl_ratio` | share of words in the ablative case |  | `words with Acc … Ins / analyzed words` | at least 1 analyzed word | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) |
+| `akana_case_gen_ratio` | share of words in the genitive case |  | `words with Acc … Ins / analyzed words` | at least 1 analyzed word | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) |
+| `akana_case_ins_ratio` | share of words in the instrumental case |  | `words with Acc … Ins / analyzed words` | at least 1 analyzed word | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) |
 | `akana_conditional_suffix_ratio` | share of conditional verbs |  | `verbs with Cond / verbs` | at least 1 verb | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) |
 | `akana_causative_suffix_ratio` | share of causative verbs |  | `verbs with Caus / verbs` | at least 1 verb | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) |
 | `akana_modal_possibility_ratio` | share of ability verbs |  | `verbs with Able or Unable / verbs` | at least 1 verb | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) |
 | `akana_modal_necessity_ratio` | share of necessity verbs |  | `verbs with Neces / verbs` | at least 1 verb | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) |
-| `akana_question_particle_ratio` | share of question particles |  | `words with root Ques / analysed words` | at least 1 analysed word | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) |
+| `akana_question_particle_ratio` | share of question particles |  | `words with root Ques / analyzed words` | at least 1 analyzed word | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) |
 
 ## `phonological` — Phonological features
 
@@ -293,7 +293,7 @@ published is a separate question — see the
 | `long_word_ratio` | share of 7+ letter words |  | `long words / words` | at least 1 word | Anderson (1983) p.491; long word = 7+ letters |
 | `kalyoncu_kl` | share of words not in Kalyoncu's familiarity word list (%) |  | `100 * words not in the list / words; a word is in the list if its form, stem or stem + -mak/-mek is, circumflexes ignored; proper nouns and numbers count as in the list` | at least 1 word; Akana | Kalyoncu (2025) p.71-72, nine counting rules; word list Appendix 1, pp.129-160; rules 3, 5, 6 and 8 are not applied |
 | `kalyoncu_ttr` | Kalyoncu TTR: share of stems occurring once (%) |  | `100 * stems occurring once / words; texts longer than kalyoncu_ttr_window: mean over moving windows (step 1)` | at least 1 word; Akana | Kalyoncu (2025) p.73; not the type-token ratio but the share of stems occurring once |
-| `kalyoncu_kco` | share of complex sentences (%) |  | `100 * sentences with a verbal or with 2+ verbs / sentences` | at least 1 sentence; Akana | Kalyoncu (2025) p.73; "judgement" counted as verb or verbal, as in his CYargi (p.73) |
+| `kalyoncu_kco` | share of complex sentences (%) |  | `100 * sentences with a verbal or with 2+ verbs / sentences` | at least 1 sentence; Akana | Kalyoncu (2025) p.73; "judgment" counted as verb or verbal, as in his CYargi (p.73) |
 | `kalyoncu_yco` | verbals per sentence, times 10 |  | `10 * verbals / sentences` | at least 1 sentence; Akana | Kalyoncu (2025) p.74 |
 | `kalyoncu_ocu` | words per sentence, numbers counted as read aloud |  | `words / sentences; a number counts as the words it is read as` | at least 1 sentence | Kalyoncu (2025) p.77; numbers read aloud, p.xiii |
 | `kalyoncu_k1` | Kalyoncu text difficulty, formula 1; higher = harder | <30 below grade 3, 30-40 grades 3-4, 40-50 grades 5-6, 50-60 grades 7-8, 60-70 grades 9-10, 70-76 grades 11-12, 76-85 undergraduate, >85 graduate. | `-29.829 + 0.508 KL + 1.191 TTR + 0.733 KCO - 0.66 OCU` | all four components | Kalyoncu (2025) p.97, Table 31; grade levels p.102 |
@@ -325,7 +325,7 @@ published is a separate question — see the
 | `consecutive_punct_ratio` | share of marks directly next to another mark |  | `adjacent marks / marks` | at least 1 punctuation mark | — |
 | `whitespace_ratio` | share of whitespace characters |  | `whitespace / characters` | non-empty text | de Vel et al. (2001) Table 2, p.60 "Total number of white-space characters/C" |
 | `punct_variety` | number of punctuation types used (0–10) |  | `distinct mark types` | non-empty text | — |
-| `uppercase_ratio` | share of capitalised words |  | `words whose first letter is upper case / words with a letter` | at least 1 word with a letter | — |
+| `uppercase_ratio` | share of capitalized words |  | `words whose first letter is upper case / words with a letter` | at least 1 word with a letter | — |
 | `all_caps_word_ratio` | share of all-caps words |  | `words with 2+ letters, all upper case / words with a letter` | at least 1 word with a letter | — |
 | `emoji_count` | number of emoji |  | `emoji shown as pictures; one per grapheme cluster` | non-empty text | — |
 | `emoji_ratio` | emoji per word (0.05 = 5 emoji in 100 words) |  | `emoji / words` | at least 1 word | — |
@@ -352,7 +352,7 @@ Created only when you pass `custom_ngrams` to `analyze()`.
 64 works. Every citation above names at least one of these verbatim, and every entry here is named by at least one citation or a page of these docs — both directions are tested.
 
 **Akana**
-:   Akana — a Rust port of the Zemberek morphological analyser, with Python bindings (Altai Yapay Zeka Teknolojileri A.Ş.). Version 0.12.0. github.com/altaidevorg/akana
+:   Akana — a Rust port of the Zemberek morphological analyzer, with Python bindings (Altai Yapay Zeka Teknolojileri A.Ş.). Version 0.12.0. github.com/altaidevorg/akana
 
 **Akın & Akın (2007)**
 :   Akın, A. A., & Akın, M. D. (2007). Zemberek, an open source NLP framework for Turkic Languages. 8 pp. Source code: github.com/ahmetaa/zemberek-nlp. (The document does not state a place of publication.)
@@ -430,7 +430,7 @@ Created only when you pass `custom_ngrams` to `analyze()`.
 :   Kalyoncu, M. R., & Memiş, M. (2024). Türkçe için oluşturulmuş okunabilirlik formüllerinin karşılaştırılması ve tutarlılık sorgusu. Ana Dili Eğitimi Dergisi, 12(2), 417–436. DOI 10.16916/aded.1434650
 
 **Kalyoncu (2025)**
-:   Kalyoncu, M. R. (2025). Türkçe için yeni bir okunabilirlik formülü [Master's thesis, Ondokuz Mayıs University]. Samsun. The word list (Appendix 1) is distributed with the package's data and is not covered by its MIT licence.
+:   Kalyoncu, M. R. (2025). Türkçe için yeni bir okunabilirlik formülü [Master's thesis, Ondokuz Mayıs University]. Samsun. The word list (Appendix 1) is distributed with the package's data and is not covered by its MIT license.
 
 **Kalyoncu et al. (2026)**
 :   Kalyoncu, M. R., Memiş, M., Kurudayıoğlu, M., & Doğan, S. (2026). TOMA: Türkçe Okunabilirlik ve Metin Analizi Programı'nın geliştirilmesi. International Journal of Languages' Education and Teaching, 14, 294–309. DOI 10.71084/ijlet.1991409

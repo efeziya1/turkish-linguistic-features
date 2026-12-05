@@ -7,7 +7,7 @@ These pages assume the tool is installed; if you have never used it, start with 
 
 | Page | Question it answers |
 |---|---|
-| [Analyse a single text](single-text.md) | I have a text, how do I get the numbers? |
+| [Analyze a single text](single-text.md) | I have a text, how do I get the numbers? |
 | [Count your own phrases](single-text.md#count-your-own-phrases) | How do I count a word, lemma or part-of-speech sequence of my own, and see what it matched? |
 | [See the units that are counted](single-text.md#see-the-units-that-are-counted) | Which words, lemmas and sentences did the tool count? |
 | [Export a corpus to CSV](corpus.md) | How do I turn a folder of files into a table? |

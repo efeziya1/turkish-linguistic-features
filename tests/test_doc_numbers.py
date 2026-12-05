@@ -269,7 +269,7 @@ CLAIMS = [
     ("docs/en/explanation/concepts.md", r"Of (?P<tr_keys>\d+) keys, (?P<tr_cited>\d+) have a "
                                         r"citation and (?P<tr_uncited>\d+) do not"),
     ("docs/tr/aciklama/kavramlar.md", r"Öznitelikler (?P<groups>\d+) gruba ayrılır"),
-    ("docs/en/explanation/concepts.md", r"organised into (?P<groups>\d+) groups"),
+    ("docs/en/explanation/concepts.md", r"organized into (?P<groups>\d+) groups"),
     ("docs/tr/aciklama/kavramlar.md", r"(?P<tr_keys>\d+) sayı \(İngilizcede (?P<en_keys>\d+)\)"),
     ("docs/en/explanation/concepts.md", r"(?P<tr_keys>\d+) numbers \((?P<en_keys>\d+) in English\)"),
     ("docs/tr/aciklama/kavramlar.md", r"Türkçedeki (?P<tr_keys>\d+) öznitelikten "
@@ -277,7 +277,7 @@ CLAIMS = [
                                       r"birine dayanır; kalan\s+(?P<tr_own_rules>\d+)'"),
     ("docs/en/explanation/concepts.md", r"Of the (?P<tr_keys>\d+) Turkish features, "
                                         r"(?P<tr_needs_analyser>\d+) depend on at least one of the "
-                                        r"two\s+analysers; the other (?P<tr_own_rules>\d+) are"),
+                                        r"two\s+analyzers; the other (?P<tr_own_rules>\d+) are"),
     ("docs/tr/aciklama/dogrulama.md", r"Türkçede (?P<tr_secondary>\d+) künyede ikincildir"),
     ("docs/en/explanation/verification.md", r"secondary in (?P<tr_secondary>\d+) Turkish "
                                             r"citations"),

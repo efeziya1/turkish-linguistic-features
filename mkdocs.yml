@@ -84,7 +84,7 @@ nav:
       - Tutorial: en/getting-started.md
       - How-to:
           - en/how-to/index.md
-          - Analyse a single text: en/how-to/single-text.md
+          - Analyze a single text: en/how-to/single-text.md
           - Export a corpus to CSV: en/how-to/corpus.md
           - Split a text into segments: en/how-to/segmenting.md
           - Compare two versions: en/how-to/comparison.md

@@ -32,7 +32,7 @@ python -m nltk.downloader cmudict
 pip install "wordfreq>=3.0"
 ```
 
-Akana (the Turkish morphological analyser) is installed automatically with the tool.
+Akana (the Turkish morphological analyzer) is installed automatically with the tool.
 
 !!! note "The Turkish model"
 
@@ -66,7 +66,7 @@ print(len(oz))
 
 The first sentence is from Chomsky's *Syntactic Structures* (1957).
 
-`lang` defaults to `"tr"`. Leave it out and English text is analysed with the
+`lang` defaults to `"tr"`. Leave it out and English text is analyzed with the
 Turkish model and the Turkish feature set, so always pass `lang="en"`.
 
 `analyze` returns a **flat dictionary**: keys are feature names, values are

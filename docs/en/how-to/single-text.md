@@ -1,4 +1,4 @@
-# Analyse a single text
+# Analyze a single text
 
 ## The short version
 
@@ -109,7 +109,7 @@ Each item in a phrase is read in this order:
 | Anything else (`house`, `izmir`, `I`) | The lowercased written form | lowercase (`house`) |
 
 **Written form.** A lowercase item matches the written form: `old houses` does not
-match `old house`. It also catches capitalised spellings (`izmir` finds "Izmir" and
+match `old house`. It also catches capitalized spellings (`izmir` finds "Izmir" and
 "IZMIR"), but not inflected forms.
 
 **Lemma.** To catch inflected forms too, write the item in all capitals; it then
@@ -267,7 +267,7 @@ the name is not one of them.
 
 !!! warning "Changing the model changes the numbers"
 
-    Tokenisation, part-of-speech tags, morphological tags and the
+    Tokenization, part-of-speech tags, morphological tags and the
     dependency parse all come from the model. Do not compare a table produced with one
     model against a table produced with another in the same study.
 

@@ -92,7 +92,7 @@ FEATURE_DESCRIPTIONS: dict[str, str] = {
     'gini_coef': 'inequality of word use',
     'curve_length': 'arc length of the rank-frequency curve',
     'curve_length_r': 'share of the curve length below the h-point',
-    'lambda_pa': 'length-normalised curve length',
+    'lambda_pa': 'length-normalized curve length',
     'adjusted_modulus': 'distance from the h-point to the curve ends',
     'writers_view_alpha': 'angle at the h-point, in radians',
     'thematic_concentration': 'weight of lexical words above the h-point',
@@ -255,7 +255,7 @@ FEATURE_DESCRIPTIONS: dict[str, str] = {
     'punct_count': 'number of punctuation marks',
     'whitespace_ratio': 'share of whitespace characters',
     'punct_variety': 'number of punctuation types used (0–10)',
-    'uppercase_ratio': 'share of capitalised words',
+    'uppercase_ratio': 'share of capitalized words',
     'all_caps_word_ratio': 'share of all-caps words',
     'emoji_count': 'number of emoji',
     'emoji_ratio': 'emoji per word (0.05 = 5 emoji in 100 words)',
@@ -329,7 +329,7 @@ FEATURE_FORMULAS: dict[str, str] = {
                                         "with r' <= 2h",
     'zipf_exponent': 'abs(slope) of least-squares fit log f(r) ~ log r',
     'zipf_r2': 'R² of that fit',
-    'zipf_mandelbrot_q': 'q minimising the residual of log f ~ log(r + q), grid 0–10 step 0.1',
+    'zipf_mandelbrot_q': 'q minimizing the residual of log f ~ log(r + q), grid 0–10 step 0.1',
     'zipf_mandelbrot_s': 'abs(slope) at that q',
     'brevity_b': '-(slope) of least-squares fit ln L ~ ln F, L = mean syllables of the word '
                  'forms in frequency class F; classes of 5 or fewer forms are merged upwards',
@@ -407,7 +407,7 @@ FEATURE_FORMULAS: dict[str, str] = {
     'number_plur_ratio': 'words with Number=X / words with any Number',
     'voice_pass_ratio': 'VERB with Voice=Pass / VERB',
     # ── morphological_akana ────────────────────────────────────
-    'akana_agglutination_depth': 'visible suffixes / analysed words',
+    'akana_agglutination_depth': 'visible suffixes / analyzed words',
     'akana_suffix_char_length_ratio': 'suffix letters / word letters',
     'akana_suffix_bigram_entropy': 'Shannon entropy (nats) of within-word visible suffix pairs',
     'akana_derivational_suffix_ratio': 'derivational / visible suffixes',
@@ -420,18 +420,18 @@ FEATURE_FORMULAS: dict[str, str] = {
     'akana_tense_future_ratio': 'verbs whose last tense tag is X / verbs',
     'akana_negation_ratio': 'verbs with Neg or Unable / verbs',
     'akana_passive_ratio': 'verbs with Pass / verbs',
-    'akana_plural_ratio': 'words with A3pl on a non-verb part / analysed words',
-    'akana_case_acc_ratio': 'words with Acc … Ins / analysed words',
-    'akana_case_dat_ratio': 'words with Acc … Ins / analysed words',
-    'akana_case_loc_ratio': 'words with Acc … Ins / analysed words',
-    'akana_case_abl_ratio': 'words with Acc … Ins / analysed words',
-    'akana_case_gen_ratio': 'words with Acc … Ins / analysed words',
-    'akana_case_ins_ratio': 'words with Acc … Ins / analysed words',
+    'akana_plural_ratio': 'words with A3pl on a non-verb part / analyzed words',
+    'akana_case_acc_ratio': 'words with Acc … Ins / analyzed words',
+    'akana_case_dat_ratio': 'words with Acc … Ins / analyzed words',
+    'akana_case_loc_ratio': 'words with Acc … Ins / analyzed words',
+    'akana_case_abl_ratio': 'words with Acc … Ins / analyzed words',
+    'akana_case_gen_ratio': 'words with Acc … Ins / analyzed words',
+    'akana_case_ins_ratio': 'words with Acc … Ins / analyzed words',
     'akana_conditional_suffix_ratio': 'verbs with Cond / verbs',
     'akana_causative_suffix_ratio': 'verbs with Caus / verbs',
     'akana_modal_possibility_ratio': 'verbs with Able or Unable / verbs',
     'akana_modal_necessity_ratio': 'verbs with Neces / verbs',
-    'akana_question_particle_ratio': 'words with root Ques / analysed words',
+    'akana_question_particle_ratio': 'words with root Ques / analyzed words',
     # ── phonological ────────────────────────────────────────────────
     'vowel_ratio': 'vowels / alphabet letters',
     'front_vowel_ratio': 'front vowels / vowels (front + back = 1)',
@@ -644,8 +644,8 @@ FEATURE_REQUIRES: dict[str, str] = {
     'number_plur_ratio': 'at least 1 word with a Number tag',
     'voice_pass_ratio': 'at least 1 verb',
     # ── morphological_akana ────────────────────────────────────
-    'akana_agglutination_depth': 'at least 1 analysed word',
-    'akana_suffix_char_length_ratio': 'at least 1 analysed word',
+    'akana_agglutination_depth': 'at least 1 analyzed word',
+    'akana_suffix_char_length_ratio': 'at least 1 analyzed word',
     'akana_suffix_bigram_entropy': 'at least 1 word with 2 visible suffixes',
     'akana_derivational_suffix_ratio': 'at least 1 visible suffix',
     'akana_verb_suffix_diversity': 'at least 10 verbs (verb_suffix_window)',
@@ -655,18 +655,18 @@ FEATURE_REQUIRES: dict[str, str] = {
     'akana_tense_future_ratio': 'at least 1 verb',
     'akana_negation_ratio': 'at least 1 verb',
     'akana_passive_ratio': 'at least 1 verb',
-    'akana_plural_ratio': 'at least 1 analysed word',
-    'akana_case_acc_ratio': 'at least 1 analysed word',
-    'akana_case_dat_ratio': 'at least 1 analysed word',
-    'akana_case_loc_ratio': 'at least 1 analysed word',
-    'akana_case_abl_ratio': 'at least 1 analysed word',
-    'akana_case_gen_ratio': 'at least 1 analysed word',
-    'akana_case_ins_ratio': 'at least 1 analysed word',
+    'akana_plural_ratio': 'at least 1 analyzed word',
+    'akana_case_acc_ratio': 'at least 1 analyzed word',
+    'akana_case_dat_ratio': 'at least 1 analyzed word',
+    'akana_case_loc_ratio': 'at least 1 analyzed word',
+    'akana_case_abl_ratio': 'at least 1 analyzed word',
+    'akana_case_gen_ratio': 'at least 1 analyzed word',
+    'akana_case_ins_ratio': 'at least 1 analyzed word',
     'akana_conditional_suffix_ratio': 'at least 1 verb',
     'akana_causative_suffix_ratio': 'at least 1 verb',
     'akana_modal_possibility_ratio': 'at least 1 verb',
     'akana_modal_necessity_ratio': 'at least 1 verb',
-    'akana_question_particle_ratio': 'at least 1 analysed word',
+    'akana_question_particle_ratio': 'at least 1 analyzed word',
     # ── phonological ────────────────────────────────────────────────
     'vowel_ratio': 'at least 1 alphabet letter',
     'front_vowel_ratio': 'at least 1 vowel',
@@ -852,16 +852,16 @@ FEATURE_CITATIONS: dict[str, str] = {
                               'ADV), QUITA pp.50-51 leaves the choice to the researcher',
     'secondary_thematic_concentration': 'QUITA §6.2.6; thematic words as in thematic_concentration',
     'zipf_exponent':
-        'Piantadosi (2014) eq. (2); the same source criticises estimating r and f(r) '
+        'Piantadosi (2014) eq. (2); the same source criticizes estimating r and f(r) '
         'from the same corpus',
     'zipf_r2':
-        'Piantadosi (2014) eq. (2); the same source criticises estimating r and f(r) '
+        'Piantadosi (2014) eq. (2); the same source criticizes estimating r and f(r) '
         'from the same corpus',
     'zipf_mandelbrot_q':
-        'Piantadosi (2014) eq. (2); the same source criticises estimating r and f(r) '
+        'Piantadosi (2014) eq. (2); the same source criticizes estimating r and f(r) '
         'from the same corpus',
     'zipf_mandelbrot_s':
-        'Piantadosi (2014) eq. (2); the same source criticises estimating r and f(r) '
+        'Piantadosi (2014) eq. (2); the same source criticizes estimating r and f(r) '
         'from the same corpus',
     'brevity_b':
         'Zipf (1935) p.38 names the law of abbreviation and gives no formula; measured as in '
@@ -1086,7 +1086,7 @@ FEATURE_CITATIONS: dict[str, str] = {
         'rules 3, 5, 6 and 8 are not applied',
     'kalyoncu_ttr': 'Kalyoncu (2025) p.73; not the type-token ratio but the share of stems '
                     'occurring once',
-    'kalyoncu_kco': 'Kalyoncu (2025) p.73; "judgement" counted as verb or verbal, as in his '
+    'kalyoncu_kco': 'Kalyoncu (2025) p.73; "judgment" counted as verb or verbal, as in his '
                     'CYargi (p.73)',
     'kalyoncu_yco': 'Kalyoncu (2025) p.74',
     'kalyoncu_ocu': 'Kalyoncu (2025) p.77; numbers read aloud, p.xiii',
@@ -1378,7 +1378,7 @@ BIBLIOGRAPHY: dict[str, str] = {
     'Kalyoncu (2025)':
         "Kalyoncu, M. R. (2025). Türkçe için yeni bir okunabilirlik formülü [Master's thesis, "
         'Ondokuz Mayıs University]. Samsun. The word list (Appendix 1) is distributed with the '
-        "package's data and is not covered by its MIT licence.",
+        "package's data and is not covered by its MIT license.",
     # Cited in the docs, not in a feature citation: the source of the three end-to-end
     # comparisons and the TOMA dataset (2026-12-05, Efe).
     'Kalyoncu & Memiş (2024)':
@@ -1502,7 +1502,7 @@ BIBLIOGRAPHY: dict[str, str] = {
         'Yule, G. U. (1944). The Statistical Study of Literary Vocabulary. '
         'Cambridge University Press.',
     'Akana':
-        'Akana — a Rust port of the Zemberek morphological analyser, with Python '
+        'Akana — a Rust port of the Zemberek morphological analyzer, with Python '
         'bindings (Altai Yapay Zeka Teknolojileri A.Ş.). Version 0.12.0. '
         'github.com/altaidevorg/akana',
     'Zipf (1935)':

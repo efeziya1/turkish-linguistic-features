@@ -69,7 +69,7 @@ down.
 This distinction matters and has its own column in the report.
 
 **End-to-end** pushes the source's **own text** through the pipeline, so
-tokenisation, syllabification and sentence splitting are tested too. It is
+tokenization, syllabification and sentence splitting are tested too. It is
 the strongest evidence: if a number matches, not just the formula but every
 step leading to it is correct.
 
@@ -140,7 +140,7 @@ Outside the report, a test dataset with expert values was also used: the 57 text
 published for the TOMA program (Kalyoncu et al. 2026). On this dataset the tool's word and
 syllable counts agree with the expert values almost completely, and its sentence counts and
 Turkish readability formulas agree on most texts. For variables that rest on human
-judgement (Kalyoncu's KL and KCO) the tool does not reproduce the expert values.
+judgment (Kalyoncu's KL and KCO) the tool does not reproduce the expert values.
 
 ## For ⚪, 🔧 and 📐 the tool gives the definition
 

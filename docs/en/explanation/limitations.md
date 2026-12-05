@@ -75,7 +75,7 @@ token.
 The 23 features in the `morphological_akana` group, the Turkish lemmas and proper nouns come
 from Akana. When a word has several analyses, Akana picks one by looking at the sentence; the
 choice is sometimes wrong: in *Bakan dün geldi* 'the minister came yesterday' `bakan` counts
-as a verbal (bak-an). The named entity recogniser that finds proper nouns also misses some
+as a verbal (bak-an). The named entity recognizer that finds proper nouns also misses some
 names that are ordinary words too: in *Kitabı Sevgi bana verdi* 'Sevgi gave me the book'
 `Sevgi` counts as a noun (`NOUN`).
 
@@ -159,7 +159,7 @@ is counted too (`Ankara'da` → 4). Letter names are read in Turkish (`ğ` → y
 
 A number followed by a dot is usually read as an ordinal. When a word or a comma follows the
 dot, the number is read as an ordinal (`3. kat` → üçüncü kat, `2. Dünya Savaşı` → ikinci).
-A number followed by a capitalised word is not read as an ordinal if it has four digits or
+A number followed by a capitalized word is not read as an ordinal if it has four digits or
 comes after one of the words `yüzde`, `bin`, `milyon`, `milyar`, `sayısı`, `ortalaması`.
 `Yıl 1953. Bunun` is read bin dokuz yüz elli üç, and `yüzde 26. Genç` is read yüzde yirmi
 altı. `Sonuç 3.` at the end of a text is read üç.
@@ -221,9 +221,9 @@ on short texts (Manning et al. 2008, p.81).
 `nan` for texts shorter than 500 words. Its value depends on the window size, so compare only values
 computed with the same `brevity_window`.
 
-### Measures that need human judgement are computed approximately
+### Measures that need human judgment are computed approximately
 
-The sources of some measures did the counting by hand, with expert judgement: an expert
+The sources of some measures did the counting by hand, with expert judgment: an expert
 decides whether a word counts as being in a list, or where a sentence ends in meaning. The
 tool makes these decisions with rules, so the result is close to the expert count but not
 the same. The features in this situation are Kalyoncu's (2025) formulas and their components

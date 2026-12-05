@@ -41,7 +41,7 @@ Extracts every feature from one text. Returns a flat `dict`; values are
 
 | Parameter | Meaning |
 |---|---|
-| `text` | The text to analyse |
+| `text` | The text to analyze |
 | `lang` | `"tr"` (default) or `"en"`. Anything else raises `ValueError`. Changes the feature set (229 vs 199) |
 | `model` | spaCy model name. Defaults: `tr_core_news_md`, `en_core_web_sm` |
 | `groups` | Restrict to these groups; `None` means all |
@@ -164,7 +164,7 @@ analyze_corpus(
 ) -> list[dict[str, object]]
 ```
 
-Runs `analyze` over every text in a corpus. Three layouts are recognised:
+Runs `analyze` over every text in a corpus. Three layouts are recognized:
 subfolders (`corpus/label/file.txt`), `Label_Title.txt` files at the root
 (the part before the first underscore is the label), or a single CSV/TSV
 file with a text column. Each row carries `label`, `source` and
@@ -172,13 +172,13 @@ file with a text column. Each row carries `label`, `source` and
 [TR](../tr/nasil/korpus.md) · [EN](../en/how-to/corpus.md).
 
 `segment_size` applies **per file**, not across the corpus. Leave it
-`None` to analyse each file whole.
+`None` to analyze each file whole.
 
 Files must be UTF-8 (a leading BOM is ignored). Otherwise
 `LinguisticFeaturesError` is raised before any analysis, naming every file
 that could not be decoded.
 
-If analysing a segment raises `ValueError`, the run stops at that segment. The
+If analyzing a segment raises `ValueError`, the run stops at that segment. The
 message names its `label`, `source` and `segment_id`; the original error is
 its `__cause__`.
 
