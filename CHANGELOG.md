@@ -126,6 +126,9 @@ lemma-based values change.
 - **Faster analysis**, Turkish above all: spaCy's Turkish lemmatizer is no longer loaded (the
   lemmas come from Akana), and words and syllables are counted once per text. Values do not
   change.
+- `segment_text` counts words exactly as `analyze` does: `geldi.Sonra` is two words where a
+  sentence ends inside it, so a segment of `segment_size` words has that many in `analyze`.
+  Counting by words now needs the language's spaCy model (only its tokenizer runs).
 
 ### Removed
 

@@ -92,7 +92,8 @@ def analyze_corpus(path: str | Path, lang: str = "tr",
         ``path`` yoksa.
     ModelNotFoundError
         Dil modeli ya da (İngilizce) ``cmudict`` kurulu değilse; mesaj kurulum
-        komutunu içerir. Korpus okunmadan önce denetlenir.
+        komutunu içerir. ``cmudict`` korpus okunmadan önce, dil modeli ilk metin
+        işlenirken denetlenir.
     ValueError
         Desteklenmeyen dil ya da bilinmeyen öznitelik grubu; korpus okunmadan önce denetlenir.
         ``path`` klasör ya da ``.csv``/``.tsv`` olmayan bir dosyaysa (tek metin için ``analyze``).
@@ -116,7 +117,7 @@ def analyze_corpus(path: str | Path, lang: str = "tr",
         custom_ngrams = _as_phrases(custom_ngrams)
         _obekleri_denetle(custom_ngrams, lang)
     kayitlar = _load_corpus(path, segment_size=segment_size, min_fill=min_fill,
-                            unit=unit, lang=lang)
+                            unit=unit, lang=lang, model=model)
 
     satirlar: list[dict[str, object]] = []
     for i, kayit in enumerate(kayitlar, 1):
