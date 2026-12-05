@@ -1,6 +1,18 @@
+from pathlib import Path
+
 import pytest
 
-from training.data.manifest import ManifestError, build_manifest, load_manifest, select, write_manifest
+from training.data.manifest import (
+    TEST_ONLY_BANKS,
+    TRAIN_BANKS,
+    ManifestError,
+    SplitFile,
+    build_manifest,
+    load_manifest,
+    select,
+    upload_files,
+    write_manifest,
+)
 
 
 def _setup(tmp_path):
@@ -50,3 +62,12 @@ def test_select_filters_by_bank_and_split(tmp_path):
     files = load_manifest(mpath, tmp_path)
     assert [(f.bank, f.split) for f in select(files, banks=["BOUN"], splits=["dev"])] == [("BOUN", "dev")]
     assert select(files) == files
+
+
+def test_upload_files_only_train_banks_train_dev():
+    files = [SplitFile(b, s, Path(f"{b}-{s}"), "0") for b in TRAIN_BANKS for s in ("train", "dev", "test")]
+    files += [SplitFile(b, "test", Path(b), "0") for b in TEST_ONLY_BANKS]
+    picked = upload_files(files)
+    assert len(picked) == 12
+    assert {f.split for f in picked} == {"train", "dev"}
+    assert not {f.bank for f in picked} & {"GB", "PUD", "TueCL", "IMST"}

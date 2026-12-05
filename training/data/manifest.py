@@ -14,6 +14,7 @@ UD_DIR = REPO_ROOT / "plan/data/raw/ud-2.18"
 UD_VERSION = "2.18"
 TRAIN_BANKS = ("BOUN", "Penn", "Kenet", "Tourism", "FrameNet", "Atis")
 TEST_ONLY_BANKS = ("GB", "PUD", "TueCL")
+MODAL_UPLOAD_SPLITS = ("train", "dev")
 
 
 @dataclass(frozen=True)
@@ -59,6 +60,11 @@ def select(files: list[SplitFile], *, banks: Iterable[str] | None = None,
     b = None if banks is None else set(banks)
     s = None if splits is None else set(splits)
     return [f for f in files if (b is None or f.bank in b) and (s is None or f.split in s)]
+
+
+def upload_files(files: list[SplitFile]) -> list[SplitFile]:
+    """Files that may leave plan/: train and dev of the training banks only."""
+    return select(files, banks=TRAIN_BANKS, splits=MODAL_UPLOAD_SPLITS)
 
 
 def write_manifest(path: Path = MANIFEST, ud_dir: Path = UD_DIR, root: Path = REPO_ROOT) -> None:
