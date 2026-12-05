@@ -268,7 +268,8 @@ oz = tlf.analyze(metin, lang="tr", model="tr_core_news_trf")
 ```
 
 Varsayılanlar `tr_core_news_md` ve `en_core_web_sm`. Model kurulu değilse
-`ModelNotFoundError` verilir; iletide kurulum komutu yazar.
+`ModelNotFoundError` verilir; iletide kurulum komutu, ad bilinen modellerden biri değilse
+bilinen modeller yazar.
 
 !!! warning "Model değiştirmek sayıları değiştirir"
 

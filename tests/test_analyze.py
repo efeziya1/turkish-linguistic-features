@@ -303,17 +303,15 @@ def test_cok_uzun_metin_cokmuyor():
 # ── model yoksa: analyze() net hata ───────────────────────────────────
 
 
-@pytest.mark.parametrize("lang, komut", [
-    ("tr", "pip install https://huggingface.co"),
-    ("en", "python -m spacy download en_core_web_sm"),
-])
-def test_analyze_model_yoksa_kurulum_komutunu_soyler(lang, komut):
-    """Model adı bilerek var olmayan: gerçek modeller kurulu olsa da hep koşar.
+@pytest.mark.parametrize("lang", ["tr", "en"])
+def test_analyze_model_yoksa_bilinen_modelleri_soyler(lang):
+    """Model adı bilerek var olmayan: gerçek modeller kurulu olsa da hep koşar. Tanınmayan
+    ada bilinen modeller listelenir; bilinen modelin kurulum komutu ``test_pipeline``'da.
 
     ``groups=["lexical"]`` — İngilizcede cmudict denetimi devreye girmesin,
     sınanan şey spaCy modelinin yokluğu.
     """
-    with pytest.raises(tlf.ModelNotFoundError, match=komut):
+    with pytest.raises(tlf.ModelNotFoundError, match=r"Known models:\n  Turkish: tr_core_news_md"):
         analyze("Deneme.", lang=lang, model="boyle_bir_model_yok", groups=["lexical"])
 
 

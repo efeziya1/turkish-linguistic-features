@@ -50,12 +50,36 @@ _DEFAULT_CHUNK_CHARS = 50_000
 # salt-okunur konteynerde, kısıtlı CI'da ve bazı conda kurulumlarında
 # çalışmıyor; üstelik tek bir HuggingFace deposunun sabit sürümlü URL'ine
 # bağlıydı. Komutlar hata mesajında ve README'de; kullanıcı elle çalıştırıyor.
-_KURULUM = {
-    "en": "To install it:\n  python -m spacy download en_core_web_sm",
-    "tr": ("To install it (this model is not in the spaCy registry; install the wheel directly):\n"
-           "  pip install https://huggingface.co/turkish-nlp-suite/"
-           "tr_core_news_md/resolve/main/tr_core_news_md-1.0-py3-none-any.whl"),
+#
+# Kurulum komutu istenen modele göre verilir (2026-12-05, Efe): önceden dilin varsayılan
+# modelinin komutu her modele veriliyordu. Türkçe modeller spaCy'nin kaydında yok;
+# turkish-nlp-suite wheel'leri Hugging Face'te ve üçü de spaCy>=3.8 istiyor (wheel'lerin
+# METADATA'sından okundu, 2026-12-05). Depo sayfalarındaki meta.json ("<3.5.0") ve model
+# kartlarındaki "-any-py3" linkleri eski; dosya adı "-1.0-py3".
+_HF_WHEEL = "https://huggingface.co/turkish-nlp-suite/{ad}/resolve/main/{ad}-1.0-py3-none-any.whl"
+_BILINEN_MODELLER = {
+    "tr": ("tr_core_news_md", "tr_core_news_lg", "tr_core_news_trf"),
+    "en": ("en_core_web_sm", "en_core_web_md", "en_core_web_lg", "en_core_web_trf"),
 }
+
+
+def _kurulum_mesaji(ad: str) -> str:
+    """Model yüklenemeyince iletinin kurulum kısmı.
+
+    Bilinen modelse kurulum komutu; değilse (yazım hatası, kullanıcının kendi modeli, bulunamayan
+    bir klasör yolu) bilinen modellerin listesi. Addan dil çıkarılmaz, iki dil de listelenir.
+    """
+    if ad in _BILINEN_MODELLER["tr"]:
+        return ("To install it (this model is not in the spaCy registry; install the wheel directly):\n"
+                f"  pip install {_HF_WHEEL.format(ad=ad)}")
+    if ad in _BILINEN_MODELLER["en"]:
+        return f"To install it:\n  python -m spacy download {ad}"
+
+    def liste(lang: str) -> str:
+        return ", ".join(m + (" (default)" if m == _DEFAULT_MODEL[lang] else "")
+                         for m in _BILINEN_MODELLER[lang])
+
+    return f"Known models:\n  Turkish: {liste('tr')}\n  English: {liste('en')}"
 
 
 def _split_chunks(text: str, max_chars: int) -> list[str]:
@@ -118,7 +142,7 @@ class Preprocessor:
         except OSError:
             raise ModelNotFoundError(
                 f"spaCy model '{self.model_name}' not found.\n\n"
-                f"{_KURULUM.get(self.lang, _KURULUM['en'])}\n\n"
+                f"{_kurulum_mesaji(self.model_name)}\n\n"
                 "Details and known quirks: see README, 'Language data'."
             ) from None
 
@@ -270,6 +294,17 @@ class Preprocessor:
             dep_data=tuple(dep),
             inflected_roots=kokler,
         )
+
+    def tokenize(self, text: str) -> list[str]:
+        """Surface tokens from spaCy's tokenizer alone, without tagging or parsing.
+
+        No pipeline component changes the tokens, so these are the ``surface_tokens`` of
+        ``process`` for the same text, at a small part of the cost. ``segment_text`` uses them
+        to find sentence ends the way ``analyze`` does.
+        """
+        self._ensure_loaded()
+        assert self._nlp is not None                   # _ensure_loaded filled it
+        return [tok.text for tok in self._nlp.tokenizer(text) if not tok.is_space]
 
     def process(self, text: str, show_progress: bool = False) -> ProcessedText:
         """Tek metni işler.

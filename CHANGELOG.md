@@ -217,6 +217,9 @@ lemma-based values change.
 - Install commands for optional packages use double quotes (`pip install "wordfreq>=3.0"`)
   in the README, the getting-started pages and the `MissingDependencyWarning` hint. With
   single quotes the command failed in Windows `cmd.exe`, which reads `>` as a redirect.
+- A missing spaCy model gets its own install command in the error (`tr_core_news_lg`: its
+  Hugging Face wheel); it used to get the default model's. A name that is not a known model
+  gets the list of known models.
 - `analyze` and `analyze_corpus` check the language and group names before loading the model
   or reading the corpus.
 - `analyze_corpus` raises `ValueError` for a file that is not `.csv`/`.tsv`; a single `.txt`

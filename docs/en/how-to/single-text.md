@@ -262,7 +262,8 @@ oz = tlf.analyze(text, lang="en", model="en_core_web_trf")
 ```
 
 The defaults are `tr_core_news_md` and `en_core_web_sm`. If the model is not installed,
-you get `ModelNotFoundError`; the message contains the install command.
+you get `ModelNotFoundError`; the message contains the install command, or the known models if
+the name is not one of them.
 
 !!! warning "Changing the model changes the numbers"
 
