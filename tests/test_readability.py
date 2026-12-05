@@ -111,6 +111,18 @@ def test_sayi_buyuk_harften_once_tumce_bitirir(metin, kelimeler, cumle):
 
 
 @pytest.mark.parametrize(("metin", "cumle"), [
+    ("Padişahlar (III. Selim, II. Mahmut) spor yaptı.", 1),
+    ("İnanıyorum (2. maddenin devamı). Nasıl bir çocuk?", 2),
+    ('"1. Şube\'dekiler duysa gülerdi."', 1),
+    ("Yıl (1953. Bunun) bitti.", 2),                         # four digits: still a sentence end
+])
+def test_ordinal_after_quote_or_bracket_is_not_a_sentence_end(metin, cumle):
+    """After ``(`` or ``"`` spaCy splits ``III.`` into ``III`` and ``.``; the split dot gets the
+    unsplit ordinal's decision (2026-12-05)."""
+    assert cumle_sayisi(_tok(metin, "tr"), ".?!", "tr") == cumle
+
+
+@pytest.mark.parametrize(("metin", "cumle"), [
     ("We have scars. 2. Obama could go.", 2),
     ("The options are many, including: 1. Go to Washington.", 1),
     ("Clothes.\n4. She might do it.", 2),

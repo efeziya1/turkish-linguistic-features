@@ -11,7 +11,7 @@ Saf hesap; paket içinden yalnız L0'ı ve ``units``i görür.
 from __future__ import annotations
 
 from ..alphabet import _kucuk_harf
-from .spoken_forms import kisaltma_oku
+from .spoken_forms import kisaltma_oku, roma_sayi
 from .words import _sayi_tumce_sonu
 
 __all__ = ["cumle_sayisi", "kural_cumleleri"]
@@ -46,6 +46,10 @@ _ACILIS_ONLY = "“‘«‹([—–-"
 # Reference abbreviations point at what follows ("bkz. Ek 2"), so their dot never ends a
 # sentence, even before a capital (2026-11-26, Efe). "bk." and "bknz." spell the same word.
 _REFERENCE_ABBREVIATIONS = frozenset({"bkz", "bk", "bknz"})
+# After an opening quote or bracket spaCy splits a Turkish ordinal into number and dot
+# (``(III. Selim``, ``"1. Şube``); unsplit (``III.``) it is one token. The split dot gets the
+# same decision as the unsplit token, so ``(10. madde)`` is not a sentence end (2026-12-05).
+_BEFORE_SPLIT_ORDINAL = "\"“«‘'(["
 
 
 def _kucuk_harfli_kisaltma(token: str) -> bool:
@@ -143,6 +147,14 @@ def _sinirlar(surface_tokens: list[str], isaretler: str, lang: str,
         if any(c in isaretler for c in token):
             if token == "." and _liste_numarasi(surface_tokens, i, isaretler):
                 continue
+            if (lang == "tr" and token == "." and i >= 2
+                    and surface_tokens[i - 2] in _BEFORE_SPLIT_ORDINAL
+                    and (surface_tokens[i - 1].isdigit()
+                         or roma_sayi(surface_tokens[i - 1]) is not None)):
+                sonraki = _sonraki_sozcuk(surface_tokens, i)
+                if sonraki is None or not _sayi_tumce_sonu(surface_tokens[i - 1], onceki_sozcuk,
+                                                           sonraki):
+                    continue
             if lang == "tr" and token == "." and kisaltma_oku(onceki) is not None:
                 sonraki = _sonraki_sozcuk(surface_tokens, i)
                 if sonraki is not None and (_kucuk_harf(onceki, "tr") in _REFERENCE_ABBREVIATIONS

@@ -83,7 +83,7 @@ eşiği İngilizce köşe yazılarında tümcelerin %54'ünü "uzun" sayar; kend
 
 Değerler gazete köşe yazılarında, varsayılan tümce kuralı ve varsayılan
 sözcükle ölçülen tümce uzunluğu dağılımının 15. ve 85. yüzdeliğinden (İng. *percentile*)
-türetildi (TR: 198.395 tümce; EN: 52.743 tümce). Yöntem: [Eşik kalibrasyonu](../../esik-kalibrasyonu.md).
+türetildi (TR: 198.349 tümce; EN: 52.743 tümce). Yöntem: [Eşik kalibrasyonu](../../esik-kalibrasyonu.md).
 
 ## Hangi öznitelik hangi parametreden etkilenir
 

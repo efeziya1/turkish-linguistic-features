@@ -81,7 +81,7 @@ sentences in English columns as long; in its own language the share is 15%.
 
 They were derived from the 15th and 85th percentiles of the sentence-length
 distribution in newspaper columns, measured with the default sentence rule and
-the default word (Turkish: 198,395 sentences; English: 52,743 sentences). Method:
+the default word (Turkish: 198,349 sentences; English: 52,743 sentences). Method:
 [Threshold calibration](../../threshold-calibration.md).
 
 ## Which feature depends on which parameter
