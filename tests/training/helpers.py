@@ -61,7 +61,7 @@ def tiny_batch():
 
 
 def tiny_scorer(**kw):
-    from training.train.model import CandidateScorer  # Task 7
+    from training.model.scorer import CandidateScorer  # Task 7
 
     return CandidateScorer(tiny_encoder(), n_tags=len(tiny_vocab().tags), **kw)
 
