@@ -412,7 +412,7 @@ Bu satırlar dile bağlı değildir, iki dilde aynı sonucu verir. Bir anahtarı
 
 ## Seslemlere ayırma — 10/10
 
-Seslemlere ayırma sekiz `syllable_*` anahtarını ve üç Türkçe okunabilirlik formülünü birden besliyor. Aşağıdaki karşılaştırma **sayıyı değil bölütlemeyi** sınıyor: yanlış yerden bölünmüş bir sözcük doğru sayıda seslem verebilir, sayı karşılaştırması onu yakalamaz.
+Seslemlere ayırma sekiz `syllable_*` anahtarını ve seslem kullanan üç Türkçe okunabilirlik formülünü (Ateşman, Çetinkaya-Uzun, Bezirci-Yılmaz) birden besliyor. Aşağıdaki karşılaştırma **sayıyı değil bölütlemeyi** sınıyor: yanlış yerden bölünmüş bir sözcük doğru sayıda seslem verebilir, sayı karşılaştırması onu yakalamaz.
 
 Kaynak: TDK, "Hece Yapısı ve Satır Sonunda Kelimelerin Bölünmesi" (tdk.gov.tr, 2019).
 

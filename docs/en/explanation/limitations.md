@@ -104,10 +104,12 @@ this tool made. Their citations say so plainly:
 - `punct_entropy`, `sent_len_entropy`: Shannon's formula applied to the
   distribution of punctuation types and of sentence lengths. The formula is
   Shannon's; where it is applied is the tool's decision.
-- `polysyllabic_word_ratio`: the ratio form of SMOG's input. Not a measure
+- `polysyllabic_word_ratio` (English only): the ratio form of SMOG's input. Not a measure
   McLaughlin defines.
-- `harmony_rounding_ratio`: the rounding harmony rule is from Göksel & Kerslake (2005, §3.1);
-  measuring the share of words that follow it is the tool's decision.
+- `harmony_rounding_ratio` (Turkish only): the rounding harmony rule is from Göksel &
+  Kerslake (2005, §3.1); measuring the share of words that follow it is the tool's decision.
+
+Each language produces three of them.
 
 ### Paragraph features depend on how the input is formatted
 

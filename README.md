@@ -106,6 +106,20 @@ python scripts/generate_feature_reference.py    # regenerate the feature referen
 verification statuses, group sizes) against the code. After adding or reclassifying a
 feature, regenerate the two files above and update the counts it reports.
 
+## Citation
+
+If you use the tool in your research, please cite it. Give the version you used
+(`tlf.__version__`), since values can change between versions.
+
+```text
+Okul, E. Z. (2026). turkish-linguistic-features (Version 0.4.0) [Computer software].
+Zenodo. https://doi.org/10.5281/zenodo.23009540
+```
+
+The DOI covers every version. The same record is in `CITATION.cff`, and GitHub offers it
+under "Cite this repository". The source of each feature you report is given by
+`tlf.describe_feature(key)["references"]`.
+
 ## License
 
 MIT — see `LICENSE`. The word list `turkish_linguistic_features/data/kalyoncu_2025_ek1.txt`

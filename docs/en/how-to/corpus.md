@@ -73,8 +73,8 @@ label=author_b  source=text3     segment_id=0  ttr=1.0
 
 | Column | Meaning |
 |---|---|
-| `label` | Folder name |
-| `source` | File name, without the extension |
+| `label` | Depending on the layout, the folder name, the part of the file name before the first underscore, or the CSV's `label` column |
+| `source` | The file name without the extension, or the CSV's `source` column |
 | `segment_id` | Segment number; always `0` unless you pass `segment_size` |
 
 The CSV header:

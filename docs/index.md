@@ -49,7 +49,7 @@ oz["atesman"]         # 89.355  (Ateşman 1997 okunabilirlik)
 
 ---
 
-## Bu araç ne yapmaz
+## Bu araç ne yapmaz · What this tool does not do
 
 - **Anlam çıkarmaz.** Duygu, konu, niyet ölçmez. Ölçtüğü şey biçimdir:
   uzunluk, çeşitlilik, dağılım, yapı.
@@ -57,23 +57,38 @@ oz["atesman"]         # 89.355  (Ateşman 1997 okunabilirlik)
 - **Türkçe ve İngilizce dışında çalışmaz.** `lang` yalnız `"tr"` ve `"en"`
   alır.
 
-## Sayılar
+- **It does not extract meaning.** It does not measure sentiment, topic or intent. What it
+  measures is form, such as length, variety, distribution and structure.
+- **It does not identify authors.** It produces *input* for authorship attribution and does
+  not make the decision.
+- **It works only for Turkish and English.** `lang` takes only `"tr"` and `"en"`.
 
-| | Türkçe (TR) | İngilizce (EN) |
+## Sayılar · Numbers
+
+| | Türkçe · Turkish (TR) | İngilizce · English (EN) |
 |---|---:|---:|
-| Öznitelik | 229 | 199 |
-| Künyesi olan öznitelik | 212 | 182 |
-| Künyesi olmayan, yalın tanım | 17 | 17 |
-| Yayımlanmış bir örnekle sınanan öznitelik | 23 | 23 |
-| — örtüşen (✅) | 23 | 21 |
-| — tolerans dışında, nedeni açıklanmış (🟡) | 0 | 2 |
-| Yayımlanmış örnek bulunamadığı için sınanamayan öznitelik (🔍) | 119 | 110 |
+| Öznitelik · Features | 229 | 199 |
+| Künyesi olan öznitelik · With a citation | 212 | 182 |
+| Künyesi olmayan, yalın tanım · Plain definition, no citation | 17 | 17 |
+| Yayımlanmış bir örnekle sınanan öznitelik · Tested against a published example | 23 | 23 |
+| — örtüşen (✅) · matching | 23 | 21 |
+| — tolerans dışında, nedeni açıklanmış (🟡) · outside the tolerance, reason documented | 0 | 2 |
+| Yayımlanmış örnek bulunamadığı için sınanamayan öznitelik (🔍) · Not tested, no published example found | 119 | 110 |
+| Künyesi olan ama doğrulama adayı olmayan öznitelik (⚫ 🔧 📐) · Cited, not a verification candidate | 70 | 49 |
 
 Bir öznitelik, mümkün olduğunda birden çok yayımlanmış örnekle sınanmıştır.
 
 Kaynakçada 64 eser var (iki dil için tek kaynakça).
 
+Where possible, a feature was tested against more than one published example. The
+bibliography has 64 works (one bibliography for both languages).
+
 Künye, formülün kaynağını sayfa ve formül numarasıyla verir. Doğrulama
 raporu ise aracın sonucunu, kaynağın aynı girdi için yayımladığı sonuçla karşılaştırır. İkisinin farkı ve raporun nasıl okunacağı:
 [Doğrulama sistemi](tr/aciklama/dogrulama.md) ·
+[The verification system](en/explanation/verification.md).
+
+A citation gives the source of a formula, with page and equation number. The verification
+report compares the tool's result with the result the source published for the same input.
+How the two differ and how to read the report is explained in
 [The verification system](en/explanation/verification.md).

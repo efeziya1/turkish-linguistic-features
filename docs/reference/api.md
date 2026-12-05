@@ -46,7 +46,7 @@ Extracts every feature from one text. Returns a flat `dict`; values are
 | `model` | spaCy model name. Defaults: `tr_core_news_md`, `en_core_web_sm` |
 | `groups` | Restrict to these groups; `None` means all |
 | `params` | Thresholds and window sizes. **`None` selects language-calibrated values** |
-| `custom_ngrams` | Word sequences to count, one key `ngram_{...}_count` each. In a phrase, a UD tag (`NOUN`, `VERB` …) matches any word with that tag; any other all-uppercase item of 2+ letters (`EV`, `GO`) matches any word with that lemma; anything else matches the lowercased written form. Matches stay inside a sentence. Two different phrases that make the same key (`["a", "b"]`, `["a_b"]`) raise `ValueError`. See `ngram_matches` for what matched |
+| `custom_ngrams` | Word sequences to count, one key `ngram_{...}_count` each. In a phrase, a UD tag (`NOUN`, `VERB` …) matches any word with that tag; any other all-uppercase item of 2+ letters (`EV`, `GO`) matches any word with that lemma, and with a `+` at the end (`GAZETE+`) also, in Turkish, any word derived from it; anything else matches the lowercased written form. Matches stay inside a sentence. Two different phrases that make the same key (`["a", "b"]`, `["a_b"]`) raise `ValueError`. See `ngram_matches` for what matched |
 | `show_progress` | Print progress to stdout |
 | `warn` | `False` silences `MissingDependencyWarning` and `ParagraphStructureWarning`; does not change the result |
 
@@ -287,7 +287,8 @@ whole number) raises `TypeError`, a value out of range (`mattr_window=0`,
 | `MissingDependencyWarning` | The optional `wordfreq` package is missing; the two `wordfreq_*` features return `nan` |
 | `ParagraphStructureWarning` | A text over 1000 words has no blank-line paragraph boundary; the three `paragraph` features (`para_count`, `para_len_mean`, `sents_per_para_mean`) describe the whole text as one paragraph |
 
-Catching `LinguisticFeaturesError` catches the two errors. An invalid argument raises
+Catching `LinguisticFeaturesError` also catches `ModelNotFoundError`, which is a subclass of
+it. An invalid argument raises
 Python's own error instead: `ValueError` for an unsupported `lang` or a
 non-positive `segment_size`, `KeyError` from `describe_feature` for an unknown
 key. Errors raised inside spaCy or Akana are not caught either.

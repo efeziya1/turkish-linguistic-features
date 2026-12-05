@@ -98,6 +98,9 @@ def facts() -> dict[str, float]:
                 f"{lang}_plain": sayim[G.KAYNAK_YOK],
                 f"{lang}_tool_specific": sayim[G.ARACA_OZGU],
                 f"{lang}_calibrated": sayim[G.KALIBRE],
+                # Cited but not a candidate: ⚫ tag ratio, 🔧 tool-specific, 📐 calibrated.
+                f"{lang}_cited_non_candidates": sayim[G.SEMA] + sayim[G.ARACA_OZGU]
+                + sayim[G.KALIBRE],
                 f"{lang}_matched_by_formula": sum(1 for t in turler.values() if t == {G.FORMUL}),
                 f"{lang}_needs_analyser": sum(
                     1 for d in tanim.values() if set(d["inputs"]) & COZUMLEYICI_GIRDILERI),
@@ -161,15 +164,19 @@ CLAIMS = [
                       r"text and (?P<en_keys>\d+) from\s+English"),
     ("docs/index.md", r"(?P<tr_cited>\d+) of the Turkish features\s+and (?P<en_cited>\d+) of the "
                       r"English ones"),
-    ("docs/index.md", r"\| Öznitelik \| (?P<tr_keys>\d+) \| (?P<en_keys>\d+) \|"),
-    ("docs/index.md", r"\| Künyesi olan öznitelik \| (?P<tr_cited>\d+) \| (?P<en_cited>\d+) \|"),
-    ("docs/index.md", r"\| Künyesi olmayan, yalın tanım \| (?P<tr_uncited>\d+) \| "
+    # Table rows are labelled in both languages ("Öznitelik · Features"); [^|]* skips the label.
+    ("docs/index.md", r"\| Öznitelik · Features \| (?P<tr_keys>\d+) \| (?P<en_keys>\d+) \|"),
+    ("docs/index.md", r"\| Künyesi olan öznitelik[^|]*\| (?P<tr_cited>\d+) \| (?P<en_cited>\d+) \|"),
+    ("docs/index.md", r"\| Künyesi olmayan, yalın tanım[^|]*\| (?P<tr_uncited>\d+) \| "
                       r"(?P<en_uncited>\d+) \|"),
-    ("docs/index.md", r"sınanan öznitelik \| (?P<tr_tested>\d+) \| (?P<en_tested>\d+) \|"),
-    ("docs/index.md", r"örtüşen \(✅\) \| (?P<tr_matched>\d+) \| (?P<en_matched>\d+) \|"),
-    ("docs/index.md", r"\(🟡\) \| (?P<tr_deviation>\d+) \| (?P<en_deviation>\d+) \|"),
-    ("docs/index.md", r"\(🔍\) \| (?P<tr_open>\d+) \| (?P<en_open>\d+) \|"),
+    ("docs/index.md", r"sınanan öznitelik[^|]*\| (?P<tr_tested>\d+) \| (?P<en_tested>\d+) \|"),
+    ("docs/index.md", r"örtüşen \(✅\)[^|]*\| (?P<tr_matched>\d+) \| (?P<en_matched>\d+) \|"),
+    ("docs/index.md", r"\(🟡\)[^|]*\| (?P<tr_deviation>\d+) \| (?P<en_deviation>\d+) \|"),
+    ("docs/index.md", r"\(🔍\)[^|]*\| (?P<tr_open>\d+) \| (?P<en_open>\d+) \|"),
+    ("docs/index.md", r"\(⚫ 🔧 📐\)[^|]*\| (?P<tr_cited_non_candidates>\d+) \| "
+                      r"(?P<en_cited_non_candidates>\d+) \|"),
     ("docs/index.md", r"Kaynakçada (?P<bibliography>\d+) eser"),
+    ("docs/index.md", r"bibliography has (?P<bibliography>\d+) works"),
     ("mkdocs.yml", r"Türkçe metinden (?P<tr_keys>\d+), İngilizce metinden (?P<en_keys>\d+) nicel"),
     ("mkdocs.yml", r"extracts (?P<tr_keys>\d+) quantitative\s+linguistic features from Turkish "
                    r"text and (?P<en_keys>\d+) from English"),

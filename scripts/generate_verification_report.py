@@ -915,8 +915,9 @@ _METIN = {
         "disi_basligi": "\n### Doğrulama adayı olmayanlar\n\n",
         "disi_ozet": "{n} anahtar. Bunlarda aranacak yayımlanmış bir sayı yoktur.\n\n",
         "hece": "\n## Seslemlere ayırma — {tam}/{top}\n\n"
-                "Seslemlere ayırma sekiz `syllable_*` anahtarını ve üç Türkçe "
-                "okunabilirlik formülünü birden besliyor. Aşağıdaki "
+                "Seslemlere ayırma sekiz `syllable_*` anahtarını ve seslem kullanan üç "
+                "Türkçe okunabilirlik formülünü (Ateşman, Çetinkaya-Uzun, Bezirci-Yılmaz) "
+                "birden besliyor. Aşağıdaki "
                 "karşılaştırma **sayıyı değil bölütlemeyi** sınıyor: yanlış "
                 "yerden bölünmüş bir sözcük doğru sayıda seslem verebilir, sayı "
                 "karşılaştırması onu yakalamaz.\n\n"
@@ -970,8 +971,9 @@ _METIN = {
         "disi_basligi": "\n### Not verification candidates\n\n",
         "disi_ozet": "{n} {keys}. There is no published number to look for in these.\n\n",
         "hece": "\n## Syllabification — {tam}/{top}\n\n"
-                "Syllabification feeds eight `syllable_*` keys and all three "
-                "Turkish readability formulas at once. The comparison below "
+                "Syllabification feeds eight `syllable_*` keys and the three "
+                "Turkish readability formulas that use syllables (Ateşman, Çetinkaya-Uzun, "
+                "Bezirci-Yılmaz) at once. The comparison below "
                 "tests **the split, not the count**: a word broken in the "
                 "wrong place can still yield the right number of syllables, "
                 "and a count comparison would not catch it.\n\n"

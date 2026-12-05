@@ -13,6 +13,8 @@ Araç bir Python kütüphanesi olarak dağıtılır:
 pip install turkish-linguistic-features
 ```
 
+Araç Python 3.10 ve sonrasını ister.
+
 ## 2. Dil verisini kurmak
 
 `pip install` Python bağımlılıklarını kurar, dil verisini kurmaz.

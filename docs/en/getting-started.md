@@ -12,6 +12,8 @@ Time: about 15 minutes, most of it downloading models.
 pip install turkish-linguistic-features
 ```
 
+Requires Python 3.10 or later.
+
 ## 2. Install the language data
 
 `pip install` sets up the Python dependencies but not the language data.

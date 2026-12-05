@@ -99,10 +99,12 @@ yazar:
 - `punct_entropy`, `sent_len_entropy`: Shannon formülünün noktalama ve
   tümce uzunluğu dağılımına uygulanması. Formül Shannon'ındır, nereye uygulanacağı
   aracın kararıdır.
-- `polysyllabic_word_ratio`: SMOG'un girdisinin oran biçimidir. McLaughlin'in
-  kendi ölçüsü değildir.
-- `harmony_rounding_ratio`: küçük ünlü uyumu kuralı Göksel ve Kerslake'tendir (2005, §3.1);
-  kurala uyan sözcüklerin payını ölçmek aracın kararıdır.
+- `polysyllabic_word_ratio` (yalnız İngilizcede): SMOG'un girdisinin oran biçimidir.
+  McLaughlin'in kendi ölçüsü değildir.
+- `harmony_rounding_ratio` (yalnız Türkçede): küçük ünlü uyumu kuralı Göksel ve
+  Kerslake'tendir (2005, §3.1); kurala uyan sözcüklerin payını ölçmek aracın kararıdır.
+
+Her dilde bunlardan üçü üretilir.
 
 ### Paragraf öznitelikleri girdinin biçimlendirmesine bağlı
 

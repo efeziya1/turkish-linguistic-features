@@ -413,7 +413,7 @@ These rows do not depend on the language and give the same result in both. A key
 
 ## Syllabification — 10/10
 
-Syllabification feeds eight `syllable_*` keys and all three Turkish readability formulas at once. The comparison below tests **the split, not the count**: a word broken in the wrong place can still yield the right number of syllables, and a count comparison would not catch it.
+Syllabification feeds eight `syllable_*` keys and the three Turkish readability formulas that use syllables (Ateşman, Çetinkaya-Uzun, Bezirci-Yılmaz) at once. The comparison below tests **the split, not the count**: a word broken in the wrong place can still yield the right number of syllables, and a count comparison would not catch it.
 
 Source: TDK, "Hece Yapısı ve Satır Sonunda Kelimelerin Bölünmesi" (tdk.gov.tr, 2019).
 
