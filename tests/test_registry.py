@@ -7,8 +7,10 @@ geliyor; grup kayıtları gerçekten okunan alanları mı söylüyor.
 Değerlerin doğruluğu burada değil, her modülün kendi test dosyasında.
 """
 
+import re
 from collections import Counter
 from dataclasses import fields
+from pathlib import Path
 
 import pytest
 
@@ -334,13 +336,33 @@ def test_her_kunye_kaynakcada_karsiligi_olan_bir_esere_atif_yapiyor():
     assert not eksik, f"Kaynakçada karşılığı olmayan künyeler: {eksik}"
 
 
+def _belgede_anilir(eser: str, metin: str) -> bool:
+    """``Kalyoncu et al. (2026)`` as the docs write it: ``Kalyoncu vd. 2026``,
+    ``Kalyoncu et al. 2026``, ``Kalyoncu & Memiş (2024)``."""
+    m = re.fullmatch(r"(.+) \(([\d/]+)\)", eser)
+    if m is None:
+        return False
+    yazar, yil = m.groups()
+    kalip = (re.escape(yazar).replace(re.escape(" et al."), r" (?:et al\.|vd\.)")
+             .replace(re.escape("&"), "(?:&|ve|and)"))
+    return re.search(rf"{kalip},? \(?{re.escape(yil)}", metin) is not None
+
+
 def test_kaynakcadaki_her_eser_en_az_bir_kunyede_kullaniliyor():
-    """Ölü kayıt bırakma — kullanılmayan kaynakça girdisi eskir."""
+    """Ölü kayıt bırakma — kullanılmayan kaynakça girdisi eskir.
+
+    Bir eser bir künyede ya da bir belge sayfasında anılır (2026-12-05, Efe): doğrulama
+    karşılaştırmalarının kaynağı (Kalyoncu & Memiş 2024) künye değildir ama belgede anılır.
+    Kaynakçanın kendisi (``features.md``) sayılmaz."""
+    kok = Path(__file__).resolve().parents[1] / "docs"
+    belgeler = "\n".join(p.read_text(encoding="utf-8") for p in sorted(kok.rglob("*.md"))
+                         if p.name != "features.md")
     kullanilmayan = {
         eser for eser in BIBLIOGRAPHY
         if not any(eser in kunye for kunye in FEATURE_CITATIONS.values())
+        and not _belgede_anilir(eser, belgeler)
     }
-    assert not kullanilmayan, f"Hiçbir künyede geçmeyen eserler: {kullanilmayan}"
+    assert not kullanilmayan, f"Hiçbir künyede ya da belgede geçmeyen eserler: {kullanilmayan}"
 
 
 def test_describe_feature_tam_kaydi_dondurur():
@@ -357,8 +379,6 @@ def test_citation_yoksa_references_bos():
 
 
 # ── definitions: formüldeki terimlerin tanımları ──────────────────────
-
-import re  # noqa: E402
 
 from turkish_linguistic_features.features._registry_definition_texts import (  # noqa: E402
     DEFINITION_INFO,

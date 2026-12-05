@@ -107,7 +107,8 @@ def uret() -> str:
     p.append("\n## Bibliography\n\n")
     p.append(f"{len(BIBLIOGRAPHY)} works. Every citation above names at "
              "least one of these verbatim, and every entry here is named by "
-             "at least one citation — both directions are tested.\n\n")
+             "at least one citation or a page of these docs — both directions are "
+             "tested.\n\n")
     for ad in sorted(BIBLIOGRAPHY):
         p.append(f"**{ad}**\n:   {BIBLIOGRAPHY[ad]}\n\n")
 

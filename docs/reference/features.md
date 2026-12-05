@@ -349,7 +349,7 @@ Created only when you pass `custom_ngrams` to `analyze()`.
 
 ## Bibliography
 
-61 works. Every citation above names at least one of these verbatim, and every entry here is named by at least one citation — both directions are tested.
+64 works. Every citation above names at least one of these verbatim, and every entry here is named by at least one citation or a page of these docs — both directions are tested.
 
 **Akana**
 :   Akana — a Rust port of the Zemberek morphological analyser, with Python bindings (Altai Yapay Zeka Teknolojileri A.Ş.). Version 0.12.0. github.com/altaidevorg/akana
@@ -426,8 +426,14 @@ Created only when you pass `custom_ngrams` to `analyze()`.
 **Johnson (1944)**
 :   Johnson, W. (1944). Studies in language behavior: I. A program of research. Psychological Monographs, 56(2), 1–15. DOI 10.1037/h0093508
 
+**Kalyoncu & Memiş (2024)**
+:   Kalyoncu, M. R., & Memiş, M. (2024). Türkçe için oluşturulmuş okunabilirlik formüllerinin karşılaştırılması ve tutarlılık sorgusu. Ana Dili Eğitimi Dergisi, 12(2), 417–436. DOI 10.16916/aded.1434650
+
 **Kalyoncu (2025)**
 :   Kalyoncu, M. R. (2025). Türkçe için yeni bir okunabilirlik formülü [Master's thesis, Ondokuz Mayıs University]. Samsun. The word list (Appendix 1) is distributed with the package's data and is not covered by its MIT licence.
+
+**Kalyoncu et al. (2026)**
+:   Kalyoncu, M. R., Memiş, M., Kurudayıoğlu, M., & Doğan, S. (2026). TOMA: Türkçe Okunabilirlik ve Metin Analizi Programı'nın geliştirilmesi. International Journal of Languages' Education and Teaching, 14, 294–309. DOI 10.71084/ijlet.1991409
 
 **Kincaid et al. (1975)**
 :   Kincaid, J. P., Fishburne, R. P., Rogers, R. L., & Chissom, B. S. (1975). Derivation of new readability formulas for Navy enlisted personnel. Research Branch Report 8-75. Millington, TN: Naval Air Station Memphis. DOI 10.21236/ADA006655
@@ -443,6 +449,9 @@ Created only when you pass `custom_ngrams` to `analyze()`.
 
 **Malvern et al. (2004)**
 :   Malvern, D., Richards, B., Chipere, N., & Durán, P. (2004). Lexical Diversity and Language Development: Quantification and Assessment. Basingstoke: Palgrave Macmillan. ISBN 978-1-4039-0232-0. DOI 10.1057/9780230511804.
+
+**Manning et al. (2008)**
+:   Manning, C. D., Raghavan, P., & Schütze, H. (2008). Introduction to information retrieval. Cambridge University Press.
 
 **Mayer et al. (2010)**
 :   Mayer, T., Rohrdantz, C., Butt, M., Plank, F., & Keim, D. A. (2010). Visualizing vowel harmony. Linguistic Issues in Language Technology, 4(2). DOI 10.33011/lilt.v4i.1223
