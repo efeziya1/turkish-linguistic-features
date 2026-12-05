@@ -17,13 +17,16 @@ ELECTRA_REVISION = "6e0249165ebce3a4c15aae466387cb2127a7f076"
 @app.local_entrypoint()
 def upload() -> None:
     # Imported here: the manifest reads plan/data, which only exists locally.
+    from training.data.examples import EXAMPLES_DIR
     from training.data.manifest import REPO_ROOT, load_manifest, upload_files
 
     files = upload_files(load_manifest())  # load_manifest verifies sha256
     with volume.batch_upload(force=True) as batch:
         for f in files:
             batch.put_file(REPO_ROOT / f.path, f"ud-2.18/{f.bank}/{f.path.name}")
-    print(f"uploaded {len(files)} files")
+        for split in ("train", "dev"):
+            batch.put_file(EXAMPLES_DIR / f"examples_{split}.jsonl.gz", f"examples/examples_{split}.jsonl.gz")
+    print(f"uploaded {len(files)} files and 2 example files")
 
 
 @app.function(gpu="T4", image=image, volumes={"/data": volume})

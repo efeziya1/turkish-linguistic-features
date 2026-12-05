@@ -20,3 +20,6 @@ scripts/check_plan.py
 plan/benchmark/onnx/
 plan/benchmark/veri/
 plan/kaynaklar/*.pdf
+
+# Selector training examples (derived from plan/ data) — never leave plan/ except via Modal upload
+plan/data/processed/secici/
