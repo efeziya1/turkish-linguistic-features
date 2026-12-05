@@ -161,7 +161,6 @@ CLAIMS = [
                       r"text and (?P<en_keys>\d+) from\s+English"),
     ("docs/index.md", r"(?P<tr_cited>\d+) of the Turkish features\s+and (?P<en_cited>\d+) of the "
                       r"English ones"),
-    ("docs/index.md", r"(?P<tr_keys>\d+) özniteliğin tam listesi"),
     ("docs/index.md", r"\| Öznitelik \| (?P<tr_keys>\d+) \| (?P<en_keys>\d+) \|"),
     ("docs/index.md", r"\| Künyesi olan öznitelik \| (?P<tr_cited>\d+) \| (?P<en_cited>\d+) \|"),
     ("docs/index.md", r"\| Künyesi olmayan, yalın tanım \| (?P<tr_uncited>\d+) \| "

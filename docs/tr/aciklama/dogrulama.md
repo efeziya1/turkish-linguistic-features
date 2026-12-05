@@ -95,6 +95,12 @@ Gruplara göre (öznitelik sayıları):
 | `syntactic` | 2 | 0 |
 | `pos` | 1 | 4 |
 | `morphological` | 1 | 0 |
+| `chars` | 0 | 32 |
+| `punctuation` | 0 | 12 |
+| `phonological` | 0 | 11 |
+| `sentence` | 0 | 6 |
+| `paragraph` | 0 | 3 |
+| `morphological_akana` | 0 | 2 |
 
 ## 🔍 nasıl ✅ olur
 

@@ -38,7 +38,7 @@ oz["atesman"]         # 89.355  (Ateşman 1997 okunabilirlik)
 
 - **[Başvuru · Reference →](reference/index.md)**
 
-    229 özniteliğin tam listesi ve Python'dan çağrılan adlar (İngilizce).
+    İki dilin bütün özniteliklerinin tam listesi ve Python'dan çağrılan adlar (İngilizce).
 
 - **[Doğrulama · Verification →](dogrulama-raporu.md)**
 

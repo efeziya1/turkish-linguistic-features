@@ -42,7 +42,7 @@ Herdan (1960/1964), as cited in Tweedie & Baayen (1998) p.327, eq. (5)
 ```
 
 Etkilenen ölçüler arasında `herdan_c`, `herdan_vm`, `honore_r`, `maas_a2`,
-`dugast_u`, `simpson_d`, `heaps_beta`, `lix`, `cttr`, `summer_s` var. Formüller aktaran
+`dugast_u`, `simpson_d`, `guiraud_r`, `lix`, `cttr`, `summer_s` var. Formüller aktaran
 kaynakla karşılaştırıldı, ama **birincil kaynağın kendisiyle** karşılaştırılamadı.
 
 ### Dil modelinin doğruluğu
@@ -113,45 +113,81 @@ bir metinde hiç paragraf sınırı yoksa `ParagraphStructureWarning` uyarısı 
 
 ### Seslem sayımında okunuşla sayılanlar ve atlananlar
 
-Okunabilirlik formülleri ve seslem (İng. *syllable*) öznitelikleri, Çetinkaya'nın (2010,
-s.93) seslemleri okunduğu biçimiyle sayma ilkesini izler; sayıları, kısaltmaları ve
-simgeleri **okunuşlarıyla** sayar: `1918` → bin dokuz yüz on sekiz (7 seslem), `cm` →
-santimetre, `%50` → yüzde elli, `3. kat` → üçüncü kat, `10:30` → on otuz, `3kg` → üç
-kilogram, `TBMM` → te-be-me-me.
+Seslem öznitelikleri ve okunabilirlik formülleri sayıları, kısaltmaları ve simgeleri
+okunuşlarıyla sayar. Okunuş dile göre değiştiği için kurallar iki dilde ayrıdır.
+Okunuşu metinden belirlenemeyen biçimler iki dilde de tahmin edilmez, seslem sayımından
+atlanır. E-posta ve web adresleri bunlardandır. Köşe yazılarında sözcüklerin Türkçede
+sadece %0,01'i, İngilizcede %0,03'ü okunuşu belirlenemediği için atlanır.
 
-Sayıdan sonraki nokta, ardından sözcük ya da virgül geliyorsa sıra sayısıdır
-(`3. kat`); gelmiyorsa tümce sonudur (`Sonuç 3.` → üç). Dört basamaklı sayı
-(`Yıl 1953. Bunun`) ya da önünde `yüzde`, `bin`, `milyon`, `milyar` olan sayı
-(`yüzde 26. Genç`) büyük harften önce de tümce sonudur. Bunların dışında `Toplam 3. Sonra`
-gibi bir tümce sonu sıra sayısı okunur (üçüncü) ve tümce bölünmez.
+Aşağıdaki biçimler iki dilde de okunuşla sayılır. Parantez içindeki sayı seslem sayısıdır.
 
-Sayının içindeki nokta: Noktadan önce 0–24 arası bir saat, sonra 00–59 arası iki basamak varsa
-saat okunur (`8.15` → sekiz on beş, `12.30` → on iki otuz); yoksa ondalıktır ve "nokta" diye
-okunur (`1.5` → bir nokta beş, `1.60`, `25.30` → yirmi beş nokta otuz). Tek başına `0` saat
-sayılmaz (`0.25` → sıfır nokta yirmi beş; gece yarısı `00.25` diye yazılır). Noktadan sonra
-üç basamak varsa binliktir (`2.850` → iki bin sekiz yüz elli). Saate benzeyen ondalıklar
-(`4.50` lira) saat okunur ve iki seslem eksik sayılır.
+| Biçim | Türkçede | İngilizcede |
+|---|---|---|
+| `1918` (sayı) | bin dokuz yüz on sekiz (7) | nineteen eighteen (4) |
+| `1.5` (ondalık) | bir nokta beş (4) | one point five (3) |
+| `10:30` (saat, skor) | on otuz (3) | ten thirty (3) |
+| `%50`, `50%` (simge) | yüzde elli (4) | fifty percent (4) |
+| `cm`, `3kg` (birim) | santimetre (4) · üç kilogram (4) | centimeters (4) · three kilograms (4) |
+| `m/s`, `m2` (bileşik birim) | metre bölü saniye (7) · metrekare (4) | meters per second (5) · meters squared (3) |
+| `10 m` (sayıdan sonra ayrı yazılmış birim) | on metre (3) | ten meters (3) |
+| `1/2` (kesir) | bir bölü iki (5) | one over two (4) |
+| `4x4` (sayılar arasında `x`) | dört çarpı dört (4) | four by four (3) |
+| `4+4+4` (simgeyle birleşik) | dört artı dört artı dört (7) | four plus four plus four (5) |
+| `ve/veya`, `and/or` (eğik çizgiyle birleşik) | ve veya (3) | and or (2) |
+| `2013/2014` (yıl aralığı) | iki bin on üç iki bin on dört (10) | twenty thirteen twenty fourteen (8) |
+| `12/05/2020` (tarih) | on iki sıfır beş iki bin yirmi (11) | twelve zero five twenty twenty (8) |
+| `F1` (harf + rakam) | fe bir (2) | ef one (2) |
+| `TBMM`, `NHS` (ünlüsüz kısaltma, harf harf) | te-be-me-me (4) | en-aitch-ess (3) |
+| `tv` (ünlüsüz küçük harfli kısaltma) | te ve (2) | tee vee (2) |
+| `b` (tek başına harf) | be (1) | bee (1) |
 
-Başka örnekler:
+#### Türkçeye özgü
+
+Bir sözcüğün seslem sayısı ünlü sayısıdır (`kitap` → 2). Kesme işaretinden sonraki ek de
+sayılır (`Ankara'da` → 4). Harf adları Türkçe okunur (`ğ` → yumuşak ge, `w` → dabılyu).
+
+Ardından nokta gelen sayı çoğu zaman sıra sayısı olarak okunur. Noktadan sonra bir sözcük ya
+da virgül geliyorsa sayı sıra sayısı okunur (`3. kat` → üçüncü kat, `2. Dünya Savaşı` →
+ikinci). Ardından büyük harf gelen sayı, dört basamaklıysa ya da önünde `yüzde`, `bin`,
+`milyon`, `milyar`, `sayısı`, `ortalaması` sözcüklerinden biri varsa sıra sayısı okunmaz.
+`Yıl 1953. Bunun` bin dokuz yüz elli üç, `yüzde 26. Genç` yüzde yirmi altı diye okunur.
+Metnin sonundaki `Sonuç 3.` de üç diye okunur.
+
+Sayının içindeki noktanın okunuşu rakamlara bağlıdır. Noktadan önce 0–24 arası bir saat,
+sonra 00–59 arası iki basamak varsa saat okunur (`8.15` → sekiz on beş, `12.30` → on iki
+otuz). Yoksa ondalıktır ve "nokta" diye okunur (`1.5` → bir nokta beş, `1.60`, `25.30` →
+yirmi beş nokta otuz). Tek başına `0` saat sayılmaz (`0.25` → sıfır nokta yirmi beş; gece
+yarısı `00.25` diye yazılır). Noktadan sonra üç basamak varsa binliktir (`2.850` → iki bin
+sekiz yüz elli). Saate benzeyen ondalıklar (`4.50` lira) saat okunur ve iki seslem eksik
+sayılır.
+
+Yalnız Türkçede okunan başka biçimler aşağıdaki tablodadır.
 
 | Biçim | Okunuşu | Seslem |
 |---|---|---:|
-| `ve/veya`, `4+4+4` (simgeyle birleşik) | ve veya · dört artı dört artı dört | 3 · 7 |
-| `1/2` (kesir) | bir bölü iki | 5 |
-| `2013/2014` (yıl aralığı) | iki bin on üç iki bin on dört | 10 |
-| `m/s`, `m2` (bileşik birim) | metre bölü saniye · metrekare | 7 · 4 |
 | `III’te`, `XVI.` (Roma rakamı; tek harfli `I`, `V`, `X` harf gibi) | üçte · on altıncı | 2 · 4 |
-| `12/05/2020`, `13.3.2008` (tarih) | on iki sıfır beş iki bin yirmi · on üç üç iki bin sekiz | 11 · 8 |
-| `4x4` (sayılar arasında `x`) | dört çarpı dört | 4 |
-| `F1`, `A2'den` (harf + rakam) | fe bir · a iki den | 2 · 4 |
+| `13.3.2008` (noktalı tarih) | on üç üç iki bin sekiz | 8 |
+| `A2'den` (harf + rakam + ek) | a iki den | 4 |
 | `5N1K` | beş ne bir ke | 4 |
 | `Dersim'38` (kısaltılmış yıl) | dersim otuz sekiz | 6 |
-| `tv` (ünlüsüz kısaltma) | te ve | 2 |
 
-Tek başına harf adıyla okunur (`b` → be; `ğ` → yumuşak ge, `w` → dabılyu); sayıdan sonra ayrı yazılmış küçük harfli birim
-okunur (`10 m` → on metre, `2 s` → iki saniye). Okunuşu metinden belirlenemeyen biçimler
-tahmin edilmez, seslem sayımından **atlanır**: e-posta ve web adresleri gibi. Köşe yazılarında
-sözcüklerin Türkçede yaklaşık %0,01'i, İngilizcede %0,03'ü böyle atlanır.
+#### İngilizceye özgü
+
+İngilizce sözcüklerin seslemi `textstat` kütüphanesiyle, NLTK'nın cmudict okunuş
+sözlüğünden sayılır. Söylenen her sözcük en az bir seslemdir. Bu yüzden `textstat` bir
+sözcüğe 0 verirse (`shh`) araç 1 sayar. İyelik eki ayrılır ve yalnız sözcük sayılır
+(`Galileo's` → 4).
+
+Sayının içindeki nokta İngilizcede her zaman ondalıktır (`8.15` → eight point one five,
+`2.850` → two point eight five zero). Roma rakamları sayı olarak okunmaz, noktalı tarihler
+atlanır.
+
+Yalnız İngilizcede okunan başka biçimler aşağıdaki tablodadır.
+
+| Biçim | Okunuşu | Seslem |
+|---|---|---:|
+| `80th`, `1990s` (sıra sayısı, on yıl) | eightieth · nineteen nineties | 3 · 4 |
+| `$5m` (tutar) | five million dollars | 5 |
 
 ### Sesbilimsel ölçüler harfle hesaplanır
 

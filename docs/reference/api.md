@@ -3,8 +3,9 @@
 Twelve names. Everything else in the package is private and may change
 without notice.
 
-Every function that takes `lang` defaults to `"tr"`. For English text,
-pass `lang="en"` explicitly.
+Every function that takes `lang` defaults to `"tr"`, except `describe_feature`, whose
+`lang` defaults to `None` (both languages' definitions). For English text, pass
+`lang="en"` explicitly.
 
 ```python
 import turkish_linguistic_features as tlf
