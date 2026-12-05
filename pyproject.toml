@@ -67,7 +67,7 @@ path = "turkish_linguistic_features/__init__.py"
 # görmez: yerelde derlenince .claude/ gibi klasörler pakete girerdi (2026-10-13).
 # `plan/` proje planlaması; depoda durur ama PyPI'ye yüklenen sdist'e girmesin.
 [tool.hatch.build.targets.sdist]
-exclude = [".claude", "plan", "_referans", "site", "site-offline", "dist", ".venv"]
+exclude = [".claude", "plan", "_referans", "site", "site-offline", "dist", ".venv", "training"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -104,7 +104,7 @@ ignore = ["UP038"]
 "scripts/generate_feature_reference.py" = ["E501"]
 
 [tool.mypy]
-packages = ["turkish_linguistic_features"]
+packages = ["turkish_linguistic_features", "training"]
 ignore_missing_imports = true
 warn_unused_ignores = true
 no_implicit_optional = true

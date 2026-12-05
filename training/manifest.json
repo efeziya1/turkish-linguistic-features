@@ -1,0 +1,131 @@
+{
+ "ud_version": "2.18",
+ "files": [
+  {
+   "bank": "Atis",
+   "split": "dev",
+   "path": "plan/data/raw/ud-2.18/UD_Turkish-Atis/tr_atis-ud-dev.conllu",
+   "sha256": "20a7de11cf1c5685f905e6d3a1eebf7a26bb4d6ff5c96b3e7a93a4a2ea92bcc2"
+  },
+  {
+   "bank": "Atis",
+   "split": "test",
+   "path": "plan/data/raw/ud-2.18/UD_Turkish-Atis/tr_atis-ud-test.conllu",
+   "sha256": "011de5ad556c78368712eb5aeaa67449a319e708b682a69001ca4bba17452ac5"
+  },
+  {
+   "bank": "Atis",
+   "split": "train",
+   "path": "plan/data/raw/ud-2.18/UD_Turkish-Atis/tr_atis-ud-train.conllu",
+   "sha256": "0339a34dd4032fc06fda9d13cde5185a1906a0fa45a21c491059595de3fb9df1"
+  },
+  {
+   "bank": "BOUN",
+   "split": "dev",
+   "path": "plan/data/raw/ud-2.18/UD_Turkish-BOUN/tr_boun-ud-dev.conllu",
+   "sha256": "b3531bb26337b3ef258796e6948d2c3469e71704613b9373cd87f341409e2d8d"
+  },
+  {
+   "bank": "BOUN",
+   "split": "test",
+   "path": "plan/data/raw/ud-2.18/UD_Turkish-BOUN/tr_boun-ud-test.conllu",
+   "sha256": "c7f234f6a7c1b7025f8cab9025239286836e971b653fb1dd3f266a84ac74dbeb"
+  },
+  {
+   "bank": "BOUN",
+   "split": "train",
+   "path": "plan/data/raw/ud-2.18/UD_Turkish-BOUN/tr_boun-ud-train.conllu",
+   "sha256": "ae54aef82e69cb7ccc54703a07e2ebcde66c2e4453a5debfac1eb78dfed60e9f"
+  },
+  {
+   "bank": "FrameNet",
+   "split": "dev",
+   "path": "plan/data/raw/ud-2.18/UD_Turkish-FrameNet/tr_framenet-ud-dev.conllu",
+   "sha256": "f74c9206d0feec31c7e0f160c25133ac83cf5b79763595c188dcfd4a34999b82"
+  },
+  {
+   "bank": "FrameNet",
+   "split": "test",
+   "path": "plan/data/raw/ud-2.18/UD_Turkish-FrameNet/tr_framenet-ud-test.conllu",
+   "sha256": "0a6efc7910e3e931099e30a7a14be94dba21866b4403e9cb80e329ea20e50ec1"
+  },
+  {
+   "bank": "FrameNet",
+   "split": "train",
+   "path": "plan/data/raw/ud-2.18/UD_Turkish-FrameNet/tr_framenet-ud-train.conllu",
+   "sha256": "0f2de87422653aac01a3bc98dd43dd44ddbedb59f1c3e1a90b451352e0f06b09"
+  },
+  {
+   "bank": "GB",
+   "split": "test",
+   "path": "plan/data/raw/ud-2.18/UD_Turkish-GB/tr_gb-ud-test.conllu",
+   "sha256": "c1c422c19238b49185a818968354d5dffdf94b2148639b818f3fca598d051dd5"
+  },
+  {
+   "bank": "Kenet",
+   "split": "dev",
+   "path": "plan/data/raw/ud-2.18/UD_Turkish-Kenet/tr_kenet-ud-dev.conllu",
+   "sha256": "4c62af7127578f6801f5d01b01038efeeaf7a98400949886df150a603626036f"
+  },
+  {
+   "bank": "Kenet",
+   "split": "test",
+   "path": "plan/data/raw/ud-2.18/UD_Turkish-Kenet/tr_kenet-ud-test.conllu",
+   "sha256": "74eeefb83d2914b749aa85096ad038db1bd371dc75586d58afc2f78e441b6e74"
+  },
+  {
+   "bank": "Kenet",
+   "split": "train",
+   "path": "plan/data/raw/ud-2.18/UD_Turkish-Kenet/tr_kenet-ud-train.conllu",
+   "sha256": "81fc5495903b30c46de19a92158ce7cc4b3aa305d06e26b0055503b9b280e834"
+  },
+  {
+   "bank": "PUD",
+   "split": "test",
+   "path": "plan/data/raw/ud-2.18/UD_Turkish-PUD/tr_pud-ud-test.conllu",
+   "sha256": "7c1b6fe01662a7617758fbecdda6af6fc3914ace46b1809d6514af0a1c1df88c"
+  },
+  {
+   "bank": "Penn",
+   "split": "dev",
+   "path": "plan/data/raw/ud-2.18/UD_Turkish-Penn/tr_penn-ud-dev.conllu",
+   "sha256": "37bed806ceffe9e49ec16697330658ea849c0695ae8c36aaa9810fd7de63067c"
+  },
+  {
+   "bank": "Penn",
+   "split": "test",
+   "path": "plan/data/raw/ud-2.18/UD_Turkish-Penn/tr_penn-ud-test.conllu",
+   "sha256": "85845ebc49211199b815b5a20d46ddfa99c5bfddd42e881074b1a28ef1d43026"
+  },
+  {
+   "bank": "Penn",
+   "split": "train",
+   "path": "plan/data/raw/ud-2.18/UD_Turkish-Penn/tr_penn-ud-train.conllu",
+   "sha256": "10b9a46c0115b110e6f638ee06e91e5a893b9cf842e949d637186de64f3c4fda"
+  },
+  {
+   "bank": "Tourism",
+   "split": "dev",
+   "path": "plan/data/raw/ud-2.18/UD_Turkish-Tourism/tr_tourism-ud-dev.conllu",
+   "sha256": "09439a32d0e06ec70da126bc877872644754824f4d0f6616334d189f53e14af5"
+  },
+  {
+   "bank": "Tourism",
+   "split": "test",
+   "path": "plan/data/raw/ud-2.18/UD_Turkish-Tourism/tr_tourism-ud-test.conllu",
+   "sha256": "7735c10f1a9b0f58b6f2aa9fcc8880277594ec5ce5c2aef1605687e58ae16ba4"
+  },
+  {
+   "bank": "Tourism",
+   "split": "train",
+   "path": "plan/data/raw/ud-2.18/UD_Turkish-Tourism/tr_tourism-ud-train.conllu",
+   "sha256": "e06e68d3734a6bf33e08e0def3aef8c7a524bbf6f5d87dcaa35a2e545ef573d6"
+  },
+  {
+   "bank": "TueCL",
+   "split": "test",
+   "path": "plan/data/raw/ud-2.18/UD_Turkish-TueCL/tr_tuecl-ud-test.conllu",
+   "sha256": "0a3916cecae0ecd5e2a18295e36b5ebe2c6dec90ce637ed9838fef4257466d92"
+  }
+ ]
+}
