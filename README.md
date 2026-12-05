@@ -63,7 +63,7 @@ pip install "wordfreq>=3.0"
 If something is missing, `analyze()` stops with an error that shows the
 command to run.
 
-Verified with spaCy 3.8.16, `en_core_web_sm` 3.8.0 and `tr_core_news_md` 1.0.
+Works with spaCy 3.8 and later 3.x versions.
 The Turkish wheel says `1.0` in its filename but `3.4.2` in its metadata, and
 loading it prints a `W094` warning; both are harmless
 ([details](https://efeziya1.github.io/turkish-linguistic-features/en/getting-started/)).

@@ -259,8 +259,8 @@ sözcüklere bakan birkaç kuralla düzeltir.
 değişir. Türkçedeki 229 öznitelikten 105'i bu iki çözümleyiciden en az birine dayanır; kalan
 124'ü yalnız aracın kendi kurallarıyla hesaplanır. Bu yüzden bir sonucu yeniden
 üretebilmek için aracın sürümüyle birlikte spaCy modelinin ve Akana'nın sürümü de verilmelidir.
-Aracın sınandığı sürümler: Python 3.12, spaCy 3.8.16, `tr_core_news_md` 1.0 (model
-sürümü 3.4.2), `en_core_web_sm` 3.8.0, Akana 0.12.0.
+Araç Python 3.10 ve sonrasıyla, spaCy 3.8 ve sonraki 3.x sürümleriyle ve Akana 0.12.0 ile
+çalışır.
 
 ## `FeatureParams`
 

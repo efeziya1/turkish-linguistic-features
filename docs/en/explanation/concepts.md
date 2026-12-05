@@ -256,8 +256,8 @@ sentence.
 depend on it change too. Of the 229 Turkish features, 105 depend on at least one of the two
 analysers; the other 124 are computed with the tool's own rules alone. To reproduce a
 result, report the versions of the spaCy model and Akana along with the tool's version.
-Versions the tool was tested with: Python 3.12, spaCy 3.8.16, `tr_core_news_md` 1.0 (model
-version 3.4.2), `en_core_web_sm` 3.8.0, Akana 0.12.0.
+The tool works with Python 3.10 and later, spaCy 3.8 and later 3.x versions, and Akana
+0.12.0.
 
 ## `FeatureParams`
 
