@@ -123,6 +123,9 @@ lemma-based values change.
 - **Threshold calibration re-measured with 0.4.0:** Turkish columns now give 198,395 sentences
   (was 198,225) and English columns 52,743 (was 52,745); the thresholds (TR 4/17, EN 8/32) do
   not change.
+- **Faster analysis**, Turkish above all: spaCy's Turkish lemmatizer is no longer loaded (the
+  lemmas come from Akana), and words and syllables are counted once per text. Values do not
+  change.
 
 ### Removed
 

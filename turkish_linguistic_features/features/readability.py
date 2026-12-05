@@ -41,7 +41,7 @@ import math
 
 from ..units.sentences import _CUMLE_KOSULLU, _CUMLE_SONU, cumle_sayisi, kural_cumleleri
 from ..units.words import kelime_birimleri, tumce_kesimleri
-from .phonetic import birim_heceleri
+from .phonetic import birim_heceleri, birim_heceleri_sirayla
 
 # Björnsson: "6 harften uzun" kelime (Anderson 1983 s.491: seven or more letters).
 _UZUN_KELIME_HARF = 7
@@ -68,8 +68,15 @@ def _birimler(raw_text: str, surface_tokens: list[str], lang: str) -> tuple[list
     return kelime_birimleri(raw_text, lang, kesimler)
 
 
-def _heceler(kelimeler: list[str], lang: str) -> list[int]:
-    return birim_heceleri(kelimeler, lang)
+def _hecelenen(heceler_sirayla: list[int | None]) -> list[int]:
+    """Syllables of the words that could be read (``None`` left out)."""
+    return [h for h in heceler_sirayla if h is not None]
+
+
+def _sembol_heceleri(semboller: list[str], lang: str) -> list[int]:
+    """Syllables of stand-alone symbols (``%``, ``+``). A symbol is never a unit name, so the
+    word before it does not change how it is read: it can be counted apart from the words."""
+    return birim_heceleri(semboller, lang)
 
 
 def _harf_sayisi(kelime: str) -> int:
@@ -93,9 +100,18 @@ def turkish_readability_formulas(raw_text: str, surface_tokens: list[str]) -> di
     varsayılan kural uygulanır.
     """
     kelimeler, semboller = _birimler(raw_text, surface_tokens, "tr")
+    return _turkish_formulas(kelimeler, semboller, birim_heceleri_sirayla(kelimeler, "tr"),
+                             surface_tokens)
+
+
+def _turkish_formulas(kelimeler: list[str], semboller: list[str],
+                      heceler_sirayla: list[int | None],
+                      surface_tokens: list[str]) -> dict[str, float]:
+    """``turkish_readability_formulas`` on units already counted; ``heceler_sirayla`` is
+    ``birim_heceleri_sirayla(kelimeler, "tr")``."""
     sonuc = {"atesman": math.nan, "cetinkaya_uzun": math.nan, "bezirci_yilmaz": math.nan}
 
-    heceler = _heceler(kelimeler, "tr")
+    heceler = _hecelenen(heceler_sirayla)
     cumle = _sayim(surface_tokens, "varsayilan", "tr")
     if heceler and cumle:
         hece_kelime = sum(heceler) / len(heceler)
@@ -105,7 +121,7 @@ def turkish_readability_formulas(raw_text: str, surface_tokens: list[str]) -> di
         sonuc["bezirci_yilmaz"] = round(math.sqrt(kelime_cumle * braket), 4)
 
     c_kelimeler = kelimeler + semboller
-    c_heceler = _heceler(c_kelimeler, "tr")
+    c_heceler = heceler + _sembol_heceleri(semboller, "tr")
     c_cumle = _sayim(surface_tokens, "cetinkaya", "tr")
     if c_heceler and c_cumle:
         sonuc["cetinkaya_uzun"] = round(
@@ -131,11 +147,21 @@ def english_readability_formulas(raw_text: str, surface_tokens: list[str]) -> di
     FRE yükseldikçe metin kolaylaşır; FKGL ve SMOG eğitim yılı verir.
     """
     kelimeler, semboller = _birimler(raw_text, surface_tokens, "en")
+    return _english_formulas(kelimeler, semboller, birim_heceleri_sirayla(kelimeler, "en"),
+                             surface_tokens)
+
+
+def _english_formulas(kelimeler: list[str], semboller: list[str],
+                      heceler_sirayla: list[int | None],
+                      surface_tokens: list[str]) -> dict[str, float]:
+    """``english_readability_formulas`` on units already counted; ``heceler_sirayla`` is
+    ``birim_heceleri_sirayla(kelimeler, "en")``."""
     sonuc = {"flesch_reading_ease": math.nan, "flesch_kincaid_grade": math.nan,
              "smog": math.nan, "polysyllabic_word_ratio": math.nan}
 
+    heceler = _hecelenen(heceler_sirayla)
     k_kelimeler = kelimeler + semboller
-    k_heceler = _heceler(k_kelimeler, "en")
+    k_heceler = heceler + _sembol_heceleri(semboller, "en")
     k_cumle = _sayim(surface_tokens, "kincaid", "en")
     if k_heceler and k_cumle:
         kelime_cumle = len(k_kelimeler) / k_cumle
@@ -143,7 +169,6 @@ def english_readability_formulas(raw_text: str, surface_tokens: list[str]) -> di
         sonuc["flesch_reading_ease"] = round(206.835 - 1.015 * kelime_cumle - 84.6 * hece_kelime, 4)
         sonuc["flesch_kincaid_grade"] = round(0.39 * kelime_cumle + 11.8 * hece_kelime - 15.59, 4)
 
-    heceler = _heceler(kelimeler, "en")
     if heceler:
         cok_heceli = sum(1 for h in heceler if h >= 3)
         sonuc["polysyllabic_word_ratio"] = round(cok_heceli / len(heceler), 5)
@@ -172,6 +197,12 @@ def general_readability_formulas(
     dilde hesaplanır (ilke D, modül başı).
     """
     kelimeler, semboller = _birimler(raw_text, surface_tokens, lang)
+    return _general_formulas(raw_text, kelimeler, semboller, surface_tokens, lang)
+
+
+def _general_formulas(raw_text: str, kelimeler: list[str], semboller: list[str],
+                      surface_tokens: list[str], lang: str) -> dict[str, float]:
+    """``general_readability_formulas`` on words and symbols already counted."""
     cumle = _sayim(surface_tokens, "varsayilan", lang)
     sonuc = {"long_word_ratio": math.nan}
     if lang == "en":

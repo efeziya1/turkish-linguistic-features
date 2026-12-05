@@ -33,6 +33,14 @@ __all__ = ["Preprocessor"]
 
 _DEFAULT_MODEL = {"tr": "tr_core_news_md", "en": "en_core_web_sm"}
 
+# Pipeline components that are not loaded. No feature reads named entities (``ner``).
+# Turkish lemmas come from Akana (``_akana``), so spaCy's Turkish lemmatizer would only
+# produce values that are thrown away; it took about half of spaCy's time (2026-12-05).
+_EXCLUDE = {
+    "tr": ["ner", "trainable_lemmatizer", "lemmatizer"],
+    "en": ["ner"],
+}
+
 # İç sabit — hiçbir imzada geçmiyor (2026-08-25). Uzun metnin kaç karakterlik
 # parçalara bölüneceği kullanıcının bilmesi gereken bir şey değil.
 _DEFAULT_CHUNK_CHARS = 50_000
@@ -105,9 +113,8 @@ class Preprocessor:
         if self._nlp is not None:
             return
         try:
-            # NER hiçbir öznitelik tarafından kullanılmıyor (`doc.ents` okuyan
-            # yok); devre dışı bırakmak belge başına süreyi ~yarıya indiriyor.
-            self._nlp = spacy.load(self.model_name, exclude=["ner"])
+            self._nlp = spacy.load(self.model_name,
+                                   exclude=_EXCLUDE.get(self.lang, _EXCLUDE["en"]))
         except OSError:
             raise ModelNotFoundError(
                 f"spaCy model '{self.model_name}' not found.\n\n"
@@ -205,14 +212,22 @@ class Preprocessor:
         araliklar = self._morph().proper_noun_spans(doc.text)
         if not araliklar:
             return pos
+        # A token [a, b) is inside a name when some span [s, e) has s < b and a < e. Tokens
+        # come in text order, so the spans with s < b only grow: keep the largest end among
+        # them and compare it with a. One pass instead of every token against every span.
+        araliklar = sorted(araliklar)
         out = list(pos)
-        i = 0
+        i = j = 0
+        largest_end = -1
         for tok in doc:
             if tok.is_space:
                 continue
             a, b = tok.idx, tok.idx + len(tok.text)
+            while j < len(araliklar) and araliklar[j][0] < b:
+                largest_end = max(largest_end, araliklar[j][1])
+                j += 1
             if (out[i][1] not in NON_WORD_POS and any(c.isalpha() for c in tok.text)
-                    and any(s < b and a < e for s, e in araliklar)):
+                    and largest_end > a):
                 out[i] = (out[i][0], "PROPN")
             i += 1
         return out

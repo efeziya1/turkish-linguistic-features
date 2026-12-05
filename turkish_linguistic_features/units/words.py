@@ -12,6 +12,7 @@ alır. Saf hesap; paket içinden yalnız L0'ı ve ``units``i görür.
 from __future__ import annotations
 
 import re
+from bisect import bisect_right
 from collections.abc import Sequence
 
 import regex
@@ -20,7 +21,7 @@ from ..alphabet import _dil_denetle, _kucuk_harf
 from .spoken_forms import SEMBOLLER, roma_sayi
 
 __all__ = ["cumle_birimleri", "cumle_metinleri", "is_word_token", "kelime_birimleri",
-           "strip_word_edges", "tumce_kesimleri", "word_units"]
+           "sentence_groups", "strip_word_edges", "tumce_kesimleri", "word_units"]
 
 # Kelime biriminin kenarından atılan noktalama.
 _KENAR = ".,;:!?…\"'“”‘’«»()[]{}–—-/*"
@@ -162,9 +163,31 @@ def tumce_kesimleri(raw_text: str, cumleler: list[list[str]]) -> list[int]:
 
 
 def cumle_birimleri(raw_text: str, cumleler: list[list[str]], lang: str) -> list[list[str]]:
-    """Cümle başına kelime birimleri: her cümlenin metni (``cumle_metinleri``)
-    ``kelime_birimleri`` ile sayılır (varsayılan kelime tanımı, 2026-10-06, Efe)."""
-    return [kelime_birimleri(m, lang)[0] for m in cumle_metinleri(raw_text, cumleler)]
+    """Cümle başına kelime birimleri: the text's words (``kelime_birimleri``) grouped by the
+    sentence they stand in, so every group counts the same words (2026-12-05)."""
+    return sentence_groups(raw_text, cumleler,
+                           word_units(raw_text, lang, tumce_kesimleri(raw_text, cumleler)))
+
+
+def sentence_groups(raw_text: str, cumleler: list[list[str]],
+                    units: Sequence[tuple[str, bool, int, int]]) -> list[list[str]]:
+    """The words of ``units`` (``word_units`` of the whole text) per sentence of ``cumleler``.
+
+    A word belongs to the sentence whose text (``cumle_metinleri``) it starts in. Sentence
+    texts end at whitespace or at an in-word cut, where ``word_units`` splits too, so no word
+    is cut in two. Joined, the groups are the text's words in order.
+    """
+    baslar, konum = [], 0
+    for metin in cumle_metinleri(raw_text, cumleler):
+        baslar.append(konum)
+        konum += len(metin)
+    if not baslar:
+        return []
+    gruplar: list[list[str]] = [[] for _ in baslar]
+    for birim, kelime_mi, bas, _ in units:
+        if kelime_mi:
+            gruplar[bisect_right(baslar, bas) - 1].append(birim)
+    return gruplar
 
 
 def cumle_metinleri(raw_text: str, cumleler: list[list[str]]) -> list[str]:
