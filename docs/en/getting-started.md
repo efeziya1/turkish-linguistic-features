@@ -12,6 +12,8 @@ Time: about 15 minutes, most of it downloading models.
 pip install turkish-linguistic-features
 ```
 
+Requires Python 3.10 or later.
+
 ## 2. Install the language data
 
 `pip install` sets up the Python dependencies but not the language data.
@@ -30,7 +32,7 @@ python -m nltk.downloader cmudict
 pip install "wordfreq>=3.0"
 ```
 
-Akana (the Turkish morphological analyser) is installed automatically with the tool.
+Akana (the Turkish morphological analyzer) is installed automatically with the tool.
 
 !!! note "The Turkish model"
 
@@ -59,12 +61,12 @@ print(len(oz))
 ```
 
 ```text
-199
+200
 ```
 
 The first sentence is from Chomsky's *Syntactic Structures* (1957).
 
-`lang` defaults to `"tr"`. Leave it out and English text is analysed with the
+`lang` defaults to `"tr"`. Leave it out and English text is analyzed with the
 Turkish model and the Turkish feature set, so always pass `lang="en"`.
 
 `analyze` returns a **flat dictionary**: keys are feature names, values are
@@ -116,7 +118,7 @@ The text has 26 words; `mattr` requires at least 100. The library does not
 invent a number from insufficient data — it returns `nan`.
 
 The shorter the text, the more `nan`: in a three-word text (`A short sentence.`) **41 of
-199** features return `nan`. That is not an error. See **[What NaN means](explanation/nan.md)**.
+200** features return `nan`. That is not an error. See **[What NaN means](explanation/nan.md)**.
 
 ## 6. See where a feature comes from
 
@@ -163,7 +165,7 @@ or the notebook's folder in Jupyter. To save it elsewhere, give the full path:
 `"C:/Users/yourname/Desktop/features.csv"`. A file with the same name is overwritten.
 `"corpus/"` is looked up by the same rule.
 
-Each file becomes one row: 3 rows, 202 columns, that is 199 features plus three identity
+Each file becomes one row: 3 rows, 203 columns, that is 200 features plus three identity
 columns:
 
 ```text

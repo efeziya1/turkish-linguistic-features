@@ -8,6 +8,8 @@ için 100 token ~83 kelime ediyordu.
 
 import pytest
 
+import turkish_linguistic_features as tlf
+
 # ``_load_corpus`` 2026-09-23'te public yüzeyden çıktı (``analyze_corpus``
 # zinciri kapatıyor) ama kodu duruyor: üç dosya düzeni algılaması ve CSV
 # başlık eşlemesi hâlâ çalışıyor, dolayısıyla testleri de duruyor.
@@ -26,6 +28,7 @@ def _metin(n: int) -> str:
 # ── segment_text ──────────────────────────────────────────────────────
 
 
+@pytest.mark.tr_model
 def test_parca_boyu_TAM_istenen_kelime_sayisi():
     """Parça ``analyze``'ın saydığı kelimeyle tam ``segment_size``: noktalama kelime değil."""
     metin = "Ali eve gitti, kitabı okudu. " * 400
@@ -34,6 +37,26 @@ def test_parca_boyu_TAM_istenen_kelime_sayisi():
     assert all(len(kelime_birimleri(p, "tr")[0]) == 100 for p in parcalar)
 
 
+@pytest.mark.tr_model
+def test_unit_split_at_sentence_end_as_in_analyze():
+    """``geldi.Sonra`` is two words where the sentence rule ends a sentence, as ``analyze``
+    counts it: two full segments of two words, not ``Eve geldi.Sonra`` plus a short rest."""
+    parcalar = segment_text("Eve geldi.Sonra uyudu.", segment_size=2, lang="tr")
+    assert [len(tlf.text_units(p)["words"]) for p in parcalar] == [2, 2]
+
+
+@pytest.mark.tr_model
+def test_unit_split_with_invisible_char_as_in_analyze():
+    """An invisible character at the glued sentence end (``geldi​.Sonra``) is removed
+    before reading, as ``analyze`` does: the unit is still cut where it is without the
+    character, and the segments keep the original text."""
+    metin = "Eve geldi​.Sonra uyudu."
+    parcalar = segment_text(metin, segment_size=2, lang="tr")
+    assert parcalar == ["Eve geldi​", ".Sonra uyudu."]
+    assert [len(tlf.text_units(p)["words"]) for p in parcalar] == [2, 2]
+
+
+@pytest.mark.tr_model
 def test_satir_sonu_ve_tireli_kelime():
     """Satır sonu kelime ayırır ama kelime sayılmaz; ``e-posta`` tek kelime."""
     metin = "\n".join(["Ben e-posta yazdım ve sonra yemek yedim bugün"] * 50)
@@ -42,14 +65,17 @@ def test_satir_sonu_ve_tireli_kelime():
     assert all(len(kelime_birimleri(p, "tr")[0]) == 100 for p in parcalar)
 
 
+@pytest.mark.tr_model
 def test_min_fill_varsayilani_yarim_parcayi_atar():
     assert len(segment_text(_metin(250), segment_size=100, lang="tr")) == 2
 
 
+@pytest.mark.tr_model
 def test_min_fill_dusurulunce_son_parca_kaliyor():
     assert len(segment_text(_metin(250), segment_size=100, min_fill=0.5, lang="tr")) == 3
 
 
+@pytest.mark.tr_model
 def test_min_fill_esigin_altinda_kalan_atilir():
     assert len(segment_text(_metin(230), segment_size=100, min_fill=0.5, lang="tr")) == 2
 
@@ -60,6 +86,7 @@ def test_karakter_birimi():
     assert all(len(p) == 100 for p in parcalar)
 
 
+@pytest.mark.tr_model
 def test_parca_ham_metin_dilimi():
     """İçerik yeniden birleştirilmiş token listesi değil, ham metin olmalı."""
     metin = "Ali   eve\tgitti. " * 50
@@ -70,6 +97,7 @@ def test_bos_metin():
     assert segment_text("", segment_size=100, lang="tr") == []
 
 
+@pytest.mark.tr_model
 def test_kisa_metin_min_fill_1():
     assert segment_text(_metin(10), segment_size=100, lang="tr") == []
 
@@ -87,6 +115,7 @@ def test_gecersiz_birim():
 # ── _load_corpus: üç düzen ─────────────────────────────────────────────
 
 
+@pytest.mark.tr_model
 def test_duz_dosya_duzeni(tmp_path):
     (tmp_path / "Roman_Sinekli Bakkal.txt").write_text(_metin(250), encoding="utf-8")
     kayitlar = _load_corpus(tmp_path, segment_size=100)
@@ -97,6 +126,7 @@ def test_duz_dosya_duzeni(tmp_path):
     assert kayitlar[1]["segment_id"] == 1
 
 
+@pytest.mark.tr_model
 def test_alt_klasor_duzeni(tmp_path):
     (tmp_path / "Roman").mkdir()
     (tmp_path / "Roman" / "kitap.txt").write_text(_metin(250), encoding="utf-8")
@@ -125,6 +155,7 @@ def test_tek_txt_dosyasi_hata(tmp_path, metin):
         _load_corpus(yol)
 
 
+@pytest.mark.tr_model
 def test_csv_duzeni(tmp_path):
     yol = tmp_path / "korpus.csv"
     yol.write_text("label,text\nRoman," + _metin(250) + "\n", encoding="utf-8")
@@ -133,12 +164,14 @@ def test_csv_duzeni(tmp_path):
     assert kayitlar[0]["label"] == "Roman"
 
 
+@pytest.mark.tr_model
 def test_csv_turkce_basliklar(tmp_path):
     yol = tmp_path / "k.csv"
     yol.write_text("etiket,metin\nŞiir," + _metin(150) + "\n", encoding="utf-8")
     assert _load_corpus(yol, segment_size=100)[0]["label"] == "Şiir"
 
 
+@pytest.mark.tr_model
 def test_csv_eski_yazar_basligi(tmp_path):
     """Geriye dönük: ``yazar`` da ``label``a haritalanır."""
     yol = tmp_path / "eski.csv"
@@ -149,11 +182,13 @@ def test_csv_eski_yazar_basligi(tmp_path):
 # ── kodlama ve kenar durumlar ─────────────────────────────────────────
 
 
+@pytest.mark.tr_model
 def test_turkce_karakterli_dosya_adi(tmp_path):
     (tmp_path / "Şiir_Füreya.txt").write_text(_metin(150), encoding="utf-8")
     assert _load_corpus(tmp_path, segment_size=100)[0]["label"] == "Şiir"
 
 
+@pytest.mark.tr_model
 def test_utf8_okuma(tmp_path):
     """cp1254 varsayılanı Türkçe karakterleri bozardı."""
     (tmp_path / "Etiket_Kitap.txt").write_text("ğüşiöç " * 200, encoding="utf-8")
@@ -257,6 +292,7 @@ def test_csv_disa_aktarma(tmp_path):
     assert "label" in icerik and "metin" in icerik
 
 
+@pytest.mark.en_model
 def test_lang__load_corpus_uzerinden_geciyor(tmp_path):
     """``lang`` kelime kuralını seçiyor; desteklenmeyen dil hata verir."""
     (tmp_path / "A_b.txt").write_text(_metin(250), encoding="utf-8")
@@ -286,6 +322,7 @@ def test_varsayilan_bolmez_dosya_basina_tek_kayit(tmp_path):
     assert toplam == 1900
 
 
+@pytest.mark.tr_model
 def test_none_ile_kisa_dosya_dusmez(tmp_path):
     """Eski varsayılanın en sinsi yanı: kısa dosya sessizce yok oluyordu."""
     (tmp_path / "A_kisa.txt").write_text(_metin(10), encoding="utf-8")
@@ -293,6 +330,7 @@ def test_none_ile_kisa_dosya_dusmez(tmp_path):
     assert _load_corpus(tmp_path, segment_size=1000) == []
 
 
+@pytest.mark.tr_model
 def test_parcalama_kaynak_basina_dosyalar_karismaz(tmp_path):
     """Her dosya kendi segment_id sayacıyla sıfırdan başlar; artıklar birleşmez."""
     (tmp_path / "A_bir.txt").write_text(_metin(150), encoding="utf-8")
@@ -309,6 +347,7 @@ def test_parcalama_kaynak_basina_dosyalar_karismaz(tmp_path):
     )
 
 
+@pytest.mark.tr_model
 def test_csv_without_source_column_numbers_the_rows(tmp_path):
     """No source column: file name and row number, header not counted (2026-12-03, Efe)."""
     yol = tmp_path / "derlem.csv"

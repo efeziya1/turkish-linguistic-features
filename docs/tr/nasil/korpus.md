@@ -74,8 +74,8 @@ label=yazar_b  source=metin3     segment_id=0  ttr=1.0
 
 | Sütun | Ne |
 |---|---|
-| `label` | Klasör adı |
-| `source` | Dosya adı (uzantısız) |
+| `label` | Düzene göre klasör adı, dosya adının ilk alt çizgiden önceki kısmı ya da CSV'nin `label` sütunu |
+| `source` | Dosya adı (uzantısız) ya da CSV'nin `source` sütunu |
 | `segment_id` | Parça numarası; `segment_size` verilmediyse hep `0` |
 
 CSV başlığı:

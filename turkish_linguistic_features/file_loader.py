@@ -21,9 +21,10 @@ import warnings
 from pathlib import Path
 
 from ._checks import _check_segmenting, _check_text, _is_list_like
-from .alphabet import _ALFABE
+from .alphabet import _dil_denetle, _gorunmezleri_sil
 from .exceptions import LinguisticFeaturesError
-from .units.words import word_units
+from .units.sentences import kural_cumleleri
+from .units.words import tumce_kesimleri, word_units
 
 __all__ = ["segment_text", "save_csv"]
 
@@ -45,6 +46,11 @@ def segment_text(text: str, segment_size: int = 1000, min_fill: float = 1.0,
     Parça, ilk sözcüğün boşluk biriminin başından son sözcüğünkinin sonuna
     kadar **ham metin dilimidir**; kenar noktalaması ve aradaki satır sonları
     olduğu gibi kalır.
+
+    Where the sentence rule ends a sentence inside a whitespace unit (``geldi.Sonra``), the
+    unit counts as two words, as in ``analyze``. Finding sentence ends needs spaCy's tokens,
+    so ``unit="word"`` loads the language model and runs its tokenizer (not tagging or
+    parsing).
 
     Parameters
     ----------
@@ -69,17 +75,50 @@ def segment_text(text: str, segment_size: int = 1000, min_fill: float = 1.0,
     -------
     list[str]
         Parçalar. Hiçbiri ``min_fill`` eşiğinin altında değildir.
+
+    Raises
+    ------
+    ModelNotFoundError
+        ``unit="word"`` and the spaCy model for ``lang`` is not installed; the message
+        gives the install command.
     """
     _check_text(text)
-    _check_segmenting(segment_size, min_fill, unit)
-    if lang not in _ALFABE:
-        raise ValueError(f"Unsupported language: {lang!r}. Expected one of: {sorted(_ALFABE)}")
+    return _segment(text, segment_size, min_fill, unit, lang, None)
 
+
+def _sentence_cuts(text: str, lang: str, model: str | None) -> list[int]:
+    """Where the sentence rule ends a sentence inside a whitespace unit, as ``analyze`` finds
+    them (``units.words.tumce_kesimleri``). ``model`` is the spaCy model ``analyze`` will use.
+
+    ``analyze`` reads the text with invisible characters removed (``_gorunmezleri_sil``), so the
+    cuts are found on that text too and mapped back to ``text``: ``geldi\\u200b.Sonra`` is cut
+    where ``geldi.Sonra`` is, as in ``analyze`` (2026-12-05, Efe)."""
+    if not text.strip():
+        return []
+    from ._analyze import _get_preprocessor
+
+    temiz = _gorunmezleri_sil(text)
+    tokens = _get_preprocessor(lang, model).tokenize(temiz)
+    kesimler = tumce_kesimleri(temiz, kural_cumleleri(tokens, lang))
+    if temiz == text:
+        return kesimler
+    konum = [i for i, c in enumerate(text) if _gorunmezleri_sil(c)]    # text index of each kept char
+    return [konum[k] for k in kesimler]
+
+
+def _segment(text: str, segment_size: int, min_fill: float, unit: str, lang: str,
+             model: str | None) -> list[str]:
+    """``segment_text`` with the spaCy ``model`` to read sentence ends with; ``analyze_corpus``
+    passes the model it analyses with."""
+    _check_segmenting(segment_size, min_fill, unit)
+    _dil_denetle(lang)
     if unit == "char":
         parcalar = [(text[i:i + segment_size], len(text[i:i + segment_size]))
                     for i in range(0, len(text), segment_size)]
     else:
-        kelimeler = [(bas, son) for _, kelime_mi, bas, son in word_units(text, lang) if kelime_mi]
+        kesimler = _sentence_cuts(text, lang, model)
+        kelimeler = [(bas, son) for _, kelime_mi, bas, son in word_units(text, lang, kesimler)
+                     if kelime_mi]
         parcalar = []
         for i in range(0, len(kelimeler), segment_size):
             kume = kelimeler[i:i + segment_size]
@@ -192,7 +231,7 @@ def _klasor_kayitlari(kok: Path) -> list[tuple[str, str, str]]:
 
 def _load_corpus(path: str | Path, segment_size: int | None = None,
                  min_fill: float = 1.0, unit: str = "word",
-                 lang: str = "tr") -> list[dict[str, object]]:
+                 lang: str = "tr", model: str | None = None) -> list[dict[str, object]]:
     """Klasördeki ya da CSV'deki metinleri okur, istenirse parçalara böler.
 
     ``segment_size=None`` (varsayılan) **bölmez**: her kaynak dosya tek kayıt
@@ -215,10 +254,13 @@ def _load_corpus(path: str | Path, segment_size: int | None = None,
     ----------
     segment_size
         ``None`` ise bölme yok, dosya başına tek kayıt. Sayı verilirse parça
-        başına token (``unit="word"``) ya da karakter (``"char"``).
+        başına sözcük (``unit="word"``) ya da karakter (``"char"``).
     min_fill, unit
         Yalnız ``segment_size`` verildiğinde anlamlı; ``None`` iken yok
         sayılır. Ayrıntı → ``segment_text``.
+    model
+        The spaCy model whose tokenizer finds sentence ends while words are counted, the
+        same model ``analyze`` uses. ``None`` is the language's default.
 
     Returns
     -------
@@ -257,8 +299,7 @@ def _load_corpus(path: str | Path, segment_size: int | None = None,
             kayitlar.append({"label": etiket, "source": kaynak,
                              "segment_id": 0, "text": metin})
             continue
-        parcalar = segment_text(metin, segment_size=segment_size, min_fill=min_fill,
-                                unit=unit, lang=lang)
+        parcalar = _segment(metin, segment_size, min_fill, unit, lang, model)
         for i, parca in enumerate(parcalar):
             kayitlar.append({"label": etiket, "source": kaynak,
                              "segment_id": i, "text": parca})

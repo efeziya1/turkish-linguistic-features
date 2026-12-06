@@ -59,7 +59,7 @@ BOS_GIRDI = dict(raw_text="", surface_tokens=[], lemma_tokens=[], pos_data=[],
 # Sözleşme §6'dan türetilmiş beklenti — koddan ölçülmedi.
 # TR taban 229; `dep_data` verilmediği için `syntactic` (16) atlanır.
 TR_DEP_SIZ = 229 - 16
-EN_DEP_SIZ = 199 - 16
+EN_DEP_SIZ = 200 - 16
 
 
 # ── 🔴 registry tutarlılık testi — projenin sigortası ─────────────────
@@ -80,7 +80,7 @@ def test_uretilen_anahtarlar_registryle_birebir_ayni():
     beklenen = (kayitli
                 - set(STATIC_GROUP_KEYS["syntactic"])
                 - {"flesch_reading_ease", "flesch_kincaid_grade", "smog",
-                   "polysyllabic_word_ratio", "ari", "coleman_liau", "lix"})
+                   "polysyllabic_word_ratio", "ari", "coleman_liau", "lix", "rix"})
     eksik = beklenen - uretilen
     assert not eksik, f"Registry'de kayıtlı ama üretilmeyen anahtarlar: {sorted(eksik)}"
 
@@ -147,14 +147,14 @@ def test_ingilizcede_akana_grubu_hic_uretilmez():
 
 @pytest.mark.cmudict            # İngilizce hece sayımı
 def test_okunabilirlik_dile_gore_ayriliyor():
-    """TR'de 3 Türkçe formül, EN'de 7 İngilizce formül; karşı tarafta hiç yok (ilke D)."""
+    """TR'de 3 Türkçe formül, EN'de 8 İngilizce formül; karşı tarafta hiç yok (ilke D)."""
     tr = _extract_features(**ORNEK_GIRDI)
     en = _extract_features(**{**ORNEK_GIRDI, "lang": "en"})
     assert {"bezirci_yilmaz", "atesman", "cetinkaya_uzun"} <= set(tr)
     assert not {"bezirci_yilmaz", "atesman", "cetinkaya_uzun"} & set(en)
     assert {"flesch_reading_ease", "flesch_kincaid_grade", "smog",
-            "polysyllabic_word_ratio", "ari", "coleman_liau", "lix"} <= set(en)
-    assert not {"flesch_reading_ease", "smog", "ari", "coleman_liau", "lix"} & set(tr)
+            "polysyllabic_word_ratio", "ari", "coleman_liau", "lix", "rix"} <= set(en)
+    assert not {"flesch_reading_ease", "smog", "ari", "coleman_liau", "lix", "rix"} & set(tr)
 
 
 @pytest.mark.cmudict            # İngilizce hece sayımı

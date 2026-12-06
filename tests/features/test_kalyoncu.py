@@ -86,6 +86,14 @@ def test_rakamli_sozcuk_okunusunun_sozcukleriyle_sayilir(birim, sayi):
     assert len(okunus_sozcukleri(birim)) == sayi
 
 
+@pytest.mark.parametrize("birim, okunus", [
+    ("2-Işık", ["iki", "ışık"]),     # I is ı in Turkish, not i
+    ("3İ", ["üç", "i"]),             # İ is i, with no combining dot
+])
+def test_spoken_words_use_turkish_lowercase(birim, okunus):
+    assert okunus_sozcukleri(birim) == okunus
+
+
 # ── gövde ve fiilimsi ─────────────────────────────────────────────────
 
 @pytest.mark.parametrize(("m", "lemma", "kelime", "beklenen"), [

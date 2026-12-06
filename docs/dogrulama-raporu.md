@@ -36,15 +36,15 @@ Sayılar testlerin denetlediği karşılaştırma tablosundan üretilir; rapor e
 | 🔧 araca özgü — uygulaması araca ait | 3 |
 | 📐 kalibre edilmiş — eşiği aracın kalibrasyonundan | 2 |
 
-### İngilizce — 199 anahtar
+### İngilizce — 200 anahtar
 
-**Doğrulama adayı — 133 öznitelik** (49 karşılaştırma: bir öznitelik, mümkün olduğunda birden çok yayımlanmış örnekle sınanmıştır)
+**Doğrulama adayı — 134 öznitelik** (49 karşılaştırma: bir öznitelik, mümkün olduğunda birden çok yayımlanmış örnekle sınanmıştır)
 
 | Durum | Öznitelik sayısı |
 |---|---|
 | ✅ örtüşen | 21 |
 | 🟡 belgelenmiş sapma | 2 |
-| 🔍 açık — kaynakta sayısal örnek yok | 110 |
+| 🔍 açık — kaynakta sayısal örnek yok | 111 |
 
 
 **Doğrulama adayı olmayan — 66 öznitelik.** Bunlarda aranacak yayımlanmış bir sayı yoktur.
@@ -150,10 +150,10 @@ Bu satırlar dile bağlı değildir, iki dilde aynı sonucu verir. Bir anahtarı
 | `hdd` | McCarthy & Jarvis (2007) pp.465–466 (ATTR-42, p.472); the name HD-D and the 42-word sample from McCarthy & Jarvis (2010) p.383, which reports the sum of probabilities (0–42), this library divides it by 42 | 🔍 |
 | `msttr` | Johnson (1944), as cited in Malvern et al. (2004) p.25 and McCarthy & Jarvis (2010) p.385 | 🔍 |
 | `lexical_density` | Lu (2012) p.192; definition in the broad Hallidayan sense — all open-class words; Lu counts only adverbs derived from adjectives, the tool counts all adverbs | 🔍 |
-| `zipf_exponent` | Piantadosi (2014) eq. (2); the same source criticises estimating r and f(r) from the same corpus | 🔍 |
-| `zipf_r2` | Piantadosi (2014) eq. (2); the same source criticises estimating r and f(r) from the same corpus | 🔍 |
-| `zipf_mandelbrot_q` | Piantadosi (2014) eq. (2); the same source criticises estimating r and f(r) from the same corpus | 🔍 |
-| `zipf_mandelbrot_s` | Piantadosi (2014) eq. (2); the same source criticises estimating r and f(r) from the same corpus | 🔍 |
+| `zipf_exponent` | Piantadosi (2014) eq. (2); the same source criticizes estimating r and f(r) from the same corpus | 🔍 |
+| `zipf_r2` | Piantadosi (2014) eq. (2); the same source criticizes estimating r and f(r) from the same corpus | 🔍 |
+| `zipf_mandelbrot_q` | Piantadosi (2014) eq. (2); the same source criticizes estimating r and f(r) from the same corpus | 🔍 |
+| `zipf_mandelbrot_s` | Piantadosi (2014) eq. (2); the same source criticizes estimating r and f(r) from the same corpus | 🔍 |
 | `brevity_b` | Zipf (1935) p.38 names the law of abbreviation and gives no formula; measured as in Popescu et al. (2009) pp.198–200, ln L = C − b·ln F: length of word forms in syllables, mean length per frequency class, classes of 5 or fewer words merged. The source merges by hand; the rule here (merge upwards, leftover into the previous group) is consistent with its Table 10.1. The source does not say how it fits; least squares on ln–ln as in zipf_exponent | 🔍 |
 | `brevity_b_window` | Zipf (1935) p.38; Popescu et al. (2009) pp.198–200, as in brevity_b, averaged over sliding windows as mattr does; the windowing and the window of 500 are chosen by this library, because the whole-text b falls as texts grow | 🔍 |
 | `thematic_concentration` | QUITA §6.2.5; thematic words = lexical words (NOUN, PROPN, VERB, ADJ, ADV), QUITA pp.50-51 leaves the choice to the researcher | 🔍 |
@@ -339,7 +339,7 @@ Bu satırlar dile bağlı değildir, iki dilde aynı sonucu verir. Bir anahtarı
 | `harmony_fronting_ratio` | Harrison, Dras & Kapicioglu (2002) p.220, (2), level of backness harmony (share of harmonic words), and p.222, fn. 4, monosyllables excluded; the same measure as the "percentage of harmonic words" of their harmony calculator, Mayer et al. (2010) p.10; fronting harmony as in Göksel & Kerslake (2005) §3.1, the exceptions of §3.4 count as disharmonic | 🔍 |
 | `kalyoncu_kl` | Kalyoncu (2025) p.71-72, nine counting rules; word list Appendix 1, pp.129-160; rules 3, 5, 6 and 8 are not applied | 🔍 |
 | `kalyoncu_ttr` | Kalyoncu (2025) p.73; not the type-token ratio but the share of stems occurring once | 🔍 |
-| `kalyoncu_kco` | Kalyoncu (2025) p.73; "judgement" counted as verb or verbal, as in his CYargi (p.73) | 🔍 |
+| `kalyoncu_kco` | Kalyoncu (2025) p.73; "judgment" counted as verb or verbal, as in his CYargi (p.73) | 🔍 |
 | `kalyoncu_yco` | Kalyoncu (2025) p.74 | 🔍 |
 | `kalyoncu_ocu` | Kalyoncu (2025) p.77; numbers read aloud, p.xiii | 🔍 |
 | `kalyoncu_k1` | Kalyoncu (2025) p.97, Table 31; grade levels p.102 | 🔍 |
@@ -376,7 +376,7 @@ Bu satırlar dile bağlı değildir, iki dilde aynı sonucu verir. Bir anahtarı
 | `akana_question_particle_ratio` | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) | ⚫ |
 | `harmony_rounding_ratio` | Göksel & Kerslake (2005) §3.1 — rounding harmony, strictly a suffix phenomenon; measuring the share of words that obey it as a whole-word pattern is this library's own decision | 🔧 |
 
-## Yalnız İngilizcede — 7 anahtar
+## Yalnız İngilizcede — 8 anahtar
 
 
 ### Sayısal karşılaştırması olanlar
@@ -394,11 +394,12 @@ Bu satırlar dile bağlı değildir, iki dilde aynı sonucu verir. Bir anahtarı
 
 ### 🔍 Açık — doğrulanabilir, henüz doğrulanmadı
 
-3 anahtar. Kaynak formülü yayımlamış, ama formülü bir metne uygulayıp sonucunu vermemiş.
+4 anahtar. Kaynak formülü yayımlamış, ama formülü bir metne uygulayıp sonucunu vermemiş.
 
 | Anahtar | Kaynak | Durum |
 |---|---|---|
 | `lix` | Björnsson (1968), as cited in Anderson (1983) p.491; long word = 7+ letters | 🔍 |
+| `rix` | Anderson (1983) pp.495–496, Figure; a word is a piece bounded by white space, long = 7+ characters once hyphens, punctuation and brackets are left out; a sentence ends at . ? ! : ;, and direct speech such as "Where?" he asked. is one sentence; 2 decimals. Not applied: headings and captions are not left out, the whole text is counted instead of samples, and direct speech going on with a capitalized word ("Where?" Tom asked.) still ends the sentence | 🔍 |
 | `flesch_reading_ease` | Flesch (1948) Formula A; coefficient .846, unit = syllables per 100 words | 🔍 |
 | `smog` | McLaughlin (1969) p.643, Table 1, eq. (d); p = polysyllabic words in a 30-sentence sample | 🔍 |
 
@@ -412,7 +413,7 @@ Bu satırlar dile bağlı değildir, iki dilde aynı sonucu verir. Bir anahtarı
 
 ## Seslemlere ayırma — 10/10
 
-Seslemlere ayırma sekiz `syllable_*` anahtarını ve üç Türkçe okunabilirlik formülünü birden besliyor. Aşağıdaki karşılaştırma **sayıyı değil bölütlemeyi** sınıyor: yanlış yerden bölünmüş bir sözcük doğru sayıda seslem verebilir, sayı karşılaştırması onu yakalamaz.
+Seslemlere ayırma sekiz `syllable_*` anahtarını ve seslem kullanan üç Türkçe okunabilirlik formülünü (Ateşman, Çetinkaya-Uzun, Bezirci-Yılmaz) birden besliyor. Aşağıdaki karşılaştırma **sayıyı değil bölütlemeyi** sınıyor: yanlış yerden bölünmüş bir sözcük doğru sayıda seslem verebilir, sayı karşılaştırması onu yakalamaz.
 
 Kaynak: TDK, "Hece Yapısı ve Satır Sonunda Kelimelerin Bölünmesi" (tdk.gov.tr, 2019).
 

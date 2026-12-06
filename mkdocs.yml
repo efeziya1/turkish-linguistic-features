@@ -1,9 +1,9 @@
 site_name: turkish-linguistic-features
 site_url: https://efeziya1.github.io/turkish-linguistic-features/
 site_description: >-
-  Türkçe metinden 226, İngilizce metinden 196 nicel dilbilimsel öznitelik
-  çıkaran Python kütüphanesi · A Python library that extracts 226 quantitative
-  linguistic features from Turkish text and 196 from English text
+  Türkçe metinden 229, İngilizce metinden 200 nicel dilbilimsel öznitelik
+  çıkaran Python kütüphanesi · A Python library that extracts 229 quantitative
+  linguistic features from Turkish text and 200 from English text
 repo_url: https://github.com/efeziya1/turkish-linguistic-features
 repo_name: efeziya1/turkish-linguistic-features
 copyright: MIT
@@ -84,7 +84,7 @@ nav:
       - Tutorial: en/getting-started.md
       - How-to:
           - en/how-to/index.md
-          - Analyse a single text: en/how-to/single-text.md
+          - Analyze a single text: en/how-to/single-text.md
           - Export a corpus to CSV: en/how-to/corpus.md
           - Split a text into segments: en/how-to/segmenting.md
           - Compare two versions: en/how-to/comparison.md

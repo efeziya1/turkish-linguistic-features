@@ -154,23 +154,37 @@ def test_ingilizce_taban_sema():
         "The small child was playing in the garden. His mother called him inside.\n\n"
         "The child came running, looking tired."
     )
-    assert len(_extract_features(**pt.to_dict())) == 199
+    assert len(_extract_features(**pt.to_dict())) == 200
 
 
 # ── hata yolu ─────────────────────────────────────────────────────────
 
 
-def test_olmayan_model_net_hata():
-    """Mesaj elle çalıştırılabilir bir komut içermeli — `download_model()` yok."""
-    prep = Preprocessor(lang="tr", model="boyle_bir_model_yok")
-    with pytest.raises(ModelNotFoundError, match="pip install https://huggingface.co"):
+@pytest.mark.parametrize("lang", ["tr", "en"])
+def test_olmayan_model_bilinen_modelleri_listeler(lang):
+    """Tanınmayan ada başka bir modelin kurulum komutu verilmez; bilinen modeller listelenir."""
+    prep = Preprocessor(lang=lang, model="boyle_bir_model_yok")
+    with pytest.raises(ModelNotFoundError, match="'boyle_bir_model_yok' not found") as hata:
         prep.process("test")
+    mesaj = str(hata.value)
+    assert "Turkish: tr_core_news_md (default), tr_core_news_lg, tr_core_news_trf" in mesaj
+    assert "English: en_core_web_sm (default), en_core_web_md" in mesaj
+    assert "pip install" not in mesaj and "spacy download" not in mesaj
 
 
-def test_ingilizce_model_hatasi_spacy_download_diyor():
-    prep = Preprocessor(lang="en", model="boyle_bir_model_yok")
-    with pytest.raises(ModelNotFoundError, match="python -m spacy download en_core_web_sm"):
-        prep.process("test")
+@pytest.mark.parametrize("ad", ["tr_core_news_md", "tr_core_news_lg", "tr_core_news_trf"])
+def test_bilinen_turkce_model_kendi_wheel_linkini_alir(ad):
+    """Model indirilmez: yalnız iletinin metni sınanır."""
+    from turkish_linguistic_features.pipeline.spacy_pipeline import _kurulum_mesaji
+    assert _kurulum_mesaji(ad).endswith(
+        f"pip install https://huggingface.co/turkish-nlp-suite/{ad}/resolve/main/"
+        f"{ad}-1.0-py3-none-any.whl")
+
+
+@pytest.mark.parametrize("ad", ["en_core_web_sm", "en_core_web_trf"])
+def test_bilinen_ingilizce_model_kendi_adiyla_spacy_download(ad):
+    from turkish_linguistic_features.pipeline.spacy_pipeline import _kurulum_mesaji
+    assert _kurulum_mesaji(ad).endswith(f"python -m spacy download {ad}")
 
 
 def test_chunk_chars_imzada_gecmiyor():

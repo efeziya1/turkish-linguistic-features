@@ -99,6 +99,8 @@ class WordView:
     morph: list[tuple[str, str]] | None
     morphemes: list[Any] | None
     sentences: list[list[str]]
+    # Each word's tag-bearing token in ``surface_tokens`` (``word_token_indices``).
+    token_indices: list[int | None]
 
 
 def word_view(raw_text: str, words: list[str], surface_tokens: list[str],
@@ -177,4 +179,5 @@ def word_view(raw_text: str, words: list[str], surface_tokens: list[str],
         morphemes=morphemes if morpheme_lists is not None and (morpheme_lists or not pos_data)
         else None,
         sentences=[groups[s] for s in sorted(groups)],
+        token_indices=idx,
     )

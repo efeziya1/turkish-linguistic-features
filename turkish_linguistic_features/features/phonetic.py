@@ -26,6 +26,7 @@ import math
 import re
 from collections import Counter
 from collections.abc import Sequence
+from functools import lru_cache
 
 import numpy as np
 import textstat
@@ -202,8 +203,9 @@ _EN_SAYI_S = re.compile(r"(\d+)['’]?[sS]")
 
 
 # Letter names of more than one syllable (2026-11-30, Efe): English w = double-u; Turkish
-# w = dabılyu, ğ = yumuşak ge. Every other letter name has one syllable (be, ce, iks).
-_UZUN_HARF_ADLARI: dict[str, dict[str, int]] = {"tr": {"w": 3, "ğ": 3}, "en": {"w": 3}}
+# w = dabılyu, ğ = yumuşak ge (yu-mu-şak ge: 4; was 3 until 2026-12-05). Every other letter
+# name has one syllable (be, ce, iks).
+_UZUN_HARF_ADLARI: dict[str, dict[str, int]] = {"tr": {"w": 3, "ğ": 4}, "en": {"w": 3}}
 
 
 def _harf_hecesi(harf: str, lang: str) -> int:
@@ -529,6 +531,11 @@ def _bilesik_birim_hecesi(birim: str, lang: str) -> int | None:
     return _okunus_hecesi(" ".join(k for k in okunus_ if k), lang) + (_unlu_sayisi(ek) if ek else 0)
 
 
+# A word's syllables depend only on the word and the language, and the same words come back
+# again and again in a text, so each answer is kept (bounded memory). The one rule that looks
+# at the word before (a unit after a number, ``10 m``) is in ``birim_heceleri_sirayla``, outside
+# this cache.
+@lru_cache(maxsize=50_000)
 def birim_hecesi(birim: str, lang: str) -> int | None:
     """Kelime biriminin (``units.words.kelime_birimleri``) hecesi; hecelenemiyorsa ``None``.
 
@@ -616,7 +623,12 @@ def syllable_count_stats(birimler: list[str], lang: str = "tr") -> dict[str, flo
     Kelime = varsayılan kelime birimi (``units.words.kelime_birimleri``, 2026-10-06, Efe);
     yalnız hecelenebilen birimler sayılır (``birim_hecesi``).
     """
-    return {"syllable_mean": _ortalama(birim_heceleri(birimler, lang))}
+    return _syllable_mean(birim_heceleri(birimler, lang))
+
+
+def _syllable_mean(sayilar: list[int]) -> dict[str, float]:
+    """``syllable_count_stats`` on the syllables of the words that could be read."""
+    return {"syllable_mean": _ortalama(sayilar)}
 
 
 def syllable_count(birimler: list[str], lang: str = "tr") -> dict[str, float]:
@@ -625,7 +637,12 @@ def syllable_count(birimler: list[str], lang: str = "tr") -> dict[str, float]:
     Kelime yoksa 0; boş metni NaN'a çeviren ``extractor`` (K4, ``word_count`` gibi;
     2026-10-08, Efe).
     """
-    return {"syllable_count": float(sum(birim_heceleri(birimler, lang)))}
+    return _syllable_total(birim_heceleri(birimler, lang))
+
+
+def _syllable_total(sayilar: list[int]) -> dict[str, float]:
+    """``syllable_count`` on the syllables of the words that could be read."""
+    return {"syllable_count": float(sum(sayilar))}
 
 
 _HECE_KOVALARI = ("syllable_1_ratio", "syllable_2_ratio", "syllable_3_ratio",
@@ -638,7 +655,11 @@ def syllable_length_distribution(birimler: list[str], lang: str = "tr") -> dict[
     Kovalar Bezirci & Yılmaz (2010, Tablo 1-c) ile aynı; üst kova sabit 6+.
     Kelime = varsayılan kelime birimi. Hecelenebilen birim yoksa altısı da NaN.
     """
-    sayilar = birim_heceleri(birimler, lang)
+    return _syllable_distribution(birim_heceleri(birimler, lang))
+
+
+def _syllable_distribution(sayilar: list[int]) -> dict[str, float]:
+    """``syllable_length_distribution`` on the syllables of the words that could be read."""
     if not sayilar:
         return dict.fromkeys(_HECE_KOVALARI, math.nan)
     kova = Counter(min(h, 6) for h in sayilar)
@@ -656,7 +677,14 @@ def sentence_syllable_stats(cumleler: list[list[str]], lang: str = "tr") -> dict
     Heceler bütün metinden alınıp cümlelere bölünür: sayıdan sonraki birim (``10 m``) öteki
     hece anahtarları ve ``text_units`` ile aynı okunur, cümle sınırında da (2026-11-29, Efe).
     """
-    hepsi = birim_heceleri_sirayla([b for cumle in cumleler for b in cumle], lang)
+    return _sentence_syllable_mean(
+        birim_heceleri_sirayla([b for cumle in cumleler for b in cumle], lang), cumleler)
+
+
+def _sentence_syllable_mean(hepsi: list[int | None],
+                            cumleler: list[list[str]]) -> dict[str, float]:
+    """``sentence_syllable_stats`` on the syllables of the sentences' words joined in order
+    (``birim_heceleri_sirayla``)."""
     heceler, i = [], 0
     for cumle in cumleler:
         sayilar = [h for h in hepsi[i:i + len(cumle)] if h is not None]

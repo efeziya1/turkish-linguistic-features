@@ -17,20 +17,20 @@ tr = tlf.analyze(tr_metin, lang="tr")
 en = tlf.analyze(en_metin, lang="en")
 
 len(tr)   # 229
-len(en)   # 199
+len(en)   # 200
 ```
 
-Türkçedeki 30 fazla öznitelik şunlardan gelir:
+Türkçedeki 29 fazla öznitelik şunlardan gelir:
 
 - **+23** Akana biçimbirim (İng. *morpheme*) çözümlemesi: `morphological_akana` grubu (ek
   zinciri, durum ekleri, kip ve zaman; anahtarların hepsi `akana_` ile başlar); yalnız
   Türkçe.
 - **+2** büyük ve küçük ünlü uyumu (`harmony_fronting_ratio`, `harmony_rounding_ratio`);
   Türkçenin özelliği, İngilizcede üretilmez.
-- **+5** okunabilirlik: Türkçeye özgü 12 öznitelik (Ateşman, Çetinkaya-Uzun ve
+- **+4** okunabilirlik: Türkçeye özgü 12 öznitelik (Ateşman, Çetinkaya-Uzun ve
   Bezirci-Yılmaz formülleri; Kalyoncu'nun dört formülü ve beş
-  bileşeni), İngilizceye özgü 7 öznitelik (Flesch, Flesch-Kincaid,
-  SMOG, ARI, Coleman-Liau ve LIX formülleri ile çok seslemli sözcük oranı); ortak olan
+  bileşeni), İngilizceye özgü 8 öznitelik (Flesch, Flesch-Kincaid,
+  SMOG, ARI, Coleman-Liau, LIX ve RIX formülleri ile çok seslemli sözcük oranı); ortak olan
   `long_word_ratio` iki dilde de var.
 
 Okunabilirlik formülü yalnız kurulduğu dilde hesaplanır. Bir formülün katsayıları kurulduğu
@@ -268,7 +268,8 @@ oz = tlf.analyze(metin, lang="tr", model="tr_core_news_trf")
 ```
 
 Varsayılanlar `tr_core_news_md` ve `en_core_web_sm`. Model kurulu değilse
-`ModelNotFoundError` verilir; iletide kurulum komutu yazar.
+`ModelNotFoundError` verilir; iletide kurulum komutu, ad bilinen modellerden biri değilse
+bilinen modeller yazar.
 
 !!! warning "Model değiştirmek sayıları değiştirir"
 

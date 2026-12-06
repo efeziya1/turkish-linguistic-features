@@ -2,7 +2,7 @@
 
 ## Directory layout
 
-`analyze_corpus` recognises three layouts on its own. Every row carries a
+`analyze_corpus` recognizes three layouts on its own. Every row carries a
 `label` and a `source`.
 
 **1. Subfolders — the folder name is the label:**
@@ -46,7 +46,7 @@ The label does not have to be an author: period, genre, grade level, experimenta
 whatever you are measuring.
 
 Files must be **UTF-8**; if any is not, you get a list of all of them before the analysis
-starts. If an error occurs while a text is analysed, the run stops and the message says
+starts. If an error occurs while a text is analyzed, the run stops and the message says
 which file it stopped at.
 
 ## Two calls
@@ -73,8 +73,8 @@ label=author_b  source=text3     segment_id=0  ttr=1.0
 
 | Column | Meaning |
 |---|---|
-| `label` | Folder name |
-| `source` | File name, without the extension |
+| `label` | Depending on the layout, the folder name, the part of the file name before the first underscore, or the CSV's `label` column |
+| `source` | The file name without the extension, or the CSV's `source` column |
 | `segment_id` | Segment number; always `0` unless you pass `segment_size` |
 
 The CSV header:

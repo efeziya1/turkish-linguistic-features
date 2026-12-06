@@ -15,7 +15,7 @@ and the default word:
 
 | Language | Columnists | Sentences |
 |---|---:|---:|
-| Turkish | 137 | 198,395 |
+| Turkish | 137 | 198,358 |
 | English | 30 | 52,743 |
 
 A column is a **single genre**. Sentence length also varies with genre, so the thresholds
@@ -44,7 +44,7 @@ Herdan (1960/1964), as cited in Tweedie & Baayen (1998) p.327, eq. (5)
 ```
 
 Affected measures include `herdan_c`, `herdan_vm`, `honore_r`, `maas_a2`,
-`dugast_u`, `simpson_d`, `heaps_beta`, `lix`, `cttr` and `summer_s`. The formulas were
+`dugast_u`, `simpson_d`, `guiraud_r`, `lix`, `cttr` and `summer_s`. The formulas were
 checked against the citing source, but could not be checked against the **primary source
 itself**.
 
@@ -75,7 +75,7 @@ token.
 The 23 features in the `morphological_akana` group, the Turkish lemmas and proper nouns come
 from Akana. When a word has several analyses, Akana picks one by looking at the sentence; the
 choice is sometimes wrong: in *Bakan dün geldi* 'the minister came yesterday' `bakan` counts
-as a verbal (bak-an). The named entity recogniser that finds proper nouns also misses some
+as a verbal (bak-an). The named entity recognizer that finds proper nouns also misses some
 names that are ordinary words too: in *Kitabı Sevgi bana verdi* 'Sevgi gave me the book'
 `Sevgi` counts as a noun (`NOUN`).
 
@@ -104,10 +104,12 @@ this tool made. Their citations say so plainly:
 - `punct_entropy`, `sent_len_entropy`: Shannon's formula applied to the
   distribution of punctuation types and of sentence lengths. The formula is
   Shannon's; where it is applied is the tool's decision.
-- `polysyllabic_word_ratio`: the ratio form of SMOG's input. Not a measure
+- `polysyllabic_word_ratio` (English only): the ratio form of SMOG's input. Not a measure
   McLaughlin defines.
-- `harmony_rounding_ratio`: the rounding harmony rule is from Göksel & Kerslake (2005, §3.1);
-  measuring the share of words that follow it is the tool's decision.
+- `harmony_rounding_ratio` (Turkish only): the rounding harmony rule is from Göksel &
+  Kerslake (2005, §3.1); measuring the share of words that follow it is the tool's decision.
+
+Each language produces three of them.
 
 ### Paragraph features depend on how the input is formatted
 
@@ -119,47 +121,84 @@ EPUB. If a text longer than 1000 words has no paragraph boundary at all, a
 
 ### What the syllable count reads aloud, and what it skips
 
-The readability formulas and the syllable features follow Çetinkaya's (2010, p.93)
-principle of counting syllables as they are read, so numbers, abbreviations and symbols are
-counted **as they are read aloud**: `1918` → bin dokuz yüz on sekiz
-(7 syllables), `cm` → santimetre, `%50` → yüzde elli, `3. kat` → üçüncü kat,
-`10:30` → on otuz, `3kg` → üç kilogram, `TBMM` → te-be-me-me.
+The syllable features and the readability formulas count numbers, abbreviations and
+symbols as they are read aloud. The reading depends on the language, so the rules differ
+between the two. Forms whose reading cannot be told from the text are not guessed in either
+language. They are left out of the syllable count. E-mail and web addresses are among them.
+In the newspaper columns, only 0.01% of Turkish words and 0.03% of English words are left
+out because their reading cannot be told.
 
-In Turkish, a dot after a number marks an ordinal when a word or a comma
-follows it (`3. kat`); otherwise it ends the sentence (`Sonuç 3.` → üç). A four-digit
-number (`Yıl 1953. Bunun`) or a number after `yüzde`, `bin`, `milyon` or `milyar`
-(`yüzde 26. Genç`) ends the sentence even before a capitalised word. Otherwise a sentence
-end like `Toplam 3. Sonra` is read as an ordinal (üçüncü) and the sentence is not split.
+The forms below are counted by their reading in both languages. The number in brackets is
+the number of syllables.
 
-A dot inside a number: with an hour of 0–24 before the dot and two digits of 00–59 after it,
-the number is read as a time (`8.15` → sekiz on beş, `12.30` → on iki otuz); otherwise it is
-a decimal, read with "nokta" (`1.5` → bir nokta beş, `1.60`, `25.30` → yirmi beş nokta otuz).
-A single `0` is not taken as an hour (`0.25` → sıfır nokta yirmi beş; midnight is written
-`00.25`). Three digits after the dot make a thousands group (`2.850` → iki bin sekiz yüz
-elli). Decimals that look like times (`4.50` lira) are read as times and come out two
-syllables short.
+| Form | In Turkish | In English |
+|---|---|---|
+| `1918` (number) | bin dokuz yüz on sekiz (7) | nineteen eighteen (4) |
+| `1.5` (decimal) | bir nokta beş (4) | one point five (3) |
+| `10:30` (time, score) | on otuz (3) | ten thirty (3) |
+| `%50`, `50%` (symbol) | yüzde elli (4) | fifty percent (4) |
+| `cm`, `3kg` (unit) | santimetre (4) · üç kilogram (4) | centimeters (4) · three kilograms (4) |
+| `m/s`, `m2` (compound unit) | metre bölü saniye (7) · metrekare (4) | meters per second (5) · meters squared (3) |
+| `10 m` (unit written apart after a number) | on metre (3) | ten meters (3) |
+| `1/2` (fraction) | bir bölü iki (5) | one over two (4) |
+| `4x4` (`x` between numbers) | dört çarpı dört (4) | four by four (3) |
+| `4+4+4` (joined by a symbol) | dört artı dört artı dört (7) | four plus four plus four (5) |
+| `ve/veya`, `and/or` (joined by a slash) | ve veya (3) | and or (2) |
+| `2013/2014` (year range) | iki bin on üç iki bin on dört (10) | twenty thirteen twenty fourteen (8) |
+| `12/05/2020` (date) | on iki sıfır beş iki bin yirmi (11) | twelve zero five twenty twenty (8) |
+| `F1` (letter + number) | fe bir (2) | ef one (2) |
+| `TBMM`, `NHS` (vowelless abbreviation, letter by letter) | te-be-me-me (4) | en-aitch-ess (3) |
+| `tv` (vowelless lowercase abbreviation) | te ve (2) | tee vee (2) |
+| `b` (letter on its own) | be (1) | bee (1) |
 
-More examples:
+#### Specific to Turkish
+
+A word's syllable count is its number of vowels (`kitap` → 2). A suffix after an apostrophe
+is counted too (`Ankara'da` → 4). Letter names are read in Turkish (`ğ` → yumuşak ge,
+`w` → dabılyu).
+
+A number followed by a dot is usually read as an ordinal. When a word or a comma follows the
+dot, the number is read as an ordinal (`3. kat` → üçüncü kat, `2. Dünya Savaşı` → ikinci).
+A number followed by a capitalized word is not read as an ordinal if it has four digits or
+comes after one of the words `yüzde`, `bin`, `milyon`, `milyar`, `sayısı`, `ortalaması`.
+`Yıl 1953. Bunun` is read bin dokuz yüz elli üç, and `yüzde 26. Genç` is read yüzde yirmi
+altı. `Sonuç 3.` at the end of a text is read üç.
+
+How a dot inside a number is read depends on the digits. With an hour of 0–24 before the dot
+and two digits of 00–59 after it, the number is read as a time (`8.15` → sekiz on beş,
+`12.30` → on iki otuz). Otherwise it is a decimal, read with "nokta" (`1.5` → bir nokta beş,
+`1.60`, `25.30` → yirmi beş nokta otuz). A single `0` is not taken as an hour (`0.25` →
+sıfır nokta yirmi beş; midnight is written `00.25`). Three digits after the dot make a
+thousands group (`2.850` → iki bin sekiz yüz elli). Decimals that look like times (`4.50`
+lira) are read as times and come out two syllables short.
+
+Other forms read only in Turkish are in the table below.
 
 | Form | Reading | Syllables |
 |---|---|---:|
-| `ve/veya`, `4+4+4` (joined by a symbol) | ve veya · dört artı dört artı dört | 3 · 7 |
-| `1/2` (fraction) | bir bölü iki | 5 |
-| `2013/2014` (year range) | iki bin on üç iki bin on dört | 10 |
-| `m/s`, `m2` (compound unit) | metre bölü saniye · metrekare | 7 · 4 |
-| `III’te`, `XVI.` (Roman numeral, Turkish; single `I`, `V`, `X` as letters) | üçte · on altıncı | 2 · 4 |
-| `12/05/2020`, `13.3.2008` (date) | on iki sıfır beş iki bin yirmi · on üç üç iki bin sekiz | 11 · 8 |
-| `4x4` (`x` between numbers) | dört çarpı dört | 4 |
-| `F1`, `A2'den` (letters + number) | fe bir · a iki den | 2 · 4 |
+| `III’te`, `XVI.` (Roman numeral; single `I`, `V`, `X` as letters) | üçte · on altıncı | 2 · 4 |
+| `13.3.2008` (date with dots) | on üç üç iki bin sekiz | 8 |
+| `A2'den` (letter + number + suffix) | a iki den | 4 |
 | `5N1K` | beş ne bir ke | 4 |
 | `Dersim'38` (shortened year) | dersim otuz sekiz | 6 |
-| `tv` (vowelless abbreviation) | te ve | 2 |
 
-A letter on its own is read by its name (`b` → be; Turkish `ğ` → yumuşak ge, `w` → dabılyu); a lowercase unit written apart after a
-number is read (`10 m` → on metre, `2 s` → iki saniye). Forms whose reading cannot be told from
-the text are not guessed; they are **left out** of the syllable count, such as e-mail and web
-addresses. In the newspaper columns, about 0.01% of Turkish words and 0.03% of English words are left out
-this way.
+#### Specific to English
+
+The syllables of English words are counted with the `textstat` library, from NLTK's cmudict
+pronouncing dictionary. Every spoken word has at least one syllable. So when `textstat`
+gives a word 0 (`shh`), the tool counts 1. A possessive `'s` is split off and only the word
+is counted (`Galileo's` → 4).
+
+A dot inside a number is always a decimal point in English (`8.15` → eight point one five,
+`2.850` → two point eight five zero). Roman numerals are not read as numbers, and dates with
+dots are left out.
+
+Other forms read only in English are in the table below.
+
+| Form | Reading | Syllables |
+|---|---|---:|
+| `80th`, `1990s` (ordinal, decade) | eightieth · nineteen nineties | 3 · 4 |
+| `$5m` (amount) | five million dollars | 5 |
 
 ### Phonological measures are computed from letters
 
@@ -168,12 +207,11 @@ the letters of the written text, not from phonemes; classes such as front and ba
 are letter lists. They do not work with IPA transcription; that is left for later
 versions.
 
-### Heaps β is unreliable on short texts
+### Heaps β is affected by text length
 
 `heaps_beta` is measured at 20 equally spaced points through the text (Tweedie & Baayen
 1998, p.333), so every text is measured with the same number of points. The value is
-computed for every text of 20 words or more; a shorter text gives `nan`. The law fits large collections well and is not reliable
-on short texts (Manning et al. 2008, p.81).
+computed for every text of 20 words or more; a shorter text gives `nan`. Its value is affected by text length.
 
 ### The brevity slope depends on text length
 
@@ -182,9 +220,9 @@ on short texts (Manning et al. 2008, p.81).
 `nan` for texts shorter than 500 words. Its value depends on the window size, so compare only values
 computed with the same `brevity_window`.
 
-### Measures that need human judgement are computed approximately
+### Measures that need human judgment are computed approximately
 
-The sources of some measures did the counting by hand, with expert judgement: an expert
+The sources of some measures did the counting by hand, with expert judgment: an expert
 decides whether a word counts as being in a list, or where a sentence ends in meaning. The
 tool makes these decisions with rules, so the result is close to the expert count but not
 the same. The features in this situation are Kalyoncu's (2025) formulas and their components

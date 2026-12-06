@@ -34,8 +34,9 @@ KOK = Path(__file__).resolve().parents[2]
 COZUMLEYICI_GIRDILERI = {"pos_data", "lemma_tokens", "morph_tags", "morpheme_lists", "dep_data"}
 
 
-def _durumlar(lang: str) -> tuple[Counter, dict[str, set[str]]]:
-    """Per-feature status as the report counts it, and the comparison kinds of ✅ features."""
+def _durumlar(lang: str) -> tuple[Counter, dict[str, set[str]], dict[str, str], list[dict]]:
+    """Per-feature status as the report counts it: the count per status, the comparison kinds
+    of ✅ features, each feature's status, and the report rows themselves."""
     satirlar = G.rapor_satirlari(lang)
     durumlar: dict[str, set[str]] = {}
     turler: dict[str, set[str]] = {}
@@ -44,21 +45,41 @@ def _durumlar(lang: str) -> tuple[Counter, dict[str, set[str]]]:
         if s["durum"] == G.BIREBIR:
             turler.setdefault(s["anahtar"], set()).add(s["tur"])
     oncelik = (G.UYUSMAZLIK, G.BIREBIR, G.SAPMA, G.ACIK)
-    sayim = Counter(next((d for d in oncelik if d in ds), next(iter(ds)))
-                    for ds in durumlar.values())
-    return sayim, turler
+    durum = {k: next((d for d in oncelik if d in ds), next(iter(ds)))
+             for k, ds in durumlar.items()}
+    return Counter(durum.values()), turler, durum, satirlar
+
+
+# Counts written as words: "twelve public names", "on iki adı".
+_SAYI_SOZCUKLERI = {
+    **{w: n for n, w in enumerate(("one two three four five six seven eight nine ten eleven "
+                                   "twelve thirteen fourteen fifteen sixteen seventeen eighteen "
+                                   "nineteen twenty").split(), 1)},
+    **{w: n for n, w in enumerate(("bir", "iki", "üç", "dört", "beş", "altı", "yedi", "sekiz",
+                                   "dokuz", "on"), 1)},
+    **{f"on {w}": 10 + n for n, w in enumerate(("bir", "iki", "üç", "dört", "beş", "altı",
+                                                "yedi", "sekiz", "dokuz"), 1)},
+}
+
+
+def _yazili_sayi(yazili: str) -> float:
+    """A number as the docs write it: digits (`229`), a decimal (`3.4`, `3,4`) or a word."""
+    sozcuk = yazili.strip().lower()
+    if sozcuk in _SAYI_SOZCUKLERI:
+        return _SAYI_SOZCUKLERI[sozcuk]
+    return float(sozcuk.replace(",", ".")) if re.search(r"[.,]", sozcuk) else int(sozcuk)
 
 
 @pytest.fixture(scope="module")
-def facts() -> dict[str, int]:
-    f: dict[str, int] = {}
+def facts() -> dict[str, float]:
+    f: dict[str, float] = {}
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
         for lang in ("tr", "en"):
             anahtarlar = list(tlf.analyze(G.ORNEK_METIN[lang], lang=lang))
             tanim = {k: tlf.describe_feature(k) for k in anahtarlar}
             kunyeler = [d["citation"] for d in tanim.values() if d["citation"]]
-            sayim, turler = _durumlar(lang)
+            sayim, turler, durum, rapor = _durumlar(lang)
             gruplar = Counter(d["group"] for d in tanim.values())
             okunabilirlik = {k for k in anahtarlar if tanim[k]["group"] == "readability"}
             f.update({
@@ -77,6 +98,9 @@ def facts() -> dict[str, int]:
                 f"{lang}_plain": sayim[G.KAYNAK_YOK],
                 f"{lang}_tool_specific": sayim[G.ARACA_OZGU],
                 f"{lang}_calibrated": sayim[G.KALIBRE],
+                # Cited but not a candidate: ⚫ tag ratio, 🔧 tool-specific, 📐 calibrated.
+                f"{lang}_cited_non_candidates": sayim[G.SEMA] + sayim[G.ARACA_OZGU]
+                + sayim[G.KALIBRE],
                 f"{lang}_matched_by_formula": sum(1 for t in turler.values() if t == {G.FORMUL}),
                 f"{lang}_needs_analyser": sum(
                     1 for d in tanim.values() if set(d["inputs"]) & COZUMLEYICI_GIRDILERI),
@@ -84,6 +108,18 @@ def facts() -> dict[str, int]:
                 **{f"{lang}_group_{g}": n for g, n in gruplar.items()},
             })
             f[f"{lang}_own_rules"] = f[f"{lang}_keys"] - f[f"{lang}_needs_analyser"]
+            # ✅ and 🔍 per group, for the table in the verification pages.
+            for k, d in durum.items():
+                for ad, aranan in (("matched_in", G.BIREBIR), ("open_in", G.ACIK)):
+                    if d == aranan:
+                        olgu = f"{lang}_{ad}_{tlf.describe_feature(k)['group']}"
+                        f[olgu] = f.get(olgu, 0) + 1
+            # 🟡 rows: how far the tool is from the published value (% of it, and points).
+            for s in rapor:
+                if s["durum"] == G.SAPMA:
+                    f[f"{lang}_{s['anahtar']}_dev_pct"] = round(
+                        abs(s["fark"]) / abs(s["beklenen"]) * 100, 1)
+                    f[f"{lang}_{s['anahtar']}_dev_points"] = round(abs(s["fark"]), 2)
             f[f"_{lang}_readability_keys"] = okunabilirlik          # for the set differences
             f.setdefault("_secondary_keys", set()).update(
                 k for k, d in tanim.items() if d["citation"] and "as cited in" in d["citation"])
@@ -98,7 +134,10 @@ def facts() -> dict[str, int]:
         f["groups"] = sum(1 for k in f if k.startswith("tr_group_"))
         f["params"] = len(dataclasses.fields(tlf.FeatureParams))
         from turkish_linguistic_features.features._registry_texts import BIBLIOGRAPHY
+        from turkish_linguistic_features.features.registry import STATIC_GROUP_KEYS
         f["bibliography"] = len(BIBLIOGRAPHY)
+        f["static_keys"] = len({k for ks in STATIC_GROUP_KEYS.values() for k in ks})
+        f["public_names"] = len(tlf.__all__)
         f["readability_lexical"] = len(tlf.analyze("Kısa bir tümce. " * 5,
                                                    groups=["readability", "lexical"]))
         f["tr_short_nan"] = sum(math.isnan(v) for v in tlf.analyze("Kısa bir tümce.").values())
@@ -125,17 +164,33 @@ CLAIMS = [
                       r"text and (?P<en_keys>\d+) from\s+English"),
     ("docs/index.md", r"(?P<tr_cited>\d+) of the Turkish features\s+and (?P<en_cited>\d+) of the "
                       r"English ones"),
-    ("docs/index.md", r"(?P<tr_keys>\d+) özniteliğin tam listesi"),
-    ("docs/index.md", r"\| Öznitelik \| (?P<tr_keys>\d+) \| (?P<en_keys>\d+) \|"),
-    ("docs/index.md", r"\| Künyesi olan öznitelik \| (?P<tr_cited>\d+) \| (?P<en_cited>\d+) \|"),
-    ("docs/index.md", r"\| Künyesi olmayan, yalın tanım \| (?P<tr_uncited>\d+) \| "
+    # Table rows are labelled in both languages ("Öznitelik · Features"); [^|]* skips the label.
+    ("docs/index.md", r"\| Öznitelik · Features \| (?P<tr_keys>\d+) \| (?P<en_keys>\d+) \|"),
+    ("docs/index.md", r"\| Künyesi olan öznitelik[^|]*\| (?P<tr_cited>\d+) \| (?P<en_cited>\d+) \|"),
+    ("docs/index.md", r"\| Künyesi olmayan, yalın tanım[^|]*\| (?P<tr_uncited>\d+) \| "
                       r"(?P<en_uncited>\d+) \|"),
-    ("docs/index.md", r"sınanan öznitelik \| (?P<tr_tested>\d+) \| (?P<en_tested>\d+) \|"),
-    ("docs/index.md", r"örtüşen \(✅\) \| (?P<tr_matched>\d+) \| (?P<en_matched>\d+) \|"),
-    ("docs/index.md", r"\(🟡\) \| (?P<tr_deviation>\d+) \| (?P<en_deviation>\d+) \|"),
-    ("docs/index.md", r"\(🔍\) \| (?P<tr_open>\d+) \| (?P<en_open>\d+) \|"),
+    ("docs/index.md", r"sınanan öznitelik[^|]*\| (?P<tr_tested>\d+) \| (?P<en_tested>\d+) \|"),
+    ("docs/index.md", r"örtüşen \(✅\)[^|]*\| (?P<tr_matched>\d+) \| (?P<en_matched>\d+) \|"),
+    ("docs/index.md", r"\(🟡\)[^|]*\| (?P<tr_deviation>\d+) \| (?P<en_deviation>\d+) \|"),
+    ("docs/index.md", r"\(🔍\)[^|]*\| (?P<tr_open>\d+) \| (?P<en_open>\d+) \|"),
+    ("docs/index.md", r"\(⚫ 🔧 📐\)[^|]*\| (?P<tr_cited_non_candidates>\d+) \| "
+                      r"(?P<en_cited_non_candidates>\d+) \|"),
+    ("docs/index.md", r"Kaynakçada (?P<bibliography>\d+) eser"),
+    ("docs/index.md", r"bibliography has (?P<bibliography>\d+) works"),
+    ("mkdocs.yml", r"Türkçe metinden (?P<tr_keys>\d+), İngilizce metinden (?P<en_keys>\d+) nicel"),
+    ("mkdocs.yml", r"extracts (?P<tr_keys>\d+) quantitative\s+linguistic features from Turkish "
+                   r"text and (?P<en_keys>\d+) from English"),
     ("docs/tr/index.md", r"len\(oz\)\s+# (?P<tr_keys>\d+)"),
     ("docs/en/index.md", r"len\(oz\)\s+# (?P<en_keys>\d+)"),
+    # ── public names (written as a word) ───────────────────────────────
+    ("README.md", r"(?P<public_names>[A-Z][a-z]+) public names:"),
+    ("docs/en/index.md", r"The library has \*\*(?P<public_names>[a-z]+)\*\* public names"),
+    ("docs/tr/index.md", r"çağrılan \*\*(?P<public_names>[a-zçğıöşü ]+)\*\* adı var"),
+    ("docs/reference/api.md", r"(?m)^(?P<public_names>[A-Z][a-z]+) names\. Everything else"),
+    ("docs/reference/index.md", r"The (?P<public_names>[a-z]+) public names"),
+    # ── reference ──────────────────────────────────────────────────────
+    ("docs/reference/index.md", r"\((?P<static_keys>\d+) fixed keys and the dynamic"),
+    ("docs/reference/api.md", r"Changes the feature set \((?P<tr_keys>\d+) vs (?P<en_keys>\d+)\)"),
     # ── getting started ────────────────────────────────────────────────
     ("docs/tr/baslangic.md", r"```text\n(?P<tr_keys>\d+)\n```"),
     ("docs/tr/baslangic.md", r"\(`Kısa bir tümce\.`\) (?P<tr_keys>\d+)\s+öznitelikten "
@@ -214,7 +269,7 @@ CLAIMS = [
     ("docs/en/explanation/concepts.md", r"Of (?P<tr_keys>\d+) keys, (?P<tr_cited>\d+) have a "
                                         r"citation and (?P<tr_uncited>\d+) do not"),
     ("docs/tr/aciklama/kavramlar.md", r"Öznitelikler (?P<groups>\d+) gruba ayrılır"),
-    ("docs/en/explanation/concepts.md", r"organised into (?P<groups>\d+) groups"),
+    ("docs/en/explanation/concepts.md", r"organized into (?P<groups>\d+) groups"),
     ("docs/tr/aciklama/kavramlar.md", r"(?P<tr_keys>\d+) sayı \(İngilizcede (?P<en_keys>\d+)\)"),
     ("docs/en/explanation/concepts.md", r"(?P<tr_keys>\d+) numbers \((?P<en_keys>\d+) in English\)"),
     ("docs/tr/aciklama/kavramlar.md", r"Türkçedeki (?P<tr_keys>\d+) öznitelikten "
@@ -222,7 +277,7 @@ CLAIMS = [
                                       r"birine dayanır; kalan\s+(?P<tr_own_rules>\d+)'"),
     ("docs/en/explanation/concepts.md", r"Of the (?P<tr_keys>\d+) Turkish features, "
                                         r"(?P<tr_needs_analyser>\d+) depend on at least one of the "
-                                        r"two\s+analysers; the other (?P<tr_own_rules>\d+) are"),
+                                        r"two\s+analyzers; the other (?P<tr_own_rules>\d+) are"),
     ("docs/tr/aciklama/dogrulama.md", r"Türkçede (?P<tr_secondary>\d+) künyede ikincildir"),
     ("docs/en/explanation/verification.md", r"secondary in (?P<tr_secondary>\d+) Turkish "
                                             r"citations"),
@@ -247,6 +302,18 @@ CLAIMS = [
     ("docs/en/explanation/verification.md", r"\*\*(?P<tr_matched>\d+) of the (?P<tr_candidates>\d+) "
                                             r"candidate features are verified\*\* \(✅\),\s+"
                                             r"(?P<tr_open>\d+) are 🔍"),
+    ("docs/tr/aciklama/dogrulama.md", r"`ari` kaynaktan %(?P<en_ari_dev_pct>[\d,]+) "
+                                      r"\((?P<en_ari_dev_points>[\d,]+) puan\), "
+                                      r"`flesch_kincaid_grade` %(?P<en_flesch_kincaid_grade_dev_pct>"
+                                      r"[\d,]+)\s+\((?P<en_flesch_kincaid_grade_dev_points>"
+                                      r"[\d,]+) puan\)"),
+    ("docs/en/explanation/verification.md", r"`ari` deviates from the\s+source by "
+                                            r"(?P<en_ari_dev_pct>[\d.]+)% "
+                                            r"\((?P<en_ari_dev_points>[\d.]+) points\), "
+                                            r"`flesch_kincaid_grade` by "
+                                            r"(?P<en_flesch_kincaid_grade_dev_pct>[\d.]+)% "
+                                            r"\((?P<en_flesch_kincaid_grade_dev_points>[\d.]+) "
+                                            r"points\)"),
     ("docs/tr/aciklama/dogrulama.md", r"Türkçede doğrulanan (?P<tr_matched>\d+) özniteliğin "
                                       r"(?P<tr_matched_by_formula>\d+)'"),
     ("docs/en/explanation/verification.md", r"Of the (?P<tr_matched>\d+) verified Turkish features, "
@@ -293,7 +360,7 @@ def test_doc_number_matches_the_code(facts, iddia):
     for m in eslesmeler:
         for ad, yazili in m.groupdict().items():
             olgu = ad.split("__")[0]
-            assert int(yazili) == facts[olgu], (
+            assert _yazili_sayi(yazili) == facts[olgu], (
                 f"{dosya}: says {yazili} for {olgu}, the code gives {facts[olgu]}\n"
                 f"  …{m.group(0)}…")
 
@@ -308,11 +375,33 @@ def test_group_table_counts(facts, dosya):
     assert not yanlis, f"{dosya}: " + "; ".join(yanlis)
 
 
+# The ✅/🔍 table by group in both verification pages (Turkish features).
+DOGRULAMA_GRUP_TABLOSU = ["docs/tr/aciklama/dogrulama.md", "docs/en/explanation/verification.md"]
+
+
+@pytest.mark.parametrize("dosya", DOGRULAMA_GRUP_TABLOSU)
+def test_verification_group_table(facts, dosya):
+    """Each row gives the group's ✅ and 🔍 as the report counts them, and every group with a
+    ✅ has a row, so the ✅ column adds up to the verified count."""
+    metin = (KOK / dosya).read_text(encoding="utf-8")
+    tablo = re.search(r"^\| (?:Group|Grup) \| ✅ \| 🔍 \|\n\|[-:| ]+\|\n((?:\|.*\|\n)+)", metin,
+                      flags=re.M)
+    assert tablo, f"{dosya}: the ✅/🔍 table by group not found"
+    satirlar = re.findall(r"^\| `(\w+)` \| (\d+) \| (\d+) \|$", tablo.group(1), flags=re.M)
+    yanlis = [f"{g}: {ok}/{acik} ≠ {facts.get(f'tr_matched_in_{g}', 0)}/"
+              f"{facts.get(f'tr_open_in_{g}', 0)}" for g, ok, acik in satirlar
+              if (int(ok), int(acik)) != (facts.get(f"tr_matched_in_{g}", 0),
+                                          facts.get(f"tr_open_in_{g}", 0))]
+    eksik = sorted({k.removeprefix("tr_matched_in_") for k in facts
+                    if k.startswith("tr_matched_in_")} - {g for g, _, _ in satirlar})
+    assert not yanlis and not eksik, f"{dosya}: wrong {yanlis}; groups with a ✅ missing {eksik}"
+
+
 def test_every_count_in_the_docs_is_claimed():
-    """A written count of features/keys/citations that no claim covers is a number nobody
+    """A written count of features/keys/citations/works that no claim covers is a number nobody
     checks: list it in CLAIMS (or reword it without the number)."""
-    kalip = re.compile(r"\b(\d{2,3})\b(?=[^\n]{0,3}(?:'\w+)?\s*\**\s*"
-                       r"(?:öznitelik|anahtar|künye|feature|key|citation))")
+    kalip = re.compile(r"\b(\d{2,3})\b(?=[^\n]{0,3}(?:'\w+)?\s*\**\s*(?:fixed |sabit )?"
+                       r"(?:öznitelik|anahtar|künye|eser|feature|key|citation|works))")
     kapsanan: dict[str, set[int]] = {}
     for dosya, iddia_kalibi in CLAIMS:
         metin = (KOK / dosya).read_text(encoding="utf-8")
@@ -320,7 +409,7 @@ def test_every_count_in_the_docs_is_claimed():
             kapsanan.setdefault(dosya, set()).update(range(m.start(), m.end()))
     atlanan = {"docs/reference/features.md", "docs/dogrulama-raporu.md",
                "docs/verification-report.md"}
-    dosyalar = ["README.md", "CITATION.cff",
+    dosyalar = ["README.md", "CITATION.cff", "mkdocs.yml",
                 *(str(p.relative_to(KOK)).replace("\\", "/")
                   for p in sorted((KOK / "docs").rglob("*.md")))]
     acik = []

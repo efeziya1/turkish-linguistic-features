@@ -87,6 +87,7 @@ def test_segment_text_arguments(kw, hata, mesaj):
         tlf.segment_text("bir iki üç", **{"segment_size": 2, **kw})
 
 
+@pytest.mark.tr_model
 def test_segment_text_accepts_numpy_numbers():
     assert tlf.segment_text("bir iki üç dört", np.int64(2), min_fill=np.float32(0.5)) == [
         "bir iki", "üç dört"]

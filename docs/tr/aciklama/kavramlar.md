@@ -46,8 +46,9 @@ evrensel etiketlerin ayırmadığı ayrımları da verir: -DI ve -mIş geçmişi
 `tense_past_ratio`'dur.
 
 On `punct_…_ratio` anahtarı (`punct_comma_ratio`, `punct_dash_ratio` …) her işaret
-türünün bütün noktalama işaretleri içindeki payıdır; toplamları 1 eder. Metinde ne
-kadar noktalama olduğunu `punct_char_ratio` söyler (noktalama işaretleri / karakterler).
+türünün bütün noktalama işaretleri içindeki payıdır; toplamları 1 eder. Metinde kaç
+noktalama işareti olduğunu `punct_count`, metnin uzunluğuna göre ne kadar noktalama
+olduğunu `punct_char_ratio` söyler (noktalama işaretleri / karakterler).
 
 ## Grup
 
@@ -156,7 +157,7 @@ biçimde sayar.
 
 Türkçede rakamdan sonraki nokta, ardından bir sözcük geliyorsa sıra sayısının noktası sayılır
 ve tümce bitirmez (`3. kat`). Dört basamaklı sayı (`Yıl 1999. Bitti.`) ya da önünde
-`yüzde`, `bin`, `milyon`, `milyar` olan sayı (`yüzde 26. Genç`) büyük harften önce tümce
+`yüzde`, `bin`, `milyon`, `milyar`, `sayısı`, `ortalaması` olan sayı (`yüzde 26. Genç`) büyük harften önce tümce
 bitirir. Bunların dışında `Toplam 3. Sonra geldi.` tek tümcedir: Yazıda
 `3. Sonra` ile `2. Dünya Savaşı` aynı biçimdedir ve kural ikisini ayırt edemez.
 
@@ -183,6 +184,7 @@ kaynağın hesapladığı biçimde hesaplanır.
 | Çetinkaya-Uzun | Tek başına duran simgeler (`%`, `$`, `+` gibi) de sözcüktür | İki nokta her durumda, ayraçlar da tümce bitirir | Çetinkaya (2010) s.93 |
 | Flesch, Flesch-Kincaid | Tek başına duran simgeler de sözcüktür | Noktalı virgül de tümce bitirir | Kincaid vd. (1975) s.38 |
 | ARI | Tek başına duran simgeler de sözcüktür | Genel kural | Kincaid vd. (1975) s.33 |
+| RIX | Boşlukla sınırlanan her parça sözcüktür; tire, noktalama ve ayraç atılınca 7 ya da daha fazla karakteri olan sözcük uzundur | İki nokta ve noktalı virgül de tümce bitirir; `"Where?" he asked.` tek tümcedir | Anderson (1983) s.495 |
 | Kalyoncu'nun dört formülü ve bileşenleri | Sayı, okunuşundaki sözcüklerle sayılır: `1968`, "bin dokuz yüz altmış sekiz" olarak 5 sözcüktür | Genel kural | Kalyoncu (2025) s.xiii |
 
 Tabloda olmayan formüller (Ateşman, Bezirci-Yılmaz, SMOG, Coleman-Liau, LIX) genel kuralı
@@ -246,7 +248,7 @@ biçimbirim çözümlemesi · Türkçe sözlükbirim · özel adlar
    ↓  3. aracın kuralları
 sözcük ve tümce sınırları; her sözcük etiketini kendi türcesinden alır
    ↓  4. öznitelik hesaplayıcıları
-229 sayı (İngilizcede 199)
+229 sayı (İngilizcede 200)
 ```
 
 Akana, Türkçe biçimbirim çözümleyicisidir: Zemberek'in kurallarını taşıyan, Rust ile yazılmış ve
@@ -259,8 +261,8 @@ sözcüklere bakan birkaç kuralla düzeltir.
 değişir. Türkçedeki 229 öznitelikten 105'i bu iki çözümleyiciden en az birine dayanır; kalan
 124'ü yalnız aracın kendi kurallarıyla hesaplanır. Bu yüzden bir sonucu yeniden
 üretebilmek için aracın sürümüyle birlikte spaCy modelinin ve Akana'nın sürümü de verilmelidir.
-Aracın sınandığı sürümler: Python 3.12, spaCy 3.8.16, `tr_core_news_md` 1.0 (model
-sürümü 3.4.2), `en_core_web_sm` 3.8.0, Akana 0.12.0.
+Araç Python 3.10 ve sonrasıyla, spaCy 3.8 ve sonraki 3.x sürümleriyle ve Akana 0.12.0 ile
+çalışır.
 
 ## `FeatureParams`
 

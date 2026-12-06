@@ -97,16 +97,34 @@ def test_turkish_ordinal_keeps_its_dot_when_a_word_or_comma_follows():
     ("1990. yılda geldi.", ["1990.", "yılda", "geldi"], 1),          # küçük harf: sıra sayısı
     ("2. Dünya Savaşı bitti.", ["2.", "Dünya", "Savaşı", "bitti"], 1),  # ad: sıra sayısı
     ("Oran yüzde 26. Genç işsiz çok.", ["Oran", "yüzde", "26", "Genç", "işsiz", "çok"], 2),
+    ("Oran yüzde – 26. Genç işsiz çok.",                            # işaret atlanır
+     ["Oran", "yüzde", "26", "Genç", "işsiz", "çok"], 2),
     ("Sayı 372 bin 262. Kayıtlı olan az.",
      ["Sayı", "372", "bin", "262", "Kayıtlı", "olan", "az"], 2),
     ("Toplam 2 milyon 5. Sonra arttı.",
      ["Toplam", "2", "milyon", "5", "Sonra", "arttı"], 2),
+    ("Tanıyanların sayısı 19. Bazıları iki kez tanıdı.",             # değer: tümce sonu
+     ["Tanıyanların", "sayısı", "19", "Bazıları", "iki", "kez", "tanıdı"], 2),
+    ("Yaş ortalaması 24. Erkeklerde 27.",
+     ["Yaş", "ortalaması", "24", "Erkeklerde", "27"], 2),
     ("İstanbul 6. Ağır Ceza Mahkemesi karar verdi.",                 # ad: sıra sayısı
      ["İstanbul", "6.", "Ağır", "Ceza", "Mahkemesi", "karar", "verdi"], 1),
 ])
 def test_sayi_buyuk_harften_once_tumce_bitirir(metin, kelimeler, cumle):
     """Sözcük ve tümce kuralı aynı kararı verir: ``_sayi_tumce_sonu`` (2026-11-29, Efe)."""
     assert kelime_birimleri(metin, "tr")[0] == kelimeler
+    assert cumle_sayisi(_tok(metin, "tr"), ".?!", "tr") == cumle
+
+
+@pytest.mark.parametrize(("metin", "cumle"), [
+    ("Padişahlar (III. Selim, II. Mahmut) spor yaptı.", 1),
+    ("İnanıyorum (2. maddenin devamı). Nasıl bir çocuk?", 2),
+    ('"1. Şube\'dekiler duysa gülerdi."', 1),
+    ("Yıl (1953. Bunun) bitti.", 2),                         # four digits: still a sentence end
+])
+def test_ordinal_after_quote_or_bracket_is_not_a_sentence_end(metin, cumle):
+    """After ``(`` or ``"`` spaCy splits ``III.`` into ``III`` and ``.``; the split dot gets the
+    unsplit ordinal's decision (2026-12-05)."""
     assert cumle_sayisi(_tok(metin, "tr"), ".?!", "tr") == cumle
 
 
@@ -440,6 +458,36 @@ def test_lix_ve_uzun_kelime():
     sonuc = general_readability_formulas(metin, _tok(metin, "en"), "en")
     assert sonuc["lix"] == pytest.approx(5 / 2 + 100 * 1 / 5)
     assert sonuc["long_word_ratio"] == pytest.approx(1 / 5)
+
+
+@pytest.mark.parametrize(("metin", "uzun", "cumle"), [
+    ("The cat sat on the mat. It was happy.", 0, 2),
+    # Anderson 1983 p.495: '"Where?" he asked.' and '"Go!" he ordered.' are single sentences.
+    ('"Where?" he asked. "Go!" he ordered.', 1, 2),            # ordered. = 7 characters
+    ("He came: we left; they stayed.", 0, 3),                  # : and ; end a sentence
+    ("Results (1981-1982) were remarkable, extraordinary.", 4, 1),  # brackets, hyphen dropped
+    ("The total was 1,461 people, then 10.2 percent.", 1, 1),  # 1,461 and 10.2 are short
+    ('"Where?" Tom asked.', 0, 2),                             # capital: not told from a name
+])
+def test_rix_follows_anderson(metin, uzun, cumle):
+    """Rix = long words / sentences with Anderson's own rules (1983 pp.495-496), 2 decimals."""
+    sonuc = general_readability_formulas(metin, _tok(metin, "en"), "en")
+    assert sonuc["rix"] == round(uzun / cumle, 2)
+
+
+def test_rix_two_decimals():
+    metin = "Remarkable thing. Short one. Small. Tiny."            # 1 long word / 4 sentences
+    sonuc = general_readability_formulas(metin, _tok(metin, "en"), "en")
+    assert sonuc["rix"] == 0.25
+    metin = "Remarkable thing here. Short one there. Small bit."    # 1 / 3 = 0.33
+    assert general_readability_formulas(metin, _tok(metin, "en"), "en")["rix"] == 0.33
+
+
+def test_anderson_rule_only_for_rix():
+    """The direct speech exception is not in the default rule (deferred, 2026-12-05)."""
+    tok = _tok('"Where?" he asked.', "en")
+    assert cumle_sayisi(tok, ".?!…", "en", ":") == 2
+    assert cumle_sayisi(tok, ".?!:;…", "en", "", dogrudan_konusma=True) == 1
 
 
 def test_turkcede_yalniz_kuruldugu_dilin_formulleri():

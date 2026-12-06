@@ -101,12 +101,12 @@ def _sayi_sozcukleri(kok: str) -> list[str]:
             if birim is not None:
                 return sayi.split() + [birim]
             # Küçük harfli ek (1990lar) okunuşa yapışır; büyük harf (3G) ayrı okunur.
-            return sayi.split() + ([] if harfler.islower() else [harfler.lower()])
+            return sayi.split() + ([] if harfler.islower() else [_kucuk_harf(harfler, "tr")])
     if "-" in kok or "/" in kok:
         parcalar = [p for p in re.split(r"[-/]", kok) if p]
         if parcalar and len(parcalar) > 1:
             return [s for p in parcalar for s in
-                    (_sayi_sozcukleri(p) if any(c.isdigit() for c in p) else [p.lower()])]
+                    (_sayi_sozcukleri(p) if any(c.isdigit() for c in p) else [_kucuk_harf(p, "tr")])]
     return [_kucuk_harf(kok, "tr")]
 
 

@@ -3,8 +3,9 @@
 Twelve names. Everything else in the package is private and may change
 without notice.
 
-Every function that takes `lang` defaults to `"tr"`. For English text,
-pass `lang="en"` explicitly.
+Every function that takes `lang` defaults to `"tr"`, except `describe_feature`, whose
+`lang` defaults to `None` (both languages' definitions). For English text, pass
+`lang="en"` explicitly.
 
 ```python
 import turkish_linguistic_features as tlf
@@ -40,12 +41,12 @@ Extracts every feature from one text. Returns a flat `dict`; values are
 
 | Parameter | Meaning |
 |---|---|
-| `text` | The text to analyse |
-| `lang` | `"tr"` (default) or `"en"`. Anything else raises `ValueError`. Changes the feature set (226 vs 196) |
+| `text` | The text to analyze |
+| `lang` | `"tr"` (default) or `"en"`. Anything else raises `ValueError`. Changes the feature set (229 vs 200) |
 | `model` | spaCy model name. Defaults: `tr_core_news_md`, `en_core_web_sm` |
 | `groups` | Restrict to these groups; `None` means all |
 | `params` | Thresholds and window sizes. **`None` selects language-calibrated values** |
-| `custom_ngrams` | Word sequences to count, one key `ngram_{...}_count` each. In a phrase, a UD tag (`NOUN`, `VERB` …) matches any word with that tag; any other all-uppercase item of 2+ letters (`EV`, `GO`) matches any word with that lemma; anything else matches the lowercased written form. Matches stay inside a sentence. Two different phrases that make the same key (`["a", "b"]`, `["a_b"]`) raise `ValueError`. See `ngram_matches` for what matched |
+| `custom_ngrams` | Word sequences to count, one key `ngram_{...}_count` each. In a phrase, a UD tag (`NOUN`, `VERB` …) matches any word with that tag; any other all-uppercase item of 2+ letters (`EV`, `GO`) matches any word with that lemma, and with a `+` at the end (`GAZETE+`) also, in Turkish, any word derived from it; anything else matches the lowercased written form. Matches stay inside a sentence. Two different phrases that make the same key (`["a", "b"]`, `["a_b"]`) raise `ValueError`. See `ngram_matches` for what matched |
 | `show_progress` | Print progress to stdout |
 | `warn` | `False` silences `MissingDependencyWarning` and `ParagraphStructureWarning`; does not change the result |
 
@@ -163,7 +164,7 @@ analyze_corpus(
 ) -> list[dict[str, object]]
 ```
 
-Runs `analyze` over every text in a corpus. Three layouts are recognised:
+Runs `analyze` over every text in a corpus. Three layouts are recognized:
 subfolders (`corpus/label/file.txt`), `Label_Title.txt` files at the root
 (the part before the first underscore is the label), or a single CSV/TSV
 file with a text column. Each row carries `label`, `source` and
@@ -171,13 +172,13 @@ file with a text column. Each row carries `label`, `source` and
 [TR](../tr/nasil/korpus.md) · [EN](../en/how-to/corpus.md).
 
 `segment_size` applies **per file**, not across the corpus. Leave it
-`None` to analyse each file whole.
+`None` to analyze each file whole.
 
 Files must be UTF-8 (a leading BOM is ignored). Otherwise
 `LinguisticFeaturesError` is raised before any analysis, naming every file
 that could not be decoded.
 
-If analysing a segment raises `ValueError`, the run stops at that segment. The
+If analyzing a segment raises `ValueError`, the run stops at that segment. The
 message names its `label`, `source` and `segment_id`; the original error is
 its `__cause__`.
 
@@ -282,11 +283,12 @@ whole number) raises `TypeError`, a value out of range (`mattr_window=0`,
 | Name | When |
 |---|---|
 | `LinguisticFeaturesError` | Base class for the library's own errors: missing language data, corpus files that are not UTF-8, an incompatible Akana version |
-| `ModelNotFoundError` | Required language data is not installed: a spaCy model, or NLTK's `cmudict` for English syllable counts. The message contains the install command |
+| `ModelNotFoundError` | Required language data is not installed: a spaCy model, or NLTK's `cmudict` for English syllable counts. The message contains the install command, or the known models for a spaCy model name that is not one of them |
 | `MissingDependencyWarning` | The optional `wordfreq` package is missing; the two `wordfreq_*` features return `nan` |
 | `ParagraphStructureWarning` | A text over 1000 words has no blank-line paragraph boundary; the three `paragraph` features (`para_count`, `para_len_mean`, `sents_per_para_mean`) describe the whole text as one paragraph |
 
-Catching `LinguisticFeaturesError` catches the two errors. An invalid argument raises
+Catching `LinguisticFeaturesError` also catches `ModelNotFoundError`, which is a subclass of
+it. An invalid argument raises
 Python's own error instead: `ValueError` for an unsupported `lang` or a
 non-positive `segment_size`, `KeyError` from `describe_feature` for an unknown
 key. Errors raised inside spaCy or Akana are not caught either.

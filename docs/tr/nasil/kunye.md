@@ -115,7 +115,7 @@ for r in sorted(kaynaklar):
     print(r)
 ```
 
-Bu yalnız **kullanılan** özniteliklerin kaynakçasını verir — 61
+Bu yalnız **kullanılan** özniteliklerin kaynakçasını verir — 63
 eserin tamamını değil.
 
 ## Sayı gerçekten tutuyor mu

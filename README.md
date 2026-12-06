@@ -3,9 +3,9 @@
 [![CI](https://github.com/efeziya1/turkish-linguistic-features/actions/workflows/ci.yml/badge.svg)](https://github.com/efeziya1/turkish-linguistic-features/actions/workflows/ci.yml)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23009540.svg)](https://doi.org/10.5281/zenodo.23009540)
 
-Extracts 229 quantitative linguistic features from Turkish text and 199 from
+Extracts 229 quantitative linguistic features from Turkish text and 200 from
 English. Every feature has its formula written out; 212 of the Turkish features
-and 182 of the English ones cite a source in the literature, and the rest are
+and 183 of the English ones cite a source in the literature, and the rest are
 plain definitions (such as the dash's share of punctuation marks). The
 [verification report](https://efeziya1.github.io/turkish-linguistic-features/verification-report/) shows which ones have been
 checked against a number their source published. Documentation:
@@ -63,7 +63,7 @@ pip install "wordfreq>=3.0"
 If something is missing, `analyze()` stops with an error that shows the
 command to run.
 
-Verified with spaCy 3.8.16, `en_core_web_sm` 3.8.0 and `tr_core_news_md` 1.0.
+Works with spaCy 3.8 and later 3.x versions.
 The Turkish wheel says `1.0` in its filename but `3.4.2` in its metadata, and
 loading it prints a `W094` warning; both are harmless
 ([details](https://efeziya1.github.io/turkish-linguistic-features/en/getting-started/)).
@@ -73,7 +73,7 @@ loading it prints a `W094` warning; both are harmless
 Twelve public names:
 
 ```python
-tlf.analyze(text, lang="tr")                     # 229 features (TR) / 199 (EN)
+tlf.analyze(text, lang="tr")                     # 229 features (TR) / 200 (EN)
 tlf.analyze(text, groups=["readability"])        # one group only
 tlf.analyze_corpus("corpus/")                    # one row per file
 tlf.analyze_corpus("corpus/", segment_size=1000) # or split into chunks
@@ -106,15 +106,29 @@ python scripts/docs/generate_feature_reference.py    # regenerate the feature re
 verification statuses, group sizes) against the code. After adding or reclassifying a
 feature, regenerate the two files above and update the counts it reports.
 
+## Citation
+
+If you use the tool in your research, please cite it. Give the version you used
+(`tlf.__version__`), since values can change between versions.
+
+```text
+Okul, E. Z. (2026). turkish-linguistic-features (Version 0.4.0) [Computer software].
+Zenodo. https://doi.org/10.5281/zenodo.23009540
+```
+
+The DOI covers every version. The same record is in `CITATION.cff`, and GitHub offers it
+under "Cite this repository". The source of each feature you report is given by
+`tlf.describe_feature(key)["references"]`.
+
 ## License
 
 MIT — see `LICENSE`. The word list `turkish_linguistic_features/data/kalyoncu_2025_ek1.txt`
-is not covered by the MIT licence; its source is Kalyoncu (2025).
+is not covered by the MIT license; its source is Kalyoncu (2025).
 
 Turkish morphology comes from [Akana](https://github.com/altaidevorg/akana), installed as a
 dependency (`akana==0.12.0`). Akana's code is under MIT or Apache-2.0, at your option; the
 Zemberek dictionary compiled into it is under Apache-2.0. Some data files compiled into Akana,
 among them the frequency scores it ranks analyses by, are derived from Universal Dependencies
 Turkish treebanks and are distributed under CC BY-SA 4.0 (see Akana's `THIRD_PARTY_NOTICES`).
-tlf only depends on Akana and does not include these files, so tlf's own MIT licence does not
+tlf only depends on Akana and does not include these files, so tlf's own MIT license does not
 change.

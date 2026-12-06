@@ -103,6 +103,7 @@ DURUMLAR: dict[str, tuple[tuple, tuple]] = {
     "readability.english_readability_formulas": (("", []), ("Home.", ["Home", "."])),
     "readability.general_readability_formulas": (("", [], "tr"), ("Ev.", ["Ev", "."], "tr")),
     "words.kelime_birimleri": (("", "tr"), ("ev", "tr")),
+    "words.sentence_groups": (("", [], []), ("Ev.", [["Ev", "."]], [("Ev", True, 0, 3)])),
     "words.strip_word_edges": (("",), ("ev.",)),
     "words.tumce_kesimleri": (("", []), ("Ev.", [["Ev", "."]])),
     "sentences.kural_cumleleri": (([], "tr"), (["Ev", "."], "tr")),
@@ -135,8 +136,11 @@ def _public_fonksiyonlar() -> dict[str, object]:
     sonuc = {}
     for m in MODULLER:
         mod = importlib.import_module(f"turkish_linguistic_features.{m}")
-        for ad, f in inspect.getmembers(mod, inspect.isfunction):
-            if f.__module__ == mod.__name__ and not ad.startswith("_"):
+        # A cached function (``functools.lru_cache``) is a wrapper: look at the function inside.
+        for ad, f in inspect.getmembers(mod, callable):
+            asil = inspect.unwrap(f)
+            if (inspect.isfunction(asil) and asil.__module__ == mod.__name__
+                    and not ad.startswith("_")):
                 sonuc[f"{m.split('.')[-1]}.{ad}"] = f
     return sonuc
 
