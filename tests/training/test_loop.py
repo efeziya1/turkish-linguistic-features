@@ -68,6 +68,21 @@ def test_soup_averages_weights(tmp_path):
     assert all(torch.allclose(p, torch.ones_like(p)) for p in souped.parameters())
 
 
+def test_soup_rejects_runs_with_different_vocab(tmp_path):
+    for name, vocab in (("a", "{}"), ("b", '{"x": 1}')):
+        tiny_scorer().save(tmp_path / name)
+        (tmp_path / name / "vocab.json").write_text(vocab)
+    with pytest.raises(ValueError, match="vocab.json differs"):
+        soup([tmp_path / "a", tmp_path / "b"], tmp_path / "s")
+
+
+def test_soup_allows_runs_with_different_metrics(tmp_path):
+    for name in ("a", "b"):
+        tiny_scorer().save(tmp_path / name)
+        (tmp_path / name / "metrics.json").write_text(name)
+    soup([tmp_path / "a", tmp_path / "b"], tmp_path / "s")
+
+
 def test_loss_for_finite_with_all_terms():
     m = tiny_scorer(aux=AuxSizes.of(tiny_vocab()))
     r = Recipe("t", aux_lambda=1.0, bt_lambda=0.1, rdrop_alpha=1.0)

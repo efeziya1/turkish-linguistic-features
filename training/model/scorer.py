@@ -88,6 +88,8 @@ class CandidateScorer(nn.Module):
     @classmethod
     def load(cls, run_dir: Path) -> "CandidateScorer":
         meta = json.loads((run_dir / "scorer.json").read_text(encoding="utf-8"))
+        if "n_ud_tags" not in meta:
+            raise ValueError(f"old-format scorer file {run_dir / 'scorer.json'} (no n_ud_tags): retrain")
         aux = AuxSizes(**meta.pop("aux")) if meta["aux"] else None
         meta.pop("aux", None)
         encoder = ElectraModel(ElectraConfig.from_json_file(str(run_dir / "encoder_config.json")))

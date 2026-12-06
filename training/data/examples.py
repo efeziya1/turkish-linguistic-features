@@ -9,7 +9,7 @@ import json
 import sys
 from collections import Counter
 from collections.abc import Iterable, Iterator
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, fields
 from pathlib import Path
 from typing import Any
 
@@ -56,6 +56,12 @@ class WordExample:
     feats: str
     lemma: str
     cand_ud: tuple[tuple[str, ...], ...]  # UD tags of each candidate's reading
+
+    def __post_init__(self) -> None:
+        n = len(self.cands)
+        for name in ("cand_lemmas", "cand_ud"):
+            if len(getattr(self, name)) != n:
+                raise ValueError(f"word {self.form!r}: {n} candidates but {len(getattr(self, name))} {name}")
 
 
 @dataclass(frozen=True)
@@ -121,7 +127,10 @@ def _word(d: dict) -> WordExample:
 def read_examples(path: Path) -> list[SentenceExample]:
     with gzip.open(path, "rt", encoding="utf-8") as fh:
         rows = [json.loads(line) for line in fh]
-    return [SentenceExample(r["bank"], r["sent_id"], tuple(_word(w) for w in r["words"])) for r in rows]
+    try:
+        return [SentenceExample(r["bank"], r["sent_id"], tuple(_word(w) for w in r["words"])) for r in rows]
+    except KeyError as err:
+        raise ValueError(f"old-format examples file {path} (missing {err}): regenerate") from err
 
 
 # --- vocabulary -------------------------------------------------------------------
@@ -148,7 +157,10 @@ class Vocab:
 
     @classmethod
     def load(cls, path: Path) -> "Vocab":
-        return cls(**json.loads(path.read_text(encoding="utf-8")))
+        data = json.loads(path.read_text(encoding="utf-8"))
+        if missing := {f.name for f in fields(cls)} - data.keys():
+            raise ValueError(f"old-format vocab file {path} (missing {sorted(missing)}): retrain")
+        return cls(**data)
 
 
 def build_vocab(train: Iterable[SentenceExample]) -> Vocab:
@@ -230,6 +242,9 @@ def encode(sent: SentenceExample, tokenizer: Any, vocab: Vocab) -> list[dict]:
     pieces: dict[int, list[int]] = {}
     for pos, wi in enumerate(word_ids):
         pieces.setdefault(wi, []).append(pos)
+    for wi, w in enumerate(sent.words):
+        if w.cands and wi not in pieces:  # would never be scored: no window owns it
+            raise ValueError(f"word {w.form!r} (index {wi}) has no subword pieces in {sent.sent_id!r}")
     wins = windows(len(ids))
     owner = {wi: assign_window(p[0], wins) for wi, p in pieces.items()}
     records = []

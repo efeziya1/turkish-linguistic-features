@@ -220,7 +220,14 @@ class SelectorTrainer(Trainer):
 
 
 def soup(run_dirs: list[Path], out: Path) -> None:
-    """Average model.safetensors over runs; every other file comes from the first run."""
+    """Average model.safetensors over runs; every other file comes from the first run.
+
+    vocab.json, scorer.json and recipe.json must be byte-identical across runs (metrics.json is per run).
+    """
+    for name in ("vocab.json", "scorer.json", "recipe.json"):
+        blobs = {(d / name).read_bytes() if (d / name).exists() else None for d in run_dirs}
+        if len(blobs) > 1:
+            raise ValueError(f"{name} differs between runs; cannot soup them")
     states = [load_file(d / "model.safetensors") for d in run_dirs]
     mean = {k: torch.stack([s[k].float() for s in states]).mean(0).to(states[0][k].dtype) for k in states[0]}
     out.mkdir(parents=True, exist_ok=True)

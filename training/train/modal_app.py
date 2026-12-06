@@ -65,7 +65,7 @@ def train_remote(recipe: str, seed: int, overrides: list[str]) -> dict:
 
 @app.local_entrypoint()
 def train(recipe: str, seed: int = 0, override: str = "") -> None:
-    # Why: .remote() ties the call to this client; a closed laptop cancels it even with --detach.
-    # spawn() detaches the call; metrics land in the Volume (metrics.json).
+    # Why: .remote() is bound to this client; .spawn() makes a call that outlives it (run with --detach too).
+    # Metrics land in the Volume (metrics.json).
     call = train_remote.spawn(recipe, seed, [o for o in override.split(",") if o])
     print("spawned", call.object_id)

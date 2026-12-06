@@ -136,5 +136,5 @@ def test_scorer_load_old_run_without_ud_fails(tmp_path):
     meta = json.loads((tmp_path / "scorer.json").read_text())
     del meta["n_ud_tags"]
     (tmp_path / "scorer.json").write_text(json.dumps(meta))
-    with pytest.raises(TypeError):
+    with pytest.raises(ValueError, match=r"old-format scorer file .*scorer\.json.*n_ud_tags.*retrain"):
         CandidateScorer.load(tmp_path)

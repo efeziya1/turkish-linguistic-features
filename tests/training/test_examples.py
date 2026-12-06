@@ -31,10 +31,10 @@ def test_cand_tags_groups_after_derivation():
 
 def test_is_trained_needs_two_candidates_and_a_correct_one():
     t = (("Noun", 0),)
-    assert is_trained(WordExample("x", (t, t), ("x", "x"), (1,), "NOUN", "_", "x", ()))
-    assert not is_trained(WordExample("x", (t, t), ("x", "x"), (), "NOUN", "_", "x", ()))  # out of candidates
-    assert not is_trained(WordExample("x", (t,), ("x",), (0,), "NOUN", "_", "x", ()))  # single candidate
-    assert is_evaluated(WordExample("x", (t, t), ("x", "x"), (), "NOUN", "_", "x", ()))
+    assert is_trained(WordExample("x", (t, t), ("x", "x"), (1,), "NOUN", "_", "x", ((), ())))
+    assert not is_trained(WordExample("x", (t, t), ("x", "x"), (), "NOUN", "_", "x", ((), ())))  # no gold
+    assert not is_trained(WordExample("x", (t,), ("x",), (0,), "NOUN", "_", "x", ((),)))  # single candidate
+    assert is_evaluated(WordExample("x", (t, t), ("x", "x"), (), "NOUN", "_", "x", ((), ())))
 
 
 def test_examples_jsonl_roundtrip(tmp_path):
@@ -74,7 +74,7 @@ def test_collator_pads_with_false_masks():
 
 
 def test_encode_long_sentence_scores_every_word_in_one_window():
-    words = tuple(WordExample(f"w{i}", ((("Noun", 0),),) * 2, ("a", "a"), (0,), "NOUN", "_", "a", ())
+    words = tuple(WordExample(f"w{i}", ((("Noun", 0),),) * 2, ("a", "a"), (0,), "NOUN", "_", "a", ((), ()))
                   for i in range(700))
     sent = SentenceExample("BOUN", "long", words)
     enc = encode(sent, FakeTokenizer(), build_vocab([sent]))
@@ -85,7 +85,7 @@ def test_encode_long_sentence_scores_every_word_in_one_window():
 
 def test_build_vocab_counts_lemma_once_per_word():
     t = (("Noun", 0),)
-    twin = WordExample("x", (t, t), ("yüz", "yüz"), (0,), "NOUN", "_", "x", ())  # two candidates, same lemma
+    twin = WordExample("x", (t, t), ("yüz", "yüz"), (0,), "NOUN", "_", "x", ((), ()))  # same lemma twice
     v = build_vocab([SentenceExample("BOUN", "s", (twin,))])
     assert "yüz" not in v.lemmas_in
     v = build_vocab([SentenceExample("BOUN", "s", (twin, twin))])
@@ -138,7 +138,7 @@ def test_read_examples_old_format_without_cand_ud_fails(tmp_path):
         del w["cand_ud"]
     with gzip.open(tmp_path / "old.jsonl.gz", "wt", encoding="utf-8") as fh:
         fh.write(json.dumps(row) + "\n")
-    with pytest.raises(KeyError):
+    with pytest.raises(ValueError, match=r"old-format examples file .*old\.jsonl\.gz.*regenerate"):
         read_examples(tmp_path / "old.jsonl.gz")
 
 
@@ -149,5 +149,33 @@ def test_vocab_load_old_json_without_ud_tags_fails(tmp_path):
     d = asdict(tiny_vocab())
     del d["ud_tags"]
     (tmp_path / "v.json").write_text(json.dumps(d))
-    with pytest.raises(TypeError):
+    with pytest.raises(ValueError, match=r"old-format vocab file .*v\.json.*ud_tags.*retrain"):
         Vocab.load(tmp_path / "v.json")
+
+
+class _PiecelessTokenizer(FakeTokenizer):
+    _PIECES = {**FakeTokenizer._PIECES, "​": []}
+
+
+def test_encode_candidate_word_without_subword_pieces_raises():
+    s = sent_2_words()
+    w = s.words[0]
+    zw = WordExample("\u200b", w.cands, w.cand_lemmas, (0,), "X", "_", "x", w.cand_ud)
+    sent = SentenceExample("BOUN", "t2", (s.words[0], zw))
+    with pytest.raises(ValueError, match="no subword pieces.*t2"):
+        encode(sent, _PiecelessTokenizer(), tiny_vocab())
+
+
+def test_encode_word_without_pieces_and_candidates_is_skipped():
+    s = sent_2_words()
+    zw = WordExample("\u200b", (), (), (), "X", "_", "x", ())
+    recs = encode(SentenceExample("BOUN", "t3", (s.words[0], zw)), _PiecelessTokenizer(), tiny_vocab())
+    assert recs[0]["cand_mask"][1] == []
+
+
+def test_word_example_candidate_aligned_fields_must_match_length():
+    w = sent_2_words().words[0]
+    with pytest.raises(ValueError, match="Yüzünü.*2 candidates.*1 cand_ud"):
+        WordExample(w.form, w.cands, w.cand_lemmas, w.correct, w.upos, w.feats, w.lemma, w.cand_ud[:1])
+    with pytest.raises(ValueError, match="cand_lemmas"):
+        WordExample(w.form, w.cands, w.cand_lemmas[:1], w.correct, w.upos, w.feats, w.lemma, w.cand_ud)
