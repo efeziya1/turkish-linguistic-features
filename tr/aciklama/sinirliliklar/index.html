@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Türkçe metinden 229, İngilizce metinden 199 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 229 quantitative linguistic features from Turkish text and 199 from English text">
+        <meta name="description" content="Türkçe metinden 229, İngilizce metinden 200 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 229 quantitative linguistic features from Turkish text and 200 from English text">
       
       
       
@@ -1144,6 +1144,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Seslem sayımında okunuşla sayılanlar ve atlananlar">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#turkceye-ozgu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Türkçeye özgü
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ingilizceye-ozgu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        İngilizceye özgü
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
           <li class="md-nav__item">
@@ -1158,10 +1186,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#heaps-ksa-metinde-guvenilir-degil" class="md-nav__link">
+  <a href="#heaps-metin-uzunlugundan-etkilenir" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Heaps β kısa metinde güvenilir değil
+        Heaps β metin uzunluğundan etkilenir
       
     </span>
   </a>
@@ -1443,7 +1471,7 @@
   <span class="md-ellipsis">
     
   
-    Analyse a single text
+    Analyze a single text
   
 
     
@@ -2324,6 +2352,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Seslem sayımında okunuşla sayılanlar ve atlananlar">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#turkceye-ozgu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Türkçeye özgü
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ingilizceye-ozgu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        İngilizceye özgü
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
           <li class="md-nav__item">
@@ -2338,10 +2394,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#heaps-ksa-metinde-guvenilir-degil" class="md-nav__link">
+  <a href="#heaps-metin-uzunlugundan-etkilenir" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Heaps β kısa metinde güvenilir değil
+        Heaps β metin uzunluğundan etkilenir
       
     </span>
   </a>
@@ -2416,7 +2472,7 @@ tümce uzunluğu dağılımının 15. ve 85. yüzdeliğinden türetildi:</p>
 <tr>
 <td>Türkçe</td>
 <td style="text-align: right;">137</td>
-<td style="text-align: right;">198.349</td>
+<td style="text-align: right;">198.358</td>
 </tr>
 <tr>
 <td>İngilizce</td>
@@ -2443,7 +2499,7 @@ source</em>) ulaşılamadı, formül aktaran kaynaktan alındı. Örnek:</p>
 <div class="highlight"><pre><span></span><code>Herdan (1960/1964), as cited in Tweedie &amp; Baayen (1998) p.327, eq. (5)
 </code></pre></div>
 <p>Etkilenen ölçüler arasında <code>herdan_c</code>, <code>herdan_vm</code>, <code>honore_r</code>, <code>maas_a2</code>,
-<code>dugast_u</code>, <code>simpson_d</code>, <code>heaps_beta</code>, <code>lix</code>, <code>cttr</code>, <code>summer_s</code> var. Formüller aktaran
+<code>dugast_u</code>, <code>simpson_d</code>, <code>guiraud_r</code>, <code>lix</code>, <code>cttr</code>, <code>summer_s</code> var. Formüller aktaran
 kaynakla karşılaştırıldı, ama <strong>birincil kaynağın kendisiyle</strong> karşılaştırılamadı.</p>
 <h3 id="dil-modelinin-dogrulugu">Dil modelinin doğruluğu<a class="headerlink" href="#dil-modelinin-dogrulugu" title="Permanent link">&para;</a></h3>
 <p>Sözcük türü etiketleri, biçimbilimsel etiketler ve bağımlılık öznitelikleri iki dilde de
@@ -2484,34 +2540,137 @@ yazar:</p>
 <li><code>punct_entropy</code>, <code>sent_len_entropy</code>: Shannon formülünün noktalama ve
   tümce uzunluğu dağılımına uygulanması. Formül Shannon'ındır, nereye uygulanacağı
   aracın kararıdır.</li>
-<li><code>polysyllabic_word_ratio</code>: SMOG'un girdisinin oran biçimidir. McLaughlin'in
-  kendi ölçüsü değildir.</li>
-<li><code>harmony_rounding_ratio</code>: küçük ünlü uyumu kuralı Göksel ve Kerslake'tendir (2005, §3.1);
-  kurala uyan sözcüklerin payını ölçmek aracın kararıdır.</li>
+<li><code>polysyllabic_word_ratio</code> (yalnız İngilizcede): SMOG'un girdisinin oran biçimidir.
+  McLaughlin'in kendi ölçüsü değildir.</li>
+<li><code>harmony_rounding_ratio</code> (yalnız Türkçede): küçük ünlü uyumu kuralı Göksel ve
+  Kerslake'tendir (2005, §3.1); kurala uyan sözcüklerin payını ölçmek aracın kararıdır.</li>
 </ul>
+<p>Her dilde bunlardan üçü üretilir.</p>
 <h3 id="paragraf-oznitelikleri-girdinin-bicimlendirmesine-bagl">Paragraf öznitelikleri girdinin biçimlendirmesine bağlı<a class="headerlink" href="#paragraf-oznitelikleri-girdinin-bicimlendirmesine-bagl" title="Permanent link">&para;</a></h3>
 <p><code>paragraph</code> grubunun üç özniteliği paragraf sınırını boş satırdan bulur; tek
 satır sonu paragraf saymaz. Metinde boş satır yoksa metnin tamamı tek paragraf
 sayılır; bu, PDF ve EPUB'dan çıkarılan metinlerde sık olur. 1000 sözcüğü geçen
 bir metinde hiç paragraf sınırı yoksa <code>ParagraphStructureWarning</code> uyarısı verilir.</p>
 <h3 id="seslem-saymnda-okunusla-saylanlar-ve-atlananlar">Seslem sayımında okunuşla sayılanlar ve atlananlar<a class="headerlink" href="#seslem-saymnda-okunusla-saylanlar-ve-atlananlar" title="Permanent link">&para;</a></h3>
-<p>Okunabilirlik formülleri ve seslem (İng. <em>syllable</em>) öznitelikleri, Çetinkaya'nın (2010,
-s.93) seslemleri okunduğu biçimiyle sayma ilkesini izler; sayıları, kısaltmaları ve
-simgeleri <strong>okunuşlarıyla</strong> sayar: <code>1918</code> → bin dokuz yüz on sekiz (7 seslem), <code>cm</code> →
-santimetre, <code>%50</code> → yüzde elli, <code>3. kat</code> → üçüncü kat, <code>10:30</code> → on otuz, <code>3kg</code> → üç
-kilogram, <code>TBMM</code> → te-be-me-me.</p>
-<p>Sayıdan sonraki nokta, ardından sözcük ya da virgül geliyorsa sıra sayısıdır
-(<code>3. kat</code>); gelmiyorsa tümce sonudur (<code>Sonuç 3.</code> → üç). Dört basamaklı sayı
-(<code>Yıl 1953. Bunun</code>) ya da önünde <code>yüzde</code>, <code>bin</code>, <code>milyon</code>, <code>milyar</code> olan sayı
-(<code>yüzde 26. Genç</code>) büyük harften önce de tümce sonudur. Bunların dışında <code>Toplam 3. Sonra</code>
-gibi bir tümce sonu sıra sayısı okunur (üçüncü) ve tümce bölünmez.</p>
-<p>Sayının içindeki nokta: Noktadan önce 0–24 arası bir saat, sonra 00–59 arası iki basamak varsa
-saat okunur (<code>8.15</code> → sekiz on beş, <code>12.30</code> → on iki otuz); yoksa ondalıktır ve "nokta" diye
-okunur (<code>1.5</code> → bir nokta beş, <code>1.60</code>, <code>25.30</code> → yirmi beş nokta otuz). Tek başına <code>0</code> saat
-sayılmaz (<code>0.25</code> → sıfır nokta yirmi beş; gece yarısı <code>00.25</code> diye yazılır). Noktadan sonra
-üç basamak varsa binliktir (<code>2.850</code> → iki bin sekiz yüz elli). Saate benzeyen ondalıklar
-(<code>4.50</code> lira) saat okunur ve iki seslem eksik sayılır.</p>
-<p>Başka örnekler:</p>
+<p>Seslem öznitelikleri ve okunabilirlik formülleri sayıları, kısaltmaları ve simgeleri
+okunuşlarıyla sayar. Okunuş dile göre değiştiği için kurallar iki dilde ayrıdır.
+Okunuşu metinden belirlenemeyen biçimler iki dilde de tahmin edilmez, seslem sayımından
+atlanır. E-posta ve web adresleri bunlardandır. Köşe yazılarında sözcüklerin Türkçede
+sadece %0,01'i, İngilizcede %0,03'ü okunuşu belirlenemediği için atlanır.</p>
+<p>Aşağıdaki biçimler iki dilde de okunuşla sayılır. Parantez içindeki sayı seslem sayısıdır.</p>
+<table>
+<thead>
+<tr>
+<th>Biçim</th>
+<th>Türkçede</th>
+<th>İngilizcede</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>1918</code> (sayı)</td>
+<td>bin dokuz yüz on sekiz (7)</td>
+<td>nineteen eighteen (4)</td>
+</tr>
+<tr>
+<td><code>1.5</code> (ondalık)</td>
+<td>bir nokta beş (4)</td>
+<td>one point five (3)</td>
+</tr>
+<tr>
+<td><code>10:30</code> (saat, skor)</td>
+<td>on otuz (3)</td>
+<td>ten thirty (3)</td>
+</tr>
+<tr>
+<td><code>%50</code>, <code>50%</code> (simge)</td>
+<td>yüzde elli (4)</td>
+<td>fifty percent (4)</td>
+</tr>
+<tr>
+<td><code>cm</code>, <code>3kg</code> (birim)</td>
+<td>santimetre (4) · üç kilogram (4)</td>
+<td>centimeters (4) · three kilograms (4)</td>
+</tr>
+<tr>
+<td><code>m/s</code>, <code>m2</code> (bileşik birim)</td>
+<td>metre bölü saniye (7) · metrekare (4)</td>
+<td>meters per second (5) · meters squared (3)</td>
+</tr>
+<tr>
+<td><code>10 m</code> (sayıdan sonra ayrı yazılmış birim)</td>
+<td>on metre (3)</td>
+<td>ten meters (3)</td>
+</tr>
+<tr>
+<td><code>1/2</code> (kesir)</td>
+<td>bir bölü iki (5)</td>
+<td>one over two (4)</td>
+</tr>
+<tr>
+<td><code>4x4</code> (sayılar arasında <code>x</code>)</td>
+<td>dört çarpı dört (4)</td>
+<td>four by four (3)</td>
+</tr>
+<tr>
+<td><code>4+4+4</code> (simgeyle birleşik)</td>
+<td>dört artı dört artı dört (7)</td>
+<td>four plus four plus four (5)</td>
+</tr>
+<tr>
+<td><code>ve/veya</code>, <code>and/or</code> (eğik çizgiyle birleşik)</td>
+<td>ve veya (3)</td>
+<td>and or (2)</td>
+</tr>
+<tr>
+<td><code>2013/2014</code> (yıl aralığı)</td>
+<td>iki bin on üç iki bin on dört (10)</td>
+<td>twenty thirteen twenty fourteen (8)</td>
+</tr>
+<tr>
+<td><code>12/05/2020</code> (tarih)</td>
+<td>on iki sıfır beş iki bin yirmi (11)</td>
+<td>twelve zero five twenty twenty (8)</td>
+</tr>
+<tr>
+<td><code>F1</code> (harf + rakam)</td>
+<td>fe bir (2)</td>
+<td>ef one (2)</td>
+</tr>
+<tr>
+<td><code>TBMM</code>, <code>NHS</code> (ünlüsüz kısaltma, harf harf)</td>
+<td>te-be-me-me (4)</td>
+<td>en-aitch-ess (3)</td>
+</tr>
+<tr>
+<td><code>tv</code> (ünlüsüz küçük harfli kısaltma)</td>
+<td>te ve (2)</td>
+<td>tee vee (2)</td>
+</tr>
+<tr>
+<td><code>b</code> (tek başına harf)</td>
+<td>be (1)</td>
+<td>bee (1)</td>
+</tr>
+</tbody>
+</table>
+<h4 id="turkceye-ozgu">Türkçeye özgü<a class="headerlink" href="#turkceye-ozgu" title="Permanent link">&para;</a></h4>
+<p>Bir sözcüğün seslem sayısı ünlü sayısıdır (<code>kitap</code> → 2). Kesme işaretinden sonraki ek de
+sayılır (<code>Ankara'da</code> → 4). Harf adları Türkçe okunur (<code>ğ</code> → yumuşak ge, <code>w</code> → dabılyu).</p>
+<p>Ardından nokta gelen sayı çoğu zaman sıra sayısı olarak okunur. Noktadan sonra bir sözcük ya
+da virgül geliyorsa sayı sıra sayısı okunur (<code>3. kat</code> → üçüncü kat, <code>2. Dünya Savaşı</code> →
+ikinci). Ardından büyük harf gelen sayı, dört basamaklıysa ya da önünde <code>yüzde</code>, <code>bin</code>,
+<code>milyon</code>, <code>milyar</code>, <code>sayısı</code>, <code>ortalaması</code> sözcüklerinden biri varsa sıra sayısı okunmaz.
+<code>Yıl 1953. Bunun</code> bin dokuz yüz elli üç, <code>yüzde 26. Genç</code> yüzde yirmi altı diye okunur.
+Metnin sonundaki <code>Sonuç 3.</code> de üç diye okunur.</p>
+<p>Sayının içindeki noktanın okunuşu rakamlara bağlıdır. Noktadan önce 0–24 arası bir saat,
+sonra 00–59 arası iki basamak varsa saat okunur (<code>8.15</code> → sekiz on beş, <code>12.30</code> → on iki
+otuz). Yoksa ondalıktır ve "nokta" diye okunur (<code>1.5</code> → bir nokta beş, <code>1.60</code>, <code>25.30</code> →
+yirmi beş nokta otuz). Tek başına <code>0</code> saat sayılmaz (<code>0.25</code> → sıfır nokta yirmi beş; gece
+yarısı <code>00.25</code> diye yazılır). Noktadan sonra üç basamak varsa binliktir (<code>2.850</code> → iki bin
+sekiz yüz elli). Saate benzeyen ondalıklar (<code>4.50</code> lira) saat okunur ve iki seslem eksik
+sayılır.</p>
+<p>Yalnız Türkçede okunan başka biçimler aşağıdaki tablodadır.</p>
 <table>
 <thead>
 <tr>
@@ -2522,44 +2681,19 @@ sayılmaz (<code>0.25</code> → sıfır nokta yirmi beş; gece yarısı <code>0
 </thead>
 <tbody>
 <tr>
-<td><code>ve/veya</code>, <code>4+4+4</code> (simgeyle birleşik)</td>
-<td>ve veya · dört artı dört artı dört</td>
-<td style="text-align: right;">3 · 7</td>
-</tr>
-<tr>
-<td><code>1/2</code> (kesir)</td>
-<td>bir bölü iki</td>
-<td style="text-align: right;">5</td>
-</tr>
-<tr>
-<td><code>2013/2014</code> (yıl aralığı)</td>
-<td>iki bin on üç iki bin on dört</td>
-<td style="text-align: right;">10</td>
-</tr>
-<tr>
-<td><code>m/s</code>, <code>m2</code> (bileşik birim)</td>
-<td>metre bölü saniye · metrekare</td>
-<td style="text-align: right;">7 · 4</td>
-</tr>
-<tr>
 <td><code>III’te</code>, <code>XVI.</code> (Roma rakamı; tek harfli <code>I</code>, <code>V</code>, <code>X</code> harf gibi)</td>
 <td>üçte · on altıncı</td>
 <td style="text-align: right;">2 · 4</td>
 </tr>
 <tr>
-<td><code>12/05/2020</code>, <code>13.3.2008</code> (tarih)</td>
-<td>on iki sıfır beş iki bin yirmi · on üç üç iki bin sekiz</td>
-<td style="text-align: right;">11 · 8</td>
+<td><code>13.3.2008</code> (noktalı tarih)</td>
+<td>on üç üç iki bin sekiz</td>
+<td style="text-align: right;">8</td>
 </tr>
 <tr>
-<td><code>4x4</code> (sayılar arasında <code>x</code>)</td>
-<td>dört çarpı dört</td>
+<td><code>A2'den</code> (harf + rakam + ek)</td>
+<td>a iki den</td>
 <td style="text-align: right;">4</td>
-</tr>
-<tr>
-<td><code>F1</code>, <code>A2'den</code> (harf + rakam)</td>
-<td>fe bir · a iki den</td>
-<td style="text-align: right;">2 · 4</td>
 </tr>
 <tr>
 <td><code>5N1K</code></td>
@@ -2571,27 +2705,47 @@ sayılmaz (<code>0.25</code> → sıfır nokta yirmi beş; gece yarısı <code>0
 <td>dersim otuz sekiz</td>
 <td style="text-align: right;">6</td>
 </tr>
+</tbody>
+</table>
+<h4 id="ingilizceye-ozgu">İngilizceye özgü<a class="headerlink" href="#ingilizceye-ozgu" title="Permanent link">&para;</a></h4>
+<p>İngilizce sözcüklerin seslemi <code>textstat</code> kütüphanesiyle, NLTK'nın cmudict okunuş
+sözlüğünden sayılır. Söylenen her sözcük en az bir seslemdir. Bu yüzden <code>textstat</code> bir
+sözcüğe 0 verirse (<code>shh</code>) araç 1 sayar. İyelik eki ayrılır ve yalnız sözcük sayılır
+(<code>Galileo's</code> → 4).</p>
+<p>Sayının içindeki nokta İngilizcede her zaman ondalıktır (<code>8.15</code> → eight point one five,
+<code>2.850</code> → two point eight five zero). Roma rakamları sayı olarak okunmaz, noktalı tarihler
+atlanır.</p>
+<p>Yalnız İngilizcede okunan başka biçimler aşağıdaki tablodadır.</p>
+<table>
+<thead>
 <tr>
-<td><code>tv</code> (ünlüsüz kısaltma)</td>
-<td>te ve</td>
-<td style="text-align: right;">2</td>
+<th>Biçim</th>
+<th>Okunuşu</th>
+<th style="text-align: right;">Seslem</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>80th</code>, <code>1990s</code> (sıra sayısı, on yıl)</td>
+<td>eightieth · nineteen nineties</td>
+<td style="text-align: right;">3 · 4</td>
+</tr>
+<tr>
+<td><code>$5m</code> (tutar)</td>
+<td>five million dollars</td>
+<td style="text-align: right;">5</td>
 </tr>
 </tbody>
 </table>
-<p>Tek başına harf adıyla okunur (<code>b</code> → be; <code>ğ</code> → yumuşak ge, <code>w</code> → dabılyu); sayıdan sonra ayrı yazılmış küçük harfli birim
-okunur (<code>10 m</code> → on metre, <code>2 s</code> → iki saniye). Okunuşu metinden belirlenemeyen biçimler
-tahmin edilmez, seslem sayımından <strong>atlanır</strong>: e-posta ve web adresleri gibi. Köşe yazılarında
-sözcüklerin Türkçede yaklaşık %0,01'i, İngilizcede %0,03'ü böyle atlanır.</p>
 <h3 id="sesbilimsel-olculer-harfle-hesaplanr">Sesbilimsel ölçüler harfle hesaplanır<a class="headerlink" href="#sesbilimsel-olculer-harfle-hesaplanr" title="Permanent link">&para;</a></h3>
 <p><code>phonological</code> grubunun ölçüleri (ünlü oranları, ünlü uyumu) sesbirimlerden
 (İng. <em>phonemes</em>) değil, yazıdaki harflerden hesaplanır; ön ve art ünlüler gibi sınıflar
 birer harf listesidir. IPA çevriyazısıyla (İng. <em>transcription</em>) çalışılmaz; bu, ileriki
 sürümlere bırakıldı.</p>
-<h3 id="heaps-ksa-metinde-guvenilir-degil">Heaps β kısa metinde güvenilir değil<a class="headerlink" href="#heaps-ksa-metinde-guvenilir-degil" title="Permanent link">&para;</a></h3>
+<h3 id="heaps-metin-uzunlugundan-etkilenir">Heaps β metin uzunluğundan etkilenir<a class="headerlink" href="#heaps-metin-uzunlugundan-etkilenir" title="Permanent link">&para;</a></h3>
 <p><code>heaps_beta</code> metin boyunca 20 eşit noktada ölçülür (Tweedie ve Baayen 1998, s.333); her
 metin aynı sayıda noktayla ölçülür. Değer en az 20 sözcüklük her metinde hesaplanır, daha
-kısa metinde <code>nan</code> döner. Yasa büyük derlemlerde iyi
-uyar, kısa metinlerde güvenilir değildir (Manning vd. 2008, s.81).</p>
+kısa metinde <code>nan</code> döner. Değeri metin uzunluğundan etkilenir.</p>
 <h3 id="ksalk-yasas-egimi-metin-uzunluguna-bagl">Kısalık yasası eğimi metin uzunluğuna bağlı<a class="headerlink" href="#ksalk-yasas-egimi-metin-uzunluguna-bagl" title="Permanent link">&para;</a></h3>
 <p><code>brevity_b</code> uzun metinde daha küçük çıkar. Uzunluğu farklı metinler <code>brevity_b</code> ile
 karşılaştırılmaz; bunun için <code>brevity_b_window</code> vardır. Bu ölçü, 500 sözcüklük kayan

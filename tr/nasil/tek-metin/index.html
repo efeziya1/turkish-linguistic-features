@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Türkçe metinden 229, İngilizce metinden 199 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 229 quantitative linguistic features from Turkish text and 199 from English text">
+        <meta name="description" content="Türkçe metinden 229, İngilizce metinden 200 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 229 quantitative linguistic features from Turkish text and 200 from English text">
       
       
       
@@ -1382,7 +1382,7 @@
   <span class="md-ellipsis">
     
   
-    Analyse a single text
+    Analyze a single text
   
 
     
@@ -2285,19 +2285,19 @@
 <span class="n">en</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">analyze</span><span class="p">(</span><span class="n">en_metin</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"en"</span><span class="p">)</span>
 
 <span class="nb">len</span><span class="p">(</span><span class="n">tr</span><span class="p">)</span>   <span class="c1"># 229</span>
-<span class="nb">len</span><span class="p">(</span><span class="n">en</span><span class="p">)</span>   <span class="c1"># 199</span>
+<span class="nb">len</span><span class="p">(</span><span class="n">en</span><span class="p">)</span>   <span class="c1"># 200</span>
 </code></pre></div>
-<p>Türkçedeki 30 fazla öznitelik şunlardan gelir:</p>
+<p>Türkçedeki 29 fazla öznitelik şunlardan gelir:</p>
 <ul>
 <li><strong>+23</strong> Akana biçimbirim (İng. <em>morpheme</em>) çözümlemesi: <code>morphological_akana</code> grubu (ek
   zinciri, durum ekleri, kip ve zaman; anahtarların hepsi <code>akana_</code> ile başlar); yalnız
   Türkçe.</li>
 <li><strong>+2</strong> büyük ve küçük ünlü uyumu (<code>harmony_fronting_ratio</code>, <code>harmony_rounding_ratio</code>);
   Türkçenin özelliği, İngilizcede üretilmez.</li>
-<li><strong>+5</strong> okunabilirlik: Türkçeye özgü 12 öznitelik (Ateşman, Çetinkaya-Uzun ve
+<li><strong>+4</strong> okunabilirlik: Türkçeye özgü 12 öznitelik (Ateşman, Çetinkaya-Uzun ve
   Bezirci-Yılmaz formülleri; Kalyoncu'nun dört formülü ve beş
-  bileşeni), İngilizceye özgü 7 öznitelik (Flesch, Flesch-Kincaid,
-  SMOG, ARI, Coleman-Liau ve LIX formülleri ile çok seslemli sözcük oranı); ortak olan
+  bileşeni), İngilizceye özgü 8 öznitelik (Flesch, Flesch-Kincaid,
+  SMOG, ARI, Coleman-Liau, LIX ve RIX formülleri ile çok seslemli sözcük oranı); ortak olan
   <code>long_word_ratio</code> iki dilde de var.</li>
 </ul>
 <p>Okunabilirlik formülü yalnız kurulduğu dilde hesaplanır. Bir formülün katsayıları kurulduğu

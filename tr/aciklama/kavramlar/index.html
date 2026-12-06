@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Türkçe metinden 229, İngilizce metinden 199 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 229 quantitative linguistic features from Turkish text and 199 from English text">
+        <meta name="description" content="Türkçe metinden 229, İngilizce metinden 200 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 229 quantitative linguistic features from Turkish text and 200 from English text">
       
       
       
@@ -1415,7 +1415,7 @@
   <span class="md-ellipsis">
     
   
-    Analyse a single text
+    Analyze a single text
   
 
     
@@ -2625,7 +2625,7 @@ formülleri kendi kaynaklarının kuralını (aşağıda), <code>morphological_a
 biçimde sayar.</p>
 <p>Türkçede rakamdan sonraki nokta, ardından bir sözcük geliyorsa sıra sayısının noktası sayılır
 ve tümce bitirmez (<code>3. kat</code>). Dört basamaklı sayı (<code>Yıl 1999. Bitti.</code>) ya da önünde
-<code>yüzde</code>, <code>bin</code>, <code>milyon</code>, <code>milyar</code> olan sayı (<code>yüzde 26. Genç</code>) büyük harften önce tümce
+<code>yüzde</code>, <code>bin</code>, <code>milyon</code>, <code>milyar</code>, <code>sayısı</code>, <code>ortalaması</code> olan sayı (<code>yüzde 26. Genç</code>) büyük harften önce tümce
 bitirir. Bunların dışında <code>Toplam 3. Sonra geldi.</code> tek tümcedir: Yazıda
 <code>3. Sonra</code> ile <code>2. Dünya Savaşı</code> aynı biçimdedir ve kural ikisini ayırt edemez.</p>
 <p>Tümce sonundan ya da <code>:</code> işaretinden sonra gelen liste numarası tümce bitirmez: İngilizcede
@@ -2670,6 +2670,12 @@ kaynağın hesapladığı biçimde hesaplanır.</p>
 <td>Tek başına duran simgeler de sözcüktür</td>
 <td>Genel kural</td>
 <td>Kincaid vd. (1975) s.33</td>
+</tr>
+<tr>
+<td>RIX</td>
+<td>Boşlukla sınırlanan her parça sözcüktür; tire, noktalama ve ayraç atılınca 7 ya da daha fazla karakteri olan sözcük uzundur</td>
+<td>İki nokta ve noktalı virgül de tümce bitirir; <code>"Where?" he asked.</code> tek tümcedir</td>
+<td>Anderson (1983) s.495</td>
 </tr>
 <tr>
 <td>Kalyoncu'nun dört formülü ve bileşenleri</td>
@@ -2726,7 +2732,7 @@ biçimbirim çözümlemesi · Türkçe sözlükbirim · özel adlar
    ↓  3. aracın kuralları
 sözcük ve tümce sınırları; her sözcük etiketini kendi türcesinden alır
    ↓  4. öznitelik hesaplayıcıları
-229 sayı (İngilizcede 199)
+229 sayı (İngilizcede 200)
 </code></pre></div>
 <p>Akana, Türkçe biçimbirim çözümleyicisidir: Zemberek'in kurallarını taşıyan, Rust ile yazılmış ve
 Python'dan çağrılan bir pakettir. Java gibi ek bir ortam gerektirmez. Bir sözcüğün birden çok

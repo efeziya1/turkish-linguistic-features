@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Türkçe metinden 229, İngilizce metinden 199 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 229 quantitative linguistic features from Turkish text and 199 from English text">
+        <meta name="description" content="Türkçe metinden 229, İngilizce metinden 200 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 229 quantitative linguistic features from Turkish text and 200 from English text">
       
       
       
@@ -1192,7 +1192,7 @@
   <span class="md-ellipsis">
     
   
-    Analyse a single text
+    Analyze a single text
   
 
     
@@ -1601,10 +1601,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#not-nan-but-misleading-paragraphs" class="md-nav__link">
+  <a href="#why-not-zero" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Not nan, but misleading: paragraphs
+        Why not zero
       
     </span>
   </a>
@@ -1612,10 +1612,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#why-not-zero" class="md-nav__link">
+  <a href="#not-nan-but-misleading-paragraphs" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Why not zero
+        Not nan, but misleading: paragraphs
       
     </span>
   </a>
@@ -2155,10 +2155,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#not-nan-but-misleading-paragraphs" class="md-nav__link">
+  <a href="#why-not-zero" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Not nan, but misleading: paragraphs
+        Why not zero
       
     </span>
   </a>
@@ -2166,10 +2166,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#why-not-zero" class="md-nav__link">
+  <a href="#not-nan-but-misleading-paragraphs" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Why not zero
+        Not nan, but misleading: paragraphs
       
     </span>
   </a>
@@ -2222,9 +2222,9 @@ to tell.</p>
 <span class="n">nans</span> <span class="o">=</span> <span class="p">[</span><span class="n">k</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">short</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">math</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">v</span><span class="p">)]</span>
 <span class="nb">len</span><span class="p">(</span><span class="n">short</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">nans</span><span class="p">)</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code>(199, 41)
+<div class="highlight"><pre><span></span><code>(200, 41)
 </code></pre></div>
-<p><strong>41 of 199</strong> features are <code>nan</code>. Examples:</p>
+<p><strong>41 of 200</strong> features are <code>nan</code>. Examples:</p>
 <div class="highlight"><pre><span></span><code>['aspect_imp_ratio', 'aspect_perf_ratio', 'aspect_prog_ratio', 'brevity_b',
  'brevity_b_window', 'brunet_w', 'case_abl_ratio', 'case_acc_ratio']
 </code></pre></div>
@@ -2257,17 +2257,17 @@ and the tool raises a <code>MissingDependencyWarning</code>.</p>
 </code></pre></div>
 <p><code>warn=False</code> silences the warning only; the feature is still <code>nan</code>. The same
 setting also silences <code>ParagraphStructureWarning</code>.</p>
-<h2 id="not-nan-but-misleading-paragraphs">Not <code>nan</code>, but misleading: paragraphs<a class="headerlink" href="#not-nan-but-misleading-paragraphs" title="Permanent link">&para;</a></h2>
-<p>Paragraph boundaries are found from blank lines. If your text has no blank lines,
-the whole text counts as one paragraph and <code>para_len_mean</code> becomes the word count
-of the entire text: the value is not <code>nan</code>, but it says nothing about paragraphs.
-Details: <a href="../limitations/">Limitations, paragraph features</a>.</p>
 <h2 id="why-not-zero">Why not zero<a class="headerlink" href="#why-not-zero" title="Permanent link">&para;</a></h2>
 <p>A value that cannot be computed is not filled with zero, because zero is a real value: a
 text with no pronouns has a pronoun share of 0, and that says something about the
 text. Showing an uncomputable value as zero would mix the two cases up.</p>
 <p>In an empty text (no characters, or only whitespace) every feature is <code>nan</code>. A text of
 only punctuation is not empty: its word count is a real 0.</p>
+<h2 id="not-nan-but-misleading-paragraphs">Not <code>nan</code>, but misleading: paragraphs<a class="headerlink" href="#not-nan-but-misleading-paragraphs" title="Permanent link">&para;</a></h2>
+<p>Paragraph boundaries are found from blank lines. If your text has no blank lines,
+the whole text counts as one paragraph and <code>para_len_mean</code> becomes the word count
+of the entire text: the value is not <code>nan</code>, but it says nothing about paragraphs.
+Details: <a href="../limitations/">Limitations, paragraph features</a>.</p>
 <h2 id="why-nan-and-not-none">Why <code>nan</code> and not <code>None</code><a class="headerlink" href="#why-nan-and-not-none" title="Permanent link">&para;</a></h2>
 <p><code>nan</code> is itself a number (<code>float</code>). So every value in the returned dictionary is a number,
 and the table goes straight into <code>pandas</code>, <code>numpy</code>, R or CSV. With <code>None</code>, the column would

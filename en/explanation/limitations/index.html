@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Türkçe metinden 229, İngilizce metinden 199 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 229 quantitative linguistic features from Turkish text and 199 from English text">
+        <meta name="description" content="Türkçe metinden 229, İngilizce metinden 200 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 229 quantitative linguistic features from Turkish text and 200 from English text">
       
       
       
@@ -1192,7 +1192,7 @@
   <span class="md-ellipsis">
     
   
-    Analyse a single text
+    Analyze a single text
   
 
     
@@ -1732,6 +1732,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="What the syllable count reads aloud, and what it skips">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#specific-to-turkish" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Specific to Turkish
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#specific-to-english" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Specific to English
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
           <li class="md-nav__item">
@@ -1746,10 +1774,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#heaps-is-unreliable-on-short-texts" class="md-nav__link">
+  <a href="#heaps-is-affected-by-text-length" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Heaps β is unreliable on short texts
+        Heaps β is affected by text length
       
     </span>
   </a>
@@ -1768,10 +1796,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#measures-that-need-human-judgement-are-computed-approximately" class="md-nav__link">
+  <a href="#measures-that-need-human-judgment-are-computed-approximately" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Measures that need human judgement are computed approximately
+        Measures that need human judgment are computed approximately
       
     </span>
   </a>
@@ -2324,6 +2352,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="What the syllable count reads aloud, and what it skips">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#specific-to-turkish" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Specific to Turkish
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#specific-to-english" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Specific to English
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
           <li class="md-nav__item">
@@ -2338,10 +2394,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#heaps-is-unreliable-on-short-texts" class="md-nav__link">
+  <a href="#heaps-is-affected-by-text-length" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Heaps β is unreliable on short texts
+        Heaps β is affected by text length
       
     </span>
   </a>
@@ -2360,10 +2416,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#measures-that-need-human-judgement-are-computed-approximately" class="md-nav__link">
+  <a href="#measures-that-need-human-judgment-are-computed-approximately" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Measures that need human judgement are computed approximately
+        Measures that need human judgment are computed approximately
       
     </span>
   </a>
@@ -2417,7 +2473,7 @@ and the default word:</p>
 <tr>
 <td>Turkish</td>
 <td style="text-align: right;">137</td>
-<td style="text-align: right;">198,349</td>
+<td style="text-align: right;">198,358</td>
 </tr>
 <tr>
 <td>English</td>
@@ -2445,7 +2501,7 @@ be obtained and the formula was taken from the citing work. For example:</p>
 <div class="highlight"><pre><span></span><code>Herdan (1960/1964), as cited in Tweedie &amp; Baayen (1998) p.327, eq. (5)
 </code></pre></div>
 <p>Affected measures include <code>herdan_c</code>, <code>herdan_vm</code>, <code>honore_r</code>, <code>maas_a2</code>,
-<code>dugast_u</code>, <code>simpson_d</code>, <code>heaps_beta</code>, <code>lix</code>, <code>cttr</code> and <code>summer_s</code>. The formulas were
+<code>dugast_u</code>, <code>simpson_d</code>, <code>guiraud_r</code>, <code>lix</code>, <code>cttr</code> and <code>summer_s</code>. The formulas were
 checked against the citing source, but could not be checked against the <strong>primary source
 itself</strong>.</p>
 <h3 id="accuracy-of-the-language-model">Accuracy of the language model<a class="headerlink" href="#accuracy-of-the-language-model" title="Permanent link">&para;</a></h3>
@@ -2468,7 +2524,7 @@ token.</p>
 <p>The 23 features in the <code>morphological_akana</code> group, the Turkish lemmas and proper nouns come
 from Akana. When a word has several analyses, Akana picks one by looking at the sentence; the
 choice is sometimes wrong: in <em>Bakan dün geldi</em> 'the minister came yesterday' <code>bakan</code> counts
-as a verbal (bak-an). The named entity recogniser that finds proper nouns also misses some
+as a verbal (bak-an). The named entity recognizer that finds proper nouns also misses some
 names that are ordinary words too: in <em>Kitabı Sevgi bana verdi</em> 'Sevgi gave me the book'
 <code>Sevgi</code> counts as a noun (<code>NOUN</code>).</p>
 <h3 id="most-features-have-no-published-example">Most features have no published example<a class="headerlink" href="#most-features-have-no-published-example" title="Permanent link">&para;</a></h3>
@@ -2489,11 +2545,12 @@ this tool made. Their citations say so plainly:</p>
 <li><code>punct_entropy</code>, <code>sent_len_entropy</code>: Shannon's formula applied to the
   distribution of punctuation types and of sentence lengths. The formula is
   Shannon's; where it is applied is the tool's decision.</li>
-<li><code>polysyllabic_word_ratio</code>: the ratio form of SMOG's input. Not a measure
+<li><code>polysyllabic_word_ratio</code> (English only): the ratio form of SMOG's input. Not a measure
   McLaughlin defines.</li>
-<li><code>harmony_rounding_ratio</code>: the rounding harmony rule is from Göksel &amp; Kerslake (2005, §3.1);
-  measuring the share of words that follow it is the tool's decision.</li>
+<li><code>harmony_rounding_ratio</code> (Turkish only): the rounding harmony rule is from Göksel &amp;
+  Kerslake (2005, §3.1); measuring the share of words that follow it is the tool's decision.</li>
 </ul>
+<p>Each language produces three of them.</p>
 <h3 id="paragraph-features-depend-on-how-the-input-is-formatted">Paragraph features depend on how the input is formatted<a class="headerlink" href="#paragraph-features-depend-on-how-the-input-is-formatted" title="Permanent link">&para;</a></h3>
 <p>The three <code>paragraph</code> features find paragraph boundaries from blank lines; a
 single line break does not count. If the text has no blank lines, the whole
@@ -2501,24 +2558,128 @@ text counts as one paragraph; this is common in text extracted from PDF and
 EPUB. If a text longer than 1000 words has no paragraph boundary at all, a
 <code>ParagraphStructureWarning</code> is raised.</p>
 <h3 id="what-the-syllable-count-reads-aloud-and-what-it-skips">What the syllable count reads aloud, and what it skips<a class="headerlink" href="#what-the-syllable-count-reads-aloud-and-what-it-skips" title="Permanent link">&para;</a></h3>
-<p>The readability formulas and the syllable features follow Çetinkaya's (2010, p.93)
-principle of counting syllables as they are read, so numbers, abbreviations and symbols are
-counted <strong>as they are read aloud</strong>: <code>1918</code> → bin dokuz yüz on sekiz
-(7 syllables), <code>cm</code> → santimetre, <code>%50</code> → yüzde elli, <code>3. kat</code> → üçüncü kat,
-<code>10:30</code> → on otuz, <code>3kg</code> → üç kilogram, <code>TBMM</code> → te-be-me-me.</p>
-<p>In Turkish, a dot after a number marks an ordinal when a word or a comma
-follows it (<code>3. kat</code>); otherwise it ends the sentence (<code>Sonuç 3.</code> → üç). A four-digit
-number (<code>Yıl 1953. Bunun</code>) or a number after <code>yüzde</code>, <code>bin</code>, <code>milyon</code> or <code>milyar</code>
-(<code>yüzde 26. Genç</code>) ends the sentence even before a capitalised word. Otherwise a sentence
-end like <code>Toplam 3. Sonra</code> is read as an ordinal (üçüncü) and the sentence is not split.</p>
-<p>A dot inside a number: with an hour of 0–24 before the dot and two digits of 00–59 after it,
-the number is read as a time (<code>8.15</code> → sekiz on beş, <code>12.30</code> → on iki otuz); otherwise it is
-a decimal, read with "nokta" (<code>1.5</code> → bir nokta beş, <code>1.60</code>, <code>25.30</code> → yirmi beş nokta otuz).
-A single <code>0</code> is not taken as an hour (<code>0.25</code> → sıfır nokta yirmi beş; midnight is written
-<code>00.25</code>). Three digits after the dot make a thousands group (<code>2.850</code> → iki bin sekiz yüz
-elli). Decimals that look like times (<code>4.50</code> lira) are read as times and come out two
-syllables short.</p>
-<p>More examples:</p>
+<p>The syllable features and the readability formulas count numbers, abbreviations and
+symbols as they are read aloud. The reading depends on the language, so the rules differ
+between the two. Forms whose reading cannot be told from the text are not guessed in either
+language. They are left out of the syllable count. E-mail and web addresses are among them.
+In the newspaper columns, only 0.01% of Turkish words and 0.03% of English words are left
+out because their reading cannot be told.</p>
+<p>The forms below are counted by their reading in both languages. The number in brackets is
+the number of syllables.</p>
+<table>
+<thead>
+<tr>
+<th>Form</th>
+<th>In Turkish</th>
+<th>In English</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>1918</code> (number)</td>
+<td>bin dokuz yüz on sekiz (7)</td>
+<td>nineteen eighteen (4)</td>
+</tr>
+<tr>
+<td><code>1.5</code> (decimal)</td>
+<td>bir nokta beş (4)</td>
+<td>one point five (3)</td>
+</tr>
+<tr>
+<td><code>10:30</code> (time, score)</td>
+<td>on otuz (3)</td>
+<td>ten thirty (3)</td>
+</tr>
+<tr>
+<td><code>%50</code>, <code>50%</code> (symbol)</td>
+<td>yüzde elli (4)</td>
+<td>fifty percent (4)</td>
+</tr>
+<tr>
+<td><code>cm</code>, <code>3kg</code> (unit)</td>
+<td>santimetre (4) · üç kilogram (4)</td>
+<td>centimeters (4) · three kilograms (4)</td>
+</tr>
+<tr>
+<td><code>m/s</code>, <code>m2</code> (compound unit)</td>
+<td>metre bölü saniye (7) · metrekare (4)</td>
+<td>meters per second (5) · meters squared (3)</td>
+</tr>
+<tr>
+<td><code>10 m</code> (unit written apart after a number)</td>
+<td>on metre (3)</td>
+<td>ten meters (3)</td>
+</tr>
+<tr>
+<td><code>1/2</code> (fraction)</td>
+<td>bir bölü iki (5)</td>
+<td>one over two (4)</td>
+</tr>
+<tr>
+<td><code>4x4</code> (<code>x</code> between numbers)</td>
+<td>dört çarpı dört (4)</td>
+<td>four by four (3)</td>
+</tr>
+<tr>
+<td><code>4+4+4</code> (joined by a symbol)</td>
+<td>dört artı dört artı dört (7)</td>
+<td>four plus four plus four (5)</td>
+</tr>
+<tr>
+<td><code>ve/veya</code>, <code>and/or</code> (joined by a slash)</td>
+<td>ve veya (3)</td>
+<td>and or (2)</td>
+</tr>
+<tr>
+<td><code>2013/2014</code> (year range)</td>
+<td>iki bin on üç iki bin on dört (10)</td>
+<td>twenty thirteen twenty fourteen (8)</td>
+</tr>
+<tr>
+<td><code>12/05/2020</code> (date)</td>
+<td>on iki sıfır beş iki bin yirmi (11)</td>
+<td>twelve zero five twenty twenty (8)</td>
+</tr>
+<tr>
+<td><code>F1</code> (letter + number)</td>
+<td>fe bir (2)</td>
+<td>ef one (2)</td>
+</tr>
+<tr>
+<td><code>TBMM</code>, <code>NHS</code> (vowelless abbreviation, letter by letter)</td>
+<td>te-be-me-me (4)</td>
+<td>en-aitch-ess (3)</td>
+</tr>
+<tr>
+<td><code>tv</code> (vowelless lowercase abbreviation)</td>
+<td>te ve (2)</td>
+<td>tee vee (2)</td>
+</tr>
+<tr>
+<td><code>b</code> (letter on its own)</td>
+<td>be (1)</td>
+<td>bee (1)</td>
+</tr>
+</tbody>
+</table>
+<h4 id="specific-to-turkish">Specific to Turkish<a class="headerlink" href="#specific-to-turkish" title="Permanent link">&para;</a></h4>
+<p>A word's syllable count is its number of vowels (<code>kitap</code> → 2). A suffix after an apostrophe
+is counted too (<code>Ankara'da</code> → 4). Letter names are read in Turkish (<code>ğ</code> → yumuşak ge,
+<code>w</code> → dabılyu).</p>
+<p>A number followed by a dot is usually read as an ordinal. When a word or a comma follows the
+dot, the number is read as an ordinal (<code>3. kat</code> → üçüncü kat, <code>2. Dünya Savaşı</code> → ikinci).
+A number followed by a capitalized word is not read as an ordinal if it has four digits or
+comes after one of the words <code>yüzde</code>, <code>bin</code>, <code>milyon</code>, <code>milyar</code>, <code>sayısı</code>, <code>ortalaması</code>.
+<code>Yıl 1953. Bunun</code> is read bin dokuz yüz elli üç, and <code>yüzde 26. Genç</code> is read yüzde yirmi
+altı. <code>Sonuç 3.</code> at the end of a text is read üç.</p>
+<p>How a dot inside a number is read depends on the digits. With an hour of 0–24 before the dot
+and two digits of 00–59 after it, the number is read as a time (<code>8.15</code> → sekiz on beş,
+<code>12.30</code> → on iki otuz). Otherwise it is a decimal, read with "nokta" (<code>1.5</code> → bir nokta beş,
+<code>1.60</code>, <code>25.30</code> → yirmi beş nokta otuz). A single <code>0</code> is not taken as an hour (<code>0.25</code> →
+sıfır nokta yirmi beş; midnight is written <code>00.25</code>). Three digits after the dot make a
+thousands group (<code>2.850</code> → iki bin sekiz yüz elli). Decimals that look like times (<code>4.50</code>
+lira) are read as times and come out two syllables short.</p>
+<p>Other forms read only in Turkish are in the table below.</p>
 <table>
 <thead>
 <tr>
@@ -2529,44 +2690,19 @@ syllables short.</p>
 </thead>
 <tbody>
 <tr>
-<td><code>ve/veya</code>, <code>4+4+4</code> (joined by a symbol)</td>
-<td>ve veya · dört artı dört artı dört</td>
-<td style="text-align: right;">3 · 7</td>
-</tr>
-<tr>
-<td><code>1/2</code> (fraction)</td>
-<td>bir bölü iki</td>
-<td style="text-align: right;">5</td>
-</tr>
-<tr>
-<td><code>2013/2014</code> (year range)</td>
-<td>iki bin on üç iki bin on dört</td>
-<td style="text-align: right;">10</td>
-</tr>
-<tr>
-<td><code>m/s</code>, <code>m2</code> (compound unit)</td>
-<td>metre bölü saniye · metrekare</td>
-<td style="text-align: right;">7 · 4</td>
-</tr>
-<tr>
-<td><code>III’te</code>, <code>XVI.</code> (Roman numeral, Turkish; single <code>I</code>, <code>V</code>, <code>X</code> as letters)</td>
+<td><code>III’te</code>, <code>XVI.</code> (Roman numeral; single <code>I</code>, <code>V</code>, <code>X</code> as letters)</td>
 <td>üçte · on altıncı</td>
 <td style="text-align: right;">2 · 4</td>
 </tr>
 <tr>
-<td><code>12/05/2020</code>, <code>13.3.2008</code> (date)</td>
-<td>on iki sıfır beş iki bin yirmi · on üç üç iki bin sekiz</td>
-<td style="text-align: right;">11 · 8</td>
+<td><code>13.3.2008</code> (date with dots)</td>
+<td>on üç üç iki bin sekiz</td>
+<td style="text-align: right;">8</td>
 </tr>
 <tr>
-<td><code>4x4</code> (<code>x</code> between numbers)</td>
-<td>dört çarpı dört</td>
+<td><code>A2'den</code> (letter + number + suffix)</td>
+<td>a iki den</td>
 <td style="text-align: right;">4</td>
-</tr>
-<tr>
-<td><code>F1</code>, <code>A2'den</code> (letters + number)</td>
-<td>fe bir · a iki den</td>
-<td style="text-align: right;">2 · 4</td>
 </tr>
 <tr>
 <td><code>5N1K</code></td>
@@ -2578,35 +2714,54 @@ syllables short.</p>
 <td>dersim otuz sekiz</td>
 <td style="text-align: right;">6</td>
 </tr>
+</tbody>
+</table>
+<h4 id="specific-to-english">Specific to English<a class="headerlink" href="#specific-to-english" title="Permanent link">&para;</a></h4>
+<p>The syllables of English words are counted with the <code>textstat</code> library, from NLTK's cmudict
+pronouncing dictionary. Every spoken word has at least one syllable. So when <code>textstat</code>
+gives a word 0 (<code>shh</code>), the tool counts 1. A possessive <code>'s</code> is split off and only the word
+is counted (<code>Galileo's</code> → 4).</p>
+<p>A dot inside a number is always a decimal point in English (<code>8.15</code> → eight point one five,
+<code>2.850</code> → two point eight five zero). Roman numerals are not read as numbers, and dates with
+dots are left out.</p>
+<p>Other forms read only in English are in the table below.</p>
+<table>
+<thead>
 <tr>
-<td><code>tv</code> (vowelless abbreviation)</td>
-<td>te ve</td>
-<td style="text-align: right;">2</td>
+<th>Form</th>
+<th>Reading</th>
+<th style="text-align: right;">Syllables</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>80th</code>, <code>1990s</code> (ordinal, decade)</td>
+<td>eightieth · nineteen nineties</td>
+<td style="text-align: right;">3 · 4</td>
+</tr>
+<tr>
+<td><code>$5m</code> (amount)</td>
+<td>five million dollars</td>
+<td style="text-align: right;">5</td>
 </tr>
 </tbody>
 </table>
-<p>A letter on its own is read by its name (<code>b</code> → be; Turkish <code>ğ</code> → yumuşak ge, <code>w</code> → dabılyu); a lowercase unit written apart after a
-number is read (<code>10 m</code> → on metre, <code>2 s</code> → iki saniye). Forms whose reading cannot be told from
-the text are not guessed; they are <strong>left out</strong> of the syllable count, such as e-mail and web
-addresses. In the newspaper columns, about 0.01% of Turkish words and 0.03% of English words are left out
-this way.</p>
 <h3 id="phonological-measures-are-computed-from-letters">Phonological measures are computed from letters<a class="headerlink" href="#phonological-measures-are-computed-from-letters" title="Permanent link">&para;</a></h3>
 <p>The measures in the <code>phonological</code> group (vowel shares, vowel harmony) are computed from
 the letters of the written text, not from phonemes; classes such as front and back vowels
 are letter lists. They do not work with IPA transcription; that is left for later
 versions.</p>
-<h3 id="heaps-is-unreliable-on-short-texts">Heaps β is unreliable on short texts<a class="headerlink" href="#heaps-is-unreliable-on-short-texts" title="Permanent link">&para;</a></h3>
+<h3 id="heaps-is-affected-by-text-length">Heaps β is affected by text length<a class="headerlink" href="#heaps-is-affected-by-text-length" title="Permanent link">&para;</a></h3>
 <p><code>heaps_beta</code> is measured at 20 equally spaced points through the text (Tweedie &amp; Baayen
 1998, p.333), so every text is measured with the same number of points. The value is
-computed for every text of 20 words or more; a shorter text gives <code>nan</code>. The law fits large collections well and is not reliable
-on short texts (Manning et al. 2008, p.81).</p>
+computed for every text of 20 words or more; a shorter text gives <code>nan</code>. Its value is affected by text length.</p>
 <h3 id="the-brevity-slope-depends-on-text-length">The brevity slope depends on text length<a class="headerlink" href="#the-brevity-slope-depends-on-text-length" title="Permanent link">&para;</a></h3>
 <p><code>brevity_b</code> is smaller in longer texts. Do not compare texts of different length with
 <code>brevity_b</code>; use <code>brevity_b_window</code>, the mean over sliding windows of 500 words. Both give
 <code>nan</code> for texts shorter than 500 words. Its value depends on the window size, so compare only values
 computed with the same <code>brevity_window</code>.</p>
-<h3 id="measures-that-need-human-judgement-are-computed-approximately">Measures that need human judgement are computed approximately<a class="headerlink" href="#measures-that-need-human-judgement-are-computed-approximately" title="Permanent link">&para;</a></h3>
-<p>The sources of some measures did the counting by hand, with expert judgement: an expert
+<h3 id="measures-that-need-human-judgment-are-computed-approximately">Measures that need human judgment are computed approximately<a class="headerlink" href="#measures-that-need-human-judgment-are-computed-approximately" title="Permanent link">&para;</a></h3>
+<p>The sources of some measures did the counting by hand, with expert judgment: an expert
 decides whether a word counts as being in a list, or where a sentence ends in meaning. The
 tool makes these decisions with rules, so the result is close to the expert count but not
 the same. The features in this situation are Kalyoncu's (2025) formulas and their components

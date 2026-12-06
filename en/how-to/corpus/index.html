@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Türkçe metinden 229, İngilizce metinden 199 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 229 quantitative linguistic features from Turkish text and 199 from English text">
+        <meta name="description" content="Türkçe metinden 229, İngilizce metinden 200 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 229 quantitative linguistic features from Turkish text and 200 from English text">
       
       
       
@@ -1194,7 +1194,7 @@
   <span class="md-ellipsis">
     
   
-    Analyse a single text
+    Analyze a single text
   
 
     
@@ -2131,7 +2131,7 @@
 
 <h1 id="export-a-corpus-to-csv">Export a corpus to CSV<a class="headerlink" href="#export-a-corpus-to-csv" title="Permanent link">&para;</a></h1>
 <h2 id="directory-layout">Directory layout<a class="headerlink" href="#directory-layout" title="Permanent link">&para;</a></h2>
-<p><code>analyze_corpus</code> recognises three layouts on its own. Every row carries a
+<p><code>analyze_corpus</code> recognizes three layouts on its own. Every row carries a
 <code>label</code> and a <code>source</code>.</p>
 <p><strong>1. Subfolders — the folder name is the label:</strong></p>
 <div class="highlight"><pre><span></span><code>corpus/
@@ -2182,7 +2182,7 @@ header not counted (<code>corpus.csv</code> → <code>corpus-1</code>, <code>cor
 <p>The label does not have to be an author: period, genre, grade level, experimental arm,
 whatever you are measuring.</p>
 <p>Files must be <strong>UTF-8</strong>; if any is not, you get a list of all of them before the analysis
-starts. If an error occurs while a text is analysed, the run stops and the message says
+starts. If an error occurs while a text is analyzed, the run stops and the message says
 which file it stopped at.</p>
 <h2 id="two-calls">Two calls<a class="headerlink" href="#two-calls" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">turkish_linguistic_features</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">tlf</span>
@@ -2208,11 +2208,11 @@ label=author_b  source=text3     segment_id=0  ttr=1.0
 <tbody>
 <tr>
 <td><code>label</code></td>
-<td>Folder name</td>
+<td>Depending on the layout, the folder name, the part of the file name before the first underscore, or the CSV's <code>label</code> column</td>
 </tr>
 <tr>
 <td><code>source</code></td>
-<td>File name, without the extension</td>
+<td>The file name without the extension, or the CSV's <code>source</code> column</td>
 </tr>
 <tr>
 <td><code>segment_id</code></td>

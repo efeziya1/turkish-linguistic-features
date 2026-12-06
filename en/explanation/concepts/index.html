@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Türkçe metinden 229, İngilizce metinden 199 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 229 quantitative linguistic features from Turkish text and 199 from English text">
+        <meta name="description" content="Türkçe metinden 229, İngilizce metinden 200 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 229 quantitative linguistic features from Turkish text and 200 from English text">
       
       
       
@@ -1192,7 +1192,7 @@
   <span class="md-ellipsis">
     
   
-    Analyse a single text
+    Analyze a single text
   
 
     
@@ -2427,11 +2427,11 @@ from these measures and the tool's other features.</p>
 </tr>
 </tbody>
 </table>
-<p>The morphological features come from two analysers. Those from spaCy's Universal
+<p>The morphological features come from two analyzers. Those from spaCy's Universal
 Dependencies tags have no prefix (<code>case_loc_ratio</code>); those from Akana start with <code>akana_</code>
 (<code>akana_case_loc_ratio</code>). The two do not give the same number:
 <code>case_loc_ratio</code> is the locative's share among words that carry a case tag,
-<code>akana_case_loc_ratio</code> its share among all analysed words. Akana also draws distinctions
+<code>akana_case_loc_ratio</code> its share among all analyzed words. Akana also draws distinctions
 the universal tags do not: the -DI past and the -mIş past are separate
 (<code>akana_tense_past_def_ratio</code>, <code>akana_tense_past_nar_ratio</code>); in spaCy both are
 <code>tense_past_ratio</code>.</p>
@@ -2440,13 +2440,13 @@ mark type's share of all punctuation marks, so together they add up to 1. How ma
 punctuation marks a text has is <code>punct_count</code>; how much punctuation it has for its
 length is <code>punct_char_ratio</code> (punctuation marks / characters).</p>
 <h2 id="group">Group<a class="headerlink" href="#group" title="Permanent link">&para;</a></h2>
-<p>Features are organised into 12 groups (13 with the <code>ngram_*</code> keys created when
-you pass <code>custom_ngrams</code>). A group serves both to organise and to select: you can compute
+<p>Features are organized into 12 groups (13 with the <code>ngram_*</code> keys created when
+you pass <code>custom_ngrams</code>). A group serves both to organize and to select: you can compute
 only the groups you need.</p>
 <div class="highlight"><pre><span></span><code><span class="n">oz</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">analyze</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"en"</span><span class="p">,</span> <span class="n">groups</span><span class="o">=</span><span class="p">[</span><span class="s2">"readability"</span><span class="p">,</span> <span class="s2">"lexical"</span><span class="p">])</span>
 </code></pre></div>
 <p>The groups, their contents and their sizes are listed in
-<a href="../../how-to/single-text/">Analyse a single text</a>.</p>
+<a href="../../how-to/single-text/">Analyze a single text</a>.</p>
 <h2 id="dynamic-keys">Dynamic keys<a class="headerlink" href="#dynamic-keys" title="Permanent link">&para;</a></h2>
 <p>Some keys are not written out one by one; they are generated from a
 pattern:</p>
@@ -2555,7 +2555,7 @@ contains at least one letter or digit</strong>; otherwise it is not counted.</p>
 <p>When counting words, the tool removes punctuation by stripping the marks at the edges of the
 word, not by looking at tags. Most features count this word; the <code>syntactic</code> group counts spaCy's tokens, some readability
 formulas follow their source's rule (below), and the <code>morphological_akana</code> group counts the
-words Akana can analyse.</p>
+words Akana can analyze.</p>
 <h3 id="sentence">Sentence<a class="headerlink" href="#sentence" title="Permanent link">&para;</a></h3>
 <p>A sentence ends at:</p>
 <ul>
@@ -2623,8 +2623,8 @@ sentence too: <code>This is one. 1999! Done.</code> has 3 sentences. Every featu
 count sentences the same way.</p>
 <p>In Turkish, a dot after digits is the dot of an ordinal when a word follows it, and does not
 end a sentence (<code>3. kat</code>). A four-digit number (<code>Yıl 1999. Bitti.</code>) or a number after
-<code>yüzde</code>, <code>bin</code>, <code>milyon</code> or <code>milyar</code> (<code>yüzde 26. Genç</code>) ends the sentence before a
-capitalised word. Otherwise <code>Toplam 3. Sonra geldi.</code> is one sentence: in writing, <code>3. Sonra</code> and
+<code>yüzde</code>, <code>bin</code>, <code>milyon</code>, <code>milyar</code>, <code>sayısı</code> or <code>ortalaması</code> (<code>yüzde 26. Genç</code>) ends the sentence before a
+capitalized word. Otherwise <code>Toplam 3. Sonra geldi.</code> is one sentence: in writing, <code>3. Sonra</code> and
 <code>2. Dünya Savaşı</code> have the same form, and the rule cannot tell them apart.</p>
 <p>A list number after a sentence end or a <code>:</code> does not end a sentence: in English <code>Why? 2. So.</code>
 is two sentences (Turkish keeps <code>2.</code> as one unit anyway). Letters and Roman numerals are not
@@ -2670,6 +2670,12 @@ formula is computed the way its source computed it.</p>
 <td>Kincaid et al. (1975) p.33</td>
 </tr>
 <tr>
+<td>RIX</td>
+<td>Any piece bounded by white space is a word; a word is long with 7 or more characters once hyphens, punctuation and brackets are left out</td>
+<td>A colon and a semicolon also end a sentence; <code>"Where?" he asked.</code> is one sentence</td>
+<td>Anderson (1983) p.495</td>
+</tr>
+<tr>
 <td>Kalyoncu's four formulas and their components</td>
 <td>A number counts as the words of its reading: <code>1968</code>, "bin dokuz yüz altmış sekiz", is 5 words</td>
 <td>General rule</td>
@@ -2688,14 +2694,14 @@ speech, morphological tags and lemma come from the first token inside it that is
 punctuation. The Turkish lemma is the stem: Akana's dictionary entry plus derivational
 suffixes, with inflection dropped (<code>gazetecilerin</code> → <code>gazeteci</code>, <code>önemli</code> → <code>önemli</code>); verbs
 are written without -mak/-mek (<code>gel</code>). English lemmas are spaCy's.</p>
-<p>In Turkish, proper nouns are found by Akana's named entity recogniser. Every word the
-recogniser calls part of a person, place or organisation name counts as a proper noun
+<p>In Turkish, proper nouns are found by Akana's named entity recognizer. Every word the
+recognizer calls part of a person, place or organization name counts as a proper noun
 (<code>PROPN</code>), whatever tag spaCy gave it; so does every word of a multi-word name such as
 <code>Mustafa Kemal</code>. The
 <code>syntactic</code> group reads spaCy's tokens for the dependency parse and is not affected.</p>
 <h3 id="counting-unit-of-the-diversity-measures">Counting unit of the diversity measures<a class="headerlink" href="#counting-unit-of-the-diversity-measures" title="Permanent link">&para;</a></h3>
 <p>In the lexical diversity measures, a type is the word's lowercased surface form, so a word
-capitalised at the start of a sentence is not a separate type. Turkish is lowercased by the
+capitalized at the start of a sentence is not a separate type. Turkish is lowercased by the
 Turkish rule (I → ı, İ → i); software's default conversion turns <code>IŞIK</code> into <code>işik</code>, so
 this is handled separately.</p>
 <p>Because the type rests on the surface form, inflected forms are separate types: <code>book</code> and
@@ -2720,16 +2726,16 @@ morpheme analysis · Turkish lemmas · proper nouns
    ↓  3. the tool's own rules
 word and sentence boundaries; each word takes its tags from its own token
    ↓  4. feature calculators
-229 numbers (199 in English)
+229 numbers (200 in English)
 </code></pre></div>
-<p>Akana is a Turkish morphological analyser: a port of Zemberek's rules, written in Rust and
+<p>Akana is a Turkish morphological analyzer: a port of Zemberek's rules, written in Rust and
 called from Python. It needs no other environment such as Java. When a word has several
 analyses, Akana's disambiguator picks one: it ranks the analyses by their frequency in
 treebanks and corrects the ranking with a few rules that look at nearby words in the
 sentence.</p>
 <p><strong>The spaCy model and Akana are part of the result.</strong> If either changes, the features that
 depend on it change too. Of the 229 Turkish features, 105 depend on at least one of the two
-analysers; the other 124 are computed with the tool's own rules alone. To reproduce a
+analyzers; the other 124 are computed with the tool's own rules alone. To reproduce a
 result, report the versions of the spaCy model and Akana along with the tool's version.
 The tool works with Python 3.10 and later, spaCy 3.8 and later 3.x versions, and Akana
 0.12.0.</p>

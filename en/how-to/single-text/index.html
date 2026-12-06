@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Türkçe metinden 229, İngilizce metinden 199 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 229 quantitative linguistic features from Turkish text and 199 from English text">
+        <meta name="description" content="Türkçe metinden 229, İngilizce metinden 200 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 229 quantitative linguistic features from Turkish text and 200 from English text">
       
       
       
@@ -27,7 +27,7 @@
     
     
       
-        <title>Analyse a single text - turkish-linguistic-features</title>
+        <title>Analyze a single text - turkish-linguistic-features</title>
       
     
     
@@ -80,7 +80,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#analyse-a-single-text" class="md-skip">
+        <a href="#analyze-a-single-text" class="md-skip">
           Ana içeriğe geç
         </a>
       
@@ -114,7 +114,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Analyse a single text
+              Analyze a single text
             
           </span>
         </div>
@@ -1203,7 +1203,7 @@
   <span class="md-ellipsis">
     
   
-    Analyse a single text
+    Analyze a single text
   
 
     
@@ -1221,7 +1221,7 @@
   <span class="md-ellipsis">
     
   
-    Analyse a single text
+    Analyze a single text
   
 
     
@@ -2273,7 +2273,7 @@
   
 
 
-<h1 id="analyse-a-single-text">Analyse a single text<a class="headerlink" href="#analyse-a-single-text" title="Permanent link">&para;</a></h1>
+<h1 id="analyze-a-single-text">Analyze a single text<a class="headerlink" href="#analyze-a-single-text" title="Permanent link">&para;</a></h1>
 <h2 id="the-short-version">The short version<a class="headerlink" href="#the-short-version" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">turkish_linguistic_features</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">tlf</span>
 
@@ -2286,19 +2286,19 @@ values are numbers.</p>
 <span class="n">en</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">analyze</span><span class="p">(</span><span class="n">en_text</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"en"</span><span class="p">)</span>
 
 <span class="nb">len</span><span class="p">(</span><span class="n">tr</span><span class="p">)</span>   <span class="c1"># 229</span>
-<span class="nb">len</span><span class="p">(</span><span class="n">en</span><span class="p">)</span>   <span class="c1"># 199</span>
+<span class="nb">len</span><span class="p">(</span><span class="n">en</span><span class="p">)</span>   <span class="c1"># 200</span>
 </code></pre></div>
-<p>The 30 extra Turkish features come from:</p>
+<p>The 29 extra Turkish features come from:</p>
 <ul>
 <li><strong>+23</strong> Akana suffix analysis: the <code>morphological_akana</code> group (suffix
   chain, case markers, mood and tense; every key starts with <code>akana_</code>) —
   Turkish only.</li>
 <li><strong>+2</strong> vowel harmony (<code>harmony_fronting_ratio</code>, <code>harmony_rounding_ratio</code>) —
   a property of Turkish; not produced for English.</li>
-<li><strong>+5</strong> readability: 12 Turkish-only features (the Ateşman, Çetinkaya-Uzun and
+<li><strong>+4</strong> readability: 12 Turkish-only features (the Ateşman, Çetinkaya-Uzun and
   Bezirci-Yılmaz formulas; Kalyoncu's four formulas and five
-  components), 7 English-only features (the Flesch, Flesch-Kincaid,
-  SMOG, ARI, Coleman-Liau and LIX formulas and the polysyllabic word ratio); the
+  components), 8 English-only features (the Flesch, Flesch-Kincaid,
+  SMOG, ARI, Coleman-Liau, LIX and RIX formulas and the polysyllabic word ratio); the
   shared <code>long_word_ratio</code> exists in both.</li>
 </ul>
 <p>A readability formula is computed only in the language it was built for. A formula's
@@ -2451,7 +2451,7 @@ A phrase may also be a single item.</p>
 </tbody>
 </table>
 <p><strong>Written form.</strong> A lowercase item matches the written form: <code>old houses</code> does not
-match <code>old house</code>. It also catches capitalised spellings (<code>izmir</code> finds "Izmir" and
+match <code>old house</code>. It also catches capitalized spellings (<code>izmir</code> finds "Izmir" and
 "IZMIR"), but not inflected forms.</p>
 <p><strong>Lemma.</strong> To catch inflected forms too, write the item in all capitals; it then
 matches every word carrying that lemma:</p>
@@ -2639,7 +2639,7 @@ you get <code>ModelNotFoundError</code>; the message contains the install comman
 the name is not one of them.</p>
 <div class="admonition warning">
 <p class="admonition-title">Changing the model changes the numbers</p>
-<p>Tokenisation, part-of-speech tags, morphological tags and the
+<p>Tokenization, part-of-speech tags, morphological tags and the
 dependency parse all come from the model. Do not compare a table produced with one
 model against a table produced with another in the same study.</p>
 </div>

@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Türkçe metinden 229, İngilizce metinden 199 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 229 quantitative linguistic features from Turkish text and 199 from English text">
+        <meta name="description" content="Türkçe metinden 229, İngilizce metinden 200 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 229 quantitative linguistic features from Turkish text and 200 from English text">
       
       
       
@@ -1192,7 +1192,7 @@
   <span class="md-ellipsis">
     
   
-    Analyse a single text
+    Analyze a single text
   
 
     
@@ -2341,7 +2341,7 @@ down.</p>
 <h2 id="two-kinds-of-evidence">Two kinds of evidence<a class="headerlink" href="#two-kinds-of-evidence" title="Permanent link">&para;</a></h2>
 <p>This distinction matters and has its own column in the report.</p>
 <p><strong>End-to-end</strong> pushes the source's <strong>own text</strong> through the pipeline, so
-tokenisation, syllabification and sentence splitting are tested too. It is
+tokenization, syllabification and sentence splitting are tested too. It is
 the strongest evidence: if a number matches, not just the formula but every
 step leading to it is correct.</p>
 <p><strong>Formula</strong> feeds the inputs to the function directly — for example
@@ -2394,6 +2394,36 @@ comparison <em>against the source's number</em>.</p>
 <td><code>morphological</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td><code>chars</code></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">32</td>
+</tr>
+<tr>
+<td><code>punctuation</code></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr>
+<td><code>phonological</code></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">11</td>
+</tr>
+<tr>
+<td><code>sentence</code></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td><code>paragraph</code></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td><code>morphological_akana</code></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
 </tr>
 </tbody>
 </table>
@@ -2449,7 +2479,7 @@ not apply it to a text and publish the result.</p>
 published for the TOMA program (Kalyoncu et al. 2026). On this dataset the tool's word and
 syllable counts agree with the expert values almost completely, and its sentence counts and
 Turkish readability formulas agree on most texts. For variables that rest on human
-judgement (Kalyoncu's KL and KCO) the tool does not reproduce the expert values.</p>
+judgment (Kalyoncu's KL and KCO) the tool does not reproduce the expert values.</p>
 <h2 id="for-and-the-tool-gives-the-definition">For ⚪, 🔧 and 📐 the tool gives the definition<a class="headerlink" href="#for-and-the-tool-gives-the-definition" title="Permanent link">&para;</a></h2>
 <p>These features have no source in the literature, so if you use them in a study you have to
 define them yourself. The tool gives a ready-made definition for every feature, which you

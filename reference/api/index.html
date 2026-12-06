@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Türkçe metinden 229, İngilizce metinden 199 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 229 quantitative linguistic features from Turkish text and 199 from English text">
+        <meta name="description" content="Türkçe metinden 229, İngilizce metinden 200 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 229 quantitative linguistic features from Turkish text and 200 from English text">
       
       
       
@@ -1184,7 +1184,7 @@
   <span class="md-ellipsis">
     
   
-    Analyse a single text
+    Analyze a single text
   
 
     
@@ -2190,8 +2190,9 @@
 <h1 id="public-api">Public API<a class="headerlink" href="#public-api" title="Permanent link">&para;</a></h1>
 <p>Twelve names. Everything else in the package is private and may change
 without notice.</p>
-<p>Every function that takes <code>lang</code> defaults to <code>"tr"</code>. For English text,
-pass <code>lang="en"</code> explicitly.</p>
+<p>Every function that takes <code>lang</code> defaults to <code>"tr"</code>, except <code>describe_feature</code>, whose
+<code>lang</code> defaults to <code>None</code> (both languages' definitions). For English text, pass
+<code>lang="en"</code> explicitly.</p>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">turkish_linguistic_features</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">tlf</span>
 
 <span class="n">tlf</span><span class="o">.</span><span class="n">__all__</span>
@@ -2225,11 +2226,11 @@ pass <code>lang="en"</code> explicitly.</p>
 <tbody>
 <tr>
 <td><code>text</code></td>
-<td>The text to analyse</td>
+<td>The text to analyze</td>
 </tr>
 <tr>
 <td><code>lang</code></td>
-<td><code>"tr"</code> (default) or <code>"en"</code>. Anything else raises <code>ValueError</code>. Changes the feature set (229 vs 199)</td>
+<td><code>"tr"</code> (default) or <code>"en"</code>. Anything else raises <code>ValueError</code>. Changes the feature set (229 vs 200)</td>
 </tr>
 <tr>
 <td><code>model</code></td>
@@ -2245,7 +2246,7 @@ pass <code>lang="en"</code> explicitly.</p>
 </tr>
 <tr>
 <td><code>custom_ngrams</code></td>
-<td>Word sequences to count, one key <code>ngram_{...}_count</code> each. In a phrase, a UD tag (<code>NOUN</code>, <code>VERB</code> …) matches any word with that tag; any other all-uppercase item of 2+ letters (<code>EV</code>, <code>GO</code>) matches any word with that lemma; anything else matches the lowercased written form. Matches stay inside a sentence. Two different phrases that make the same key (<code>["a", "b"]</code>, <code>["a_b"]</code>) raise <code>ValueError</code>. See <code>ngram_matches</code> for what matched</td>
+<td>Word sequences to count, one key <code>ngram_{...}_count</code> each. In a phrase, a UD tag (<code>NOUN</code>, <code>VERB</code> …) matches any word with that tag; any other all-uppercase item of 2+ letters (<code>EV</code>, <code>GO</code>) matches any word with that lemma, and with a <code>+</code> at the end (<code>GAZETE+</code>) also, in Turkish, any word derived from it; anything else matches the lowercased written form. Matches stay inside a sentence. Two different phrases that make the same key (<code>["a", "b"]</code>, <code>["a_b"]</code>) raise <code>ValueError</code>. See <code>ngram_matches</code> for what matched</td>
 </tr>
 <tr>
 <td><code>show_progress</code></td>
@@ -2338,18 +2339,18 @@ address) has <code>nan</code> syllables. English syllables need the CMU dictiona
     <span class="n">warn</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">]]</span>
 </code></pre></div>
-<p>Runs <code>analyze</code> over every text in a corpus. Three layouts are recognised:
+<p>Runs <code>analyze</code> over every text in a corpus. Three layouts are recognized:
 subfolders (<code>corpus/label/file.txt</code>), <code>Label_Title.txt</code> files at the root
 (the part before the first underscore is the label), or a single CSV/TSV
 file with a text column. Each row carries <code>label</code>, <code>source</code> and
 <code>segment_id</code> alongside the features. Details and accepted CSV headers:
 <a href="../../tr/nasil/korpus/">TR</a> · <a href="../../en/how-to/corpus/">EN</a>.</p>
 <p><code>segment_size</code> applies <strong>per file</strong>, not across the corpus. Leave it
-<code>None</code> to analyse each file whole.</p>
+<code>None</code> to analyze each file whole.</p>
 <p>Files must be UTF-8 (a leading BOM is ignored). Otherwise
 <code>LinguisticFeaturesError</code> is raised before any analysis, naming every file
 that could not be decoded.</p>
-<p>If analysing a segment raises <code>ValueError</code>, the run stops at that segment. The
+<p>If analyzing a segment raises <code>ValueError</code>, the run stops at that segment. The
 message names its <code>label</code>, <code>source</code> and <code>segment_id</code>; the original error is
 its <code>__cause__</code>.</p>
 <p>See: <a href="../../tr/nasil/korpus/">TR</a> · <a href="../../en/how-to/corpus/">EN</a></p>
@@ -2444,7 +2445,8 @@ whole number) raises <code>TypeError</code>, a value out of range (<code>mattr_w
 </tr>
 </tbody>
 </table>
-<p>Catching <code>LinguisticFeaturesError</code> catches the two errors. An invalid argument raises
+<p>Catching <code>LinguisticFeaturesError</code> also catches <code>ModelNotFoundError</code>, which is a subclass of
+it. An invalid argument raises
 Python's own error instead: <code>ValueError</code> for an unsupported <code>lang</code> or a
 non-positive <code>segment_size</code>, <code>KeyError</code> from <code>describe_feature</code> for an unknown
 key. Errors raised inside spaCy or Akana are not caught either.</p>

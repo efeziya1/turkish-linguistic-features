@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Türkçe metinden 229, İngilizce metinden 199 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 229 quantitative linguistic features from Turkish text and 199 from English text">
+        <meta name="description" content="Türkçe metinden 229, İngilizce metinden 200 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 229 quantitative linguistic features from Turkish text and 200 from English text">
       
       
       
@@ -1327,7 +1327,7 @@
   <span class="md-ellipsis">
     
   
-    Analyse a single text
+    Analyze a single text
   
 
     
@@ -2179,6 +2179,7 @@ readable table of numbers. No branching; the options live in
 <h2 id="1-install-the-library">1. Install the library<a class="headerlink" href="#1-install-the-library" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>turkish-linguistic-features
 </code></pre></div>
+<p>Requires Python 3.10 or later.</p>
 <h2 id="2-install-the-language-data">2. Install the language data<a class="headerlink" href="#2-install-the-language-data" title="Permanent link">&para;</a></h2>
 <p><code>pip install</code> sets up the Python dependencies but not the language data.
 Install the data for each language you use, once:</p>
@@ -2193,7 +2194,7 @@ python<span class="w"> </span>-m<span class="w"> </span>nltk.downloader<span cla
 <span class="c1"># Optional — for the two wordfreq_* features</span>
 pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"wordfreq&gt;=3.0"</span>
 </code></pre></div>
-<p>Akana (the Turkish morphological analyser) is installed automatically with the tool.</p>
+<p>Akana (the Turkish morphological analyzer) is installed automatically with the tool.</p>
 <div class="admonition note">
 <p class="admonition-title">The Turkish model</p>
 <p>Loading the model shows a <code>W094</code> warning; it is harmless. The version in the package file's
@@ -2214,10 +2215,10 @@ name (<code>1.0</code>) differs from the one inside it (<code>3.4.2</code>); <co
 <span class="n">oz</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">analyze</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"en"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">oz</span><span class="p">))</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code>199
+<div class="highlight"><pre><span></span><code>200
 </code></pre></div>
 <p>The first sentence is from Chomsky's <em>Syntactic Structures</em> (1957).</p>
-<p><code>lang</code> defaults to <code>"tr"</code>. Leave it out and English text is analysed with the
+<p><code>lang</code> defaults to <code>"tr"</code>. Leave it out and English text is analyzed with the
 Turkish model and the Turkish feature set, so always pass <code>lang="en"</code>.</p>
 <p><code>analyze</code> returns a <strong>flat dictionary</strong>: keys are feature names, values are
 numbers. No nesting, no classes, no <code>pandas</code> requirement.</p>
@@ -2286,7 +2287,7 @@ you used, and do not average them.</p>
 <p>The text has 26 words; <code>mattr</code> requires at least 100. The library does not
 invent a number from insufficient data — it returns <code>nan</code>.</p>
 <p>The shorter the text, the more <code>nan</code>: in a three-word text (<code>A short sentence.</code>) <strong>41 of
-199</strong> features return <code>nan</code>. That is not an error. See <strong><a href="../explanation/nan/">What NaN means</a></strong>.</p>
+200</strong> features return <code>nan</code>. That is not an error. See <strong><a href="../explanation/nan/">What NaN means</a></strong>.</p>
 <h2 id="6-see-where-a-feature-comes-from">6. See where a feature comes from<a class="headerlink" href="#6-see-where-a-feature-comes-from" title="Permanent link">&para;</a></h2>
 <p>If you use a number in your own work, you need to know where it comes from:</p>
 <div class="highlight"><pre><span></span><code><span class="n">d</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">describe_feature</span><span class="p">(</span><span class="s2">"mattr"</span><span class="p">)</span>
@@ -2318,7 +2319,7 @@ the folder you run Python from: the folder where you typed <code>python script.p
 or the notebook's folder in Jupyter. To save it elsewhere, give the full path:
 <code>"C:/Users/yourname/Desktop/features.csv"</code>. A file with the same name is overwritten.
 <code>"corpus/"</code> is looked up by the same rule.</p>
-<p>Each file becomes one row: 3 rows, 202 columns, that is 199 features plus three identity
+<p>Each file becomes one row: 3 rows, 203 columns, that is 200 features plus three identity
 columns:</p>
 <div class="highlight"><pre><span></span><code>label=author_a  source=text1     segment_id=0
 label=author_a  source=text2     segment_id=0
