@@ -79,14 +79,14 @@ def is_evaluated(w: WordExample) -> bool:
     return len(w.cands) >= 2
 
 
-def build_examples(bank: str, path: Path) -> Iterator[SentenceExample]:
+def build_examples(bank: str, path: Path, rules_path: Path | None = None) -> Iterator[SentenceExample]:
     # Imported here: the scripts live under plan/data, which is not part of the package.
     scripts = str(REPO_ROOT / "plan/data/scripts")
     if scripts not in sys.path:
         sys.path.insert(0, scripts)
     from akana_parser import AkanaParser, parse_analysis
-    from conllu import read_conllu
     from donusturucu import AKANA_OUT, read_model
+    from gold_rules import RULES_PATH, read_gold
     from secici_olc import candidates, converter_key, correct_set, gold_key, readings
 
     parse, model = AkanaParser(), read_model(converter_key(bank), out=AKANA_OUT)
@@ -102,7 +102,7 @@ def build_examples(bank: str, path: Path) -> Iterator[SentenceExample]:
                           tuple(ud_tags(c.ud[0]) for c in cs))
         return memo[form]
 
-    for sent in read_conllu(path):
+    for sent in read_gold(path, bank, parse, rules_path or RULES_PATH):
         words = []
         for tok in sent.tokens:
             cs, tags, lemmas, uds = analyses(tok.form)
