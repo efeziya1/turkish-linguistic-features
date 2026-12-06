@@ -1,4 +1,4 @@
-# Analyse a single text
+# Analyze a single text
 
 ## The short version
 
@@ -17,21 +17,21 @@ values are numbers.
 tr = tlf.analyze(tr_text, lang="tr")
 en = tlf.analyze(en_text, lang="en")
 
-len(tr)   # 223
-len(en)   # 193
+len(tr)   # 229
+len(en)   # 200
 ```
 
-The 30 extra Turkish features come from:
+The 29 extra Turkish features come from:
 
 - **+23** Akana suffix analysis: the `morphological_akana` group (suffix
   chain, case markers, mood and tense; every key starts with `akana_`) —
   Turkish only.
 - **+2** vowel harmony (`harmony_fronting_ratio`, `harmony_rounding_ratio`) —
   a property of Turkish; not produced for English.
-- **+5** readability: 12 Turkish-only features (the Ateşman, Çetinkaya-Uzun and
+- **+4** readability: 12 Turkish-only features (the Ateşman, Çetinkaya-Uzun and
   Bezirci-Yılmaz formulas; Kalyoncu's four formulas and five
-  components), 7 English-only features (the Flesch, Flesch-Kincaid,
-  SMOG, ARI, Coleman-Liau and LIX formulas and the polysyllabic word ratio); the
+  components), 8 English-only features (the Flesch, Flesch-Kincaid,
+  SMOG, ARI, Coleman-Liau, LIX and RIX formulas and the polysyllabic word ratio); the
   shared `long_word_ratio` exists in both.
 
 A readability formula is computed only in the language it was built for. A formula's
@@ -39,18 +39,18 @@ coefficients are set from texts in its own language; Ateşman (1997) likewise re
 the coefficients of the Flesch formula from Turkish texts when applying it to Turkish. So
 Flesch is not given for Turkish text, nor Ateşman for English text.
 
-The `phonological` group has 14 features in Turkish and 12 in English.
+The `phonological` group has 17 features in Turkish and 15 in English.
 
 `lang` accepts only `"tr"` and `"en"`. Anything else raises `ValueError`.
 
 ## Ask for specific groups
 
-If you do not need all 223 features, pick groups; the output then carries
+If you do not need all 229 features, pick groups; the output then carries
 only those groups' keys:
 
 ```python
 oz = tlf.analyze(text, lang="tr", groups=["readability", "lexical"])
-len(oz)     # 48
+len(oz)     # 50
 ```
 
 Picking groups hardly changes the speed: most of the time goes to the spaCy and Akana
@@ -65,12 +65,12 @@ The groups, with their Turkish feature counts:
 | `lexical` | Lexical richness & frequency | lexical diversity, word frequency and lexical density | 37 |
 | `chars` | Character frequencies | the share of each letter | 32 |
 | `morphological_akana` | Morphological features (Akana) | ratios from morpheme analysis | 23 |
-| `punctuation` | Punctuation & orthography | punctuation, capitals, digits | 20 |
+| `punctuation` | Punctuation & orthography | punctuation, capitals, digits, emoji | 23 |
 | `morphological` | Morphological features (spaCy) | case, tense, person, aspect, voice | 19 |
 | `frequency_structure` | Frequency structure | frequency-structure measures based on the h-point, Zipf's law and the law of abbreviation | 19 |
 | `pos` | Parts of speech | part-of-speech shares and variation | 17 |
 | `syntactic` | Syntactic features | dependency distance, hierarchical distance, part of speech of the sentence-final word | 16 |
-| `phonological` | Phonological features | vowel distribution, vowel harmony, syllable count | 14 |
+| `phonological` | Phonological features | vowel and consonant distribution, vowel harmony, syllable count | 17 |
 | `readability` | Readability | readability formulas and their components | 13 |
 | `sentence` | Sentence features | sentence count, length and question share | 10 |
 | `paragraph` | Paragraph structure | paragraph count and length | 3 |
@@ -109,7 +109,7 @@ Each item in a phrase is read in this order:
 | Anything else (`house`, `izmir`, `I`) | The lowercased written form | lowercase (`house`) |
 
 **Written form.** A lowercase item matches the written form: `old houses` does not
-match `old house`. It also catches capitalised spellings (`izmir` finds "Izmir" and
+match `old house`. It also catches capitalized spellings (`izmir` finds "Izmir" and
 "IZMIR"), but not inflected forms.
 
 **Lemma.** To catch inflected forms too, write the item in all capitals; it then
@@ -139,8 +139,6 @@ Details:
   tag, not the English lemma *part*. To search for such a word, use its lowercase written form
   (`part`).
 - A match never crosses a sentence boundary: `down. A` is not adjacent.
-
-Other notes:
 - The value is a plain count. To compare texts of different lengths, divide by
   `word_count` (`oz["ngram_ADJ_NOUN_count"] / oz["word_count"]`) or bring the texts to the
   same size first (`segment_size`).
@@ -158,6 +156,26 @@ tlf.ngram_matches(text, ["ADJ", "NOUN"], lang="en")
 The most frequent match comes first, and the counts add up to
 `ngram_ADJ_NOUN_count`. Sentence and position are not returned. Working example:
 [`examples/10_kelime_oruntuleri.py`](https://github.com/efeziya1/turkish-linguistic-features/blob/main/examples/10_kelime_oruntuleri.py).
+
+### Most frequent word sequences
+
+Given a number instead of a phrase, `ngram_matches` lists every word sequence of that length
+in the text with its count: `2` gives all two-word sequences, `1` every word form. `top` keeps
+only the N most frequent:
+
+```python
+text = "He went home. She went home. They went out."
+tlf.ngram_matches(text, 2, lang="en", top=2)
+# {'went home': 2, 'he went': 1}
+```
+
+- The counting follows the same rules as phrase search: words are lowercased, punctuation is
+  not counted, a sequence never crosses a sentence boundary, and overlapping sequences all
+  count.
+- Words are counted by written form: `house` and `houses` are separate rows.
+- Equal counts keep the order of first occurrence; at the `top` cut-off the one that occurs
+  first is kept.
+- `top` also works with a phrase: `tlf.ngram_matches(text, ["ADJ", "NOUN"], top=5)`.
 
 ### Part-of-speech tags
 
@@ -244,11 +262,12 @@ oz = tlf.analyze(text, lang="en", model="en_core_web_trf")
 ```
 
 The defaults are `tr_core_news_md` and `en_core_web_sm`. If the model is not installed,
-you get `ModelNotFoundError`; the message contains the install command.
+you get `ModelNotFoundError`; the message contains the install command, or the known models if
+the name is not one of them.
 
 !!! warning "Changing the model changes the numbers"
 
-    Tokenisation, part-of-speech tags, morphological tags and the
+    Tokenization, part-of-speech tags, morphological tags and the
     dependency parse all come from the model. Do not compare a table produced with one
     model against a table produced with another in the same study.
 

@@ -29,10 +29,10 @@ __all__ = ["TERMS", "TERM_VALUES", "LANGUAGE_NAMES", "PER_LANGUAGE", "ONLY_LANGU
            "GROUP_SENTENCE", "FEATURE_SENTENCE", "GROUP_WORD", "FEATURE_WORD"]
 
 TERM_VALUES: dict[str, frozenset[str]] = {
-    "sentence": frozenset({"default", "kincaid", "cetinkaya", "spacy_parser"}),
+    "sentence": frozenset({"default", "kincaid", "cetinkaya", "anderson", "spacy_parser"}),
     "word": frozenset({
         "space_unit", "space_unit_with_symbols", "pos_token", "akana_analysed_word",
-        "space_unit_numbers_read",
+        "space_unit_numbers_read", "white_space_piece",
     }),
     "type": frozenset({"lowercase_surface", "spacy_lemma", "akana_lemma"}),
     "syllable": frozenset({"vowel_count", "textstat_cmudict"}),
@@ -41,8 +41,9 @@ TERM_VALUES: dict[str, frozenset[str]] = {
                          "akana_surface_letter"}),
     "character": frozenset({
         "token_string_length", "non_space_character", "raw_character", "sentence_text_character",
+        "non_punctuation_character",
     }),
-    "long_word": frozenset({"7_plus_letters"}),
+    "long_word": frozenset({"7_plus_letters", "7_plus_characters"}),
     "paragraph": frozenset({"blank_line"}),
     "mark": frozenset({"ten_mark_types"}),
     "noun": frozenset({"noun_propn"}),
@@ -75,7 +76,7 @@ _KALYONCU = ("kalyoncu_kl", "kalyoncu_ttr", "kalyoncu_kco", "kalyoncu_yco", "kal
 ONLY_LANGUAGE: dict[str, str] = {
     **dict.fromkeys(("atesman", "bezirci_yilmaz", "cetinkaya_uzun") + _KALYONCU, "tr"),
     **dict.fromkeys(("flesch_reading_ease", "flesch_kincaid_grade", "smog",
-                     "polysyllabic_word_ratio", "ari", "coleman_liau", "lix"), "en"),
+                     "polysyllabic_word_ratio", "ari", "coleman_liau", "lix", "rix"), "en"),
 }
 SENTENCE_DEFINITIONS = TERM_VALUES["sentence"]
 WORD_DEFINITIONS = TERM_VALUES["word"]
@@ -142,7 +143,7 @@ FEATURE_SENTENCE: dict[str, str | None] = {
     "sent_syllable_mean": "default",
     "atesman": "default", "bezirci_yilmaz": "default", "cetinkaya_uzun": "cetinkaya",
     "flesch_reading_ease": "kincaid", "flesch_kincaid_grade": "kincaid", "smog": "default",
-    "ari": "default", "coleman_liau": "default", "lix": "default",
+    "ari": "default", "coleman_liau": "default", "lix": "default", "rix": "anderson",
     **dict.fromkeys(("kalyoncu_kco", "kalyoncu_yco", "kalyoncu_ocu", "kalyoncu_k1", "kalyoncu_k2",
                      "kalyoncu_k3", "kalyoncu_k4"), "default"),
 }
@@ -164,7 +165,7 @@ FEATURE_WORD: dict[str, str | None] = {
     "sent_len_char_mean": None,
     "sent_count": None,
     **_hepsi("space_unit", ("para_len_mean", "harmony_fronting_ratio", "harmony_rounding_ratio",
-                            "uppercase_ratio", "all_caps_word_ratio")),
+                            "uppercase_ratio", "all_caps_word_ratio", "emoji_ratio")),
     **_hepsi("space_unit", _SYLLABLE_PHONETIC + _PUNC),
     **_hepsi("space_unit_with_symbols", ("cetinkaya_uzun", "flesch_reading_ease",
                                          "flesch_kincaid_grade", "ari")),
@@ -172,6 +173,7 @@ FEATURE_WORD: dict[str, str | None] = {
     "question_sent_ratio": None,
     # Kalyoncu (2025) s.xiii: rakam okunuşunun sözcükleriyle sayılır (2026-10-27, Efe).
     **_hepsi("space_unit_numbers_read", _KALYONCU),
+    "rix": "white_space_piece",
 }
 
 # ── öteki terimler: (grup tablosu, öznitelik tablosu) ─────────────────
@@ -194,7 +196,8 @@ TERMS: dict[str, tuple[dict[str, str | None], dict[str, str | None]]] = {
     "polysyllable": ({}, _hepsi("3_plus_syllables", ("smog", "polysyllabic_word_ratio"))),
     "letter": (
         {"chars": "shared_letter"},
-        {**_hepsi("latin_letter", ("vowel_ratio", "front_vowel_ratio", "back_vowel_ratio")),
+        {**_hepsi("latin_letter", ("vowel_ratio", "front_vowel_ratio", "back_vowel_ratio",
+                                   "vowel_count", "consonant_count", "consonant_ratio")),
          **_hepsi("unicode_letter", ("coleman_liau", "lix", "long_word_ratio", "uppercase_ratio",
                                      "all_caps_word_ratio")),
          "akana_suffix_char_length_ratio": "akana_surface_letter"},
@@ -205,8 +208,10 @@ TERMS: dict[str, tuple[dict[str, str | None], dict[str, str | None]]] = {
         **_hepsi("raw_character", ("char_count", "digit_ratio", "punct_char_ratio",
                                      "whitespace_ratio")),
         "sent_len_char_mean": "sentence_text_character",
+        "rix": "non_punctuation_character",
     }),
-    "long_word": ({}, _hepsi("7_plus_letters", ("lix", "long_word_ratio"))),
+    "long_word": ({}, {**_hepsi("7_plus_letters", ("lix", "long_word_ratio")),
+                       "rix": "7_plus_characters"}),
     "paragraph": ({}, _hepsi("blank_line", ("para_count", "para_len_mean",
                                              "sents_per_para_mean"))),
     "mark": ({}, _hepsi("ten_mark_types", _PUNC + ("punct_count", "punct_char_ratio",

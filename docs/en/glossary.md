@@ -39,7 +39,7 @@ documentation.
 | **tagger** | etiketleyici | The component that gives words their part-of-speech tags (spaCy) |
 | **tokenizer** | türceleyici | The component that splits text into tokens |
 | **disambiguation** | belirsizlik giderme | Choosing, from several analyses of a word, the one that fits the sentence; Akana's disambiguator in this tool |
-| **named entity recognizer** | ad tanıyıcı | The component that finds person, place and organisation names in a text; Akana's in this tool |
+| **named entity recognizer** | ad tanıyıcı | The component that finds person, place and organization names in a text; Akana's in this tool |
 | **sentence boundary** | tümce sınırı | Where a sentence ends; found with the tool's own rule |
 | **content word** | içeriksel sözcük | A noun, proper noun, verb, adjective or adverb |
 | **phoneme** | sesbirim | A sound unit that distinguishes meaning; the tool works with letters, not phonemes |
@@ -52,7 +52,7 @@ documentation.
 |---|---|---|
 | **word** | sözcük | A whitespace-separated piece with edge punctuation stripped, containing a letter or digit; the word the tool counts |
 | **sentence** | tümce | A unit ending in `. ? ! …`; `:` only when a new sentence follows |
-| **corpus** | derlem | Texts analysed together |
+| **corpus** | derlem | Texts analyzed together |
 | **measure** | ölçü | A calculation proposed in the literature (MTLD, the Ateşman formula) |
 | **lexical diversity** | sözcüksel çeşitlilik | How many different words a text uses (TTR, MATTR, MTLD) |
 | **lexical richness** | sözcüksel zenginlik | The breadth of the vocabulary; covers the diversity and frequency measures |
@@ -82,7 +82,7 @@ documentation.
 | **literature measure** | alanyazın ölçüsü | A measure with a name in the literature; it has a citation |
 | **tag ratio** | etiket oranı | The share of one category of an external tag scheme |
 | **plain definition** | yalın tanım | A definition without a source |
-| **tool-specific** | araca özgü | Formula from a source; what it is applied to, from this tool |
+| **tool-specific** | araca özgü | Formula or concept from a source; the measure and what it is applied to, from this tool |
 | **calibrated** | kalibre edilmiş | Threshold from this tool's own corpus measurement |
 | **primary source** | birincil kaynak | The publication that proposed the measure |
 | **secondary source** | ikincil kaynak | A source that reports the measure from another publication |

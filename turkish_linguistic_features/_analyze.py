@@ -8,10 +8,20 @@ kullanıcıların çoğu yalnız bunu çağırır.
 from __future__ import annotations
 
 import warnings
+from numbers import Integral
 from typing import TYPE_CHECKING, Any
 
+from ._checks import (
+    _as_phrase,
+    _as_phrases,
+    _check_groups,
+    _check_params,
+    _check_positive_int,
+    _check_text,
+    _is_list_like,
+)
 from ._warnings import MissingDependencyWarning, ParagraphStructureWarning
-from .alphabet import _ALFABE
+from .alphabet import _dil_denetle
 from .features.extractor import (
     _extract_features,
     _gruplari_denetle,
@@ -58,18 +68,19 @@ def _get_preprocessor(lang: str, model: str | None) -> Preprocessor:
 _HECE_GRUPLARI = frozenset({"phonological", "readability"})
 
 
-def _girdileri_denetle(lang: str, groups: list[str] | None) -> None:
+def _girdileri_denetle(lang: str, groups: list[str] | None) -> list[str] | None:
     """Dil, grup adları ve İngilizce hece verisi; model yüklenmeden, metin ya da korpus
     okunmadan denetlenir (2026-11-29, Efe).
 
     Desteklenmeyen dil ya da bilinmeyen grup ``ValueError``; İngilizce hece verisi eksikse
     ``ModelNotFoundError``. Türkçe hece sayımı dış veri kullanmaz.
     """
-    if lang not in _ALFABE:
-        raise ValueError(f"Unsupported language: {lang!r}. Expected one of: {sorted(_ALFABE)}")
+    _dil_denetle(lang)
+    groups = _check_groups(groups)
     _gruplari_denetle(groups)
     if lang == "en" and (groups is None or _HECE_GRUPLARI & set(groups)):
         _cmudict_denetle()
+    return groups
 
 
 def analyze(text: str, lang: str = "tr", model: str | None = None,
@@ -112,7 +123,7 @@ def analyze(text: str, lang: str = "tr", model: str | None = None,
     Returns
     -------
     dict[str, float]
-        Öznitelik anahtarı → değer. Taban şema Türkçede 223, İngilizcede 193
+        Öznitelik anahtarı → değer. Taban şema Türkçede 229, İngilizcede 199
         anahtar; ``custom_ngrams`` verilirse üstüne sütun eklenir.
 
     Raises
@@ -130,22 +141,32 @@ def analyze(text: str, lang: str = "tr", model: str | None = None,
     >>> feats["sent_len_mean"]
     3.0
     """
-    _girdileri_denetle(lang, groups)
+    _check_text(text)
+    groups = _girdileri_denetle(lang, groups)
+    _check_params(params)
     if custom_ngrams is not None:
-        _obekleri_denetle(custom_ngrams)
+        custom_ngrams = _as_phrases(custom_ngrams)
+        _obekleri_denetle(custom_ngrams, lang)
 
     islenmis = _get_preprocessor(lang, model).process(text, show_progress=show_progress)
     with warnings.catch_warnings():
         if not warn:
             warnings.simplefilter("ignore", MissingDependencyWarning)
             warnings.simplefilter("ignore", ParagraphStructureWarning)
-        return _extract_features(**islenmis.to_dict(), groups=groups, params=params,
-                                 custom_ngrams=custom_ngrams)
+        sonuc = _extract_features(**islenmis.to_dict(), groups=groups, params=params,
+                                  custom_ngrams=custom_ngrams)
+    # NumPy numbers in FeatureParams made some values np.float64 (2026-12-03, Efe).
+    return {k: float(v) for k, v in sonuc.items()}
 
 
-def ngram_matches(text: str, phrase: list[str], lang: str = "tr",
-                  model: str | None = None) -> dict[str, int]:
+def ngram_matches(text: str, phrase: list[str] | int, lang: str = "tr",
+                  model: str | None = None, top: int | None = None) -> dict[str, int]:
     """Bir ``custom_ngrams`` öbeğinin metinde neyle eşleştiği, sıklıklarıyla.
+
+    When ``phrase`` is a whole number ``n`` instead of a list, every run of ``n`` words in
+    the text is listed with its frequency (``2``: all two-word sequences), counted the same
+    way. ``top`` keeps only the ``top`` most frequent entries; ties at the cut-off keep the
+    order of first occurrence.
 
     Eşleştirme ``analyze(..., custom_ngrams=[phrase])`` ile aynıdır: sözcükler küçük harfe
     indirilir, BÜYÜK harfle yazılmış bir UD etiketi (``NOUN``, ``VERB`` …) o etiketi taşıyan
@@ -163,9 +184,10 @@ def ngram_matches(text: str, phrase: list[str], lang: str = "tr",
     Raises
     ------
     ValueError
-        Desteklenmeyen dil ya da boş öbek.
+        Desteklenmeyen dil ya da boş öbek; ``n`` or ``top`` below 1.
     TypeError
-        ``phrase`` sözcük listesi değilse (``"diye"`` değil ``["diye"]``).
+        ``phrase`` sözcük listesi değilse (``"diye"`` değil ``["diye"]``); ``top`` not a
+        whole number.
 
     Examples
     --------
@@ -173,14 +195,33 @@ def ngram_matches(text: str, phrase: list[str], lang: str = "tr",
     {'eski ev': 1, 'büyük bahçe': 1}
     >>> ngram_matches("Eve gittim. Evden çıktık.", ["EV", "VERB"])  # doctest: +SKIP
     {'eve gittim': 1, 'evden çıktık': 1}
+    >>> ngram_matches("Bir gün geldi. Bir gün gitti.", 2, top=1)  # doctest: +SKIP
+    {'bir gün': 2}
     """
-    from .features.syntactic import _obek_denetle, word_ngram_matches
+    from .features.syntactic import _obek_denetle, word_ngram_frequencies, word_ngram_matches
 
-    if lang not in _ALFABE:
-        raise ValueError(f"Unsupported language: {lang!r}. Expected one of: {sorted(_ALFABE)}")
-    _obek_denetle(phrase)
+    _check_text(text)
+    _dil_denetle(lang)
+    # A NumPy whole number counts as n too (np.arange, a pandas column; 2026-12-03, Efe).
+    uzunluk = None
+    if isinstance(phrase, Integral) and not isinstance(phrase, bool):
+        _check_positive_int(phrase, "n")
+        uzunluk = int(phrase)
+    elif isinstance(phrase, str) or _is_list_like(phrase):
+        phrase = _as_phrase(phrase)
+        _obek_denetle(phrase)  # type: ignore[arg-type]
+    else:
+        raise TypeError("phrase must be a list of words, e.g. ['diye'], or a whole number "
+                        f"such as 2 for every two-word sequence, not {phrase!r}")
+    if top is not None:
+        _check_positive_int(top, "top")
     islenmis = _get_preprocessor(lang, model).process(text)
-    return word_ngram_matches(_ngram_cumleleri(**islenmis.to_dict()), phrase, lang)
+    cumleler = _ngram_cumleleri(**islenmis.to_dict())
+    if uzunluk is not None:
+        sonuc = word_ngram_frequencies(cumleler, uzunluk, lang)
+    else:
+        sonuc = word_ngram_matches(cumleler, phrase, lang)  # type: ignore[arg-type]
+    return sonuc if top is None else dict(list(sonuc.items())[:int(top)])
 
 
 def text_units(text: str, lang: str = "tr", model: str | None = None) -> dict[str, list[Any]]:
@@ -214,7 +255,7 @@ def text_units(text: str, lang: str = "tr", model: str | None = None) -> dict[st
     >>> units["sentences"]  # doctest: +SKIP
     [['Kitabı', 'okudu'], ['Sonra', 'uyudu']]
     """
-    if lang not in _ALFABE:
-        raise ValueError(f"Unsupported language: {lang!r}. Expected one of: {sorted(_ALFABE)}")
+    _check_text(text)
+    _dil_denetle(lang)
     islenmis = _get_preprocessor(lang, model).process(text)
     return _metin_birimleri(**islenmis.to_dict())

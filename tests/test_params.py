@@ -113,3 +113,38 @@ def test_kisa_esik_uzundan_buyukse_hata():
     with pytest.raises(ValueError, match="short_sent_threshold"):
         resolve_sent_thresholds(FeatureParams(short_sent_threshold=20), "tr")
     assert resolve_sent_thresholds(FeatureParams(short_sent_threshold=17), "tr") == (17, 17)
+
+
+# ── checked when created (2026-12-03, Efe) ────────────────────────────
+
+
+@pytest.mark.parametrize("kw, hata", [
+    ({"mattr_window": 0}, ValueError),
+    ({"mattr_window": "50"}, TypeError),
+    ({"mattr_window": True}, TypeError),
+    ({"heaps_points": 1}, ValueError),
+    ({"brunet_w_b": -1}, ValueError),
+    ({"mtld_threshold": 2.0}, ValueError),
+    ({"mtld_threshold": 1}, ValueError),
+    ({"brunet_w_a": 0}, ValueError),
+    ({"vocd_random_seed": 1.5}, TypeError),
+    ({"long_sent_threshold": 0}, ValueError),
+    ({"vocd_sample_min": 60}, ValueError),
+    ({"short_sent_threshold": 30, "long_sent_threshold": 5}, ValueError),
+])
+def test_wrong_field_fails_when_created(kw, hata):
+    with pytest.raises(hata):
+        FeatureParams(**kw)
+
+
+def test_message_names_the_field_and_its_default():
+    with pytest.raises(ValueError, match=r"mattr_window .* at least 1 \(default 50\), not 0"):
+        FeatureParams(mattr_window=0)
+    with pytest.raises(ValueError, match="set per language"):
+        FeatureParams(short_sent_threshold=0)
+
+
+def test_numpy_numbers_and_edge_values_are_accepted():
+    import numpy as np
+    FeatureParams(mattr_window=np.int64(20), mtld_threshold=np.float32(0.7), brunet_w_b=0,
+                  vocd_random_seed=-3, short_sent_threshold=30)

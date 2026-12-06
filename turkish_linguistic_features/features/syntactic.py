@@ -413,18 +413,36 @@ def _obek_denetle(obek: Sequence[str]) -> None:
         raise ValueError("phrase is empty")
 
 
-def _obekleri_denetle(obekler: Sequence[Sequence[str]]) -> None:
+def _obekleri_denetle(obekler: Sequence[Sequence[str]], lang: str = "tr") -> None:
     """``custom_ngrams`` öbek listesi değilse ``TypeError``; her öbek ``_obek_denetle``'den geçer.
 
-    ``["diye"]`` (iç liste unutulmuş) ``[["diye"]]`` diye yazılmalı.
+    ``["diye"]`` (iç liste unutulmuş) ``[["diye"]]`` diye yazılmalı. Two different phrases that
+    make the same key (``["a", "b"]`` and ``["a_b"]`` → ``ngram_a_b_count``) raise
+    ``ValueError``: one count would overwrite the other (2026-12-03, Efe). The same search
+    written twice (``["ev"]``, ``["Ev"]``) is not a clash.
     """
-    if isinstance(obekler, str) or any(isinstance(o, str) for o in obekler):
+    if isinstance(obekler, str) or not isinstance(obekler, Sequence) or any(
+            isinstance(o, str) for o in obekler):
         raise TypeError(
             "custom_ngrams must be a list of phrases, each a list of words, "
             f"e.g. [['diye']], not {obekler!r}"
         )
     for obek in obekler:
         _obek_denetle(obek)
+    goruldu: dict[str, tuple[tuple[str, int], ...]] = {}
+    ilk_obek: dict[str, Sequence[str]] = {}
+    for obek in obekler:
+        ogeler = [_obek_ogesi(o, lang) for o in obek]
+        anahtar = "ngram_" + "_".join(yazim for _, _, yazim in ogeler) + "_count"
+        arama = tuple((aranan, alan) for aranan, alan, _ in ogeler)
+        if anahtar in goruldu and goruldu[anahtar] != arama:
+            raise ValueError(
+                f"custom_ngrams {list(ilk_obek[anahtar])!r} and {list(obek)!r} both make the key "
+                f"{anahtar!r}, so one count would overwrite the other. Count them in separate "
+                "analyze() calls."
+            )
+        goruldu.setdefault(anahtar, arama)
+        ilk_obek.setdefault(anahtar, obek)
 
 
 def word_ngram_counts(
@@ -477,6 +495,21 @@ def word_ngram_matches(sentences: Sequence[Sequence[NgramOgesi]], phrase: list[s
     ilk geçiş (2026-10-08, Efe). Cümle ve konum bilgisi bilerek verilmez.
     """
     sayim = Counter(" ".join(e) for e in _ngram_eslesmeleri(sentences, phrase, lang)[1])
+    return dict(sayim.most_common())
+
+
+def word_ngram_frequencies(sentences: Sequence[Sequence[NgramOgesi]], n: int,
+                           lang: str = "tr") -> dict[str, int]:
+    """Every run of ``n`` words in the text, with its frequency → ``{"bir gün": 3, …}``.
+
+    Same words, lowercasing and order as ``word_ngram_matches``: a run never crosses a
+    sentence boundary, overlapping runs all count, most frequent first and ties in order of
+    first occurrence. Equivalent to a phrase of ``n`` items that each match any word.
+    """
+    sayim = Counter(
+        " ".join(_ngram_kucuk(t[0], lang) for t in cumle[i:i + n])
+        for cumle in sentences for i in range(len(cumle) - n + 1)
+    )
     return dict(sayim.most_common())
 
 

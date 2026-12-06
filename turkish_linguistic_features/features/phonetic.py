@@ -1,8 +1,9 @@
 """Ses ve yazı örüntüleri: ünlü oranları ile büyük ve küçük ünlü uyumu.
 
-Bu modül ``phonological`` grubunun 14 anahtarını üretir (İngilizcede ünlü uyumu yok, 12):
+Bu modül ``phonological`` grubunun 17 anahtarını üretir (İngilizcede ünlü uyumu yok, 15):
 
-- T09 (5): ``vowel_ratio`` · ``front_vowel_ratio`` · ``back_vowel_ratio`` ·
+- T09 (8): ``vowel_ratio`` · ``front_vowel_ratio`` · ``back_vowel_ratio`` ·
+  ``vowel_count`` · ``consonant_count`` · ``consonant_ratio`` (2026-12-04, Efe) ·
   ``harmony_fronting_ratio`` · ``harmony_rounding_ratio``
 - T10 (9): ``syllable_count`` · ``syllable_mean`` · ``syllable_1_ratio`` … ``syllable_5_ratio`` ·
   ``syllable_6plus_ratio`` · ``sent_syllable_mean``
@@ -25,6 +26,7 @@ import math
 import re
 from collections import Counter
 from collections.abc import Sequence
+from functools import lru_cache
 
 import numpy as np
 import textstat
@@ -91,22 +93,31 @@ def vowel_ratios(text: str, lang: str = "tr") -> dict[str, float]:
 
     Payda Latin harflerinin sayısıdır (``alphabet._latin_harfleri``: iki alfabenin 32 harfi,
     aksanlı harf düz karşılığıyla, ``â`` → ``a``, ``é`` → ``e``; 2026-11-29, Efe). Boşluk,
-    rakam, noktalama ve öteki harfler sayılmaz. İnce ve kalın oranları **tüm harflere**
-    bölünür (2026-09-16, Efe): ünlülere bölünseydi toplamları hep 1 olur,
-    biri öbürünü tekrarlardı. Bu yüzden ``front + back = vowel_ratio``.
-    Latin harfi yoksa üçü de NaN.
+    rakam, noktalama ve öteki harfler sayılmaz. İnce ve kalın oranlarının paydası
+    **ünlülerdir** (2026-12-04, Efe; Harrison, Dras & Kapicioglu 2002 s.222 gibi); her ünlü
+    ya ince ya kalın olduğu için ``front + back = 1``. İkisi de verilir: hangisini
+    kullanacağını kullanıcı seçer. 2026-09-16 kararında payda bütün harflerdi.
+    Ünsüz = ünlü olmayan Latin harfi (İngilizcede ``y`` de ünsüz); ``vowel_ratio +
+    consonant_ratio = 1``. Sayımlar harf yoksa 0 (boş metni NaN'a ``extractor`` çevirir, K4).
+    Latin harfi yoksa oranlar NaN; harf var ama ünlü yoksa ince ve kalın NaN.
     """
     _dil_denetle(lang)
     harfler = _latin_harfleri(text, lang)
     if not harfler:
-        return {"vowel_ratio": math.nan, "front_vowel_ratio": math.nan, "back_vowel_ratio": math.nan}
+        return {"vowel_ratio": math.nan, "front_vowel_ratio": math.nan, "back_vowel_ratio": math.nan,
+                "vowel_count": 0.0, "consonant_count": 0.0, "consonant_ratio": math.nan}
     n = len(harfler)
     on = sum(1 for c in harfler if c in _ON)
     arka = sum(1 for c in harfler if c in _ARKA)
     unlu = sum(1 for c in harfler if c in _UNLULER)
+    sayim = {"vowel_count": float(unlu), "consonant_count": float(n - unlu),
+             "consonant_ratio": round((n - unlu) / n, 5)}
+    if not unlu:
+        return {"vowel_ratio": 0.0, "front_vowel_ratio": math.nan, "back_vowel_ratio": math.nan,
+                **sayim}
     return {"vowel_ratio": round(unlu / n, 5),
-            "front_vowel_ratio": round(on / n, 5),
-            "back_vowel_ratio": round(arka / n, 5)}
+            "front_vowel_ratio": round(on / unlu, 5),
+            "back_vowel_ratio": round(arka / unlu, 5), **sayim}
 
 
 def vowel_harmony_ratios(surface_tokens: list[str], lang: str = "tr") -> dict[str, float]:
@@ -192,8 +203,9 @@ _EN_SAYI_S = re.compile(r"(\d+)['’]?[sS]")
 
 
 # Letter names of more than one syllable (2026-11-30, Efe): English w = double-u; Turkish
-# w = dabılyu, ğ = yumuşak ge. Every other letter name has one syllable (be, ce, iks).
-_UZUN_HARF_ADLARI: dict[str, dict[str, int]] = {"tr": {"w": 3, "ğ": 3}, "en": {"w": 3}}
+# w = dabılyu, ğ = yumuşak ge (yu-mu-şak ge: 4; was 3 until 2026-12-05). Every other letter
+# name has one syllable (be, ce, iks).
+_UZUN_HARF_ADLARI: dict[str, dict[str, int]] = {"tr": {"w": 3, "ğ": 4}, "en": {"w": 3}}
 
 
 def _harf_hecesi(harf: str, lang: str) -> int:
@@ -519,6 +531,11 @@ def _bilesik_birim_hecesi(birim: str, lang: str) -> int | None:
     return _okunus_hecesi(" ".join(k for k in okunus_ if k), lang) + (_unlu_sayisi(ek) if ek else 0)
 
 
+# A word's syllables depend only on the word and the language, and the same words come back
+# again and again in a text, so each answer is kept (bounded memory). The one rule that looks
+# at the word before (a unit after a number, ``10 m``) is in ``birim_heceleri_sirayla``, outside
+# this cache.
+@lru_cache(maxsize=50_000)
 def birim_hecesi(birim: str, lang: str) -> int | None:
     """Kelime biriminin (``units.words.kelime_birimleri``) hecesi; hecelenemiyorsa ``None``.
 
@@ -606,7 +623,12 @@ def syllable_count_stats(birimler: list[str], lang: str = "tr") -> dict[str, flo
     Kelime = varsayılan kelime birimi (``units.words.kelime_birimleri``, 2026-10-06, Efe);
     yalnız hecelenebilen birimler sayılır (``birim_hecesi``).
     """
-    return {"syllable_mean": _ortalama(birim_heceleri(birimler, lang))}
+    return _syllable_mean(birim_heceleri(birimler, lang))
+
+
+def _syllable_mean(sayilar: list[int]) -> dict[str, float]:
+    """``syllable_count_stats`` on the syllables of the words that could be read."""
+    return {"syllable_mean": _ortalama(sayilar)}
 
 
 def syllable_count(birimler: list[str], lang: str = "tr") -> dict[str, float]:
@@ -615,7 +637,12 @@ def syllable_count(birimler: list[str], lang: str = "tr") -> dict[str, float]:
     Kelime yoksa 0; boş metni NaN'a çeviren ``extractor`` (K4, ``word_count`` gibi;
     2026-10-08, Efe).
     """
-    return {"syllable_count": float(sum(birim_heceleri(birimler, lang)))}
+    return _syllable_total(birim_heceleri(birimler, lang))
+
+
+def _syllable_total(sayilar: list[int]) -> dict[str, float]:
+    """``syllable_count`` on the syllables of the words that could be read."""
+    return {"syllable_count": float(sum(sayilar))}
 
 
 _HECE_KOVALARI = ("syllable_1_ratio", "syllable_2_ratio", "syllable_3_ratio",
@@ -628,7 +655,11 @@ def syllable_length_distribution(birimler: list[str], lang: str = "tr") -> dict[
     Kovalar Bezirci & Yılmaz (2010, Tablo 1-c) ile aynı; üst kova sabit 6+.
     Kelime = varsayılan kelime birimi. Hecelenebilen birim yoksa altısı da NaN.
     """
-    sayilar = birim_heceleri(birimler, lang)
+    return _syllable_distribution(birim_heceleri(birimler, lang))
+
+
+def _syllable_distribution(sayilar: list[int]) -> dict[str, float]:
+    """``syllable_length_distribution`` on the syllables of the words that could be read."""
     if not sayilar:
         return dict.fromkeys(_HECE_KOVALARI, math.nan)
     kova = Counter(min(h, 6) for h in sayilar)
@@ -646,7 +677,14 @@ def sentence_syllable_stats(cumleler: list[list[str]], lang: str = "tr") -> dict
     Heceler bütün metinden alınıp cümlelere bölünür: sayıdan sonraki birim (``10 m``) öteki
     hece anahtarları ve ``text_units`` ile aynı okunur, cümle sınırında da (2026-11-29, Efe).
     """
-    hepsi = birim_heceleri_sirayla([b for cumle in cumleler for b in cumle], lang)
+    return _sentence_syllable_mean(
+        birim_heceleri_sirayla([b for cumle in cumleler for b in cumle], lang), cumleler)
+
+
+def _sentence_syllable_mean(hepsi: list[int | None],
+                            cumleler: list[list[str]]) -> dict[str, float]:
+    """``sentence_syllable_stats`` on the syllables of the sentences' words joined in order
+    (``birim_heceleri_sirayla``)."""
     heceler, i = [], 0
     for cumle in cumleler:
         sayilar = [h for h in hepsi[i:i + len(cumle)] if h is not None]

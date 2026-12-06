@@ -1,18 +1,18 @@
-"""Korpus analizi — korpustan CSV'ye, uçtan uca.
+"""Derlem analizi — derlemden CSV'ye, uçtan uca.
 
 Zincir: ``analyze_corpus()`` → ``save_csv()``. İki çağrı.
 
-Kendi korpusunuzu vermek için dizini argüman olarak geçin::
+Bir derlem, dizini argüman olarak verilerek çözümlenir::
 
-    python examples/02_korpus_analizi.py korpus/
+    python examples/02_korpus_analizi.py derlem/
 
-Argüman verilmezse depoda korpus olmadığı için ``examples/output/`` altına
-küçük bir **demo korpus** yazılır ve o çözümlenir::
+Argüman verilmezse depoda derlem olmadığı için ``examples/output/`` altına
+küçük bir **demo derlem** yazılır ve o çözümlenir::
 
     python examples/02_korpus_analizi.py
 
-Beklenen düzen: ``korpus/Etiket_Başlık.txt`` (ya da ``korpus/Etiket/*.txt``,
-ya da tek bir ``korpus.csv``).
+Beklenen düzen: ``derlem/Etiket_Başlık.txt`` (ya da ``derlem/Etiket/*.txt``,
+ya da tek bir ``derlem.csv``).
 """
 
 import math
@@ -26,7 +26,7 @@ import turkish_linguistic_features as tlf
 from _demo import demo_korpus_yaz
 
 # Ayarlar en üstte, tek yerde.
-PARCA_BOYUTU = 1000        # gerçek korpus için tipik değer (sözcük)
+PARCA_BOYUTU = 1000        # gerçek derlem için tipik değer (sözcük)
 DEMO_PARCA_BOYUTU = 60     # demo metinleri kısa; 1000 ile hiç parça çıkmazdı
 DIL = "tr"
 CIKTI_DIZINI = Path("examples/output")
@@ -36,24 +36,24 @@ def main() -> None:
     if len(sys.argv) > 1:
         korpus_dizini, parca_boyutu = Path(sys.argv[1]), PARCA_BOYUTU
         if not korpus_dizini.exists():
-            print(f"Korpus bulunamadı: {korpus_dizini}")
-            print("Beklenen düzen: korpus/Etiket_Başlık.txt")
+            print(f"Derlem bulunamadı: {korpus_dizini}")
+            print("Beklenen düzen: derlem/Etiket_Başlık.txt")
             sys.exit(1)
     else:
         korpus_dizini, parca_boyutu = CIKTI_DIZINI / "demo_korpus", DEMO_PARCA_BOYUTU
-        print(f"Korpus verilmedi; demo korpus yazılıyor: {korpus_dizini}")
-        print("Kendi korpusunuz için: python examples/02_korpus_analizi.py korpus/\n")
+        print(f"Derlem verilmedi; demo derlem yazılıyor: {korpus_dizini}")
+        print("Bir derlem için: python examples/02_korpus_analizi.py derlem/\n")
         demo_korpus_yaz(korpus_dizini)
 
     # 1. Oku, parçala, her parçayı analiz et — tek çağrı.
     #    show_progress pahalı adımı görünür kılıyor: parça başına bir
-    #    analyze() çağrısı var, büyük korpusta dakikalar sürer.
+    #    analyze() çağrısı var, büyük derlemde dakikalar sürer.
     satirlar = tlf.analyze_corpus(korpus_dizini, lang=DIL,
                                   segment_size=parca_boyutu,
                                   show_progress=True)
     if not satirlar:
         print(f"Hiç parça çıkmadı. Metinler {parca_boyutu} sözcükten kısa olabilir;")
-        print("PARCA_BOYUTU'nu küçültün ya da min_fill'i düşürün.")
+        print("PARCA_BOYUTU küçültülebilir ya da min_fill düşürülebilir.")
         sys.exit(1)
     print(f"{len(satirlar)} parça analiz edildi "
           f"({len({s['source'] for s in satirlar})} kaynak).")
@@ -87,7 +87,7 @@ def main() -> None:
     # 4. Kayıtlar doğrudan bir pandas tablosuna dönüşür.
     df = pd.DataFrame(satirlar).set_index(["label", "source", "segment_id"])
 
-    # 5. Sabit sütunlar: korpusta hiç değişmeyen öznitelik ayırt edici değil.
+    # 5. Sabit sütunlar: derlemde hiç değişmeyen öznitelik ayırt edici değil.
     degisenler = df.loc[:, df.nunique() > 1]
     print(f"\nSabit sütunlar elendi: {df.shape[1]} -> {degisenler.shape[1]}")
 

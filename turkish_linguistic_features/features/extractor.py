@@ -29,9 +29,10 @@ from ..alphabet import _kucuk_harf
 from ..params import DEFAULT_PARAMS, FeatureParams, resolve_sent_thresholds
 from ..units.sentences import kural_cumleleri
 from ..units.stems import govde_fiil_mi, govde_gecmisi
-from ..units.words import cumle_birimleri, cumle_metinleri, kelime_birimleri, tumce_kesimleri
+from ..units.words import cumle_metinleri, sentence_groups, tumce_kesimleri, word_units
 from .dependency import dependency_features
 from .frequency_structure import (
+    _repeat_rate_unrounded,
     adjusted_modulus,
     brevity_law,
     curve_length,
@@ -81,11 +82,11 @@ from .lexical import (
 )
 from .morphological import akana_morfoloji, spacy_morph_ratios, surface_per_lemma
 from .phonetic import (
+    _sentence_syllable_mean,
+    _syllable_distribution,
+    _syllable_mean,
+    _syllable_total,
     birim_heceleri_sirayla,
-    sentence_syllable_stats,
-    syllable_count,
-    syllable_count_stats,
-    syllable_length_distribution,
     vowel_harmony_ratios,
     vowel_ratios,
 )
@@ -95,6 +96,7 @@ from .punctuation import (
     char_freq_vector,
     consecutive_punct_ratio,
     digit_ratio,
+    emoji_features,
     punct_char_ratio,
     punct_count,
     punct_entropy,
@@ -104,9 +106,9 @@ from .punctuation import (
     whitespace_ratio,
 )
 from .readability import (
-    english_readability_formulas,
-    general_readability_formulas,
-    turkish_readability_formulas,
+    _english_formulas,
+    _general_formulas,
+    _turkish_formulas,
 )
 from .registry import GROUP_LABELS
 from .syntactic import (
@@ -124,7 +126,7 @@ from .syntactic import (
     verb_distance_stats,
     word_ngram_counts,
 )
-from .word_alignment import WordView, word_token_indices, word_view
+from .word_alignment import WordView, word_view
 
 __all__ = ["_extract_features"]
 
@@ -161,15 +163,42 @@ def _etiketli_cumleler(wv: WordView) -> list[list[tuple[str, str, tuple[str, ...
     return etiketli
 
 
+def _sentences_and_words(
+    raw_text: str, surface_tokens: list[str], lemma_tokens: list[str],
+    pos_data: list[tuple[str, str]], lang: str,
+    morph_tags: list[tuple[str, str]] | None, morpheme_lists: list[Any] | None,
+) -> tuple[list[list[str]], list[int], list[str], list[str],
+           list[tuple[str, bool, int, int]], WordView]:
+    """The units every entry point starts from: sentences, in-word sentence cuts, words,
+    stand-alone symbols (``%``, ``+``), the word units they come from (``word_units``, read
+    once) and the per-word tags.
+
+    - Sentences follow the default sentence rule (``kural_cumleleri``, 2026-10-06, Efe), not
+      spaCy's parser sentences. Only ``syntactic`` uses the parser sentences (``dep_data``).
+    - A word is a whitespace unit with its edge punctuation removed that contains a letter
+      or a digit (``kelime_birimleri``; the readability formulas count words the same way).
+      Where the sentence rule ends a sentence inside a unit (``geldi.Sonra``), the unit is
+      split there too (2026-11-30, Efe).
+    - Groups that need a tag per word take it from the first word token inside the word
+      (``word_alignment``, 2026-10-07, Efe).
+    """
+    cumleler = kural_cumleleri(surface_tokens, lang)
+    kesimler = tumce_kesimleri(raw_text, cumleler)
+    birimler = word_units(raw_text, lang, kesimler)       # as kelime_birimleri, read once
+    kelimeler = [b for b, kelime_mi, _, _ in birimler if kelime_mi]
+    semboller = [b for b, kelime_mi, _, _ in birimler if not kelime_mi]
+    wv = word_view(raw_text, kelimeler, surface_tokens, pos_data, lemma_tokens,
+                   morph_tags, morpheme_lists, cumleler, lang)
+    return cumleler, kesimler, kelimeler, semboller, birimler, wv
+
+
 def _ngram_cumleleri(raw_text: str, surface_tokens: list[str], lemma_tokens: list[str],
                      pos_data: list[tuple[str, str]], lang: str = "tr",
                      morpheme_lists: list[Any] | None = None,
                      **_: Any) -> list[list[tuple[str, str, tuple[str, ...]]]]:
     """``ngram_matches`` için: ``_extract_features``'la aynı kelime ve cümleler, etiketli."""
-    cumleler = kural_cumleleri(surface_tokens, lang)
-    kelimeler = kelime_birimleri(raw_text, lang, tumce_kesimleri(raw_text, cumleler))[0]
-    wv = word_view(raw_text, kelimeler, surface_tokens, pos_data, lemma_tokens,
-                   None, morpheme_lists, cumleler, lang)
+    wv = _sentences_and_words(raw_text, surface_tokens, lemma_tokens, pos_data, lang,
+                              None, morpheme_lists)[5]
     return _etiketli_cumleler(wv)
 
 
@@ -177,10 +206,8 @@ def _metin_birimleri(raw_text: str, surface_tokens: list[str], lemma_tokens: lis
                      pos_data: list[tuple[str, str]], lang: str = "tr",
                      **_: Any) -> dict[str, list[Any]]:
     """``text_units`` için: ``_extract_features``'ın saydığı sözcükler ve tümceler."""
-    cumleler = kural_cumleleri(surface_tokens, lang)
-    kelimeler = kelime_birimleri(raw_text, lang, tumce_kesimleri(raw_text, cumleler))[0]
-    wv = word_view(raw_text, kelimeler, surface_tokens, pos_data,
-                   lemma_tokens, None, None, cumleler, lang)
+    wv = _sentences_and_words(raw_text, surface_tokens, lemma_tokens, pos_data, lang,
+                              None, None)[5]
     # Syllables of each word, as the syllable keys count them; NaN where the reading cannot be
     # taken from the text (2026-11-26, Efe).
     heceler = birim_heceleri_sirayla(wv.words, lang)
@@ -231,7 +258,7 @@ def _extract_features(
     Returns
     -------
     dict[str, float]
-        Anahtar → değer. Türkçe taban 223, İngilizce 193; ``dep_data``
+        Anahtar → değer. Türkçe taban 229, İngilizce 199; ``dep_data``
         verilmezse her ikisinden de 16 eksik.
 
     Raises
@@ -254,31 +281,26 @@ def _extract_features(
         return secili is None or grup in secili
 
     feats: dict[str, float] = {}
-    # Cümle listesi — varsayılan kural (2026-10-06, Efe): `sentence`, `pos` ve `phonological`
-    # grupları spaCy'nin ayrıştırıcı cümlelerini değil, okunabilirlik formüllerinin varsayılan
-    # kuralını kullanır. `sentences_as_tokens` (spaCy cümleleri) bu yüzden okunmaz; `syntactic`
-    # kendi cümle-yerel `dep_data`'sını kullanır.
-    cumleler = kural_cumleleri(surface_tokens, lang)
-
-    # Varsayılan kelime tanımı (2026-10-06, Efe): boşlukla ayrılan birim, kenar noktalaması
-    # atılır, harf ya da rakam içeren birim kelimedir (`kelime_birimleri`; okunabilirlik
-    # formülleriyle aynı, TOMA uzman sayımıyla 57/57 metinde birebir).
-    # Tümce kuralının sözcük içine düşen sınırında sözcük de bölünür (2026-11-30, Efe).
-    kesimler = tumce_kesimleri(raw_text, cumleler)
-    kelimeler = kelime_birimleri(raw_text, lang, kesimler)[0]
-    cumle_kelimeleri = cumle_birimleri(raw_text, cumleler, lang)
-    # Tek kelime tanımı (2026-10-07, Efe): etiket isteyen öznitelikler de varsayılan kelimeyi
-    # sayar; etiket kelimenin içindeki ilk kelime tokenından gelir (`word_alignment`).
-    # Yalnız `syntactic` spaCy tokenında ve ayrıştırıcı cümlesinde kalır.
-    wv = word_view(raw_text, kelimeler, surface_tokens, pos_data, lemma_tokens,
-                   morph_tags, morpheme_lists, cumleler, lang)
+    # `sentences_as_tokens` (parser sentences) is read only by `syntactic`, to drop tokens
+    # without a letter or digit (emoji). Word counts match expert counts on 57/57 TOMA texts.
+    cumleler, kesimler, kelimeler, semboller, birimler, wv = _sentences_and_words(
+        raw_text, surface_tokens, lemma_tokens, pos_data, lang, morph_tags, morpheme_lists)
+    cumle_kelimeleri = sentence_groups(raw_text, cumleler, birimler)
     # Dile göre küçük harf: `str.lower()` Türkçede "I"yı "i" yapar, "İ"ye
     # birleşik nokta (U+0307) ekler — ttr ve kelime uzunluğu kayardı.
     kucuk_kelimeler = [_kucuk_harf(tok, lang) for tok in kelimeler]
+    # Each word's syllables (None where the reading cannot be taken from the text), counted
+    # once for the three groups that use them.
+    heceler = (birim_heceleri_sirayla(kelimeler, lang)
+               if istiyor("frequency_structure") or istiyor("phonological")
+               or istiyor("readability") else [])
+
+    # Word-form frequency table, shared by `lexical` and `frequency_structure`.
+    if istiyor("lexical") or istiyor("frequency_structure"):
+        freqs, N, V, items = rank_word_freq_table(kucuk_kelimeler, lang)
 
     # ── lexical (37) — yüzey biçim sayar ──────────────────────────────
     if istiyor("lexical"):
-        freqs, N, V, items = rank_word_freq_table(kucuk_kelimeler, lang)
         feats.update({
             # `lemma_tokens` zaten noktalamasız (T21). Lemma yoksa
             # "ölçüldü ve sıfır çıktı" değil, ölçülemedi (K4).
@@ -327,10 +349,9 @@ def _extract_features(
     # Kısalık yasası da sözcük biçimi sayar (Popescu et al. 2009 s.199 "word forms");
     # hece, hece anahtarlarıyla aynı yoldan (2026-12-02, Efe).
     if istiyor("frequency_structure"):
-        k_freqs = rank_word_freq_table(kucuk_kelimeler, lang)[0]
-        feats.update(zipf(k_freqs))
-        feats.update(zipf_mandelbrot(k_freqs))
-        feats.update(brevity_law(kucuk_kelimeler, birim_heceleri_sirayla(kelimeler, lang),
+        feats.update(zipf(freqs))
+        feats.update(zipf_mandelbrot(freqs))
+        feats.update(brevity_law(kucuk_kelimeler, heceler,
                                  params.brevity_window))
         lemma_pos = _lemma_pos(wv.lemmas, wv.pos)
         lemmalar = [lem for lem, _ in lemma_pos]
@@ -342,7 +363,9 @@ def _extract_features(
         feats.update(vocab_richness_r4(l_freqs, l_N, l_V))
         rr = repeat_rate(l_freqs, l_N)
         feats.update(rr)
-        feats.update(rr_mcintosh(rr["repeat_rate"], l_V))
+        # Unrounded RR: the rounded one put rr_mcintosh above 1 (1.000001) when every lemma
+        # occurs once (2026-12-03, Efe).
+        feats.update(rr_mcintosh(_repeat_rate_unrounded(l_freqs, l_N), l_V))
         feats.update(gini_coef(l_freqs, l_N, l_V))
         egri = curve_length(l_freqs)
         feats.update(egri)
@@ -378,7 +401,7 @@ def _extract_features(
 
     # ── syntactic (16) — girdi yoksa atlanır ──────────────────────
     if istiyor("syntactic") and dep_data is not None:
-        feats.update(dependency_features(dep_data, params))
+        feats.update(dependency_features(dep_data, params, sentences_as_tokens))
 
     # ── morphological (19) — spaCy tarafı, girdi yoksa atlanır ────────
     # `morph_tags` `pos_data` ile hizalı olmak zorunda; verilmemişse grup
@@ -394,40 +417,40 @@ def _extract_features(
     if istiyor("morphological_akana") and lang == "tr" and wv.morphemes is not None:
         feats.update(akana_morfoloji(wv.morphemes, wv.pos, params))
 
-    # ── phonological (TR 14 · EN 12) ──────────────────────────────────
+    # ── phonological (TR 17 · EN 15) ──────────────────────────────────
     if istiyor("phonological"):
         feats.update(vowel_ratios(raw_text, lang))
         # Ünlü uyumu Türkçeye özgü (Göksel & Kerslake 2005); İngilizcede
         # anlamı yok, anahtar hiç üretilmez — Akana ve okunabilirlikle aynı.
         if lang == "tr":
             feats.update(vowel_harmony_ratios(kelimeler, lang))
+        hecelenen = [h for h in heceler if h is not None]
         feats.update({k: (v if raw_text.strip() else math.nan)
-                      for k, v in syllable_count(kelimeler, lang).items()})
-        feats.update(syllable_count_stats(kelimeler, lang))
-        feats.update(syllable_length_distribution(kelimeler, lang))
-        feats.update(sentence_syllable_stats(cumle_kelimeleri, lang))
+                      for k, v in _syllable_total(hecelenen).items()})
+        feats.update(_syllable_mean(hecelenen))
+        feats.update(_syllable_distribution(hecelenen))
+        feats.update(_sentence_syllable_mean(heceler, cumle_kelimeleri))
 
-    # ── readability (TR 13 · EN 8) — dil ayrımı burada ────────────────
+    # ── readability (TR 13 · EN 9) — dil ayrımı burada ────────────────
     if istiyor("readability"):
-        feats.update(general_readability_formulas(raw_text, surface_tokens, lang))
+        feats.update(_general_formulas(raw_text, kelimeler, semboller, surface_tokens, lang))
         if lang == "tr":
-            feats.update(turkish_readability_formulas(raw_text, surface_tokens))
+            feats.update(_turkish_formulas(kelimeler, semboller, heceler, surface_tokens))
             # Kalyoncu (2025) K1–K4 Akana ister; girdi yoksa ölçülemez (K4), anahtar yine üretilir.
             if wv.morphemes is not None:
                 # Kalıplaşmış biçimin çekimli kökleri, sözcüğün etiketli tokenından (KL, 2. kural).
                 kokler = None
                 if inflected_roots:
                     kokler = [inflected_roots[i] if i is not None else ()
-                              for i in word_token_indices(raw_text, surface_tokens, pos_data,
-                                                          lang, kesimler)]
+                              for i in wv.token_indices]
                 feats.update(kalyoncu_features(wv.words, wv.pos, wv.lemmas, wv.morphemes,
                                                wv.sentences, params, kokler))
             else:
                 feats.update(dict.fromkeys(KALYONCU_KEYS, math.nan))
         else:
-            feats.update(english_readability_formulas(raw_text, surface_tokens))
+            feats.update(_english_formulas(kelimeler, semboller, heceler, surface_tokens))
 
-    # ── punctuation (20) ──────────────────────────────────────────────
+    # ── punctuation (23) ──────────────────────────────────────────────
     if istiyor("punctuation"):
         feats.update(char_count(raw_text))
         feats.update(digit_ratio(raw_text))
@@ -440,6 +463,7 @@ def _extract_features(
         feats.update(punct_variety(raw_text))
         feats.update(uppercase_ratio(kelimeler))
         feats.update(all_caps_word_ratio(kelimeler))
+        feats.update(emoji_features(raw_text, len(kelimeler)))
 
     # ── chars ─────────────────────────────────────────────────────────
     if istiyor("chars"):
@@ -452,4 +476,9 @@ def _extract_features(
         # Boş metin ölçülemez (K4), `word_count` gibi; kelimesiz metinde 0 gerçek sayımdır.
         feats.update({k: (v if raw_text.strip() else math.nan) for k, v in sayimlar.items()})
 
+    # One meaning of an empty text (2026-12-03, Efe): only whitespace is empty for every group,
+    # so the character keys (char_count 6, whitespace_ratio 1.0) are NaN too, as for "" (K4).
+    # A text of only punctuation is not empty: its word counts stay a real 0.
+    if not raw_text.strip():
+        return {k: math.nan for k in feats}
     return feats

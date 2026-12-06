@@ -19,16 +19,40 @@ from turkish_linguistic_features.features.phonetic import (
 
 
 def test_ince_kalin_unlu_orani():
-    """'okul' → 4 harf, ince 0, kalın 2."""
+    """'okul' → 4 harf, 2 ünlü: ince 0/2, kalın 2/2 (payda ünlüler, 2026-12-04)."""
     assert vowel_ratios("okul", "tr") == {
-        "vowel_ratio": 0.5, "front_vowel_ratio": 0.0, "back_vowel_ratio": 0.5,
+        "vowel_ratio": 0.5, "front_vowel_ratio": 0.0, "back_vowel_ratio": 1.0,
+        "vowel_count": 2.0, "consonant_count": 2.0, "consonant_ratio": 0.5,
     }
 
 
-def test_ince_ve_kalin_toplami_unlu_orani():
+def test_unlu_ve_unsuz_sayimi():
+    """'ev, 12 ev!' → 4 harf: 2 ünlü, 2 ünsüz; rakam ve noktalama sayılmaz. 'sky' → y ünsüz."""
+    sonuc = vowel_ratios("ev, 12 ev!", "tr")
+    assert (sonuc["vowel_count"], sonuc["consonant_count"]) == (2.0, 2.0)
+    assert sonuc["vowel_ratio"] + sonuc["consonant_ratio"] == 1.0
+    sonuc = vowel_ratios("sky", "en")
+    assert (sonuc["vowel_count"], sonuc["consonant_count"], sonuc["consonant_ratio"]) == (
+        0.0, 3.0, 1.0)
+    sonuc = vowel_ratios("12 !", "tr")
+    assert (sonuc["vowel_count"], sonuc["consonant_count"]) == (0.0, 0.0)
+    assert math.isnan(sonuc["consonant_ratio"])
+
+
+def test_ince_ve_kalin_toplami_bir():
+    """'kitaplık' → i ince; a, ı kalın: 1/3 ve 2/3."""
+    sonuc = vowel_ratios("kitaplık", "tr")
+    assert sonuc["front_vowel_ratio"] == round(1 / 3, 5)
+    assert sonuc["back_vowel_ratio"] == round(2 / 3, 5)
     sonuc = vowel_ratios("Kitaplığımızdaki gözlükler", "tr")
-    assert sonuc["front_vowel_ratio"] + sonuc["back_vowel_ratio"] == pytest.approx(
-        sonuc["vowel_ratio"], abs=1e-4)
+    assert sonuc["front_vowel_ratio"] + sonuc["back_vowel_ratio"] == pytest.approx(1, abs=1e-4)
+
+
+def test_unlusuz_metin():
+    """Harf var, ünlü yok: ünlü oranı 0, ince ve kalın NaN."""
+    sonuc = vowel_ratios("sky", "en")
+    assert sonuc["vowel_ratio"] == 0.0
+    assert math.isnan(sonuc["front_vowel_ratio"]) and math.isnan(sonuc["back_vowel_ratio"])
 
 
 def test_payda_yalniz_harfler():
@@ -39,14 +63,14 @@ def test_payda_yalniz_harfler():
 def test_turkce_buyuk_harf_i():
     """'IŞIK' → ı, ı (kalın); Türkçe küçük harf kuralı I → ı."""
     sonuc = vowel_ratios("IŞIK", "tr")
-    assert sonuc["back_vowel_ratio"] == 0.5
+    assert sonuc["back_vowel_ratio"] == 1.0
     assert sonuc["front_vowel_ratio"] == 0.0
 
 
 def test_ingilizce_unluler_yaziya_gore():
     """'boat' → o, a kalın; 'see' → e, e ince; y ünsüz sayılır."""
-    assert vowel_ratios("boat", "en")["back_vowel_ratio"] == 0.5
-    assert vowel_ratios("see", "en")["front_vowel_ratio"] == pytest.approx(2 / 3, abs=1e-4)
+    assert vowel_ratios("boat", "en")["back_vowel_ratio"] == 1.0
+    assert vowel_ratios("see", "en")["front_vowel_ratio"] == 1.0
     assert vowel_ratios("sky", "en")["vowel_ratio"] == 0.0
 
 
@@ -54,10 +78,12 @@ def test_aksanli_harf_duz_karsiligiyla_sayilir():
     """``kâr`` = k, a, r; ``café`` = c, a, f, e; ``w`` paydada (2026-11-29, Efe)."""
     assert vowel_ratios("kâr", "tr") == {"vowel_ratio": round(1 / 3, 5),
                                          "front_vowel_ratio": 0.0,
-                                         "back_vowel_ratio": round(1 / 3, 5)}
+                                         "back_vowel_ratio": 1.0,
+                                         "vowel_count": 1.0, "consonant_count": 2.0,
+                                         "consonant_ratio": round(2 / 3, 5)}
     assert vowel_ratios("café", "en")["vowel_ratio"] == 0.5
     assert vowel_ratios("Show", "tr")["vowel_ratio"] == 0.25
-    assert vowel_ratios("Müller", "en")["front_vowel_ratio"] == round(2 / 6, 5)
+    assert vowel_ratios("Müller", "en")["front_vowel_ratio"] == 1.0
 
 
 def test_unlu_uyumu_aksanli_unlu():
@@ -115,8 +141,11 @@ def test_unlu_uyumu_sayilacak_kelime_yoksa_nan():
 
 
 def test_bos_metin():
-    assert all(_nan(v) for v in vowel_ratios("", "tr").values())
-    assert all(_nan(v) for v in vowel_ratios("123 !", "tr").values())
+    """No letter: the ratios are NaN, the counts 0 (``analyze`` turns an empty text into NaN)."""
+    for metin in ("", "123 !"):
+        sonuc = vowel_ratios(metin, "tr")
+        assert sonuc.pop("vowel_count") == 0.0 and sonuc.pop("consonant_count") == 0.0
+        assert all(_nan(v) for v in sonuc.values())
     assert _nan(vowel_harmony_ratios([])["harmony_fronting_ratio"])
 
 
@@ -478,7 +507,7 @@ def test_tek_kucuk_unsuz_harf_harf_adiyla(birim):
 
 
 @pytest.mark.parametrize(("birim", "hece"), [
-    ("ğ", 3), ("w", 3), ("W", 3), ("WWF", 7), ("W.", 3), ("b", 1),
+    ("ğ", 4), ("w", 3), ("W", 3), ("WWF", 7), ("W.", 3), ("b", 1),
 ])
 def test_uzun_harf_adlari_turkce(birim, hece):
     """Türkçede ğ yumuşak ge, w dabılyu: 3 hece; öteki harf adları 1 (2026-11-30, Efe)."""

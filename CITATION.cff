@@ -4,13 +4,13 @@ type: software
 title: "turkish-linguistic-features"
 abstract: >-
   A toolkit for extracting quantitative linguistic features from Turkish and
-  English text: 217 features for Turkish, 187 for English. 206 of the Turkish
+  English text: 229 features for Turkish, 200 for English. 212 of the Turkish
   features cite a source in the literature; the rest are plain definitions.
 authors:
   - given-names: "Efe Ziya"
     family-names: "Okul"
 version: "0.4.0"
-date-released: 2026-11-29
+date-released: 2026-12-05
 doi: 10.5281/zenodo.23009540
 identifiers:
   - type: doi

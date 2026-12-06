@@ -25,10 +25,11 @@ import re
 
 import akana
 
+from ..alphabet import _kucuk_harf
 from ..exceptions import LinguisticFeaturesError
 from ..units.stems import govde as _govde
+from .preprocess import Morpheme
 
-Morpheme = tuple[str, str, bool]
 Analysis = tuple[tuple[Morpheme, ...], str]       # (morfemler, sözlükbirim)
 
 __all__ = ["AkanaBackend"]
@@ -166,13 +167,13 @@ class AkanaBackend:
             self._morfoloji = akana.Morphology()
         out: list[tuple[str, ...]] = []
         for tok, (morfemler, lemma) in zip(tokens, analyses, strict=True):
-            kucuk = tok.lower()
-            if morfemler[0][0] not in _KALIPLASMIS or lemma.lower() != kucuk:
+            kucuk = _kucuk_harf(tok, "tr")
+            if morfemler[0][0] not in _KALIPLASMIS or _kucuk_harf(lemma, "tr") != kucuk:
                 out.append(())
                 continue
             kokler: list[str] = []
             for okuma in self._morfoloji.analyze(tok):
-                kok = okuma["root"].lower()
+                kok = _kucuk_harf(okuma["root"], "tr")
                 if kok == kucuk or okuma.get("primary_pos") not in _CEKIMLI_KOK_TURU:
                     continue
                 if any(turetim for _, _, turetim in _cevir(okuma)[0][1:]):

@@ -8,6 +8,7 @@ from turkish_linguistic_features.features.punctuation import (
     char_freq_vector,
     consecutive_punct_ratio,
     digit_ratio,
+    emoji_features,
     punct_char_ratio,
     punct_count,
     punct_entropy,
@@ -216,3 +217,24 @@ def test_isaretsiz_metinde():
     assert _hepsi_nan(consecutive_punct_ratio("bir iki"))
     assert punct_variety("bir iki")["punct_variety"] == 0.0
     assert punct_char_ratio("bir iki")["punct_char_ratio"] == 0.0
+
+
+# ── emoji (2026-12-03, Efe) ───────────────────────────────────────────
+
+
+def test_emoji_one_per_picture():
+    """👍🏽, 🇹🇷, 👨‍👩‍👧 and 1️⃣ are one emoji each; plain ❤ © ™ display as text."""
+    metin = "Çok güzel😀😀 👍 👍🏽 🇹🇷 seni❤️ ❤ © ™ 1️⃣ 👨\u200d👩\u200d👧"
+    sonuc = emoji_features(metin, 3)
+    assert sonuc["emoji_count"] == 8.0
+    # 😀 👍 🇹🇷 ❤ 1⃣ 👨‍👩‍👧: skin tone and U+FE0F do not make another emoji
+    assert sonuc["emoji_variety"] == 6.0
+    assert sonuc["emoji_ratio"] == pytest.approx(8 / 3, abs=1e-6)
+
+
+def test_emoji_none_and_empty():
+    assert emoji_features("Bugün hava güzel.", 3) == {
+        "emoji_count": 0.0, "emoji_ratio": 0.0, "emoji_variety": 0.0}
+    assert all(math.isnan(v) for v in emoji_features("", 0).values())
+    sonuc = emoji_features("😀", 0)          # no words: the ratio cannot be measured
+    assert sonuc["emoji_count"] == 1.0 and math.isnan(sonuc["emoji_ratio"])

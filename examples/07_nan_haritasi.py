@@ -2,10 +2,10 @@
 
 Metin kısaldıkça bazı öznitelikler ölçülemez hâle gelir ve ``nan`` döner:
 tek tümcede tümce uzunluklarının entropisi ölçülmez, 50 sözcükte 100'lük
-pencereyle MATTR hesaplanmaz. Bu script aynı metinden artan uzunlukta
+pencereyle MATTR hesaplanmaz. Bu betik aynı metinden artan uzunlukta
 parçalar alıp her uzunlukta kaç özniteliğin ölçülebildiğini ve hangilerinin
 hangi uzunlukta "kurtulduğunu" gösterir. Sonuç örneklem tasarımına girer:
-bütün öznitelikleri istiyorsanız parçalarınız en az kaç sözcük olmalı?
+bütün öznitelikler isteniyorsa parçalar en az kaç sözcük olmalı?
 
     python examples/07_nan_haritasi.py metin.txt
 

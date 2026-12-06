@@ -116,6 +116,8 @@ ARACA_OZGU_ANAHTARLARI = frozenset({
     "punct_entropy",            # Shannon'ın formülü, noktalamaya uygulama bizim
     "sent_len_entropy",         # Shannon'ın formülü, cümle uzunluğuna bizim
     "polysyllabic_word_ratio",  # SMOG'un girdisinin oran biçimi, McLaughlin'in değil
+    # Kavram dilbilgisinden (ön/art ünlü, uyum), ölçü bizim (2026-12-04, Efe).
+    "harmony_rounding_ratio",
 })
 KALIBRE_ANAHTARLARI = frozenset({
     "short_sent_ratio",         # eşik kendi kalibrasyonumuzdan
@@ -177,6 +179,14 @@ class Karsilastirma:
         # Kaynağın kendi verdiği girdilerin aritmetik olarak verdiği değer; yalnız kaynağın
         # bastığı sayı bununla çelişiyorsa yazılır (aritmetik istisnası, 2026-10-19, Efe).
         self.aritmetik = aritmetik
+
+
+def _msp_ornegi() -> float:
+    """Xanthos & Gillis (2010) p.12, example (2): MSP of five English verb tokens."""
+    from turkish_linguistic_features.features.morphological import surface_per_lemma
+    bicimler = ["have", "are", "have", "am", "are"]
+    return surface_per_lemma(bicimler, [(b, "VERB") for b in bicimler],
+                             ["have", "be", "have", "be", "be"], "en")["surface_per_lemma"]
 
 
 def _kalyoncu_metin(no: int) -> dict[str, float]:
@@ -354,8 +364,7 @@ def _quita(anahtar: str, bas: list[int]) -> float:
     if anahtar == "repeat_rate":
         return F.repeat_rate(fr, N)["repeat_rate"]
     if anahtar == "rr_mcintosh":
-        rr = F.repeat_rate(fr, N)["repeat_rate"]
-        return F.rr_mcintosh(rr, V)["rr_mcintosh"]
+        return F.rr_mcintosh(F._repeat_rate_unrounded(fr, N), V)["rr_mcintosh"]
     if anahtar == "hapax_token_ratio":
         return float(np.sum(fr == 1)) / N
     if anahtar == "gini_coef":
@@ -504,6 +513,13 @@ _KINCAID_GEREKCE_FKGL = _iki(
 # Anahtar → karşılaştırma listesi. Bir anahtarın birden çok kaynak örneği
 # olabilir; hepsi rapora ayrı satır olarak girer.
 KARSILASTIRMALAR: dict[str, list[Karsilastirma]] = {
+    # Xanthos & Gillis (2010) p.12, example (2)-(3): five verb tokens, 3 forms / 2 lemmas = 1.5
+    # (2026-12-04, Efe). The source's own tokens and lemmas go in, so this checks the formula.
+    "surface_per_lemma": [
+        Karsilastirma("Xanthos & Gillis (2010) p.12",
+                      "have, are, have, am, are (HAVE, BE)", 1.5,
+                      lambda: _msp_ornegi(), tur=FORMUL),
+    ],
     "atesman": [
         # Metin 1 ve 3 (2026-10-27, Efe): testler dokuz değeri zaten sınıyordu, rapor yalnız
         # Metin 2'yi gösteriyordu.
@@ -644,8 +660,7 @@ _QUITA_ORNEKLER: dict[str, tuple[str, float, float, str | dict[str, str],
     # olduğu için aritmetik istisnasıyla ✅ (2026-10-19, Efe; önce 🟡'ydi).
     "ttr": ("§6.1.1", 0.665, 0.59,
             "Text 1 · V/N = 119/179",
-            _iki("Text 2 · V/N = 121/202 = 0.599; kaynak 0.59 basmış (yuvarlamak yerine kesmiş)",
-                 "Text 2 · V/N = 121/202 = 0.599; source printed 0.59 (truncated, not rounded)")),
+            _iki("Text 2 · V/N = 121/202", "Text 2 · V/N = 121/202")),
     # Kütüphanenin bütün logaritmaları ln (2026-10-06, Efe). QUITA Λ'yı log₁₀, A'yı log₁₀, entropiyi
     # log₂ (bit) ile basıyor; beklenen değer yayımlanan sayının ln karşılığı: Λ × ln 10, A / ln 10,
     # entropi × ln 2. Formül aynı, yalnız birim çevriliyor.
@@ -698,12 +713,14 @@ _QUITA_T2_GEREKCE: dict[str, dict[str, str]] = {
         "Kaynağın kendi sayıları (V=121, N=202) 121/202 = 0,599 verir; kaynak bu sonucu "
         "yuvarlamak yerine kesmiş ve 0,59 basmış (iki ondalığa yuvarlanmışı 0,60). Aracın "
         "değeri aritmetiğe uyuyor; fark yayımlanan değerin %1,5'i ve toleransı yalnız bu "
-        "nedenle aşıyor. Kaynağın kendi hesabı istisnasıyla örtüşen sayılır.",
+        "nedenle aşıyor. Aracın değeri kaynağın kendi sayılarıyla yapılan hesaba uyduğu için "
+        "örtüşen sayılır; bu istisna yalnız bu karşılaştırmada uygulanır.",
         "The source's own counts (V=121, N=202) give 121/202 = 0.599; the source "
         "truncated that result instead of rounding it and printed 0.59 (rounded to two "
         "decimals it is 0.60). The tool's value follows the arithmetic; the difference is 1.5% "
-        "of the published value and exceeds the tolerance for this reason alone. Counted "
-        "as a match under the exception for the source's own calculation."),
+        "of the published value and exceeds the tolerance for this reason alone. It counts as "
+        "a match because the tool's value agrees with the calculation from the source's own "
+        "numbers; this exception applies to this comparison only."),
 }
 # Kaynağın kendi girdilerinin verdiği değer (aritmetik istisnası).
 _QUITA_T2_ARITMETIK: dict[str, float] = {"ttr": 121 / 202}
@@ -814,54 +831,14 @@ _BASLIK = """<!-- ÜRETİLMİŞ DOSYA — elle düzenlemeyin.
 
 # Doğrulama raporu
 
-Bu rapor her özniteliğin ürettiği sayıyı, dayandığı kaynağın **yayımladığı
-sayıyla** karşılaştırır. Amaç, bir sayı bir çalışmada kullanılmadan önce alanyazındaki
-değerle tuttuğunun görülebilmesidir.
+Bu rapor her özniteliğin ürettiği sayıyı, dayandığı kaynağın **yayımladığı sayıyla**
+karşılaştırır. Durumların, toleransın ve kanıt türlerinin anlamı:
+[Doğrulama sistemi](tr/aciklama/dogrulama.md).
 
-## Durumlar ne anlama geliyor
+✅ örtüşen · 🟡 belgelenmiş sapma · 🔍 açık · ❌ uyuşmazlık · ⚪ yalın tanım ·
+⚫ etiket oranı · 🔧 araca özgü · 📐 kalibre edilmiş. Tolerans: yayımlanan değerin %1'i.
 
-| | Anlamı |
-|---|---|
-| ✅ **örtüşen** | Kaynağın yayımladığı sayıyla tolerans içinde aynı. Küçük bir farkın nedeni biliniyorsa karşılaştırmanın altında not olarak yazılır. |
-| 🟡 **belgelenmiş sapma** | Fark **toleransın dışında** ve **nedeni yazılı**. Kaynağın ara değerleri yuvarlaması, ya da kaynağın sayılarının elle üretilmiş olması gibi. Sapmanın sonuca etkisi karşılaştırmada anlatılır. |
-| 🔍 **açık** | Kaynak formülü veriyor ama uygulanmış bir örnek vermiyor. Doğrulanabilir, henüz doğrulanmadı; formül ve sınır durumları kendi test dosyalarında sınanıyor. |
-| ❌ **uyuşmazlık** | **Açıklanmamış** fark. **Yayın kapısı:** bir tane bile varsa sürüm çıkmaz. |
-
-Aşağıdaki dört durum **doğrulama adayı değildir** — aranacak bir sayı yoktur:
-
-| | Anlamı |
-|---|---|
-| ⚪ **yalın tanım** | Alanyazın ölçüsü değil; kaynağı olmayan tanım (`punct_dash_ratio`, `uppercase_ratio`). |
-| ⚫ **etiket oranı** | Bir ölçü değil, dış bir şemanın kategorisini sayıyor (`pos_noun_ratio` → UD; `akana_case_loc_ratio` → Akana). Şema kategori tanımlar, ölçüm yayımlamaz. |
-| 🔧 **araca özgü** | Formül bir kaynaktan, **nereye uygulanacağı araçtan**. `sent_len_entropy` Shannon'ın entropisidir ama tümce uzunluklarına uygulanması aracın kararıdır. Kimse bu ölçüyü yayımlamadı, dolayısıyla karşılaştırılacak sayı da yok. |
-| 📐 **kalibre edilmiş** | Eşik aracın kendi kalibrasyonundan gelir (`short_sent_ratio`, `long_sent_ratio`). Aracı kendi kalibrasyonuyla sınamak, cevabı yine kendisinden almak olurdu. |
-
-Tolerans yayımlanan değerin **%1'i** (göreli). Kaynaklar ara değerleri
-yuvarlayarak bastığı için mutlak eşitlik beklenmiyor; göreli tolerans her
-ölçekte aynı anlama gelir.
-
-**Toleransı aşan fark otomatik olarak ❌ değildir.** Belirleyici olan farkın
-büyüklüğü değil, **nedeninin bilinip bilinmediğidir**: nedeni ölçülmüş ve
-yazılmışsa karşılaştırma 🟡, yazılmamışsa ❌ olur. Gerekçe bir mazeret değil, farkın
-nereden geldiğinin kanıtıdır ve ilgili karşılaştırmanın altında yazılıdır.
-
-**İstisna: kaynağın kendi hesabı.** Kaynak hem girdileri hem sonucu yayımlamışsa, sonuç o
-girdilerden yeniden hesaplanabilir. Yayımlanan sonuç bu hesapla tutmuyorsa (sözgelimi kaynak
-121 ÷ 202 = 0,599'u yuvarlamak yerine kesip 0,59 yazmışsa) ve aracın değeri kaynağın kendi
-girdileriyle yapılan hesapla aynıysa karşılaştırma ✅ sayılır; durum karşılaştırmanın altında
-yazılır. Bu istisna yalnız kaynağın kendi sayılarıyla denetlenebilen durumlar içindir.
-
-## Kanıtın iki türü
-
-**Uçtan uca** karşılaştırmalar kaynağın **metnini** çözümleme hattından geçirir — yani
-türceleme, seslem sayımı ve tümce bölme de sınanır. Bunlar en güçlü kanıttır.
-
-**Formül** karşılaştırmaları fonksiyona girdileri doğrudan verir (örneğin "seslem/sözcük
-2,2 ve sözcük/tümce 4"). Formülü ve katsayıları doğrular, çözümleme hattını
-doğrulamaz.
-
-Bu rapordaki sayılar testlerin denetlediği karşılaştırma tablosundan üretilir; rapor elle
-düzenlenmez ve her zaman testlerle aynıdır.
+Sayılar testlerin denetlediği karşılaştırma tablosundan üretilir; rapor elle düzenlenmez.
 
 """
 
@@ -872,58 +849,15 @@ _BASLIK_EN = """<!-- GENERATED FILE — do not edit by hand.
 
 # Verification report
 
-This report compares the number each feature produces against the number
-**published by the source it rests on**. The purpose is that before a number is used in a
-study, it can be seen to match the value in the literature.
+This report compares the number each feature produces against the number **published by the
+source it rests on**. What the statuses, the tolerance and the kinds of evidence mean:
+[The verification system](en/explanation/verification.md).
 
-## What the statuses mean
+✅ match · 🟡 documented deviation · 🔍 open · ❌ mismatch · ⚪ plain definition ·
+⚫ tag ratio · 🔧 tool-specific · 📐 calibrated. Tolerance: 1% of the published value.
 
-| | Meaning |
-|---|---|
-| ✅ **match** | Within tolerance of the number the source published. If the cause of a small difference is known, it is noted under the row. |
-| 🟡 **documented deviation** | The difference is **beyond the tolerance** and **the reason is written down** — the source rounded an intermediate value, or the source's own numbers were produced by hand, and so on. The effect of the deviation is explained in the row. |
-| 🔍 **open** | The source gives the formula but no applied example. Verifiable, not yet verified; the formula and its edge cases are tested in their own test files. |
-| ❌ **mismatch** | An **unexplained** difference. **Release gate:** a single one blocks a release. |
-
-The four statuses below are **not verification candidates** — there is no
-number to look for:
-
-| | Meaning |
-|---|---|
-| ⚪ **plain definition** | Not a literature measure; a definition without a source (`punct_dash_ratio`, `uppercase_ratio`). |
-| ⚫ **tag ratio** | Not a measure but a count of an external scheme's categories (`pos_noun_ratio` → UD; `akana_case_loc_ratio` → Akana). A scheme defines categories; it does not publish measurements. |
-| 🔧 **tool-specific** | The formula comes from a source, **the application is this library's**. `sent_len_entropy` is Shannon's entropy, but applying it to sentence lengths is the tool's choice. Nobody has published this measure, so there is no number to compare against. |
-| 📐 **calibrated** | The threshold comes from this library's own calibration (`short_sent_ratio`, `long_sent_ratio`). Testing the tool against its own calibration would be reading its own answer sheet. |
-
-The tolerance is **1% relative** to the published value. Sources print rounded
-intermediate values, so exact equality is not expected; a relative tolerance
-means the same thing at every scale.
-
-**Exceeding the tolerance does not automatically make a row ❌.** What decides
-is not the size of the difference but **whether its cause is known**: if the
-cause has been measured and written down the row is 🟡, and if it has not the
-row is ❌. A reason is not an excuse: it is evidence of where the difference
-came from, and it is written under the row.
-
-**Exception: the source's own calculation.** When a source publishes both the inputs and the
-result, the result can be recomputed from those inputs. If the published result does not
-agree with that calculation (for instance, the source truncated 121 ÷ 202 = 0.599 to 0.59
-instead of rounding it) and the tool's value equals the calculation from the source's own
-inputs, the row counts as ✅; the case is written under it. The exception applies only where
-the source's own numbers allow the check.
-
-## Two kinds of evidence
-
-**End-to-end** rows push the source's **own text** through the pipeline, so
-tokenisation, syllabification and sentence splitting are tested too. This is
-the strongest evidence.
-
-**Formula** rows feed the inputs to the function directly (for example
-"syllables per word 2.2 and words per sentence 4"). They verify the formula
-and its coefficients, not the pipeline.
-
-The numbers in this report are generated from the comparison table the tests check; the
-report is not edited by hand and always agrees with the tests.
+The numbers are generated from the comparison table the tests check; the report is not
+edited by hand.
 
 """
 
@@ -957,43 +891,33 @@ _KANIT_ADI = {
 _METIN = {
     "tr": {
         "dil_adi": {"tr": "Türkçe", "en": "İngilizce"},
-        "bolum": "\n## {etiket} — {anahtar} anahtar, {satir} satır\n\n"
-                 "Bir anahtarın birden çok kaynak örneği olabilir; her biri "
-                 "ayrı satır.\n\n",
+        "ozet_bolum": "\n## Özet\n",
+        "ozet_dil": "\n### {etiket} — {anahtar} anahtar\n\n",
+        "ortak": "\n## İki dilde aynı — {anahtar} anahtar\n\n"
+                 "Bu satırlar dile bağlı değildir, iki dilde aynı sonucu verir. Bir anahtarın "
+                 "birden çok kaynak örneği olabilir; her biri ayrı satırdır.\n\n",
+        "ozgu": "\n## {etiket} — {anahtar} anahtar\n\n",
+        "ozgu_adi": {"tr": "Yalnız Türkçede", "en": "Yalnız İngilizcede"},
         "ozet_basligi": ("Durum", "Öznitelik sayısı"),
         "ozet_aday": ("**Doğrulama adayı — {k} öznitelik** ({n} karşılaştırma: bir öznitelik, "
                       "mümkün olduğunda birden çok yayımlanmış örnekle sınanmıştır)\n\n"),
         "ozet_disi": "\n\n**Doğrulama adayı olmayan — {k} öznitelik.** "
                      "Bunlarda aranacak yayımlanmış bir sayı yoktur.\n\n",
-        "olculen_basligi": "\n\n### Sayısal karşılaştırması olanlar\n\n",
+        "olculen_basligi": "\n### Sayısal karşılaştırması olanlar\n\n",
         "olculen_sutun": "| Anahtar | Kaynak | Örnek | Kanıt | Beklenen "
                          "| Araç | Fark | Durum |\n",
         "sapma": "\n**`{anahtar}` sapması:** {gerekce}\n",
         "not": "\n**`{anahtar}` notu:** {gerekce}\n",
         "kalan_basligi": "\n### 🔍 Açık — doğrulanabilir, henüz doğrulanmadı\n\n",
-        "kalan_ozet": "{n} anahtar. Kaynak formülü yayımlamış ama o formülün "
-                      "uygulandığı bir sayısal örnek vermemiş. Nicel dilbilimde "
-                      "bu olağandır. `yule_k` başka bir durumdur: Yule (1944) K "
-                      "değerlerini basar, ama bunları tek bir sözcük sınıfının, "
-                      "çoğunlukla adların, sözlükbirimleriyle hesaplar. Araç bütün "
-                      "sözcüklerin yüzey biçimini saydığı için aynı girdiyle "
-                      "karşılaştırılamaz. Bu öznitelikler **test "
-                      "edilmiyor demek değildir** — formül ve sınır durumları "
-                      "kendi test dosyalarında sınanıyor; burada takip edilen "
-                      "yalnız *kaynağın sayısıyla* karşılaştırma.\n\n",
+        "kalan_ozet": "{n} anahtar. Kaynak formülü yayımlamış, ama formülü bir metne "
+                      "uygulayıp sonucunu vermemiş.\n\n",
         "kalan_sutun": "| Anahtar | Kaynak | Durum |\n|---|---|---|\n",
         "disi_basligi": "\n### Doğrulama adayı olmayanlar\n\n",
-        "disi_ozet": "{n} anahtar. ⚪ olanlar yalın tanım (`punct_dash_ratio`, "
-                     "`uppercase_ratio`): alanyazın ölçüsü değil. "
-                     "⚫ olanlar bir ölçü değil, dış bir etiket şemasının "
-                     "kategorisini sayıyor; şema kategori tanımlar, ölçüm "
-                     "yayımlamaz. 🔧 araca özgü olanların formülü bir kaynaktan gelir "
-                     "ama uygulaması araca aittir; 📐 kalibre edilmiş olanların "
-                     "eşiği aracın kalibrasyonundan gelir. Hiçbirinde aranacak "
-                     "bir sayı yok.\n\n",
+        "disi_ozet": "{n} anahtar. Bunlarda aranacak yayımlanmış bir sayı yoktur.\n\n",
         "hece": "\n## Seslemlere ayırma — {tam}/{top}\n\n"
-                "Seslemlere ayırma sekiz `syllable_*` anahtarını ve üç Türkçe "
-                "okunabilirlik formülünü birden besliyor. Aşağıdaki "
+                "Seslemlere ayırma sekiz `syllable_*` anahtarını ve seslem kullanan üç "
+                "Türkçe okunabilirlik formülünü (Ateşman, Çetinkaya-Uzun, Bezirci-Yılmaz) "
+                "birden besliyor. Aşağıdaki "
                 "karşılaştırma **sayıyı değil bölütlemeyi** sınıyor: yanlış "
                 "yerden bölünmüş bir sözcük doğru sayıda seslem verebilir, sayı "
                 "karşılaştırması onu yakalamaz.\n\n"
@@ -1022,44 +946,34 @@ _METIN = {
     },
     "en": {
         "dil_adi": {"tr": "Turkish", "en": "English"},
-        "bolum": "\n## {etiket} — {anahtar} keys, {satir} rows\n\n"
-                 "A key may have more than one worked example in its source; "
-                 "each one is its own row.\n\n",
+        "ozet_bolum": "\n## Summary\n",
+        "ozet_dil": "\n### {etiket} — {anahtar} keys\n\n",
+        "ortak": "\n## The same in both languages — {anahtar} keys\n\n"
+                 "These rows do not depend on the language and give the same result in both. "
+                 "A key may have more than one worked example in its source; each one is its "
+                 "own row.\n\n",
+        "ozgu": "\n## {etiket} — {anahtar} keys\n\n",
+        "ozgu_adi": {"tr": "Turkish only", "en": "English only"},
         "ozet_basligi": ("Status", "Features"),
         "ozet_aday": ("**Verification candidates — {k} features** ({n} comparisons: where possible, "
                       "a feature was tested against more than one published example)\n\n"),
         "ozet_disi": "\n\n**Not verification candidates — {k} features.** There is "
                      "no published number to look for in these.\n\n",
-        "olculen_basligi": "\n\n### Keys with a numeric comparison\n\n",
+        "olculen_basligi": "\n### Keys with a numeric comparison\n\n",
         "olculen_sutun": "| Key | Source | Example | Evidence | Expected "
                          "| Tool | Diff | Status |\n",
         "sapma": "\n**`{anahtar}` deviation:** {gerekce}\n",
         "not": "\n**`{anahtar}` note:** {gerekce}\n",
         "kalan_basligi": "\n### 🔍 Open — verifiable, not yet verified\n\n",
-        "kalan_ozet": "{n} keys. The source published the formula but never "
-                      "applied it to anything and printed the result. In "
-                      "quantitative linguistics this is ordinary. `yule_k` is a "
-                      "different case: Yule (1944) prints K values, but computes "
-                      "them on the lemmas of a single word class, mostly nouns. The "
-                      "tool counts the surface forms of all words, so the two cannot "
-                      "be compared on the same input. These rows are **not untested** — "
-                      "their formulas and edge cases are tested in their own "
-                      "test files. What is tracked here is only the comparison "
-                      "*against the source's number*.\n\n",
+        "kalan_ozet": "{n} {keys}. The source published the formula but did not apply it "
+                      "to a text and print the result.\n\n",
         "kalan_sutun": "| Key | Source | Status |\n|---|---|---|\n",
         "disi_basligi": "\n### Not verification candidates\n\n",
-        "disi_ozet": "{n} keys. The ⚪ ones are plain definitions "
-                     "(`punct_dash_ratio`, `uppercase_ratio`) — not literature "
-                     "measures. The ⚫ ones are tag ratios: not measures at all but "
-                     "counts of an external tag scheme's categories; a scheme "
-                     "defines categories, it does not publish measurements. "
-                     "The 🔧 tool-specific ones take their formula from a source but "
-                     "their application is this library's; the 📐 calibrated ones take "
-                     "their threshold from this library's calibration. None of them has "
-                     "a number to look for.\n\n",
+        "disi_ozet": "{n} {keys}. There is no published number to look for in these.\n\n",
         "hece": "\n## Syllabification — {tam}/{top}\n\n"
-                "Syllabification feeds eight `syllable_*` keys and all three "
-                "Turkish readability formulas at once. The comparison below "
+                "Syllabification feeds eight `syllable_*` keys and the three "
+                "Turkish readability formulas that use syllables (Ateşman, Çetinkaya-Uzun, "
+                "Bezirci-Yılmaz) at once. The comparison below "
                 "tests **the split, not the count**: a word broken in the "
                 "wrong place can still yield the right number of syllables, "
                 "and a count comparison would not catch it.\n\n"
@@ -1150,46 +1064,80 @@ def uret(dil: str = "tr") -> str:
     """Raporu ``dil`` ("tr" | "en") ile üretir.
 
     İki dil aynı ölçümleri gösterir; yalnız düz yazı değişir. Künyeler ve
-    kaynak adları registry'den geldiği için zaten İngilizce.
+    kaynak adları registry'den geldiği için zaten İngilizce. Dile bağlı olmayan
+    satırlar bir kez, "iki dilde aynı" bölümünde listelenir.
     """
     m = _METIN[dil]
     parcalar = [_BASLIK_DIL[dil]]
+    satirlar = {lang: rapor_satirlari(lang) for lang in ("tr", "en")}
+
+    # Özet dil başına: aday sayıları iki dilde farklıdır.
+    parcalar.append(m["ozet_bolum"])
     for lang in ("tr", "en"):
-        satirlar = rapor_satirlari(lang)
-        n_anahtar = len({s["anahtar"] for s in satirlar})
-        parcalar.append(m["bolum"].format(etiket=m["dil_adi"][lang],
-                                          anahtar=n_anahtar,
-                                          satir=len(satirlar)))
-        parcalar.append(_ozet(satirlar, dil))
-        parcalar.append(m["olculen_basligi"])
-        parcalar.append(m["olculen_sutun"])
-        parcalar.append("|---|---|---|---|---|---|---|---|\n")
-        olculen = [s for s in satirlar if s["beklenen"] is not None]
-        kanit = _KANIT_ADI[dil]
-        for s in olculen:
-            parcalar.append(
-                f"| `{s['anahtar']}` | {s['kaynak']} | {_dilde(s['ornek'], dil)} "
-                f"| {kanit.get(s['tur'], s['tur'])} "
-                f"| {s['beklenen']:.3f} | {s['bizim']:.3f} | {s['fark']:+.3f} "
-                f"| {_SIMGE[s['durum']]} |\n")
-        if not olculen:
-            parcalar.append("| — | — | — | — | — | — | — | — |\n")
-        for s in olculen:
-            if s["gerekce"]:
-                # Örtüşen karşılaştırmanın gerekçesi sapma değil, nottur.
-                sablon = m["not"] if s["durum"] == BIREBIR else m["sapma"]
-                parcalar.append(sablon.format(anahtar=s["anahtar"],
-                                              gerekce=_dilde(s["gerekce"], dil)))
+        parcalar.append(m["ozet_dil"].format(
+            etiket=m["dil_adi"][lang], anahtar=len({s["anahtar"] for s in satirlar[lang]})))
+        parcalar.append(_ozet(satirlar[lang], dil) + "\n")
+
+    # Dile bağlı olmayan satırlar bir kez, sonra yalnız bir dile özgü olanlar
+    # (2026-12-05, Efe: iki dil bölümü satırların çoğunu tekrarlıyordu).
+    def imza(s):
+        return (s["anahtar"], s["kaynak"], _dilde(s["ornek"], dil), s["beklenen"],
+                None if s["bizim"] is None else round(s["bizim"], 6), s["durum"],
+                _dilde(s["gerekce"], dil))
+
+    from collections import Counter
+    en_imza = Counter(imza(s) for s in satirlar["en"])
+    ortak, yalniz_tr = [], []
+    for s in satirlar["tr"]:
+        if en_imza[imza(s)]:
+            en_imza[imza(s)] -= 1
+            ortak.append(s)
+        else:
+            yalniz_tr.append(s)
+    tr_imza = Counter(imza(s) for s in ortak)
+    yalniz_en = []
+    for s in satirlar["en"]:
+        if tr_imza[imza(s)]:
+            tr_imza[imza(s)] -= 1
+        else:
+            yalniz_en.append(s)
+
+    bloklar = [(m["ortak"], ortak)]
+    for lang, kume in (("tr", yalniz_tr), ("en", yalniz_en)):
+        bloklar.append((m["ozgu"].replace("{etiket}", m["ozgu_adi"][lang]), kume))
+    kanit = _KANIT_ADI[dil]
+    for baslik, kume in bloklar:
+        parcalar.append(baslik.format(anahtar=len({s["anahtar"] for s in kume})))
+        olculen = [s for s in kume if s["beklenen"] is not None]
+        if olculen:
+            parcalar.append(m["olculen_basligi"])
+            parcalar.append(m["olculen_sutun"])
+            parcalar.append("|---|---|---|---|---|---|---|---|\n")
+            for s in olculen:
+                parcalar.append(
+                    f"| `{s['anahtar']}` | {s['kaynak']} | {_dilde(s['ornek'], dil)} "
+                    f"| {kanit.get(s['tur'], s['tur'])} "
+                    f"| {s['beklenen']:.3f} | {s['bizim']:.3f} | {s['fark']:+.3f} "
+                    f"| {_SIMGE[s['durum']]} |\n")
+            for s in olculen:
+                if s["gerekce"]:
+                    # Örtüşen karşılaştırmanın gerekçesi sapma değil, nottur.
+                    sablon = m["not"] if s["durum"] == BIREBIR else m["sapma"]
+                    parcalar.append(sablon.format(anahtar=s["anahtar"],
+                                                  gerekce=_dilde(s["gerekce"], dil)))
         # 🔍 açık ve "aday olmayan" ayrı bölümler — tek listede toplamak
         # aranacak sayısı olanla olmayanı karıştırıyordu.
-        acik = [s for s in satirlar if s["durum"] == ACIK]
-        disi = [s for s in satirlar if s["durum"] in ADAY_OLMAYAN]
-        for baslik, ozet, kume in ((m["kalan_basligi"], m["kalan_ozet"], acik),
-                                   (m["disi_basligi"], m["disi_ozet"], disi)):
-            parcalar.append(baslik)
-            parcalar.append(ozet.format(n=len(kume)))
+        acik = [s for s in kume if s["durum"] == ACIK]
+        disi = [s for s in kume if s["durum"] in ADAY_OLMAYAN]
+        for alt_baslik, ozet, alt in ((m["kalan_basligi"], m["kalan_ozet"], acik),
+                                      (m["disi_basligi"], m["disi_ozet"], disi)):
+            if not alt:
+                continue
+            parcalar.append(alt_baslik)
+            # "1 key", "3 keys"; the Turkish templates have no {keys} and ignore it.
+            parcalar.append(ozet.format(n=len(alt), keys="key" if len(alt) == 1 else "keys"))
             parcalar.append(m["kalan_sutun"])
-            for s in kume:
+            for s in alt:
                 parcalar.append(f"| `{s['anahtar']}` | {s['kaynak']} "
                                 f"| {_SIMGE[s['durum']]} |\n")
 

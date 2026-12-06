@@ -100,3 +100,19 @@ def test_bos_girdi():
     for girdi in ((), (((0, "PUNCT", "punct", 0),),)):
         sonuc = dependency_features(girdi)
         assert len(sonuc) == 16 and all(math.isnan(v) for v in sonuc.values())
+
+
+def test_emoji_is_not_a_word_when_the_texts_are_given():
+    """An emoji spaCy tags INTJ does not end the sentence (2026-12-03, Efe)."""
+    cumle = ((0, "ADV", "advmod", 1), (1, "ADJ", "root", 1), (2, "INTJ", "discourse", 1))
+    metin = (("Çok", "güzel", "😀"),)
+    assert dependency_features((cumle,))["sentfinal_intj_ratio"] == 1.0
+    sonuc = dependency_features((cumle,), sentence_tokens=metin)
+    assert sonuc["sentfinal_adj_ratio"] == 1.0 and sonuc["sentfinal_intj_ratio"] == 0.0
+    yalniz = dependency_features((((0, "INTJ", "root", 0),),), sentence_tokens=(("😀",),))
+    assert math.isnan(yalniz["sentfinal_intj_ratio"])
+
+
+def test_texts_out_of_line_with_dep_data_raise():
+    with pytest.raises(ValueError, match="aligned"):
+        dependency_features((IKI_KELIME,), sentence_tokens=(("Ali", "geldi"),))

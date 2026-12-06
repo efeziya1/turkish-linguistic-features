@@ -24,14 +24,14 @@ değerinde kalır ([ayrıntı](tr/nasil/parametreler.md)).
 | Yazar | 137 | 30 |
 | Yazı | 4.321 | 1.485 |
 | Ölçülen sözcük | 2.108.445 | 1.078.604 |
-| **Ölçülen tümce** | **198.395** | **52.743** |
+| **Ölçülen tümce** | **198.358** | **52.743** |
 
 Türkçe yazar sayısı, kümelerdeki yazar klasörü adları büyük-küçük harf, Türkçe harf ve
 boşluk farkları birleştirilerek sayıldı; aynı yazar kümeler arasında farklı yazılmış
 olabiliyor (`canDundar` / `candundar`), ham adlarla sayım 162 verir.
 
-Tam derlem kullanıldı, örnekleme yapılmadı. Metinler paylaşılmaz, yalnız sayılar
-yayımlanır. Tümceler ve sözcükler `sentence` grubunun saydığı gibi, aracın varsayılan
+Tam derlem kullanıldı, örnekleme yapılmadı; tekrarlanan yazılar çıkarıldı. Metinler
+paylaşılmaz, yalnız sayılar yayımlanır. Tümceler ve sözcükler `sentence` grubunun saydığı gibi, aracın varsayılan
 tümce kuralı ve varsayılan sözcüğüyle sayıldı; ikisinin örnekli tanımı
 [Kavramlar](tr/aciklama/kavramlar.md#sozcuk-ve-tumce) sayfasında. Bir tümcenin uzunluğu
 içindeki sözcük sayısıdır. Yalnız bu uzunluklar gerektiği için başka öznitelik hesaplanmadı.
@@ -42,7 +42,7 @@ eşiği oradan türetmek döngüsel olurdu.
 
 ### Ham yüzdelik tablosu
 
-| Yüzdelik | TR (n = 198.395) | EN (n = 52.743) |
+| Yüzdelik | TR (n = 198.358) | EN (n = 52.743) |
 |---|---|---|
 | 5. | 2,0 | 5,0 |
 | 10. | 3,0 | 7,0 |
@@ -109,7 +109,7 @@ Roman, teknik metin, konuşma dökümü, şiir, hukuk metni ya da ders kitabınd
 uygun olacağı **garanti değildir**.
 
 Ayrıca `short_sent_ratio` ve `long_sent_ratio` **iki dilde kıyaslanamaz**: aynı
-isimli sütun iki dilde farklı eşikle ölçülür. Ortak eşik isterseniz **iki alanı
-da** açıkça verin, örneğin `FeatureParams(short_sent_threshold=5,
-long_sent_threshold=30)`, ve aynı nesneyi iki dile geçirin. Yalnız birini
-verirseniz öteki yine dile göre uygulanır.
+isimli sütun iki dilde farklı eşikle ölçülür. Ortak eşik isteniyorsa **iki alan
+da** açıkça verilmeli, örneğin `FeatureParams(short_sent_threshold=5,
+long_sent_threshold=30)`, ve aynı nesne iki dile geçirilmelidir. Yalnız biri
+verilirse öteki yine dile göre uygulanır.

@@ -1,12 +1,12 @@
-# Metni parçalara böl
+# Metni parçalara bölmek
 
 ## Neden gerekli
 
 Sözcüksel zenginlik (İng. *lexical richness*) öznitelikleri **metin uzunluğundan
-etkilenir.** TTR uzun metinde mutlaka düşer, `hapax_ratio` düşer, `yule_k` değişir. 50.000
+etkilenir.** TTR ve `hapax_ratio` metin uzadıkça düşme eğilimindedir. 50.000
 sözcüklük bir romanla 800 sözcüklük bir köşe yazısı aynı tabloda karşılaştırılırsa
-ölçülen şey üslup değil, uzunluk olur. `mattr`, `mtld` ve `vocd_d` TTR'den
-daha az etkilenir ama uzunluktan bağımsız değildir
+ölçülen şey üslup değil, uzunluk olur. `mattr`, `hdd` ve `msttr` TTR'den
+daha az etkilenir
 ([ölçüm örneği](https://github.com/efeziya1/turkish-linguistic-features/blob/main/examples/09_uzunluk_duyarliligi.py)).
 
 Çözüm: hepsini aynı boya getirmek.
@@ -58,10 +58,10 @@ Artık 75 sözcük, yani parçanın %75'i: `1.0` eşiğinin altında, `0.5`'in
     sözcük gider. Derlemdeki kısa dosyalar hiç parça
     üretmeyebilir.
 
-## Derlemde doğrudan kullanın
+## Derlemde doğrudan kullanmak
 
 Bir derlemi parçalamak için `analyze_corpus`'a `segment_size` vermek yeter:
-[Derlemi CSV'ye çıkar](korpus.md#dosyalar-parcalara-bolerek-analiz-edin).
+[Derlemi CSV'ye çıkarmak](korpus.md#dosyalar-parcalara-bolerek-analiz-etmek).
 
 ## Tam imza
 

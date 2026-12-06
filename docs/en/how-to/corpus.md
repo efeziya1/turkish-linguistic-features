@@ -2,7 +2,7 @@
 
 ## Directory layout
 
-`analyze_corpus` recognises three layouts on its own. Every row carries a
+`analyze_corpus` recognizes three layouts on its own. Every row carries a
 `label` and a `source`.
 
 **1. Subfolders — the folder name is the label:**
@@ -30,8 +30,9 @@ source `"1"`). The two layouts can coexist in one folder.
 
 **3. A single CSV or TSV file** — `analyze_corpus("corpus.csv")`. Each row is one text. The
 column headers are `text`, `label` and `source`; the Turkish ones are accepted too
-(`metin`, `etiket`, `kaynak`). Only the text column is required; without a source column the
-file name is used. A `.tsv` file is read as tab-separated.
+(`metin`, `etiket`, `kaynak`). Only the text column is required; without a `source` column, or
+where a row's `source` cell is empty, the row's `source` is the file name and the row number,
+header not counted (`corpus.csv` → `corpus-1`, `corpus-2`…). A `.tsv` file is read as tab-separated.
 
 ??? note "All accepted headers"
 
@@ -45,7 +46,7 @@ The label does not have to be an author: period, genre, grade level, experimenta
 whatever you are measuring.
 
 Files must be **UTF-8**; if any is not, you get a list of all of them before the analysis
-starts. If an error occurs while a text is analysed, the run stops and the message says
+starts. If an error occurs while a text is analyzed, the run stops and the message says
 which file it stopped at.
 
 ## Two calls
@@ -61,7 +62,7 @@ Where the file is saved: [Tutorial, step 7](../getting-started.md#7-turn-a-corpu
 
 ## What comes out
 
-One row per file: 3 rows, 226 columns. 226 columns = 223 features plus three identity
+One row per file: 3 rows, 232 columns. 232 columns = 229 features plus three identity
 columns:
 
 ```text
@@ -72,8 +73,8 @@ label=author_b  source=text3     segment_id=0  ttr=1.0
 
 | Column | Meaning |
 |---|---|
-| `label` | Folder name |
-| `source` | File name, without the extension |
+| `label` | Depending on the layout, the folder name, the part of the file name before the first underscore, or the CSV's `label` column |
+| `source` | The file name without the extension, or the CSV's `source` column |
 | `segment_id` | Segment number; always `0` unless you pass `segment_size` |
 
 The CSV header:

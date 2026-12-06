@@ -1,4 +1,4 @@
-"""Öznitelik registry — 198 statik anahtarın tek doğruluk kaynağı (T19).
+"""Öznitelik registry — 205 statik anahtarın tek doğruluk kaynağı (T19).
 
 ``describe_feature(key)`` bir anahtar hakkında bilinen her şeyi tek çağrıda
 döndürür: ne ölçtüğü, nasıl hesaplandığı, hangi ölçekte olduğu, hangi
@@ -6,7 +6,7 @@ döndürür: ne ölçtüğü, nasıl hesaplandığı, hangi ölçekte olduğu, h
 kadar metin gerektirdiği ve künyesi. Kullanıcı üç ayrı sözlüğe bakmak zorunda
 kalmasın diye tek giriş noktası budur.
 
-Taban şema **TR 223 · EN 193**: 198 statik anahtardan dile özgü olanlar + iki dilde
+Taban şema **TR 229 · EN 199**: 204 statik anahtardan dile özgü olanlar + iki dilde
 aynı 32 ``char_*``.
 ``custom_ngrams`` istenmedikçe anahtar üretmez, bu yüzden toplama girmez.
 13 grup = 11 statik + 2 dinamik.
@@ -28,6 +28,7 @@ from ._registry_texts import (
     FEATURE_CITATIONS,
     FEATURE_DESCRIPTIONS,
     FEATURE_FORMULAS,
+    FEATURE_INTERPRETATIONS,
     FEATURE_REQUIRES,
 )
 
@@ -122,6 +123,7 @@ STATIC_GROUP_KEYS: dict[str, tuple[str, ...]] = {
     ),
     "phonological": (
         'vowel_ratio', 'front_vowel_ratio', 'back_vowel_ratio',
+        'vowel_count', 'consonant_count', 'consonant_ratio',
         'harmony_fronting_ratio', 'harmony_rounding_ratio',
         'syllable_count', 'syllable_mean', 'syllable_1_ratio', 'syllable_2_ratio',
         'syllable_3_ratio', 'syllable_4_ratio', 'syllable_5_ratio', 'syllable_6plus_ratio',
@@ -129,7 +131,7 @@ STATIC_GROUP_KEYS: dict[str, tuple[str, ...]] = {
     ),
     "readability": (
         'bezirci_yilmaz', 'atesman', 'cetinkaya_uzun', 'flesch_reading_ease',
-        'flesch_kincaid_grade', 'smog', 'ari', 'coleman_liau', 'lix',
+        'flesch_kincaid_grade', 'smog', 'ari', 'coleman_liau', 'lix', 'rix',
         'polysyllabic_word_ratio', 'long_word_ratio',
         'kalyoncu_kl', 'kalyoncu_ttr', 'kalyoncu_kco', 'kalyoncu_yco', 'kalyoncu_ocu',
         'kalyoncu_k1', 'kalyoncu_k2', 'kalyoncu_k3', 'kalyoncu_k4',
@@ -140,7 +142,7 @@ STATIC_GROUP_KEYS: dict[str, tuple[str, ...]] = {
         'punct_exclamation_ratio', 'punct_colon_ratio', 'punct_dash_ratio', 'punct_ellipsis_ratio',
         'punct_paren_ratio', 'punct_quote_ratio', 'punct_question_ratio', 'punct_char_ratio', 'punct_entropy',
         'consecutive_punct_ratio', 'whitespace_ratio', 'punct_variety', 'uppercase_ratio',
-        'all_caps_word_ratio',
+        'all_caps_word_ratio', 'emoji_count', 'emoji_ratio', 'emoji_variety',
     ),
 }
 
@@ -255,6 +257,8 @@ FEATURE_SCALES: dict[str, str] = {
     "dislegomena_count": "count",
     "para_count": "count",
     "syllable_count": "count",
+    "vowel_count": "count",
+    "consonant_count": "count",
     "punct_count": "count",
     "word_len_mean": "length",
     "entropy": "nats",
@@ -302,7 +306,7 @@ FEATURE_SCALES: dict[str, str] = {
     # morphological_akana
     "akana_agglutination_depth": "length",
     "akana_suffix_bigram_entropy": "nats",
-    "akana_verb_suffix_diversity": "count",
+    "akana_verb_suffix_diversity": "score",     # mean of sample counts, not whole
     # phonological
     "syllable_mean": "length",
     "sent_syllable_mean": "length",
@@ -313,6 +317,9 @@ FEATURE_SCALES: dict[str, str] = {
     # punctuation
     "punct_entropy": "nats",
     "punct_variety": "count",
+    "emoji_count": "count",
+    "emoji_variety": "count",
+    "emoji_ratio": "score",            # emoji / words, can exceed 1
 }
 
 
@@ -442,8 +449,11 @@ def describe_feature(key: str, lang: str | None = None) -> dict:
     -------
     dict
         ``key``, ``group``, ``group_label``, ``description``, ``formula``,
-        ``scale``, ``inputs``, ``params``, ``requires``, ``citation``,
+        ``interpretation``, ``scale``, ``inputs``, ``params``, ``requires``, ``citation``,
         ``references``, ``definitions``.
+        ``interpretation`` says what a value means for the text (higher = …, score bands,
+        grade levels), from the cited source; ``None`` where the description already says it
+        or the source gives no reading (2026-12-03, Efe).
         ``definitions`` = ``{terim: {"name", "source", "description"}}``: formülün
         kullandığı terimlerin (``sentence``, ``word``, ``syllable``…) tlf'deki tanımı,
         kuralı kimin koyduğu (``tlf``, ``spacy``, ``akana``, ``textstat``,
@@ -483,6 +493,7 @@ def describe_feature(key: str, lang: str | None = None) -> dict:
         "group_label": GROUP_LABELS[grup],
         "description": FEATURE_DESCRIPTIONS.get(key) or FEATURE_DESCRIPTIONS.get(grup, ""),
         "formula": FEATURE_FORMULAS.get(key) or FEATURE_FORMULAS.get(grup, ""),
+        "interpretation": FEATURE_INTERPRETATIONS.get(key),
         # 🔴 Köşeli parantez bilerek: eksik bir grup KeyError fırlatmalı.
         # `.get(grup, "")` olsaydı yeni bir grup eklenip kaydı unutulduğunda
         # `scale` sessizce "" olur ve kullanıcının ölçekleme kodu bunu

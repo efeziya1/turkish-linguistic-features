@@ -2,10 +2,10 @@
 
 ## Why it matters
 
-Lexical richness features are **sensitive to text length**. TTR always
-falls as a text gets longer, `hapax_ratio` falls, `yule_k` changes. Put a 50,000-word novel
-and an 800-word column in the same table, and what you measure is not style but length. `mattr`, `mtld` and `vocd_d` are less
-sensitive than TTR but not independent of length
+Lexical richness features are **sensitive to text length**. TTR and
+`hapax_ratio` tend to fall as a text gets longer. Put a 50,000-word novel
+and an 800-word column in the same table, and what you measure is not style but length. `mattr`, `hdd` and `msttr` are less
+sensitive than TTR
 ([measured example](https://github.com/efeziya1/turkish-linguistic-features/blob/main/examples/09_uzunluk_duyarliligi.py)).
 
 The fix is to bring everything to the same size.

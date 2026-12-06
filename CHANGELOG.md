@@ -1,16 +1,20 @@
 # Changelog
 
-## [0.4.0] - 2026-11-29
+## [0.4.0] - 2026-12-05
 
 This release replaces the Turkish morphological analyser: Akana instead of Zeyrek. Keys that
 came from Zeyrek are renamed, and Turkish morphology, lemma and part-of-speech values change.
 Code that reads `zeyrek_*` keys or selects the `morphological_zeyrek` group must be updated.
-Keys: Turkish 223, English 193: both languages now count the same 32 letters (`char_*`).
+Keys: Turkish 229, English 200: both languages now count the same 32 letters (`char_*`).
 The Turkish lemma is now the stem (dictionary entry plus derivational suffixes), so
 lemma-based values change.
 
 ### Added
 
+- `rix` (English): Anderson's (1983) Rix, long words per sentence, with the source's own rules:
+  a word is any piece bounded by white space, a long word has 7 or more characters besides
+  hyphens, punctuation and brackets, and a colon or semicolon also ends a sentence. English
+  keys: 199 → 200.
 - **The same 32 letters in both languages.** `char_*` counts the Turkish and English alphabets
   together in both languages: Turkish gains `char_q_ratio`, `char_w_ratio`, `char_x_ratio`,
   English gains `char_ç_ratio`, `char_ğ_ratio`, `char_ı_ratio`, `char_ö_ratio`, `char_ş_ratio`,
@@ -22,6 +26,10 @@ lemma-based values change.
   `word_count`, `len(units["sentences"])` equals `sent_count` and the syllables add up to
   `syllable_count`; lemmas, tags and syllables line up with the words (`nan` syllables where
   the reading cannot be taken from the text).
+- `ngram_matches(text, n)`: given a whole number instead of a phrase, lists every run of `n`
+  words in the text with its count, most frequent first (`1`: word forms, `2`: two-word
+  sequences). Counted like phrases: lowercased written forms, within a sentence, overlaps
+  included. New `top=` keeps only the most frequent entries, with a number or a phrase.
 - **New keys:** `heaps_k` and `heaps_r2` (intercept and fit of the Heaps line, Heaps 1978
   p.207), `sent_len_std` and `sent_len_iqr` (spread of sentence lengths, Yule 1939). Keys:
   Turkish 217 → 221, English 187 → 191.
@@ -30,6 +38,18 @@ lemma-based values change.
   syllables, mean length per frequency class). It falls as texts grow, so `brevity_b_window`
   averages it over sliding windows of `brevity_window` words (500), like `mattr`; both give
   `nan` for texts shorter than the window. Keys: Turkish 221 → 223, English 191 → 193.
+- **Emoji:** `emoji_count`, `emoji_ratio` (emoji per word) and `emoji_variety` (distinct emoji;
+  skin tone does not make another emoji), in the `punctuation` group. One emoji is what shows
+  as one picture (👍🏽, 🇹🇷, 1️⃣); © ® ™ written plainly display as text and are not counted. No
+  citation: plain definitions. Keys: Turkish 223 → 226, English 193 → 196.
+- **Vowels and consonants:** `vowel_count`, `consonant_count` and `consonant_ratio`
+  (consonants / letters; with `vowel_ratio` it adds up to 1), in the `phonological` group. A
+  consonant is a letter that is not a vowel (`y` too, in English). No citation: plain
+  definitions. Keys: Turkish 226 → 229, English 196 → 199.
+- `describe_feature` returns `interpretation`: what a value says about the text, from the cited
+  source (what a higher value means, score bands, grade levels), for 37 measures whose reading is
+  not plain from the description, `None` for the rest. The feature reference shows it in a new
+  column.
 
 ### Changed
 
@@ -104,9 +124,15 @@ lemma-based values change.
   read by its name (`b` = be; Turkish `ğ` = yumuşak ge and `w` = dabılyu, 3 each).
 - **Turkish Roman numerals** of two or more letters are read as numbers (`III’te` = üçte), and
   with a dot as ordinals (`XVI. yüzyıl` = on altıncı).
-- **Threshold calibration re-measured with 0.4.0:** Turkish columns now give 198,395 sentences
+- **Threshold calibration re-measured with 0.4.0:** Turkish columns now give 198,358 sentences
   (was 198,225) and English columns 52,743 (was 52,745); the thresholds (TR 4/17, EN 8/32) do
   not change.
+- **Faster analysis**, Turkish above all: spaCy's Turkish lemmatizer is no longer loaded (the
+  lemmas come from Akana), and words and syllables are counted once per text. Values do not
+  change.
+- `segment_text` counts words exactly as `analyze` does: `geldi.Sonra` is two words where a
+  sentence ends inside it, so a segment of `segment_size` words has that many in `analyze`.
+  Counting by words now needs the language's spaCy model (only its tokenizer runs).
 
 ### Removed
 
@@ -117,20 +143,92 @@ lemma-based values change.
 
 ### Fixed
 
+- **Clear errors for wrong arguments, before any model is loaded or file is read.** A wrong
+  kind of argument raises `TypeError`, a wrong value `ValueError`, and the message shows the
+  right form: a text that is not a `str`, `groups="lexical"` (was split into letters),
+  `params` that is not a `FeatureParams`, `segment_size=True` or `10.5`, `min_fill` outside
+  0–1 (gave an empty list), a `phrase` that is neither a list nor a whole number, `save_csv`
+  given something other than a list of rows. `analyze_corpus` now checks `custom_ngrams` and
+  the segmenting arguments before reading the corpus.
+- **NumPy and pandas inputs.** Phrases, `groups` and `custom_ngrams` may be NumPy arrays or
+  pandas Series, and `n`, `top` NumPy whole numbers. NumPy numbers in `FeatureParams` no
+  longer turn values into `np.float64`.
+- `save_csv([])` gives a `UserWarning` instead of silently writing no file.
+- Two different `custom_ngrams` phrases that make the same key (`["a", "b"]` and `["a_b"]` →
+  `ngram_a_b_count`) raise `ValueError` before the analysis; one count silently overwrote the
+  other.
+- A text of only whitespace is empty for every feature: all `nan`, as for `""`. The character
+  keys gave numbers for it (`char_count`, `whitespace_ratio = 1.0`) while the word keys gave
+  `nan`.
+- **Emoji at a word's edge is removed like punctuation** (`güzel😀` → `güzel`). The emoji made the
+  word unreadable, so its syllables were `nan` and it counted as a different word form. Emoji is
+  Unicode's `Extended_Pictographic` (© ® ™ included, `°` and `₺` not), read through the `regex`
+  package, now a declared dependency (it came with nltk). A keycap (1️⃣) is removed whole, not
+  turned into its digit.
+- `sentfinal_*`, `arc_len_mean` and `parse_depth_mean` use the library's word rule: a token with
+  no letter or digit (an emoji, which spaCy may tag `INTJ`) is not a word. A text of only an
+  emoji gave `sentfinal_intj_ratio = 1.0` with `word_count = 0`.
+- A CSV/TSV corpus without a `source` column, or with an empty `source` cell, gives the row the
+  file name and its row number as `source` (`corpus-1`, `corpus-2`…); such rows used to get the
+  bare file name or an empty `source`, so they could only be told apart by their order.
+- `FeatureParams` checks every field when created. A wrong value used to fail later inside
+  `analyze` with a message that did not name the field (`window must be positive: 0`), or gave
+  a silent `nan` (`mtld_threshold=2.0`).
+- `surface_per_lemma` cites Xanthos & Gillis (2010), whose mean size of paradigm it computes; it
+  cited the Universal Dependencies feature table, which defines tags, not this measure. It is now
+  a literature measure and is verified against the source's worked example (1.5).
+- `akana_verb_suffix_diversity` has the scale `score`, not `count`: it is a mean over samples
+  and is not a whole number.
+- `front_vowel_ratio` and `back_vowel_ratio` are shares of the vowels, not of all letters, as in
+  Harrison, Dras & Kapicioglu (2002); the two add up to 1, and both are kept. With no vowel they
+  are NaN. They and `harmony_fronting_ratio` now cite Harrison, Dras & Kapicioglu (2002) and are
+  literature measures; `harmony_rounding_ratio` is tool-specific: the rule is from Göksel &
+  Kerslake (2005), the measure is the library's.
+- The `hapax_ratio` citation says that de Vel (2000) counts only words of 3 or more characters
+  and this library counts all words.
+- Stale counts in the docs corrected (features without a citation, secondary citations,
+  verified features, the group example); a test now checks every count against the code.
+- More stale numbers in the docs corrected: the feature counts in the site description and
+  the API page, the number of public names and of works in the bibliography, and the
+  verification table by group. The test checks these too.
+- The docs give the supported versions (Python 3.10 and later, spaCy 3.8 and later 3.x)
+  instead of the versions the tool was tested with.
+- The threshold calibration page says that repeated articles were removed from the corpora.
+- The limitations page explains syllable counting in both languages: the forms read aloud the
+  same way, then what is specific to Turkish and to English.
+- The bibliography also lists the works the docs cite: Kalyoncu & Memiş (2024) and Kalyoncu et
+  al. (2026).
+- Docs corrections: `describe_feature`'s `lang` defaults to `None`; the verification table by
+  group lists every group; `guiraud_r`, not `heaps_beta`, is a secondary citation; TTR tends to
+  fall with length rather than always falling; a corpus's `label` and `source` columns; the `+`
+  in `custom_ngrams` works in Turkish only.
+- The README says how to cite the tool, the landing page is in both languages throughout, and
+  English text in the docs uses American spelling.
+- The letter `ğ` read on its own counts four syllables (yumuşak ge), not three.
+- `rr_mcintosh` is computed from the unrounded repeat rate; the rounded one gave 1.000001
+  when every lemma occurs once, above the documented [0, 1].
 - `kalyoncu_kl` applies Kalyoncu's rule 2 (an inflected form of a listed word is in the list)
   to forms Akana reads as one fixed adverb or postposition: `içinde` is found as `iç`,
   `sırasında` as `sıra`, `dünyada` as `dünya`. Only readings with inflectional suffixes are
   tried; derived words stay out (rule 3 is not applied). On the 57 TOMA texts the mean distance
   from the expert values drops: KL 2.72 → 2.15, K2 2.80 → 2.39, K3 2.77 → 2.40, K4 2.75 →
   2.17.
+- Kalyoncu values: words written with a capital İ or I (`İçinde`, `HAKKINDA`, `2-Işık`) are
+  lowercased the Turkish way, so they are found like their lowercase forms.
+- An ordinal after an opening quote or bracket (`(III. Selim`, `(10. madde)`, `"1. Şube`) no
+  longer ends a sentence; it used to split the sentence in two.
+- A punctuation mark between `yüzde`, `bin`, `milyon` or `milyar` and the number
+  (`yüzde – 26. Genç`) no longer makes the number an ordinal word in a sentence that ends there.
 - `question_sent_ratio` counts sentences ending in `?!` or `?..`.
 - A number before a capitalised word ends the sentence when it has four digits or follows
-  `yüzde`, `bin`, `milyon` or `milyar` (`Yıl 1953. Bunun…`); it is read as a number, not an
-  ordinal.
+  `yüzde`, `bin`, `milyon`, `milyar`, `sayısı` or `ortalaması` (`Yıl 1953. Bunun…`); it is
+  read as a number, not an ordinal.
 - English: a list number after a sentence end or a colon (`scars. 2. Obama`) is no longer a
   sentence of its own.
 - Invisible characters (soft hyphen, zero-width space) are removed on input; they split words
   and left their syllables uncounted.
+- `segment_text` finds a sentence end the same way `analyze` does when an invisible character
+  (soft hyphen, zero-width space) sits next to it.
 - **Words and sentences come from the same boundaries.** Where the sentence rule ends a
   sentence inside a whitespace unit (`geldi.Sonra`, the space left out), the word ends there
   too, so `word_count`, the sentence lengths, the readability formulas and `text_units` count
@@ -151,6 +249,9 @@ lemma-based values change.
 - Install commands for optional packages use double quotes (`pip install "wordfreq>=3.0"`)
   in the README, the getting-started pages and the `MissingDependencyWarning` hint. With
   single quotes the command failed in Windows `cmd.exe`, which reads `>` as a redirect.
+- A missing spaCy model gets its own install command in the error (`tr_core_news_lg`: its
+  Hugging Face wheel); it used to get the default model's. A name that is not a known model
+  gets the list of known models.
 - `analyze` and `analyze_corpus` check the language and group names before loading the model
   or reading the corpus.
 - `analyze_corpus` raises `ValueError` for a file that is not `.csv`/`.tsv`; a single `.txt`

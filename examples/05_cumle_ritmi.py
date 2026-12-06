@@ -2,15 +2,15 @@
 
 Ortalama tümce uzunluğu tek başına az şey söyler: iki yazar aynı ortalamayla
 biri hep orta boy, öteki kısa ve çok uzun tümceleri karıştırarak yazabilir.
-Üslup çoğu zaman **değişkenlikte** durur. Bu script korpustaki her etiket
-için ortalama, medyan ve kısa/uzun tümce oranını yan yana koyar;
+Üslup çoğu zaman **değişkenlikte** durur. Bu betik derlemdeki her etiket
+için ortalama, ortanca ve kısa/uzun tümce oranını yan yana koyar;
 kısa ve uzun tümcelerin toplam payı ("uçlar") ritmin ne kadar dalgalı
 olduğunu gösterir.
 
-    python examples/05_cumle_ritmi.py korpus/
+    python examples/05_cumle_ritmi.py derlem/
 
-Argüman verilmezse demo korpus kullanılır. Beklenen düzen
-``korpus/Etiket_Başlık.txt``; etiket dosya adının ``_`` öncesinden gelir.
+Argüman verilmezse demo derlem kullanılır. Beklenen düzen
+``derlem/Etiket_Başlık.txt``; etiket dosya adının ``_`` öncesinden gelir.
 Aynı etiketin birden çok dosyası varsa hepsinin parçaları birlikte sayılır.
 """
 
@@ -21,13 +21,13 @@ from pathlib import Path
 import turkish_linguistic_features as tlf
 from _demo import demo_korpus_yaz
 
-PARCA_BOYUTU = 1500        # gerçek korpus için (sözcük)
+PARCA_BOYUTU = 1500        # gerçek derlem için (sözcük)
 DEMO_PARCA_BOYUTU = 60     # demo metinleri ~100 sözcük
 DIL = "tr"
 CIKTI_DIZINI = Path("examples/output")
 OLCULER = {
     "sent_len_mean": "ortalama",
-    "sent_len_median": "medyan",
+    "sent_len_median": "ortanca",
     "short_sent_ratio": "kısa",
     "long_sent_ratio": "uzun",
 }
@@ -37,10 +37,10 @@ def main() -> None:
     if len(sys.argv) > 1:
         korpus, parca_boyutu = Path(sys.argv[1]), PARCA_BOYUTU
         if not korpus.is_dir():
-            sys.exit(f"Korpus dizini bulunamadı: {korpus}")
+            sys.exit(f"Derlem dizini bulunamadı: {korpus}")
     else:
         korpus, parca_boyutu = CIKTI_DIZINI / "demo_korpus", DEMO_PARCA_BOYUTU
-        print(f"Korpus verilmedi; demo korpus kullanılıyor: {korpus}\n")
+        print(f"Derlem verilmedi; demo derlem kullanılıyor: {korpus}\n")
         demo_korpus_yaz(korpus)
 
     # Yalnız `sentence` grubu: satırlar yalnız tümce ölçülerini taşır. Süre az kısalır;

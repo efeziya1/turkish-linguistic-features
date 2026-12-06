@@ -92,15 +92,19 @@ DURUMLAR: dict[str, tuple[tuple, tuple]] = {
     "punctuation.punct_char_ratio": (("",), (".",)),
     "punctuation.punct_entropy": (("",), (".",)),
     "punctuation.punct_variety": (("",), (".",)),
+    "punctuation.emoji_features": (("", 0), ("😀", 0)),
     "punctuation.punctuation_ratios": (("",), ("ev.",)),
     "punctuation.uppercase_ratio": (([],), (["Ev"],)),
     "punctuation.whitespace_ratio": (("",), (" ",)),
     "words.cumle_birimleri": (("", [], "tr"), ("Ev.", [["Ev", "."]], "tr")),
     "words.cumle_metinleri": (("", []), ("Ev.", [["Ev", "."]])),
+    "words.is_word_token": (("",), ("😀",)),
     "sentences.cumle_sayisi": (([], ".?!", "tr"), (["ev"], ".?!", "tr")),
     "readability.english_readability_formulas": (("", []), ("Home.", ["Home", "."])),
     "readability.general_readability_formulas": (("", [], "tr"), ("Ev.", ["Ev", "."], "tr")),
     "words.kelime_birimleri": (("", "tr"), ("ev", "tr")),
+    "words.sentence_groups": (("", [], []), ("Ev.", [["Ev", "."]], [("Ev", True, 0, 3)])),
+    "words.strip_word_edges": (("",), ("ev.",)),
     "words.tumce_kesimleri": (("", []), ("Ev.", [["Ev", "."]])),
     "sentences.kural_cumleleri": (([], "tr"), (["Ev", "."], "tr")),
     "readability.turkish_readability_formulas": (("", []), ("Ev.", ["Ev", "."])),
@@ -118,6 +122,7 @@ DURUMLAR: dict[str, tuple[tuple, tuple]] = {
     "syntactic.sentence_stats": (([],), ([["ev"]],)),
     "syntactic.verb_distance_stats": (([],), (POS_EV,)),
     "syntactic.word_ngram_counts": (([], []), ([[("ev", "NOUN")]], [["ev"]])),
+    "syntactic.word_ngram_frequencies": (([], 2), ([[("ev", "NOUN")]], 1)),
     "syntactic.word_ngram_matches": (([], ["ev"]), ([[("ev", "NOUN")]], ["ev"])),
 }
 for _ad in ("akana_agglutination_depth", "case_suffix_ratios", "akana_derivational_suffix_ratio",
@@ -131,8 +136,11 @@ def _public_fonksiyonlar() -> dict[str, object]:
     sonuc = {}
     for m in MODULLER:
         mod = importlib.import_module(f"turkish_linguistic_features.{m}")
-        for ad, f in inspect.getmembers(mod, inspect.isfunction):
-            if f.__module__ == mod.__name__ and not ad.startswith("_"):
+        # A cached function (``functools.lru_cache``) is a wrapper: look at the function inside.
+        for ad, f in inspect.getmembers(mod, callable):
+            asil = inspect.unwrap(f)
+            if (inspect.isfunction(asil) and asil.__module__ == mod.__name__
+                    and not ad.startswith("_")):
                 sonuc[f"{m.split('.')[-1]}.{ad}"] = f
     return sonuc
 

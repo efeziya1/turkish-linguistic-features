@@ -21,18 +21,24 @@ DEFINITION_INFO: dict[tuple[str, str], tuple[str, str]] = {
         "Like default, but ';' also ends a sentence (Kincaid et al. 1975)."),
     ("sentence", "cetinkaya"): ("tlf",
         ". ? ! : ( ) … all end a sentence, ':' without condition (Çetinkaya & Uzun 2010)."),
+    ("sentence", "anderson"): ("tlf",
+        ". ? ! : ; end a sentence; lowercase direct speech after a closing quote "
+        "(\"Where?\" he asked.) does not (Anderson 1983)."),
     ("sentence", "spacy_parser"): ("spacy",
         "Sentence boundaries predicted by the spaCy model's dependency parser; tlf does not change them."),
     # ── word ──
     ("word", "space_unit"): ("tlf",
         "Whitespace-separated piece of the raw text with edge punctuation stripped, containing a "
         "letter or digit; the library's default word."),
+    ("word", "white_space_piece"): ("tlf",
+        "Any piece of the raw text bounded by white space, punctuation and symbols included "
+        "(Anderson 1983)."),
     ("word", "space_unit_with_symbols"): ("tlf",
         "space_unit plus pieces made only of listed symbols (% $ + …)."),
     ("word", "pos_token"): ("tlf",
         "A spaCy token whose POS tag is not PUNCT or SYM; numbers count."),
     ("word", "akana_analysed_word"): ("akana",
-        "A space_unit that Akana can analyse; Akana's disambiguator picks the analysis "
+        "A space_unit that Akana can analyze; Akana's disambiguator picks the analysis "
         "(frequency score + rules on nearby words)."),
     ("word", "space_unit_numbers_read"): ("tlf",
         "space_unit, but a word with digits counts as the words it is read as (1968 = 5)."),
@@ -43,7 +49,7 @@ DEFINITION_INFO: dict[tuple[str, str], tuple[str, str]] = {
         "The lemma the spaCy model gives the word's first non-punctuation token, lowercased."),
     ("type", "akana_lemma"): ("akana",
         "Akana's dictionary entry plus derivational suffixes, inflection dropped (gazetecilerin → "
-        "gazeteci), lowercased, verbs without -mak/-mek; unanalysed words: part before the apostrophe."),
+        "gazeteci), lowercased, verbs without -mak/-mek; unanalyzed words: part before the apostrophe."),
     # ── token ──
     # ── syllable (per language) ──
     ("syllable", "vowel_count"): ("tlf",
@@ -71,11 +77,17 @@ DEFINITION_INFO: dict[tuple[str, str], tuple[str, str]] = {
         "Every non-whitespace character of the raw text, punctuation included."),
     ("character", "raw_character"): ("tlf",
         "Every character of the raw text, whitespace included."),
+    ("character", "non_punctuation_character"): ("tlf",
+        "Any character but punctuation, hyphens and brackets; digits and symbols count "
+        "(Anderson 1983)."),
     ("character", "sentence_text_character"): ("tlf",
         "Characters of the sentence as written; edge whitespace dropped, whitespace runs count as one."),
     # ── long_word ──
     ("long_word", "7_plus_letters"): ("tlf",
         "A word with seven or more letters (Björnsson 1968)."),
+    ("long_word", "7_plus_characters"): ("tlf",
+        "A word with seven or more characters once hyphens, punctuation and brackets are left "
+        "out; digits and symbols count (Anderson 1983)."),
     # ── paragraph ──
     ("paragraph", "blank_line"): ("tlf",
         "Text between blank lines; a single line break does not separate paragraphs."),
@@ -98,7 +110,7 @@ DEFINITION_INFO: dict[tuple[str, str], tuple[str, str]] = {
     # ── Kalyoncu (2025) ──
     ("stem", "akana_lemma_derivations"): ("tlf",
         "The word's Turkish lemma (Akana dictionary entry plus derivational suffixes); stops at "
-        "voice, compound-verb, copula or verbal suffixes; unanalysed words lowercased."),
+        "voice, compound-verb, copula or verbal suffixes; unanalyzed words lowercased."),
     ("verbal", "akana_verbal_tag"): ("tlf",
         "A word whose Akana analysis has an infinitive, participle or converb tag; noun + -ken "
         "excluded."),

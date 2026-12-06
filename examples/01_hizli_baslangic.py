@@ -15,10 +15,10 @@ import turkish_linguistic_features as tlf
 # Ayarlar en üstte, tek yerde.
 METIN = (
     "Kütüphane bir metni sayılara çevirir. Sayılar metnin ne kadar çeşitli bir "
-    "söz varlığı kullandığını, cümlelerinin ne kadar uzun olduğunu ve hangi "
+    "söz varlığı kullandığını, tümcelerinin ne kadar uzun olduğunu ve hangi "
     "sözcük türlerinin ne sıklıkla geçtiğini betimler. Yorum okuyucuya kalır; "
     "kütüphane ölçer, karar vermez. Bu kısa paragraf örnek olsun diye burada "
-    "duruyor ve kendi metninizle değiştirilebilir. Metni değiştirdiğinizde "
+    "duruyor ve başka bir metinle değiştirilebilir. Metin değiştirildiğinde "
     "tablodaki bütün sayılar da değişir, çünkü her sayı yalnız bu metinden "
     "hesaplanır. Bazı öznitelikler asgari uzunluk ister; metin kısa kalırsa "
     "onlar ölçülemez ve NaN döner."

@@ -1,4 +1,4 @@
-# Derlemi CSV'ye çıkar
+# Derlemi CSV'ye çıkarmak
 
 Derlem (İng. *corpus*), birlikte çözümlenecek metinlerdir. Bu sayfa bir derlemi tek
 seferde öznitelik tablosuna çevirmeyi anlatır.
@@ -34,7 +34,8 @@ Dikkat: `metin_1.txt` gibi bir adda da ilk kısım etiket olur (label `"metin"`,
 **3. Tek bir CSV ya da TSV dosyası** — `analyze_corpus("derlem.csv")`. Her satır bir
 metindir. Sütun başlıkları `text` (metin), `label` (etiket) ve `source` (kaynak) olur;
 Türkçeleri de kabul edilir (`metin`, `etiket`, `kaynak`). Yalnız metin sütunu zorunludur;
-kaynak sütunu yoksa dosyanın adı kullanılır. `.tsv` dosyası sekmeyle ayrılmış okunur.
+`source` sütunu yoksa ya da bir satırın `source` hücresi boşsa o satırın `source` değeri, dosyanın
+adı ve başlık sayılmadan satırın numarasıdır (`derlem.csv` → `derlem-1`, `derlem-2`…). `.tsv` dosyası sekmeyle ayrılmış okunur.
 
 ??? note "Kabul edilen bütün başlıklar"
 
@@ -58,11 +59,11 @@ satirlar = tlf.analyze_corpus("derlem/", lang="tr")
 tlf.save_csv(satirlar, "oznitelikler.csv")
 ```
 
-Dosyanın nereye kaydedildiği: [Öğretici, 7. adım](../baslangic.md#7-bir-derlemi-tabloya-cevirin).
+Dosyanın nereye kaydedildiği: [Öğretici, 7. adım](../baslangic.md#7-bir-derlemi-tabloya-cevirmek).
 
 ## Ne çıkıyor
 
-Her dosya bir satır: 3 satır, 226 sütun. 226 sütun = 223 öznitelik (İng. *feature*) + üç
+Her dosya bir satır: 3 satır, 232 sütun. 232 sütun = 229 öznitelik (İng. *feature*) + üç
 kimlik sütunu:
 
 ```text
@@ -73,8 +74,8 @@ label=yazar_b  source=metin3     segment_id=0  ttr=1.0
 
 | Sütun | Ne |
 |---|---|
-| `label` | Klasör adı |
-| `source` | Dosya adı (uzantısız) |
+| `label` | Düzene göre klasör adı, dosya adının ilk alt çizgiden önceki kısmı ya da CSV'nin `label` sütunu |
+| `source` | Dosya adı (uzantısız) ya da CSV'nin `source` sütunu |
 | `segment_id` | Parça numarası; `segment_size` verilmediyse hep `0` |
 
 CSV başlığı:
@@ -83,7 +84,7 @@ CSV başlığı:
 label,source,segment_id,lemma_count,word_count,word_len_mean,entropy,yu...
 ```
 
-## İlerlemeyi görün
+## İlerlemeyi görmek
 
 Derlem büyükse:
 
@@ -97,7 +98,7 @@ satirlar = tlf.analyze_corpus("derlem/", lang="tr", show_progress=True)
   [3/3] metin3 #0
 ```
 
-## Dosyaları parçalara bölerek analiz edin
+## Dosyaları parçalara bölerek analiz etmek
 
 ```python
 satirlar = tlf.analyze_corpus("derlem/", lang="tr", segment_size=1000)
@@ -130,7 +131,7 @@ Tümce uzunluğu dağılımını etiketlere göre karşılaştıran çalışan �
     varsayılan `min_fill=1.0` ile **atılır**.
 
     Neden ve ne zaman parçalamak gerekir →
-    [Metni parçalara böl](segmentleme.md).
+    [Metni parçalara bölmek](segmentleme.md).
 
 ## Tam imza
 

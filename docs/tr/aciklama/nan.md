@@ -22,10 +22,10 @@ len(kisa), len(nan_olan)
 ```
 
 ```text
-(223, 44)
+(229, 44)
 ```
 
-223 öznitelikten **44'ü** `nan`'dır. Örnekler:
+229 öznitelikten **44'ü** `nan`'dır. Örnekler:
 
 ```text
 ['aspect_imp_ratio', 'aspect_perf_ratio', 'aspect_prog_ratio', 'dugast_u',
@@ -59,14 +59,11 @@ Buradaki **sözcük** aracın varsayılan sözcüğüdür
 ([Kavramlar](kavramlar.md#sozcuk-ve-tumce)). `segment_text`'in `segment_size` değeri de
 aynı sözcüğü sayar: 100 sözcüklük parça 100 sözcük isteyen bir ölçüye yeter.
 
-Metin sınırın altındaysa `nan` döner. Sınırların bir kısmı kaynaktan gelir
-(`mtld` için "texts as short as 100 tokens can be used"), bir kısmı
-matematikten: `mattr` tek pencerede düz TTR'ye döner, yani "hareketli
-ortalama" olmaktan çıkar — o yüzden eşik `2 × pencere`dir.
+Metin sınırın altındaysa `nan` döner.
 
 ### 2. Gereken yapı yok
 
-`akana_derivational_suffix_ratio` metinde hiç türetme eki bulamazsa paydası sıfır
+`akana_derivational_suffix_ratio` metinde hiç ek bulamazsa paydası sıfır
 olur. `parse_depth_mean` tümce ayrıştırılamazsa değer üretemez.
 `verb_dist_mean` metinde en az iki eylem yoksa ölçülemez. Hiç eylem içermeyen bir metinde
 eylemlerin zaman ve görünüş oranları hesaplanamaz.
@@ -89,6 +86,9 @@ oz = tlf.analyze(metin, lang="tr", warn=False)
 Hesaplanamayan değer sıfırla doldurulmaz, çünkü sıfır gerçek bir değerdir: Hiç adıl
 içermeyen bir metnin adıl oranı 0'dır ve bu, metin hakkında bir bilgidir. Hesaplanamayan
 değeri sıfırla göstermek bu iki durumu birbirine karıştırırdı.
+
+Boş metinde (hiç karakter yoksa ya da yalnız boşluk varsa) bütün öznitelikler `nan`'dır.
+Yalnız noktalamadan oluşan bir metin boş değildir: sözcük sayısı gerçek bir 0'dır.
 
 ## `nan` dönmeyen ama yanıltan durum: paragraf
 

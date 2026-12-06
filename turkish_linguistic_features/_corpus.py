@@ -6,9 +6,12 @@ Ayrı dosya, çünkü üç iş üç yerde durmalı: ``file_loader`` okur ve par�
 
 from __future__ import annotations
 
+from os import PathLike
 from typing import TYPE_CHECKING
 
 from ._analyze import _girdileri_denetle, analyze
+from ._checks import _as_phrases, _check_params, _check_segmenting
+from .features.syntactic import _obekleri_denetle
 from .file_loader import _load_corpus
 
 if TYPE_CHECKING:
@@ -89,7 +92,8 @@ def analyze_corpus(path: str | Path, lang: str = "tr",
         ``path`` yoksa.
     ModelNotFoundError
         Dil modeli ya da (İngilizce) ``cmudict`` kurulu değilse; mesaj kurulum
-        komutunu içerir. Korpus okunmadan önce denetlenir.
+        komutunu içerir. ``cmudict`` korpus okunmadan önce, dil modeli ilk metin
+        işlenirken denetlenir.
     ValueError
         Desteklenmeyen dil ya da bilinmeyen öznitelik grubu; korpus okunmadan önce denetlenir.
         ``path`` klasör ya da ``.csv``/``.tsv`` olmayan bir dosyaysa (tek metin için ``analyze``).
@@ -103,9 +107,17 @@ def analyze_corpus(path: str | Path, lang: str = "tr",
     segment_text : Yalnız parçalama, analiz yok.
     save_csv : Dönen kayıtları CSV'ye yazar.
     """
-    _girdileri_denetle(lang, groups)             # korpusu okumadan önce
+    groups = _girdileri_denetle(lang, groups)    # korpusu okumadan önce
+    _check_params(params)
+    if segment_size is not None:
+        _check_segmenting(segment_size, min_fill, unit)
+    if not isinstance(path, (str, PathLike)):
+        raise TypeError(f"path must be a folder or a .csv/.tsv file path, not {path!r}")
+    if custom_ngrams is not None:
+        custom_ngrams = _as_phrases(custom_ngrams)
+        _obekleri_denetle(custom_ngrams, lang)
     kayitlar = _load_corpus(path, segment_size=segment_size, min_fill=min_fill,
-                            unit=unit, lang=lang)
+                            unit=unit, lang=lang, model=model)
 
     satirlar: list[dict[str, object]] = []
     for i, kayit in enumerate(kayitlar, 1):

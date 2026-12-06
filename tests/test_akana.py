@@ -126,6 +126,15 @@ def test_tumce_cozumsuz_turce_bicimi():
     assert AkanaBackend().analyze_sentence([]) == []
 
 
+@pytest.mark.parametrize("word", ["içinde", "İçinde", "İÇİNDE"])
+def test_inflected_roots_use_turkish_lowercase(word):
+    """A capitalised İçinde gets the same root as içinde. Python's ``str.lower()`` turns İ into
+    i plus a combining dot, so the form no longer matched its lemma (2026-12-05)."""
+    backend = AkanaBackend()
+    sentence = [word, "kaldı"]
+    assert backend.inflected_roots(sentence, backend.analyze_sentence(sentence))[0] == ("iç",)
+
+
 # ── özel ad aralıkları (Akana NER; 0.4.0, Efe, 2026-11-25) ────────────
 
 

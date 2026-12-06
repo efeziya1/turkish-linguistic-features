@@ -12,16 +12,43 @@ alır. Saf hesap; paket içinden yalnız L0'ı ve ``units``i görür.
 from __future__ import annotations
 
 import re
+from bisect import bisect_right
 from collections.abc import Sequence
+
+import regex
 
 from ..alphabet import _dil_denetle, _kucuk_harf
 from .spoken_forms import SEMBOLLER, roma_sayi
 
-__all__ = ["cumle_birimleri", "cumle_metinleri", "kelime_birimleri", "tumce_kesimleri",
-           "word_units"]
+__all__ = ["cumle_birimleri", "cumle_metinleri", "is_word_token", "kelime_birimleri",
+           "sentence_groups", "strip_word_edges", "tumce_kesimleri", "word_units"]
 
 # Kelime biriminin kenarından atılan noktalama.
 _KENAR = ".,;:!?…\"'“”‘’«»()[]{}–—-/*"
+
+# Emoji at a word's edge is dropped like edge punctuation (2026-12-03, Efe): ``güzel😀`` is the
+# word ``güzel``. Emoji is Unicode's own ``Extended_Pictographic`` (😀 ❤ ⚽ © ™, not ° or ₺,
+# which are read aloud), with the parts that build one emoji: skin tone, flag letters, the
+# joiner U+200D and the variation selectors. A keycap (1️⃣ #️⃣) is an emoji as a whole and is
+# not turned into its digit.
+_EMOJI_PARCA = (r"(?:[0-9#*]\uFE0F?\u20E3|[\p{Extended_Pictographic}\p{Emoji_Modifier}"
+                r"\p{Regional_Indicator}\u200D\uFE0E\uFE0F\u20E3])+")
+_EMOJI_KENAR = regex.compile(rf"^{_EMOJI_PARCA}|{_EMOJI_PARCA}$")
+
+
+def strip_word_edges(birim: str) -> str:
+    """Edge punctuation and edge emoji off a unit, until neither is left (``"güzel!😀"`` →
+    ``güzel``)."""
+    while True:
+        yeni = _EMOJI_KENAR.sub("", birim.strip(_KENAR))
+        if yeni == birim:
+            return birim
+        birim = yeni
+
+
+def is_word_token(token: str) -> bool:
+    """A token is a word when, edges stripped, a letter or digit is left: not ``😀`` or ``1️⃣``."""
+    return any(c.isalnum() for c in strip_word_edges(token))
 
 def kelime_birimleri(raw_text: str, lang: str,
                      kesimler: Sequence[int] = ()) -> tuple[list[str], list[str]]:
@@ -65,12 +92,17 @@ def word_units(raw_text: str, lang: str,
     parcalar = [(p, b, b + len(p)) for m in re.finditer(r"\S+", raw_text)
                 for p, b in _kesimden_bol(m.group(), m.start(), kesimler)]
     out: list[tuple[str, bool, int, int]] = []
+    # The word before a number is the last chunk with a letter or digit, as in the sentence
+    # rule: ``yüzde ? 26. Genç`` reads ``yüzde``, not ``?`` (2026-12-05, Efe).
+    onceki_sozcuk = ""
     for i, (ham, bas, son) in enumerate(parcalar):
-        birim = ham.strip(_KENAR)
+        onceki = onceki_sozcuk
+        if any(c.isalnum() for c in ham):
+            onceki_sozcuk = ham
+        birim = strip_word_edges(ham)
         if not birim:
             continue
         sonrakiler = [p for p, _, _ in parcalar[i + 1:i + 2]]
-        onceki = parcalar[i - 1][0] if i else ""
         sayi_mi = birim.isdigit() or roma_sayi(birim) is not None       # 3. kat, XVI. yüzyıl
         if lang == "tr" and sayi_mi and _ordinal_dot(ham, birim, onceki, sonrakiler):
             birim += "."
@@ -81,17 +113,20 @@ def word_units(raw_text: str, lang: str,
     return out
 
 
-# Words before a number that is a quantity, never an ordinal: ``yüzde 26.``, ``372 bin 262.``.
-_MIKTAR_ONU = frozenset({"yüzde", "bin", "milyon", "milyar"})
+# Words before a number that is a quantity, never an ordinal: ``yüzde 26.``, ``372 bin 262.``,
+# ``parlamentoların sayısı 19.``, ``yaş ortalaması 24.``. "sayısı" and "ortalaması" were added
+# after a count in the column corpus: every number after them before a capital ended a
+# sentence (5 and 1 cases; 2026-12-05, Efe).
+_MIKTAR_ONU = frozenset({"yüzde", "bin", "milyon", "milyar", "sayısı", "ortalaması"})
 
 
 def _sayi_tumce_sonu(sayi: str, onceki: str, sonraki: str) -> bool:
     """A number, a dot, then a capitalised word: the dot ends the sentence, not an ordinal.
 
     It does when the number has four digits (``Yıl 1953. Bunun``) or comes after ``yüzde``,
-    ``bin``, ``milyon`` or ``milyar`` (``yüzde 26. Genç``). In KEMİK columns and news every
-    sampled case ended a sentence (2026-11-29, Efe). The word rule and the sentence rule both
-    use this.
+    ``bin``, ``milyon``, ``milyar``, ``sayısı`` or ``ortalaması`` (``yüzde 26. Genç``). In
+    KEMİK columns and news every sampled case ended a sentence (2026-11-29, Efe). The word rule
+    and the sentence rule both use this.
     """
     if not (sayi.isdigit() and sonraki.lstrip(_KENAR)[:1].isupper()):
         return False
@@ -136,9 +171,31 @@ def tumce_kesimleri(raw_text: str, cumleler: list[list[str]]) -> list[int]:
 
 
 def cumle_birimleri(raw_text: str, cumleler: list[list[str]], lang: str) -> list[list[str]]:
-    """Cümle başına kelime birimleri: her cümlenin metni (``cumle_metinleri``)
-    ``kelime_birimleri`` ile sayılır (varsayılan kelime tanımı, 2026-10-06, Efe)."""
-    return [kelime_birimleri(m, lang)[0] for m in cumle_metinleri(raw_text, cumleler)]
+    """Cümle başına kelime birimleri: the text's words (``kelime_birimleri``) grouped by the
+    sentence they stand in, so every group counts the same words (2026-12-05)."""
+    return sentence_groups(raw_text, cumleler,
+                           word_units(raw_text, lang, tumce_kesimleri(raw_text, cumleler)))
+
+
+def sentence_groups(raw_text: str, cumleler: list[list[str]],
+                    units: Sequence[tuple[str, bool, int, int]]) -> list[list[str]]:
+    """The words of ``units`` (``word_units`` of the whole text) per sentence of ``cumleler``.
+
+    A word belongs to the sentence whose text (``cumle_metinleri``) it starts in. Sentence
+    texts end at whitespace or at an in-word cut, where ``word_units`` splits too, so no word
+    is cut in two. Joined, the groups are the text's words in order.
+    """
+    baslar, konum = [], 0
+    for metin in cumle_metinleri(raw_text, cumleler):
+        baslar.append(konum)
+        konum += len(metin)
+    if not baslar:
+        return []
+    gruplar: list[list[str]] = [[] for _ in baslar]
+    for birim, kelime_mi, bas, _ in units:
+        if kelime_mi:
+            gruplar[bisect_right(baslar, bas) - 1].append(birim)
+    return gruplar
 
 
 def cumle_metinleri(raw_text: str, cumleler: list[list[str]]) -> list[str]:
