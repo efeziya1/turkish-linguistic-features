@@ -7,6 +7,7 @@ from training.data.examples import (  # noqa: E402
     UPOS,
     Collator,
     SentenceExample,
+    Vocab,
     WordExample,
     assign_window,
     build_vocab,
@@ -15,6 +16,7 @@ from training.data.examples import (  # noqa: E402
     is_evaluated,
     is_trained,
     read_examples,
+    ud_tags,
     windows,
     write_examples,
 )
@@ -29,10 +31,10 @@ def test_cand_tags_groups_after_derivation():
 
 def test_is_trained_needs_two_candidates_and_a_correct_one():
     t = (("Noun", 0),)
-    assert is_trained(WordExample("x", (t, t), ("x", "x"), (1,), "NOUN", "_", "x"))
-    assert not is_trained(WordExample("x", (t, t), ("x", "x"), (), "NOUN", "_", "x"))  # out of candidates
-    assert not is_trained(WordExample("x", (t,), ("x",), (0,), "NOUN", "_", "x"))  # single candidate
-    assert is_evaluated(WordExample("x", (t, t), ("x", "x"), (), "NOUN", "_", "x"))
+    assert is_trained(WordExample("x", (t, t), ("x", "x"), (1,), "NOUN", "_", "x", ()))
+    assert not is_trained(WordExample("x", (t, t), ("x", "x"), (), "NOUN", "_", "x", ()))  # out of candidates
+    assert not is_trained(WordExample("x", (t,), ("x",), (0,), "NOUN", "_", "x", ()))  # single candidate
+    assert is_evaluated(WordExample("x", (t, t), ("x", "x"), (), "NOUN", "_", "x", ()))
 
 
 def test_examples_jsonl_roundtrip(tmp_path):
@@ -72,7 +74,7 @@ def test_collator_pads_with_false_masks():
 
 
 def test_encode_long_sentence_scores_every_word_in_one_window():
-    words = tuple(WordExample(f"w{i}", ((("Noun", 0),),) * 2, ("a", "a"), (0,), "NOUN", "_", "a")
+    words = tuple(WordExample(f"w{i}", ((("Noun", 0),),) * 2, ("a", "a"), (0,), "NOUN", "_", "a", ())
                   for i in range(700))
     sent = SentenceExample("BOUN", "long", words)
     enc = encode(sent, FakeTokenizer(), build_vocab([sent]))
@@ -83,8 +85,69 @@ def test_encode_long_sentence_scores_every_word_in_one_window():
 
 def test_build_vocab_counts_lemma_once_per_word():
     t = (("Noun", 0),)
-    twin = WordExample("x", (t, t), ("yüz", "yüz"), (0,), "NOUN", "_", "x")  # two candidates, same lemma
+    twin = WordExample("x", (t, t), ("yüz", "yüz"), (0,), "NOUN", "_", "x", ())  # two candidates, same lemma
     v = build_vocab([SentenceExample("BOUN", "s", (twin,))])
     assert "yüz" not in v.lemmas_in
     v = build_vocab([SentenceExample("BOUN", "s", (twin, twin))])
     assert "yüz" in v.lemmas_in
+
+
+def test_ud_tags_single_word():
+    got = ud_tags((("iyi", "NOUN", "Case=Nom|Number=Sing"),))
+    assert got == ("0:UPOS=NOUN", "0:Case=Nom", "0:Number=Sing")
+
+
+def test_ud_tags_mwt_and_empty_feats():
+    key = (("var", "ADJ", "_"), ("i", "AUX", "Tense=Pres"))
+    assert ud_tags(key) == ("0:UPOS=ADJ", "1:UPOS=AUX", "1:Tense=Pres")
+
+
+def test_examples_roundtrip_keeps_cand_ud(tmp_path):
+    write_examples(tmp_path / "e.jsonl.gz", [sent_2_words()])
+    got = read_examples(tmp_path / "e.jsonl.gz")[0].words[0]
+    assert got.cand_ud == sent_2_words().words[0].cand_ud and isinstance(got.cand_ud[0], tuple)
+
+
+def test_build_vocab_collects_ud_tags():
+    v = tiny_vocab()
+    assert v.ud_tags["<pad>"] == 0 and v.ud_tags["<unk>"] == 1
+    assert {"0:UPOS=NOUN", "0:Case=Acc", "0:Person[psor]=2", "0:Tense=Past"} <= set(v.ud_tags)
+
+
+def test_encode_emits_ud_ids_per_candidate():
+    v = tiny_vocab()
+    rec = encode(sent_2_words(), FakeTokenizer(), v)[0]
+    t = v.ud_tags
+    assert rec["ud_ids"][0] == [[t["0:UPOS=NOUN"], t["0:Case=Acc"]],
+                                [t["0:UPOS=NOUN"], t["0:Case=Acc"], t["0:Person[psor]=2"]]]
+
+
+def test_collator_pads_ud_ids():
+    b = Collator(0)(encode(sent_2_words(), FakeTokenizer(), tiny_vocab()))
+    assert b["ud_ids"].shape == (1, 2, 2, 3)
+    assert b["ud_ids"][0, 0, 0, 2] == 0 and b["ud_ids"][0, 0, 1, 2] != 0
+
+
+def test_read_examples_old_format_without_cand_ud_fails(tmp_path):
+    import gzip
+    import json
+    from dataclasses import asdict
+
+    row = asdict(sent_2_words())
+    for w in row["words"]:
+        del w["cand_ud"]
+    with gzip.open(tmp_path / "old.jsonl.gz", "wt", encoding="utf-8") as fh:
+        fh.write(json.dumps(row) + "\n")
+    with pytest.raises(KeyError):
+        read_examples(tmp_path / "old.jsonl.gz")
+
+
+def test_vocab_load_old_json_without_ud_tags_fails(tmp_path):
+    import json
+    from dataclasses import asdict
+
+    d = asdict(tiny_vocab())
+    del d["ud_tags"]
+    (tmp_path / "v.json").write_text(json.dumps(d))
+    with pytest.raises(TypeError):
+        Vocab.load(tmp_path / "v.json")

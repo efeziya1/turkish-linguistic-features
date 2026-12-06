@@ -28,21 +28,23 @@ class AuxSizes:
 
 
 class CandidateScorer(nn.Module):
-    """Scores each candidate of a word as dot(q, sum of its tag and derivation-group embeddings)."""
+    """Scores each candidate of a word as dot(q, sum of its tag, UD-tag and derivation-group embeddings)."""
 
-    def __init__(self, encoder: PreTrainedModel, n_tags: int, n_lemmas: int = 0, n_groups: int = 16,
+    def __init__(self, encoder: PreTrainedModel, n_tags: int, n_ud_tags: int, n_lemmas: int = 0,
+                 n_groups: int = 16,
                  word_vector: WordVector = "first", aux: AuxSizes | None = None,
                  dropout: float = 0.1) -> None:
         super().__init__()
         d = encoder.config.hidden_size
         self.encoder, self.n_groups, self.word_vector, self.aux_sizes = encoder, n_groups, word_vector, aux
-        self.n_tags, self.n_lemmas = n_tags, n_lemmas
+        self.n_tags, self.n_ud_tags, self.n_lemmas = n_tags, n_ud_tags, n_lemmas
         self.dropout = nn.Dropout(dropout)
         self.q = nn.Linear(d * (2 if word_vector == "first_last" else 1), d)
         self.tag_emb = nn.Embedding(n_tags, d)
+        self.ud_emb = nn.Embedding(n_ud_tags, d)
         self.group_emb = nn.Embedding(n_groups, d)
         self.lemma_emb = nn.Embedding(n_lemmas, d) if n_lemmas > 0 else None
-        for emb in (self.tag_emb, self.group_emb, self.lemma_emb):
+        for emb in (self.tag_emb, self.ud_emb, self.group_emb, self.lemma_emb):
             if emb is not None:
                 nn.init.normal_(emb.weight, 0.0, 0.02)
         self.heads = nn.ModuleDict()
@@ -54,7 +56,7 @@ class CandidateScorer(nn.Module):
                 self.heads["lemma"] = nn.Linear(d, aux.lemmas)
 
     def forward(self, input_ids: Tensor, attention_mask: Tensor, word_first: Tensor, word_last: Tensor,
-                tag_ids: Tensor, group_ids: Tensor, cand_lemma_ids: Tensor,
+                tag_ids: Tensor, ud_ids: Tensor, group_ids: Tensor, cand_lemma_ids: Tensor,
                 cand_mask: Tensor) -> tuple[Tensor, dict[str, Tensor]]:
         hidden = self.encoder(input_ids=input_ids, attention_mask=attention_mask).last_hidden_state
         d = hidden.size(-1)
@@ -68,6 +70,7 @@ class CandidateScorer(nn.Module):
         q = self.q(self.dropout(vec))
         pieces = self.tag_emb(tag_ids) + self.group_emb(group_ids.clamp(max=self.n_groups - 1))
         cand = (pieces * (tag_ids != 0).unsqueeze(-1)).sum(dim=-2)
+        cand = cand + (self.ud_emb(ud_ids) * (ud_ids != 0).unsqueeze(-1)).sum(dim=-2)
         if self.lemma_emb is not None:
             cand = cand + self.lemma_emb(cand_lemma_ids)
         scores = torch.einsum("bwd,bwcd->bwc", q, cand).masked_fill(~cand_mask, float("-inf"))
@@ -77,7 +80,8 @@ class CandidateScorer(nn.Module):
         run_dir.mkdir(parents=True, exist_ok=True)
         save_file({k: v.contiguous() for k, v in self.state_dict().items()}, run_dir / "model.safetensors")
         self.encoder.config.to_json_file(str(run_dir / "encoder_config.json"))
-        meta = {"n_tags": self.n_tags, "n_lemmas": self.n_lemmas, "n_groups": self.n_groups,
+        meta = {"n_tags": self.n_tags, "n_ud_tags": self.n_ud_tags, "n_lemmas": self.n_lemmas,
+                "n_groups": self.n_groups,
                 "word_vector": self.word_vector, "aux": asdict(self.aux_sizes) if self.aux_sizes else None}
         (run_dir / "scorer.json").write_text(json.dumps(meta, indent=1), encoding="utf-8")
 

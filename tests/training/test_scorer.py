@@ -13,7 +13,7 @@ from training.model.scorer import (
     rdrop_loss,
 )
 
-_INPUTS = ("input_ids", "attention_mask", "word_first", "word_last", "tag_ids", "group_ids",
+_INPUTS = ("input_ids", "attention_mask", "word_first", "word_last", "tag_ids", "ud_ids", "group_ids",
            "cand_lemma_ids", "cand_mask")
 
 
@@ -114,3 +114,27 @@ def test_scorer_save_load_roundtrip(tmp_path):
     m.save(tmp_path)
     b = model_inputs(tiny_batch())
     assert torch.allclose(m(**b)[0], CandidateScorer.load(tmp_path).eval()(**b)[0], equal_nan=True)
+
+
+def test_scorer_ud_tags_change_score():
+    b = model_inputs(tiny_batch())
+    b2 = {**b, "ud_ids": torch.zeros_like(b["ud_ids"])}
+    m = tiny_scorer().eval()
+    assert not torch.allclose(m(**b)[0][0, 0], m(**b2)[0][0, 0])
+
+
+def test_scorer_saves_n_ud_tags(tmp_path):
+    m = tiny_scorer()
+    m.save(tmp_path)
+    assert CandidateScorer.load(tmp_path).n_ud_tags == len(tiny_vocab().ud_tags)
+
+
+def test_scorer_load_old_run_without_ud_fails(tmp_path):
+    import json
+
+    tiny_scorer().save(tmp_path)
+    meta = json.loads((tmp_path / "scorer.json").read_text())
+    del meta["n_ud_tags"]
+    (tmp_path / "scorer.json").write_text(json.dumps(meta))
+    with pytest.raises(TypeError):
+        CandidateScorer.load(tmp_path)

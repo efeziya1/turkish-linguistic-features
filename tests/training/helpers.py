@@ -42,8 +42,10 @@ def sent_2_words() -> SentenceExample:
     yika = (("Verb", 0), ("Past", 0), ("A3sg", 0))
     return SentenceExample("BOUN", "t1", (
         WordExample("Yüzünü", (yuz, yuz2), ("yüz", "yüz"), (0,), "NOUN",
-                    "Case=Acc|Number[psor]=Sing|Person[psor]=3", "yüz"),
-        WordExample("yıkadı", (yika,), ("yıkamak",), (0,), "VERB", "Tense=Past", "yıka"),
+                    "Case=Acc|Number[psor]=Sing|Person[psor]=3", "yüz",
+                    (("0:UPOS=NOUN", "0:Case=Acc"), ("0:UPOS=NOUN", "0:Case=Acc", "0:Person[psor]=2"))),
+        WordExample("yıkadı", (yika,), ("yıkamak",), (0,), "VERB", "Tense=Past", "yıka",
+                    (("0:UPOS=VERB", "0:Tense=Past"),)),
     ))
 
 
@@ -56,7 +58,8 @@ def tiny_vocab():
     # The extra word lifts candidate lemma "yüz" to the count-2 threshold; its gold lemma is unique,
     # so lemmas_out stays empty (no lemma aux head in the tiny model).
     t = (("Noun", 0),)
-    word = WordExample("yüzü", (t, t), ("yüz", "yüz"), (0,), "NOUN", "_", "zz")
+    word = WordExample("yüzü", (t, t), ("yüz", "yüz"), (0,), "NOUN", "_", "zz",
+                       (("0:UPOS=NOUN",), ("0:UPOS=NOUN", "0:Case=Acc")))
     extra = SentenceExample("BOUN", "t2", (word,))
     return build_vocab([sent_2_words(), extra])
 
@@ -68,7 +71,8 @@ def tiny_batch():
 def tiny_scorer(**kw):
     from training.model.scorer import CandidateScorer  # Task 7
 
-    return CandidateScorer(tiny_encoder(), n_tags=len(tiny_vocab().tags), **kw)
+    return CandidateScorer(tiny_encoder(), n_tags=len(tiny_vocab().tags),
+                           n_ud_tags=len(tiny_vocab().ud_tags), **kw)
 
 
 def tiny_run_dir(tmp_path: Path) -> Path:

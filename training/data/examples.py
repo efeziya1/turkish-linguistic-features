@@ -35,6 +35,17 @@ def cand_tags(morphemes: list[list]) -> tuple[Tag, ...]:
     return tuple(out)
 
 
+def ud_tags(key: tuple[tuple[str, str, str], ...]) -> tuple[str, ...]:
+    """UPOS and FEATS tags of a reading, each prefixed with its word index inside the token."""
+    return tuple(t for i, (_lemma, upos, feats) in enumerate(key)
+                 for t in (f"{i}:UPOS={upos}", *(f"{i}:{f}" for f in feats.split("|") if f != "_")))
+
+
+def reading_lemma(key: tuple[tuple[str, str, str], ...]) -> str:
+    """Lemma of a reading: the lemmas of its words joined with "+"."""
+    return "+".join(lemma for lemma, _, _ in key)
+
+
 @dataclass(frozen=True)
 class WordExample:
     form: str
@@ -44,6 +55,7 @@ class WordExample:
     upos: str
     feats: str
     lemma: str
+    cand_ud: tuple[tuple[str, ...], ...]  # UD tags of each candidate's reading
 
 
 @dataclass(frozen=True)
@@ -69,25 +81,28 @@ def build_examples(bank: str, path: Path) -> Iterator[SentenceExample]:
     from akana_parser import AkanaParser, parse_analysis
     from conllu import read_conllu
     from donusturucu import AKANA_OUT, read_model
-    from secici_olc import candidates, converter_key, correct_set, gold_key
+    from secici_olc import candidates, converter_key, correct_set, gold_key, readings
 
     parse, model = AkanaParser(), read_model(converter_key(bank), out=AKANA_OUT)
-    memo: dict[str, tuple[Any, tuple[tuple[Tag, ...], ...], tuple[str, ...]]] = {}
+    Memo = tuple[Any, tuple[tuple[Tag, ...], ...], tuple[str, ...], tuple[tuple[str, ...], ...]]
+    memo: dict[str, Memo] = {}
 
     def analyses(form: str):
         if form not in memo:
-            cs = candidates(form, parse, model)
+            cs = readings(candidates(form, parse, model))  # one candidate per UD reading
             parsed = [parse_analysis(c.analysis) for c in cs]
-            memo[form] = (cs, tuple(cand_tags(p[3]) for p in parsed), tuple(p[0] for p in parsed))
+            memo[form] = (cs, tuple(cand_tags(p[3]) for p in parsed),
+                          tuple(reading_lemma(c.ud[0]) for c in cs),
+                          tuple(ud_tags(c.ud[0]) for c in cs))
         return memo[form]
 
     for sent in read_conllu(path):
         words = []
         for tok in sent.tokens:
-            cs, tags, lemmas = analyses(tok.form)
+            cs, tags, lemmas, uds = analyses(tok.form)
             first = tok.words[0]
             words.append(WordExample(tok.form, tags, lemmas, tuple(sorted(correct_set(cs, gold_key(tok)))),
-                                     first.upos, first.feats, first.lemma))
+                                     first.upos, first.feats, first.lemma, uds))
         yield SentenceExample(bank, sent.sent_id, tuple(words))
 
 
@@ -99,7 +114,8 @@ def write_examples(path: Path, sents: Iterable[SentenceExample]) -> None:
 
 def _word(d: dict) -> WordExample:
     return WordExample(d["form"], tuple(tuple((t, g) for t, g in c) for c in d["cands"]),
-                       tuple(d["cand_lemmas"]), tuple(d["correct"]), d["upos"], d["feats"], d["lemma"])
+                       tuple(d["cand_lemmas"]), tuple(d["correct"]), d["upos"], d["feats"], d["lemma"],
+                       tuple(tuple(c) for c in d["cand_ud"]))
 
 
 def read_examples(path: Path) -> list[SentenceExample]:
@@ -121,6 +137,7 @@ def _index(items: Iterable[str]) -> dict[str, int]:
 @dataclass(frozen=True)
 class Vocab:
     tags: dict[str, int]
+    ud_tags: dict[str, int]
     lemmas_in: dict[str, int]
     upos: dict[str, int]
     feats: dict[str, dict[str, int]]
@@ -136,12 +153,14 @@ class Vocab:
 
 def build_vocab(train: Iterable[SentenceExample]) -> Vocab:
     tags: set[str] = set()
+    uds: set[str] = set()
     cand_lemmas: Counter[str] = Counter()
     gold_lemmas: Counter[str] = Counter()
     values: dict[str, set[str]] = {}
     for s in train:
         for w in s.words:
             tags.update(t for c in w.cands for t, _ in c)
+            uds.update(t for c in w.cand_ud for t in c)
             cand_lemmas.update(set(w.cand_lemmas))  # once per word
             for name, value in _feat_pairs(w.feats):
                 values.setdefault(name, set()).add(value)
@@ -150,6 +169,7 @@ def build_vocab(train: Iterable[SentenceExample]) -> Vocab:
     feats = {n: {v: i for i, v in enumerate([*sorted(vs), NO_FEAT])} for n, vs in sorted(values.items())}
     return Vocab(
         tags=_index(tags),
+        ud_tags=_index(uds),
         lemmas_in=_index(lem for lem, n in cand_lemmas.items() if n >= 2),
         upos={u: i for i, u in enumerate(UPOS)},
         feats=feats,
@@ -189,6 +209,7 @@ def _word_fields(w: WordExample, vocab: Vocab) -> dict[str, Any]:
         "cand_lemma_ids": [vocab.lemmas_in.get(lem, 1) for lem in w.cand_lemmas],
         "tag_ids": [[vocab.tags.get(t, 1) for t, _ in c] for c in w.cands],
         "group_ids": [[g for _, g in c] for c in w.cands],
+        "ud_ids": [[vocab.ud_tags.get(t, 1) for t in c] for c in w.cand_ud],
     }
     for name, values in vocab.feats.items():
         out[f"feats:{name}"] = values.get(given.get(name, NO_FEAT), IGNORE) if labelled else IGNORE
@@ -198,7 +219,7 @@ def _word_fields(w: WordExample, vocab: Vocab) -> dict[str, Any]:
 def _empty_word_fields(vocab: Vocab) -> dict[str, Any]:
     out: dict[str, Any] = {"train_mask": False, "eval_mask": False, "upos_label": IGNORE,
                            "lemma_label": IGNORE, "cand_mask": [], "correct_mask": [],
-                           "cand_lemma_ids": [], "tag_ids": [], "group_ids": []}
+                           "cand_lemma_ids": [], "tag_ids": [], "group_ids": [], "ud_ids": []}
     out.update({f"feats:{name}": IGNORE for name in vocab.feats})
     return out
 
@@ -241,6 +262,7 @@ class Collator:
         W = max(len(f["word_first"]) for f in features)
         C = max((len(c) for f in features for c in f["cand_mask"]), default=0)
         K = max((len(t) for f in features for c in f["tag_ids"] for t in c), default=0)
+        U = max((len(u) for f in features for c in f["ud_ids"] for u in c), default=0)
         out: dict[str, torch.Tensor] = {}
         ids = torch.full((B, T), self.pad_id, dtype=torch.long)
         att = torch.zeros(B, T, dtype=torch.bool)
@@ -261,6 +283,8 @@ class Collator:
                 out[key] = self._fill((B, W, C), 0, torch.long, features, key, 2)
             elif key in ("tag_ids", "group_ids"):
                 out[key] = self._fill((B, W, C, K), 0, torch.long, features, key, 3)
+            elif key == "ud_ids":
+                out[key] = self._fill((B, W, C, U), 0, torch.long, features, key, 3)
             else:
                 out[key] = self._fill((B, W), IGNORE, torch.long, features, key, 1)
         return out

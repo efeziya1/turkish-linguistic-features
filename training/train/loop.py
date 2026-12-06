@@ -131,7 +131,7 @@ def ambiguous_exact_counts(scores: Tensor, correct_mask: Tensor, eval_mask: Tens
     return int(hit.sum()), int(eval_mask.sum())
 
 
-_FORWARD_KEYS = ("input_ids", "attention_mask", "word_first", "word_last", "tag_ids", "group_ids",
+_FORWARD_KEYS = ("input_ids", "attention_mask", "word_first", "word_last", "tag_ids", "ud_ids", "group_ids",
                  "cand_lemma_ids", "cand_mask")
 
 
@@ -264,7 +264,8 @@ def train(r: Recipe, seed: int, data_dir: Path, out_dir: Path,
     if r.reinit_layers:
         _reinit_top_layers(encoder, r.reinit_layers)
     model = CandidateScorer(
-        encoder, n_tags=len(vocab.tags), n_lemmas=len(vocab.lemmas_in) if r.lemma_vector else 0,
+        encoder, n_tags=len(vocab.tags), n_ud_tags=len(vocab.ud_tags),
+        n_lemmas=len(vocab.lemmas_in) if r.lemma_vector else 0,
         word_vector=r.word_vector,  # type: ignore[arg-type]
         aux=AuxSizes.of(vocab) if r.aux_lambda > 0 else None)
     if r.init_from:
