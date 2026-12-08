@@ -1,11 +1,11 @@
 # Changelog
 
-## [0.4.0] - 2026-12-05
+## [0.4.0] - 2026-12-08
 
 This release replaces the Turkish morphological analyser: Akana instead of Zeyrek. Keys that
 came from Zeyrek are renamed, and Turkish morphology, lemma and part-of-speech values change.
 Code that reads `zeyrek_*` keys or selects the `morphological_zeyrek` group must be updated.
-Keys: Turkish 229, English 200: both languages now count the same 32 letters (`char_*`).
+Keys: Turkish 230, English 201: both languages now count the same 32 letters (`char_*`).
 The Turkish lemma is now the stem (dictionary entry plus derivational suffixes), so
 lemma-based values change.
 
@@ -50,6 +50,9 @@ lemma-based values change.
   source (what a higher value means, score bands, grade levels), for 37 measures whose reading is
   not plain from the description, `None` for the rest. The feature reference shows it in a new
   column.
+- `word_letter_mean`: mean word length in letters (Mendenhall 1887). Apostrophes and hyphens
+  are not letters, and a word with a digit (`1962'de`) is left out. `word_len_mean` still
+  counts characters. Keys: Turkish 229 → 230, English 200 → 201.
 
 ### Changed
 
@@ -133,6 +136,16 @@ lemma-based values change.
 - `segment_text` counts words exactly as `analyze` does: `geldi.Sonra` is two words where a
   sentence ends inside it, so a segment of `segment_size` words has that many in `analyze`.
   Counting by words now needs the language's spaCy model (only its tokenizer runs).
+- `coleman_liau` averages letters over the words with a letter and no digit, as
+  `word_letter_mean` does. Texts with numbers written in digits get a slightly different value.
+- **Formulas in one notation.** `describe_feature(key)["formula"]` and the feature reference
+  use the same symbols everywhere (`N`, `V`, `f(r)`, `h`…), explained in a table at the top of
+  the feature reference. Logarithms are written `ln`, and a formula names another feature by
+  its key.
+- `word_len_mean` cites Zheng et al. (2006); Mendenhall (1887) is now the source of
+  `word_letter_mean`.
+- The feature reference has its own tab in the documentation, and the example scripts have an
+  English README.
 
 ### Removed
 
@@ -263,6 +276,9 @@ lemma-based values change.
 - `entropy` and `sent_len_entropy` no longer return `-0.0`; `yule_k` is a plain `float`.
 - In a text without words, `sent_len_char_mean` and `question_sent_ratio` are NaN, like
   `sent_count`.
+- `zipf_exponent` and `zipf_r2` cite Piantadosi (2014) eq. (1), the Zipf law they fit; eq. (2)
+  is the Zipf–Mandelbrot law.
+- The feature reference lists `chars` with its 32 keys; it said "dynamic".
 
 ### Internal
 
@@ -271,6 +287,7 @@ lemma-based values change.
   both read. `features.okunus` is now `units.spoken_forms`; `kelime_birimleri`, `word_units`,
   `cumle_birimleri`, `cumle_sayisi` and `kural_cumleleri` are no longer in
   `features.readability`. None of these is public API.
+- A test checks that every work the documentation names is in the bibliography.
 
 ## [0.3.0] - 2026-11-06
 
