@@ -123,7 +123,7 @@ def analyze(text: str, lang: str = "tr", model: str | None = None,
     Returns
     -------
     dict[str, float]
-        Öznitelik anahtarı → değer. Taban şema Türkçede 229, İngilizcede 199
+        Öznitelik anahtarı → değer. Taban şema Türkçede 230, İngilizcede 201
         anahtar; ``custom_ngrams`` verilirse üstüne sütun eklenir.
 
     Raises

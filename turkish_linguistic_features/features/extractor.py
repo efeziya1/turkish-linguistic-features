@@ -259,7 +259,7 @@ def _extract_features(
     Returns
     -------
     dict[str, float]
-        Anahtar → değer. Türkçe taban 229, İngilizce 199; ``dep_data``
+        Anahtar → değer. Türkçe taban 230, İngilizce 201; ``dep_data``
         verilmezse her ikisinden de 16 eksik.
 
     Raises
@@ -300,7 +300,7 @@ def _extract_features(
     if istiyor("lexical") or istiyor("frequency_structure"):
         freqs, N, V, items = rank_word_freq_table(kucuk_kelimeler, lang)
 
-    # ── lexical (37) — yüzey biçim sayar ──────────────────────────────
+    # ── lexical (38) — yüzey biçim sayar ──────────────────────────────
     if istiyor("lexical"):
         feats.update({
             # `lemma_tokens` zaten noktalamasız (T21). Lemma yoksa
