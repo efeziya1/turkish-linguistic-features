@@ -108,9 +108,10 @@ def test_L0_dosyalari_kokte():
         assert (KOK / f"{ad}.py").exists(), f"{ad}.py kök seviyede olmalı"
 
 
-# Opsiyonel paketler: kurulu olmayabilir, bu yüzden yalnız fonksiyon içinde
-# import edilirler (spec §2 "Dış bağımlılık politikası").
-OPSIYONEL = {"pandas", "wordfreq"}
+# Yalnız fonksiyon içinde import edilen paketler (spec §2 "Dış bağımlılık politikası").
+# wordfreq isteğe bağlı, kurulu olmayabilir. pandas 0.4.0'dan beri zorunlu, ama yüklenmesi
+# uzun sürdüğü için yalnız korpus CSV'si okunurken yüklenir.
+GEC_YUKLENEN = {"pandas", "wordfreq"}
 
 
 def _type_checking_mi(test: ast.expr) -> bool:
@@ -148,7 +149,7 @@ def _modul_seviyesi_importlari(dosya: Path) -> list[tuple[int, str]]:
     return cikti
 
 
-def test_opsiyonel_paketler_fonksiyon_icinde_kalir():
+def test_gec_yuklenen_paketler_fonksiyon_icinde_kalir():
     """K1: ``pandas`` ve ``wordfreq`` modül seviyesinde import edilmemeli.
 
     Neden kodu tarıyoruz, çalıştırmıyoruz: bu testin eski sürümü alt süreçte
@@ -171,9 +172,9 @@ def test_opsiyonel_paketler_fonksiyon_icinde_kalir():
         f"{dosya.relative_to(KOK)}:{satir} → {paket}"
         for dosya in sorted(KOK.rglob("*.py"))
         for satir, paket in _modul_seviyesi_importlari(dosya)
-        if paket in OPSIYONEL
+        if paket in GEC_YUKLENEN
     ]
     assert not ihlaller, (
-        "Opsiyonel paket modül seviyesinde import ediliyor, fonksiyon içine "
+        "Geç yüklenmesi gereken paket modül seviyesinde import ediliyor, fonksiyon içine "
         f"alınmalı: {', '.join(ihlaller)}"
     )

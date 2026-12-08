@@ -13,8 +13,8 @@ formüllerinin de hece sayacıdır (K11: tek sayaç).
 
 Ölçüler **yazıya** bakar, sese değil. Türkçe yazım sese çok yakın; İngilizcede
 ince/kalın ayrımı yalnız harflere göredir (``e i`` ince, ``a o u`` kalın) ve
-``y`` ünsüz sayılır. Grubun bütün öznitelikleri iki dilde üretilir
-(2026-09-16, Efe).
+``y`` ünsüz sayılır. Ünlü uyumunun iki oranı yalnız Türkçede üretilir, grubun öbür 15
+özniteliği iki dilde (2026-09-16, Efe).
 
 Fonksiyonlar saftır (K3). K4 (2026-09-16, Efe): ölçülemeyen değer ``math.nan``
 — alfabe harfi yoksa oranlar, en az iki ünlülü kelime yoksa ünlü uyumu.

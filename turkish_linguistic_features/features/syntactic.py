@@ -1,13 +1,14 @@
 """Sözdizimi yüzeyi: POS oranları, POS ızgarası, cümle ve paragraf istatistikleri.
 
-Bu modül T11'in anahtarlarını üretir:
+Bu modül şu anahtarları üretir:
 
-- ``pos`` (12): ``pos_noun_ratio`` … ``pos_intj_ratio``
-- ``sentence`` (7) ve ``paragraph`` (3)
-- ``syntactic`` grubunun 5'i: ``verb_dist_mean``, ``activity_ratio``,
-  ``lexical_density``, ``posddev``, ``posdiv`` (kalan 2'si T12:
-  ``question_sent_ratio``, ``pronoun_ratio``)
-- ``custom_ngrams`` (dinamik): ``ngram_{...}_count``, T12
+- ``pos`` grubunun 17'si: ``pos_noun_ratio`` … ``pos_intj_ratio`` (12),
+  ``pronoun_ratio``, ``verb_dist_mean``, ``activity_ratio``, ``posddev``, ``posdiv``
+- ``sentence`` (10, ``question_sent_ratio`` dahil) ve ``paragraph`` (3)
+- ``lexical`` grubundan ``lexical_density``
+- ``custom_ngrams`` (dinamik): ``ngram_{...}_count``
+
+Bağımlılık ağacından gelen ``syntactic`` grubu bu modülde değil.
 
 Fonksiyonlar saftır (K3): girdi ``pos_data`` = ``[(token, POS), …]``,
 ``sentences_as_tokens`` = ``[[token, …], …]`` ya da ham metin. NLP modeli almaz.
@@ -33,8 +34,7 @@ from ..alphabet import _kucuk_harf
 from ..units.words import kelime_birimleri
 from ..vocab import LEXICAL_POS, NON_WORD_POS, POS_TAGS, UPOS_TAGS
 
-_PARA_SPLIT = re.compile(r"\n[ \t]*\n")   # boş satır = paragraf sınırı
-# Aynısı ham metinde, ``\r\n`` ile: paragrafın metindeki yeri korunur.
+# Boş satır = paragraf sınırı; ``\r\n`` de: paragrafın metindeki yeri korunur.
 _PARA_SPLIT_HAM = re.compile(r"\r?\n[ \t]*\r?\n")
 
 # Tek paragraf çıkan metinde uyarı eşiği, kelime (2026-09-24, Efe). Kısa
