@@ -6,7 +6,7 @@ Bu bölüm dört parçaya ayrılır; hangi parçaya bakılacağı yapılacak iş
 |---|---|
 | Aracı ilk kez kullanmak, baştan sona öğrenmek | **[Öğretici](baslangic.md)** |
 | Belirli bir işi yapmak | **[Nasıl yapılır](nasil/index.md)** |
-| Bir özniteliğin ne olduğunu bulmak | **[Başvuru](../reference/index.md)** (İngilizce) |
+| Bütün öznitelikleri görmek, birinin ne olduğunu bulmak | **[Öznitelik listesi](../reference/features.md)** (İngilizce) |
 | Aracın neden böyle çalıştığını anlamak | **[Açıklama](aciklama/index.md)** |
 | Çalışan bir betikten başlamak | **[Örnek betikler](https://github.com/efeziya1/turkish-linguistic-features/blob/main/examples/README.tr.md)** (on betik, her biri bir soruya cevap) |
 

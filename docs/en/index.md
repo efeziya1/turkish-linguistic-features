@@ -6,7 +6,7 @@ This section has four parts. Which one you want depends on what you are trying t
 |---|---|
 | Using the tool for the first time, from start to finish | **[Tutorial](getting-started.md)** |
 | Doing a specific job | **[How-to](how-to/index.md)** |
-| Finding out what a feature is | **[Reference](../reference/index.md)** |
+| Seeing all features, or finding out what one is | **[Feature reference](../reference/features.md)** |
 | Understanding why the tool works this way | **[Explanation](explanation/index.md)** |
 | Starting from a working script | **[Example scripts](https://github.com/efeziya1/turkish-linguistic-features/tree/main/examples)** (ten scripts, each answering one question; comments in Turkish) |
 

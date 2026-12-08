@@ -97,9 +97,9 @@ nav:
           - The verification system: en/explanation/verification.md
           - Limitations: en/explanation/limitations.md
       - Glossary: en/glossary.md
+  - Öznitelikler · Features: reference/features.md
   - Reference:
       - reference/index.md
-      - Feature reference: reference/features.md
       - Public API: reference/api.md
   - Verification:
       - Doğrulama raporu (TR): dogrulama-raporu.md

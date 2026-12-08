@@ -14,6 +14,10 @@ plain definitions (such as the dash's share of punctuation marks). The
 [verification report](verification-report.md) shows which ones have been
 checked against a number their source published.
 
+**[Bütün öznitelikler · All features →](reference/features.md)** Gruplara ayrılmış. Her
+özniteliğin tanımı, formülü ve künyesi verilir. · Grouped, each with its definition, formula
+and citation.
+
 ```python
 import turkish_linguistic_features as tlf
 
