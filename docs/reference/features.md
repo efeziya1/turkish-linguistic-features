@@ -410,6 +410,12 @@ Created only when you pass `custom_ngrams` to `analyze()`.
 **Carroll (1964)**
 :   Carroll, J. B. (1964). Language and Thought. Englewood Cliffs, NJ: Prentice-Hall. The record was verified from the reference list of Torruella & Capsada (2013). The primary source could not be obtained.
 
+**Čech, Garabík & Altmann (2015)**
+:   Čech, R., Garabík, R., & Altmann, G. (2015). Testing the thematic concentration of text. Journal of Quantitative Linguistics, 22(3), 215–232. DOI 10.1080/09296174.2015.1037157
+
+**Çetinkaya (2010)**
+:   Çetinkaya, G. (2010). Türkçe metinlerin okunabilirlik düzeylerinin tanımlanması ve sınıflandırılması [Unpublished doctoral dissertation]. Ankara Üniversitesi, Sosyal Bilimler Enstitüsü. Advisor: Leylâ Uzun. 252 pp. hdl:20.500.12812/519962
+
 **Coleman & Liau (1975)**
 :   Coleman, M., & Liau, T. L. (1975). A computer readability formula designed for machine scoring. Journal of Applied Psychology, 60(2), 283–284. DOI 10.1037/h0076540
 
@@ -418,6 +424,15 @@ Created only when you pass `custom_ngrams` to `analyze()`.
 
 **Daller (2010)**
 :   Daller, M. (2010). Guiraud's Index. BAAL 2010, Aberdeen. (Presentation.)
+
+**de Marneffe et al. (2021)**
+:   de Marneffe, M.-C., Manning, C. D., Nivre, J., & Zeman, D. (2021). Universal Dependencies. Computational Linguistics, 47(2), 255–308. DOI 10.1162/COLI_a_00402
+
+**de Vel (2000)**
+:   de Vel, O. (2000). Mining e-mail authorship. In KDD-2000 Workshop on Text Mining, Boston, August 20, 2000.
+
+**de Vel et al. (2001)**
+:   de Vel, O., Anderson, A., Corney, M., & Mohay, G. (2001). Mining e-mail content for author identification forensics. ACM SIGMOD Record, 30(4), 55–64. DOI 10.1145/604264.604272
 
 **Deutsch, Jasbi & Shieber (2020)**
 :   Deutsch, T., Jasbi, M., & Shieber, S. (2020). Linguistic features for readability assessment. Proceedings of the 15th Workshop on Innovative Use of NLP for Building Educational Applications (BEA), 1–17. DOI 10.18653/v1/2020.bea-1.1
@@ -428,11 +443,11 @@ Created only when you pass `custom_ngrams` to `analyze()`.
 **Flesch (1948)**
 :   Flesch, R. (1948). A new readability yardstick. Journal of Applied Psychology, 32(3), 221–233. DOI 10.1037/h0057532
 
-**Guiraud (1954)**
-:   Guiraud, P. (1954). Les Caractères Statistiques du Vocabulaire. Essai de méthodologie. Paris: Presses Universitaires de France.
-
 **Göksel & Kerslake (2005)**
 :   Göksel, A., & Kerslake, C. (2005). Turkish: A Comprehensive Grammar. London & New York: Routledge. 535 pp. ISBN 0-415-11494-2 (pbk), 0-415-21761-X (hbk).
+
+**Guiraud (1954)**
+:   Guiraud, P. (1954). Les Caractères Statistiques du Vocabulaire. Essai de méthodologie. Paris: Presses Universitaires de France.
 
 **Harrison, Dras & Kapicioglu (2002)**
 :   Harrison, K. D., Dras, M., & Kapicioglu, B. (2002). Agent-based modeling of the evolution of vowel harmony. Proceedings of the North East Linguistic Society 32, 217–236. hdl 20.500.14394/37069
@@ -455,11 +470,11 @@ Created only when you pass `custom_ngrams` to `analyze()`.
 **Johnson (1944)**
 :   Johnson, W. (1944). Studies in language behavior: I. A program of research. Psychological Monographs, 56(2), 1–15. DOI 10.1037/h0093508
 
-**Kalyoncu & Memiş (2024)**
-:   Kalyoncu, M. R., & Memiş, M. (2024). Türkçe için oluşturulmuş okunabilirlik formüllerinin karşılaştırılması ve tutarlılık sorgusu. Ana Dili Eğitimi Dergisi, 12(2), 417–436. DOI 10.16916/aded.1434650
-
 **Kalyoncu (2025)**
 :   Kalyoncu, M. R. (2025). Türkçe için yeni bir okunabilirlik formülü [Master's thesis, Ondokuz Mayıs University]. Samsun. The word list (Appendix 1) is distributed with the package's data and is not covered by its MIT license.
+
+**Kalyoncu & Memiş (2024)**
+:   Kalyoncu, M. R., & Memiş, M. (2024). Türkçe için oluşturulmuş okunabilirlik formüllerinin karşılaştırılması ve tutarlılık sorgusu. Ana Dili Eğitimi Dergisi, 12(2), 417–436. DOI 10.16916/aded.1434650
 
 **Kalyoncu et al. (2026)**
 :   Kalyoncu, M. R., Memiş, M., Kurudayıoğlu, M., & Doğan, S. (2026). TOMA: Türkçe Okunabilirlik ve Metin Analizi Programı'nın geliştirilmesi. International Journal of Languages' Education and Teaching, 14, 294–309. DOI 10.71084/ijlet.1991409
@@ -482,14 +497,14 @@ Created only when you pass `custom_ngrams` to `analyze()`.
 **Mayer et al. (2010)**
 :   Mayer, T., Rohrdantz, C., Butt, M., Plank, F., & Keim, D. A. (2010). Visualizing vowel harmony. Linguistic Issues in Language Technology, 4(2). DOI 10.33011/lilt.v4i.1223
 
+**McCarthy (2005)**
+:   McCarthy, P. M. (2005). An Assessment of the Range and Usefulness of Lexical Diversity Measures and the Potential of the Measure of Textual, Lexical Diversity (MTLD). Doctoral dissertation, The University of Memphis, August 2005. Advisor: Charles E. Hall. (Only a preview is available: 24 pages of front matter + abstract, no body.)
+
 **McCarthy & Jarvis (2007)**
 :   McCarthy, P. M., & Jarvis, S. (2007). vocd: A theoretical and empirical evaluation. Language Testing, 24(4), 459–488. DOI 10.1177/0265532207080767
 
 **McCarthy & Jarvis (2010)**
 :   McCarthy, P. M., & Jarvis, S. (2010). MTLD, vocd-D, and HD-D: A validation study of sophisticated approaches to lexical diversity assessment. Behavior Research Methods, 42(2), 381–392. DOI 10.3758/BRM.42.2.381
-
-**McCarthy (2005)**
-:   McCarthy, P. M. (2005). An Assessment of the Range and Usefulness of Lexical Diversity Measures and the Potential of the Measure of Textual, Lexical Diversity (MTLD). Doctoral dissertation, The University of Memphis, August 2005. Advisor: Charles E. Hall. (Only a preview is available: 24 pages of front matter + abstract, no body.)
 
 **McLaughlin (1969)**
 :   McLaughlin, G. H. (1969). SMOG grading — a new readability formula. Journal of Reading, 12(8), 639–646.
@@ -506,11 +521,11 @@ Created only when you pass `custom_ngrams` to `analyze()`.
 **Popescu et al. (2009)**
 :   Popescu, I.-I., Altmann, G., Grzybek, P., et al. (2009). Word Frequency Studies. Berlin: Mouton de Gruyter. (Quantitative Linguistics 64.) ISBN 978-3-11-021852-7, ISSN 0179-3616. DOI 10.1515/9783110218534
 
-**Popescu, Mačutek & Altmann (2009)**
-:   Popescu, I.-I., Mačutek, J., & Altmann, G. (2009). Aspects of Word Frequencies. Lüdenscheid: RAM-Verlag.
-
 **Popescu, Čech & Altmann (2011)**
 :   Popescu, I.-I., Čech, R., & Altmann, G. (2011). The Lambda-structure of Texts. Lüdenscheid: RAM-Verlag. ISBN 978-3-942303-05-7.
+
+**Popescu, Mačutek & Altmann (2009)**
+:   Popescu, I.-I., Mačutek, J., & Altmann, G. (2009). Aspects of Word Frequencies. Lüdenscheid: RAM-Verlag.
 
 **QUITA**
 :   Kubát, M., Matlach, V., & Čech, R. (2014). QUITA — Quantitative Index Text Analyzer. Lüdenscheid: RAM-Verlag. ISBN 978-3-942303-28-6.
@@ -539,6 +554,9 @@ Created only when you pass `custom_ngrams` to `analyze()`.
 **Tweedie & Baayen (1998)**
 :   Tweedie, F. J., & Baayen, R. H. (1998). How variable may a constant be? Measures of lexical richness in perspective. Computers and the Humanities, 32(5), 323–352. DOI 10.1023/A:1001749303137
 
+**van Heuven et al. (2014)**
+:   van Heuven, W. J. B., Mandera, P., Keuleers, E., & Brysbaert, M. (2014). SUBTLEX-UK: A new and improved word frequency database for British English. Quarterly Journal of Experimental Psychology, 67(6), 1176–1190. DOI 10.1080/17470218.2013.850521
+
 **Xanthos & Gillis (2010)**
 :   Xanthos, A., & Gillis, S. (2010). Quantifying the development of inflectional diversity. First Language, 30(2), 175–198. DOI 10.1177/0142723709359236
 
@@ -553,21 +571,3 @@ Created only when you pass `custom_ngrams` to `analyze()`.
 
 **Zipf (1935)**
 :   Zipf, G. K. (1935). The Psycho-Biology of Language: An Introduction to Dynamic Philology. Boston: Houghton Mifflin.
-
-**de Marneffe et al. (2021)**
-:   de Marneffe, M.-C., Manning, C. D., Nivre, J., & Zeman, D. (2021). Universal Dependencies. Computational Linguistics, 47(2), 255–308. DOI 10.1162/COLI_a_00402
-
-**de Vel (2000)**
-:   de Vel, O. (2000). Mining e-mail authorship. In KDD-2000 Workshop on Text Mining, Boston, August 20, 2000.
-
-**de Vel et al. (2001)**
-:   de Vel, O., Anderson, A., Corney, M., & Mohay, G. (2001). Mining e-mail content for author identification forensics. ACM SIGMOD Record, 30(4), 55–64. DOI 10.1145/604264.604272
-
-**van Heuven et al. (2014)**
-:   van Heuven, W. J. B., Mandera, P., Keuleers, E., & Brysbaert, M. (2014). SUBTLEX-UK: A new and improved word frequency database for British English. Quarterly Journal of Experimental Psychology, 67(6), 1176–1190. DOI 10.1080/17470218.2013.850521
-
-**Çetinkaya (2010)**
-:   Çetinkaya, G. (2010). Türkçe metinlerin okunabilirlik düzeylerinin tanımlanması ve sınıflandırılması [Unpublished doctoral dissertation]. Ankara Üniversitesi, Sosyal Bilimler Enstitüsü. Advisor: Leylâ Uzun. 252 pp. hdl:20.500.12812/519962
-
-**Čech, Garabík & Altmann (2015)**
-:   Čech, R., Garabík, R., & Altmann, G. (2015). Testing the thematic concentration of text. Journal of Quantitative Linguistics, 22(3), 215–232. DOI 10.1080/09296174.2015.1037157

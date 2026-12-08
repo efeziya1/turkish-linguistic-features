@@ -12,6 +12,7 @@ Bu dosya elle DÜZENLENMEZ.
 """
 from __future__ import annotations
 
+import unicodedata
 from pathlib import Path
 
 from turkish_linguistic_features.features._registry_texts import BIBLIOGRAPHY
@@ -96,6 +97,19 @@ def _baslik(g: str, etiket: str) -> str:
     return f'\n## `{g}` — {etiket} {{data-toc-label="{etiket}"}}\n\n'
 
 
+def _sade(metin: str) -> str:
+    """Büyük/küçük harf ve aksan gözetmeyen karşılaştırma biçimi (Č → c, Ç → c, ı → i)."""
+    return "".join(c for c in unicodedata.normalize("NFKD", metin)
+                   if not unicodedata.combining(c)).casefold().replace("ı", "i")
+
+
+def _siralama(ad: str) -> tuple[str, str]:
+    """Kaynakça sırası (2026-12-08, Efe): önce görünen adın ilk sözcüğü (Čech C'de, de Vel
+    D'de), eşitlikte tam künye. Tam künyede yazarlar sırayla yazılı olduğu için APA'nın
+    kuralı kendiliğinden çıkar: tek yazarlı eser önce, çok yazarlılar ikinci yazara göre."""
+    return _sade(ad.split(" ")[0].rstrip(",")), _sade(BIBLIOGRAPHY[ad])
+
+
 def _satir(anahtar: str) -> str:
     d = describe_feature(anahtar)
     kunye = d["citation"] or "—"
@@ -156,7 +170,7 @@ def uret() -> str:
              "least one of these verbatim, and every entry here is named by "
              "at least one citation or a page of these docs — both directions are "
              "tested.\n\n")
-    for ad in sorted(BIBLIOGRAPHY):
+    for ad in sorted(BIBLIOGRAPHY, key=_siralama):
         p.append(f"**{ad}**\n:   {BIBLIOGRAPHY[ad]}\n\n")
 
     # Tek satır sonuyla biter: pre-commit end-of-file-fixer sondaki boş satırı siliyor,
