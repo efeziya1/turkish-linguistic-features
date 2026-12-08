@@ -95,9 +95,14 @@ def pos_ratios(pos_data: list[tuple[str, str]]) -> dict[str, float]:
     """
     if not pos_data:
         return {f"pos_{t.lower()}_ratio": math.nan for t in POS_TAGS}
+    paylar = _pos_paylari(pos_data)
+    return {f"pos_{t.lower()}_ratio": round(p, 5) for t, p in zip(POS_TAGS, paylar, strict=True)}
+
+
+def _pos_paylari(pos_data: list[tuple[str, str]]) -> list[float]:
+    """12 etiketin yuvarlanmamış payı, ``POS_TAGS`` sırasıyla; ``pos_data`` boş olmamalı."""
     sayimlar = Counter(p for _, p in pos_data)
-    n = len(pos_data)
-    return {f"pos_{t.lower()}_ratio": round(sayimlar.get(t, 0) / n, 5) for t in POS_TAGS}
+    return [sayimlar.get(t, 0) / len(pos_data) for t in POS_TAGS]
 
 
 # ── fiil mesafesi ve activity ─────────────────────────────────────────
@@ -180,7 +185,8 @@ def pos_distribution_stats(pos_data: list[tuple[str, str]],
     if not pos_data:
         return {"posddev": math.nan, "posdiv": math.nan}
 
-    oranlar = np.array(list(pos_ratios(pos_data).values()), dtype=np.float64)
+    # Yuvarlanmamış paylardan: yalnız sonuç yuvarlanır (2026-12-08, Efe).
+    oranlar = np.array(_pos_paylari(pos_data), dtype=np.float64)
 
     etiketler = [p for _, p in pos_data]
     belge = Counter(etiketler)

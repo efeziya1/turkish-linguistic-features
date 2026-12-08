@@ -233,18 +233,20 @@ def kalyoncu_features(words: list[str], pos: list[tuple[str, str]], lemmas: list
     if i != len(words):
         raise ValueError(f"sentences cover {i} words, expected {len(words)}")
 
-    kl = round(100 * liste_disi / sozcuk, 4) if sozcuk else math.nan
-    ttr = round(_bir_kez_oran(govdeler, params.kalyoncu_ttr_window), 4) if sozcuk else math.nan
+    kl = 100 * liste_disi / sozcuk if sozcuk else math.nan
+    ttr = _bir_kez_oran(govdeler, params.kalyoncu_ttr_window) if sozcuk else math.nan
     if tumce:
-        kco = round(100 * karmasik / tumce, 4)
-        yco = round(10 * fiilimsi / tumce, 4)
-        ocu = round(sozcuk / tumce, 4)
+        kco = 100 * karmasik / tumce
+        yco = 10 * fiilimsi / tumce
+        ocu = sozcuk / tumce
     else:
         kco = yco = ocu = math.nan
-    # Katsayılar Tablo 31–34 (s.96–99); bileşen NaN ise formül de NaN.
+    # Katsayılar Tablo 31–34 (s.96–99); bileşen NaN ise formül de NaN. Formüller
+    # yuvarlanmamış bileşenlerle hesaplanır, yalnız sonuç yuvarlanır (2026-12-08, Efe).
     return {
-        "kalyoncu_kl": kl, "kalyoncu_ttr": ttr, "kalyoncu_kco": kco,
-        "kalyoncu_yco": yco, "kalyoncu_ocu": ocu,
+        "kalyoncu_kl": round(kl, 4), "kalyoncu_ttr": round(ttr, 4),
+        "kalyoncu_kco": round(kco, 4), "kalyoncu_yco": round(yco, 4),
+        "kalyoncu_ocu": round(ocu, 4),
         "kalyoncu_k1": round(-29.829 + 0.508 * kl + 1.191 * ttr + 0.733 * kco - 0.66 * ocu, 4),
         "kalyoncu_k2": round(25.457 + 0.877 * kl + 0.668 * ttr + 0.333 * ocu, 4),
         "kalyoncu_k3": round(25.153 + 0.834 * kl + 0.686 * ttr + 0.226 * yco, 4),
