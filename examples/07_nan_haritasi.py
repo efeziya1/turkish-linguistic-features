@@ -1,8 +1,8 @@
 """NaN haritası — metnim ne kadar kısa olabilir?
 
 Metin kısaldıkça bazı öznitelikler ölçülemez hâle gelir ve ``nan`` döner:
-tek tümcede tümce uzunluklarının entropisi ölçülmez, 50 sözcükte 100'lük
-pencereyle MATTR hesaplanmaz. Bu betik aynı metinden artan uzunlukta
+tek tümcede tümce uzunluklarının entropisi ölçülmez, 50 sözcükte MATTR
+hesaplanmaz (50'lik pencereyle en az 100 sözcük ister). Bu betik aynı metinden artan uzunlukta
 parçalar alıp her uzunlukta kaç özniteliğin ölçülebildiğini ve hangilerinin
 hangi uzunlukta "kurtulduğunu" gösterir. Sonuç örneklem tasarımına girer:
 bütün öznitelikler isteniyorsa parçalar en az kaç sözcük olmalı?

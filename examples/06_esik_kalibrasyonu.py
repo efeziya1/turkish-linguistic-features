@@ -24,6 +24,8 @@ from pathlib import Path
 
 import turkish_linguistic_features as tlf
 from _demo import demo_korpus_yaz
+
+# İç fonksiyon: yalnız varsayılan eşiği göstermek için. Dışa açık API'nin parçası değil.
 from turkish_linguistic_features.params import DEFAULT_PARAMS, resolve_sent_thresholds
 
 DIL = "tr"

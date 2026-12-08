@@ -44,13 +44,14 @@ def main() -> None:
     # Yalnız `custom_ngrams` grubu: dizi sayımı için bütün öznitelikleri
     # hesaplamaya gerek yok.
     oz = tlf.analyze(metin, lang=DIL, custom_ngrams=OBEKLER,
-                     groups=["custom_ngrams", "lexical"])
+                     groups=["custom_ngrams", "lexical"], warn=False)
     kelime = oz["word_count"]
     print(f"-- Sayımlar ({kelime:.0f} sözcük) " + "-" * 26)
     print(f"{'anahtar':<28}{'sayı':>6}{'1000 sözcükte':>16}")
     for anahtar, sayi in oz.items():
         if anahtar.startswith("ngram_"):
-            print(f"{anahtar:<28}{sayi:>6.0f}{sayi / kelime * 1000:>16.1f}")
+            binde = sayi / kelime * 1000 if kelime else float("nan")
+            print(f"{anahtar:<28}{sayi:>6.0f}{binde:>16.1f}")
 
     # Sayı tek başına "kaç kez" der; "hangi sözcüklerle" sorusunun cevabı burada.
     for obek in OBEKLER:

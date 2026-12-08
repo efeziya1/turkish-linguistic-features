@@ -35,7 +35,8 @@ PYTHONPATH=. python examples/01_hizli_baslangic.py
 
 Türkçe için `tr_core_news_md` kurulu olmalı — kurulum komutu depo kökündeki
 [README](../README.md)'de. Model yoksa `analyze()` kurulum komutunu içeren bir
-`ModelNotFoundError` verir.
+`ModelNotFoundError` verir. `01` İngilizce bir metni de çözümler. Bunun için İngilizce
+model ve cmudict de kurulu olmalı.
 
 Hepsi temel kurulumla çalışır.
 

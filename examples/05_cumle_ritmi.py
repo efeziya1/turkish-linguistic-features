@@ -11,7 +11,8 @@ olduğunu gösterir.
 
 Argüman verilmezse demo derlem kullanılır. Beklenen düzen
 ``derlem/Etiket_Başlık.txt``; etiket dosya adının ``_`` öncesinden gelir.
-Aynı etiketin birden çok dosyası varsa hepsinin parçaları birlikte sayılır.
+Aynı etiketin birden çok dosyası varsa hepsinin parçaları birlikte sayılır. Klasör
+yerine bir CSV dosyası da verilebilir (``derlem.csv``).
 """
 
 import statistics
@@ -36,8 +37,8 @@ OLCULER = {
 def main() -> None:
     if len(sys.argv) > 1:
         korpus, parca_boyutu = Path(sys.argv[1]), PARCA_BOYUTU
-        if not korpus.is_dir():
-            sys.exit(f"Derlem dizini bulunamadı: {korpus}")
+        if not korpus.exists():
+            sys.exit(f"Derlem bulunamadı: {korpus}")
     else:
         korpus, parca_boyutu = CIKTI_DIZINI / "demo_korpus", DEMO_PARCA_BOYUTU
         print(f"Derlem verilmedi; demo derlem kullanılıyor: {korpus}\n")

@@ -1,11 +1,12 @@
 """Tekrarlanabilirlik — aynı metin yarın da aynı sayıları verir mi?
 
-Bazı ölçüler örnekleme yapar: ``vocd_d`` metinden rastgele örnekler çeker.
+Bazı ölçüler örnekleme yapar: ``vocd_d`` ve ``akana_verb_suffix_diversity`` metinden
+rastgele örnekler çeker.
 Rastgelelik sabitlenmemiş olsaydı tablo her çalıştırmada değişir,
 makaledeki hiçbir sayı yeniden üretilemezdi. Bu betik aynı metni birkaç kez
-analiz edip **hiçbir özniteliğin oynamadığını** denetler, sonra rastgelelik
-tohumunu (``vocd_random_seed``) değiştirip hangi ölçülerin ona bağlı olduğunu
-gösterir.
+analiz edip **hiçbir özniteliğin oynamadığını** denetler, sonra iki rastgelelik
+tohumunu (``vocd_random_seed``, ``verb_suffix_random_seed``) değiştirip hangi
+ölçülerin onlara bağlı olduğunu gösterir.
 
     python examples/08_tekrarlanabilirlik.py metin.txt
 
@@ -46,17 +47,18 @@ def main() -> None:
     print(f"  oynayan öznitelik: {', '.join(oynayan) if oynayan else 'yok'}")
 
     varsayilan = kosular[0]
-    baska = tlf.analyze(metin, lang=DIL, params=tlf.FeatureParams(vocd_random_seed=BASKA_TOHUM),
-                        warn=False)
+    baska_tohum = tlf.FeatureParams(vocd_random_seed=BASKA_TOHUM,
+                                    verb_suffix_random_seed=BASKA_TOHUM)
+    baska = tlf.analyze(metin, lang=DIL, params=baska_tohum, warn=False)
     tohuma_bagli = [a for a in varsayilan if not ayni(varsayilan[a], baska[a])]
-    print(f"\nvocd_random_seed 42 -> {BASKA_TOHUM}:")
+    print(f"\nvocd_random_seed ve verb_suffix_random_seed 42 -> {BASKA_TOHUM}:")
     if not tohuma_bagli:
         print("  hiçbir öznitelik değişmedi")
     for a in tohuma_bagli:
-        print(f"  {a:<12} {varsayilan[a]:>12.4f} -> {baska[a]:>12.4f}")
+        print(f"  {a:<30} {varsayilan[a]:>12.4f} -> {baska[a]:>12.4f}")
 
-    print("\nVarsayılan ayarlarla çıktı tekrarlanabilir. Tohuma bağlı ölçüleri "
-          "raporlanırken\nkullanılan vocd_random_seed değeri yöntem bölümüne yazılmalıdır.")
+    print("\nVarsayılan ayarlarla çıktı tekrarlanabilir. Tohuma bağlı ölçüler "
+          "raporlanırken\nkullanılan tohum değerleri yöntem bölümüne yazılmalıdır.")
 
 
 if __name__ == "__main__":
