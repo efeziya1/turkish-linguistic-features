@@ -275,8 +275,8 @@ treebanks and corrects the ranking with a few rules that look at nearby words in
 sentence.
 
 **The spaCy model and Akana are part of the result.** If either changes, the features that
-depend on it change too. Of the 230 Turkish features, 105 depend on at least one of the two
-analyzers; the other 125 are computed with the tool's own rules alone. To reproduce a
+depend on it change too. Of the 230 Turkish features, 104 depend on at least one of the two
+analyzers; the other 126 are computed with the tool's own rules alone. To reproduce a
 result, report the versions of the spaCy model and Akana along with the tool's version.
 The tool works with Python 3.10 and later, spaCy 3.8 and later 3.x versions, and Akana
 0.12.0.

@@ -278,8 +278,8 @@ Python'dan çağrılan bir pakettir. Java gibi ek bir ortam gerektirmez. Bir sö
 sözcüklere bakan birkaç kuralla düzeltir.
 
 **spaCy modeli ve Akana sonuçların parçasıdır.** Biri değişirse ona dayanan öznitelikler de
-değişir. Türkçedeki 230 öznitelikten 105'i bu iki çözümleyiciden en az birine dayanır; kalan
-125'i yalnız aracın kendi kurallarıyla hesaplanır. Bu yüzden bir sonucu yeniden
+değişir. Türkçedeki 230 öznitelikten 104'ü bu iki çözümleyiciden en az birine dayanır; kalan
+126'sı yalnız aracın kendi kurallarıyla hesaplanır. Bu yüzden bir sonucu yeniden
 üretebilmek için aracın sürümüyle birlikte spaCy modelinin ve Akana'nın sürümü de verilmelidir.
 Araç Python 3.10 ve sonrasıyla, spaCy 3.8 ve sonraki 3.x sürümleriyle ve Akana 0.12.0 ile
 çalışır.

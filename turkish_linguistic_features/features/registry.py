@@ -207,12 +207,14 @@ FEATURE_INPUTS: dict[str, tuple[str, ...]] = {
     "surface_per_lemma": _LEMMA,
     # phonological: cümle başına
     "sent_syllable_mean": _CUMLE,
-    # readability: cümle saymayanlar; Kalyoncu (2025) Akana gövdesi ve PROPN okur
+    # readability: cümle saymayanlar; Kalyoncu (2025) Akana gövdesi ve PROPN okur.
+    # `kalyoncu_ocu` (sözcük / tümce) yalnız sözcük ve tümce sayar: grubun varsayılanı
+    # (2026-12-08, Efe).
     "polysyllabic_word_ratio": _METIN,
     "long_word_ratio": _METIN,
     **dict.fromkeys(("kalyoncu_kl", "kalyoncu_ttr", "kalyoncu_kco", "kalyoncu_yco",
-                     "kalyoncu_ocu", "kalyoncu_k1", "kalyoncu_k2", "kalyoncu_k3",
-                     "kalyoncu_k4"), _LEMMA + ("morpheme_lists",)),
+                     "kalyoncu_k1", "kalyoncu_k2", "kalyoncu_k3", "kalyoncu_k4"),
+                    _LEMMA + ("morpheme_lists",)),
 }
 
 
