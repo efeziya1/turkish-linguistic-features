@@ -460,4 +460,4 @@ Pasaj metinleri `tests/veri/kincaid/`, ölçüm `scripts/kincaid_olcum.py`.
 | 17 | 1240 | 240 | 10.4 | 9.96 | -0.44 | 9.3 | 8.83 | -0.47 | 10-12 ✅ |
 | 18 | 782 | 144 | 10.9 | 10.69 | -0.21 | 6.6 | 6.81 | +0.21 | — |
 
-ARI ortalama mutlak fark **0.54**, en büyük **3.74** (pasaj 2). FKGL ortalama mutlak fark **0.55**, en büyük **4.28** (pasaj 12). FRE bandının içinde: **14/17**.
+ARI ortalama mutlak fark **0,54**, en büyük **3,74** (pasaj 2). FKGL ortalama mutlak fark **0,55**, en büyük **4,28** (pasaj 12). FRE bandının içinde: **14/17**.

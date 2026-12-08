@@ -2,14 +2,14 @@
 
 Türkçe · [English](README.md)
 
-On çalışan betik. Her biri ayrı bir soruya cevap verir.
+Çalışan on betik. Her biri ayrı bir soruya cevap verir.
 
 | Betik | Soru | Ayrıntılı anlatım |
 |---|---|---|
 | `01_hizli_baslangic.py` | Tek metinden sayıları nasıl alırım? | [Öğretici](../docs/tr/baslangic.md) |
 | `02_korpus_analizi.py` | Bir klasörü nasıl CSV'ye çeviririm? | [Derlemi CSV'ye çıkarmak](../docs/tr/nasil/korpus.md) |
 | `03_duzenleme_oncesi_sonrasi.py` | Düzenleme neyi değiştirdi? | [İki sürümü karşılaştırmak](../docs/tr/nasil/karsilastirma.md) |
-| `04_matrisi_sakla.py` | Pahalı adımı nasıl bir kez öderim? | [Metni parçalara bölmek](../docs/tr/nasil/segmentleme.md) |
+| `04_matrisi_sakla.py` | Pahalı adımı nasıl yalnız bir kez çalıştırırım? | [Metni parçalara bölmek](../docs/tr/nasil/segmentleme.md) |
 | `05_cumle_ritmi.py` | Etiketler tümce uzunluğunun dağılımıyla ayrışıyor mu? | [Derlemi CSV'ye çıkarmak](../docs/tr/nasil/korpus.md) |
 | `06_esik_kalibrasyonu.py` | Kısa/uzun tümce eşiğini kendi derlemimden nasıl türetirim? | [Eşik kalibrasyonu](../docs/esik-kalibrasyonu.md) |
 | `07_nan_haritasi.py` | Metnim ne kadar kısa olabilir? | [NaN ne demek](../docs/tr/aciklama/nan.md) |

@@ -44,7 +44,7 @@ ayrı ölçülmüştür — [aşağıda](#tumce-esikleri-dile-gore-uygulanr).
 | `vocd_num_runs` | 3 | `vocd_d` |
 | `vocd_min_tokens` | 50 | `vocd_d` |
 | `vocd_random_seed` | 42 | `vocd_d` |
-| `heaps_points` | 20 | `heaps_beta` |
+| `heaps_points` | 20 | `heaps_beta`, `heaps_k`, `heaps_r2` |
 | `brevity_window` | 500 | `brevity_b`, `brevity_b_window` |
 | `brunet_w_a` | 0.172 | `brunet_w` |
 | `brunet_w_b` | 20 | `brunet_w` |
@@ -57,13 +57,18 @@ ayrı ölçülmüştür — [aşağıda](#tumce-esikleri-dile-gore-uygulanr).
 | `max_parse_depth` | 20 | `parse_depth_mean` |
 
 `akana_verb_suffix_diversity`, metnin eylemlerinden rastgele 10'ar eylem seçip her seçimde
-kaç farklı ek görüldüğünü sayar ve bunun ortalamasını verir; üç `verb_suffix_*` alanı bu
+kaç farklı ek görüldüğünü sayar ve bunun ortalamasını verir. Üç `verb_suffix_*` alanı bu
 seçimin boyunu, sayısını ve rastgeleliğin tohumunu belirler.
 
-Değerler `FeatureParams(...)` yazıldığı anda denetlenir. Pencere ve örneklem boyları ile
-`max_parse_depth` en az 1, `heaps_points` en az 2, `mtld_threshold` 0 ile 1 arasında olmalı;
-`vocd_sample_min` `vocd_sample_max`'tan, kısa tümce eşiği de uzun eşikten büyük olmamalı.
-Olmazsa hata verilir; mesaj alanın adını ve varsayılan değerini söyler:
+Değerler `FeatureParams(...)` oluşturulduğu anda denetlenir. Kurallar şunlardır:
+
+- Pencere ve örneklem boyları ile `max_parse_depth` en az 1 olmalı.
+- `heaps_points` en az 2 olmalı.
+- `mtld_threshold` 0 ile 1 arasında olmalı.
+- `vocd_sample_min`, `vocd_sample_max`'tan büyük olmamalı.
+- Kısa tümce eşiği uzun tümce eşiğinden büyük olmamalı.
+
+Bir kural tutmazsa hata verilir. Mesaj alanın adını ve varsayılan değerini söyler:
 
 ```text
 ValueError: mattr_window must be a whole number of at least 1 (default 50), not 0

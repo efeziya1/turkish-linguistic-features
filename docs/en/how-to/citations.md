@@ -44,8 +44,11 @@ tlf.describe_feature("mattr")
 
 | Field | Use |
 |---|---|
+| `key` | The feature's key |
+| `group` | The group it belongs to |
+| `group_label` | The group's readable name |
 | `description` | One-sentence definition |
-| `formula` | The computation itself, in words |
+| `formula` | The computation itself, in symbols explained at the top of the [feature reference](../../reference/features.md) |
 | `interpretation` | What a value says about the text (what a higher value means, score bands, grade levels), from the source. `None` where the description already says it or the source gives no reading |
 | `scale` | `ratio_0_1`, `score`, `count`… |
 | `inputs` | Which preprocessing output the calculation needs |

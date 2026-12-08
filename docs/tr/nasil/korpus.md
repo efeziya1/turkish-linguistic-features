@@ -34,8 +34,9 @@ Dikkat: `metin_1.txt` gibi bir adda da ilk kısım etiket olur (label `"metin"`,
 **3. Tek bir CSV ya da TSV dosyası** — `analyze_corpus("derlem.csv")`. Her satır bir
 metindir. Sütun başlıkları `text` (metin), `label` (etiket) ve `source` (kaynak) olur;
 Türkçeleri de kabul edilir (`metin`, `etiket`, `kaynak`). Yalnız metin sütunu zorunludur;
-`source` sütunu yoksa ya da bir satırın `source` hücresi boşsa o satırın `source` değeri, dosyanın
-adı ve başlık sayılmadan satırın numarasıdır (`derlem.csv` → `derlem-1`, `derlem-2`…). `.tsv` dosyası sekmeyle ayrılmış okunur.
+`source` sütunu yoksa ya da bir satırın `source` hücresi boşsa o satırın `source` değeri
+dosyanın adı ile satırın numarasıdır (`derlem.csv` → `derlem-1`, `derlem-2`…). Başlık satırı
+sayılmaz. `.tsv` dosyası sekmeyle ayrılmış okunur.
 
 ??? note "Kabul edilen bütün başlıklar"
 

@@ -137,9 +137,9 @@ units = tlf.text_units("Ali kitapları okudu. Yarın İstanbul'a gidecek.")
 `lemmas[i]`, `pos[i]` and `syllables[i]` belong to `words[i]`. Lemmas are lowercase; in Turkish
 they come from Akana, in English from spaCy. Tags come from spaCy, except that
 Turkish proper nouns come from Akana's named entity recognizer. `sentences`
-joined together give `words`. A word whose reading cannot be taken from the text (an e-mail or web
+joined together give `words`. A word whose reading cannot be determined from the text (an e-mail or web
 address) has `nan` syllables. English syllables need the CMU dictionary, as in
-`analyze`. An empty text gives five empty lists.
+`analyze`. An empty text returns five empty lists.
 
 See: [TR](../tr/nasil/tek-metin.md) · [EN](../en/how-to/single-text.md)
 
@@ -222,7 +222,7 @@ save_csv(
 
 Writes rows to CSV, UTF-8. The column order follows the first record's key
 order, so `label`, `source` and `segment_id` come first. An empty list writes
-no file and gives a `UserWarning`.
+no file and issues a `UserWarning`.
 
 ---
 
@@ -248,9 +248,10 @@ records to copy into a bibliography. `citation is None` means the key is
 not a literature measure.
 
 `definitions` explains the terms the `formula` uses (`sentence`, `word`, `syllable`,
-`letter`, `type`…): for each, `{"name": ..., "source": ..., "description": ...}` — the
-rule tlf counts it with, who defines that rule (`tlf`, `spacy`, `akana`,
-`textstat`, `wordfreq`) and, in one sentence, how it is counted. A term the formula does not use is absent.
+`letter`, `type`…). Each term is a dict with three keys: `name` is the rule tlf counts it
+with, `source` is who defines that rule (`tlf`, `spacy`, `akana`, `textstat`, `wordfreq`),
+and `description` says in one sentence how it is counted. A term the formula does not use is
+absent.
 Where the definition differs by language (`syllable`, `type`), `describe_feature(key, lang="tr")` returns
 that language's entry; without `lang` you get `{"tr": ..., "en": ...}`.
 
@@ -272,7 +273,7 @@ sample counts. Twenty-two fields; the full table is in
     `short_sent_threshold` and `long_sent_threshold` default to `None`,
     which means "use the calibrated value for `lang`" (TR 4/17, EN 8/32).
 
-Every field is checked when the object is created: a wrong kind (`"50"`, `2.0` for a
+Every field is checked when the object is created: a wrong type (`"50"`, `2.0` for a
 whole number) raises `TypeError`, a value out of range (`mattr_window=0`,
 `mtld_threshold=2.0`) `ValueError`. The message names the field and its default.
 

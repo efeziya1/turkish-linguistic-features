@@ -72,7 +72,7 @@ The `punct_…_ratio` features cannot be computed if the text has no punctuation
 ### 3. An optional package is missing
 
 Without `wordfreq`, `wordfreq_mean` and `wordfreq_rare_ratio` return `nan`
-and the tool raises a `MissingDependencyWarning`.
+and the tool issues a `MissingDependencyWarning`.
 
 ```python
 oz = tlf.analyze(text, lang="en", warn=False)

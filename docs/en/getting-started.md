@@ -161,12 +161,12 @@ tlf.save_csv(rows, "features.csv")
 
 **Where is the file saved?** If you give only a file name (`"features.csv"`), the file is saved in
 the folder you run Python from: the folder where you typed `python script.py` in the terminal,
-or the notebook's folder in Jupyter. To save it elsewhere, give the full path:
+or the notebook's folder in Jupyter. A folder name such as `"corpus/"` is looked up in
+this folder too. To save it elsewhere, give the full path:
 `"C:/Users/yourname/Desktop/features.csv"`. A file with the same name is overwritten.
-`"corpus/"` is looked up by the same rule.
 
-Each file becomes one row: 3 rows, 204 columns, that is 201 features plus three identity
-columns:
+Each file becomes one row: 3 rows, 204 columns (201 features plus three identity
+columns):
 
 ```text
 label=author_a  source=text1     segment_id=0

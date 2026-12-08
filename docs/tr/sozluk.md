@@ -41,7 +41,6 @@ Belgeler boyunca bu karşılıklar kullanılır. Her sayfada bir terim ilk geçt
 | **ad tanıyıcı** | named entity recognizer | Metindeki kişi, yer ve kurum adlarını bulan bileşen; bu araçta Akana'nınki |
 | **tümce sınırı** | sentence boundary | Bir tümcenin bittiği yer; aracın kendi kuralıyla bulunur |
 | **içeriksel sözcük** | content word | Ad, özel ad, eylem, sıfat ya da belirteç |
-| **belirteç** | adverb | Zarf |
 | **sesbirim** | phoneme | Dilde anlam ayırt eden ses birimi; araç sesbirimle değil harfle çalışır |
 | **seslem** | syllable | Okunabilirlik formüllerinin ve seslem özniteliklerinin saydığı birim |
 | **çevriyazı** | transcription | Seslerin IPA gibi bir yazıyla gösterimi |

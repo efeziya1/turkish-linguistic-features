@@ -944,9 +944,9 @@ _METIN = {
                    "| # | Vuruş | Sözcük | ARI kaynak | ARI araç | Fark "
                    "| FKGL kaynak | FKGL araç | Fark | FRE bandı |\n"
                    "|---|---|---|---|---|---|---|---|---|---|\n",
-        "kincaid_ozet": "\nARI ortalama mutlak fark **{ari_ort:.2f}**, en büyük "
-                        "**{ari_max:.2f}** (pasaj {ari_n}). FKGL ortalama mutlak "
-                        "fark **{fkgl_ort:.2f}**, en büyük **{fkgl_max:.2f}** "
+        "kincaid_ozet": "\nARI ortalama mutlak fark **{ari_ort}**, en büyük "
+                        "**{ari_max}** (pasaj {ari_n}). FKGL ortalama mutlak "
+                        "fark **{fkgl_ort}**, en büyük **{fkgl_max}** "
                         "(pasaj {fkgl_n}). FRE bandının içinde: "
                         "**{bant_ici}/{bant_top}**.\n",
     },
@@ -1000,10 +1000,10 @@ _METIN = {
                    "| # | Strokes | Words | ARI source | ARI tool | Diff "
                    "| FKGL source | FKGL tool | Diff | FRE band |\n"
                    "|---|---|---|---|---|---|---|---|---|---|\n",
-        "kincaid_ozet": "\nARI mean absolute difference **{ari_ort:.2f}**, "
-                        "largest **{ari_max:.2f}** (passage {ari_n}). FKGL mean "
-                        "absolute difference **{fkgl_ort:.2f}**, largest "
-                        "**{fkgl_max:.2f}** (passage {fkgl_n}). Inside the FRE "
+        "kincaid_ozet": "\nARI mean absolute difference **{ari_ort}**, "
+                        "largest **{ari_max}** (passage {ari_n}). FKGL mean "
+                        "absolute difference **{fkgl_ort}**, largest "
+                        "**{fkgl_max}** (passage {fkgl_n}). Inside the FRE "
                         "band: **{bant_ici}/{bant_top}**.\n",
     },
 }
@@ -1167,11 +1167,15 @@ def uret(dil: str = "tr") -> str:
     a_n, a_f = _kincaid_en_buyuk_fark("ari", _KINCAID_T1_ARI)
     f_n, f_f = _kincaid_en_buyuk_fark("fkgl", _KINCAID_T2_FKGL)
     bant_top = sum(1 for s in ks if s["bant"] != "—")
+    def sayi(x: float) -> str:   # Türkçe düzyazıda ondalık virgül (2026-12-08, Efe)
+        s = f"{x:.2f}"
+        return s.replace(".", ",") if dil == "tr" else s
+
     parcalar.append(m["kincaid_ozet"].format(
-        ari_ort=sum(abs(s["ari_b"] - s["ari_k"]) for s in ks) / len(ks),
-        ari_max=abs(a_f), ari_n=a_n,
-        fkgl_ort=sum(abs(s["fkgl_b"] - s["fkgl_k"]) for s in ks) / len(ks),
-        fkgl_max=abs(f_f), fkgl_n=f_n,
+        ari_ort=sayi(sum(abs(s["ari_b"] - s["ari_k"]) for s in ks) / len(ks)),
+        ari_max=sayi(abs(a_f)), ari_n=a_n,
+        fkgl_ort=sayi(sum(abs(s["fkgl_b"] - s["fkgl_k"]) for s in ks) / len(ks)),
+        fkgl_max=sayi(abs(f_f)), fkgl_n=f_n,
         bant_ici=sum(1 for s in ks if str(s["bant"]).endswith("✅")),
         bant_top=bant_top))
     return "".join(parcalar)

@@ -26,7 +26,8 @@ verified in this layer.
 The rest of this page is about this layer.
 
 The second layer is not a precondition for the first. A feature marked 🔍 open does
-not have a questionable formula; only no published example was found to compare against.
+not have a questionable formula; it only means that no published example was found to compare
+it against.
 
 ## First: not every feature can be verified
 
@@ -36,7 +37,7 @@ By definition, some of the 230 features are **not even candidates** for verifica
 |---|---|
 | ⚪ **plain definition** | No source. `punct_dash_ratio` means "dashes / all punctuation marks"; there is no number in the literature to look for. |
 | ⚫ **tag ratio** | Not a measure but a count of an external scheme's categories. `pos_noun_ratio` → UD, `akana_case_loc_ratio` → Akana. **A scheme defines categories; it does not publish measurements**. |
-| 🔧 **tool-specific** | The formula is from a source, **what it is applied to is the tool's**. `sent_len_entropy` is Shannon's entropy, but applying it to sentence lengths is the tool's decision. |
+| 🔧 **tool-specific** | The formula comes from a source, but **what it is applied to is the tool's decision**. `sent_len_entropy` is Shannon's entropy, but applying it to sentence lengths is the tool's decision. |
 | 📐 **calibrated** | The threshold comes from the tool's own calibration: `long_sent_ratio`. |
 
 In Turkish, **89 features** are one of these four; the remaining **141 features** are
@@ -81,7 +82,7 @@ this way; the end-to-end ones are the Ateşman, Çetinkaya-Uzun and Bezirci-Yıl
 ## Why 118 features are still 🔍 open
 
 The source published the formula but never applied it to a text and printed
-the result. In quantitative linguistics this is **ordinary**. With no such
+the result. In quantitative linguistics this is **common**. With no such
 number there is nothing to compare against.
 
 **This does not mean those rows are untested.** Their formulas and edge

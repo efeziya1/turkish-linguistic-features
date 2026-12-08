@@ -79,7 +79,7 @@ The groups, with their Turkish feature counts:
 Turkish and English alphabets together). A `w` in a Turkish text or an `ş` in an English text
 is counted too. `morphological_akana` is produced for Turkish only.
 
-`describe_feature(key)["group"]` gives the group a feature belongs to.
+`describe_feature(key)["group"]` returns the group a feature belongs to.
 
 ## Count your own phrases
 
@@ -206,7 +206,7 @@ sentences.
 ## See the units that are counted
 
 If you want to check which words a number came from, or make your own counts, you can see
-the counted units directly. `text_units` gives the words the features count
+the counted units directly. `text_units` returns the words the features count
 ([the word definition](../explanation/concepts.md#word)), the lemmas, POS tags, syllable
 counts and sentences, as separate lists:
 
@@ -222,11 +222,11 @@ u["sentences"]  # [['Ali', 'read', 'the', 'books'], ['He', 'will', 'go', 'home']
 The lemma, tag and syllable lists line up with the words: `u["lemmas"][3]` is the lemma of
 `u["words"][3]`. The number of words equals `word_count`, the number of sentences
 `sent_count` and the syllables add up to `syllable_count`, so you can see which units a
-number came from. A word whose reading cannot be taken from the text (an e-mail or web
-address) has `nan` syllables and stays out of the total.
+number came from. A word whose reading cannot be determined from the text (an e-mail or web
+address) has `nan` syllables and is excluded from the total.
 
-`lemma_count` in `analyze` only gives how many *different* lemmas there are. To see how
-often each lemma occurs, that is a frequency list, you can use Python's own `Counter` (it
+`lemma_count` in `analyze` only tells you how many *different* lemmas there are. To see how
+often each lemma occurs (a frequency list), you can use Python's own `Counter` (it
 does not come with the tool; it is part of Python):
 
 ```python
@@ -244,7 +244,7 @@ oz = tlf.analyze(text, lang="en", show_progress=True)
 
 ## Silence the warnings
 
-If the optional `wordfreq` package is missing, the library gives a
+If the optional `wordfreq` package is missing, the library issues a
 `MissingDependencyWarning` and leaves the two features that depend on it
 (`wordfreq_*`) as `nan`. If you accept that knowingly, you can turn the warning off:
 

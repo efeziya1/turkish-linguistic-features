@@ -134,7 +134,7 @@ Covington, M. A., & McFall, J. D. (2010). Cutting the Gordian knot: The moving-a
 `citation` (künye, İng. *citation*) kısa gösterimdir ve **neyin bilinmediğini de söyler**:
 yukarıdaki örnekte varsayılan pencere boyunun kaynaktan gelmediğini açıkça yazıyor.
 `describe_feature`'ın verdiği öbür alanlar (formül, ölçek, gereken en az veri…): [Bir özniteliğin kaynağını
-bul](nasil/kunye.md).
+bulmak](nasil/kunye.md).
 
 ## 7. Bir derlemi tabloya çevirmek
 
@@ -156,9 +156,9 @@ tlf.save_csv(satirlar, "oznitelikler.csv")
 
 **Dosya nereye kaydedilir?** Yalnız dosya adı yazılırsa (`"oznitelikler.csv"`),
 dosya Python'un çalıştırıldığı klasöre kaydedilir: Terminalde `python betik.py`
-komutunun verildiği klasör, Jupyter'de defterin bulunduğu klasör. Başka bir yere
-kaydetmek için tam yol yazılır: `"C:/Users/adiniz/Desktop/oznitelikler.csv"`. Aynı
-adda bir dosya varsa üzerine yazılır. `"derlem/"` de aynı kuralla aranır.
+komutunun verildiği klasör, Jupyter'de defterin bulunduğu klasör. `"derlem/"` gibi bir
+klasör adı da bu klasörde aranır. Başka bir yere kaydetmek için tam yol yazılır:
+`"C:/Users/adiniz/Desktop/oznitelikler.csv"`. Aynı adda bir dosya varsa üzerine yazılır.
 
 Tabloda her dosya bir satır olur: 3 satır, 233 sütun. 233 sütun = 230 öznitelik + üç
 kimlik sütunu:

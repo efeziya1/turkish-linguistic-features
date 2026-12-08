@@ -200,7 +200,7 @@ CLAIMS = [
     ("docs/en/getting-started.md", r"```text\n(?P<en_keys>\d+)\n```"),
     ("docs/en/getting-started.md", r"\(`A short sentence\.`\) \*\*(?P<en_short_nan>\d+) of\s+"
                                    r"(?P<en_keys>\d+)\*\*"),
-    ("docs/en/getting-started.md", r"(?P<en_csv_columns>\d+) columns, that is (?P<en_keys>\d+) "
+    ("docs/en/getting-started.md", r"(?P<en_csv_columns>\d+) columns \((?P<en_keys>\d+) "
                                    r"features plus three"),
     # ── how-to ─────────────────────────────────────────────────────────
     ("docs/tr/nasil/tek-metin.md", r"len\(tr\)\s+# (?P<tr_keys>\d+)\nlen\(en\)\s+# "

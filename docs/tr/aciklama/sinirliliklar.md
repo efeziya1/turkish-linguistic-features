@@ -28,8 +28,8 @@ bulmadığını göstermez. Yöntem: [Eşik kalibrasyonu](../../esik-kalibrasyon
 
 MTLD'nin 0,72 eşiği (McCarthy ve Jarvis 2010, s.385), HD-D'nin 42 sözcüklük örneklemi
 (s.383) ve Brunet ölçüsünün 0,172 değeri (Brunet 1978, s.49) İngilizce ya da Fransızca
-metinlerle belirlendi ve Türkçe metinlerle sınanmadı. Türkçeye aktarılamayacakları
-söylenemez, ama aktarılabildikleri de gösterilmedi. Bir sabitin bir derlemde denenmesi
+metinlerle belirlendi ve Türkçe metinlerle sınanmadı. Türkçede de geçerli olabilirler, ama
+bu gösterilmedi. Bir sabitin bir derlemde denenmesi
 için: [Eşikleri değiştirmek](../nasil/parametreler.md).
 
 ### On iki künye ikincil kaynaktan
@@ -154,8 +154,12 @@ sayılır (`Ankara'da` → 4). Harf adları Türkçe okunur (`ğ` → yumuşak g
 
 Ardından nokta gelen sayı çoğu zaman sıra sayısı olarak okunur. Noktadan sonra bir sözcük ya
 da virgül geliyorsa sayı sıra sayısı okunur (`3. kat` → üçüncü kat, `2. Dünya Savaşı` →
-ikinci). Ardından büyük harf gelen sayı, dört basamaklıysa ya da önünde `yüzde`, `bin`,
-`milyon`, `milyar`, `sayısı`, `ortalaması` sözcüklerinden biri varsa sıra sayısı okunmaz.
+ikinci). Ardından büyük harf gelen sayı şu iki durumda sıra sayısı okunmaz:
+
+- dört basamaklıysa,
+- önünde `yüzde`, `bin`, `milyon`, `milyar`, `sayısı` ya da `ortalaması` sözcüklerinden biri
+  varsa.
+
 `Yıl 1953. Bunun` bin dokuz yüz elli üç, `yüzde 26. Genç` yüzde yirmi altı diye okunur.
 Metnin sonundaki `Sonuç 3.` de üç diye okunur.
 
@@ -164,8 +168,8 @@ sonra 00–59 arası iki basamak varsa saat okunur (`8.15` → sekiz on beş, `1
 otuz). Yoksa ondalıktır ve "nokta" diye okunur (`1.5` → bir nokta beş, `1.60`, `25.30` →
 yirmi beş nokta otuz). Tek başına `0` saat sayılmaz (`0.25` → sıfır nokta yirmi beş; gece
 yarısı `00.25` diye yazılır). Noktadan sonra üç basamak varsa binliktir (`2.850` → iki bin
-sekiz yüz elli). Saate benzeyen ondalıklar (`4.50` lira) saat okunur ve iki seslem eksik
-sayılır.
+sekiz yüz elli). Saate benzeyen ondalıklar (`4.50` lira) saat okunur. "Nokta" okunmadığı için iki
+seslem eksik sayılır.
 
 Yalnız Türkçede okunan başka biçimler aşağıdaki tablodadır.
 

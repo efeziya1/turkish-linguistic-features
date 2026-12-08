@@ -46,8 +46,11 @@ tlf.describe_feature("mattr")
 
 | Alan | Ne için |
 |---|---|
+| `key` | Özniteliğin anahtarı |
+| `group` | Ait olduğu grup |
+| `group_label` | Grubun okunur adı |
 | `description` | Bir tümcelik tanım |
-| `formula` | Hesabın kendisi, sözel |
+| `formula` | Hesabın kendisi, simgelerle; simgeler [öznitelik listesinin](../../reference/features.md) başında açıklanır |
 | `interpretation` | Değerin metin hakkında ne söylediği (yüksek değer ne demek, puan aralıkları, sınıf düzeyleri), kaynağına dayanarak. Tanım bunu zaten söylüyorsa ya da kaynak bir yorum vermiyorsa `None` |
 | `scale` | Ölçek: `ratio_0_1`, `score`, `count`… |
 | `inputs` | Hesap için hangi ön işleme çıktısına ihtiyaç duyduğu |

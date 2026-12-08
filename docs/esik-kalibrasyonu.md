@@ -71,7 +71,7 @@ daha yakındır.
 
 İki dil için tek bir eşik çifti, örneğin 5 ve 30, iki dilde de yanlış yerde
 durur. Türkçede 30 sözcük 95. yüzdeliğin (25) bile üstünde: `long_sent_ratio`
-pratikte sıfıra yakın üretir. İngilizcede aynı sayı 75. (27) ile 85. (32)
+pratikte sıfıra yakın değer üretir. İngilizcede aynı sayı 75. (27) ile 85. (32)
 yüzdelik arasına denk gelir.
 
 Sebebi tipolojik: Türkçe sondan eklemeli, tek sözcük analitik bir dilde yan

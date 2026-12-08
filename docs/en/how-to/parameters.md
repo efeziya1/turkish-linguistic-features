@@ -43,7 +43,7 @@ measured separately for each language — [below](#the-sentence-thresholds-resol
 | `vocd_num_runs` | 3 | `vocd_d` |
 | `vocd_min_tokens` | 50 | `vocd_d` |
 | `vocd_random_seed` | 42 | `vocd_d` |
-| `heaps_points` | 20 | `heaps_beta` |
+| `heaps_points` | 20 | `heaps_beta`, `heaps_k`, `heaps_r2` |
 | `brevity_window` | 500 | `brevity_b`, `brevity_b_window` |
 | `brunet_w_a` | 0.172 | `brunet_w` |
 | `brunet_w_b` | 20 | `brunet_w` |
@@ -55,14 +55,19 @@ measured separately for each language — [below](#the-sentence-thresholds-resol
 | `long_sent_threshold` | TR **17** · EN **32** | `long_sent_ratio` |
 | `max_parse_depth` | 20 | `parse_depth_mean` |
 
-`akana_verb_suffix_diversity` picks 10 verbs at random from the text, counts how many
-different suffixes appear among them, and gives the mean over many such picks; the three
-`verb_suffix_*` fields set the size of a pick, the number of picks and the random seed.
+`akana_verb_suffix_diversity` draws 10 verbs at random from the text, counts the different
+suffixes among them, and averages this count over many draws. The three `verb_suffix_*`
+fields set the size of a draw, the number of draws and the random seed.
 
-The values are checked as soon as `FeatureParams(...)` is written. Window and sample sizes
-and `max_parse_depth` must be at least 1, `heaps_points` at least 2, `mtld_threshold`
-between 0 and 1; `vocd_sample_min` must not exceed `vocd_sample_max`, nor the short sentence
-threshold the long one. Otherwise an error is raised, naming the field and its default:
+The values are checked when `FeatureParams(...)` is created. The rules are:
+
+- Window and sample sizes and `max_parse_depth` must be at least 1.
+- `heaps_points` must be at least 2.
+- `mtld_threshold` must be between 0 and 1.
+- `vocd_sample_min` must not exceed `vocd_sample_max`.
+- The short sentence threshold must not exceed the long one.
+
+If a rule fails, an error is raised. The message names the field and its default:
 
 ```text
 ValueError: mattr_window must be a whole number of at least 1 (default 50), not 0

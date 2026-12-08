@@ -30,8 +30,8 @@ find such sentences short or long. Method:
 
 MTLD's 0.72 threshold (McCarthy & Jarvis 2010, p.385), HD-D's 42-word sample (p.383) and the
 0.172 of Brunet's measure (Brunet 1978, p.49) were set on English or French texts and have not
-been tested on Turkish texts. It cannot be said that they do not carry over to Turkish, but it
-has not been shown that they do. To try a constant on your own corpus:
+been tested on Turkish texts. They may hold for Turkish too, but this has not been shown.
+To try a constant on your own corpus:
 [Change the thresholds](../how-to/parameters.md).
 
 ### Twelve citations are secondary
@@ -122,16 +122,16 @@ The three `paragraph` features find paragraph boundaries from blank lines; a
 single line break does not count. If the text has no blank lines, the whole
 text counts as one paragraph; this is common in text extracted from PDF and
 EPUB. If a text longer than 1000 words has no paragraph boundary at all, a
-`ParagraphStructureWarning` is raised.
+`ParagraphStructureWarning` is issued.
 
 ### What the syllable count reads aloud, and what it skips
 
 The syllable features and the readability formulas count numbers, abbreviations and
 symbols as they are read aloud. The reading depends on the language, so the rules differ
-between the two. Forms whose reading cannot be told from the text are not guessed in either
+between the two. Forms whose reading cannot be determined from the text are not guessed in either
 language. They are left out of the syllable count. E-mail and web addresses are among them.
 In the newspaper columns, only 0.01% of Turkish words and 0.03% of English words are left
-out because their reading cannot be told.
+out because their reading cannot be determined.
 
 The forms below are counted by their reading in both languages. The number in brackets is
 the number of syllables.
@@ -164,8 +164,12 @@ is counted too (`Ankara'da` → 4). Letter names are read in Turkish (`ğ` → y
 
 A number followed by a dot is usually read as an ordinal. When a word or a comma follows the
 dot, the number is read as an ordinal (`3. kat` → üçüncü kat, `2. Dünya Savaşı` → ikinci).
-A number followed by a capitalized word is not read as an ordinal if it has four digits or
-comes after one of the words `yüzde`, `bin`, `milyon`, `milyar`, `sayısı`, `ortalaması`.
+A number followed by a capitalized word is not read as an ordinal in two cases:
+
+- it has four digits,
+- it comes after one of the words `yüzde`, `bin`, `milyon`, `milyar`, `sayısı` or
+  `ortalaması`.
+
 `Yıl 1953. Bunun` is read bin dokuz yüz elli üç, and `yüzde 26. Genç` is read yüzde yirmi
 altı. `Sonuç 3.` at the end of a text is read üç.
 
@@ -175,7 +179,7 @@ and two digits of 00–59 after it, the number is read as a time (`8.15` → sek
 `1.60`, `25.30` → yirmi beş nokta otuz). A single `0` is not taken as an hour (`0.25` →
 sıfır nokta yirmi beş; midnight is written `00.25`). Three digits after the dot make a
 thousands group (`2.850` → iki bin sekiz yüz elli). Decimals that look like times (`4.50`
-lira) are read as times and come out two syllables short.
+lira) are read as times. They come out two syllables short, because "nokta" is not read.
 
 Other forms read only in Turkish are in the table below.
 

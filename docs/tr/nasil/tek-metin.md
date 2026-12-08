@@ -211,7 +211,7 @@ spaCy modeli verir; aynı sözcük tümceye göre farklı etiket alabilir.
 ## Sayılan birimleri görmek
 
 Bir sayının hangi sözcüklerden çıktığını denetlemek ya da kendi sayımını yapmak için
-özniteliklerin saydığı birimlerin kendisi görülebilir. `text_units`, özniteliklerin saydığı
+özniteliklerin saydığı birimler doğrudan görülebilir. `text_units`, özniteliklerin saydığı
 sözcükleri ([sözcüğün tanımı](../aciklama/kavramlar.md#sozcuk)), sözlükbirimleri (İng.
 *lemmas*), sözcük türü etiketlerini, seslem sayılarını ve tümceleri ayrı listeler hâlinde verir:
 

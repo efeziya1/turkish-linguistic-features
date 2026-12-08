@@ -108,9 +108,10 @@ contains at least one letter or digit**; otherwise it is not counted.
 | `e-mail`, `it's`, `50%` | one word each: marks inside a word stay |
 | `in 1999` | `in`, `1999`: a number is a word |
 | `This — is a test ...` | `This`, `is`, `a`, `test`: `—` and `...` on their own are not words |
-| `So nice😀`, `1️⃣ item` | `So`, `nice`; `item`: emoji at a word's edge is removed like punctuation, and a unit of only emoji (a keycap too) is not a word. Emoji is Unicode's definition: ©, ® and ™ are emoji; `°` and `₺`, which are read aloud, stay |
+| `So nice😀`, `1️⃣ item` | `So`, `nice`; `item`: emoji at a word's edge is removed like punctuation, and a unit of only emoji (a keycap too) is not a word. What counts as an emoji follows Unicode's definition, so ©, ® and ™ are emoji too. `°` and `₺`, which are read aloud, stay in the word |
 | `3. kat` · `Sonuç 3.` | Turkish only: `3.` is one word (an ordinal) when a word or a comma follows it; at the end of a sentence it is `3` |
 | `came.Then` | When the sentence rule ends a sentence inside a unit, the word ends there too: `came` and `Then` are words of two sentences. Glued forms the rule does not end a sentence in (`you?Never`, `Node.js`) stay one word; misspellings are not corrected |
+
 The ordinal rule is Turkish only because Turkish writes ordinals as a digit followed by a dot;
 English writes `3rd`, so it needs no such rule.
 
@@ -130,16 +131,17 @@ A sentence ends at:
   explanation, `10:30`), it does not.
 - **the end of the text**, even without a mark.
 
-In Turkish, the dot after an abbreviation:
+In Turkish, three rules apply to the dot after an abbreviation:
 
-- **in an abbreviation written with a capital** (`Dr.`, `Cad.`, `Ltd.`) does not end a
-  sentence; these abbreviations lead into the name after them.
-- **in an abbreviation written in lowercase** (`vb.`, `dk.`, `km.`) ends a sentence when a
-  capital follows, and does not when a lowercase letter follows.
-- **in `bkz.`** (*bakınız*, "see") does not end a sentence, even before a capital: the place
-  referred to follows it (`bkz. Ek 2`).
+- **Abbreviations written with a capital** (`Dr.`, `Cad.`, `Ltd.`) do not end a sentence.
+  These abbreviations lead into the name after them.
+- **Abbreviations written in lowercase** (`vb.`, `dk.`, `km.`) end a sentence when a capital
+  follows, and do not when a lowercase letter follows.
+- **`bkz.`** (*bakınız*, "see") does not end a sentence even before a capital, because the
+  place referred to follows it (`bkz. Ek 2`).
 
-In English, an abbreviation written as one unit, such as `Dr.`, does not end a sentence.
+In English, abbreviations that spaCy keeps together with their dot (`Dr.`, `Jan.`) do not end
+a sentence.
 
 | Text | Sentences |
 |---|---|
@@ -153,7 +155,7 @@ In English, an abbreviation written as one unit, such as `Dr.`, does not end a s
 | `He came and went` | 1: no mark; the text ends |
 
 A sentence's length is the number of words in it. A sentence made only of a number is a
-sentence too: `This is one. 1999! Done.` has 3 sentences. Every feature and `text_units`
+sentence too: `This is one. 1999! Done.` has 3 sentences. All features and `text_units`
 count sentences the same way.
 
 In Turkish, a dot after digits is the dot of an ordinal when a word follows it, and does not

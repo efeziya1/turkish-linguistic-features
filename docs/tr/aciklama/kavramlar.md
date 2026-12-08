@@ -106,9 +106,10 @@ içeriyorsa sözcüktür** (İng. *word*); içermiyorsa sayılmaz.
 | `e-posta`, `Ali'nin`, `%50` | her biri bir sözcük: sözcüğün içindeki işaret kalır |
 | `1999 yılında` | `1999`, `yılında`: sayı da sözcüktür |
 | `Bu — bir deneme ...` | `Bu`, `bir`, `deneme`: tek başına duran `—` ve `...` sözcük değil |
-| `Çok güzel😀`, `1️⃣ madde` | `Çok`, `güzel`; `madde`: sözcüğün kenarındaki emoji noktalama gibi atılır, yalnız emojiden oluşan birim (rakam emojisi de) sözcük değil. Emoji Unicode'un tanımıdır: ©, ® ve ™ de emojidir; okunan `°` ve `₺` kalır |
+| `Çok güzel😀`, `1️⃣ madde` | `Çok`, `güzel`; `madde`: sözcüğün kenarındaki emoji noktalama gibi atılır, yalnız emojiden oluşan birim (rakam emojisi de) sözcük değil. Neyin emoji olduğunu Unicode'un tanımı belirler, bu yüzden ©, ® ve ™ de emojidir. Okunan `°` ve `₺` sözcükte kalır |
 | `3. kat` · `Sonuç 3.` | Yalnız Türkçede: ardından sözcük ya da virgül gelen `3.` tek sözcüktür (sıra sayısı); tümce sonunda `3` olur |
 | `geldi.Sonra` | Tümce kuralı bir tümceyi sözcüğün içinde bitiriyorsa sözcük de orada biter: `geldi`, `Sonra` iki tümcenin sözcükleridir. Kuralın tümce bitirmediği bitişik yazımlar (`musun?Sakın`, `Node.js`) tek sözcük kalır; yazım hatası düzeltilmez |
+
 Sıra sayısı kuralı Türkçeye özgüdür, çünkü Türkçede sıra sayısı rakamdan sonra nokta konarak
 yazılır; İngilizcede `3rd` yazıldığı için bu kurala gerek yoktur.
 
@@ -128,16 +129,17 @@ Tümceyi (İng. *sentence*) bitirenler:
   bitirmez.
 - **metnin sonu**: işaret olmasa da.
 
-Türkçede kısaltmadan sonraki nokta:
+Türkçede kısaltmadan sonraki nokta için üç kural var:
 
-- **Büyük harfle yazılan kısaltmada** (`Dr.`, `Cad.`, `Ltd.`) tümce bitirmez; bu kısaltmalar
+- **Büyük harfle yazılan kısaltmalar** (`Dr.`, `Cad.`, `Ltd.`) tümce bitirmez. Bu kısaltmalar
   ardındaki ada bağlanır.
-- **Küçük harfle yazılan kısaltmada** (`vb.`, `dk.`, `km.`) ardından büyük harf gelirse tümce
+- **Küçük harfle yazılan kısaltmalar** (`vb.`, `dk.`, `km.`) ardından büyük harf gelirse tümce
   bitirir, küçük harf gelirse bitirmez.
-- **`bkz.`** (bakınız) tümce bitirmez, ardından büyük harf gelse de: Ardından gösterilen yer
-  gelir (`bkz. Ek 2`).
+- **`bkz.`** (bakınız) ardından büyük harf gelse de tümce bitirmez, çünkü onu gösterilen yer
+  izler (`bkz. Ek 2`).
 
-İngilizcede `Dr.` gibi tek birim yazılan kısaltma tümce bitirmez.
+İngilizcede spaCy'nin noktasıyla birlikte tek parça tuttuğu kısaltmalar (`Dr.`, `Jan.`)
+tümce bitirmez.
 
 | Metin | Tümce |
 |---|---|
