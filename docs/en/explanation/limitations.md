@@ -81,7 +81,7 @@ names that are ordinary words too: in *Kitabı Sevgi bana verdi* 'Sevgi gave me 
 
 ### Most features have no published example
 
-Of the **143 candidate features, 23 were compared with a published example and all matched** (✅). For **120**, no
+Of the **141 candidate features, 23 were compared with a published example and all matched** (✅). For **118**, no
 published example was found in the sources (🔍 open): most sources publish a formula but
 no example of applying it to a text.
 Details: [The verification system](verification.md).
@@ -108,8 +108,13 @@ this tool made. Their citations say so plainly:
   McLaughlin defines.
 - `harmony_rounding_ratio` (Turkish only): the rounding harmony rule is from Göksel &
   Kerslake (2005, §3.1); measuring the share of words that follow it is the tool's decision.
+- `akana_suffix_bigram_entropy` (Turkish only): Shannon's formula applied to the pairs of
+  suffixes within a word. The formula is Shannon's; applying it to suffix pairs is the tool's
+  decision.
+- `brevity_b_window`: the brevity slope of Popescu et al. (2009), averaged over sliding
+  windows. The windowing and the window of 500 words are the tool's decision.
 
-Each language produces three of them.
+Turkish produces five of them, English four.
 
 ### Paragraph features depend on how the input is formatted
 

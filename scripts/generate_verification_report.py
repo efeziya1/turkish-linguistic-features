@@ -118,6 +118,10 @@ ARACA_OZGU_ANAHTARLARI = frozenset({
     "polysyllabic_word_ratio",  # SMOG'un girdisinin oran biçimi, McLaughlin'in değil
     # Kavram dilbilgisinden (ön/art ünlü, uyum), ölçü bizim (2026-12-04, Efe).
     "harmony_rounding_ratio",
+    # Shannon'ın formülü, Akana eklerinin ikililerine uygulama bizim (2026-12-08, Efe).
+    "akana_suffix_bigram_entropy",
+    # Popescu'nun b'si, pencereleme ve 500'lük pencere bizim (2026-12-08, Efe).
+    "brevity_b_window",
 })
 KALIBRE_ANAHTARLARI = frozenset({
     "short_sent_ratio",         # eşik kendi kalibrasyonumuzdan
@@ -131,8 +135,8 @@ KALIBRE_ANAHTARLARI = frozenset({
 #
 # Ölçüt künyenin BAŞLANGICI: künye şemayla başlıyorsa satır şema
 # kategorisidir. Şemayı sonradan anan künyeler (``akana_suffix_bigram_entropy``:
-# "Shannon (1948) — the entropy formula; Akana …") gerçek bir ölçüdür ve
-# açık listede kalır.
+# "Shannon (1948) — the entropy formula; Akana …") şema kategorisi değildir; o anahtar
+# araca özgü listesindedir (2026-12-08, Efe).
 SEMA_ONEKLERI = ("de Marneffe et al. (2021)", "Akana (a Rust port")
 
 # Birebir sayılmak için gereken yakınlık: yayımlanan değerin %1'i. Kaynaklar

@@ -20,41 +20,41 @@ edited by hand.
 
 ### Turkish — 230 keys
 
-**Verification candidates — 143 features** (62 comparisons: where possible, a feature was tested against more than one published example)
+**Verification candidates — 141 features** (62 comparisons: where possible, a feature was tested against more than one published example)
 
 | Status | Features |
 |---|---|
 | ✅ match | 23 |
-| 🔍 open — no worked example in source | 120 |
+| 🔍 open — no worked example in source | 118 |
 
 
-**Not verification candidates — 87 features.** There is no published number to look for in these.
+**Not verification candidates — 89 features.** There is no published number to look for in these.
 
 | Status | Features |
 |---|---|
 | ⚪ plain definition — no source | 17 |
 | ⚫ tag ratio — not a measure | 65 |
-| 🔧 tool-specific — the application is this library's | 3 |
+| 🔧 tool-specific — the application is this library's | 5 |
 | 📐 calibrated — threshold from this library's calibration | 2 |
 
 ### English — 201 keys
 
-**Verification candidates — 135 features** (49 comparisons: where possible, a feature was tested against more than one published example)
+**Verification candidates — 134 features** (49 comparisons: where possible, a feature was tested against more than one published example)
 
 | Status | Features |
 |---|---|
 | ✅ match | 21 |
 | 🟡 documented deviation | 2 |
-| 🔍 open — no worked example in source | 112 |
+| 🔍 open — no worked example in source | 111 |
 
 
-**Not verification candidates — 66 features.** There is no published number to look for in these.
+**Not verification candidates — 67 features.** There is no published number to look for in these.
 
 | Status | Features |
 |---|---|
 | ⚪ plain definition — no source | 17 |
 | ⚫ tag ratio — not a measure | 44 |
-| 🔧 tool-specific — the application is this library's | 3 |
+| 🔧 tool-specific — the application is this library's | 4 |
 | 📐 calibrated — threshold from this library's calibration | 2 |
 
 ## The same in both languages — 193 keys
@@ -116,7 +116,7 @@ These rows do not depend on the language and give the same result in both. A key
 
 ### 🔍 Open — verifiable, not yet verified
 
-108 keys. The source published the formula but did not apply it to a text and print the result.
+107 keys. The source published the formula but did not apply it to a text and print the result.
 
 | Key | Source | Status |
 |---|---|---|
@@ -157,7 +157,6 @@ These rows do not depend on the language and give the same result in both. A key
 | `zipf_mandelbrot_q` | Piantadosi (2014) eq. (2); the same source criticizes estimating r and f(r) from the same corpus | 🔍 |
 | `zipf_mandelbrot_s` | Piantadosi (2014) eq. (2); the same source criticizes estimating r and f(r) from the same corpus | 🔍 |
 | `brevity_b` | Zipf (1935) p.38 names the law of abbreviation and gives no formula; measured as in Popescu et al. (2009) pp.198–200, ln L = C − b·ln F: length of word forms in syllables, mean length per frequency class, classes of 5 or fewer words merged. The source merges by hand; the rule here (merge upwards, leftover into the previous group) is consistent with its Table 10.1. The source does not say how it fits; least squares on ln–ln as in zipf_exponent | 🔍 |
-| `brevity_b_window` | Zipf (1935) p.38; Popescu et al. (2009) pp.198–200, as in brevity_b, averaged over sliding windows as mattr does; the windowing and the window of 500 are chosen by this library, because the whole-text b falls as texts grow | 🔍 |
 | `thematic_concentration` | QUITA §6.2.5; thematic words = lexical words (NOUN, PROPN, VERB, ADJ, ADV), QUITA pp.50-51 leaves the choice to the researcher | 🔍 |
 | `secondary_thematic_concentration` | QUITA §6.2.6; thematic words as in thematic_concentration | 🔍 |
 | `sent_len_mean` | Flesch (1948) p.223, element (1) "Average Sentence Length in Words" | 🔍 |
@@ -231,11 +230,12 @@ These rows do not depend on the language and give the same result in both. A key
 
 ### Not verification candidates
 
-65 keys. There is no published number to look for in these.
+66 keys. There is no published number to look for in these.
 
 | Key | Source | Status |
 |---|---|---|
 | `lemma_count` | — | ⚪ |
+| `brevity_b_window` | Zipf (1935) p.38; Popescu et al. (2009) pp.198–200, as in brevity_b, averaged over sliding windows as mattr does; the windowing and the window of 500 are this library's own decision, because the whole-text b falls as texts grow | 🔧 |
 | `short_sent_ratio` | This library's threshold calibration (docs/threshold-calibration.md); TR 4, EN 8 — 15th percentile of newspaper columns under the default sentence and word rules. Note: the TR value coincides with Ateşman (1997) p.74, where the easiest text has a mean sentence length of 4 words; that is a text mean, not a threshold, so it is not the source. Calibrated on newspaper columns only | 📐 |
 | `long_sent_ratio` | This library's threshold calibration (docs/threshold-calibration.md); TR 17, EN 32 — 85th percentile of newspaper columns under the default sentence and word rules. Ateşman's 30 was not used: that is the mean of the hardest text, not a single-sentence threshold (in Turkish newspaper columns 30 words is above the 95th percentile, so as a threshold it would almost never fire). Calibrated on newspaper columns only | 📐 |
 | `sent_len_entropy` | Shannon (1948) Theorem 2 — the entropy formula; applying it to the distribution of sentence lengths is this library's own decision | 🔧 |
@@ -332,11 +332,10 @@ These rows do not depend on the language and give the same result in both. A key
 
 ### 🔍 Open — verifiable, not yet verified
 
-12 keys. The source published the formula but did not apply it to a text and print the result.
+11 keys. The source published the formula but did not apply it to a text and print the result.
 
 | Key | Source | Status |
 |---|---|---|
-| `akana_suffix_bigram_entropy` | Shannon (1948) — the entropy formula; Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) | 🔍 |
 | `akana_verb_suffix_diversity` | Brezina & Pallotti (2019) p.107 (MC10: 10-verb samples; the authors call 10 arbitrary and give MC5 for short texts) and p.108 (100 random samples); only the within-sample variety is measured (close to MC10a, no between-sample component); suffixes from Akana (a Rust port of Zemberek's morphotactics), tag set from Akın & Akın (2007) | 🔍 |
 | `harmony_fronting_ratio` | Harrison, Dras & Kapicioglu (2002) p.220, (2), level of backness harmony (share of harmonic words), and p.222, fn. 4, monosyllables excluded; the same measure as the "percentage of harmonic words" of their harmony calculator, Mayer et al. (2010) p.10; fronting harmony as in Göksel & Kerslake (2005) §3.1, the exceptions of §3.4 count as disharmonic | 🔍 |
 | `kalyoncu_kl` | Kalyoncu (2025) p.71-72, nine counting rules; word list Appendix 1, pp.129-160; rules 3, 5, 6 and 8 are not applied | 🔍 |
@@ -351,12 +350,13 @@ These rows do not depend on the language and give the same result in both. A key
 
 ### Not verification candidates
 
-22 keys. There is no published number to look for in these.
+23 keys. There is no published number to look for in these.
 
 | Key | Source | Status |
 |---|---|---|
 | `akana_agglutination_depth` | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) | ⚫ |
 | `akana_suffix_char_length_ratio` | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) | ⚫ |
+| `akana_suffix_bigram_entropy` | Shannon (1948) — the entropy formula; Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007); applying the formula to the pairs of suffixes within a word is this library's own decision | 🔧 |
 | `akana_derivational_suffix_ratio` | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) | ⚫ |
 | `akana_tense_past_def_ratio` | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) | ⚫ |
 | `akana_tense_past_nar_ratio` | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) | ⚫ |

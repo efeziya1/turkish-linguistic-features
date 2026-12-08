@@ -19,41 +19,41 @@ Sayılar testlerin denetlediği karşılaştırma tablosundan üretilir; rapor e
 
 ### Türkçe — 230 anahtar
 
-**Doğrulama adayı — 143 öznitelik** (62 karşılaştırma: bir öznitelik, mümkün olduğunda birden çok yayımlanmış örnekle sınanmıştır)
+**Doğrulama adayı — 141 öznitelik** (62 karşılaştırma: bir öznitelik, mümkün olduğunda birden çok yayımlanmış örnekle sınanmıştır)
 
 | Durum | Öznitelik sayısı |
 |---|---|
 | ✅ örtüşen | 23 |
-| 🔍 açık — kaynakta sayısal örnek yok | 120 |
+| 🔍 açık — kaynakta sayısal örnek yok | 118 |
 
 
-**Doğrulama adayı olmayan — 87 öznitelik.** Bunlarda aranacak yayımlanmış bir sayı yoktur.
+**Doğrulama adayı olmayan — 89 öznitelik.** Bunlarda aranacak yayımlanmış bir sayı yoktur.
 
 | Durum | Öznitelik sayısı |
 |---|---|
 | ⚪ yalın tanım — kaynak yok | 17 |
 | ⚫ etiket oranı — ölçü değil | 65 |
-| 🔧 araca özgü — uygulaması araca ait | 3 |
+| 🔧 araca özgü — uygulaması araca ait | 5 |
 | 📐 kalibre edilmiş — eşiği aracın kalibrasyonundan | 2 |
 
 ### İngilizce — 201 anahtar
 
-**Doğrulama adayı — 135 öznitelik** (49 karşılaştırma: bir öznitelik, mümkün olduğunda birden çok yayımlanmış örnekle sınanmıştır)
+**Doğrulama adayı — 134 öznitelik** (49 karşılaştırma: bir öznitelik, mümkün olduğunda birden çok yayımlanmış örnekle sınanmıştır)
 
 | Durum | Öznitelik sayısı |
 |---|---|
 | ✅ örtüşen | 21 |
 | 🟡 belgelenmiş sapma | 2 |
-| 🔍 açık — kaynakta sayısal örnek yok | 112 |
+| 🔍 açık — kaynakta sayısal örnek yok | 111 |
 
 
-**Doğrulama adayı olmayan — 66 öznitelik.** Bunlarda aranacak yayımlanmış bir sayı yoktur.
+**Doğrulama adayı olmayan — 67 öznitelik.** Bunlarda aranacak yayımlanmış bir sayı yoktur.
 
 | Durum | Öznitelik sayısı |
 |---|---|
 | ⚪ yalın tanım — kaynak yok | 17 |
 | ⚫ etiket oranı — ölçü değil | 44 |
-| 🔧 araca özgü — uygulaması araca ait | 3 |
+| 🔧 araca özgü — uygulaması araca ait | 4 |
 | 📐 kalibre edilmiş — eşiği aracın kalibrasyonundan | 2 |
 
 ## İki dilde aynı — 193 anahtar
@@ -115,7 +115,7 @@ Bu satırlar dile bağlı değildir, iki dilde aynı sonucu verir. Bir anahtarı
 
 ### 🔍 Açık — doğrulanabilir, henüz doğrulanmadı
 
-108 anahtar. Kaynak formülü yayımlamış, ama formülü bir metne uygulayıp sonucunu vermemiş.
+107 anahtar. Kaynak formülü yayımlamış, ama formülü bir metne uygulayıp sonucunu vermemiş.
 
 | Anahtar | Kaynak | Durum |
 |---|---|---|
@@ -156,7 +156,6 @@ Bu satırlar dile bağlı değildir, iki dilde aynı sonucu verir. Bir anahtarı
 | `zipf_mandelbrot_q` | Piantadosi (2014) eq. (2); the same source criticizes estimating r and f(r) from the same corpus | 🔍 |
 | `zipf_mandelbrot_s` | Piantadosi (2014) eq. (2); the same source criticizes estimating r and f(r) from the same corpus | 🔍 |
 | `brevity_b` | Zipf (1935) p.38 names the law of abbreviation and gives no formula; measured as in Popescu et al. (2009) pp.198–200, ln L = C − b·ln F: length of word forms in syllables, mean length per frequency class, classes of 5 or fewer words merged. The source merges by hand; the rule here (merge upwards, leftover into the previous group) is consistent with its Table 10.1. The source does not say how it fits; least squares on ln–ln as in zipf_exponent | 🔍 |
-| `brevity_b_window` | Zipf (1935) p.38; Popescu et al. (2009) pp.198–200, as in brevity_b, averaged over sliding windows as mattr does; the windowing and the window of 500 are chosen by this library, because the whole-text b falls as texts grow | 🔍 |
 | `thematic_concentration` | QUITA §6.2.5; thematic words = lexical words (NOUN, PROPN, VERB, ADJ, ADV), QUITA pp.50-51 leaves the choice to the researcher | 🔍 |
 | `secondary_thematic_concentration` | QUITA §6.2.6; thematic words as in thematic_concentration | 🔍 |
 | `sent_len_mean` | Flesch (1948) p.223, element (1) "Average Sentence Length in Words" | 🔍 |
@@ -230,11 +229,12 @@ Bu satırlar dile bağlı değildir, iki dilde aynı sonucu verir. Bir anahtarı
 
 ### Doğrulama adayı olmayanlar
 
-65 anahtar. Bunlarda aranacak yayımlanmış bir sayı yoktur.
+66 anahtar. Bunlarda aranacak yayımlanmış bir sayı yoktur.
 
 | Anahtar | Kaynak | Durum |
 |---|---|---|
 | `lemma_count` | — | ⚪ |
+| `brevity_b_window` | Zipf (1935) p.38; Popescu et al. (2009) pp.198–200, as in brevity_b, averaged over sliding windows as mattr does; the windowing and the window of 500 are this library's own decision, because the whole-text b falls as texts grow | 🔧 |
 | `short_sent_ratio` | This library's threshold calibration (docs/threshold-calibration.md); TR 4, EN 8 — 15th percentile of newspaper columns under the default sentence and word rules. Note: the TR value coincides with Ateşman (1997) p.74, where the easiest text has a mean sentence length of 4 words; that is a text mean, not a threshold, so it is not the source. Calibrated on newspaper columns only | 📐 |
 | `long_sent_ratio` | This library's threshold calibration (docs/threshold-calibration.md); TR 17, EN 32 — 85th percentile of newspaper columns under the default sentence and word rules. Ateşman's 30 was not used: that is the mean of the hardest text, not a single-sentence threshold (in Turkish newspaper columns 30 words is above the 95th percentile, so as a threshold it would almost never fire). Calibrated on newspaper columns only | 📐 |
 | `sent_len_entropy` | Shannon (1948) Theorem 2 — the entropy formula; applying it to the distribution of sentence lengths is this library's own decision | 🔧 |
@@ -331,11 +331,10 @@ Bu satırlar dile bağlı değildir, iki dilde aynı sonucu verir. Bir anahtarı
 
 ### 🔍 Açık — doğrulanabilir, henüz doğrulanmadı
 
-12 anahtar. Kaynak formülü yayımlamış, ama formülü bir metne uygulayıp sonucunu vermemiş.
+11 anahtar. Kaynak formülü yayımlamış, ama formülü bir metne uygulayıp sonucunu vermemiş.
 
 | Anahtar | Kaynak | Durum |
 |---|---|---|
-| `akana_suffix_bigram_entropy` | Shannon (1948) — the entropy formula; Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) | 🔍 |
 | `akana_verb_suffix_diversity` | Brezina & Pallotti (2019) p.107 (MC10: 10-verb samples; the authors call 10 arbitrary and give MC5 for short texts) and p.108 (100 random samples); only the within-sample variety is measured (close to MC10a, no between-sample component); suffixes from Akana (a Rust port of Zemberek's morphotactics), tag set from Akın & Akın (2007) | 🔍 |
 | `harmony_fronting_ratio` | Harrison, Dras & Kapicioglu (2002) p.220, (2), level of backness harmony (share of harmonic words), and p.222, fn. 4, monosyllables excluded; the same measure as the "percentage of harmonic words" of their harmony calculator, Mayer et al. (2010) p.10; fronting harmony as in Göksel & Kerslake (2005) §3.1, the exceptions of §3.4 count as disharmonic | 🔍 |
 | `kalyoncu_kl` | Kalyoncu (2025) p.71-72, nine counting rules; word list Appendix 1, pp.129-160; rules 3, 5, 6 and 8 are not applied | 🔍 |
@@ -350,12 +349,13 @@ Bu satırlar dile bağlı değildir, iki dilde aynı sonucu verir. Bir anahtarı
 
 ### Doğrulama adayı olmayanlar
 
-22 anahtar. Bunlarda aranacak yayımlanmış bir sayı yoktur.
+23 anahtar. Bunlarda aranacak yayımlanmış bir sayı yoktur.
 
 | Anahtar | Kaynak | Durum |
 |---|---|---|
 | `akana_agglutination_depth` | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) | ⚫ |
 | `akana_suffix_char_length_ratio` | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) | ⚫ |
+| `akana_suffix_bigram_entropy` | Shannon (1948) — the entropy formula; Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007); applying the formula to the pairs of suffixes within a word is this library's own decision | 🔧 |
 | `akana_derivational_suffix_ratio` | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) | ⚫ |
 | `akana_tense_past_def_ratio` | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) | ⚫ |
 | `akana_tense_past_nar_ratio` | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) | ⚫ |

@@ -891,8 +891,8 @@ FEATURE_CITATIONS: dict[str, str] = {
         'zipf_exponent',
     'brevity_b_window':
         'Zipf (1935) p.38; Popescu et al. (2009) pp.198–200, as in brevity_b, averaged over '
-        'sliding windows as mattr does; the windowing and the window of 500 are chosen by this '
-        'library, because the whole-text b falls as texts grow',
+        "sliding windows as mattr does; the windowing and the window of 500 are this library's "
+        'own decision, because the whole-text b falls as texts grow',
     # ── pos ─────────────────────────────────────────────────
     'pos_noun_ratio': 'de Marneffe et al. (2021) Table 1 (UPOS tag set)',
     'pos_propn_ratio': 'de Marneffe et al. (2021) Table 1 (UPOS tag set)',
@@ -983,7 +983,8 @@ FEATURE_CITATIONS: dict[str, str] = {
         '(2007)',
     'akana_suffix_bigram_entropy':
         "Shannon (1948) — the entropy formula; Akana (a Rust port of Zemberek's "
-        'morphotactics); tag set from Akın & Akın (2007)',
+        'morphotactics); tag set from Akın & Akın (2007); applying the formula to the pairs of '
+        "suffixes within a word is this library's own decision",
     'akana_derivational_suffix_ratio':
         "Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın "
         '(2007)',

@@ -21,7 +21,7 @@ source to check them against.
 ### 2. Source-number verification
 
 An extra check on top of the first layer: the result a source published for a text or an
-input is found and compared with the tool's result. 23 of the 143 candidate features are
+input is found and compared with the tool's result. 23 of the 141 candidate features are
 verified in this layer.
 The rest of this page is about this layer.
 
@@ -39,7 +39,7 @@ By definition, some of the 230 features are **not even candidates** for verifica
 | 🔧 **tool-specific** | The formula is from a source, **what it is applied to is the tool's**. `sent_len_entropy` is Shannon's entropy, but applying it to sentence lengths is the tool's decision. |
 | 📐 **calibrated** | The threshold comes from the tool's own calibration: `long_sent_ratio`. |
 
-In Turkish, **87 features** are one of these four; the remaining **143 features** are
+In Turkish, **89 features** are one of these four; the remaining **141 features** are
 verification candidates. Where possible, a feature was tested against more than one
 published example.
 
@@ -52,8 +52,8 @@ published example.
 | 🔍 **open** | The source gives the formula but no example of applying it to a text; it can be verified once a published example is found. |
 | ❌ **mismatch** | An **unexplained** difference. **Release gate: a single one blocks a release.** |
 
-Where things stand today: **23 of the 143 candidate features are verified** (✅),
-120 are 🔍 open. Turkish has no 🟡; in English two features are 🟡: `ari` deviates from the
+Where things stand today: **23 of the 141 candidate features are verified** (✅),
+118 are 🔍 open. Turkish has no 🟡; in English two features are 🟡: `ari` deviates from the
 source by 4.4% (0.54 points), `flesch_kincaid_grade` by 3.4% (0.37 points). For both, the
 reason is that the source counted characters by hand in 1975; the passage-by-passage numbers
 are in the appendix of the [verification report](../../verification-report.md).
@@ -78,7 +78,7 @@ step leading to it is correct.
 and its coefficients, not the pipeline. Of the 23 verified Turkish features, 20 were tested
 this way; the end-to-end ones are the Ateşman, Çetinkaya-Uzun and Bezirci-Yılmaz formulas.
 
-## Why 120 features are still 🔍 open
+## Why 118 features are still 🔍 open
 
 The source published the formula but never applied it to a text and printed
 the result. In quantitative linguistics this is **ordinary**. With no such
@@ -92,7 +92,7 @@ By group (number of features):
 
 | Group | ✅ | 🔍 |
 |---|---:|---:|
-| `frequency_structure` | 11 | 8 |
+| `frequency_structure` | 11 | 7 |
 | `lexical` | 5 | 32 |
 | `readability` | 3 | 10 |
 | `syntactic` | 2 | 0 |
@@ -103,7 +103,7 @@ By group (number of features):
 | `phonological` | 0 | 11 |
 | `sentence` | 0 | 6 |
 | `paragraph` | 0 | 3 |
-| `morphological_akana` | 0 | 2 |
+| `morphological_akana` | 0 | 1 |
 
 ## How a 🔍 becomes a ✅
 
@@ -131,7 +131,7 @@ All fourteen features match the source on both texts.
 
 ## In short: how much could be checked
 
-Only 23 of the 143 Turkish literature measures could be compared with a worked example
+Only 23 of the 141 Turkish literature measures could be compared with a worked example
 their source published, and all of them match the source. Only three of these features could be tested end to end, that is, together with
 word, syllable and sentence counting. Most sources define a measure by its formula but do
 not apply it to a text and publish the result.

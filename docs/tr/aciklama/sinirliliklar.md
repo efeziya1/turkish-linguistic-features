@@ -76,7 +76,7 @@ tanıyıcı da aynı zamanda sözcük olan bazı adları kaçırır: *Kitabı Se
 
 ### Özniteliklerin çoğu için yayımlanmış örnek yok
 
-**143 aday özniteliğin 23'ü** yayımlanmış bir örnekle karşılaştırıldı ve hepsi örtüştü (✅). **120'si** için
+**141 aday özniteliğin 23'ü** yayımlanmış bir örnekle karşılaştırıldı ve hepsi örtüştü (✅). **118'i** için
 kaynaklarda yayımlanmış bir örnek bulunamadı (🔍 açık): Kaynakların çoğu formülü yayımlar,
 ama formülü bir metne uyguladığı bir örnek vermez. Ayrıntı:
 [doğrulama sistemi](dogrulama.md).
@@ -103,8 +103,12 @@ yazar:
   McLaughlin'in kendi ölçüsü değildir.
 - `harmony_rounding_ratio` (yalnız Türkçede): küçük ünlü uyumu kuralı Göksel ve
   Kerslake'tendir (2005, §3.1); kurala uyan sözcüklerin payını ölçmek aracın kararıdır.
+- `akana_suffix_bigram_entropy` (yalnız Türkçede): Shannon formülünün bir sözcükteki ardışık
+  ek çiftlerine uygulanması. Formül Shannon'ındır, ek çiftlerine uygulanması aracın
+  kararıdır.
+- `brevity_b_window`: Popescu vd. (2009) kısalık eğimi kayan pencerelerde ortalanır. Pencereleme ve 500 sözcüklük pencere aracın kararıdır.
 
-Her dilde bunlardan üçü üretilir.
+Bunlardan Türkçede beşi, İngilizcede dördü üretilir.
 
 ### Paragraf öznitelikleri girdinin biçimlendirmesine bağlı
 
