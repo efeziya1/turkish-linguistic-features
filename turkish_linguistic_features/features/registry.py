@@ -22,6 +22,8 @@ sayılarla **birlikte** yapılır.
 
 from __future__ import annotations
 
+from typing import Any, TypedDict
+
 from ..alphabet import _KARAKTER_HARFLERI
 from ._registry_definitions import definitions_of
 from ._registry_texts import (
@@ -442,7 +444,25 @@ def get_group(key: str) -> str:
     raise KeyError(f"Unknown feature key: {key!r}")
 
 
-def describe_feature(key: str, lang: str | None = None) -> dict:
+class FeatureDescription(TypedDict):
+    """``describe_feature``'ın döndürdüğü sözlüğün alanları; editör alan adlarını önerir."""
+
+    key: str
+    group: str
+    group_label: str
+    description: str
+    formula: str
+    interpretation: str | None
+    scale: str
+    inputs: tuple[str, ...]
+    params: tuple[str, ...]
+    requires: str
+    citation: str | None
+    references: tuple[str, ...]
+    definitions: dict[str, Any]
+
+
+def describe_feature(key: str, lang: str | None = None) -> FeatureDescription:
     """Bir öznitelik anahtarı hakkında bilinen her şey.
 
     Parameters

@@ -23,7 +23,7 @@ K4: ölçülemeyen değer ``math.nan``. Boş metinde **hiçbir** öznitelik
 from __future__ import annotations
 
 import math
-from typing import Any
+from typing import Any, TypedDict
 
 from ..alphabet import _kucuk_harf
 from ..params import DEFAULT_PARAMS, FeatureParams, resolve_sent_thresholds
@@ -203,9 +203,19 @@ def _ngram_cumleleri(raw_text: str, surface_tokens: list[str], lemma_tokens: lis
     return _etiketli_cumleler(wv)
 
 
+class TextUnits(TypedDict):
+    """``text_units``'in döndürdüğü sözlüğün alanları; editör alan adlarını önerir."""
+
+    words: list[str]
+    lemmas: list[str]
+    pos: list[str]
+    syllables: list[float]
+    sentences: list[list[str]]
+
+
 def _metin_birimleri(raw_text: str, surface_tokens: list[str], lemma_tokens: list[str],
                      pos_data: list[tuple[str, str]], lang: str = "tr",
-                     **_: Any) -> dict[str, list[Any]]:
+                     **_: Any) -> TextUnits:
     """``text_units`` için: ``_extract_features``'ın saydığı sözcükler ve tümceler."""
     wv = _sentences_and_words(raw_text, surface_tokens, lemma_tokens, pos_data, lang,
                               None, None)[5]

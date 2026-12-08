@@ -27,6 +27,8 @@ from ..vocab import NON_WORD_POS
 from .preprocess import Morpheme, ProcessedText
 
 if TYPE_CHECKING:
+    from spacy.tokens import Doc
+
     from .akana_backend import AkanaBackend
 
 __all__ = ["Preprocessor"]
@@ -147,7 +149,7 @@ class Preprocessor:
             ) from None
 
     @staticmethod
-    def _tokens_from_doc(doc, lang: str) -> tuple:
+    def _tokens_from_doc(doc: Doc, lang: str) -> tuple:
         """Bir spaCy ``Doc``'undan altı alanı çıkarır.
 
         Returns
@@ -224,7 +226,7 @@ class Preprocessor:
             self._morph_backend._ensure_loaded()
         return self._morph_backend
 
-    def _ozel_adlar(self, doc, pos: list[tuple[str, str]]) -> list[tuple[str, str]]:
+    def _ozel_adlar(self, doc: Doc, pos: list[tuple[str, str]]) -> list[tuple[str, str]]:
         """Turkish: tokens inside a person, place or organisation name become ``PROPN``.
 
         Names come from Akana's named-entity recogniser (``AkanaBackend.proper_noun_spans``);

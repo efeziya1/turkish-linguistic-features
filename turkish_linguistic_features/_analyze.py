@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import warnings
 from numbers import Integral
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING
 
 from ._checks import (
     _as_phrase,
@@ -23,6 +23,7 @@ from ._checks import (
 from ._warnings import MissingDependencyWarning, ParagraphStructureWarning
 from .alphabet import _dil_denetle
 from .features.extractor import (
+    TextUnits,
     _extract_features,
     _gruplari_denetle,
     _metin_birimleri,
@@ -224,7 +225,7 @@ def ngram_matches(text: str, phrase: list[str] | int, lang: str = "tr",
     return sonuc if top is None else dict(list(sonuc.items())[:int(top)])
 
 
-def text_units(text: str, lang: str = "tr", model: str | None = None) -> dict[str, list[Any]]:
+def text_units(text: str, lang: str = "tr", model: str | None = None) -> TextUnits:
     """Metnin sözcükleri, sözlükbirimleri, sözcük türleri, seslemleri ve tümceleri, ayrı listeler.
 
     Birimler ``analyze``'ın saydığı birimlerin kendisidir: ``len(units["words"])``
