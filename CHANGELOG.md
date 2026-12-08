@@ -51,8 +51,8 @@ lemma-based values change.
   not plain from the description, `None` for the rest. The feature reference shows it in a new
   column.
 - `word_letter_mean`: mean word length in letters (Mendenhall 1887). Apostrophes and hyphens
-  are not letters, and a word with a digit (`1962'de`) is left out. `word_len_mean` still
-  counts characters. Keys: Turkish 229 → 230, English 200 → 201.
+  are not letters, and a word with a digit (`1962'de`) is left out; a superscript (`m²`) is
+  not a digit. `word_len_mean` still counts characters. Keys: Turkish 229 → 230, English 200 → 201.
 
 ### Changed
 
@@ -136,6 +136,14 @@ lemma-based values change.
 - `segment_text` counts words exactly as `analyze` does: `geldi.Sonra` is two words where a
   sentence ends inside it, so a segment of `segment_size` words has that many in `analyze`.
   Counting by words now needs the language's spaCy model (only its tokenizer runs).
+- The participle -ası (`gelesi`) counts as a verbal in `kalyoncu_*`, and the Turkish stem
+  stops before it, as before other verbals.
+- CSV headers are matched regardless of case and of spaces at either end (`TEXT`,
+  ` Label `).
+- `posddev` and `kalyoncu_k1`–`kalyoncu_k4` are computed from unrounded parts; only the
+  result is rounded. Values change in the last digits.
+- The package ships type information (`py.typed`), and `describe_feature` and `text_units`
+  declare the fields they return, so editors can suggest them.
 - `coleman_liau` averages letters over the words with a letter and no digit, as
   `word_letter_mean` does. Texts with numbers written in digits get a slightly different value.
 - **Formulas in one notation.** `describe_feature(key)["formula"]` and the feature reference
@@ -146,6 +154,9 @@ lemma-based values change.
   `word_letter_mean`.
 - The feature reference has its own tab in the documentation, and the example scripts have an
   English README.
+- `akana_suffix_bigram_entropy` and `brevity_b_window` are tool-specific (🔧) in the
+  verification report: the formula comes from a source, and applying it here is this
+  library's decision. They are no longer counted as verification candidates.
 
 ### Removed
 
@@ -279,6 +290,25 @@ lemma-based values change.
 - `zipf_exponent` and `zipf_r2` cite Piantadosi (2014) eq. (1), the Zipf law they fit; eq. (2)
   is the Zipf–Mandelbrot law.
 - The feature reference lists `chars` with its 32 keys; it said "dynamic".
+- `describe_feature("kalyoncu_ocu")["inputs"]` lists only the text and its tokens; the
+  feature does not read lemmas, tags or morphemes.
+- In Concepts, the paragraph after the table of word examples was shown inside the table.
+- The parameter pages list `heaps_k` and `heaps_r2` with `heaps_beta` under `heaps_points`.
+- The bibliography in the feature reference is in alphabetical order regardless of case and
+  accents (`Čech` under C, `de Vel` under D), one-author works first.
+- The `smog` citation says how the count differs from the source's 30-sentence sample.
+- A superscript (`m²`, `kitap¹`) is no longer taken for a digit: in `kalyoncu_*` such a
+  word is counted like any other word, and a dot after it is not read as a list number
+  or an ordinal.
+- `describe_feature` definitions: the verbal of `kalyoncu_yco` includes noun + -ken, as
+  counted; `punct_*_ratio` no longer lists a word definition it does not use.
+- `describe_feature(key)["inputs"]` lists the morphemes `wordfreq_*` and `custom_ngrams`
+  read, and the inflected roots `kalyoncu_kl` and `kalyoncu_k1`–`kalyoncu_k4` read.
+- `describe_feature`: `thematic_concentration`, `rr_mcintosh` and `curve_length_r` state
+  the minimum in types; the `custom_ngrams` formula mentions `GAZETE+`; `kalyoncu_kl` and
+  its list definition mention the root of frozen forms (`içinde` → `iç`);
+  `lexical_density` no longer lists a type definition. The letter definition of the vowel
+  features is `shared_letter`, as in `chars` (was `latin_letter`, the same letters).
 
 ### Internal
 
@@ -288,6 +318,8 @@ lemma-based values change.
   `cumle_birimleri`, `cumle_sayisi` and `kural_cumleleri` are no longer in
   `features.readability`. None of these is public API.
 - A test checks that every work the documentation names is in the bibliography.
+- A test checks that every table in the documentation is followed by a blank line.
+- A test checks the parameter pages' table against the parameters each feature reads.
 
 ## [0.3.0] - 2026-11-06
 
