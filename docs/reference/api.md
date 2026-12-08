@@ -205,7 +205,8 @@ than `min_fill × segment_size` is discarded.
 Returned pieces are slices of the raw text, not re-joined words.
 
 Pass the text's language; the word rule differs slightly (Turkish ordinals
-such as `3.` are one word).
+such as `3.` are one word). Counting by words needs the language's spaCy model. Without
+it, `ModelNotFoundError` is raised.
 
 See: [TR](../tr/nasil/segmentleme.md) · [EN](../en/how-to/segmenting.md)
 

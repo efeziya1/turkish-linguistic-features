@@ -106,7 +106,7 @@ içeriyorsa sözcüktür** (İng. *word*); içermiyorsa sayılmaz.
 | `e-posta`, `Ali'nin`, `%50` | her biri bir sözcük: sözcüğün içindeki işaret kalır |
 | `1999 yılında` | `1999`, `yılında`: sayı da sözcüktür |
 | `Bu — bir deneme ...` | `Bu`, `bir`, `deneme`: tek başına duran `—` ve `...` sözcük değil |
-| `Çok güzel😀`, `1️⃣ madde` | `Çok`, `güzel`; `madde`: sözcüğün kenarındaki emoji noktalama gibi atılır, yalnız emojiden oluşan birim (rakam emojisi de) sözcük değil. Neyin emoji olduğunu Unicode'un tanımı belirler, bu yüzden ©, ® ve ™ de emojidir. Okunan `°` ve `₺` sözcükte kalır |
+| `Çok güzel😀`, `1️⃣ madde` | `Çok`, `güzel`; `madde`: sözcüğün kenarındaki emoji noktalama gibi atılır, yalnız emojiden oluşan birim (rakam emojisi de) sözcük değil. Neyin emoji olduğunu Unicode'un tanımı belirler, bu yüzden ©, ® ve ™ de emojidir. `emoji_count` ise yalnız resim olarak gösterilen emojiyi sayar, düz yazılan ©, ® ve ™ orada sayılmaz. Okunan `°` ve `₺` sözcükte kalır |
 | `3. kat` · `Sonuç 3.` | Yalnız Türkçede: ardından sözcük ya da virgül gelen `3.` tek sözcüktür (sıra sayısı); tümce sonunda `3` olur |
 | `geldi.Sonra` | Tümce kuralı bir tümceyi sözcüğün içinde bitiriyorsa sözcük de orada biter: `geldi`, `Sonra` iki tümcenin sözcükleridir. Kuralın tümce bitirmediği bitişik yazımlar (`musun?Sakın`, `Node.js`) tek sözcük kalır; yazım hatası düzeltilmez |
 
@@ -297,7 +297,7 @@ Tümce eşikleri (`short_sent_threshold`, `long_sent_threshold`) **her dil için
 ## Öznitelik dizini
 
 Öznitelik dizini (İng. *registry*), her özniteliğin adını, ne ölçtüğünü, formülünü,
-ölçeğini, parametrelerini, hesaplanması için gereken en az veriyi, künyesini ve formüldeki
+değerinin ne anlama geldiğini, ölçeğini, parametrelerini, hesaplanması için gereken en az veriyi, künyesini ve formüldeki
 terimlerin araçtaki tanımlarını tek bir yerde tutar. `describe_feature`,
 [başvuru bölümü](../../reference/index.md) ve [doğrulama raporu](../../dogrulama-raporu.md)
 aynı kaynaktan okur; bu yüzden üçündeki bilgi hep aynıdır.

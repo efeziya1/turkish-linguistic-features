@@ -81,3 +81,7 @@ sayısını `3rd` diye yazdığı için bu kurala gerek duymaz.
 
 Parça içeriği **ham metin dilimidir**, yeniden birleştirilmiş sözcük listesi
 değildir. Yani noktalama, boşluk ve satır sonları olduğu gibi kalır.
+
+`unit="char"` parça boyunu ham karakterle ölçer. Sözcükle bölmek (`unit="word"`)
+dilin spaCy modelini ister, modelin yalnız sözcük ayırıcısı çalışır. Model kurulu
+değilse `ModelNotFoundError` verilir.

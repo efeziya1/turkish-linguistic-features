@@ -915,8 +915,8 @@ _METIN = {
         "sapma": "\n**`{anahtar}` sapması:** {gerekce}\n",
         "not": "\n**`{anahtar}` notu:** {gerekce}\n",
         "kalan_basligi": "\n### 🔍 Açık — doğrulanabilir, henüz doğrulanmadı\n\n",
-        "kalan_ozet": "{n} anahtar. Kaynak formülü yayımlamış, ama formülü bir metne "
-                      "uygulayıp sonucunu vermemiş.\n\n",
+        "kalan_ozet": "{n} anahtar. Kaynak formülü ya da özniteliği yayımlamış, ama onu bir "
+                      "metne uygulayıp sonucunu vermemiş.\n\n",
         "kalan_sutun": "| Anahtar | Kaynak | Durum |\n|---|---|---|\n",
         "disi_basligi": "\n### Doğrulama adayı olmayanlar\n\n",
         "disi_ozet": "{n} anahtar. Bunlarda aranacak yayımlanmış bir sayı yoktur.\n\n",
@@ -971,8 +971,8 @@ _METIN = {
         "sapma": "\n**`{anahtar}` deviation:** {gerekce}\n",
         "not": "\n**`{anahtar}` note:** {gerekce}\n",
         "kalan_basligi": "\n### 🔍 Open — verifiable, not yet verified\n\n",
-        "kalan_ozet": "{n} {keys}. The source published the formula but did not apply it "
-                      "to a text and print the result.\n\n",
+        "kalan_ozet": "{n} {keys}. The source published the formula or the feature but did not "
+                      "apply it to a text and print the result.\n\n",
         "kalan_sutun": "| Key | Source | Status |\n|---|---|---|\n",
         "disi_basligi": "\n### Not verification candidates\n\n",
         "disi_ozet": "{n} {keys}. There is no published number to look for in these.\n\n",

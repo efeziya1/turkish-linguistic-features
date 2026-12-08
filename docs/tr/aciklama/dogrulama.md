@@ -77,7 +77,7 @@ Ateşman, Çetinkaya-Uzun ve Bezirci-Yılmaz formülleridir.
 
 ## Neden 118 öznitelik hâlâ 🔍 açık
 
-Kaynak formülü yayımlamış, ama o formülü bir metne uygulayıp sonucunu vermemiş.
+Kaynak formülü ya da özniteliği yayımlamış, ama onu bir metne uygulayıp sonucunu vermemiş.
 Bu, nicel dilbilim alanyazınında **olağandır**. Böyle bir sayı olmayınca
 karşılaştıracak bir şey de olmaz.
 

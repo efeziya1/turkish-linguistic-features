@@ -115,7 +115,7 @@ Bu satırlar dile bağlı değildir, iki dilde aynı sonucu verir. Bir anahtarı
 
 ### 🔍 Açık — doğrulanabilir, henüz doğrulanmadı
 
-107 anahtar. Kaynak formülü yayımlamış, ama formülü bir metne uygulayıp sonucunu vermemiş.
+107 anahtar. Kaynak formülü ya da özniteliği yayımlamış, ama onu bir metne uygulayıp sonucunu vermemiş.
 
 | Anahtar | Kaynak | Durum |
 |---|---|---|
@@ -331,7 +331,7 @@ Bu satırlar dile bağlı değildir, iki dilde aynı sonucu verir. Bir anahtarı
 
 ### 🔍 Açık — doğrulanabilir, henüz doğrulanmadı
 
-11 anahtar. Kaynak formülü yayımlamış, ama formülü bir metne uygulayıp sonucunu vermemiş.
+11 anahtar. Kaynak formülü ya da özniteliği yayımlamış, ama onu bir metne uygulayıp sonucunu vermemiş.
 
 | Anahtar | Kaynak | Durum |
 |---|---|---|
@@ -395,7 +395,7 @@ Bu satırlar dile bağlı değildir, iki dilde aynı sonucu verir. Bir anahtarı
 
 ### 🔍 Açık — doğrulanabilir, henüz doğrulanmadı
 
-4 anahtar. Kaynak formülü yayımlamış, ama formülü bir metne uygulayıp sonucunu vermemiş.
+4 anahtar. Kaynak formülü ya da özniteliği yayımlamış, ama onu bir metne uygulayıp sonucunu vermemiş.
 
 | Anahtar | Kaynak | Durum |
 |---|---|---|

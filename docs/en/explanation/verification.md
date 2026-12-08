@@ -81,8 +81,8 @@ this way; the end-to-end ones are the Ateşman, Çetinkaya-Uzun and Bezirci-Yıl
 
 ## Why 118 features are still 🔍 open
 
-The source published the formula but never applied it to a text and printed
-the result. In quantitative linguistics this is **common**. With no such
+The source published the formula or the feature but never applied it to a text and
+printed the result. In quantitative linguistics this is **common**. With no such
 number there is nothing to compare against.
 
 **This does not mean those rows are untested.** Their formulas and edge

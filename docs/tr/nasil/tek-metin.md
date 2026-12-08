@@ -259,7 +259,8 @@ oz = tlf.analyze(metin, lang="tr", warn=False)
 ```
 
 `warn=False` **hesaplamayı değiştirmez**, yalnız uyarıyı bastırır. Eksik
-öznitelik yine `nan` döner.
+öznitelik yine `nan` döner. Aynı ayar, çok tümceli bir metin tek paragraf çıktığında
+verilen `ParagraphStructureWarning`'ı da susturur.
 
 ## Farklı bir spaCy modeli kullanmak
 

@@ -186,7 +186,8 @@ Yalnız Türkçede okunan başka biçimler aşağıdaki tablodadır.
 İngilizce sözcüklerin seslemi `textstat` kütüphanesiyle, NLTK'nın cmudict okunuş
 sözlüğünden sayılır. Söylenen her sözcük en az bir seslemdir. Bu yüzden `textstat` bir
 sözcüğe 0 verirse (`shh`) araç 1 sayar. İyelik eki ayrılır ve yalnız sözcük sayılır
-(`Galileo's` → 4).
+(`Galileo's` → 4). İngilizcede küçük harfli ünlüsüz sözcük harf harf okunmaz, tek seslem
+kabul edilir. `tv` okunuş sözlüğünde olduğu için 2 sayılır.
 
 Sayının içindeki nokta İngilizcede her zaman ondalıktır (`8.15` → eight point one five,
 `2.850` → two point eight five zero). Roma rakamları sayı olarak okunmaz, noktalı tarihler

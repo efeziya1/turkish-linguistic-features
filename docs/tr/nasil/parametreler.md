@@ -64,6 +64,7 @@ Değerler `FeatureParams(...)` oluşturulduğu anda denetlenir. Kurallar şunlar
 
 - Pencere ve örneklem boyları ile `max_parse_depth` en az 1 olmalı.
 - `heaps_points` en az 2 olmalı.
+- `brunet_w_a` 0'dan büyük, `brunet_w_b` 0 ya da daha büyük bir tam sayı olmalı.
 - `mtld_threshold` 0 ile 1 arasında olmalı.
 - `vocd_sample_min`, `vocd_sample_max`'tan büyük olmamalı.
 - Kısa tümce eşiği uzun tümce eşiğinden büyük olmamalı.

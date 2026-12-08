@@ -116,7 +116,7 @@ These rows do not depend on the language and give the same result in both. A key
 
 ### 🔍 Open — verifiable, not yet verified
 
-107 keys. The source published the formula but did not apply it to a text and print the result.
+107 keys. The source published the formula or the feature but did not apply it to a text and print the result.
 
 | Key | Source | Status |
 |---|---|---|
@@ -332,7 +332,7 @@ These rows do not depend on the language and give the same result in both. A key
 
 ### 🔍 Open — verifiable, not yet verified
 
-11 keys. The source published the formula but did not apply it to a text and print the result.
+11 keys. The source published the formula or the feature but did not apply it to a text and print the result.
 
 | Key | Source | Status |
 |---|---|---|
@@ -396,7 +396,7 @@ These rows do not depend on the language and give the same result in both. A key
 
 ### 🔍 Open — verifiable, not yet verified
 
-4 keys. The source published the formula but did not apply it to a text and print the result.
+4 keys. The source published the formula or the feature but did not apply it to a text and print the result.
 
 | Key | Source | Status |
 |---|---|---|

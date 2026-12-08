@@ -63,6 +63,7 @@ The values are checked when `FeatureParams(...)` is created. The rules are:
 
 - Window and sample sizes and `max_parse_depth` must be at least 1.
 - `heaps_points` must be at least 2.
+- `brunet_w_a` must be above 0, and `brunet_w_b` a whole number of at least 0.
 - `mtld_threshold` must be between 0 and 1.
 - `vocd_sample_min` must not exceed `vocd_sample_max`.
 - The short sentence threshold must not exceed the long one.

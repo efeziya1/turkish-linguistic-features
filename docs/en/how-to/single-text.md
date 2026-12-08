@@ -253,7 +253,9 @@ oz = tlf.analyze(text, lang="en", warn=False)
 ```
 
 `warn=False` **does not change the computation** — it only silences the
-warning. The feature is still `nan`.
+warning. The feature is still `nan`. The same setting also silences
+`ParagraphStructureWarning`, issued when a text of many sentences comes out as one
+paragraph.
 
 ## Use a different spaCy model
 

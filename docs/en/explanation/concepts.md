@@ -108,7 +108,7 @@ contains at least one letter or digit**; otherwise it is not counted.
 | `e-mail`, `it's`, `50%` | one word each: marks inside a word stay |
 | `in 1999` | `in`, `1999`: a number is a word |
 | `This — is a test ...` | `This`, `is`, `a`, `test`: `—` and `...` on their own are not words |
-| `So nice😀`, `1️⃣ item` | `So`, `nice`; `item`: emoji at a word's edge is removed like punctuation, and a unit of only emoji (a keycap too) is not a word. What counts as an emoji follows Unicode's definition, so ©, ® and ™ are emoji too. `°` and `₺`, which are read aloud, stay in the word |
+| `So nice😀`, `1️⃣ item` | `So`, `nice`; `item`: emoji at a word's edge is removed like punctuation, and a unit of only emoji (a keycap too) is not a word. What counts as an emoji follows Unicode's definition, so ©, ® and ™ are emoji too. `emoji_count`, by contrast, counts only emoji shown as pictures, so plain ©, ® and ™ are not counted there. `°` and `₺`, which are read aloud, stay in the word |
 | `3. kat` · `Sonuç 3.` | Turkish only: `3.` is one word (an ordinal) when a word or a comma follows it; at the end of a sentence it is `3` |
 | `came.Then` | When the sentence rule ends a sentence inside a unit, the word ends there too: `came` and `Then` are words of two sentences. Glued forms the rule does not end a sentence in (`you?Never`, `Node.js`) stay one word; misspellings are not corrected |
 
@@ -294,7 +294,7 @@ The sentence thresholds (`short_sent_threshold`, `long_sent_threshold`) are
 ## The registry
 
 The registry holds, in one place, each feature's name, what it measures, its formula,
-scale, parameters, the minimum data it needs, its citation and the tool's definitions of
+what its value means, scale, parameters, the minimum data it needs, its citation and the tool's definitions of
 the terms in the formula. `describe_feature`, the [reference section](../../reference/index.md)
 and the [verification report](../../verification-report.md) read from it, so the
 three always agree.

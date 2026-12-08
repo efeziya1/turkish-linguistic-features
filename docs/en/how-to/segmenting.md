@@ -80,3 +80,7 @@ English writes ordinals as `3rd`, so it needs no such rule.
 
 A segment's content is a **slice of the raw text**, not a re-joined word
 list. Punctuation, whitespace and line breaks survive unchanged.
+
+`unit="char"` measures the segment size in raw characters. Splitting by words
+(`unit="word"`) needs the language's spaCy model, of which only the tokenizer runs. If
+the model is not installed, `ModelNotFoundError` is raised.

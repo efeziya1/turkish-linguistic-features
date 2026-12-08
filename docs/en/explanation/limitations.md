@@ -196,7 +196,9 @@ Other forms read only in Turkish are in the table below.
 The syllables of English words are counted with the `textstat` library, from NLTK's cmudict
 pronouncing dictionary. Every spoken word has at least one syllable. So when `textstat`
 gives a word 0 (`shh`), the tool counts 1. A possessive `'s` is split off and only the word
-is counted (`Galileo's` → 4).
+is counted (`Galileo's` → 4). In English, a lowercase word without a vowel is not read
+letter by letter and counts as one syllable. `tv` counts 2 because the pronouncing
+dictionary lists it.
 
 A dot inside a number is always a decimal point in English (`8.15` → eight point one five,
 `2.850` → two point eight five zero). Roman numerals are not read as numbers, and dates with
