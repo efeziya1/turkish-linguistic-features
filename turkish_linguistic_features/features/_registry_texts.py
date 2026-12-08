@@ -856,10 +856,10 @@ FEATURE_CITATIONS: dict[str, str] = {
                               'ADV), QUITA pp.50-51 leaves the choice to the researcher',
     'secondary_thematic_concentration': 'QUITA §6.2.6; thematic words as in thematic_concentration',
     'zipf_exponent':
-        'Piantadosi (2014) eq. (2); the same source criticizes estimating r and f(r) '
+        'Piantadosi (2014) eq. (1); the same source criticizes estimating r and f(r) '
         'from the same corpus',
     'zipf_r2':
-        'Piantadosi (2014) eq. (2); the same source criticizes estimating r and f(r) '
+        'Piantadosi (2014) eq. (1); the same source criticizes estimating r and f(r) '
         'from the same corpus',
     'zipf_mandelbrot_q':
         'Piantadosi (2014) eq. (2); the same source criticizes estimating r and f(r) '
