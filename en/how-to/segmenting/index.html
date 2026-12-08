@@ -2199,6 +2199,9 @@ languages; the only difference is the Turkish ordinal: the <code>3.</code> of <c
 English writes ordinals as <code>3rd</code>, so it needs no such rule.</p>
 <p>A segment's content is a <strong>slice of the raw text</strong>, not a re-joined word
 list. Punctuation, whitespace and line breaks survive unchanged.</p>
+<p><code>unit="char"</code> measures the segment size in raw characters. Splitting by words
+(<code>unit="word"</code>) needs the language's spaCy model, of which only the tokenizer runs. If
+the model is not installed, <code>ModelNotFoundError</code> is raised.</p>
 
 
 

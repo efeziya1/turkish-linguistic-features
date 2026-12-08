@@ -2332,11 +2332,11 @@ source</a>.</p>
 </code></pre></div>
 <p><strong>Where is the file saved?</strong> If you give only a file name (<code>"features.csv"</code>), the file is saved in
 the folder you run Python from: the folder where you typed <code>python script.py</code> in the terminal,
-or the notebook's folder in Jupyter. To save it elsewhere, give the full path:
-<code>"C:/Users/yourname/Desktop/features.csv"</code>. A file with the same name is overwritten.
-<code>"corpus/"</code> is looked up by the same rule.</p>
-<p>Each file becomes one row: 3 rows, 204 columns, that is 201 features plus three identity
-columns:</p>
+or the notebook's folder in Jupyter. A folder name such as <code>"corpus/"</code> is looked up in
+this folder too. To save it elsewhere, give the full path:
+<code>"C:/Users/yourname/Desktop/features.csv"</code>. A file with the same name is overwritten.</p>
+<p>Each file becomes one row: 3 rows, 204 columns (201 features plus three identity
+columns):</p>
 <div class="highlight"><pre><span></span><code>label=author_a  source=text1     segment_id=0
 label=author_a  source=text2     segment_id=0
 label=author_b  source=text3     segment_id=0

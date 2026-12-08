@@ -2200,6 +2200,9 @@ tek fark Türkçedeki sıra sayısıdır: <code>3. kat</code>'taki <code>3.</cod
 sayısını <code>3rd</code> diye yazdığı için bu kurala gerek duymaz.</p>
 <p>Parça içeriği <strong>ham metin dilimidir</strong>, yeniden birleştirilmiş sözcük listesi
 değildir. Yani noktalama, boşluk ve satır sonları olduğu gibi kalır.</p>
+<p><code>unit="char"</code> parça boyunu ham karakterle ölçer. Sözcükle bölmek (<code>unit="word"</code>)
+dilin spaCy modelini ister, modelin yalnız sözcük ayırıcısı çalışır. Model kurulu
+değilse <code>ModelNotFoundError</code> verilir.</p>
 
 
 

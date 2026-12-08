@@ -2268,7 +2268,7 @@ with no verbs, the tense and aspect shares of verbs cannot be computed.
 The <code>punct_…_ratio</code> features cannot be computed if the text has no punctuation marks.</p>
 <h3 id="3-an-optional-package-is-missing">3. An optional package is missing<a class="headerlink" href="#3-an-optional-package-is-missing" title="Permanent link">&para;</a></h3>
 <p>Without <code>wordfreq</code>, <code>wordfreq_mean</code> and <code>wordfreq_rare_ratio</code> return <code>nan</code>
-and the tool raises a <code>MissingDependencyWarning</code>.</p>
+and the tool issues a <code>MissingDependencyWarning</code>.</p>
 <div class="highlight"><pre><span></span><code><span class="n">oz</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">analyze</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"en"</span><span class="p">,</span> <span class="n">warn</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 </code></pre></div>
 <p><code>warn=False</code> silences the warning only; the feature is still <code>nan</code>. The same

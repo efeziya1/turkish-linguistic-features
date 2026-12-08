@@ -2373,7 +2373,7 @@ ayrılarak yazılır.</p>
 <tbody>
 <tr>
 <td><strong>Alanyazın ölçüsü</strong> (İng. <em>literature measure</em>)</td>
-<td style="text-align: right;">143</td>
+<td style="text-align: right;">141</td>
 <td>Alanyazında önerilmiş bir ölçü; künyesi vardır</td>
 <td><code>mattr</code>, <code>mtld</code>, <code>atesman</code></td>
 </tr>
@@ -2391,7 +2391,7 @@ ayrılarak yazılır.</p>
 </tr>
 <tr>
 <td><strong>Araca özgü</strong> (İng. <em>tool-specific</em>)</td>
-<td style="text-align: right;">3</td>
+<td style="text-align: right;">5</td>
 <td>Formülü ya da kavramı alanyazından alınmıştır; ölçüyü ve hangi veriye uygulanacağını araç belirler</td>
 <td><code>sent_len_entropy</code>: Shannon entropisinin tümce uzunluklarına uygulanması; <code>harmony_rounding_ratio</code>: küçük ünlü uyumu kuralına uyan sözcüklerin payı</td>
 </tr>
@@ -2546,7 +2546,7 @@ içeriyorsa sözcüktür</strong> (İng. <em>word</em>); içermiyorsa sayılmaz.
 </tr>
 <tr>
 <td><code>Çok güzel😀</code>, <code>1️⃣ madde</code></td>
-<td><code>Çok</code>, <code>güzel</code>; <code>madde</code>: sözcüğün kenarındaki emoji noktalama gibi atılır, yalnız emojiden oluşan birim (rakam emojisi de) sözcük değil. Emoji Unicode'un tanımıdır: ©, ® ve ™ de emojidir; okunan <code>°</code> ve <code>₺</code> kalır</td>
+<td><code>Çok</code>, <code>güzel</code>; <code>madde</code>: sözcüğün kenarındaki emoji noktalama gibi atılır, yalnız emojiden oluşan birim (rakam emojisi de) sözcük değil. Neyin emoji olduğunu Unicode'un tanımı belirler, bu yüzden ©, ® ve ™ de emojidir. <code>emoji_count</code> ise yalnız resim olarak gösterilen emojiyi sayar, düz yazılan ©, ® ve ™ orada sayılmaz. Okunan <code>°</code> ve <code>₺</code> sözcükte kalır</td>
 </tr>
 <tr>
 <td><code>3. kat</code> · <code>Sonuç 3.</code></td>
@@ -2556,16 +2556,10 @@ içeriyorsa sözcüktür</strong> (İng. <em>word</em>); içermiyorsa sayılmaz.
 <td><code>geldi.Sonra</code></td>
 <td>Tümce kuralı bir tümceyi sözcüğün içinde bitiriyorsa sözcük de orada biter: <code>geldi</code>, <code>Sonra</code> iki tümcenin sözcükleridir. Kuralın tümce bitirmediği bitişik yazımlar (<code>musun?Sakın</code>, <code>Node.js</code>) tek sözcük kalır; yazım hatası düzeltilmez</td>
 </tr>
-<tr>
-<td>Sıra sayısı kuralı Türkçeye özgüdür, çünkü Türkçede sıra sayısı rakamdan sonra nokta konarak</td>
-<td></td>
-</tr>
-<tr>
-<td>yazılır; İngilizcede <code>3rd</code> yazıldığı için bu kurala gerek yoktur.</td>
-<td></td>
-</tr>
 </tbody>
 </table>
+<p>Sıra sayısı kuralı Türkçeye özgüdür, çünkü Türkçede sıra sayısı rakamdan sonra nokta konarak
+yazılır; İngilizcede <code>3rd</code> yazıldığı için bu kurala gerek yoktur.</p>
 <p>Araç sözcük sayarken noktalamayı etikete bakarak değil, sözcüğün kenarındaki işaretleri
 atarak ayıklar. Özniteliklerin çoğu bu sözcüğü sayar; <code>syntactic</code> grubu spaCy'nin türcelerini, bazı okunabilirlik
 formülleri kendi kaynaklarının kuralını (aşağıda), <code>morphological_akana</code> grubu Akana'nın
@@ -2580,16 +2574,17 @@ formülleri kendi kaynaklarının kuralını (aşağıda), <code>morphological_a
   bitirmez.</li>
 <li><strong>metnin sonu</strong>: işaret olmasa da.</li>
 </ul>
-<p>Türkçede kısaltmadan sonraki nokta:</p>
+<p>Türkçede kısaltmadan sonraki nokta için üç kural var:</p>
 <ul>
-<li><strong>Büyük harfle yazılan kısaltmada</strong> (<code>Dr.</code>, <code>Cad.</code>, <code>Ltd.</code>) tümce bitirmez; bu kısaltmalar
+<li><strong>Büyük harfle yazılan kısaltmalar</strong> (<code>Dr.</code>, <code>Cad.</code>, <code>Ltd.</code>) tümce bitirmez. Bu kısaltmalar
   ardındaki ada bağlanır.</li>
-<li><strong>Küçük harfle yazılan kısaltmada</strong> (<code>vb.</code>, <code>dk.</code>, <code>km.</code>) ardından büyük harf gelirse tümce
+<li><strong>Küçük harfle yazılan kısaltmalar</strong> (<code>vb.</code>, <code>dk.</code>, <code>km.</code>) ardından büyük harf gelirse tümce
   bitirir, küçük harf gelirse bitirmez.</li>
-<li><strong><code>bkz.</code></strong> (bakınız) tümce bitirmez, ardından büyük harf gelse de: Ardından gösterilen yer
-  gelir (<code>bkz. Ek 2</code>).</li>
+<li><strong><code>bkz.</code></strong> (bakınız) ardından büyük harf gelse de tümce bitirmez, çünkü onu gösterilen yer
+  izler (<code>bkz. Ek 2</code>).</li>
 </ul>
-<p>İngilizcede <code>Dr.</code> gibi tek birim yazılan kısaltma tümce bitirmez.</p>
+<p>İngilizcede spaCy'nin noktasıyla birlikte tek parça tuttuğu kısaltmalar (<code>Dr.</code>, <code>Jan.</code>)
+tümce bitirmez.</p>
 <table>
 <thead>
 <tr>
@@ -2779,8 +2774,8 @@ Python'dan çağrılan bir pakettir. Java gibi ek bir ortam gerektirmez. Bir sö
 Çözümlemeleri ağaç bankalarından çıkarılmış sıklıklarına göre sıralar ve tümcedeki yakın
 sözcüklere bakan birkaç kuralla düzeltir.</p>
 <p><strong>spaCy modeli ve Akana sonuçların parçasıdır.</strong> Biri değişirse ona dayanan öznitelikler de
-değişir. Türkçedeki 230 öznitelikten 105'i bu iki çözümleyiciden en az birine dayanır; kalan
-125'i yalnız aracın kendi kurallarıyla hesaplanır. Bu yüzden bir sonucu yeniden
+değişir. Türkçedeki 230 öznitelikten 104'ü bu iki çözümleyiciden en az birine dayanır; kalan
+126'sı yalnız aracın kendi kurallarıyla hesaplanır. Bu yüzden bir sonucu yeniden
 üretebilmek için aracın sürümüyle birlikte spaCy modelinin ve Akana'nın sürümü de verilmelidir.
 Araç Python 3.10 ve sonrasıyla, spaCy 3.8 ve sonraki 3.x sürümleriyle ve Akana 0.12.0 ile
 çalışır.</p>
@@ -2791,7 +2786,7 @@ Araç Python 3.10 ve sonrasıyla, spaCy 3.8 ve sonraki 3.x sürümleriyle ve Aka
 ölçülmüştür</strong> (TR 4/17, EN 8/32).</p>
 <h2 id="oznitelik-dizini">Öznitelik dizini<a class="headerlink" href="#oznitelik-dizini" title="Permanent link">&para;</a></h2>
 <p>Öznitelik dizini (İng. <em>registry</em>), her özniteliğin adını, ne ölçtüğünü, formülünü,
-ölçeğini, parametrelerini, hesaplanması için gereken en az veriyi, künyesini ve formüldeki
+değerinin ne anlama geldiğini, ölçeğini, parametrelerini, hesaplanması için gereken en az veriyi, künyesini ve formüldeki
 terimlerin araçtaki tanımlarını tek bir yerde tutar. <code>describe_feature</code>,
 <a href="../../../reference/">başvuru bölümü</a> ve <a href="../../../dogrulama-raporu/">doğrulama raporu</a>
 aynı kaynaktan okur; bu yüzden üçündeki bilgi hep aynıdır.</p>

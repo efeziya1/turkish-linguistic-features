@@ -2508,8 +2508,8 @@ find such sentences short or long. Method:
 <h3 id="constants-taken-from-sources-were-not-tested-on-turkish">Constants taken from sources were not tested on Turkish<a class="headerlink" href="#constants-taken-from-sources-were-not-tested-on-turkish" title="Permanent link">&para;</a></h3>
 <p>MTLD's 0.72 threshold (McCarthy &amp; Jarvis 2010, p.385), HD-D's 42-word sample (p.383) and the
 0.172 of Brunet's measure (Brunet 1978, p.49) were set on English or French texts and have not
-been tested on Turkish texts. It cannot be said that they do not carry over to Turkish, but it
-has not been shown that they do. To try a constant on your own corpus:
+been tested on Turkish texts. They may hold for Turkish too, but this has not been shown.
+To try a constant on your own corpus:
 <a href="../../how-to/parameters/">Change the thresholds</a>.</p>
 <h3 id="twelve-citations-are-secondary">Twelve citations are secondary<a class="headerlink" href="#twelve-citations-are-secondary" title="Permanent link">&para;</a></h3>
 <p><strong>12</strong> citations (11 in Turkish) carry <code>as cited in</code>: the primary source could not
@@ -2544,7 +2544,7 @@ as a verbal (bak-an). The named entity recognizer that finds proper nouns also m
 names that are ordinary words too: in <em>Kitabı Sevgi bana verdi</em> 'Sevgi gave me the book'
 <code>Sevgi</code> counts as a noun (<code>NOUN</code>).</p>
 <h3 id="most-features-have-no-published-example">Most features have no published example<a class="headerlink" href="#most-features-have-no-published-example" title="Permanent link">&para;</a></h3>
-<p>Of the <strong>143 candidate features, 23 were compared with a published example and all matched</strong> (✅). For <strong>120</strong>, no
+<p>Of the <strong>141 candidate features, 23 were compared with a published example and all matched</strong> (✅). For <strong>118</strong>, no
 published example was found in the sources (🔍 open): most sources publish a formula but
 no example of applying it to a text.
 Details: <a href="../verification/">The verification system</a>.</p>
@@ -2565,21 +2565,26 @@ this tool made. Their citations say so plainly:</p>
   McLaughlin defines.</li>
 <li><code>harmony_rounding_ratio</code> (Turkish only): the rounding harmony rule is from Göksel &amp;
   Kerslake (2005, §3.1); measuring the share of words that follow it is the tool's decision.</li>
+<li><code>akana_suffix_bigram_entropy</code> (Turkish only): Shannon's formula applied to the pairs of
+  suffixes within a word. The formula is Shannon's; applying it to suffix pairs is the tool's
+  decision.</li>
+<li><code>brevity_b_window</code>: the brevity slope of Popescu et al. (2009), averaged over sliding
+  windows. The windowing and the window of 500 words are the tool's decision.</li>
 </ul>
-<p>Each language produces three of them.</p>
+<p>Turkish produces five of them, English four.</p>
 <h3 id="paragraph-features-depend-on-how-the-input-is-formatted">Paragraph features depend on how the input is formatted<a class="headerlink" href="#paragraph-features-depend-on-how-the-input-is-formatted" title="Permanent link">&para;</a></h3>
 <p>The three <code>paragraph</code> features find paragraph boundaries from blank lines; a
 single line break does not count. If the text has no blank lines, the whole
 text counts as one paragraph; this is common in text extracted from PDF and
 EPUB. If a text longer than 1000 words has no paragraph boundary at all, a
-<code>ParagraphStructureWarning</code> is raised.</p>
+<code>ParagraphStructureWarning</code> is issued.</p>
 <h3 id="what-the-syllable-count-reads-aloud-and-what-it-skips">What the syllable count reads aloud, and what it skips<a class="headerlink" href="#what-the-syllable-count-reads-aloud-and-what-it-skips" title="Permanent link">&para;</a></h3>
 <p>The syllable features and the readability formulas count numbers, abbreviations and
 symbols as they are read aloud. The reading depends on the language, so the rules differ
-between the two. Forms whose reading cannot be told from the text are not guessed in either
+between the two. Forms whose reading cannot be determined from the text are not guessed in either
 language. They are left out of the syllable count. E-mail and web addresses are among them.
 In the newspaper columns, only 0.01% of Turkish words and 0.03% of English words are left
-out because their reading cannot be told.</p>
+out because their reading cannot be determined.</p>
 <p>The forms below are counted by their reading in both languages. The number in brackets is
 the number of syllables.</p>
 <table>
@@ -2684,9 +2689,13 @@ is counted too (<code>Ankara'da</code> → 4). Letter names are read in Turkish 
 <code>w</code> → dabılyu).</p>
 <p>A number followed by a dot is usually read as an ordinal. When a word or a comma follows the
 dot, the number is read as an ordinal (<code>3. kat</code> → üçüncü kat, <code>2. Dünya Savaşı</code> → ikinci).
-A number followed by a capitalized word is not read as an ordinal if it has four digits or
-comes after one of the words <code>yüzde</code>, <code>bin</code>, <code>milyon</code>, <code>milyar</code>, <code>sayısı</code>, <code>ortalaması</code>.
-<code>Yıl 1953. Bunun</code> is read bin dokuz yüz elli üç, and <code>yüzde 26. Genç</code> is read yüzde yirmi
+A number followed by a capitalized word is not read as an ordinal in two cases:</p>
+<ul>
+<li>it has four digits,</li>
+<li>it comes after one of the words <code>yüzde</code>, <code>bin</code>, <code>milyon</code>, <code>milyar</code>, <code>sayısı</code> or
+  <code>ortalaması</code>.</li>
+</ul>
+<p><code>Yıl 1953. Bunun</code> is read bin dokuz yüz elli üç, and <code>yüzde 26. Genç</code> is read yüzde yirmi
 altı. <code>Sonuç 3.</code> at the end of a text is read üç.</p>
 <p>How a dot inside a number is read depends on the digits. With an hour of 0–24 before the dot
 and two digits of 00–59 after it, the number is read as a time (<code>8.15</code> → sekiz on beş,
@@ -2694,7 +2703,7 @@ and two digits of 00–59 after it, the number is read as a time (<code>8.15</co
 <code>1.60</code>, <code>25.30</code> → yirmi beş nokta otuz). A single <code>0</code> is not taken as an hour (<code>0.25</code> →
 sıfır nokta yirmi beş; midnight is written <code>00.25</code>). Three digits after the dot make a
 thousands group (<code>2.850</code> → iki bin sekiz yüz elli). Decimals that look like times (<code>4.50</code>
-lira) are read as times and come out two syllables short.</p>
+lira) are read as times. They come out two syllables short, because "nokta" is not read.</p>
 <p>Other forms read only in Turkish are in the table below.</p>
 <table>
 <thead>
@@ -2736,7 +2745,9 @@ lira) are read as times and come out two syllables short.</p>
 <p>The syllables of English words are counted with the <code>textstat</code> library, from NLTK's cmudict
 pronouncing dictionary. Every spoken word has at least one syllable. So when <code>textstat</code>
 gives a word 0 (<code>shh</code>), the tool counts 1. A possessive <code>'s</code> is split off and only the word
-is counted (<code>Galileo's</code> → 4).</p>
+is counted (<code>Galileo's</code> → 4). In English, a lowercase word without a vowel is not read
+letter by letter and counts as one syllable. <code>tv</code> counts 2 because the pronouncing
+dictionary lists it.</p>
 <p>A dot inside a number is always a decimal point in English (<code>8.15</code> → eight point one five,
 <code>2.850</code> → two point eight five zero). Roman numerals are not read as numbers, and dates with
 dots are left out.</p>

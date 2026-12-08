@@ -2334,9 +2334,9 @@ They are the units <code>analyze</code> counts: <code>len(units["words"])</code>
 <p><code>lemmas[i]</code>, <code>pos[i]</code> and <code>syllables[i]</code> belong to <code>words[i]</code>. Lemmas are lowercase; in Turkish
 they come from Akana, in English from spaCy. Tags come from spaCy, except that
 Turkish proper nouns come from Akana's named entity recognizer. <code>sentences</code>
-joined together give <code>words</code>. A word whose reading cannot be taken from the text (an e-mail or web
+joined together give <code>words</code>. A word whose reading cannot be determined from the text (an e-mail or web
 address) has <code>nan</code> syllables. English syllables need the CMU dictionary, as in
-<code>analyze</code>. An empty text gives five empty lists.</p>
+<code>analyze</code>. An empty text returns five empty lists.</p>
 <p>See: <a href="../../tr/nasil/tek-metin/">TR</a> · <a href="../../en/how-to/single-text/">EN</a></p>
 <hr />
 <h2 id="analyze_corpus"><code>analyze_corpus</code><a class="headerlink" href="#analyze_corpus" title="Permanent link">&para;</a></h2>
@@ -2385,7 +2385,8 @@ its <code>__cause__</code>.</p>
 than <code>min_fill × segment_size</code> is discarded.</p>
 <p>Returned pieces are slices of the raw text, not re-joined words.</p>
 <p>Pass the text's language; the word rule differs slightly (Turkish ordinals
-such as <code>3.</code> are one word).</p>
+such as <code>3.</code> are one word). Counting by words needs the language's spaCy model. Without
+it, <code>ModelNotFoundError</code> is raised.</p>
 <p>See: <a href="../../tr/nasil/segmentleme/">TR</a> · <a href="../../en/how-to/segmenting/">EN</a></p>
 <hr />
 <h2 id="save_csv"><code>save_csv</code><a class="headerlink" href="#save_csv" title="Permanent link">&para;</a></h2>
@@ -2396,7 +2397,7 @@ such as <code>3.</code> are one word).</p>
 </code></pre></div>
 <p>Writes rows to CSV, UTF-8. The column order follows the first record's key
 order, so <code>label</code>, <code>source</code> and <code>segment_id</code> come first. An empty list writes
-no file and gives a <code>UserWarning</code>.</p>
+no file and issues a <code>UserWarning</code>.</p>
 <hr />
 <h2 id="describe_feature"><code>describe_feature</code><a class="headerlink" href="#describe_feature" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="n">describe_feature</span><span class="p">(</span><span class="n">key</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">lang</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span>
@@ -2412,9 +2413,10 @@ description already says it or the source gives no reading.</p>
 records to copy into a bibliography. <code>citation is None</code> means the key is
 not a literature measure.</p>
 <p><code>definitions</code> explains the terms the <code>formula</code> uses (<code>sentence</code>, <code>word</code>, <code>syllable</code>,
-<code>letter</code>, <code>type</code>…): for each, <code>{"name": ..., "source": ..., "description": ...}</code> — the
-rule tlf counts it with, who defines that rule (<code>tlf</code>, <code>spacy</code>, <code>akana</code>,
-<code>textstat</code>, <code>wordfreq</code>) and, in one sentence, how it is counted. A term the formula does not use is absent.
+<code>letter</code>, <code>type</code>…). Each term is a dict with three keys: <code>name</code> is the rule tlf counts it
+with, <code>source</code> is who defines that rule (<code>tlf</code>, <code>spacy</code>, <code>akana</code>, <code>textstat</code>, <code>wordfreq</code>),
+and <code>description</code> says in one sentence how it is counted. A term the formula does not use is
+absent.
 Where the definition differs by language (<code>syllable</code>, <code>type</code>), <code>describe_feature(key, lang="tr")</code> returns
 that language's entry; without <code>lang</code> you get <code>{"tr": ..., "en": ...}</code>.</p>
 <p>Dynamic keys (<code>char_a_ratio</code>, <code>ngram_*_count</code>) are accepted; for them <code>formula</code> and
@@ -2430,7 +2432,7 @@ sample counts. Twenty-two fields; the full table is in
 <p><code>short_sent_threshold</code> and <code>long_sent_threshold</code> default to <code>None</code>,
 which means "use the calibrated value for <code>lang</code>" (TR 4/17, EN 8/32).</p>
 </div>
-<p>Every field is checked when the object is created: a wrong kind (<code>"50"</code>, <code>2.0</code> for a
+<p>Every field is checked when the object is created: a wrong type (<code>"50"</code>, <code>2.0</code> for a
 whole number) raises <code>TypeError</code>, a value out of range (<code>mattr_window=0</code>,
 <code>mtld_threshold=2.0</code>) <code>ValueError</code>. The message names the field and its default.</p>
 <hr />

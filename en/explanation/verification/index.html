@@ -1659,10 +1659,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#why-120-features-are-still-open" class="md-nav__link">
+  <a href="#why-118-features-are-still-open" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Why 120 features are still 🔍 open
+        Why 118 features are still 🔍 open
       
     </span>
   </a>
@@ -2204,10 +2204,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#why-120-features-are-still-open" class="md-nav__link">
+  <a href="#why-118-features-are-still-open" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Why 120 features are still 🔍 open
+        Why 118 features are still 🔍 open
       
     </span>
   </a>
@@ -2282,11 +2282,12 @@ citation shows the page and number of the formula in the source (e.g.
 source to check them against.</p>
 <h3 id="2-source-number-verification">2. Source-number verification<a class="headerlink" href="#2-source-number-verification" title="Permanent link">&para;</a></h3>
 <p>An extra check on top of the first layer: the result a source published for a text or an
-input is found and compared with the tool's result. 23 of the 143 candidate features are
+input is found and compared with the tool's result. 23 of the 141 candidate features are
 verified in this layer.
 The rest of this page is about this layer.</p>
 <p>The second layer is not a precondition for the first. A feature marked 🔍 open does
-not have a questionable formula; only no published example was found to compare against.</p>
+not have a questionable formula; it only means that no published example was found to compare
+it against.</p>
 <h2 id="first-not-every-feature-can-be-verified">First: not every feature can be verified<a class="headerlink" href="#first-not-every-feature-can-be-verified" title="Permanent link">&para;</a></h2>
 <p>By definition, some of the 230 features are <strong>not even candidates</strong> for verification:</p>
 <table>
@@ -2307,7 +2308,7 @@ not have a questionable formula; only no published example was found to compare 
 </tr>
 <tr>
 <td>🔧 <strong>tool-specific</strong></td>
-<td>The formula is from a source, <strong>what it is applied to is the tool's</strong>. <code>sent_len_entropy</code> is Shannon's entropy, but applying it to sentence lengths is the tool's decision.</td>
+<td>The formula comes from a source, but <strong>what it is applied to is the tool's decision</strong>. <code>sent_len_entropy</code> is Shannon's entropy, but applying it to sentence lengths is the tool's decision.</td>
 </tr>
 <tr>
 <td>📐 <strong>calibrated</strong></td>
@@ -2315,7 +2316,7 @@ not have a questionable formula; only no published example was found to compare 
 </tr>
 </tbody>
 </table>
-<p>In Turkish, <strong>87 features</strong> are one of these four; the remaining <strong>143 features</strong> are
+<p>In Turkish, <strong>89 features</strong> are one of these four; the remaining <strong>141 features</strong> are
 verification candidates. Where possible, a feature was tested against more than one
 published example.</p>
 <h2 id="the-four-statuses-a-candidate-can-have">The four statuses a candidate can have<a class="headerlink" href="#the-four-statuses-a-candidate-can-have" title="Permanent link">&para;</a></h2>
@@ -2345,8 +2346,8 @@ published example.</p>
 </tr>
 </tbody>
 </table>
-<p>Where things stand today: <strong>23 of the 143 candidate features are verified</strong> (✅),
-120 are 🔍 open. Turkish has no 🟡; in English two features are 🟡: <code>ari</code> deviates from the
+<p>Where things stand today: <strong>23 of the 141 candidate features are verified</strong> (✅),
+118 are 🔍 open. Turkish has no 🟡; in English two features are 🟡: <code>ari</code> deviates from the
 source by 4.4% (0.54 points), <code>flesch_kincaid_grade</code> by 3.4% (0.37 points). For both, the
 reason is that the source counted characters by hand in 1975; the passage-by-passage numbers
 are in the appendix of the <a href="../../../verification-report/">verification report</a>.</p>
@@ -2364,9 +2365,9 @@ step leading to it is correct.</p>
 "syllables per word 2.2 and words per sentence 4". It verifies the formula
 and its coefficients, not the pipeline. Of the 23 verified Turkish features, 20 were tested
 this way; the end-to-end ones are the Ateşman, Çetinkaya-Uzun and Bezirci-Yılmaz formulas.</p>
-<h2 id="why-120-features-are-still-open">Why 120 features are still 🔍 open<a class="headerlink" href="#why-120-features-are-still-open" title="Permanent link">&para;</a></h2>
-<p>The source published the formula but never applied it to a text and printed
-the result. In quantitative linguistics this is <strong>ordinary</strong>. With no such
+<h2 id="why-118-features-are-still-open">Why 118 features are still 🔍 open<a class="headerlink" href="#why-118-features-are-still-open" title="Permanent link">&para;</a></h2>
+<p>The source published the formula or the feature but never applied it to a text and
+printed the result. In quantitative linguistics this is <strong>common</strong>. With no such
 number there is nothing to compare against.</p>
 <p><strong>This does not mean those rows are untested.</strong> Their formulas and edge
 cases are tested in their own test files. The report tracks only the
@@ -2384,7 +2385,7 @@ comparison <em>against the source's number</em>.</p>
 <tr>
 <td><code>frequency_structure</code></td>
 <td style="text-align: right;">11</td>
-<td style="text-align: right;">8</td>
+<td style="text-align: right;">7</td>
 </tr>
 <tr>
 <td><code>lexical</code></td>
@@ -2439,7 +2440,7 @@ comparison <em>against the source's number</em>.</p>
 <tr>
 <td><code>morphological_akana</code></td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
 </tr>
 </tbody>
 </table>
@@ -2487,7 +2488,7 @@ calculations. QUITA gives entropy in bits; the tool uses natural logarithms, so 
 converted to nats for the comparison.</p>
 <p>All fourteen features match the source on both texts.</p>
 <h2 id="in-short-how-much-could-be-checked">In short: how much could be checked<a class="headerlink" href="#in-short-how-much-could-be-checked" title="Permanent link">&para;</a></h2>
-<p>Only 23 of the 143 Turkish literature measures could be compared with a worked example
+<p>Only 23 of the 141 Turkish literature measures could be compared with a worked example
 their source published, and all of them match the source. Only three of these features could be tested end to end, that is, together with
 word, syllable and sentence counting. Most sources define a measure by its formula but do
 not apply it to a text and publish the result.</p>

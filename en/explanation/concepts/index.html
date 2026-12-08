@@ -2373,7 +2373,7 @@ by underscores.</p>
 <tbody>
 <tr>
 <td><strong>Literature measure</strong></td>
-<td style="text-align: right;">143</td>
+<td style="text-align: right;">141</td>
 <td>A measure proposed in the literature; it has a citation</td>
 <td><code>mattr</code>, <code>mtld</code>, <code>atesman</code></td>
 </tr>
@@ -2391,7 +2391,7 @@ by underscores.</p>
 </tr>
 <tr>
 <td><strong>Tool-specific</strong></td>
-<td style="text-align: right;">3</td>
+<td style="text-align: right;">5</td>
 <td>The formula or the concept comes from the literature; the measure and what it is applied to are this tool's decision</td>
 <td><code>sent_len_entropy</code>: Shannon entropy applied to sentence lengths; <code>harmony_rounding_ratio</code>: the share of words that follow the rounding harmony rule</td>
 </tr>
@@ -2548,7 +2548,7 @@ contains at least one letter or digit</strong>; otherwise it is not counted.</p>
 </tr>
 <tr>
 <td><code>So nice😀</code>, <code>1️⃣ item</code></td>
-<td><code>So</code>, <code>nice</code>; <code>item</code>: emoji at a word's edge is removed like punctuation, and a unit of only emoji (a keycap too) is not a word. Emoji is Unicode's definition: ©, ® and ™ are emoji; <code>°</code> and <code>₺</code>, which are read aloud, stay</td>
+<td><code>So</code>, <code>nice</code>; <code>item</code>: emoji at a word's edge is removed like punctuation, and a unit of only emoji (a keycap too) is not a word. What counts as an emoji follows Unicode's definition, so ©, ® and ™ are emoji too. <code>emoji_count</code>, by contrast, counts only emoji shown as pictures, so plain ©, ® and ™ are not counted there. <code>°</code> and <code>₺</code>, which are read aloud, stay in the word</td>
 </tr>
 <tr>
 <td><code>3. kat</code> · <code>Sonuç 3.</code></td>
@@ -2558,16 +2558,10 @@ contains at least one letter or digit</strong>; otherwise it is not counted.</p>
 <td><code>came.Then</code></td>
 <td>When the sentence rule ends a sentence inside a unit, the word ends there too: <code>came</code> and <code>Then</code> are words of two sentences. Glued forms the rule does not end a sentence in (<code>you?Never</code>, <code>Node.js</code>) stay one word; misspellings are not corrected</td>
 </tr>
-<tr>
-<td>The ordinal rule is Turkish only because Turkish writes ordinals as a digit followed by a dot;</td>
-<td></td>
-</tr>
-<tr>
-<td>English writes <code>3rd</code>, so it needs no such rule.</td>
-<td></td>
-</tr>
 </tbody>
 </table>
+<p>The ordinal rule is Turkish only because Turkish writes ordinals as a digit followed by a dot;
+English writes <code>3rd</code>, so it needs no such rule.</p>
 <p>When counting words, the tool removes punctuation by stripping the marks at the edges of the
 word, not by looking at tags. Most features count this word; the <code>syntactic</code> group counts spaCy's tokens, some readability
 formulas follow their source's rule (below), and the <code>morphological_akana</code> group counts the
@@ -2582,16 +2576,17 @@ words Akana can analyze.</p>
   explanation, <code>10:30</code>), it does not.</li>
 <li><strong>the end of the text</strong>, even without a mark.</li>
 </ul>
-<p>In Turkish, the dot after an abbreviation:</p>
+<p>In Turkish, three rules apply to the dot after an abbreviation:</p>
 <ul>
-<li><strong>in an abbreviation written with a capital</strong> (<code>Dr.</code>, <code>Cad.</code>, <code>Ltd.</code>) does not end a
-  sentence; these abbreviations lead into the name after them.</li>
-<li><strong>in an abbreviation written in lowercase</strong> (<code>vb.</code>, <code>dk.</code>, <code>km.</code>) ends a sentence when a
-  capital follows, and does not when a lowercase letter follows.</li>
-<li><strong>in <code>bkz.</code></strong> (<em>bakınız</em>, "see") does not end a sentence, even before a capital: the place
-  referred to follows it (<code>bkz. Ek 2</code>).</li>
+<li><strong>Abbreviations written with a capital</strong> (<code>Dr.</code>, <code>Cad.</code>, <code>Ltd.</code>) do not end a sentence.
+  These abbreviations lead into the name after them.</li>
+<li><strong>Abbreviations written in lowercase</strong> (<code>vb.</code>, <code>dk.</code>, <code>km.</code>) end a sentence when a capital
+  follows, and do not when a lowercase letter follows.</li>
+<li><strong><code>bkz.</code></strong> (<em>bakınız</em>, "see") does not end a sentence even before a capital, because the
+  place referred to follows it (<code>bkz. Ek 2</code>).</li>
 </ul>
-<p>In English, an abbreviation written as one unit, such as <code>Dr.</code>, does not end a sentence.</p>
+<p>In English, abbreviations that spaCy keeps together with their dot (<code>Dr.</code>, <code>Jan.</code>) do not end
+a sentence.</p>
 <table>
 <thead>
 <tr>
@@ -2635,7 +2630,7 @@ words Akana can analyze.</p>
 </tbody>
 </table>
 <p>A sentence's length is the number of words in it. A sentence made only of a number is a
-sentence too: <code>This is one. 1999! Done.</code> has 3 sentences. Every feature and <code>text_units</code>
+sentence too: <code>This is one. 1999! Done.</code> has 3 sentences. All features and <code>text_units</code>
 count sentences the same way.</p>
 <p>In Turkish, a dot after digits is the dot of an ordinal when a word follows it, and does not
 end a sentence (<code>3. kat</code>). A four-digit number (<code>Yıl 1999. Bitti.</code>) or a number after
@@ -2773,8 +2768,8 @@ analyses, Akana's disambiguator picks one: it ranks the analyses by their freque
 treebanks and corrects the ranking with a few rules that look at nearby words in the
 sentence.</p>
 <p><strong>The spaCy model and Akana are part of the result.</strong> If either changes, the features that
-depend on it change too. Of the 230 Turkish features, 105 depend on at least one of the two
-analyzers; the other 125 are computed with the tool's own rules alone. To reproduce a
+depend on it change too. Of the 230 Turkish features, 104 depend on at least one of the two
+analyzers; the other 126 are computed with the tool's own rules alone. To reproduce a
 result, report the versions of the spaCy model and Akana along with the tool's version.
 The tool works with Python 3.10 and later, spaCy 3.8 and later 3.x versions, and Akana
 0.12.0.</p>
@@ -2785,7 +2780,7 @@ The tool works with Python 3.10 and later, spaCy 3.8 and later 3.x versions, and
 <strong>measured separately for each language</strong> (TR 4/17, EN 8/32).</p>
 <h2 id="the-registry">The registry<a class="headerlink" href="#the-registry" title="Permanent link">&para;</a></h2>
 <p>The registry holds, in one place, each feature's name, what it measures, its formula,
-scale, parameters, the minimum data it needs, its citation and the tool's definitions of
+what its value means, scale, parameters, the minimum data it needs, its citation and the tool's definitions of
 the terms in the formula. <code>describe_feature</code>, the <a href="../../../reference/">reference section</a>
 and the <a href="../../../verification-report/">verification report</a> read from it, so the
 three always agree.</p>

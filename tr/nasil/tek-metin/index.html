@@ -2619,7 +2619,7 @@ aynıdır:</p>
 spaCy modeli verir; aynı sözcük tümceye göre farklı etiket alabilir.</p>
 <h2 id="saylan-birimleri-gormek">Sayılan birimleri görmek<a class="headerlink" href="#saylan-birimleri-gormek" title="Permanent link">&para;</a></h2>
 <p>Bir sayının hangi sözcüklerden çıktığını denetlemek ya da kendi sayımını yapmak için
-özniteliklerin saydığı birimlerin kendisi görülebilir. <code>text_units</code>, özniteliklerin saydığı
+özniteliklerin saydığı birimler doğrudan görülebilir. <code>text_units</code>, özniteliklerin saydığı
 sözcükleri (<a href="../../aciklama/kavramlar/#sozcuk">sözcüğün tanımı</a>), sözlükbirimleri (İng.
 <em>lemmas</em>), sözcük türü etiketlerini, seslem sayılarını ve tümceleri ayrı listeler hâlinde verir:</p>
 <div class="highlight"><pre><span></span><code><span class="n">b</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">text_units</span><span class="p">(</span><span class="s2">"Ali kitapları okudu. Yarın İstanbul'a gidecek."</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"tr"</span><span class="p">)</span>
@@ -2652,7 +2652,8 @@ sözlükbirimin kaç kez geçtiğini, yani bir sıklık listesini görmek için 
 <div class="highlight"><pre><span></span><code><span class="n">oz</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">analyze</span><span class="p">(</span><span class="n">metin</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"tr"</span><span class="p">,</span> <span class="n">warn</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 </code></pre></div>
 <p><code>warn=False</code> <strong>hesaplamayı değiştirmez</strong>, yalnız uyarıyı bastırır. Eksik
-öznitelik yine <code>nan</code> döner.</p>
+öznitelik yine <code>nan</code> döner. Aynı ayar, çok tümceli bir metin tek paragraf çıktığında
+verilen <code>ParagraphStructureWarning</code>'ı da susturur.</p>
 <h2 id="farkl-bir-spacy-modeli-kullanmak">Farklı bir spaCy modeli kullanmak<a class="headerlink" href="#farkl-bir-spacy-modeli-kullanmak" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="n">oz</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">analyze</span><span class="p">(</span><span class="n">metin</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"tr"</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="s2">"tr_core_news_trf"</span><span class="p">)</span>
 </code></pre></div>

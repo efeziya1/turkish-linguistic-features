@@ -2506,8 +2506,8 @@ bulmadığını göstermez. Yöntem: <a href="../../../esik-kalibrasyonu/">Eşik
 <h3 id="kaynaktan-alnan-sabitler-turkcede-snanmad">Kaynaktan alınan sabitler Türkçede sınanmadı<a class="headerlink" href="#kaynaktan-alnan-sabitler-turkcede-snanmad" title="Permanent link">&para;</a></h3>
 <p>MTLD'nin 0,72 eşiği (McCarthy ve Jarvis 2010, s.385), HD-D'nin 42 sözcüklük örneklemi
 (s.383) ve Brunet ölçüsünün 0,172 değeri (Brunet 1978, s.49) İngilizce ya da Fransızca
-metinlerle belirlendi ve Türkçe metinlerle sınanmadı. Türkçeye aktarılamayacakları
-söylenemez, ama aktarılabildikleri de gösterilmedi. Bir sabitin bir derlemde denenmesi
+metinlerle belirlendi ve Türkçe metinlerle sınanmadı. Türkçede de geçerli olabilirler, ama
+bu gösterilmedi. Bir sabitin bir derlemde denenmesi
 için: <a href="../../nasil/parametreler/">Eşikleri değiştirmek</a>.</p>
 <h3 id="on-iki-kunye-ikincil-kaynaktan">On iki künye ikincil kaynaktan<a class="headerlink" href="#on-iki-kunye-ikincil-kaynaktan" title="Permanent link">&para;</a></h3>
 <p><strong>12</strong> künye (Türkçede 11) <code>as cited in</code> ile işaretlidir: Birincil kaynağa (İng. <em>primary
@@ -2539,7 +2539,7 @@ yanlıştır: <em>Bakan dün geldi</em> tümcesinde <code>bakan</code> fiilimsi 
 tanıyıcı da aynı zamanda sözcük olan bazı adları kaçırır: <em>Kitabı Sevgi bana verdi</em> tümcesinde
 <code>Sevgi</code> ad (<code>NOUN</code>) sayılır.</p>
 <h3 id="ozniteliklerin-cogu-icin-yaymlanms-ornek-yok">Özniteliklerin çoğu için yayımlanmış örnek yok<a class="headerlink" href="#ozniteliklerin-cogu-icin-yaymlanms-ornek-yok" title="Permanent link">&para;</a></h3>
-<p><strong>143 aday özniteliğin 23'ü</strong> yayımlanmış bir örnekle karşılaştırıldı ve hepsi örtüştü (✅). <strong>120'si</strong> için
+<p><strong>141 aday özniteliğin 23'ü</strong> yayımlanmış bir örnekle karşılaştırıldı ve hepsi örtüştü (✅). <strong>118'i</strong> için
 kaynaklarda yayımlanmış bir örnek bulunamadı (🔍 açık): Kaynakların çoğu formülü yayımlar,
 ama formülü bir metne uyguladığı bir örnek vermez. Ayrıntı:
 <a href="../dogrulama/">doğrulama sistemi</a>.</p>
@@ -2560,8 +2560,12 @@ yazar:</p>
   McLaughlin'in kendi ölçüsü değildir.</li>
 <li><code>harmony_rounding_ratio</code> (yalnız Türkçede): küçük ünlü uyumu kuralı Göksel ve
   Kerslake'tendir (2005, §3.1); kurala uyan sözcüklerin payını ölçmek aracın kararıdır.</li>
+<li><code>akana_suffix_bigram_entropy</code> (yalnız Türkçede): Shannon formülünün bir sözcükteki ardışık
+  ek çiftlerine uygulanması. Formül Shannon'ındır, ek çiftlerine uygulanması aracın
+  kararıdır.</li>
+<li><code>brevity_b_window</code>: Popescu vd. (2009) kısalık eğimi kayan pencerelerde ortalanır. Pencereleme ve 500 sözcüklük pencere aracın kararıdır.</li>
 </ul>
-<p>Her dilde bunlardan üçü üretilir.</p>
+<p>Bunlardan Türkçede beşi, İngilizcede dördü üretilir.</p>
 <h3 id="paragraf-oznitelikleri-girdinin-bicimlendirmesine-bagl">Paragraf öznitelikleri girdinin biçimlendirmesine bağlı<a class="headerlink" href="#paragraf-oznitelikleri-girdinin-bicimlendirmesine-bagl" title="Permanent link">&para;</a></h3>
 <p><code>paragraph</code> grubunun üç özniteliği paragraf sınırını boş satırdan bulur; tek
 satır sonu paragraf saymaz. Metinde boş satır yoksa metnin tamamı tek paragraf
@@ -2675,17 +2679,21 @@ sadece %0,01'i, İngilizcede %0,03'ü okunuşu belirlenemediği için atlanır.<
 sayılır (<code>Ankara'da</code> → 4). Harf adları Türkçe okunur (<code>ğ</code> → yumuşak ge, <code>w</code> → dabılyu).</p>
 <p>Ardından nokta gelen sayı çoğu zaman sıra sayısı olarak okunur. Noktadan sonra bir sözcük ya
 da virgül geliyorsa sayı sıra sayısı okunur (<code>3. kat</code> → üçüncü kat, <code>2. Dünya Savaşı</code> →
-ikinci). Ardından büyük harf gelen sayı, dört basamaklıysa ya da önünde <code>yüzde</code>, <code>bin</code>,
-<code>milyon</code>, <code>milyar</code>, <code>sayısı</code>, <code>ortalaması</code> sözcüklerinden biri varsa sıra sayısı okunmaz.
-<code>Yıl 1953. Bunun</code> bin dokuz yüz elli üç, <code>yüzde 26. Genç</code> yüzde yirmi altı diye okunur.
+ikinci). Ardından büyük harf gelen sayı şu iki durumda sıra sayısı okunmaz:</p>
+<ul>
+<li>dört basamaklıysa,</li>
+<li>önünde <code>yüzde</code>, <code>bin</code>, <code>milyon</code>, <code>milyar</code>, <code>sayısı</code> ya da <code>ortalaması</code> sözcüklerinden biri
+  varsa.</li>
+</ul>
+<p><code>Yıl 1953. Bunun</code> bin dokuz yüz elli üç, <code>yüzde 26. Genç</code> yüzde yirmi altı diye okunur.
 Metnin sonundaki <code>Sonuç 3.</code> de üç diye okunur.</p>
 <p>Sayının içindeki noktanın okunuşu rakamlara bağlıdır. Noktadan önce 0–24 arası bir saat,
 sonra 00–59 arası iki basamak varsa saat okunur (<code>8.15</code> → sekiz on beş, <code>12.30</code> → on iki
 otuz). Yoksa ondalıktır ve "nokta" diye okunur (<code>1.5</code> → bir nokta beş, <code>1.60</code>, <code>25.30</code> →
 yirmi beş nokta otuz). Tek başına <code>0</code> saat sayılmaz (<code>0.25</code> → sıfır nokta yirmi beş; gece
 yarısı <code>00.25</code> diye yazılır). Noktadan sonra üç basamak varsa binliktir (<code>2.850</code> → iki bin
-sekiz yüz elli). Saate benzeyen ondalıklar (<code>4.50</code> lira) saat okunur ve iki seslem eksik
-sayılır.</p>
+sekiz yüz elli). Saate benzeyen ondalıklar (<code>4.50</code> lira) saat okunur. "Nokta" okunmadığı için iki
+seslem eksik sayılır.</p>
 <p>Yalnız Türkçede okunan başka biçimler aşağıdaki tablodadır.</p>
 <table>
 <thead>
@@ -2727,7 +2735,8 @@ sayılır.</p>
 <p>İngilizce sözcüklerin seslemi <code>textstat</code> kütüphanesiyle, NLTK'nın cmudict okunuş
 sözlüğünden sayılır. Söylenen her sözcük en az bir seslemdir. Bu yüzden <code>textstat</code> bir
 sözcüğe 0 verirse (<code>shh</code>) araç 1 sayar. İyelik eki ayrılır ve yalnız sözcük sayılır
-(<code>Galileo's</code> → 4).</p>
+(<code>Galileo's</code> → 4). İngilizcede küçük harfli ünlüsüz sözcük harf harf okunmaz, tek seslem
+kabul edilir. <code>tv</code> okunuş sözlüğünde olduğu için 2 sayılır.</p>
 <p>Sayının içindeki nokta İngilizcede her zaman ondalıktır (<code>8.15</code> → eight point one five,
 <code>2.850</code> → two point eight five zero). Roma rakamları sayı olarak okunmaz, noktalı tarihler
 atlanır.</p>

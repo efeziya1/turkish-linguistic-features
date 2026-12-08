@@ -2421,7 +2421,7 @@ to the features you need.</p>
 <p><code>chars</code> counts letters only: one key for each of the same 32 letters in both languages (the
 Turkish and English alphabets together). A <code>w</code> in a Turkish text or an <code>ş</code> in an English text
 is counted too. <code>morphological_akana</code> is produced for Turkish only.</p>
-<p><code>describe_feature(key)["group"]</code> gives the group a feature belongs to.</p>
+<p><code>describe_feature(key)["group"]</code> returns the group a feature belongs to.</p>
 <h2 id="count-your-own-phrases">Count your own phrases<a class="headerlink" href="#count-your-own-phrases" title="Permanent link">&para;</a></h2>
 <p>If you are after a pattern the built-in features do not cover, pass it as a word sequence
 (<em>n-gram</em>) in <code>custom_ngrams</code>:</p>
@@ -2614,7 +2614,7 @@ The tag comes from the spaCy model; the same word can get different tags in diff
 sentences.</p>
 <h2 id="see-the-units-that-are-counted">See the units that are counted<a class="headerlink" href="#see-the-units-that-are-counted" title="Permanent link">&para;</a></h2>
 <p>If you want to check which words a number came from, or make your own counts, you can see
-the counted units directly. <code>text_units</code> gives the words the features count
+the counted units directly. <code>text_units</code> returns the words the features count
 (<a href="../../explanation/concepts/#word">the word definition</a>), the lemmas, POS tags, syllable
 counts and sentences, as separate lists:</p>
 <div class="highlight"><pre><span></span><code><span class="n">u</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">text_units</span><span class="p">(</span><span class="s2">"Ali read the books. He will go home."</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"en"</span><span class="p">)</span>
@@ -2627,10 +2627,10 @@ counts and sentences, as separate lists:</p>
 <p>The lemma, tag and syllable lists line up with the words: <code>u["lemmas"][3]</code> is the lemma of
 <code>u["words"][3]</code>. The number of words equals <code>word_count</code>, the number of sentences
 <code>sent_count</code> and the syllables add up to <code>syllable_count</code>, so you can see which units a
-number came from. A word whose reading cannot be taken from the text (an e-mail or web
-address) has <code>nan</code> syllables and stays out of the total.</p>
-<p><code>lemma_count</code> in <code>analyze</code> only gives how many <em>different</em> lemmas there are. To see how
-often each lemma occurs, that is a frequency list, you can use Python's own <code>Counter</code> (it
+number came from. A word whose reading cannot be determined from the text (an e-mail or web
+address) has <code>nan</code> syllables and is excluded from the total.</p>
+<p><code>lemma_count</code> in <code>analyze</code> only tells you how many <em>different</em> lemmas there are. To see how
+often each lemma occurs (a frequency list), you can use Python's own <code>Counter</code> (it
 does not come with the tool; it is part of Python):</p>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">Counter</span>
 <span class="n">Counter</span><span class="p">(</span><span class="n">u</span><span class="p">[</span><span class="s2">"lemmas"</span><span class="p">])</span><span class="o">.</span><span class="n">most_common</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>   <span class="c1"># the 10 most frequent lemmas and their counts</span>
@@ -2640,13 +2640,15 @@ does not come with the tool; it is part of Python):</p>
 <div class="highlight"><pre><span></span><code><span class="n">oz</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">analyze</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"en"</span><span class="p">,</span> <span class="n">show_progress</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 </code></pre></div>
 <h2 id="silence-the-warnings">Silence the warnings<a class="headerlink" href="#silence-the-warnings" title="Permanent link">&para;</a></h2>
-<p>If the optional <code>wordfreq</code> package is missing, the library gives a
+<p>If the optional <code>wordfreq</code> package is missing, the library issues a
 <code>MissingDependencyWarning</code> and leaves the two features that depend on it
 (<code>wordfreq_*</code>) as <code>nan</code>. If you accept that knowingly, you can turn the warning off:</p>
 <div class="highlight"><pre><span></span><code><span class="n">oz</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">analyze</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"en"</span><span class="p">,</span> <span class="n">warn</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 </code></pre></div>
 <p><code>warn=False</code> <strong>does not change the computation</strong> — it only silences the
-warning. The feature is still <code>nan</code>.</p>
+warning. The feature is still <code>nan</code>. The same setting also silences
+<code>ParagraphStructureWarning</code>, issued when a text of many sentences comes out as one
+paragraph.</p>
 <h2 id="use-a-different-spacy-model">Use a different spaCy model<a class="headerlink" href="#use-a-different-spacy-model" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="n">oz</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">analyze</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"en"</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="s2">"en_core_web_trf"</span><span class="p">)</span>
 </code></pre></div>

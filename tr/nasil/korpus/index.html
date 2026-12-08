@@ -2170,8 +2170,9 @@ etikettir:</strong></p>
 <p><strong>3. Tek bir CSV ya da TSV dosyası</strong> — <code>analyze_corpus("derlem.csv")</code>. Her satır bir
 metindir. Sütun başlıkları <code>text</code> (metin), <code>label</code> (etiket) ve <code>source</code> (kaynak) olur;
 Türkçeleri de kabul edilir (<code>metin</code>, <code>etiket</code>, <code>kaynak</code>). Yalnız metin sütunu zorunludur;
-<code>source</code> sütunu yoksa ya da bir satırın <code>source</code> hücresi boşsa o satırın <code>source</code> değeri, dosyanın
-adı ve başlık sayılmadan satırın numarasıdır (<code>derlem.csv</code> → <code>derlem-1</code>, <code>derlem-2</code>…). <code>.tsv</code> dosyası sekmeyle ayrılmış okunur.</p>
+<code>source</code> sütunu yoksa ya da bir satırın <code>source</code> hücresi boşsa o satırın <code>source</code> değeri
+dosyanın adı ile satırın numarasıdır (<code>derlem.csv</code> → <code>derlem-1</code>, <code>derlem-2</code>…). Başlık satırı
+sayılmaz. <code>.tsv</code> dosyası sekmeyle ayrılmış okunur.</p>
 <details class="note">
 <summary>Kabul edilen bütün başlıklar</summary>
 <table>
@@ -2184,18 +2185,19 @@ adı ve başlık sayılmadan satırın numarasıdır (<code>derlem.csv</code> �
 <tbody>
 <tr>
 <td>metin</td>
-<td><code>text</code>, <code>Text</code>, <code>metin</code>, <code>Metin</code>, <code>METIN</code>, <code>content</code></td>
+<td><code>text</code>, <code>metin</code>, <code>content</code></td>
 </tr>
 <tr>
 <td>etiket</td>
-<td><code>label</code>, <code>Label</code>, <code>etiket</code>, <code>Etiket</code>, <code>ETIKET</code>, <code>author</code>, <code>Author</code>, <code>yazar</code>, <code>Yazar</code>, <code>kategori</code>, <code>category</code></td>
+<td><code>label</code>, <code>etiket</code>, <code>author</code>, <code>yazar</code>, <code>kategori</code>, <code>category</code></td>
 </tr>
 <tr>
 <td>kaynak</td>
-<td><code>source</code>, <code>Source</code>, <code>kaynak</code>, <code>Kaynak</code>, <code>başlık</code>, <code>title</code>, <code>book</code>, <code>file</code></td>
+<td><code>source</code>, <code>kaynak</code>, <code>başlık</code>, <code>title</code>, <code>book</code>, <code>file</code></td>
 </tr>
 </tbody>
 </table>
+<p>Büyük-küçük harf ve baştaki ya da sondaki boşluk fark etmez (<code>TEXT</code>, <code>Metin</code>).</p>
 </details>
 <p>Etiket yazar olmak zorunda değildir: dönem, tür, sınıf düzeyi, deney kolu, ne ölçülüyorsa o.</p>
 <p>Dosyalar <strong>UTF-8</strong> olmalı; olmayan dosya varsa analiz başlamadan hepsi adıyla listelenir.

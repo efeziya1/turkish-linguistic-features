@@ -2191,7 +2191,7 @@ ayrı ölçülmüştür — <a href="#tumce-esikleri-dile-gore-uygulanr">aşağ�
 <tr>
 <td><code>heaps_points</code></td>
 <td>20</td>
-<td><code>heaps_beta</code></td>
+<td><code>heaps_beta</code>, <code>heaps_k</code>, <code>heaps_r2</code></td>
 </tr>
 <tr>
 <td><code>brevity_window</code></td>
@@ -2246,12 +2246,18 @@ ayrı ölçülmüştür — <a href="#tumce-esikleri-dile-gore-uygulanr">aşağ�
 </tbody>
 </table>
 <p><code>akana_verb_suffix_diversity</code>, metnin eylemlerinden rastgele 10'ar eylem seçip her seçimde
-kaç farklı ek görüldüğünü sayar ve bunun ortalamasını verir; üç <code>verb_suffix_*</code> alanı bu
+kaç farklı ek görüldüğünü sayar ve bunun ortalamasını verir. Üç <code>verb_suffix_*</code> alanı bu
 seçimin boyunu, sayısını ve rastgeleliğin tohumunu belirler.</p>
-<p>Değerler <code>FeatureParams(...)</code> yazıldığı anda denetlenir. Pencere ve örneklem boyları ile
-<code>max_parse_depth</code> en az 1, <code>heaps_points</code> en az 2, <code>mtld_threshold</code> 0 ile 1 arasında olmalı;
-<code>vocd_sample_min</code> <code>vocd_sample_max</code>'tan, kısa tümce eşiği de uzun eşikten büyük olmamalı.
-Olmazsa hata verilir; mesaj alanın adını ve varsayılan değerini söyler:</p>
+<p>Değerler <code>FeatureParams(...)</code> oluşturulduğu anda denetlenir. Kurallar şunlardır:</p>
+<ul>
+<li>Pencere ve örneklem boyları ile <code>max_parse_depth</code> en az 1 olmalı.</li>
+<li><code>heaps_points</code> en az 2 olmalı.</li>
+<li><code>brunet_w_a</code> 0'dan büyük, <code>brunet_w_b</code> 0 ya da daha büyük bir tam sayı olmalı.</li>
+<li><code>mtld_threshold</code> 0 ile 1 arasında olmalı.</li>
+<li><code>vocd_sample_min</code>, <code>vocd_sample_max</code>'tan büyük olmamalı.</li>
+<li>Kısa tümce eşiği uzun tümce eşiğinden büyük olmamalı.</li>
+</ul>
+<p>Bir kural tutmazsa hata verilir. Mesaj alanın adını ve varsayılan değerini söyler:</p>
 <div class="highlight"><pre><span></span><code>ValueError: mattr_window must be a whole number of at least 1 (default 50), not 0
 </code></pre></div>
 <h2 id="tumce-esikleri-dile-gore-uygulanr">Tümce eşikleri dile göre uygulanır<a class="headerlink" href="#tumce-esikleri-dile-gore-uygulanr" title="Permanent link">&para;</a></h2>

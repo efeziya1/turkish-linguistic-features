@@ -2190,7 +2190,7 @@ measured separately for each language — <a href="#the-sentence-thresholds-reso
 <tr>
 <td><code>heaps_points</code></td>
 <td>20</td>
-<td><code>heaps_beta</code></td>
+<td><code>heaps_beta</code>, <code>heaps_k</code>, <code>heaps_r2</code></td>
 </tr>
 <tr>
 <td><code>brevity_window</code></td>
@@ -2244,13 +2244,19 @@ measured separately for each language — <a href="#the-sentence-thresholds-reso
 </tr>
 </tbody>
 </table>
-<p><code>akana_verb_suffix_diversity</code> picks 10 verbs at random from the text, counts how many
-different suffixes appear among them, and gives the mean over many such picks; the three
-<code>verb_suffix_*</code> fields set the size of a pick, the number of picks and the random seed.</p>
-<p>The values are checked as soon as <code>FeatureParams(...)</code> is written. Window and sample sizes
-and <code>max_parse_depth</code> must be at least 1, <code>heaps_points</code> at least 2, <code>mtld_threshold</code>
-between 0 and 1; <code>vocd_sample_min</code> must not exceed <code>vocd_sample_max</code>, nor the short sentence
-threshold the long one. Otherwise an error is raised, naming the field and its default:</p>
+<p><code>akana_verb_suffix_diversity</code> draws 10 verbs at random from the text, counts the different
+suffixes among them, and averages this count over many draws. The three <code>verb_suffix_*</code>
+fields set the size of a draw, the number of draws and the random seed.</p>
+<p>The values are checked when <code>FeatureParams(...)</code> is created. The rules are:</p>
+<ul>
+<li>Window and sample sizes and <code>max_parse_depth</code> must be at least 1.</li>
+<li><code>heaps_points</code> must be at least 2.</li>
+<li><code>brunet_w_a</code> must be above 0, and <code>brunet_w_b</code> a whole number of at least 0.</li>
+<li><code>mtld_threshold</code> must be between 0 and 1.</li>
+<li><code>vocd_sample_min</code> must not exceed <code>vocd_sample_max</code>.</li>
+<li>The short sentence threshold must not exceed the long one.</li>
+</ul>
+<p>If a rule fails, an error is raised. The message names the field and its default:</p>
 <div class="highlight"><pre><span></span><code>ValueError: mattr_window must be a whole number of at least 1 (default 50), not 0
 </code></pre></div>
 <h2 id="the-sentence-thresholds-resolve-per-language">The sentence thresholds resolve per language<a class="headerlink" href="#the-sentence-thresholds-resolve-per-language" title="Permanent link">&para;</a></h2>
