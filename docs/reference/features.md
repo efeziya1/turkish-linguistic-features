@@ -50,7 +50,7 @@ published is a separate question — see the
 `morphological_akana` is produced for Turkish only.
 
 
-## `lexical` — Lexical richness & frequency
+## `lexical` — Lexical richness & frequency {data-toc-label="Lexical richness & frequency"}
 
 37 keys.
 
@@ -94,7 +94,7 @@ published is a separate question — see the
 | `wordfreq_rare_ratio` | share of rare lexical words |  | `lexical-word lemmas with Zipf score <= 3 / lexical words` | at least 1 lexical word; wordfreq installed | van Heuven et al. (2014) Table 1 (Zipf ≤ 3 = low frequency) |
 | `lexical_density` | share of lexical words | Higher = a larger share of content words (nouns, proper nouns, verbs, adjectives, adverbs): a denser, more informational text. | `(NOUN + PROPN + VERB + ADJ + ADV) / all words, PUNCT and SYM excluded` | at least 1 word | Lu (2012) p.192; definition in the broad Hallidayan sense — all open-class words; Lu counts only adverbs derived from adjectives, the tool counts all adverbs |
 
-## `frequency_structure` — Frequency structure
+## `frequency_structure` — Frequency structure {data-toc-label="Frequency structure"}
 
 19 keys.
 
@@ -120,7 +120,7 @@ published is a separate question — see the
 | `brevity_b` | how much shorter frequent words are (law of abbreviation) | Higher = frequent words are much shorter than rare ones. It falls as the text grows; compare texts of different length with brevity_b_window. | `-(slope) of least-squares fit ln L ~ ln F, L = mean syllables of the word forms in frequency class F; classes of 5 or fewer forms are merged upwards` | at least 500 words (brevity_window) and 3 frequency classes after merging | Zipf (1935) p.38 names the law of abbreviation and gives no formula; measured as in Popescu et al. (2009) pp.198–200, ln L = C − b·ln F: length of word forms in syllables, mean length per frequency class, classes of 5 or fewer words merged. The source merges by hand; the rule here (merge upwards, leftover into the previous group) is consistent with its Table 10.1. The source does not say how it fits; least squares on ln–ln as in zipf_exponent |
 | `brevity_b_window` | brevity_b averaged over sliding windows |  | `mean brevity_b of every sliding window of brevity_window words` | at least 500 words (brevity_window) and 3 frequency classes after merging | Zipf (1935) p.38; Popescu et al. (2009) pp.198–200, as in brevity_b, averaged over sliding windows as mattr does; the windowing and the window of 500 are chosen by this library, because the whole-text b falls as texts grow |
 
-## `sentence` — Sentence features
+## `sentence` — Sentence features {data-toc-label="Sentence features"}
 
 10 keys.
 
@@ -137,7 +137,7 @@ published is a separate question — see the
 | `sent_len_entropy` | variety of sentence lengths |  | `Shannon entropy (nats) of the distribution of words per sentence` | at least 2 sentences | Shannon (1948) Theorem 2 — the entropy formula; applying it to the distribution of sentence lengths is this library's own decision |
 | `question_sent_ratio` | share of sentences ending in "?" |  | `sentences whose final mark contains "?" / sentences` | at least 1 sentence | — |
 
-## `paragraph` — Paragraph structure
+## `paragraph` — Paragraph structure {data-toc-label="Paragraph structure"}
 
 3 keys.
 
@@ -147,7 +147,7 @@ published is a separate question — see the
 | `para_len_mean` | mean paragraph length |  | `mean words per paragraph (blank line = boundary)` | at least 1 paragraph | Zheng et al. (2006) Table 3, p.385, no. 251 "Number of words per paragraph" |
 | `sents_per_para_mean` | mean sentences per paragraph |  | `sentences / paragraphs (sent_count / para_count)` | at least 1 sentence | Zheng et al. (2006) Table 3, p.385, no. 249 "Number of sentences per paragraph" |
 
-## `pos` — Parts of speech
+## `pos` — Parts of speech {data-toc-label="Parts of speech"}
 
 17 keys.
 
@@ -171,7 +171,7 @@ published is a separate question — see the
 | `posddev` | how uneven the POS distribution is |  | `population std of the 12 pos_*_ratio shares` | at least 1 word | Deutsch, Jasbi & Shieber (2020) Definition 3.3 (POSDdev); computed over ratios, 12 UD tags |
 | `posdiv` | how much sentences differ from the document in POS make-up |  | `mean over sentences of KL(sentence POS ‖ document POS), nats` | at least 1 word | Deutsch, Jasbi & Shieber (2020) Definition 3.4 (POSdiv); natural logarithm (nats), the source uses bits |
 
-## `syntactic` — Syntactic features
+## `syntactic` — Syntactic features {data-toc-label="Syntactic features"}
 
 16 keys.
 
@@ -194,7 +194,7 @@ published is a separate question — see the
 | `sentfinal_pron_ratio` | share of sentences ending in a PRON |  | `sentences ending in that tag / sentences` | at least 1 sentence with a word | de Marneffe et al. (2021) Table 1 (UPOS tag set) |
 | `sentfinal_other_ratio` | share of sentences ending in any other tag |  | `sentences ending in a tag outside the 13 / sentences` | at least 1 sentence with a word | de Marneffe et al. (2021) Table 1 (UPOS tag set) |
 
-## `morphological` — Morphological features (spaCy)
+## `morphological` — Morphological features (spaCy) {data-toc-label="Morphological features (spaCy)"}
 
 19 keys.
 
@@ -220,7 +220,7 @@ published is a separate question — see the
 | `number_plur_ratio` | share of words tagged Number=Plur |  | `words with Number=X / words with any Number` | at least 1 word with a Number tag | de Marneffe et al. (2021) Table 2 (universal morphological features) |
 | `voice_pass_ratio` | share of passive verbs |  | `VERB with Voice=Pass / VERB` | at least 1 verb | de Marneffe et al. (2021) Table 2 (universal morphological features) |
 
-## `morphological_akana` — Morphological features (Akana)
+## `morphological_akana` — Morphological features (Akana) {data-toc-label="Morphological features (Akana)"}
 
 23 keys.
 
@@ -250,7 +250,7 @@ published is a separate question — see the
 | `akana_modal_necessity_ratio` | share of necessity verbs |  | `verbs with Neces / verbs` | at least 1 verb | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) |
 | `akana_question_particle_ratio` | share of question particles |  | `words with root Ques / analyzed words` | at least 1 analyzed word | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) |
 
-## `phonological` — Phonological features
+## `phonological` — Phonological features {data-toc-label="Phonological features"}
 
 17 keys.
 
@@ -274,7 +274,7 @@ published is a separate question — see the
 | `syllable_6plus_ratio` | share of words with 6 or more syllables |  | `words with 6 or more syllables / syllabifiable words` | at least 1 syllabifiable word | Bezirci & Yılmaz (2010) Table 1-c |
 | `sent_syllable_mean` | syllables per sentence |  | `mean syllables per sentence` | at least 1 sentence with a syllabifiable word | — |
 
-## `readability` — Readability
+## `readability` — Readability {data-toc-label="Readability"}
 
 21 keys.
 
@@ -302,7 +302,7 @@ published is a separate question — see the
 | `kalyoncu_k3` | Kalyoncu text difficulty, formula 3; higher = harder | <35 below grade 3, 35-45 grades 3-4, 45-55 grades 5-6, 55-60 grades 7-8, 60-65 grades 9-10, 65-70 grades 11-12, 70-85 undergraduate, >85 graduate. | `25.153 + 0.834 KL + 0.686 TTR + 0.226 YCO` | all three components | Kalyoncu (2025) p.99, Table 33; grade levels p.104 |
 | `kalyoncu_k4` | Kalyoncu text difficulty, formula 4; higher = harder | <40 below grade 3, 40-50 grades 3-4, 50-55 grades 5-6, 55-59 grades 7-8, 59-65 grades 9-10, 65-72 grades 11-12, 72-85 undergraduate, >85 graduate. | `43.368 + 1.008 KL + 0.624 OCU` | both components | Kalyoncu (2025) p.99, Table 34; grade levels p.105 |
 
-## `punctuation` — Punctuation & orthography
+## `punctuation` — Punctuation & orthography {data-toc-label="Punctuation & orthography"}
 
 23 keys.
 
@@ -332,7 +332,7 @@ published is a separate question — see the
 | `emoji_ratio` | emoji per word (0.05 = 5 emoji in 100 words) |  | `emoji / words` | at least 1 word | — |
 | `emoji_variety` | number of distinct emoji |  | `distinct emoji, skin tone ignored` | non-empty text | — |
 
-## `chars` — Character frequencies
+## `chars` — Character frequencies {data-toc-label="Character frequencies"}
 
 Dynamic group: keys are generated with the prefix `char_`. The description, formula and requirement below are stated at the group level, not per key.
 
@@ -341,7 +341,7 @@ Dynamic group: keys are generated with the prefix `char_`. The description, form
 | `char_…` | share of that letter among the 32 letters |  | `letter count / the 32 letters` | at least 1 of the 32 letters | Zheng et al. (2006) Table 3, p.385, no. 7-32 "Frequency of letters (26 features)", A-Z; here each of 32 letters (the Turkish and English alphabets together, the same in both languages) as a share of all 32 |
 
 
-## `custom_ngrams` — User-defined n-grams
+## `custom_ngrams` — User-defined n-grams {data-toc-label="User-defined n-grams"}
 
 Dynamic group: keys are generated with the prefix `ngram_`. The description, formula and requirement below are stated at the group level, not per key.
 

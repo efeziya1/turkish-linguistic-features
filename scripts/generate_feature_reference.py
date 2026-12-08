@@ -59,6 +59,11 @@ published is a separate question — see the
 DINAMIK_ORNEK = {"chars": "char_a_ratio", "custom_ngrams": None}
 
 
+def _baslik(g: str, etiket: str) -> str:
+    """Grup başlığı; sağdaki içindekiler menüsünde yalnız ad görünür (2026-12-08, Efe)."""
+    return f'\n## `{g}` — {etiket} {{data-toc-label="{etiket}"}}\n\n'
+
+
 def _satir(anahtar: str) -> str:
     d = describe_feature(anahtar)
     kunye = d["citation"] or "—"
@@ -81,7 +86,7 @@ def uret() -> str:
         if g in DYNAMIC_PREFIXES:
             ornek = DINAMIK_ORNEK.get(g)
             onek = DYNAMIC_PREFIXES[g]
-            p.append(f"\n## `{g}` — {etiket}\n\n")
+            p.append(_baslik(g, etiket))
             p.append(f"Dynamic group: keys are generated with the prefix "
                      f"`{onek}`. The description, formula and requirement "
                      f"below are stated at the group level, not per key.\n\n")
@@ -97,7 +102,7 @@ def uret() -> str:
             continue
         if not anahtarlar:
             continue
-        p.append(f"\n## `{g}` — {etiket}\n\n")
+        p.append(_baslik(g, etiket))
         p.append(f"{len(anahtarlar)} keys.\n\n")
         p.append("| Key | Description | Interpretation | Formula | Requires | Source |\n")
         p.append("|---|---|---|---|---|---|\n")
