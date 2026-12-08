@@ -1,6 +1,6 @@
 # Changelog
 
-## [0.4.0] - 2026-12-08
+## [0.4.0] - 2026-12-09
 
 This release replaces the Turkish morphological analyser: Akana instead of Zeyrek. Keys that
 came from Zeyrek are renamed, and Turkish morphology, lemma and part-of-speech values change.
