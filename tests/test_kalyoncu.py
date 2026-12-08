@@ -151,6 +151,13 @@ def test_fiilimsi_ek_eylemli_ad_ken_de_sayilir():
     assert not fiilimsi_mi(BILINMEYEN)
 
 
+def test_fiilimsi_ası_sayilir_ve_govde_onda_biter():
+    """-ası ortaçtır: Akana'nın ``FeelLike``'ı fiilimsi, gövde fiilde kalır (2026-12-08, Efe)."""
+    gelesi = (("Verb", "gel", False), ("FeelLike", "esi", True), ("Adj", "", False))
+    assert fiilimsi_mi(gelesi)
+    assert govde(gelesi, "gel", "gelesi") == ("gel", True)
+
+
 # ── ölçüler ───────────────────────────────────────────────────────────
 
 def test_ocu_sayiyi_okunusuyla_sayar_harfsiz_tumceyi_de_sayar():

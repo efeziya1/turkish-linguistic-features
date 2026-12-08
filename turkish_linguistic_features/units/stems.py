@@ -23,10 +23,11 @@ TURLER = frozenset({
     "Noun", "Verb", "Adj", "Adv", "Pron", "Det", "Conj", "Postp", "Num",
     "Interj", "Ques", "Dup", "Unk",
 })
-# Fiilimsi (S5, 2026-10-27, Efe): adeylem, ortaç, ulaç.
+# Fiilimsi (S5, 2026-10-27, Efe): adeylem, ortaç, ulaç. -ası (``gelesi``, Akana'da
+# ``FeelLike``) ortaç sayılır (2026-12-08, Efe).
 FIILIMSI = frozenset({
     "Inf1", "Inf2", "Inf3",
-    "PresPart", "PastPart", "FutPart", "NarrPart", "AorPart",
+    "PresPart", "PastPart", "FutPart", "NarrPart", "AorPart", "FeelLike",
     "AfterDoingSo", "ByDoingSo", "When", "While", "WithoutHavingDoneSo",
     "WithoutBeingAbleToHaveDoneSo", "AsLongAs", "SinceDoingSo", "AsIf", "Adamantly",
 })

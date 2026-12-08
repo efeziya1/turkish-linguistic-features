@@ -41,8 +41,7 @@ sınıf düzeyi tabloları s.101–105. Kararlar 2026-10-27 (Efe, S1–S10):
 - **YCO:** fiilimsi / tümce × 10. **OCU:** sözcük / tümce.
 
 Uygulanmayan kurallar: yaygın yapım ekli türevler (3.), yansıma (5.), pekiştirme (6.), uzak
-anlam (8.), anlama dayalı tümce sınırı. Akana'nın tanımadığı ekler (-alı, -ası, -casına,
--maksızın) ve seçilen çözümlemedeki hatalar düzeltilmez.
+anlam (8.), anlama dayalı tümce sınırı. Seçilen çözümlemedeki hatalar düzeltilmez.
 """
 
 from __future__ import annotations
