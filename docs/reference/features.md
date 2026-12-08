@@ -351,7 +351,7 @@ Created only when you pass `custom_ngrams` to `analyze()`.
 
 ## Bibliography
 
-63 works. Every citation above names at least one of these verbatim, and every entry here is named by at least one citation or a page of these docs — both directions are tested.
+64 works. Every citation above names at least one of these verbatim, and every entry here is named by at least one citation or a page of these docs — both directions are tested.
 
 **Akana**
 :   Akana — a Rust port of the Zemberek morphological analyzer, with Python bindings (Altai Yapay Zeka Teknolojileri A.Ş.). Version 0.12.0. github.com/altaidevorg/akana
@@ -541,3 +541,6 @@ Created only when you pass `custom_ngrams` to `analyze()`.
 
 **Çetinkaya (2010)**
 :   Çetinkaya, G. (2010). Türkçe metinlerin okunabilirlik düzeylerinin tanımlanması ve sınıflandırılması [Unpublished doctoral dissertation]. Ankara Üniversitesi, Sosyal Bilimler Enstitüsü. Advisor: Leylâ Uzun. 252 pp. hdl:20.500.12812/519962
+
+**Čech, Garabík & Altmann (2015)**
+:   Čech, R., Garabík, R., & Altmann, G. (2015). Testing the thematic concentration of text. Journal of Quantitative Linguistics, 22(3), 215–232. DOI 10.1080/09296174.2015.1037157

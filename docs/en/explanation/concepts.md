@@ -221,9 +221,24 @@ Turkish rule (I → ı, İ → i); software's default conversion turns `IŞIK` i
 this is handled separately.
 
 Because the type rests on the surface form, inflected forms are separate types: `book` and
-`books` are two types. This is the tool's design decision. The exceptions are the
-lemma-based `*_variation` measures and `lemma_count`. Where the source counts in another unit (`brunet_w`, `herdan_c`,
-`yule_k`), the citation says so.
+`books` are two types. This is the tool's design decision. Where the source counts in
+another unit (`brunet_w`, `herdan_c`, `yule_k`), the citation says so.
+
+Some features count types as lemmas. For them, `book` and `books` are one type.
+
+- **Measures built on the h-point.** In the `frequency_structure` group, measures such as
+  `h_point`, `gini_coef` and `thematic_concentration` count lemmas. Counted as surface forms,
+  the word a text is about would split into its inflected forms. Each form would stay rare,
+  and the measure would miss the topic. The source, too, finds word forms of little use for
+  this purpose (Čech, Garabík & Altmann 2015, p.218). The Zipf and brevity law measures in the
+  same group count surface forms.
+- **The `*_variation` measures.** Their source defines them on lemmas (Lu 2012).
+- **`wordfreq_mean` and `wordfreq_rare_ratio`.** The frequency list has no Turkish inflected
+  forms.
+- **`lemma_count` and `surface_per_lemma`.** By their names.
+
+Lemmas come from Akana for Turkish and from spaCy for English. What a feature counts as a
+type is given by `describe_feature(key)["definitions"]`.
 
 ### Content word
 

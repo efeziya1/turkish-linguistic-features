@@ -1339,6 +1339,10 @@ BIBLIOGRAPHY: dict[str, str] = {
         'Coleman, M., & Liau, T. L. (1975). A computer readability formula designed '
         'for machine scoring. Journal of Applied Psychology, 60(2), 283–284. '
         'DOI 10.1037/h0076540',
+    'Čech, Garabík & Altmann (2015)':
+        'Čech, R., Garabík, R., & Altmann, G. (2015). Testing the thematic concentration of '
+        'text. Journal of Quantitative Linguistics, 22(3), 215–232. '
+        'DOI 10.1080/09296174.2015.1037157',
     'Covington & McFall (2010)':
         'Covington, M. A., & McFall, J. D. (2010). Cutting the Gordian knot: The '
         'moving-average type–token ratio (MATTR). Journal of Quantitative '

@@ -114,7 +114,7 @@ for r in sorted(refs):
     print(r)
 ```
 
-This gives you the bibliography for the features **you actually used**, not all 63 works.
+This gives you the bibliography for the features **you actually used**, not all 64 works.
 
 ## Does the number actually match?
 

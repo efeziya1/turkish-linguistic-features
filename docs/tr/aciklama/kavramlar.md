@@ -221,10 +221,25 @@ bir tür olmaz. Türkçede küçük harfe çevirme Türkçenin kuralıyla yapıl
 yazılımların varsayılan dönüşümü `IŞIK`'ı `işik`'e çevirdiği için bu ayrıca gözetilir.
 
 Tür yüzey biçime dayandığı için çekimli biçimler ayrı türdür: `kitap` ile `kitaplar` iki
-ayrı türdür. Bu, aracın tasarım kararıdır. Bunun istisnası, sözlükbirim sayan `*_variation`
-ölçüleri ve `lemma_count`'tur.
-Kaynağı başka birim kullanan ölçülerde (`brunet_w`, `herdan_c`, `yule_k`) fark künyede
-yazılıdır.
+ayrı türdür. Bu, aracın tasarım kararıdır. Kaynağı başka birim kullanan ölçülerde
+(`brunet_w`, `herdan_c`, `yule_k`) fark künyede yazılıdır.
+
+Bazı öznitelikler türü sözlükbirimle (İng. *lemma*) sayar. Bunlarda `kitap` ile `kitaplar`
+tek türdür.
+
+- **h-noktasına dayanan ölçüler.** `frequency_structure` grubundaki `h_point`, `gini_coef`,
+  `thematic_concentration` gibi ölçüler sözlükbirim sayar. Yüzey biçimle sayılsa metnin
+  konusu olan sözcük çekimli biçimlerine bölünürdü. Her biçimin sıklığı düşük kalır, ölçü de
+  konuyu göremezdi. Kaynak da bu amaçla sözcük biçimlerini saymayı uygun bulmaz
+  (Čech, Garabík & Altmann 2015, s.218). Aynı gruptaki Zipf ve kısalık yasası ölçüleri yüzey
+  biçim sayar.
+- **`*_variation` ölçüleri.** Kaynakları bu ölçüleri sözlükbirimle tanımlar (Lu 2012).
+- **`wordfreq_mean` ve `wordfreq_rare_ratio`.** Sıklık listesinde Türkçe çekimli biçimler
+  yoktur.
+- **`lemma_count` ve `surface_per_lemma`.** Adları gereği.
+
+Sözlükbirimi Türkçede Akana, İngilizcede spaCy verir. Bir özniteliğin neyi tür saydığı
+`describe_feature(key)["definitions"]` ile görülür.
 
 ### İçeriksel sözcük
 
