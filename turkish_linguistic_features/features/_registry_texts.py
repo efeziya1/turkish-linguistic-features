@@ -1,4 +1,4 @@
-"""Registry metin tabloları — 201 statik anahtarın açıklaması, formülü,
+"""Registry metin tabloları — 206 statik anahtarın açıklaması, formülü,
 ölçüm şartı ve künyesi.
 
 Bu dosya **veridir**, mantık içermez. ``registry.py``'den ayrı durmasının
@@ -15,9 +15,10 @@ doğrudan okunabilir ama taahhüt değildir.
 **Yazım kuralları.**
 
 - ``description`` ve ``formula`` İngilizce (2026-09-17, Efe).
-- Formüllerde **literatür yazımı**: ``N`` token, ``V`` tip, ``V1``/``V2``
-  bir/iki kez geçen tip, ``f`` sıklık, ``r`` sıra, ``h`` h-point. Kodun yerel
-  değişken adı farklıysa formül yine kaynağı izler (2026-09-18, Efe).
+- Formüller **tek simge düzeninde**: ``N`` sözcük, ``V`` tür, ``V1``/``V2``
+  bir/iki kez geçen tür, ``f`` sıklık, ``r`` sıra, ``h`` h noktası. Kaynak başka simge
+  kullansa da bu düzen kullanılır; simge tablosu öznitelik başvurusunun başında
+  (``scripts/generate_feature_reference.py``; 2026-12-08, Efe).
 - ``requires`` olumlu şart: önce sayı, sonra parantezde ``FeatureParams``
   alan adı — ``"at least 100 words (mtld_min_tokens)"``. Noktalamanın
   sayıldığı yerde "tokens", sayılmadığı yerde "words".
@@ -35,9 +36,11 @@ doğrudan okunabilir ama taahhüt değildir.
 from __future__ import annotations
 
 __all__ = [
+    "BIBLIOGRAPHY",
     "FEATURE_CITATIONS",
     "FEATURE_DESCRIPTIONS",
     "FEATURE_FORMULAS",
+    "FEATURE_INTERPRETATIONS",
     "FEATURE_REQUIRES",
 ]
 
@@ -269,8 +272,9 @@ FEATURE_DESCRIPTIONS: dict[str, str] = {
 }
 
 # Anahtar → NASIL hesaplandığı. Anahtarın kendi satırı yoksa describe_feature
-# grup adındaki satıra düşer; bu yalnız dinamik gruplarda (chars, custom_ngrams)
-# var, 201 statik anahtarın hepsinin kendi satırı var.
+# grup adındaki satıra düşer; bu yalnız anahtarları önekle tanımlanan iki grupta var
+# (chars: 32 sabit harf, custom_ngrams: dinamik). 206 statik anahtarın hepsinin kendi
+# satırı var.
 FEATURE_FORMULAS: dict[str, str] = {
     # ── lexical ─────────────────────────────────────────────────
     'lemma_count': 'V over lemmas',
@@ -485,7 +489,8 @@ FEATURE_FORMULAS: dict[str, str] = {
     'long_word_ratio': 'long words / words',
     'kalyoncu_kl':
         '100 * words not in the list / words; a word is in the list if its form, stem or '
-        'stem + -mak/-mek is, circumflexes ignored; proper nouns and numbers count as in the list',
+        'stem + -mak/-mek is, circumflexes ignored; for a frozen form (içinde) the root of its '
+        'inflected reading (iç) is tried too; proper nouns and numbers count as in the list',
     'kalyoncu_ttr':
         '100 * stems occurring once / words; texts longer than kalyoncu_ttr_window: mean over '
         'moving windows (step 1)',
@@ -527,7 +532,8 @@ FEATURE_FORMULAS: dict[str, str] = {
     # ── custom_ngrams (dinamik grup) ───────────────────────────────
     'custom_ngrams':
         'matches inside sentences; overlapping matches counted; UPPERCASE UD tags match any word '
-        'with that tag; other all-caps items (EV) match any word with that lemma',
+        'with that tag; other all-caps items (EV) match any word with that lemma; a trailing + '
+        '(GAZETE+) also matches words derived from that lemma (gazeteci, gazetecilik)',
 }
 
 # Anahtar → ölçüm şartı. Sağlanmazsa değer NaN (K4).
@@ -576,14 +582,14 @@ FEATURE_REQUIRES: dict[str, str] = {
     'vocab_richness_r1': 'at least 1 word',
     'vocab_richness_r4': 'at least 1 word',
     'repeat_rate': 'at least 1 word',
-    'rr_mcintosh': 'at least 2 distinct words',
+    'rr_mcintosh': 'at least 2 types',
     'gini_coef': 'at least 1 word',
     'curve_length': 'at least 1 word',
-    'curve_length_r': 'at least 2 distinct words',
+    'curve_length_r': 'at least 2 types',
     'lambda_pa': 'at least 1 word',
     'adjusted_modulus': 'at least 2 words',
     'writers_view_alpha': 'at least 1 word; undefined when the h-point meets a curve end',
-    'thematic_concentration': 'at least one repeated word',
+    'thematic_concentration': 'at least 2 types, one of them repeated',
     'secondary_thematic_concentration': 'at least 1 word',
     'zipf_exponent': 'at least 10 distinct words',
     'zipf_r2': 'at least 10 distinct words, not all equally frequent',

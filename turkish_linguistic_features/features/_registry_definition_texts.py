@@ -62,12 +62,9 @@ DEFINITION_INFO: dict[tuple[str, str], tuple[str, str]] = {
     # ── letter ──
     ("letter", "unicode_letter"): ("tlf",
         "A character for which str.isalpha() is true."),
-    ("letter", "latin_letter"): ("tlf",
-        "One of the 32 letters of the two alphabets after lowercasing; accented letters count "
-        "as their plain letter (â → a, é → e)."),
     ("letter", "shared_letter"): ("tlf",
         "One of 32 letters, the Turkish and English alphabets together, after lowercasing; "
-        "accented letters count as their plain letter (â → a)."),
+        "accented letters count as their plain letter (â → a, é → e)."),
     ("letter", "akana_surface_letter"): ("akana",
         "Characters of the surface strings in Akana's analysis (root and suffixes)."),
     # ── character ──
@@ -113,10 +110,10 @@ DEFINITION_INFO: dict[tuple[str, str], tuple[str, str]] = {
         "voice, compound-verb, copula or verbal suffixes; unanalyzed words lowercased."),
     ("verbal", "akana_verbal_tag"): ("tlf",
         "A word whose Akana analysis has an infinitive, participle or converb tag; noun + -ken "
-        "excluded."),
+        "(öğrenciyken) included."),
     ("list_word", "kalyoncu_list"): ("tlf",
-        "A word whose form, stem or stem + -mak/-mek is in Kalyoncu's (2025) 4,600-word list, "
-        "circumflexes ignored."),
+        "A word whose form, stem, stem + -mak/-mek or frozen-form root (içinde → iç) is in "
+        "Kalyoncu's (2025) 4,600-word list; circumflexes ignored."),
     # ── model outputs used directly ──
     ("pos_tag", "spacy_upos"): ("spacy",
         "The universal POS tag the spaCy model gives the word's first non-punctuation token."),

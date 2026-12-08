@@ -177,7 +177,8 @@ GROUP_INPUTS: dict[str, tuple[str, ...]] = {
     "readability": _CUMLE,
     "punctuation": _METIN,
     "chars": _METIN,
-    "custom_ngrams": _LEMMA,
+    # türev eşleme biçimbirimleri okur
+    "custom_ngrams": _LEMMA + ("morpheme_lists",),
 }
 
 # YALNIZCA grup varsayılanından sapanlar (``FEATURE_SCALES`` gibi).
@@ -188,8 +189,9 @@ FEATURE_INPUTS: dict[str, tuple[str, ...]] = {
     "verb_variation": _LEMMA,
     "adj_variation": _LEMMA,
     "adv_variation": _LEMMA,
-    "wordfreq_mean": _LEMMA,
-    "wordfreq_rare_ratio": _LEMMA,
+    # Türkçede fiil biçimbirimlerle mastara çevrilir (``units.stems.mastar``).
+    "wordfreq_mean": _LEMMA + ("morpheme_lists",),
+    "wordfreq_rare_ratio": _LEMMA + ("morpheme_lists",),
     "lexical_density": _ETIKET,
     # frequency_structure: Zipf ölçüleri sözcük biçimi sıklığından (lemma değil)
     "zipf_exponent": _METIN,
@@ -212,9 +214,12 @@ FEATURE_INPUTS: dict[str, tuple[str, ...]] = {
     # (2026-12-08, Efe).
     "polysyllabic_word_ratio": _METIN,
     "long_word_ratio": _METIN,
-    **dict.fromkeys(("kalyoncu_kl", "kalyoncu_ttr", "kalyoncu_kco", "kalyoncu_yco",
-                     "kalyoncu_k1", "kalyoncu_k2", "kalyoncu_k3", "kalyoncu_k4"),
+    **dict.fromkeys(("kalyoncu_ttr", "kalyoncu_kco", "kalyoncu_yco"),
                     _LEMMA + ("morpheme_lists",)),
+    # Çekimli kökler (içinde → iç) yalnız liste denetiminde: KL ve onu içeren K1–K4.
+    **dict.fromkeys(("kalyoncu_kl", "kalyoncu_k1", "kalyoncu_k2", "kalyoncu_k3",
+                     "kalyoncu_k4"),
+                    _LEMMA + ("morpheme_lists", "inflected_roots")),
 }
 
 

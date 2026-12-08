@@ -557,7 +557,7 @@ def test_definitions_formulde_gecen_terim_kayitli(anahtar):
     ("wordfreq_mean", {"word": "space_unit", "type": "akana_lemma",
                        "lexical_word": "noun_propn_verb_adj_adv", "pos_tag": "spacy_upos",
                        "zipf_score": "wordfreq_zipf"}),
-    ("vowel_ratio", {"letter": "latin_letter"}),
+    ("vowel_ratio", {"letter": "shared_letter"}),
     ("char_a_ratio", {"letter": "shared_letter"}),
     ("question_sent_ratio", {"sentence": "default"}),
 ])

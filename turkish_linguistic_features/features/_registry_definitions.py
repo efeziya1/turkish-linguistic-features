@@ -37,7 +37,7 @@ TERM_VALUES: dict[str, frozenset[str]] = {
     "type": frozenset({"lowercase_surface", "spacy_lemma", "akana_lemma"}),
     "syllable": frozenset({"vowel_count", "textstat_cmudict"}),
     "polysyllable": frozenset({"3_plus_syllables"}),
-    "letter": frozenset({"unicode_letter", "latin_letter", "shared_letter",
+    "letter": frozenset({"unicode_letter", "shared_letter",
                          "akana_surface_letter"}),
     "character": frozenset({
         "token_string_length", "non_space_character", "raw_character", "sentence_text_character",
@@ -153,9 +153,6 @@ FEATURE_SENTENCE: dict[str, str | None] = {
 # etiket kelimenin ilk kelime tokenından gelir. Yalnız `syntactic` `pos_token`ta kalır;
 # Akana öznitelikleri Akana'nın çözümleyebildiği kelimeleri sayar (`akana_analysed_word`).
 
-_LEMMA_POS_LEXICAL = ("lemma_count", "noun_variation", "verb_variation", "adj_variation",
-                      "adv_variation", "wordfreq_mean", "wordfreq_rare_ratio")
-
 GROUP_WORD: dict[str, str | None] = {
     "lexical": "space_unit", "frequency_structure": "space_unit", "sentence": "space_unit",
     "pos": "space_unit", "morphological": "space_unit",
@@ -166,7 +163,7 @@ FEATURE_WORD: dict[str, str | None] = {
     "sent_count": None,
     **_hepsi("space_unit", ("para_len_mean", "harmony_fronting_ratio", "harmony_rounding_ratio",
                             "uppercase_ratio", "all_caps_word_ratio", "emoji_ratio")),
-    **_hepsi("space_unit", _SYLLABLE_PHONETIC + _PUNC),
+    **_hepsi("space_unit", _SYLLABLE_PHONETIC),
     **_hepsi("space_unit_with_symbols", ("cetinkaya_uzun", "flesch_reading_ease",
                                          "flesch_kincaid_grade", "ari")),
     **_hepsi("akana_analysed_word", _AKANA_WORD),
@@ -187,7 +184,7 @@ TERMS: dict[str, tuple[dict[str, str | None], dict[str, str | None]]] = {
     "type": (
         {"lexical": "lowercase_surface", "frequency_structure": PER_LANGUAGE},
         {**_hepsi(PER_LANGUAGE, _TYPE_LEMMA), "word_len_mean": None, "word_letter_mean": None,
-         "word_count": None,
+         "word_count": None, "lexical_density": None,
          # Zipf ölçüleri frequency_structure'da ama sözcük biçimi sayar (2026-10-26, Efe).
          **_hepsi("lowercase_surface", ("zipf_exponent", "zipf_r2", "zipf_mandelbrot_q",
                                         "zipf_mandelbrot_s", "brevity_b", "brevity_b_window"))},
@@ -197,7 +194,7 @@ TERMS: dict[str, tuple[dict[str, str | None], dict[str, str | None]]] = {
     "polysyllable": ({}, _hepsi("3_plus_syllables", ("smog", "polysyllabic_word_ratio"))),
     "letter": (
         {"chars": "shared_letter"},
-        {**_hepsi("latin_letter", ("vowel_ratio", "front_vowel_ratio", "back_vowel_ratio",
+        {**_hepsi("shared_letter", ("vowel_ratio", "front_vowel_ratio", "back_vowel_ratio",
                                    "vowel_count", "consonant_count", "consonant_ratio")),
          **_hepsi("unicode_letter", ("word_letter_mean", "coleman_liau", "lix", "long_word_ratio",
                                      "uppercase_ratio", "all_caps_word_ratio")),
