@@ -21,18 +21,17 @@ import warnings
 from pathlib import Path
 
 from ._checks import _check_segmenting, _check_text, _is_list_like
-from .alphabet import _dil_denetle, _gorunmezleri_sil
+from .alphabet import _dil_denetle, _gorunmezleri_sil, _kucuk_harf
 from .exceptions import LinguisticFeaturesError
 from .units.sentences import kural_cumleleri
 from .units.words import tumce_kesimleri, word_units
 
 __all__ = ["segment_text", "save_csv"]
 
-_LABEL_KEYS = ("label", "Label", "etiket", "Etiket", "ETIKET",
-               "author", "Author", "yazar", "Yazar", "kategori", "category")
-_TEXT_KEYS = ("text", "Text", "metin", "Metin", "METIN", "content")
-_TITLE_KEYS = ("source", "Source", "kaynak", "Kaynak", "başlık",
-               "title", "book", "file")
+# Büyük-küçük harf ve kenar boşluğu fark etmez (``TEXT``, `` label ``; 2026-12-08, Efe).
+_LABEL_KEYS = ("label", "etiket", "author", "yazar", "kategori", "category")
+_TEXT_KEYS = ("text", "metin", "content")
+_TITLE_KEYS = ("source", "kaynak", "başlık", "title", "book", "file")
 
 
 def segment_text(text: str, segment_size: int = 1000, min_fill: float = 1.0,
@@ -169,14 +168,19 @@ def _csv_kayitlari(yol: Path) -> list[tuple[str, str, str]]:
     sutunlar = list(tablo.columns)
     satirlar = tablo.fillna("").to_dict("records")
 
+    def bicimler(sutun: str) -> set[str]:
+        # Türkçe küçültme BAŞLIK'ı, İngilizce küçültme TITLE ve ETIKET'i bulur.
+        yalin = sutun.strip()
+        return {_kucuk_harf(yalin, "tr"), _kucuk_harf(yalin, "en")}
+
     def bul(adaylar: tuple[str, ...]) -> str | None:
-        return next((a for a in adaylar if a in sutunlar), None)
+        return next((s for a in adaylar for s in sutunlar if a in bicimler(s)), None)
 
     metin_sutunu = bul(_TEXT_KEYS)
     if metin_sutunu is None:
         raise ValueError(
-            f"{yol.name}: no text column found. Expected one of these headers: "
-            f"{list(_TEXT_KEYS)}"
+            f"{yol.name}: no text column found. Expected one of these headers "
+            f"(upper or lower case): {list(_TEXT_KEYS)}"
         )
     etiket_sutunu = bul(_LABEL_KEYS)
     kaynak_sutunu = bul(_TITLE_KEYS)

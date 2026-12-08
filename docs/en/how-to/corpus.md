@@ -38,9 +38,11 @@ header not counted (`corpus.csv` → `corpus-1`, `corpus-2`…). A `.tsv` file i
 
     | Field | Headers (the first match is used) |
     |---|---|
-    | text | `text`, `Text`, `metin`, `Metin`, `METIN`, `content` |
-    | label | `label`, `Label`, `etiket`, `Etiket`, `ETIKET`, `author`, `Author`, `yazar`, `Yazar`, `kategori`, `category` |
-    | source | `source`, `Source`, `kaynak`, `Kaynak`, `başlık`, `title`, `book`, `file` |
+    | text | `text`, `metin`, `content` |
+    | label | `label`, `etiket`, `author`, `yazar`, `kategori`, `category` |
+    | source | `source`, `kaynak`, `başlık`, `title`, `book`, `file` |
+
+    Upper or lower case and spaces at either end do not matter (`TEXT`, `Metin`).
 
 The label does not have to be an author: period, genre, grade level, experimental arm,
 whatever you are measuring.

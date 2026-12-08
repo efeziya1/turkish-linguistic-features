@@ -42,9 +42,11 @@ sayılmaz. `.tsv` dosyası sekmeyle ayrılmış okunur.
 
     | Alan | Başlıklar (ilk eşleşen kullanılır) |
     |---|---|
-    | metin | `text`, `Text`, `metin`, `Metin`, `METIN`, `content` |
-    | etiket | `label`, `Label`, `etiket`, `Etiket`, `ETIKET`, `author`, `Author`, `yazar`, `Yazar`, `kategori`, `category` |
-    | kaynak | `source`, `Source`, `kaynak`, `Kaynak`, `başlık`, `title`, `book`, `file` |
+    | metin | `text`, `metin`, `content` |
+    | etiket | `label`, `etiket`, `author`, `yazar`, `kategori`, `category` |
+    | kaynak | `source`, `kaynak`, `başlık`, `title`, `book`, `file` |
+
+    Büyük-küçük harf ve baştaki ya da sondaki boşluk fark etmez (`TEXT`, `Metin`).
 
 Etiket yazar olmak zorunda değildir: dönem, tür, sınıf düzeyi, deney kolu, ne ölçülüyorsa o.
 

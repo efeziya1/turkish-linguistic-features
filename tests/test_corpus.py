@@ -172,6 +172,15 @@ def test_csv_turkce_basliklar(tmp_path):
 
 
 @pytest.mark.tr_model
+def test_csv_basliginda_harf_buyuklugu_ve_bosluk_fark_etmez(tmp_path):
+    """``TEXT``, `` Label ``, ``BAŞLIK`` da tanınır (2026-12-08, Efe)."""
+    yol = tmp_path / "b.csv"
+    yol.write_text(" Label ,BAŞLIK,TEXT\nŞiir,Kitap," + _metin(150) + "\n", encoding="utf-8")
+    kayit = _load_corpus(yol, segment_size=100)[0]
+    assert (kayit["label"], kayit["source"]) == ("Şiir", "Kitap")
+
+
+@pytest.mark.tr_model
 def test_csv_eski_yazar_basligi(tmp_path):
     """Geriye dönük: ``yazar`` da ``label``a haritalanır."""
     yol = tmp_path / "eski.csv"
