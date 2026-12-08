@@ -6,17 +6,17 @@
 `word_len_mean`, `atesman`: her biri bir özniteliktir. Adları küçük harfle, sözcükler alt çizgiyle
 ayrılarak yazılır.
 
-Türkçedeki 229 öznitelik, dayandıkları kaynak bakımından beş türe ayrılır:
+Türkçedeki 230 öznitelik, dayandıkları kaynak bakımından beş türe ayrılır:
 
 | Tür | Sayı | Ne | Örnek |
 |---|---:|---|---|
-| **Alanyazın ölçüsü** (İng. *literature measure*) | 142 | Alanyazında önerilmiş bir ölçü; künyesi vardır | `mattr`, `mtld`, `atesman` |
+| **Alanyazın ölçüsü** (İng. *literature measure*) | 143 | Alanyazında önerilmiş bir ölçü; künyesi vardır | `mattr`, `mtld`, `atesman` |
 | **Etiket oranı** (İng. *tag ratio*) | 65 | spaCy'nin ya da Akana'nın sözcüklere verdiği bir etiketin metindeki payı; künyesi etiketi tanımlayan şemadır, ölçünün kendisi değil | `pos_noun_ratio` (Evrensel Bağımlılıklar), `akana_case_loc_ratio` (Akana) |
 | **Yalın tanım** (İng. *plain definition*) | 17 | Alanyazında adı olan bir ölçüye dayanmaz; künyesi yoktur | `question_sent_ratio`: soru işaretiyle biten tümcelerin payı |
 | **Araca özgü** (İng. *tool-specific*) | 3 | Formülü ya da kavramı alanyazından alınmıştır; ölçüyü ve hangi veriye uygulanacağını araç belirler | `sent_len_entropy`: Shannon entropisinin tümce uzunluklarına uygulanması; `harmony_rounding_ratio`: küçük ünlü uyumu kuralına uyan sözcüklerin payı |
 | **Kalibre edilmiş** (İng. *calibrated*) | 2 | Eşiği bu aracın derlemlerde yaptığı ölçümden gelir | `short_sent_ratio`, `long_sent_ratio` |
 
-229 anahtarın 212'sinin künyesi vardır, 17'sinin yoktur. Bu ayrım, hangi özniteliğin
+230 anahtarın 213'ünün künyesi vardır, 17'sinin yoktur. Bu ayrım, hangi özniteliğin
 kaynağında yayımlanmış bir örnekle sınanabileceğini de belirler
 ([Doğrulama sistemi](dogrulama.md)).
 
@@ -83,7 +83,7 @@ Her özniteliğin bir ölçeği (İng. *scale*) vardır:
 |---|---|---|
 | `ratio_0_1` | 0 ile 1 arası pay | `ttr`, `mattr` |
 | `score` | Formülün ürettiği puan; sabit bir aralığı yok | `atesman`, `yule_k`, `mtld` |
-| `length` | Birimi karakter, sözcük ya da tümce olan ortalama uzunluk | `word_len_mean`, `sent_len_mean` |
+| `length` | Birimi harf, karakter, sözcük ya da tümce olan ortalama uzunluk | `word_len_mean`, `sent_len_mean` |
 | `nats` | Nat cinsinden entropi (doğal logaritma; araçtaki bütün logaritmalar ln) | `entropy`, `punct_entropy` |
 | `count` | Sayım | `lemma_count` |
 
@@ -186,8 +186,13 @@ kaynağın hesapladığı biçimde hesaplanır.
 | ARI | Tek başına duran simgeler de sözcüktür | Genel kural | Kincaid vd. (1975) s.33 |
 | RIX | Boşlukla sınırlanan her parça sözcüktür; tire, noktalama ve ayraç atılınca 7 ya da daha fazla karakteri olan sözcük uzundur | İki nokta ve noktalı virgül de tümce bitirir; `"Where?" he asked.` tek tümcedir | Anderson (1983) s.495 |
 | Kalyoncu'nun dört formülü ve bileşenleri | Sayı, okunuşundaki sözcüklerle sayılır: `1968`, "bin dokuz yüz altmış sekiz" olarak 5 sözcüktür | Genel kural | Kalyoncu (2025) s.xiii |
+| Coleman-Liau | Uzunluk harfle sayılır. Harf ortalamasına yalnız harfi olan ve rakamı olmayan sözcükler girer. `1999` ve `1962'de` bu ortalamaya girmez, tümce oranında sözcük sayılır | Genel kural | Coleman & Liau (1975) s.284 |
 
-Tabloda olmayan formüller (Ateşman, Bezirci-Yılmaz, SMOG, Coleman-Liau, LIX) genel kuralı
+Harfle ölçülen sözcük uzunluğu (`word_letter_mean`) da aynı biçimde hesaplanır
+(Mendenhall 1887, s.239). Karakterle ölçülen sözcük uzunluğu (`word_len_mean`) ise
+bütün sözcükleri ve bütün karakterleri sayar.
+
+Tabloda olmayan formüller (Ateşman, Bezirci-Yılmaz, SMOG, LIX) genel kuralı
 kullanır. Seslemler (İng. *syllables*) bütün formüllerde okunuşa göre sayılır: `1918`
 "bin dokuz yüz on sekiz" olarak 7 seslemdir, `%50` ve `TBMM` 4'er seslemdir. Ayrıntı:
 [Sınırlılıklar](sinirliliklar.md).
@@ -248,7 +253,7 @@ biçimbirim çözümlemesi · Türkçe sözlükbirim · özel adlar
    ↓  3. aracın kuralları
 sözcük ve tümce sınırları; her sözcük etiketini kendi türcesinden alır
    ↓  4. öznitelik hesaplayıcıları
-229 sayı (İngilizcede 200)
+230 sayı (İngilizcede 201)
 ```
 
 Akana, Türkçe biçimbirim çözümleyicisidir: Zemberek'in kurallarını taşıyan, Rust ile yazılmış ve
@@ -258,8 +263,8 @@ Python'dan çağrılan bir pakettir. Java gibi ek bir ortam gerektirmez. Bir sö
 sözcüklere bakan birkaç kuralla düzeltir.
 
 **spaCy modeli ve Akana sonuçların parçasıdır.** Biri değişirse ona dayanan öznitelikler de
-değişir. Türkçedeki 229 öznitelikten 105'i bu iki çözümleyiciden en az birine dayanır; kalan
-124'ü yalnız aracın kendi kurallarıyla hesaplanır. Bu yüzden bir sonucu yeniden
+değişir. Türkçedeki 230 öznitelikten 105'i bu iki çözümleyiciden en az birine dayanır; kalan
+125'i yalnız aracın kendi kurallarıyla hesaplanır. Bu yüzden bir sonucu yeniden
 üretebilmek için aracın sürümüyle birlikte spaCy modelinin ve Akana'nın sürümü de verilmelidir.
 Araç Python 3.10 ve sonrasıyla, spaCy 3.8 ve sonraki 3.x sürümleriyle ve Akana 0.12.0 ile
 çalışır.

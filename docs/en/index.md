@@ -19,7 +19,7 @@ table.
 import turkish_linguistic_features as tlf
 
 oz = tlf.analyze("Colorless green ideas sleep furiously.", lang="en")
-len(oz)               # 200
+len(oz)               # 201
 oz["word_len_mean"]   # 6.6
 ```
 

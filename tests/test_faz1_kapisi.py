@@ -68,6 +68,7 @@ DURUMLAR: dict[str, tuple[tuple, tuple]] = {
     "lexical.type_token_ratio": ((0, 0), (1, 1)),
     "lexical.vocd_d": (([],), (["ev"],)),
     "lexical.word_length_stats": (([],), (["ev"],)),
+    "lexical.word_letter_stats": (([],), (["ev"],)),
     "lexical.yules_k": ((BOS,), (BIR,)),
     "lexical.zipf": ((BOS,), (BIR,)),
     "lexical.zipf_mandelbrot": ((BOS,), (BIR,)),

@@ -48,6 +48,7 @@ from ..units.sentences import (
     kural_cumleleri,
 )
 from ..units.words import kelime_birimleri, tumce_kesimleri
+from .lexical import _harf_sayilabilir
 from .phonetic import birim_heceleri, birim_heceleri_sirayla
 
 # Björnsson: "6 harften uzun" kelime (Anderson 1983 s.491: seven or more letters).
@@ -203,7 +204,10 @@ def general_readability_formulas(
     - ari = 4.71·(vuruş/kelime) + 0.5·(kelime/cümle) − 21.43 — vuruş = boşluk
       dışı her karakter, sembol kelime sayılır (Kincaid ve ark. 1975 s.14, s.33)
     - coleman_liau = 0.0588·L − 0.296·S − 15.8; L = 100 kelimedeki harf,
-      S = 100 kelimedeki cümle (Coleman & Liau 1975 s.284)
+      S = 100 kelimedeki cümle (Coleman & Liau 1975 s.284). L yalnız harfi olan ve
+      rakamı olmayan kelimeler üzerinden (``_harf_sayilabilir``): ``451`` ve ``1962'de``
+      harf ortalamasına girmez, S'de kelime sayılır (2026-12-08, Efe; ``word_letter_mean``
+      ile aynı kural)
     - lix = kelime/cümle + 100·uzun kelime/kelime; uzun = 7 veya daha fazla harf
     - rix = uzun parça / tümce, iki ondalık (Anderson 1983 s.495–496). Kaynağın kendi
       tanımları: parça boşlukla sınırlanır, tire, noktalama ve parantez atılınca 7+ karakterse
@@ -236,9 +240,10 @@ def _general_formulas(raw_text: str, kelimeler: list[str], semboller: list[str],
     sonuc["long_word_ratio"] = round(uzun / len(kelimeler), 5)
     if lang != "en":
         return sonuc
-    harf = sum(_harf_sayisi(k) for k in kelimeler)
-    sonuc["coleman_liau"] = round(
-        0.0588 * 100 * harf / len(kelimeler) - 0.296 * 100 * cumle / len(kelimeler) - 15.8, 4)
+    harfler = [_harf_sayisi(k) for k in kelimeler if _harf_sayilabilir(k)]
+    if harfler:
+        sonuc["coleman_liau"] = round(0.0588 * 100 * sum(harfler) / len(harfler)
+                                      - 0.296 * 100 * cumle / len(kelimeler) - 15.8, 4)
     if cumle:
         sonuc["lix"] = round(len(kelimeler) / cumle + 100 * uzun / len(kelimeler), 4)
         a_kelime = len(kelimeler) + len(semboller)

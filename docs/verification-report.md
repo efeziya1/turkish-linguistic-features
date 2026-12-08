@@ -18,14 +18,14 @@ edited by hand.
 
 ## Summary
 
-### Turkish — 229 keys
+### Turkish — 230 keys
 
-**Verification candidates — 142 features** (62 comparisons: where possible, a feature was tested against more than one published example)
+**Verification candidates — 143 features** (62 comparisons: where possible, a feature was tested against more than one published example)
 
 | Status | Features |
 |---|---|
 | ✅ match | 23 |
-| 🔍 open — no worked example in source | 119 |
+| 🔍 open — no worked example in source | 120 |
 
 
 **Not verification candidates — 87 features.** There is no published number to look for in these.
@@ -37,15 +37,15 @@ edited by hand.
 | 🔧 tool-specific — the application is this library's | 3 |
 | 📐 calibrated — threshold from this library's calibration | 2 |
 
-### English — 200 keys
+### English — 201 keys
 
-**Verification candidates — 134 features** (49 comparisons: where possible, a feature was tested against more than one published example)
+**Verification candidates — 135 features** (49 comparisons: where possible, a feature was tested against more than one published example)
 
 | Status | Features |
 |---|---|
 | ✅ match | 21 |
 | 🟡 documented deviation | 2 |
-| 🔍 open — no worked example in source | 111 |
+| 🔍 open — no worked example in source | 112 |
 
 
 **Not verification candidates — 66 features.** There is no published number to look for in these.
@@ -57,7 +57,7 @@ edited by hand.
 | 🔧 tool-specific — the application is this library's | 3 |
 | 📐 calibrated — threshold from this library's calibration | 2 |
 
-## The same in both languages — 192 keys
+## The same in both languages — 193 keys
 
 These rows do not depend on the language and give the same result in both. A key may have more than one worked example in its source; each one is its own row.
 
@@ -116,12 +116,13 @@ These rows do not depend on the language and give the same result in both. A key
 
 ### 🔍 Open — verifiable, not yet verified
 
-107 keys. The source published the formula but did not apply it to a text and print the result.
+108 keys. The source published the formula but did not apply it to a text and print the result.
 
 | Key | Source | Status |
 |---|---|---|
 | `word_count` | de Vel (2000) Table 2, attribute 1 "Total number of words"; Zheng et al. (2006) Table 3, p.385, no. 54 "Total number of words (M)" | 🔍 |
-| `word_len_mean` | Mendenhall (1887) p.237 "mean word-length"; computed as letters per word, p.241 | 🔍 |
+| `word_len_mean` | Zheng et al. (2006) Table 3, p.385, no. 57 "Average word length"; the table does not give the unit, characters are used because nos. 55–56 measure words in characters | 🔍 |
+| `word_letter_mean` | Mendenhall (1887) p.237 "mean word-length"; letters per word, p.239 ("counting the number of letters in every word") and p.241. The source does not say what counts as a word; apostrophes and hyphens are not letters, and a word with a digit (1962'de, 451) is left out | 🔍 |
 | `yule_k` | Yule (1944) p.53, eq. (3.22); Yule counts one word class, mostly nouns (p.3), with the inflected forms of a word as one entry (p.33), this library counts surface forms of all words | 🔍 |
 | `simpson_d` | Simpson (1949), as cited in Bestgen (2023) p.4 (preprint) | 🔍 |
 | `type_count` | Tweedie & Baayen (1998) p.325, the vocabulary size V(N); Zheng et al. (2006) Table 3, p.385, no. 60 "Total different words/M", here not divided by M | 🔍 |

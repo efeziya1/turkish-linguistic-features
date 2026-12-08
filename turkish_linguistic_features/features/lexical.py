@@ -1,6 +1,6 @@
 """Sözcüksel temel: frekans tablosu ve klasik kelime zenginliği ölçütleri.
 
-Bu modül 38 öznitelik anahtarı üretir (`lexical` grubunun 37'sinden 34'ü ve
+Bu modül 39 öznitelik anahtarı üretir (`lexical` grubunun 38'inden 35'i ve
 ``frequency_structure`` grubunun dört Zipf ölçüsü; ``lemma_count`` ve ``word_count``
 ``extractor``'da sayılır, ``lexical_density`` ``syntactic.py``'de):
 
@@ -18,6 +18,7 @@ Bu modül 38 öznitelik anahtarı üretir (`lexical` grubunun 37'sinden 34'ü ve
 - 2026-10-08 (4): ``honore_r`` · ``type_count`` · ``hapax_count`` ·
   ``dislegomena_count``
 - 2026-11-27 (2): ``heaps_k`` · ``heaps_r2``
+- 2026-12-08 (1): ``word_letter_mean``
 
 Bütün fonksiyonlar saftır: girdi token listesi, çıktı sayı. NLP modeli
 gerekmez — tokenizasyonu çağıran taraf yapmıştır.
@@ -202,13 +203,38 @@ def hapax_token_ratio(items: list) -> dict[str, float]:
 
 
 def word_length_stats(tokens: list[str]) -> float:
-    """Kelime uzunluğunun ortalaması (karakter). Boşsa NaN.
+    """Kelime uzunluğunun ortalaması (karakter; Zheng ve ark. 2006 Tablo 3 no. 57). Boşsa NaN.
 
+    Harf ortalaması ayrı öznitelik: ``word_letter_mean`` (2026-12-08, Efe).
     ``word_length_cv`` 2026-10-07'de kaldırıldı (Efe): kaynaksız, anlamı belirsiz.
     """
     if not tokens:
         return math.nan
     return round(float(np.mean([len(t) for t in tokens])), 4)
+
+
+def _harf_sayilabilir(kelime: str) -> bool:
+    """Harf ortalamasına girer mi: en az bir harfi var ve hiç rakamı yok (2026-12-08, Efe).
+
+    Rakamla yazılmış kelimenin harfleri uzunluğunu göstermez (``1962'de`` → "de", 2 harf);
+    ``1999`` gibi harfsiz kelimenin ölçülecek harfi yok. Kesme ve tire kelimeyi dışarıda
+    bırakmaz, yalnız harf sayılmaz (``ankara'ya`` → 8). ``word_letter_mean`` ve
+    ``coleman_liau`` aynı kuralı kullanır.
+    """
+    return any(c.isalpha() for c in kelime) and not any(c.isdigit() for c in kelime)
+
+
+def word_letter_stats(tokens: list[str]) -> float:
+    """Kelime uzunluğunun ortalaması, **harf** ile (Mendenhall 1887 s.239: "counting the
+    number of letters in every word"; 2026-12-08, Efe).
+
+    Harf ``str.isalpha()`` olan karakterdir: kesme işareti, tire ve yumuşak tire uzunluğa
+    girmez. Ortalamaya yalnız ``_harf_sayilabilir`` kelimeler girer. Böyle kelime yoksa NaN.
+    """
+    harfler = [sum(c.isalpha() for c in t) for t in tokens if _harf_sayilabilir(t)]
+    if not harfler:
+        return math.nan
+    return round(sum(harfler) / len(harfler), 4)
 
 
 def rare_word_metrics(tokens: list[str]) -> dict[str, float]:

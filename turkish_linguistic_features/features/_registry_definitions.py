@@ -186,7 +186,8 @@ TERMS: dict[str, tuple[dict[str, str | None], dict[str, str | None]]] = {
     "word": (GROUP_WORD, FEATURE_WORD),
     "type": (
         {"lexical": "lowercase_surface", "frequency_structure": PER_LANGUAGE},
-        {**_hepsi(PER_LANGUAGE, _TYPE_LEMMA), "word_len_mean": None, "word_count": None,
+        {**_hepsi(PER_LANGUAGE, _TYPE_LEMMA), "word_len_mean": None, "word_letter_mean": None,
+         "word_count": None,
          # Zipf ölçüleri frequency_structure'da ama sözcük biçimi sayar (2026-10-26, Efe).
          **_hepsi("lowercase_surface", ("zipf_exponent", "zipf_r2", "zipf_mandelbrot_q",
                                         "zipf_mandelbrot_s", "brevity_b", "brevity_b_window"))},
@@ -198,8 +199,8 @@ TERMS: dict[str, tuple[dict[str, str | None], dict[str, str | None]]] = {
         {"chars": "shared_letter"},
         {**_hepsi("latin_letter", ("vowel_ratio", "front_vowel_ratio", "back_vowel_ratio",
                                    "vowel_count", "consonant_count", "consonant_ratio")),
-         **_hepsi("unicode_letter", ("coleman_liau", "lix", "long_word_ratio", "uppercase_ratio",
-                                     "all_caps_word_ratio")),
+         **_hepsi("unicode_letter", ("word_letter_mean", "coleman_liau", "lix", "long_word_ratio",
+                                     "uppercase_ratio", "all_caps_word_ratio")),
          "akana_suffix_char_length_ratio": "akana_surface_letter"},
     ),
     "character": ({}, {

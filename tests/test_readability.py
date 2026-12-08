@@ -445,6 +445,14 @@ def test_coleman_liau_yalniz_harf():
     assert sonuc["coleman_liau"] == pytest.approx(0.0588 * L - 0.296 * S - 15.8, abs=1e-3)
 
 
+def test_coleman_liau_harfsiz_kelime_harf_ortalamasina_girmez():
+    """L yalnız harfi olan, rakamı olmayan kelimelerden; ötekiler S'de kelime sayılır (2026-12-08)."""
+    metin = "Ali read 451 COVID-19 books."
+    sonuc = general_readability_formulas(metin, _tok(metin, "en"), "en")
+    L, S = 100 * 12 / 3, 100 * 1 / 5          # Ali 3 + read 4 + books 5; 451 ve COVID-19 dışarıda
+    assert sonuc["coleman_liau"] == pytest.approx(0.0588 * L - 0.296 * S - 15.8, abs=1e-3)
+
+
 def test_coleman_liau_iki_denklemin_birlesimi():
     """Makalenin iki denklemi (cloze % → sınıf) birleşince CLI formülünü verir."""
     cloze = (141.8401 - 0.214590 * 300 + 1.079812 * 10) / 100

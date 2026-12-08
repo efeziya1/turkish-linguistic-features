@@ -63,7 +63,7 @@ Dosyanın nereye kaydedildiği: [Öğretici, 7. adım](../baslangic.md#7-bir-der
 
 ## Ne çıkıyor
 
-Her dosya bir satır: 3 satır, 232 sütun. 232 sütun = 229 öznitelik (İng. *feature*) + üç
+Her dosya bir satır: 3 satır, 233 sütun. 233 sütun = 230 öznitelik (İng. *feature*) + üç
 kimlik sütunu:
 
 ```text
@@ -81,7 +81,7 @@ label=yazar_b  source=metin3     segment_id=0  ttr=1.0
 CSV başlığı:
 
 ```text
-label,source,segment_id,lemma_count,word_count,word_len_mean,entropy,yu...
+label,source,segment_id,lemma_count,word_count,word_len_mean,word_letter_mean,en...
 ```
 
 ## İlerlemeyi görmek

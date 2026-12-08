@@ -76,6 +76,7 @@ from .lexical import (
     type_token_ratio,
     vocd_d,
     word_length_stats,
+    word_letter_stats,
     yules_k,
     zipf,
     zipf_mandelbrot,
@@ -310,6 +311,7 @@ def _extract_features(
             # noktalamadan oluşan metinde 0 gerçek sayımdır.
             "word_count": float(len(kelimeler)) if raw_text.strip() else math.nan,
             "word_len_mean": word_length_stats(kucuk_kelimeler),
+            "word_letter_mean": word_letter_stats(kucuk_kelimeler),
             "entropy": shannon_entropy(freqs),
             "yule_k": yules_k(freqs) if N else math.nan,
             "simpson_d": simpsons_d(freqs),

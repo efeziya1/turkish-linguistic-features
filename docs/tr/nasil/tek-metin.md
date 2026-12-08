@@ -16,8 +16,8 @@ oz = tlf.analyze(metin, lang="tr")
 tr = tlf.analyze(tr_metin, lang="tr")
 en = tlf.analyze(en_metin, lang="en")
 
-len(tr)   # 229
-len(en)   # 200
+len(tr)   # 230
+len(en)   # 201
 ```
 
 Türkçedeki 29 fazla öznitelik şunlardan gelir:
@@ -44,12 +44,12 @@ katsayıları Türkçe metinlerden yeniden hesaplamıştır. Bu yüzden Türkçe
 
 ## Yalnız bazı grupları istemek
 
-229 özniteliğin hepsi gerekmiyorsa grup seçilebilir; çıktı yalnız o grupların
+230 özniteliğin hepsi gerekmiyorsa grup seçilebilir; çıktı yalnız o grupların
 anahtarlarını taşır:
 
 ```python
 oz = tlf.analyze(metin, lang="tr", groups=["readability", "lexical"])
-len(oz)     # 50
+len(oz)     # 51
 ```
 
 Grup seçmek hızı pek değiştirmez: Sürenin çoğu spaCy ve Akana ön işlemesinde geçer ve
@@ -61,7 +61,7 @@ Gruplar ve Türkçede kaç öznitelik içerdikleri:
 
 | Grup | Ad | İçerik | Öznitelik |
 |---|---|---|---|
-| `lexical` | Sözcüksel zenginlik ve sıklık | sözcüksel çeşitlilik (İng. *lexical diversity*), sözcük sıklığı ve sözcüksel yoğunluk | 37 |
+| `lexical` | Sözcüksel zenginlik ve sıklık | sözcüksel çeşitlilik (İng. *lexical diversity*), sözcük sıklığı ve sözcüksel yoğunluk | 38 |
 | `chars` | Karakter sıklıkları | her harfin oranı | 32 |
 | `morphological_akana` | Biçimbilimsel öznitelikler (Akana) | biçimbirim çözümlemesine dayalı oranlar | 23 |
 | `punctuation` | Noktalama ve yazım | noktalama, büyük harf, rakam, emoji | 23 |

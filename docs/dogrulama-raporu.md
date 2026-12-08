@@ -17,14 +17,14 @@ Sayılar testlerin denetlediği karşılaştırma tablosundan üretilir; rapor e
 
 ## Özet
 
-### Türkçe — 229 anahtar
+### Türkçe — 230 anahtar
 
-**Doğrulama adayı — 142 öznitelik** (62 karşılaştırma: bir öznitelik, mümkün olduğunda birden çok yayımlanmış örnekle sınanmıştır)
+**Doğrulama adayı — 143 öznitelik** (62 karşılaştırma: bir öznitelik, mümkün olduğunda birden çok yayımlanmış örnekle sınanmıştır)
 
 | Durum | Öznitelik sayısı |
 |---|---|
 | ✅ örtüşen | 23 |
-| 🔍 açık — kaynakta sayısal örnek yok | 119 |
+| 🔍 açık — kaynakta sayısal örnek yok | 120 |
 
 
 **Doğrulama adayı olmayan — 87 öznitelik.** Bunlarda aranacak yayımlanmış bir sayı yoktur.
@@ -36,15 +36,15 @@ Sayılar testlerin denetlediği karşılaştırma tablosundan üretilir; rapor e
 | 🔧 araca özgü — uygulaması araca ait | 3 |
 | 📐 kalibre edilmiş — eşiği aracın kalibrasyonundan | 2 |
 
-### İngilizce — 200 anahtar
+### İngilizce — 201 anahtar
 
-**Doğrulama adayı — 134 öznitelik** (49 karşılaştırma: bir öznitelik, mümkün olduğunda birden çok yayımlanmış örnekle sınanmıştır)
+**Doğrulama adayı — 135 öznitelik** (49 karşılaştırma: bir öznitelik, mümkün olduğunda birden çok yayımlanmış örnekle sınanmıştır)
 
 | Durum | Öznitelik sayısı |
 |---|---|
 | ✅ örtüşen | 21 |
 | 🟡 belgelenmiş sapma | 2 |
-| 🔍 açık — kaynakta sayısal örnek yok | 111 |
+| 🔍 açık — kaynakta sayısal örnek yok | 112 |
 
 
 **Doğrulama adayı olmayan — 66 öznitelik.** Bunlarda aranacak yayımlanmış bir sayı yoktur.
@@ -56,7 +56,7 @@ Sayılar testlerin denetlediği karşılaştırma tablosundan üretilir; rapor e
 | 🔧 araca özgü — uygulaması araca ait | 3 |
 | 📐 kalibre edilmiş — eşiği aracın kalibrasyonundan | 2 |
 
-## İki dilde aynı — 192 anahtar
+## İki dilde aynı — 193 anahtar
 
 Bu satırlar dile bağlı değildir, iki dilde aynı sonucu verir. Bir anahtarın birden çok kaynak örneği olabilir; her biri ayrı satırdır.
 
@@ -115,12 +115,13 @@ Bu satırlar dile bağlı değildir, iki dilde aynı sonucu verir. Bir anahtarı
 
 ### 🔍 Açık — doğrulanabilir, henüz doğrulanmadı
 
-107 anahtar. Kaynak formülü yayımlamış, ama formülü bir metne uygulayıp sonucunu vermemiş.
+108 anahtar. Kaynak formülü yayımlamış, ama formülü bir metne uygulayıp sonucunu vermemiş.
 
 | Anahtar | Kaynak | Durum |
 |---|---|---|
 | `word_count` | de Vel (2000) Table 2, attribute 1 "Total number of words"; Zheng et al. (2006) Table 3, p.385, no. 54 "Total number of words (M)" | 🔍 |
-| `word_len_mean` | Mendenhall (1887) p.237 "mean word-length"; computed as letters per word, p.241 | 🔍 |
+| `word_len_mean` | Zheng et al. (2006) Table 3, p.385, no. 57 "Average word length"; the table does not give the unit, characters are used because nos. 55–56 measure words in characters | 🔍 |
+| `word_letter_mean` | Mendenhall (1887) p.237 "mean word-length"; letters per word, p.239 ("counting the number of letters in every word") and p.241. The source does not say what counts as a word; apostrophes and hyphens are not letters, and a word with a digit (1962'de, 451) is left out | 🔍 |
 | `yule_k` | Yule (1944) p.53, eq. (3.22); Yule counts one word class, mostly nouns (p.3), with the inflected forms of a word as one entry (p.33), this library counts surface forms of all words | 🔍 |
 | `simpson_d` | Simpson (1949), as cited in Bestgen (2023) p.4 (preprint) | 🔍 |
 | `type_count` | Tweedie & Baayen (1998) p.325, the vocabulary size V(N); Zheng et al. (2006) Table 3, p.385, no. 60 "Total different words/M", here not divided by M | 🔍 |

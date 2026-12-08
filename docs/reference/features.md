@@ -33,7 +33,7 @@ published is a separate question — see the
 
 | Group | Keys | Name |
 |---|---|---|
-| `lexical` | 37 | Lexical richness & frequency |
+| `lexical` | 38 | Lexical richness & frequency |
 | `frequency_structure` | 19 | Frequency structure |
 | `sentence` | 10 | Sentence features |
 | `paragraph` | 3 | Paragraph structure |
@@ -52,7 +52,7 @@ published is a separate question — see the
 
 ## `lexical` — Lexical richness & frequency {data-toc-label="Lexical richness & frequency"}
 
-37 keys.
+38 keys.
 
 | Key | Description | Interpretation | Formula | Requires | Source |
 |---|---|---|---|---|---|
@@ -61,7 +61,8 @@ published is a separate question — see the
 | `type_count` | number of distinct words (V) |  | `V` | non-empty text (0 when it has no words) | Tweedie & Baayen (1998) p.325, the vocabulary size V(N); Zheng et al. (2006) Table 3, p.385, no. 60 "Total different words/M", here not divided by M |
 | `hapax_count` | number of words occurring once (V1) |  | `V1` | non-empty text (0 when it has no words) | Tweedie & Baayen (1998) p.325, V(1, N) "the number of hapax legomena"; Zheng et al. (2006) Table 3, p.385, no. 61 "Hapax legomena" ("Frequency of once-occurring words") |
 | `dislegomena_count` | number of words occurring exactly twice (V2) |  | `V2` | non-empty text (0 when it has no words) | Tweedie & Baayen (1998) p.329, V(2, N) "dis legomena"; Zheng et al. (2006) Table 3, p.385, no. 62 "Hapax dislegomena" ("Frequency of twice-occurring words") |
-| `word_len_mean` | mean word length in characters |  | `sum(len(w)) / N` | at least 1 word | Mendenhall (1887) p.237 "mean word-length"; computed as letters per word, p.241 |
+| `word_len_mean` | mean word length in characters |  | `sum(c) / N, c = characters in each word` | at least 1 word | Zheng et al. (2006) Table 3, p.385, no. 57 "Average word length"; the table does not give the unit, characters are used because nos. 55–56 measure words in characters |
+| `word_letter_mean` | mean word length in letters |  | `sum(c) / n, c = letters in each word, n = words with a letter and no digit` | at least 1 word with a letter and no digit | Mendenhall (1887) p.237 "mean word-length"; letters per word, p.239 ("counting the number of letters in every word") and p.241. The source does not say what counts as a word; apostrophes and hyphens are not letters, and a word with a digit (1962'de, 451) is left out |
 | `ttr` | type-token ratio; falls as the text grows |  | `V / N` | at least 1 word | Malvern et al. (2004); QUITA §6.1.1 |
 | `mattr` | moving-average TTR | TTR in a moving window, so it is much less affected by text length than ttr; higher = fewer repeated words. The window here is 50 words. | `mean TTR of every sliding window of mattr_window words` | at least 100 words (2 x mattr_window) | Covington & McFall (2010); default window 50 — C&M recommend a window of 500 (p.97); 50 is used here so that texts of 100+ words can be measured (mattr needs 2 × window) |
 | `herdan_c` | Herdan's C (LogTTR) | Higher = a more varied vocabulary. It is not independent of text length. | `log(V) / log(N)` | at least 2 words | Herdan (1960/1964), as cited in Tweedie & Baayen (1998) p.327, eq. (5); Herdan (1964) pp.73–74 counts the inflected forms of a word as one word, this library counts surface forms |
@@ -287,7 +288,7 @@ published is a separate question — see the
 | `flesch_kincaid_grade` | Flesch-Kincaid grade (EN) | Approximately the US school grade level of the text. | `0.39 * words/sentence + 11.8 * syllables/word - 15.59` | at least 1 syllabifiable word | Kincaid et al. (1975) p.14, Table 3, "New" |
 | `smog` | SMOG grade (EN) | The school grade a reader must have reached to understand the text fully. | `3.1291 + 1.0430 * sqrt(polysyllables * 30 / sentences)` | at least 30 sentences | McLaughlin (1969) p.643, Table 1, eq. (d); p = polysyllabic words in a 30-sentence sample |
 | `ari` | Automated Readability Index (EN) | Approximately the US school grade level of the text. | `4.71 * strokes/word + 0.5 * words/sentence - 21.43` | at least 1 word | Smith & Senter (1967) p.8, AMRL-TR-66-220; reproduced verbatim in Kincaid et al. (1975) p.14, Table 3 ("Old") |
-| `coleman_liau` | Coleman-Liau index (EN) | Approximately the US school grade level of the text. | `0.0588 * letters per 100 words - 0.296 * sentences per 100 words - 15.8` | at least 1 word | Coleman & Liau (1975) p.284; the formula is a composition of two equations, it does not appear in this form in the article |
+| `coleman_liau` | Coleman-Liau index (EN) | Approximately the US school grade level of the text. | `0.0588 * 100 * letters / n - 0.296 * 100 * sentences / N - 15.8, n = words with a letter and no digit` | at least 1 word with a letter and no digit | Coleman & Liau (1975) p.284; the formula is a composition of two equations, it does not appear in this form in the article. The source counts "letters per 100 words" and does not say what counts as a word; letters are averaged over the words with a letter and no digit, as in word_letter_mean |
 | `lix` | Björnsson's LIX (EN) | Below 10 grade 1, 10-14 grade 2, 15-19 grade 3, 20-23 grade 4, 24-27 grade 5, 28-31 grade 6, 32-35 grade 7, 36-39 grade 8, 40-43 grade 9, 44-47 grade 10, 48-51 grade 11, 52-55 grade 12, 56 and above college (English texts). | `words/sentence + 100 * long words/words, long = 7+ letters` | at least 1 word | Björnsson (1968), as cited in Anderson (1983) p.491; long word = 7+ letters |
 | `rix` | Anderson's RIX (EN) | Below 0.2 grade 1, from 0.2 grade 2, 0.5 grade 3, 0.8 grade 4, 1.3 grade 5, 1.8 grade 6, 2.4 grade 7, 3.0 grade 8, 3.7 grade 9, 4.5 grade 10, 5.3 grade 11, 6.2 grade 12, 7.2 and above college (English texts). | `long words / sentences, long = 7+ characters without hyphens, punctuation and brackets; 2 decimals` | at least 1 word | Anderson (1983) pp.495–496, Figure; a word is a piece bounded by white space, long = 7+ characters once hyphens, punctuation and brackets are left out; a sentence ends at . ? ! : ;, and direct speech such as "Where?" he asked. is one sentence; 2 decimals. Not applied: headings and captions are not left out, the whole text is counted instead of samples, and direct speech going on with a capitalized word ("Where?" Tom asked.) still ends the sentence |
 | `polysyllabic_word_ratio` | share of 3+ syllable words (EN) |  | `3+ syllable words / syllabifiable words` | at least 1 syllabifiable word | McLaughlin (1969) p.641; polysyllabic = 3+ syllables — the ratio form of SMOG's input, not the source's own measure |

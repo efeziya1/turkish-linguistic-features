@@ -100,7 +100,7 @@ Bir dış etiket şemasının kategorisini sayan anahtarların künyesi ise `Non
 değildir, şemayı gösterir (`case_loc_ratio` → UD; `akana_case_loc_ratio` →
 Akana).
 
-Türkçedeki 229 anahtarın **17'sinin** künyesi yoktur.
+Türkçedeki 230 anahtarın **17'sinin** künyesi yoktur.
 
 ## Kaynakçayı oluşturmak
 

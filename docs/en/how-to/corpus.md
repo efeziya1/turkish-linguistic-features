@@ -62,7 +62,7 @@ Where the file is saved: [Tutorial, step 7](../getting-started.md#7-turn-a-corpu
 
 ## What comes out
 
-One row per file: 3 rows, 232 columns. 232 columns = 229 features plus three identity
+One row per file: 3 rows, 233 columns. 233 columns = 230 features plus three identity
 columns:
 
 ```text
@@ -80,7 +80,7 @@ label=author_b  source=text3     segment_id=0  ttr=1.0
 The CSV header:
 
 ```text
-label,source,segment_id,lemma_count,word_count,word_len_mean,entropy,yu...
+label,source,segment_id,lemma_count,word_count,word_len_mean,word_letter_mean,en...
 ```
 
 ## Watch progress

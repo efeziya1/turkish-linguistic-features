@@ -57,9 +57,9 @@ BOS_GIRDI = dict(raw_text="", surface_tokens=[], lemma_tokens=[], pos_data=[],
                  sentences_as_tokens=[], morpheme_lists=[], morph_tags=[], lang="tr")
 
 # Sözleşme §6'dan türetilmiş beklenti — koddan ölçülmedi.
-# TR taban 229; `dep_data` verilmediği için `syntactic` (16) atlanır.
-TR_DEP_SIZ = 229 - 16
-EN_DEP_SIZ = 200 - 16
+# TR taban 230; `dep_data` verilmediği için `syntactic` (16) atlanır.
+TR_DEP_SIZ = 230 - 16
+EN_DEP_SIZ = 201 - 16
 
 
 # ── 🔴 registry tutarlılık testi — projenin sigortası ─────────────────
@@ -328,6 +328,7 @@ def test_varsayilan_kelime_tanimi_bosluk_birimi():
     assert oz["sent_len_mean"] == 2.0
     assert oz["para_len_mean"] == 2.0
     assert oz["ttr"] == 1.0 and oz["word_len_mean"] == 6.0      # "e-posta" 7, "geldi" 5
+    assert oz["word_letter_mean"] == 5.5      # "e-posta" 6 harf (tire harf değil), "geldi" 5
     assert oz["punct_period_ratio"] == 0.5
     # Tek kelime tanımı (2026-10-07, Efe): "E-posta" bir kelime, lemması ilk kelime
     # tokenının ("e") lemması; etiket grupları da iki kelime sayar.

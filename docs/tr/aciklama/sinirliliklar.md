@@ -76,7 +76,7 @@ tanıyıcı da aynı zamanda sözcük olan bazı adları kaçırır: *Kitabı Se
 
 ### Özniteliklerin çoğu için yayımlanmış örnek yok
 
-**142 aday özniteliğin 23'ü** yayımlanmış bir örnekle karşılaştırıldı ve hepsi örtüştü (✅). **119'u** için
+**143 aday özniteliğin 23'ü** yayımlanmış bir örnekle karşılaştırıldı ve hepsi örtüştü (✅). **120'si** için
 kaynaklarda yayımlanmış bir örnek bulunamadı (🔍 açık): Kaynakların çoğu formülü yayımlar,
 ama formülü bir metne uyguladığı bir örnek vermez. Ayrıntı:
 [doğrulama sistemi](dogrulama.md).

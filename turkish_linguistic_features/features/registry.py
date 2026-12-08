@@ -1,4 +1,4 @@
-"""Öznitelik registry — 205 statik anahtarın tek doğruluk kaynağı (T19).
+"""Öznitelik registry — 206 statik anahtarın tek doğruluk kaynağı (T19).
 
 ``describe_feature(key)`` bir anahtar hakkında bilinen her şeyi tek çağrıda
 döndürür: ne ölçtüğü, nasıl hesaplandığı, hangi ölçekte olduğu, hangi
@@ -6,7 +6,7 @@ döndürür: ne ölçtüğü, nasıl hesaplandığı, hangi ölçekte olduğu, h
 kadar metin gerektirdiği ve künyesi. Kullanıcı üç ayrı sözlüğe bakmak zorunda
 kalmasın diye tek giriş noktası budur.
 
-Taban şema **TR 229 · EN 200**: 205 statik anahtardan dile özgü olanlar (TR 197, EN 168)
+Taban şema **TR 230 · EN 201**: 206 statik anahtardan dile özgü olanlar (TR 198, EN 169)
 + iki dilde aynı 32 ``char_*``.
 ``custom_ngrams`` istenmedikçe anahtar üretmez, bu yüzden toplama girmez.
 13 grup = 11 statik + 2 önekle eşleşen: ``chars`` (her zaman aynı 32 harf) ve
@@ -70,7 +70,7 @@ _CHAR_HARFLERI: frozenset[str] = frozenset(_KARAKTER_HARFLERI)
 STATIC_GROUP_KEYS: dict[str, tuple[str, ...]] = {
     "lexical": (
         'lemma_count', 'word_count', 'type_count', 'hapax_count', 'dislegomena_count',
-        'word_len_mean', 'ttr', 'mattr', 'herdan_c', 'sichel_s',
+        'word_len_mean', 'word_letter_mean', 'ttr', 'mattr', 'herdan_c', 'sichel_s',
         'mtld', 'dugast_u', 'guiraud_r', 'cttr', 'summer_s', 'maas_a2',
         'herdan_vm', 'honore_r', 'heaps_beta', 'heaps_k', 'heaps_r2',
         'entropy', 'yule_k', 'simpson_d', 'brunet_w', 'hapax_ratio', 'hapax_token_ratio',
@@ -263,6 +263,7 @@ FEATURE_SCALES: dict[str, str] = {
     "consonant_count": "count",
     "punct_count": "count",
     "word_len_mean": "length",
+    "word_letter_mean": "length",
     "entropy": "nats",
     "yule_k": "score",
     "brunet_w": "score",

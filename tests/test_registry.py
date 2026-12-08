@@ -49,8 +49,8 @@ def test_grup_sayilari():
 
 
 def test_statik_anahtar_sayisi():
-    """Statik anahtar sayısı (taban şema TR 229, EN 200, 32 `char_*` ile)."""
-    assert len(TUM_STATIK) == 205
+    """Statik anahtar sayısı (taban şema TR 230, EN 201, 32 `char_*` ile)."""
+    assert len(TUM_STATIK) == 206
 
 
 def test_anahtarlar_gruplar_arasi_tekrarlanmaz():

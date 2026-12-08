@@ -3,9 +3,9 @@
 [![CI](https://github.com/efeziya1/turkish-linguistic-features/actions/workflows/ci.yml/badge.svg)](https://github.com/efeziya1/turkish-linguistic-features/actions/workflows/ci.yml)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23009540.svg)](https://doi.org/10.5281/zenodo.23009540)
 
-Extracts 229 quantitative linguistic features from Turkish text and 200 from
-English. Every feature has its formula written out; 212 of the Turkish features
-and 183 of the English ones cite a source in the literature, and the rest are
+Extracts 230 quantitative linguistic features from Turkish text and 201 from
+English. Every feature has its formula written out; 213 of the Turkish features
+and 184 of the English ones cite a source in the literature, and the rest are
 plain definitions (such as the dash's share of punctuation marks). The
 [verification report](https://efeziya1.github.io/turkish-linguistic-features/verification-report/) shows which ones have been
 checked against a number their source published. Documentation:
@@ -75,7 +75,7 @@ loading it prints a `W094` warning; both are harmless
 Twelve public names:
 
 ```python
-tlf.analyze(text, lang="tr")                     # 229 features (TR) / 200 (EN)
+tlf.analyze(text, lang="tr")                     # 230 features (TR) / 201 (EN)
 tlf.analyze(text, groups=["readability"])        # one group only
 tlf.analyze_corpus("corpus/")                    # one row per file
 tlf.analyze_corpus("corpus/", segment_size=1000) # or split into chunks

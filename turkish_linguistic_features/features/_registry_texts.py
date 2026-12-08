@@ -52,6 +52,7 @@ FEATURE_DESCRIPTIONS: dict[str, str] = {
     'hapax_count': 'number of words occurring once (V1)',
     'dislegomena_count': 'number of words occurring exactly twice (V2)',
     'word_len_mean': 'mean word length in characters',
+    'word_letter_mean': 'mean word length in letters',
     'ttr': 'type-token ratio; falls as the text grows',
     'mattr': 'moving-average TTR',
     'herdan_c': "Herdan's C (LogTTR)",
@@ -277,7 +278,8 @@ FEATURE_FORMULAS: dict[str, str] = {
     'type_count': 'V',
     'hapax_count': 'V1',
     'dislegomena_count': 'V2',
-    'word_len_mean': 'sum(len(w)) / N',
+    'word_len_mean': 'sum(c) / N, c = characters in each word',
+    'word_letter_mean': 'sum(c) / n, c = letters in each word, n = words with a letter and no digit',
     'ttr': 'V / N',
     'mattr': 'mean TTR of every sliding window of mattr_window words',
     'herdan_c': 'log(V) / log(N)',
@@ -465,7 +467,8 @@ FEATURE_FORMULAS: dict[str, str] = {
     'flesch_kincaid_grade': '0.39 * words/sentence + 11.8 * syllables/word - 15.59',
     'smog': '3.1291 + 1.0430 * sqrt(polysyllables * 30 / sentences)',
     'ari': '4.71 * strokes/word + 0.5 * words/sentence - 21.43',
-    'coleman_liau': '0.0588 * letters per 100 words - 0.296 * sentences per 100 words - 15.8',
+    'coleman_liau': '0.0588 * 100 * letters / n - 0.296 * 100 * sentences / N - 15.8, '
+                    'n = words with a letter and no digit',
     'lix': 'words/sentence + 100 * long words/words, long = 7+ letters',
     'rix': 'long words / sentences, long = 7+ characters without hyphens, punctuation and '
            'brackets; 2 decimals',
@@ -525,6 +528,7 @@ FEATURE_REQUIRES: dict[str, str] = {
     'hapax_count': 'non-empty text (0 when it has no words)',
     'dislegomena_count': 'non-empty text (0 when it has no words)',
     'word_len_mean': 'at least 1 word',
+    'word_letter_mean': 'at least 1 word with a letter and no digit',
     'ttr': 'at least 1 word',
     'mattr': 'at least 100 words (2 x mattr_window)',
     'herdan_c': 'at least 2 words',
@@ -696,7 +700,7 @@ FEATURE_REQUIRES: dict[str, str] = {
     'flesch_kincaid_grade': 'at least 1 syllabifiable word',
     'smog': 'at least 30 sentences',
     'ari': 'at least 1 word',
-    'coleman_liau': 'at least 1 word',
+    'coleman_liau': 'at least 1 word with a letter and no digit',
     'lix': 'at least 1 word',
     'rix': 'at least 1 word',
     'polysyllabic_word_ratio': 'at least 1 syllabifiable word',
@@ -1081,7 +1085,9 @@ FEATURE_CITATIONS: dict[str, str] = {
         'al. (1975) p.14, Table 3 ("Old")',
     'coleman_liau':
         'Coleman & Liau (1975) p.284; the formula is a composition of two equations, '
-        'it does not appear in this form in the article',
+        'it does not appear in this form in the article. The source counts "letters per 100 '
+        'words" and does not say what counts as a word; letters are averaged over the words '
+        'with a letter and no digit, as in word_letter_mean',
     'lix':
         'Björnsson (1968), as cited in Anderson (1983) p.491; long word = 7+ letters',
     'rix':
@@ -1112,7 +1118,13 @@ FEATURE_CITATIONS: dict[str, str] = {
         'here each of 32 letters (the Turkish and English alphabets together, the same in both '
         'languages) as a share of all 32',
     'word_len_mean':
-        'Mendenhall (1887) p.237 "mean word-length"; computed as letters per word, p.241',
+        'Zheng et al. (2006) Table 3, p.385, no. 57 "Average word length"; the table does not '
+        'give the unit, characters are used because nos. 55–56 measure words in characters',
+    'word_letter_mean':
+        'Mendenhall (1887) p.237 "mean word-length"; letters per word, p.239 ("counting the '
+        'number of letters in every word") and p.241. The source does not say what counts as '
+        "a word; apostrophes and hyphens are not letters, and a word with a digit (1962'de, "
+        '451) is left out',
     'sent_len_median': 'Yule (1939) p.369, median sentence length alongside the mean',
     'sent_len_std':
         'Yule (1939) p.371, standard deviation of the sentence-length distributions; '

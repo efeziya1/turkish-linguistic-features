@@ -30,6 +30,7 @@ from turkish_linguistic_features.features.lexical import (
     type_token_ratio,
     vocd_d,
     word_length_stats,
+    word_letter_stats,
     yules_k,
     zipf,
     zipf_mandelbrot,
@@ -213,6 +214,25 @@ def test_ttr_uzunluga_bagimli_regresyon():
 def test_kelime_uzunlugu_elle_hesap():
     """Uzunluklar [2, 4] → ortalama 3.0."""
     assert word_length_stats(["ab", "abcd"]) == 3.0
+
+
+def test_kelime_uzunlugu_karakter_sayar():
+    """word_len_mean karakter sayar: kesme, tire ve rakam da sayılır."""
+    assert word_length_stats(["ankara'ya", "1999"]) == 6.5
+
+
+def test_harf_uzunlugu_harfle_sayilir():
+    """word_letter_mean (Mendenhall): kesme, tire ve yumuşak tire uzunluğa girmez (2026-12-08)."""
+    assert word_letter_stats(["ankara'ya"]) == 8.0
+    assert word_letter_stats(["beş-altı"]) == 7.0
+    assert word_letter_stats(["çocukluğu\u00adndan"]) == 13.0
+
+
+def test_harf_uzunlugu_rakamli_kelime_disarida():
+    """Rakamı olan ya da harfi olmayan kelime ne paya ne paydaya girer; yalnız onlar varsa NaN."""
+    assert word_letter_stats(["1999'da", "ankara'ya", "3", "kez", "gittik"]) == round(17 / 3, 4)
+    assert word_letter_stats(["1962'de", "covid-19", "kitap"]) == 5.0
+    assert _nan(word_letter_stats(["451", "3.", "7'nci"]))
 
 
 # ── Sichel-S ──────────────────────────────────────────────────────────
