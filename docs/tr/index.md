@@ -8,7 +8,7 @@ Bu bölüm dört parçaya ayrılır; hangi parçaya bakılacağı yapılacak iş
 | Belirli bir işi yapmak | **[Nasıl yapılır](nasil/index.md)** |
 | Bir özniteliğin ne olduğunu bulmak | **[Başvuru](../reference/index.md)** (İngilizce) |
 | Aracın neden böyle çalıştığını anlamak | **[Açıklama](aciklama/index.md)** |
-| Çalışan bir betikten başlamak | **[Örnek betikler](https://github.com/efeziya1/turkish-linguistic-features/tree/main/examples)** (on betik, her biri bir soruya cevap) |
+| Çalışan bir betikten başlamak | **[Örnek betikler](https://github.com/efeziya1/turkish-linguistic-features/blob/main/examples/README.tr.md)** (on betik, her biri bir soruya cevap) |
 
 Araca yeni başlayanlar için en uygun başlangıç öğreticidir: Kurulumdan ilk tabloya kadar götürür.
 
