@@ -235,6 +235,11 @@ def test_harf_uzunlugu_rakamli_kelime_disarida():
     assert _nan(word_letter_stats(["451", "3.", "7'nci"]))
 
 
+def test_harf_uzunlugu_ust_simge_rakam_sayilmaz():
+    """Üst simge (² ¹) rakam değil: ``m²`` ve dipnotlu ``kitap¹`` hesaba girer (2026-12-08)."""
+    assert word_letter_stats(["m²", "kitap¹"]) == 3.0
+
+
 # ── Sichel-S ──────────────────────────────────────────────────────────
 
 

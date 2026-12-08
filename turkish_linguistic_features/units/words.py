@@ -103,7 +103,7 @@ def word_units(raw_text: str, lang: str,
         if not birim:
             continue
         sonrakiler = [p for p, _, _ in parcalar[i + 1:i + 2]]
-        sayi_mi = birim.isdigit() or roma_sayi(birim) is not None       # 3. kat, XVI. yüzyıl
+        sayi_mi = birim.isdecimal() or roma_sayi(birim) is not None       # 3. kat, XVI. yüzyıl
         if lang == "tr" and sayi_mi and _ordinal_dot(ham, birim, onceki, sonrakiler):
             birim += "."
         if any(c.isalnum() for c in birim):
@@ -128,7 +128,7 @@ def _sayi_tumce_sonu(sayi: str, onceki: str, sonraki: str) -> bool:
     KEMİK columns and news every sampled case ended a sentence (2026-11-29, Efe). The word rule
     and the sentence rule both use this.
     """
-    if not (sayi.isdigit() and sonraki.lstrip(_KENAR)[:1].isupper()):
+    if not (sayi.isdecimal() and sonraki.lstrip(_KENAR)[:1].isupper()):
         return False
     return len(sayi) == 4 or _kucuk_harf(onceki.strip(_KENAR), "tr") in _MIKTAR_ONU
 

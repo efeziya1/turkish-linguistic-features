@@ -106,7 +106,7 @@ def _sayi_sozcukleri(kok: str) -> list[str]:
         parcalar = [p for p in re.split(r"[-/]", kok) if p]
         if parcalar and len(parcalar) > 1:
             return [s for p in parcalar for s in
-                    (_sayi_sozcukleri(p) if any(c.isdigit() for c in p) else [_kucuk_harf(p, "tr")])]
+                    (_sayi_sozcukleri(p) if any(c.isdecimal() for c in p) else [_kucuk_harf(p, "tr")])]
     return [_kucuk_harf(kok, "tr")]
 
 
@@ -208,7 +208,7 @@ def kalyoncu_features(words: list[str], pos: list[tuple[str, str]], lemmas: list
         for _ in cumle:
             w, (_, etiket), lem, m = words[i], pos[i], lemmas[i], morphemes[i]
             i += 1
-            if any(c.isdigit() for c in w):
+            if any(c.isdecimal() for c in w):
                 okunus = okunus_sozcukleri(w)
                 sozcuk += len(okunus)
                 govdeler += okunus

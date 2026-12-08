@@ -119,7 +119,7 @@ def _liste_numarasi(surface_tokens: list[str], i: int, isaretler: str) -> bool:
     glossary abbreviation ``i.``), and a one-letter word would lose its sentence end
     (``Cevap tek: o. Başka yok.``).
     """
-    if i == 0 or not surface_tokens[i - 1].isdigit():
+    if i == 0 or not surface_tokens[i - 1].isdecimal():
         return False
     if i == 1:
         return True
@@ -181,7 +181,7 @@ def _sinirlar(surface_tokens: list[str], isaretler: str, lang: str,
                 continue
             if (lang == "tr" and token == "." and i >= 2
                     and surface_tokens[i - 2] in _BEFORE_SPLIT_ORDINAL
-                    and (surface_tokens[i - 1].isdigit()
+                    and (surface_tokens[i - 1].isdecimal()
                          or roma_sayi(surface_tokens[i - 1]) is not None)):
                 sonraki = _sonraki_sozcuk(surface_tokens, i)
                 if sonraki is None or not _sayi_tumce_sonu(surface_tokens[i - 1], onceki_sozcuk,

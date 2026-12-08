@@ -221,7 +221,7 @@ def _harf_sayilabilir(kelime: str) -> bool:
     bırakmaz, yalnız harf sayılmaz (``ankara'ya`` → 8). ``word_letter_mean`` ve
     ``coleman_liau`` aynı kuralı kullanır.
     """
-    return any(c.isalpha() for c in kelime) and not any(c.isdigit() for c in kelime)
+    return any(c.isalpha() for c in kelime) and not any(c.isdecimal() for c in kelime)
 
 
 def word_letter_stats(tokens: list[str]) -> float:

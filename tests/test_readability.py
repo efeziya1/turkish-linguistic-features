@@ -553,6 +553,12 @@ def test_kural_cumleleri_tokenlari_kaybetmez_ve_sayiyla_uyusur(metin, lang):
         assert len(cumleler) == cumle_sayisi(tok, _CUMLE_SONU["varsayilan"], lang, ":")
 
 
+def test_ust_simge_liste_numarasi_sayilmaz():
+    """Üst simge (²) rakam değil: ardındaki nokta tümceyi bitirir (2026-12-08)."""
+    assert len(kural_cumleleri(["²", ".", "Sonra", "geldi", "."], "tr")) == 2
+    assert len(kural_cumleleri(["2", ".", "Sonra", "geldi", "."], "tr")) == 1
+
+
 def test_kural_cumleleri_bos_girdi_bos_liste():
     from turkish_linguistic_features.units.sentences import kural_cumleleri
 
