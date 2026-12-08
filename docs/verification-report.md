@@ -403,7 +403,7 @@ These rows do not depend on the language and give the same result in both. A key
 | `lix` | Björnsson (1968), as cited in Anderson (1983) p.491; long word = 7+ letters | 🔍 |
 | `rix` | Anderson (1983) pp.495–496, Figure; a word is a piece bounded by white space, long = 7+ characters once hyphens, punctuation and brackets are left out; a sentence ends at . ? ! : ;, and direct speech such as "Where?" he asked. is one sentence; 2 decimals. Not applied: headings and captions are not left out, the whole text is counted instead of samples, and direct speech going on with a capitalized word ("Where?" Tom asked.) still ends the sentence | 🔍 |
 | `flesch_reading_ease` | Flesch (1948) Formula A; coefficient .846, unit = syllables per 100 words | 🔍 |
-| `smog` | McLaughlin (1969) p.643, Table 1, eq. (d); p = polysyllabic words in a 30-sentence sample | 🔍 |
+| `smog` | McLaughlin (1969) p.643, Table 1, eq. (d). The source counts polysyllabic words in 30 sentences taken from three parts of the text; here they are counted in the whole text and converted to a count per 30 sentences | 🔍 |
 
 ### Not verification candidates
 
