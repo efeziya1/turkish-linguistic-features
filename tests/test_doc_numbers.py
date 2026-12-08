@@ -478,3 +478,74 @@ def test_suffix_rule(sayi, ek):
 @pytest.mark.parametrize("sayi, ek", [("17", "ünün"), ("119", "si"), ("124", "i")])
 def test_suffix_rule_refuses(sayi, ek):
     assert not _ek_uyuyor_mu(sayi, ek)
+
+
+def _tablodan_sonra_bitisik(metin: str) -> list[int]:
+    """Bir tablo satırının hemen ardından boş satırsız gelen metin satırları (1'den sayılır).
+
+    Markdown böyle bir satırı tablonun son satırına hücre olarak katar. Kod blokları taranmaz."""
+    satirlar = metin.splitlines()
+    kodda, bulunan = False, []
+    for i in range(1, len(satirlar)):
+        if satirlar[i - 1].lstrip().startswith("```"):
+            kodda = not kodda
+        onceki, simdiki = satirlar[i - 1].strip(), satirlar[i].strip()
+        if (not kodda and onceki.startswith("|") and onceki.endswith("|")
+                and simdiki and not simdiki.startswith("|")):
+            bulunan.append(i + 1)
+    return bulunan
+
+
+def test_tables_are_followed_by_a_blank_line():
+    """A line right after a table is swallowed into its last row (2026-12-08, Efe)."""
+    sayfalar = sorted((KOK / "docs").rglob("*.md")) + [
+        KOK / "README.md", KOK / "examples" / "README.md", KOK / "examples" / "README.tr.md"]
+    yanlis = [f"{p.relative_to(KOK).as_posix()}:{n}" for p in sayfalar
+              for n in _tablodan_sonra_bitisik(p.read_text(encoding="utf-8"))]
+    assert not yanlis, f"add a blank line after the table: {yanlis}"
+
+
+def test_table_check_finds_a_swallowed_line():
+    assert _tablodan_sonra_bitisik("| a |\n|---|\n| b |\nmetin\n") == [4]
+    assert _tablodan_sonra_bitisik("| a |\n|---|\n| b |\n\nmetin\n") == []
+    assert _tablodan_sonra_bitisik("```\n| a |\nmetin\n```\n") == []
+
+
+# The table of which feature each parameter affects, in both parameter pages.
+PARAMETRE_TABLOSU = ["docs/tr/nasil/parametreler.md", "docs/en/how-to/parameters.md"]
+
+
+def _anahtarlar(hucre: str) -> set[str]:
+    """`a`, `b` and ranges `kalyoncu_k1`–`kalyoncu_k3` as a set of keys."""
+    anahtarlar = set()
+    for parca in re.split(r",\s*", hucre):
+        aralik = re.fullmatch(r"`(\w+?)(\d+)`–`(\w+?)(\d+)`", parca.strip())
+        if aralik and aralik.group(1) == aralik.group(3):
+            anahtarlar |= {f"{aralik.group(1)}{i}"
+                           for i in range(int(aralik.group(2)), int(aralik.group(4)) + 1)}
+        else:
+            anahtarlar |= set(re.findall(r"`(\w+)`", parca))
+    return anahtarlar
+
+
+@pytest.mark.parametrize("dosya", PARAMETRE_TABLOSU)
+def test_parameter_table_matches_the_registry(dosya):
+    """Every parameter row lists exactly the features the registry says it affects (2026-12-08)."""
+    from turkish_linguistic_features.features.registry import FEATURE_PARAMS
+    metin = (KOK / dosya).read_text(encoding="utf-8")
+    satirlar = dict(re.findall(r"^\| `(\w+)` \| [^|]+ \| (.+?) \|$", metin, flags=re.M))
+    etkilenen: dict[str, set[str]] = {}
+    for anahtar, parametreler in FEATURE_PARAMS.items():
+        for parametre in parametreler:
+            etkilenen.setdefault(parametre, set()).add(anahtar)
+    yanlis = {p: (sorted(_anahtarlar(satirlar.get(p, ""))), sorted(etkilenen[p]))
+              for p in etkilenen if _anahtarlar(satirlar.get(p, "")) != etkilenen[p]}
+    assert not yanlis, f"{dosya}: table ≠ registry (table, registry): {yanlis}"
+    # The other way: a row for a parameter that affects no feature is stale.
+    fazla = sorted(p for p in satirlar if p not in etkilenen and _anahtarlar(satirlar[p]))
+    assert not fazla, f"{dosya}: rows the registry does not know: {fazla}"
+
+
+def test_parameter_cell_ranges():
+    assert _anahtarlar("`kalyoncu_ttr`, `kalyoncu_k1`–`kalyoncu_k3`") == {
+        "kalyoncu_ttr", "kalyoncu_k1", "kalyoncu_k2", "kalyoncu_k3"}
