@@ -63,7 +63,7 @@ oz = tlf.analyze(text, lang="en", groups=["readability", "lexical"])
 The groups, their contents and their sizes are listed in
 [Analyze a single text](../how-to/single-text.md).
 
-## Dynamic keys
+## Keys generated from a pattern
 
 Some keys are not written out one by one; they are generated from a
 pattern:

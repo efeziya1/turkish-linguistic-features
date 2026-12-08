@@ -189,7 +189,7 @@ CLAIMS = [
     ("docs/reference/api.md", r"(?m)^(?P<public_names>[A-Z][a-z]+) names\. Everything else"),
     ("docs/reference/index.md", r"The (?P<public_names>[a-z]+) public names"),
     # ── reference ──────────────────────────────────────────────────────
-    ("docs/reference/index.md", r"\((?P<static_keys>\d+) fixed keys and the dynamic"),
+    ("docs/reference/index.md", r"\((?P<static_keys>\d+) keys written out one by one, the 32 `char_`"),
     ("docs/reference/api.md", r"Changes the feature set \((?P<tr_keys>\d+) vs (?P<en_keys>\d+)\)"),
     # ── getting started ────────────────────────────────────────────────
     ("docs/tr/baslangic.md", r"```text\n(?P<tr_keys>\d+)\n```"),

@@ -16,6 +16,7 @@ from pathlib import Path
 
 from turkish_linguistic_features.features._registry_texts import BIBLIOGRAPHY
 from turkish_linguistic_features.features.registry import (
+    _CHAR_HARFLERI,
     DYNAMIC_PREFIXES,
     GROUP_LABELS,
     STATIC_GROUP_KEYS,
@@ -55,8 +56,12 @@ published is a separate question — see the
 
 """
 
-# Dinamik grupların temsilci anahtarı (grup düzeyinde metin taşırlar).
+# Önekle eşleşen grupların temsilci anahtarı (grup düzeyinde metin taşırlar).
 DINAMIK_ORNEK = {"chars": "char_a_ratio", "custom_ngrams": None}
+
+# `chars` önekle eşleşir ama sayısı sabit: iki dilde aynı harfler (2026-11-27'den beri).
+# Yalnız `custom_ngrams` gerçekten dinamik (2026-12-08, Efe).
+SABIT_ONEKLI = {"chars": len(_CHAR_HARFLERI)}
 
 
 def _baslik(g: str, etiket: str) -> str:
@@ -77,7 +82,12 @@ def uret() -> str:
     p.append("## Groups\n\n| Group | Keys | Name |\n|---|---|---|\n")
     for g, etiket in GROUP_LABELS.items():
         n = len(STATIC_GROUP_KEYS.get(g, ()))
-        sayi = "dynamic" if g in DYNAMIC_PREFIXES else str(n)
+        if g in SABIT_ONEKLI:
+            sayi = str(SABIT_ONEKLI[g])
+        elif g in DYNAMIC_PREFIXES:
+            sayi = "dynamic"
+        else:
+            sayi = str(n)
         p.append(f"| `{g}` | {sayi} | {etiket} |\n")
     p.append("\n`morphological_akana` is produced for Turkish only.\n\n")
 
@@ -87,9 +97,14 @@ def uret() -> str:
             ornek = DINAMIK_ORNEK.get(g)
             onek = DYNAMIC_PREFIXES[g]
             p.append(_baslik(g, etiket))
-            p.append(f"Dynamic group: keys are generated with the prefix "
-                     f"`{onek}`. The description, formula and requirement "
-                     f"below are stated at the group level, not per key.\n\n")
+            if g in SABIT_ONEKLI:
+                p.append(f"One key for each of the same {SABIT_ONEKLI[g]} letters in "
+                         f"both languages. The description, formula and requirement "
+                         f"below are stated at the group level, not per key.\n\n")
+            else:
+                p.append(f"Dynamic group: keys are generated with the prefix "
+                         f"`{onek}`. The description, formula and requirement "
+                         f"below are stated at the group level, not per key.\n\n")
             if ornek:
                 p.append("| Key | Description | Interpretation | Formula | Requires | Source |\n")
                 p.append("|---|---|---|---|---|---|\n")

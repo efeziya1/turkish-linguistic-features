@@ -44,7 +44,7 @@ published is a separate question — see the
 | `phonological` | 17 | Phonological features |
 | `readability` | 21 | Readability |
 | `punctuation` | 23 | Punctuation & orthography |
-| `chars` | dynamic | Character frequencies |
+| `chars` | 32 | Character frequencies |
 | `custom_ngrams` | dynamic | User-defined n-grams |
 
 `morphological_akana` is produced for Turkish only.
@@ -334,7 +334,7 @@ published is a separate question — see the
 
 ## `chars` — Character frequencies {data-toc-label="Character frequencies"}
 
-Dynamic group: keys are generated with the prefix `char_`. The description, formula and requirement below are stated at the group level, not per key.
+One key for each of the same 32 letters in both languages. The description, formula and requirement below are stated at the group level, not per key.
 
 | Key | Description | Interpretation | Formula | Requires | Source |
 |---|---|---|---|---|---|

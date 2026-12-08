@@ -6,10 +6,11 @@ döndürür: ne ölçtüğü, nasıl hesaplandığı, hangi ölçekte olduğu, h
 kadar metin gerektirdiği ve künyesi. Kullanıcı üç ayrı sözlüğe bakmak zorunda
 kalmasın diye tek giriş noktası budur.
 
-Taban şema **TR 229 · EN 199**: 204 statik anahtardan dile özgü olanlar + iki dilde
-aynı 32 ``char_*``.
+Taban şema **TR 229 · EN 200**: 205 statik anahtardan dile özgü olanlar (TR 197, EN 168)
++ iki dilde aynı 32 ``char_*``.
 ``custom_ngrams`` istenmedikçe anahtar üretmez, bu yüzden toplama girmez.
-13 grup = 11 statik + 2 dinamik.
+13 grup = 11 statik + 2 önekle eşleşen: ``chars`` (her zaman aynı 32 harf) ve
+``custom_ngrams`` (kullanıcının verdiği dizilere göre; tek gerçekten dinamik grup).
 
 Metin tabloları ``_registry_texts.py``'de — orası veri, burası yapı ve mantık
 (2026-09-18, Efe).
@@ -55,7 +56,8 @@ GROUP_LABELS: dict[str, str] = {
     "custom_ngrams": "User-defined n-grams",
 }
 
-# Anahtar sayısı sabit olmayan, önekle eşleşen gruplar. ``pos_bigrams`` üçüncü
+# Anahtarları tek tek yazılmayan, önekle eşleşen gruplar. `chars` her zaman aynı 32
+# harfi verir (2026-11-27'den beri); yalnız `custom_ngrams` gerçekten dinamik. ``pos_bigrams`` üçüncü
 # dinamik gruptu; 2026-09-18'de taban şemadan çıktı (Karar Günlüğü).
 DYNAMIC_PREFIXES: dict[str, str] = {
     "chars": "char_",
