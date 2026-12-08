@@ -365,6 +365,61 @@ def test_kaynakcadaki_her_eser_en_az_bir_kunyede_kullaniliyor():
     assert not kullanilmayan, f"Hiçbir künyede ya da belgede geçmeyen eserler: {kullanilmayan}"
 
 
+# Belgede yazar-yıl biçiminde anılan eser: "Lu (2012)", "Lu 2012", "Kincaid vd. (1975)",
+# "Göksel & Kerslake'tendir (2005)", "(Čech, Garabík & Altmann 2015, s.218)".
+_AD = r"(?:de |van )?[A-ZÇĞİÖŞÜČ][\w\-]*(?:['’]\w+)?"
+_BAG = r"(?:,\s+|\s+&\s+|\s+ve\s+|\s+and\s+)"
+_ANILAN_ESER = re.compile(
+    rf"(?<![\w.])({_AD}(?:{_BAG}{_AD})*(?:\s+(?:et al\.|vd\.|ve ark\.))?),?\s+"
+    r"\(?((?:1[89]|20)\d\d)\b")
+
+
+def _anilan_eserler(metin: str) -> set[str]:
+    """Metinde anılan eserler, kaynakçanın anahtar biçiminde: ``Lu (2012)``.
+
+    Kod (``` bloğu ve `satır içi`) taranmaz: ``Yıl 1953.`` bir örnek tümcedir.
+    İyelik ve durum ekleri atılır (``Kalyoncu'nun`` → ``Kalyoncu``)."""
+    metin = re.sub(r"```.*?```", " ", metin, flags=re.S)
+    metin = re.sub(r"`[^`\n]*`", " ", metin)
+    eserler = set()
+    for m in _ANILAN_ESER.finditer(metin):
+        yazar = re.sub(r"['’]\w+", "", re.sub(r"\s+", " ", m.group(1)))
+        yazar = re.sub(r" (?:vd\.|ve ark\.)$", " et al.", yazar)
+        yazar = re.sub(r" (?:ve|and) ", " & ", yazar)
+        eserler.add(f"{yazar} ({m.group(2)})")
+    return eserler
+
+
+def test_belgede_anilan_her_eser_kaynakcada():
+    """Belgede anılan eser kaynakçada olmalı (2026-12-08, Efe): üstteki testin tersi.
+
+    ``Herdan (1960/1964)`` iki yılla da anılabilir. ``features.md`` kaynakçanın kendisi."""
+    bilinen = set(BIBLIOGRAPHY)
+    for eser in BIBLIOGRAPHY:
+        m = re.fullmatch(r"(.+) \(([\d/]+)\)", eser)
+        if m:
+            bilinen |= {f"{m.group(1)} ({yil})" for yil in m.group(2).split("/")}
+    kok = Path(__file__).resolve().parents[1]
+    sayfalar = [p for p in sorted((kok / "docs").rglob("*.md")) if p.name != "features.md"]
+    eksik = {f"{eser} — {p.relative_to(kok).as_posix()}"
+             for p in sayfalar + [kok / "README.md"]
+             for eser in _anilan_eserler(p.read_text(encoding="utf-8"))
+             if eser not in bilinen}
+    assert not eksik, f"Belgede anılan ama kaynakçada olmayan eserler: {sorted(eksik)}"
+
+
+@pytest.mark.parametrize("metin, beklenen", [
+    ("Lu (2012) der.", {"Lu (2012)"}),
+    ("(Čech, Garabík & Altmann 2015, s.218)", {"Čech, Garabík & Altmann (2015)"}),
+    ("Kincaid vd. (1975) ve Göksel &\n  Kerslake'tendir (2005)",
+     {"Kincaid et al. (1975)", "Göksel & Kerslake (2005)"}),
+    ("Kalyoncu'nun (2025) listesi", {"Kalyoncu (2025)"}),
+    ("`Yıl 1953. Bunun` okunur", set()),
+])
+def test_anilan_eser_bulucu(metin, beklenen):
+    assert _anilan_eserler(metin) == beklenen
+
+
 def test_describe_feature_tam_kaydi_dondurur():
     """``references`` künyedeki eserlerin tam bibliyografik kayıtları."""
     d = describe_feature("hdd")
