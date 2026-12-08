@@ -483,7 +483,7 @@ def describe_feature(key: str, lang: str | None = None) -> dict:
     Examples
     --------
     >>> describe_feature("mattr")["formula"]
-    'mean TTR of every sliding window of mattr_window words'
+    'mean(ttr(w)), w = each run of mattr_window consecutive words'
     >>> describe_feature("mattr")["requires"]
     'at least 100 words (2 x mattr_window)'
     >>> describe_feature("lemma_count")["citation"] is None

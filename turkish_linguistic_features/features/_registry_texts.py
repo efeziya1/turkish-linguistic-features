@@ -281,33 +281,36 @@ FEATURE_FORMULAS: dict[str, str] = {
     'word_len_mean': 'sum(c) / N, c = characters in each word',
     'word_letter_mean': 'sum(c) / n, c = letters in each word, n = words with a letter and no digit',
     'ttr': 'V / N',
-    'mattr': 'mean TTR of every sliding window of mattr_window words',
-    'herdan_c': 'log(V) / log(N)',
+    'mattr': 'mean(ttr(w)), w = each run of mattr_window consecutive words',
+    'herdan_c': 'ln(V) / ln(N)',
     'sichel_s': 'V2 / V',
-    'mtld': 'mean words per factor (TTR drops to mtld_threshold), forward and backward averaged',
+    'mtld':
+        'mean(N / k_fwd, N / k_bwd), k = full factors + (1 - ttr of the remainder) / (1 - '
+        'mtld_threshold); a factor ends where the running ttr falls to mtld_threshold',
     'dugast_u': '(ln N)^2 / (ln N - ln V)',
     'guiraud_r': 'V / sqrt(N)',
-    'cttr': 'V / sqrt(2N)',
+    'cttr': 'V / sqrt(2 * N)',
     'summer_s': 'ln(ln V) / ln(ln N)',
     'maas_a2': '(ln N - ln V) / (ln N)^2',
     'herdan_vm': 'sqrt(sum(f^2) / N^2 - 1 / V)',
     'honore_r': '100 * ln N / (1 - V1 / V)',
     'heaps_beta':
-        'least-squares slope of log V ~ log N over heaps_points equally spaced prefixes '
-        '(k * N / heaps_points), not clipped',
+        'slope of the least-squares fit ln V ~ ln N over the first floor(i * N / heaps_points) words, '
+        'i = 1 … heaps_points; not clipped',
     'heaps_k': 'exp(intercept) of the heaps_beta fit, so that V ≈ heaps_k * N^heaps_beta',
-    'heaps_r2': 'R² of the heaps_beta fit',
+    'heaps_r2': 'R^2 of the heaps_beta fit',
     'entropy': '-sum(p * ln p)',
     'yule_k': '10000 * (sum(f^2) - N) / N^2',
-    'simpson_d': 'sum(f(f-1)) / (N(N-1))',
-    'brunet_w': 'N^((V-b)^-a), a = brunet_w_a, b = brunet_w_b',
+    'simpson_d': 'sum(f * (f - 1)) / (N * (N - 1))',
+    'brunet_w': 'N^((V - b)^(-a)), a = brunet_w_a, b = brunet_w_b',
     'hapax_ratio': 'V1 / V',
     'hapax_token_ratio': 'V1 / N',
     'vocd_d':
-        'D fitted to mean TTR of random samples of vocd_sample_min–vocd_sample_max words, '
-        'vocd_num_runs runs averaged',
-    'hdd': 'expected TTR of a hdd_sample_size-word sample (hypergeometric)',
-    'msttr': 'mean TTR of full msttr_segment_size-word segments',
+        'D of ttr = (D / n) * (sqrt(1 + 2 * n / D) - 1), least-squares fit to the mean ttr of '
+        'vocd_num_samples random samples of n words without replacement, n = vocd_sample_min … '
+        'vocd_sample_max; mean of vocd_num_runs runs',
+    'hdd': 'sum(1 - C(N - f, n) / C(N, n)) / n, n = hdd_sample_size, C = binomial coefficient',
+    'msttr': 'mean(ttr(s)), s = each full, non-overlapping run of msttr_segment_size words',
     'noun_variation': 'distinct noun lemmas / lexical words',
     'verb_variation': 'distinct verb lemmas / verbs',
     'adj_variation': 'distinct adjective lemmas / lexical words',
@@ -316,27 +319,32 @@ FEATURE_FORMULAS: dict[str, str] = {
     'wordfreq_rare_ratio': 'lexical-word lemmas with Zipf score <= 3 / lexical words',
     'lexical_density': '(NOUN + PROPN + VERB + ADJ + ADV) / all words, PUNCT and SYM excluded',
     # ── frequency_structure ─────────────────────────────────────
-    'h_point': 'r with f(r) = r, interpolated otherwise',
-    'vocab_richness_r1': '1 - (F(h) - h^2 / (2N))',
-    'vocab_richness_r4': '1 - G',
-    'repeat_rate': 'sum((f/N)^2)',
-    'rr_mcintosh': '(1 - sqrt(RR)) / (1 - 1/sqrt(V))',
-    'gini_coef': '(V + 1 - 2 * sum(r * f(r)) / N) / V, rank 1 = most frequent',
-    'curve_length': 'sum(sqrt((f(r) - f(r+1))^2 + 1))',
+    'h_point':
+        'r where f(r) = r; otherwise (f(r1) * r2 - f(r2) * r1) / (r2 - r1 + f(r1) - f(r2)), r1 = last '
+        'r with f(r) > r, r2 = r1 + 1; V if f(r) > r at every rank',
+    'vocab_richness_r1': '1 - (F(h) - h^2 / (2 * N))',
+    'vocab_richness_r4': '1 - gini_coef',
+    'repeat_rate': 'sum(p^2)',
+    'rr_mcintosh': '(1 - sqrt(repeat_rate)) / (1 - 1 / sqrt(V))',
+    'gini_coef': '(V + 1 - 2 * sum(r * f(r)) / N) / V',
+    'curve_length': 'sum(sqrt((f(r) - f(r + 1))^2 + 1)), r = 1 … V - 1',
     'curve_length_r': '1 - L(h) / L',
     'lambda_pa': 'L * ln(N) / N',
-    'adjusted_modulus': 'sqrt((f1/h)^2 + (V/h)^2) / ln(N)',
-    'writers_view_alpha': 'arccos of the angle between (1, f1) and (V, 1) seen from (h, h)',
-    'thematic_concentration': "sum(2(h - r') f(r')) / (h(h-1) f1), lexical words with r' < h",
-    'secondary_thematic_concentration': "sum((2h - r') f(r')) / (h(2h-1) f1), lexical words "
-                                        "with r' <= 2h",
-    'zipf_exponent': 'abs(slope) of least-squares fit log f(r) ~ log r',
-    'zipf_r2': 'R² of that fit',
-    'zipf_mandelbrot_q': 'q minimizing the residual of log f ~ log(r + q), grid 0–10 step 0.1',
-    'zipf_mandelbrot_s': 'abs(slope) at that q',
-    'brevity_b': '-(slope) of least-squares fit ln L ~ ln F, L = mean syllables of the word '
-                 'forms in frequency class F; classes of 5 or fewer forms are merged upwards',
-    'brevity_b_window': 'mean brevity_b of every sliding window of brevity_window words',
+    'adjusted_modulus': 'sqrt((f(1) / h)^2 + (V / h)^2) / ln(N)',
+    'writers_view_alpha':
+        'arccos(-((h - 1) * (f(1) - h) + (h - 1) * (V - h)) / (sqrt((h - 1)^2 + (f(1) - h)^2) * '
+        'sqrt((h - 1)^2 + (V - h)^2))), in radians',
+    'thematic_concentration': "sum(2 * (h - r') * f(r')) / (h * (h - 1) * f(1)), r' < h",
+    'secondary_thematic_concentration': "sum((2 * h - r') * f(r')) / (h * (2 * h - 1) * f(1)), r' <= 2 * h",
+    'zipf_exponent': 'abs(slope) of the least-squares fit ln f(r) ~ ln r',
+    'zipf_r2': 'R^2 of the zipf_exponent fit',
+    'zipf_mandelbrot_q':
+        'q minimizing the residual of the least-squares fit ln f(r) ~ ln(r + q), q = 0, 0.1 … 10',
+    'zipf_mandelbrot_s': 'abs(slope) of the fit ln f(r) ~ ln(r + zipf_mandelbrot_q)',
+    'brevity_b':
+        '-slope of the least-squares fit ln s(f) ~ ln f, s(f) = mean syllables of the word forms with '
+        'frequency f; classes of 5 or fewer forms are merged upwards',
+    'brevity_b_window': 'mean(brevity_b(w)), w = each run of brevity_window consecutive words',
     # ── sentence ────────────────────────────────────────────────
     'sent_len_mean': 'mean words per sentence',
     'sent_count': 'sentences',
@@ -344,8 +352,8 @@ FEATURE_FORMULAS: dict[str, str] = {
     'short_sent_ratio': 'sentences with fewer than short_sent_threshold words / sentences',
     'long_sent_ratio': 'sentences with more than long_sent_threshold words / sentences',
     'sent_len_median': 'median words per sentence',
-    'sent_len_std': 'population standard deviation of words per sentence (divided by n)',
-    'sent_len_iqr': 'Q3 - Q1 of words per sentence, linear interpolation between values',
+    'sent_len_std': 'sqrt(sum((x - mean(x))^2) / n), x = words in each sentence, n = sentences',
+    'sent_len_iqr': 'Q3(x) - Q1(x), x = words in each sentence; quartiles by linear interpolation',
     'sent_len_entropy': 'Shannon entropy (nats) of the distribution of words per sentence',
     'question_sent_ratio': 'sentences whose final mark contains "?" / sentences',
     # ── paragraph ───────────────────────────────────────────────
@@ -368,8 +376,8 @@ FEATURE_FORMULAS: dict[str, str] = {
     'pronoun_ratio': 'PRON / words',
     'verb_dist_mean': 'mean difference of VERB positions',
     'activity_ratio': 'VERB / (VERB + ADJ)',
-    'posddev': 'population std of the 12 pos_*_ratio shares',
-    'posdiv': 'mean over sentences of KL(sentence POS ‖ document POS), nats',
+    'posddev': 'sqrt(sum((x - mean(x))^2) / 12), x = each of the 12 pos_*_ratio values',
+    'posdiv': 'mean(D_KL(P_s ‖ P_d)), P_s = POS shares of a sentence, P_d = POS shares of the text',
     # ── syntactic ───────────────────────────────────────────
     'arc_len_mean':
         'mean over sentences of mean abs(word position - head position), non-word tokens removed, '
@@ -459,7 +467,8 @@ FEATURE_FORMULAS: dict[str, str] = {
     'sent_syllable_mean': 'mean syllables per sentence',
     # ── readability ─────────────────────────────────────────────
     'bezirci_yilmaz':
-        'sqrt(words/sentence * (0.84 H3 + 1.5 H4 + 3.5 H5 + 26.25 H6)), Hk per sentence',
+        'sqrt(words / sentences * (0.84 * H3 + 1.5 * H4 + 3.5 * H5 + 26.25 * H6)), Hk = words of k '
+        'syllables per sentence, H6 = 6 or more',
     'atesman': '198.825 - 40.175 * syllables/word - 2.610 * words/sentence',
     'cetinkaya_uzun':
         '118.823 - 25.987 * syllables/word - 0.971 * words/sentence; ": ( )" end sentences',
@@ -483,10 +492,12 @@ FEATURE_FORMULAS: dict[str, str] = {
     'kalyoncu_kco': '100 * sentences with a verbal or with 2+ verbs / sentences',
     'kalyoncu_yco': '10 * verbals / sentences',
     'kalyoncu_ocu': 'words / sentences; a number counts as the words it is read as',
-    'kalyoncu_k1': '-29.829 + 0.508 KL + 1.191 TTR + 0.733 KCO - 0.66 OCU',
-    'kalyoncu_k2': '25.457 + 0.877 KL + 0.668 TTR + 0.333 OCU',
-    'kalyoncu_k3': '25.153 + 0.834 KL + 0.686 TTR + 0.226 YCO',
-    'kalyoncu_k4': '43.368 + 1.008 KL + 0.624 OCU',
+    'kalyoncu_k1':
+        '-29.829 + 0.508 * kalyoncu_kl + 1.191 * kalyoncu_ttr + 0.733 * kalyoncu_kco - 0.66 * '
+        'kalyoncu_ocu',
+    'kalyoncu_k2': '25.457 + 0.877 * kalyoncu_kl + 0.668 * kalyoncu_ttr + 0.333 * kalyoncu_ocu',
+    'kalyoncu_k3': '25.153 + 0.834 * kalyoncu_kl + 0.686 * kalyoncu_ttr + 0.226 * kalyoncu_yco',
+    'kalyoncu_k4': '43.368 + 1.008 * kalyoncu_kl + 0.624 * kalyoncu_ocu',
     # ── punctuation ─────────────────────────────────────────────
     'digit_ratio': 'digits / characters',
     'punct_comma_ratio': 'marks of this type / all marks',
@@ -500,7 +511,7 @@ FEATURE_FORMULAS: dict[str, str] = {
     'punct_quote_ratio': 'marks of this type / all marks',
     'punct_question_ratio': 'marks of this type / all marks',
     'punct_char_ratio': 'marks / characters',
-    'punct_entropy': 'Shannon entropy (nats) of the 10 mark types',
+    'punct_entropy': '-sum(p * ln p), p = share of each of the 10 mark types',
     'consecutive_punct_ratio': 'adjacent marks / marks',
     'char_count': 'characters, whitespace and line breaks included',
     'punct_count': 'marks of the 10 mark types',

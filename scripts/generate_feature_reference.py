@@ -46,9 +46,36 @@ with what `describe_feature()` returns.
 | Key | The `dict` key `analyze()` returns |
 | Description | One-sentence definition |
 | Interpretation | What a value says about the text, from the source; empty where the description already says it |
-| Formula | The computation, in words |
+| Formula | The computation, written with the symbols below |
 | Requires | Minimum data needed; below it the feature returns `nan`. A "word" is the library's default word ([Concepts](../en/explanation/concepts.md#word)) |
 | Source | Short citation. `—` means it is not a named measure from the literature |
+
+**Symbols in formulas**
+
+| Symbol | Meaning |
+|---|---|
+| `N` | Number of words (tokens) in the text |
+| `V` | Number of types (distinct words) |
+| `V1`, `V2` | Number of types that occur exactly once, exactly twice |
+| `f` | Frequency of a type: how many times it occurs. `sum(...)` runs over the types |
+| `r` | Rank of a type by frequency; 1 is the most frequent |
+| `f(r)` | Frequency of the type at rank r; `f(1)` is the frequency of the most frequent type |
+| `r'` | Rank of a content word (NOUN, PROPN, VERB, ADJ, ADV); words of equal frequency share the mean of their ranks |
+| `p` | A share: a count divided by the total of its set; for word types `p = f / N` |
+| `h` | The h-point (`h_point`): the rank where `f(r) = r` |
+| `F(h)` | `sum(f(r)) / N, r = 1 … floor(h)` |
+| `L` | Length of the rank-frequency curve (`curve_length`): `sum(sqrt((f(r) - f(r + 1))^2 + 1)), r = 1 … V - 1` |
+| `L(h)` | The same sum for `r = 1 … ceil(h)` |
+| `X` | The tag the key names (`Past` in `tense_past_ratio`) |
+| `D_KL(P ‖ Q)` | Kullback–Leibler divergence of P from Q: `sum(p * ln(p / q))` |
+| `Q1`, `Q3` | First and third quartile |
+| `R^2` | Coefficient of determination of a fit |
+
+A symbol used in one formula only is defined at the end of that formula. Another
+feature's value is written with its key (`gini_coef`). Every logarithm is natural (`ln`).
+What counts as a word and as a type for a feature is given by
+`describe_feature(key)["definitions"]`. Some features count types as lemmas:
+[which ones and why](../en/explanation/concepts.md#counting-unit-of-the-diversity-measures).
 
 Whether a feature's number has been checked against the number its source
 published is a separate question — see the
