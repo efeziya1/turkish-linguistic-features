@@ -139,6 +139,15 @@ phrase follows the colon instead of a sentence, it counts as a sentence too. `â€
 turned to a young officer: Napoleon Bonaparte.` is two sentences. Telling a sentence from a
 noun phrase needs the predicate, and the sentence rule looks only at the writing.
 
+In Flesch and Flesch-Kincaid (`flesch_reading_ease`, `flesch_kincaid_grade`) every semicolon
+ends the sentence. Kincaid et al. (1975, p.38) write that a semicolon usually marks an
+independent clause. Deciding which semicolon separates an independent clause needs human
+judgment. So this distinction is not applied. A semicolon that separates list items ends the
+sentence too. `You must always be in a correct, clean, and neat uniform; have your hair neatly
+trimmed; be freshly shaven; and have shoe shined and hat squared.` counts as four sentences.
+The source appears to have counted such lists as one sentence. The large FKGL difference in
+Kincaid's passage 12 (4.28) comes from this.
+
 A blank line ends the sentence, even when the paragraph ends without a mark. Lines of verse
 separated by blank lines count as separate sentences.
 

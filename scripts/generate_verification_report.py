@@ -503,16 +503,23 @@ _KINCAID_GEREKCE_ARI = _iki(
     "spaces is correct.",
 )
 _KINCAID_GEREKCE_FKGL = _iki(
-    "Aynı elle sayım kaynağı. Pasaj başına sapma 18'in 15'inde 0,6'nın "
-    "altında; pasaj 12 aykırı (-4,28) ve o pasaj FRE bandını da tutturmuyor, "
-    "yani sapma tek bir pasajda yoğunlaşıyor. Ortalamalar arasındaki fark "
-    "0,37 sınıf düzeyi — okunabilirlik sınıflandırmasını değiştirmeyecek "
-    "kadar küçük.",
-    "Same hand-counting source. The per-passage deviation is below 0.6 in 15 "
-    "of the 18 passages; passage 12 is an outlier (-4.28) and also misses its "
-    "FRE band, so the deviation is concentrated in a single passage. The "
-    "difference between the means is 0.37 grade levels — too small to change "
-    "the readability classification.",
+    "İki kaynağı var. Kaynak sayımı 1975'te elle yaptı. Ayrıca sıralamayı "
+    "ayıran noktalı virgülleri tümce sonu saymamış görünüyor. Araç her noktalı "
+    "virgülü tümce sonu sayıyor: Kincaid ve ark. noktalı virgülün genellikle "
+    "bağımsız tümceciği gösterdiğini yazıyor (s.38), bu ayrım insan yargısı "
+    "gerektiriyor (Sınırlılıklar sayfası). En büyük iki sapma noktalı virgülle "
+    "sıralama içeren pasajlarda: 12 (-4,28) ve 5 (-1,05). Pasaj başına sapma "
+    "18'in 15'inde 0,6'nın altında. Ortalamalar arasındaki fark 0,37 sınıf "
+    "düzeyi — okunabilirlik sınıflandırmasını değiştirmeyecek kadar küçük.",
+    "Two causes. The source counted by hand in 1975. It also appears not to "
+    "have counted semicolons that separate list items as sentence ends. The "
+    "tool counts every semicolon as a sentence end: Kincaid et al. write that "
+    "a semicolon usually marks an independent clause (p.38), and that "
+    "distinction needs human judgment (Limitations page). The two largest "
+    "deviations are in passages with lists separated by semicolons: 12 "
+    "(-4.28) and 5 (-1.05). The per-passage deviation is below 0.6 in 15 of "
+    "the 18 passages. The difference between the means is 0.37 grade levels — "
+    "too small to change the readability classification.",
 )
 
 

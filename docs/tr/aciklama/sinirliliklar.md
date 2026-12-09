@@ -131,6 +131,15 @@ değil de bir ad ya da öbek gelirse o da ayrı tümce sayılır. `…bir subaya
 Napolyon Bonapart.` iki tümcedir. Tümceyle ad öbeğini ayırmak için yüklemi bulmak gerekir, tümce
 kuralı ise yalnız yazıma bakar.
 
+Flesch ve Flesch-Kincaid'de (`flesch_reading_ease`, `flesch_kincaid_grade`) her noktalı virgül
+tümceyi bitirir. Kincaid vd. (1975, s.38) noktalı virgülün genellikle bağımsız tümceciği
+gösterdiğini yazar. Hangi noktalı virgülün bağımsız tümceciği ayırdığına karar vermek insan
+yargısı gerektirir. Bu yüzden bu ayrım uygulanmaz. Sıralamayı ayıran noktalı virgül de tümce
+bitirir. `You must always be in a correct, clean, and neat uniform; have your hair neatly
+trimmed; be freshly shaven; and have shoe shined and hat squared.` dört tümce sayılır. Kaynak
+böyle sıralamaları tek tümce saymış görünür. Kincaid'in 12. pasajındaki büyük FKGL farkı (4,28)
+buradan gelir.
+
 Boş satır tümceyi bitirir, paragraf işaretsiz bitse de. Boş satırla ayrılmış dizeler (şiir)
 ayrı tümce sayılır.
 

@@ -391,7 +391,7 @@ Bu satırlar dile bağlı değildir, iki dilde aynı sonucu verir. Bir anahtarı
 
 **`ari` sapması:** Kaynağın sayıları 1975'te daktiloya takılı mekanik bir sayaçla **elle** üretildi (Ek B, ARI talimatı). 18 pasajın 17'sinde, kaynağın ARI'sını verecek vuruş sayısı aracın saydığının 0,996-1,041 katı — yani birkaç karakterlik fark. Pasaj 2 aykırı (oran 1,145) ve kaynağın kendi iki sayısı orada çelişiyor: Tablo 1'in ARI 20,3'ü vuruş/sözcük 6,270 gerektiriyor, metnin gerçek değeri 5,475; üstelik o ARI'nın ima ettiği sözcük/tümce FKGL'yi 18,70 yapıyor, oysa Tablo 2 16,7 basmış. Aracın vuruş tanımı ayrıca sınandı: boşluğu sayıma katmak farkı 0,49'dan 4,20'ye çıkarıyor, yani boşluksuz sayım doğru.
 
-**`flesch_kincaid_grade` sapması:** Aynı elle sayım kaynağı. Pasaj başına sapma 18'in 15'inde 0,6'nın altında; pasaj 12 aykırı (-4,28) ve o pasaj FRE bandını da tutturmuyor, yani sapma tek bir pasajda yoğunlaşıyor. Ortalamalar arasındaki fark 0,37 sınıf düzeyi — okunabilirlik sınıflandırmasını değiştirmeyecek kadar küçük.
+**`flesch_kincaid_grade` sapması:** İki kaynağı var. Kaynak sayımı 1975'te elle yaptı. Ayrıca sıralamayı ayıran noktalı virgülleri tümce sonu saymamış görünüyor. Araç her noktalı virgülü tümce sonu sayıyor: Kincaid ve ark. noktalı virgülün genellikle bağımsız tümceciği gösterdiğini yazıyor (s.38), bu ayrım insan yargısı gerektiriyor (Sınırlılıklar sayfası). En büyük iki sapma noktalı virgülle sıralama içeren pasajlarda: 12 (-4,28) ve 5 (-1,05). Pasaj başına sapma 18'in 15'inde 0,6'nın altında. Ortalamalar arasındaki fark 0,37 sınıf düzeyi — okunabilirlik sınıflandırmasını değiştirmeyecek kadar küçük.
 
 ### 🔍 Açık — doğrulanabilir, henüz doğrulanmadı
 

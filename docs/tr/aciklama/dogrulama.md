@@ -54,8 +54,10 @@ Bir öznitelik, mümkün olduğunda birden çok yayımlanmış örnekle sınanm�
 
 Bugünkü durum: **141 aday özniteliğin 23'ü doğrulanmış** (✅), 118'i 🔍 açıktır. Türkçede 🟡 yoktur;
 İngilizcede iki öznitelik 🟡: `ari` kaynaktan %4,0 (0,49 puan), `flesch_kincaid_grade` %3,1
-(0,33 puan) sapar. İkisinin de nedeni, kaynağın 1975'te karakterleri elle saymasıdır; parça
-parça sayılar [doğrulama raporunun](../../dogrulama-raporu.md) ekindedir.
+(0,33 puan) sapar. İkisinde de kaynak sayımı 1975'te elle yapmıştır. `flesch_kincaid_grade`
+farkının bir nedeni daha vardır. Kaynak sıralamayı ayıran noktalı virgülleri tümce sonu saymamış
+görünür, araç her noktalı virgülü sayar ([Sınırlılıklar](sinirliliklar.md)). Parça parça
+sayılar [doğrulama raporunun](../../dogrulama-raporu.md) ekindedir.
 
 Tolerans yayımlanan değerin **%1'i** (göreli tolerans, İng. *relative tolerance*). Kaynaklar ara değerleri
 yuvarlayarak verdiği için tam eşitlik beklenmez.

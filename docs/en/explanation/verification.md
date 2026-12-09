@@ -56,8 +56,10 @@ published example.
 Where things stand today: **23 of the 141 candidate features are verified** (✅),
 118 are 🔍 open. Turkish has no 🟡; in English two features are 🟡: `ari` deviates from the
 source by 4.0% (0.49 points), `flesch_kincaid_grade` by 3.1% (0.33 points). For both, the
-reason is that the source counted characters by hand in 1975; the passage-by-passage numbers
-are in the appendix of the [verification report](../../verification-report.md).
+source counted by hand in 1975. The `flesch_kincaid_grade` difference has one more cause. The
+source appears not to have counted semicolons that separate list items as sentence ends, while
+the tool counts every semicolon ([Limitations](limitations.md)). The passage-by-passage
+numbers are in the appendix of the [verification report](../../verification-report.md).
 
 The tolerance is **1% of the published value** (relative). Sources print
 rounded intermediate values, so exact equality is not expected.
