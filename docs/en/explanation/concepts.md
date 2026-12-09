@@ -124,14 +124,35 @@ words Akana can analyze.
 
 A sentence ends at:
 
-- **`.` `?` `!` `…`**: always end a sentence. The ellipsis can also be written `...`.
+- **`.` `?` `!` `…`**: end a sentence. The ellipsis can also be written `...`. When a word
+  starting with a lowercase letter follows, they may not (below).
 - **Marks in a row** (`?!`, `!!!`) count as one sentence end.
 - **`:`**: ends a sentence when a word starting with a capital, a quote, a dash or an
   opening bracket follows. When a lowercase word or a number follows (a list, an
   explanation, `10:30`), it does not.
+- **the end of a paragraph**: the sentence ends before a blank line even when the paragraph
+  ends without a mark (a heading, a signature). There are three exceptions. When the paragraph
+  ends with `:`, the colon rule decides. When it ends with a comma, the sentence goes on. When
+  it ends with a letter and the next paragraph begins in lowercase, the sentence goes on too.
 - **the end of the text**, even without a mark.
 
-In Turkish, three rules apply to the dot after an abbreviation:
+A sentence begins with a capital. So after `?`, `!` or `…` a word starting with a lowercase
+letter does not begin a new sentence (`Are you coming? he asked.`). A closing quote or a
+closing bracket may come between (`"Go!" he said.`, `The collapse (or is it indifference?) is
+such that…`). A dash is not skipped, because it can also open a new turn in a dialogue. A
+spaced ellipsis (`. . .`) is an ellipsis too. After a dot, a lowercase word continues the
+sentence only when a closing quote comes between (`"I'll come tomorrow." he said.`). A comma
+after a closing quote continues the sentence, even before a capital (`"Go!", Tom said.`). A
+capital after a closing quote ends the sentence. So does a blank line.
+
+A closing quote stays in the sentence before it, an opening quote moves to the sentence
+after it. A straight quote (`"`, `'`) can open or close. A straight quote with a space before
+it and none after it counts as opening.
+
+A dot before a comma does not end a sentence, because it is the dot of an abbreviation, an
+ordinal or an ellipsis (`Ford Motor Co., Detroit`, `name, address, etc., are required`).
+
+In Turkish, five rules apply to the dot after an abbreviation:
 
 - **Abbreviations written with a capital** (`Dr.`, `Cad.`, `Ltd.`) do not end a sentence.
   These abbreviations lead into the name after them.
@@ -139,6 +160,17 @@ In Turkish, three rules apply to the dot after an abbreviation:
   follows, and do not when a lowercase letter follows.
 - **`bkz.`** (*bakınız*, "see") does not end a sentence even before a capital, because the
   place referred to follows it (`bkz. Ek 2`).
+- **Abbreviations in the abbreviation list** (`No.`, `sf.`, `Fr.`) do not end a sentence when a
+  lowercase letter or a digit follows (`Kapı No. 5`). The inner dot of a multi-part
+  abbreviation never ends one (`Arş. Gör.`). The list rests on the Turkish Language
+  Association's abbreviation index (TDK, Kısaltmalar Dizini) and Akana's abbreviation list.
+  English company types, frequent in translated news (`Co.`, `Corp.`, `Inc.`), are in the list
+  too. An entry is recognized as written: `Org.` is an abbreviation, `org.` is not. Entries
+  spelled like a real word (`top.`, `tel.`) and single letters are not in the list.
+- **`St.`** does not end a sentence even before a capital, because a proper name follows it
+  (`St. Petersburg`, `St. Joseph Lisesi`).
+
+A blank line after the dot of an abbreviation ends the sentence.
 
 In English, abbreviations that spaCy keeps together with their dot (`Dr.`, `Jan.`) do not end
 a sentence.
@@ -152,6 +184,12 @@ a sentence.
 | `The meeting began at 10:30.` | 1 |
 | `Dr. Smith arrived.` | 1 |
 | `Elma, armut vb. Sonra eve döndük.` | 2: a capital after `vb.` |
+| `"Where?" he asked.` | 1: lowercase after `?` |
+| `"Where?" Tom asked.` | 2: a capital after a closing quote |
+| `"Go!", Tom said.` | 1: a comma after a closing quote |
+| `It was (sadly!) true.` | 1: lowercase after a closing bracket |
+| `Ford Motor Co., Detroit, grew.` | 1: a dot before a comma |
+| `A heading`, a blank line, `The text begins.` | 2: the end of a paragraph |
 | `He came and went` | 1: no mark; the text ends |
 
 A sentence's length is the number of words in it. A sentence made only of a number is a
@@ -190,6 +228,11 @@ formula is computed the way its source computed it.
 | RIX | Any piece bounded by white space is a word; a word is long with 7 or more characters once hyphens, punctuation and brackets are left out | A colon and a semicolon also end a sentence; `"Where?" he asked.` is one sentence | Anderson (1983) p.495 |
 | Kalyoncu's four formulas and their components | A number counts as the words of its reading: `1968`, "bin dokuz yüz altmış sekiz", is 5 words | General rule | Kalyoncu (2025) p.xiii |
 | Coleman-Liau | Length is counted in letters. Only words with a letter and no digit enter the letter average. `1999` and `1962'de` are left out of it but count as words in the sentence rate | General rule | Coleman & Liau (1975) p.284 |
+
+Of the formulas in the table, those with a sentence rule of their own (Çetinkaya-Uzun, Flesch,
+Flesch-Kincaid, RIX) do not use the rules for a lowercase word and for the end of a paragraph.
+RIX's source sets its own rule for direct speech. The abbreviation rules, `St.`, the dot before
+a comma and the blank line after an abbreviation apply in these formulas too.
 
 The word length in letters (`word_letter_mean`) is computed the same way (Mendenhall 1887,
 p.239). The word length in characters (`word_len_mean`) counts every word and every

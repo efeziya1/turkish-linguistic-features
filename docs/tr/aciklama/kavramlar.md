@@ -122,14 +122,34 @@ formülleri kendi kaynaklarının kuralını (aşağıda), `morphological_akana`
 
 Tümceyi (İng. *sentence*) bitirenler:
 
-- **`.` `?` `!` `…`**: her zaman tümce bitirir. Üç nokta `...` diye de yazılabilir.
+- **`.` `?` `!` `…`**: tümce bitirir. Üç nokta `...` diye de yazılabilir. Ardından küçük
+  harfle başlayan bir sözcük geliyorsa bitirmeyebilir (aşağıda).
 - **Art arda gelen işaretler** (`?!`, `!!!`) tek bir tümce sonu sayılır.
 - **`:`**: ardından büyük harfle başlayan bir sözcük, tırnak, çizgi ya da açılış ayracı
   geliyorsa tümce bitirir. Küçük harf ya da sayı geliyorsa (liste, açıklama, `10:30`)
   bitirmez.
+- **paragraf sonu**: boş satırdan önceki paragraf işaretsiz bitse de (ara başlık, imza) tümce
+  orada biter. Üç istisnası var. Paragraf `:` ile bitiyorsa iki nokta kuralı karar verir.
+  Paragraf virgülle bitiyorsa tümce sürer. Paragraf harfle bitip sonraki paragraf küçük harfle
+  başlıyorsa da tümce sürer.
 - **metnin sonu**: işaret olmasa da.
 
-Türkçede kısaltmadan sonraki nokta için üç kural var:
+Tümce büyük harfle başlar. Bu yüzden `?`, `!` ya da `…`'dan sonra küçük harfle başlayan bir
+sözcük gelirse tümce bitmez (`Geliyor musun? diye sordu.`). Araya kapanış tırnağı ya da kapanan
+ayraç girebilir (`"Gel!" dedi.`, `Bu önemli(!) adamları zapt eder.`). Çizgi atlanmaz, çünkü yeni
+bir konuşma sırası da açabilir. Boşluklu üç nokta (`. . .`) da üç noktadır. Noktadan sonra küçük
+harfli sözcük, ancak araya kapanış tırnağı girmişse tümceyi sürdürür (`"Yarın gelirim." dedi.`).
+Kapanış tırnağından sonra virgül gelirse tümce sürer, ardından büyük harf gelse de (`"Gel!", Ali
+dedi.`). Kapanış tırnağından sonra büyük harf gelirse tümce biter. Araya boş satır girmişse de
+biter.
+
+Kapanış tırnağı önceki tümcede kalır, açılış tırnağı sonraki tümceye geçer. Düz tırnak (`"`,
+`'`) hem açar hem kapar. Önünde boşluk olup arkasında olmayan düz tırnak açılış sayılır.
+
+Virgülden önceki nokta tümce bitirmez, çünkü bir kısaltmanın, sıra sayısının ya da üç noktanın
+noktasıdır (`Ford Motor Co., Detroit`, `İş Bankası Yay., 2008`).
+
+Türkçede kısaltmadan sonraki nokta için beş kural var:
 
 - **Büyük harfle yazılan kısaltmalar** (`Dr.`, `Cad.`, `Ltd.`) tümce bitirmez. Bu kısaltmalar
   ardındaki ada bağlanır.
@@ -137,6 +157,16 @@ Türkçede kısaltmadan sonraki nokta için üç kural var:
   bitirir, küçük harf gelirse bitirmez.
 - **`bkz.`** (bakınız) ardından büyük harf gelse de tümce bitirmez, çünkü onu gösterilen yer
   izler (`bkz. Ek 2`).
+- **Kısaltma listesindekiler** (`No.`, `sf.`, `Fr.`) ardından küçük harf ya da rakam gelirse
+  tümce bitirmez (`Kapı No. 5`). Çok parçalı bir kısaltmanın iç noktası hiç bitirmez
+  (`Arş. Gör.`). Liste TDK'nın Kısaltmalar Dizini'ne ve Akana'nın kısaltma listesine dayanır.
+  Çeviri haber metinlerinde sık geçen İngilizce şirket türleri (`Co.`, `Corp.`, `Inc.`) de
+  listededir. Yazıldığı gibi tanınır: `Org.` kısaltmadır, `org.` değildir. Gerçek bir sözcükle
+  aynı yazılanlar (`top.`, `tel.`) ve tek harfliler listede yoktur.
+- **`St.`** ardından büyük harf gelse de tümce bitirmez, çünkü bir özel addan önce gelir
+  (`St. Petersburg`, `St. Joseph Lisesi`).
+
+Kısaltmanın noktasından sonra boş satır geliyorsa tümce biter.
 
 İngilizcede spaCy'nin noktasıyla birlikte tek parça tuttuğu kısaltmalar (`Dr.`, `Jan.`)
 tümce bitirmez.
@@ -151,6 +181,15 @@ tümce bitirmez.
 | `Dr. Ayşe geldi.` | 1 |
 | `Elma, armut vb. Sonra eve döndük.` | 2: `vb.` sonrası büyük harf |
 | `Ayrıntı için bkz. Ek 2.` | 1: `bkz.` tümce bitirmez |
+| `"Gel!" dedi ve gitti.` | 1: `!` sonrası küçük harf |
+| `Geliyor musun? diye sordu.` | 1: `?` sonrası küçük harf |
+| `"Nereye?" Ali sordu.` | 2: kapanış tırnağından sonra büyük harf |
+| `Kapı No. 5 açık.` | 1: listedeki kısaltmadan sonra rakam |
+| `Bu önemli(!) adamları zapt eder.` | 1: kapanan ayraçtan sonra küçük harf |
+| `"Gel!", Ali dedi.` | 1: kapanış tırnağından sonra virgül |
+| `St. Joseph Lisesi'ne girdi.` | 1: `St.` tümce bitirmez |
+| `Ford Motor Co., Detroit'te kuruldu.` | 1: virgülden önceki nokta |
+| `Ara başlık`, boş satır, `Metin başlıyor.` | 2: paragraf sonu |
 | `Geldi ve gitti` | 1: işaret yok, metin bitiyor |
 
 Tümce uzunluğu tümcedeki sözcük sayısıdır. Yalnız sayıdan oluşan tümce de tümcedir:
@@ -189,6 +228,11 @@ kaynağın hesapladığı biçimde hesaplanır.
 | RIX | Boşlukla sınırlanan her parça sözcüktür; tire, noktalama ve ayraç atılınca 7 ya da daha fazla karakteri olan sözcük uzundur | İki nokta ve noktalı virgül de tümce bitirir; `"Where?" he asked.` tek tümcedir | Anderson (1983) s.495 |
 | Kalyoncu'nun dört formülü ve bileşenleri | Sayı, okunuşundaki sözcüklerle sayılır: `1968`, "bin dokuz yüz altmış sekiz" olarak 5 sözcüktür | Genel kural | Kalyoncu (2025) s.xiii |
 | Coleman-Liau | Uzunluk harfle sayılır. Harf ortalamasına yalnız harfi olan ve rakamı olmayan sözcükler girer. `1999` ve `1962'de` bu ortalamaya girmez, tümce oranında sözcük sayılır | Genel kural | Coleman & Liau (1975) s.284 |
+
+Tablodaki formüllerden kendi tümce kuralı olanlarda (Çetinkaya-Uzun, Flesch, Flesch-Kincaid,
+RIX) küçük harfin tümceyi sürdürmesi ve paragraf sonu kuralları uygulanmaz. RIX'in kaynağı
+doğrudan konuşma için kendi kuralını koyar. Kısaltma kuralları, `St.`, virgülden önceki nokta
+ve kısaltmadan sonraki boş satır bu formüllerde de geçerlidir.
 
 Harfle ölçülen sözcük uzunluğu (`word_letter_mean`) da aynı biçimde hesaplanır
 (Mendenhall 1887, s.239). Karakterle ölçülen sözcük uzunluğu (`word_len_mean`) ise

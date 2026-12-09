@@ -15,8 +15,8 @@ and the default word:
 
 | Language | Columnists | Sentences |
 |---|---:|---:|
-| Turkish | 137 | 198,358 |
-| English | 30 | 52,743 |
+| Turkish | 137 | 197,942 |
+| English | 30 | 52,668 |
 
 A column is a **single genre**. Sentence length also varies with genre, so the thresholds
 may come out differently for novels, technical writing, transcripts, poetry or children's
@@ -123,6 +123,24 @@ single line break does not count. If the text has no blank lines, the whole
 text counts as one paragraph; this is common in text extracted from PDF and
 EPUB. If a text longer than 1000 words has no paragraph boundary at all, a
 `ParagraphStructureWarning` is issued.
+
+### Sentence boundaries follow the writing
+
+The sentence rule assumes that a sentence begins with a capital. A lowercase word after `?`,
+`!` or `…` continues the sentence (`Are you coming? he asked.` is one sentence). When the author
+began a new sentence in lowercase, two sentences become one. `Biliyor musunuz? kavramlar
+değişti mi, her şey değişiyor.` counts as one sentence. A sentence that ends with an
+abbreviation from the list joins the next one when that one begins with a number
+(`Elma, armut vb. 1999'da fiyatlar arttı.`).
+
+A capital after a colon ends the sentence. The rule rests on the sentence definitions of the
+readability sources (Kincaid et al. 1975, Çetinkaya 2010, Anderson 1983). When a name or a
+phrase follows the colon instead of a sentence, it counts as a sentence too. `…attention
+turned to a young officer: Napoleon Bonaparte.` is two sentences. Telling a sentence from a
+noun phrase needs the predicate, and the sentence rule looks only at the writing.
+
+A blank line ends the sentence, even when the paragraph ends without a mark. Lines of verse
+separated by blank lines count as separate sentences.
 
 ### What the syllable count reads aloud, and what it skips
 

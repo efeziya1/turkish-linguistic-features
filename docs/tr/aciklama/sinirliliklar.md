@@ -14,8 +14,8 @@ tümce uzunluğu dağılımının 15. ve 85. yüzdeliğinden türetildi:
 
 | Dil | Yazar | Tümce |
 |---|---:|---:|
-| Türkçe | 137 | 198.358 |
-| İngilizce | 30 | 52.743 |
+| Türkçe | 137 | 197.942 |
+| İngilizce | 30 | 52.668 |
 
 Köşe yazısı **tek bir tür**. Tümce uzunluğu metin türüne göre de değiştiği için roman,
 teknik metin, konuşma dökümü, şiir ya da çocuk kitabında eşikler farklı çıkabilir. İki
@@ -116,6 +116,23 @@ Bunlardan Türkçede beşi, İngilizcede dördü üretilir.
 satır sonu paragraf saymaz. Metinde boş satır yoksa metnin tamamı tek paragraf
 sayılır; bu, PDF ve EPUB'dan çıkarılan metinlerde sık olur. 1000 sözcüğü geçen
 bir metinde hiç paragraf sınırı yoksa `ParagraphStructureWarning` uyarısı verilir.
+
+### Tümce sınırı yazıma göre belirlenir
+
+Tümce kuralı tümcenin büyük harfle başladığını varsayar. `?`, `!` ya da `…`'dan sonra küçük
+harfle başlayan sözcük tümceyi sürdürür sayılır (`Geliyor musun? diye sordu.` tek tümcedir).
+Yazar yeni bir tümceyi küçük harfle başlatmışsa iki tümce bire iner. `Biliyor musunuz? kavramlar
+değişti mi, her şey değişiyor.` tek tümce sayılır. Listedeki bir kısaltmayla biten tümcenin
+ardından sayıyla başlayan tümce de öncekiyle birleşir (`Elma, armut vb. 1999'da fiyatlar arttı.`).
+
+İki noktadan sonra büyük harf gelirse tümce biter. Bu kural okunabilirlik kaynaklarının tümce
+tanımına dayanır (Kincaid vd. 1975, Çetinkaya 2010, Anderson 1983). İki noktadan sonra tümce
+değil de bir ad ya da öbek gelirse o da ayrı tümce sayılır. `…bir subaya yoğunlaşmaya başladı:
+Napolyon Bonapart.` iki tümcedir. Tümceyle ad öbeğini ayırmak için yüklemi bulmak gerekir, tümce
+kuralı ise yalnız yazıma bakar.
+
+Boş satır tümceyi bitirir, paragraf işaretsiz bitse de. Boş satırla ayrılmış dizeler (şiir)
+ayrı tümce sayılır.
 
 ### Seslem sayımında okunuşla sayılanlar ve atlananlar
 

@@ -127,15 +127,37 @@ lemma-based values change.
   read by its name (`b` = be; Turkish `ğ` = yumuşak ge and `w` = dabılyu, 3 each).
 - **Turkish Roman numerals** of two or more letters are read as numbers (`III’te` = üçte), and
   with a dot as ordinals (`XVI. yüzyıl` = on altıncı).
-- **Threshold calibration re-measured with 0.4.0:** Turkish columns now give 198,358 sentences
-  (was 198,225) and English columns 52,743 (was 52,745); the thresholds (TR 4/17, EN 8/32) do
-  not change.
+- **Threshold calibration re-measured with 0.4.0** and its sentence rule: Turkish columns now
+  give 197,942 sentences (was 198,225) and English columns 52,668 (was 52,745); the thresholds
+  (TR 4/17, EN 8/32) do not change.
 - **Faster analysis**, Turkish above all: spaCy's Turkish lemmatizer is no longer loaded (the
   lemmas come from Akana), and words and syllables are counted once per text. Values do not
   change.
 - `segment_text` counts words exactly as `analyze` does: `geldi.Sonra` is two words where a
   sentence ends inside it, so a segment of `segment_size` words has that many in `analyze`.
   Counting by words now needs the language's spaCy model (only its tokenizer runs).
+- **Sentence rule:** a sentence begins with a capital, so a lowercase word after `?`, `!` or
+  `…` no longer starts a new sentence, even after a closing quote or bracket (`Geliyor musun?
+  diye sordu.`, `"Gel!" dedi.`, `Bu önemli(!) adamları…`). After `.` the sentence goes on only
+  when a closing quote comes between (`"Yarın gelirim." dedi.`). A comma after a closing quote
+  continues the sentence (`"Gel!", Ali dedi.`). A spaced ellipsis (`. . .`) counts as one. A
+  straight quote (`"`, `'`) with a space before it and none after it now opens the next
+  sentence.
+- **Paragraphs end sentences:** a blank line now ends the sentence even when the paragraph has
+  no final mark (headings, signatures). It does not when the paragraph ends with a comma, or
+  with a letter before a paragraph that begins in lowercase; after a colon the colon rule
+  decides.
+- The two rules above apply to the default rule only: the readability formulas with a sentence
+  rule of their own (Çetinkaya-Uzun, Flesch, Flesch-Kincaid, RIX) keep their source's rule.
+  Sentence counts and the features built on them change: Turkish columns have 0.2% fewer
+  sentences, Turkish novels 3.1% fewer, English columns 0.1% fewer.
+- **Abbreviations in the sentence rule**, in every rule: the dot of an abbreviation from the
+  Turkish Language Association's abbreviation index or Akana's list does not end a sentence
+  before a lowercase word or a digit (`Kapı No. 5`, `sf. 192`); the inner dot of a multi-part
+  abbreviation never does (`Arş. Gör.`). `Co.`, `Corp.` and `Inc.` are in the list; `St.` never
+  ends a sentence (`St. Petersburg`); a dot before a comma never ends one (`Ford Motor Co.,
+  Detroit`); a blank line after an abbreviation does. Abbreviations are matched as written
+  (`Org.`, not `org.`); entries spelled like real words and single letters are left out.
 - The participle -ası (`gelesi`) counts as a verbal in `kalyoncu_*`, and the Turkish stem
   stops before it, as before other verbals.
 - CSV headers are matched regardless of case and of spaces at either end (`TEXT`,
