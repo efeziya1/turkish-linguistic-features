@@ -183,7 +183,7 @@ def _sentences_and_words(
     - Groups that need a tag per word take it from the first word token inside the word
       (``word_alignment``, 2026-10-07, Efe).
     """
-    cumleler = kural_cumleleri(surface_tokens, lang)
+    cumleler = kural_cumleleri(surface_tokens, lang, metin=raw_text)
     kesimler = tumce_kesimleri(raw_text, cumleler)
     birimler = word_units(raw_text, lang, kesimler)       # as kelime_birimleri, read once
     kelimeler = [b for b, kelime_mi, _, _ in birimler if kelime_mi]
@@ -447,7 +447,8 @@ def _extract_features(
     if istiyor("readability"):
         feats.update(_general_formulas(raw_text, kelimeler, semboller, surface_tokens, lang))
         if lang == "tr":
-            feats.update(_turkish_formulas(kelimeler, semboller, heceler, surface_tokens))
+            feats.update(_turkish_formulas(kelimeler, semboller, heceler, surface_tokens,
+                                           raw_text))
             # Kalyoncu (2025) K1–K4 Akana ister; girdi yoksa ölçülemez (K4), anahtar yine üretilir.
             if wv.morphemes is not None:
                 # Kalıplaşmış biçimin çekimli kökleri, sözcüğün etiketli tokenından (KL, 2. kural).
@@ -460,7 +461,8 @@ def _extract_features(
             else:
                 feats.update(dict.fromkeys(KALYONCU_KEYS, math.nan))
         else:
-            feats.update(_english_formulas(kelimeler, semboller, heceler, surface_tokens))
+            feats.update(_english_formulas(kelimeler, semboller, heceler, surface_tokens,
+                                           raw_text))
 
     # ── punctuation (23) ──────────────────────────────────────────────
     if istiyor("punctuation"):

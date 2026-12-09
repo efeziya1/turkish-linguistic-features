@@ -579,6 +579,217 @@ def test_kural_cumleleri_acilis_tirnagi_sonraki_cumleye_gecer():
     assert cumleler == [["Geldi", "."], ["“", "Gel", "!", "”"]]
 
 
+def _tumce_sayisi(metin: str, lang: str = "tr") -> int:
+    return len(kural_cumleleri(_tok(metin, lang), lang, metin=metin))
+
+
+@pytest.mark.parametrize("metin, lang, beklenen", [
+    ('"Gel!" dedi ve gitti.', "tr", 1),
+    ("Geliyor musun? diye sordu.", "tr", 1),
+    ("Bilmem… belki gelir.", "tr", 1),
+    ('"Yarın gelirim." dedi.', "tr", 1),
+    ("Bilmiyorum... belki gelir.", "tr", 1),         # düz üç nokta da
+    ("Bir peygamber . . . değil, bir deha.", "tr", 1),  # boşluklu üç nokta da
+    ("high rates . . . but unless he fixes it.", "en", 1),
+    ("Geldi. . Sonra gitti.", "tr", 2),              # büyük harf yine bitirir
+    ('"Where?" he asked.', "en", 1),
+    # kapanış tırnağından sonra virgül: harf büyük de olsa küçük de olsa tümce sürer
+    ('"Gel!", dedi.', "tr", 1),
+    ('"Yarın gelirim.", dedi.', "tr", 1),
+    ('"Gel!", Ali dedi.', "tr", 1),
+    # kapanan ayraçtan sonra da sürer (2026-12-09, Efe); tire atlanmaz
+    ("Bu önemli(!) adamları zapt eder.", "tr", 1),
+    ("Ben (ne yapalım?) devam ettim.", "tr", 1),
+    ('("Yarın gelirim.") dedi.', "tr", 1),
+    ("The collapse (or is it indifference?) is such that.", "en", 1),
+    ("Gerçekten (vs.) bulundu.", "tr", 1),
+    ("Bitti (sonunda!) Yarın başlarız.", "tr", 2),
+    ("— Nasılsınız? — iyiyim.", "tr", 2),
+    # büyük harf tümceyi bitirir, tırnaktan sonra da
+    ('"Nereye?" Ali sordu.', "tr", 2),
+    # tırnaksız nokta + küçük harf tümce içi bir yapı değil
+    ("Geldi. sonra gitti.", "tr", 2),
+])
+def test_kucuk_harf_tumceyi_surdurur(metin, lang, beklenen):
+    """Tümce büyük harfle başlar: ``? ! …``tan sonra küçük harf tümceyi sürdürür; ``.``tan sonra
+    yalnız araya kapanış tırnağı girmişse. Kapanış tırnağından sonra virgül tümceyi sürdürür
+    (2026-12-09, Efe)."""
+    assert _tumce_sayisi(metin, lang) == beklenen
+
+
+def test_kucuk_harf_paragraf_sinirini_asmaz():
+    """Yeni paragraf yeni tümcedir: araya boş satır girince küçük harf tümceyi sürdürmez
+    (2026-12-09, Efe)."""
+    assert _tumce_sayisi("Yine en başa dönüyoruz!\n\ni) Koskoca general geldi.") == 2
+    assert _tumce_sayisi("Bilmem…\n\nbelki gelir.") == 2
+    assert _tumce_sayisi("Bilmem…\nbelki gelir.") == 1          # tek satır sonu paragraf değil
+    assert _tumce_sayisi('"Gel!"\n\ndiye bağırdı.') == 2        # kapanış tırnağından sonra da
+
+
+@pytest.mark.parametrize("metin, beklenen", [
+    ("AKŞENER'İN MEDYA BASKISI\n\nGeçen hafta konuştu.", 2),  # ara başlık
+    ("Yazı burada bitiyor\n\nYeni yazı başlıyor.", 2),         # noktası unutulmuş paragraf
+    ("Gerekçeler şunlardır:\n\n1) Birinci gerekçe.", 1),       # iki nokta + rakam: sürer
+    ("Gerekçeler şunlardır:\n\nBirinci gerekçe budur.", 2),    # iki nokta + büyük harf: biter
+    ("Gerekçeler şunlardır:\n\n* Birinci gerekçe.", 1),        # madde imi de sürer
+    ("31 Aralık 2011 / 03:44\n\nYazı düşündürücü.", 2),        # saatteki iki nokta istisna değil
+    ("Yasama şikâyetçi,\n\nYürütme şikâyetçi.", 1),            # virgül: sürer
+    ("bu projenin hayata geçmesi adına\n\nbir ilktir.", 1),    # harf + küçük harf: sürer
+    ("Yine en başa dönüyoruz!\n\ni) Koskoca general geldi.", 2),  # ünlem: karar değişmez
+    ("Yazı burada bitiyor\nyeni satır sürüyor.", 1),           # tek satır sonu paragraf değil
+])
+def test_paragraf_sonu_tumce_sonudur(metin, beklenen):
+    """Paragraf sonu tümce sonudur; iki nokta, virgül ve harf + küçük harf istisnaları
+    (2026-12-09, Efe)."""
+    assert _tumce_sayisi(metin) == beklenen
+
+
+def test_paragraf_kurali_formul_kurallarina_girmez():
+    """Paragraf kuralı yalnız varsayılan kuralda."""
+    from turkish_linguistic_features.units.sentences import _CUMLE_SONU, _PARAGRAF_BITIRIR
+
+    metin = "Yazı burada bitiyor\n\nYeni yazı başlıyor."
+    for kume in ("kincaid", "cetinkaya", "anderson"):
+        assert cumle_sayisi(_tok(metin, "tr"), _CUMLE_SONU[kume], "tr", metin=metin,
+                            paragraf_biter=_PARAGRAF_BITIRIR[kume]) == 1
+
+
+@pytest.mark.parametrize("metin, lang, beklenen", [
+    ("Ford Motor Co., Detroit'te kuruldu.", "tr", 1),
+    ("Anılarım (İş Bankası Yay., 2008) çıktı.", "tr", 1),
+    ("Elma, armut vb., Ali de getirdi.", "tr", 1),
+    ("Name, address, etc., are required.", "en", 1),
+    ("Bitti. , Yarın başlarız.", "tr", 1),            # yazım hatası da birleşir
+])
+def test_virgulden_onceki_nokta_bitirmez(metin, lang, beklenen):
+    """Virgülden önceki nokta tümce bitirmez (2026-12-09, Efe)."""
+    assert _tumce_sayisi(metin, lang) == beklenen
+
+
+@pytest.mark.parametrize("metin, beklenen", [
+    ("General Electric Co. yöneticisi geldi.", 1),
+    ("Grumman Corp. 12 uçak aldı.", 1),
+    ("Sun Microsystems Inc. ve Tandem geldi.", 1),
+    ("Grumman Corp. Bugün açıkladı.", 2),             # büyük harften önce karar değişmez
+])
+def test_sirket_kisaltmalari(metin, beklenen):
+    """Co., Corp., Inc., Cos. kısaltma listesinde (2026-12-09, Efe)."""
+    assert _tumce_sayisi(metin) == beklenen
+
+
+@pytest.mark.parametrize("metin, beklenen", [
+    ("İstanbul'da St. Joseph Lisesi'ne girmiş.", 1),
+    ("Gogol'den, kışın St. Petersburg'da asla paltosuz dolaşmaz.", 1),
+    ("Moskova-St. Petersburg hattı açıldı.", 1),
+    ("Yolu St.\n\nPetersburg'a çıktı.", 2),                   # boş satır yine bitirir
+])
+def test_st_tumce_bitirmez(metin, beklenen):
+    """``St.`` ardından büyük harf gelse de tümce bitirmez (2026-12-09, Efe)."""
+    assert _tumce_sayisi(metin) == beklenen
+
+
+def test_kisaltma_paragraf_sinirini_asmaz():
+    """Kısaltmanın noktasından sonra boş satır geliyorsa tümce biter, formül kurallarında da
+    (2026-12-09, Efe)."""
+    from turkish_linguistic_features.units.sentences import _CUMLE_SONU
+
+    assert _tumce_sayisi("Elma, armut vb.\n\n1999 yılında geldi.") == 2  # noktasıyla tek token
+    assert _tumce_sayisi("Kapı No.\n\n5 numaralı oda.") == 2           # listedeki kısaltma
+    assert _tumce_sayisi("Bkz.\n\nekler bölümü.") == 2                 # okunuş listesindeki
+    assert _tumce_sayisi("Elma, armut vb. 1999 yılında geldi.") == 1
+    metin = "Kapı No.\n\n5 numaralı oda."
+    assert cumle_sayisi(_tok(metin, "tr"), _CUMLE_SONU["cetinkaya"], "tr", metin=metin) == 2
+    assert cumle_sayisi(_tok(metin, "tr"), _CUMLE_SONU["cetinkaya"], "tr") == 1
+
+
+def test_cumle_sayisi_metinden_yon_ve_paragraf_alir():
+    """``cumle_sayisi(metin=...)`` düz tırnağın yönünü ve boş satırı ``kural_cumleleri`` gibi
+    metinden çıkarır."""
+    from turkish_linguistic_features.units.sentences import _CUMLE_KOSULLU, _CUMLE_SONU
+
+    def say(metin: str, verilsin: bool) -> int:
+        return cumle_sayisi(_tok(metin, "tr"), _CUMLE_SONU["varsayilan"], "tr",
+                            _CUMLE_KOSULLU["varsayilan"], False, True,
+                            metin=metin if verilsin else None)
+
+    metin = 'Konu hassastır. "taş atan çocuklar" için kanun çıktı.'
+    assert say(metin, True) == 2 and say(metin, False) == 1
+    metin = "Bilmem…\n\nbelki gelir."
+    assert say(metin, True) == 2 and say(metin, False) == 1
+
+
+def test_kucuk_harf_kurali_formul_kurallarina_girmez():
+    """Kincaid, Çetinkaya ve Anderson kendi kaynaklarının tanımında kalır (2026-12-09, Efe)."""
+    from turkish_linguistic_features.units.sentences import _CUMLE_SONU, _KUCUK_HARF_SURER
+
+    tok = _tok("Geliyor musun? diye sordu.", "tr")
+    assert cumle_sayisi(tok, _CUMLE_SONU["kincaid"], "tr", ":", False,
+                        _KUCUK_HARF_SURER["kincaid"]) == 2
+    assert cumle_sayisi(tok, _CUMLE_SONU["varsayilan"], "tr", ":", False,
+                        _KUCUK_HARF_SURER["varsayilan"]) == 1
+
+
+def test_duz_tirnagin_yonu_bosluktan_anlasilir():
+    """Önünde boşluk olup arkasında olmayan düz tırnak açılıştır, sonraki tümceye geçer; metin
+    verilmezse bugünkü gibi önceki tümcede kalır (2026-12-09, Efe)."""
+    from turkish_linguistic_features.units.sentences import duz_tirnak_acilislari
+
+    metin = 'Konu hassastır. "taş atan çocuklar" için kanun çıktı.'
+    tok = _tok(metin, "tr")
+    cumleler = kural_cumleleri(tok, "tr", metin=metin)
+    assert len(cumleler) == 2 and cumleler[1][0] == '"'
+    # metin yoksa tırnak kapanış sayılır ve "nokta + kapanış tırnağı + küçük harf" birleştirir
+    assert len(kural_cumleleri(tok, "tr")) == 1
+    assert duz_tirnak_acilislari('dedi. "Gel," dedi.', ["dedi", ".", '"', "Gel", ",", '"',
+                                                         "dedi", "."]) == frozenset({2})
+    # tokenlar metinde bulunamazsa yön çıkarılmaz
+    assert duz_tirnak_acilislari("başka bir metin", ['"', "Gel"]) == frozenset()
+
+
+@pytest.mark.parametrize("metin, beklenen", [
+    ("Kapı No. 5 açık.", 1),
+    ("Ergun Özbudun, sf. 192 yazıyor.", 1),
+    ("Bu sözcük Fr. pandémie sözünden gelir.", 1),
+    ("Atatürk Cd. 5 numarada.", 1),                 # küçük harfli girdinin büyük harfli yazımı
+    ("Promat San. ve Tic. tarafından basıldı.", 1),  # çok parçalının iç noktası
+    ("Elma, armut vb. Sonra eve döndük.", 2),        # büyük harften önce karar değişmez
+    ("500 ml. su içti.", 1),                         # okunuş listesi de tanınmaya devam eder
+    ("Bunu M.Ö. 500 yılında yaptılar.", 1),          # tokenizer tek parça tutar
+    ("Bunu M.S. 1453 yılında yaptılar.", 1),
+    ("Kitabı X A.Ş. tarafından basıldı.", 1),
+    ("T.C. vatandaşları geldi.", 1),
+])
+def test_kisaltma_listesi(metin, beklenen):
+    """Listedeki kısaltmadan sonra küçük harf ya da rakam gelirse tümce bitmez (2026-12-09, Efe)."""
+    assert _tumce_sayisi(metin) == beklenen
+
+
+def test_kisaltma_listesi_harfe_duyarli_ve_cok_parcali_tam_sira():
+    """``Org.`` tanınır, ``org.`` tanınmaz (``org`` bir sözcük); çok parçalının son parçası
+    (``öz.`` ← ``Hz. öz.``) tek başına tanınmaz."""
+    from turkish_linguistic_features.units.sentences import _kisaltma_turu
+
+    assert _kisaltma_turu(["Org", ".", "5"], 1) == "tek"
+    assert _kisaltma_turu(["bir", "org", ".", "5"], 2) is None
+    assert _kisaltma_turu(["Özet", "öz", ".", "hulûskâr"], 2) is None
+    assert _kisaltma_turu(["Hz", ".", "öz", ".", "belge"], 3) == "son"
+    assert _kisaltma_turu(["Arş", ".", "Gör", ".", "Ali"], 1) == "ic"
+
+
+def test_cok_parcali_kisaltma_butun_parcalariyla_taninir():
+    """Üç parçalı kısaltma yalnız bütün parçaları sırasıyla yerindeyse tanınır: ``Dz. Kuv. K.``
+    tanınır, ``Hava Kuv. K.`` tanınmaz (``K.`` tek harfli, listede değil)."""
+    from turkish_linguistic_features.units.sentences import _kisaltma_turu
+
+    dizi = ["Dz", ".", "Kuv", ".", "K", ".", "ahmet"]
+    assert _kisaltma_turu(dizi, 1) == "ic"
+    assert _kisaltma_turu(dizi, 3) == "ic"
+    assert _kisaltma_turu(dizi, 5) == "son"
+    assert _kisaltma_turu(["Hava", "Kuv", ".", "K", ".", "ahmet"], 4) is None
+    assert _kisaltma_turu(["Hava", "Kuv", ".", "K", ".", "ahmet"], 2) == "tek"  # kuv. → Kuv.
+    assert _kisaltma_turu(["Promat", "San", ".", "ve", "Tic", ".", "ltd"], 5) == "son"
+
+
 # ── cümle başına kelime birimi: varsayılan kelime tanımı (2026-10-06, Efe) ──
 
 

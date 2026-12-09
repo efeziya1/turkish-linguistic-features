@@ -108,6 +108,7 @@ DURUMLAR: dict[str, tuple[tuple, tuple]] = {
     "words.strip_word_edges": (("",), ("ev.",)),
     "words.tumce_kesimleri": (("", []), ("Ev.", [["Ev", "."]])),
     "sentences.kural_cumleleri": (([], "tr"), (["Ev", "."], "tr")),
+    "sentences.duz_tirnak_acilislari": (("", []), ('"Ev', ['"', "Ev"])),
     "readability.turkish_readability_formulas": (("", []), ("Ev.", ["Ev", "."])),
     "words.word_units": (("", "tr"), ("ev", "tr")),
     "syntactic.activity_ratio": (([],), (POS_EV,)),

@@ -98,7 +98,7 @@ def _sentence_cuts(text: str, lang: str, model: str | None) -> list[int]:
 
     temiz = _gorunmezleri_sil(text)
     tokens = _get_preprocessor(lang, model).tokenize(temiz)
-    kesimler = tumce_kesimleri(temiz, kural_cumleleri(tokens, lang))
+    kesimler = tumce_kesimleri(temiz, kural_cumleleri(tokens, lang, metin=temiz))
     if temiz == text:
         return kesimler
     konum = [i for i, c in enumerate(text) if _gorunmezleri_sil(c)]    # text index of each kept char

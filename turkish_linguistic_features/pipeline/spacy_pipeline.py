@@ -196,7 +196,7 @@ class Preprocessor:
         return (surface_tokens, pos_data, morph_tags, sentences_as_tokens,
                 lemma_tokens, dep_data)
 
-    def _akana(self, surface: list[str], pos: list[tuple[str, str]]
+    def _akana(self, surface: list[str], pos: list[tuple[str, str]], metin: str | None = None
                ) -> tuple[tuple[tuple[Morpheme, ...], ...], list[str], tuple[tuple[str, ...], ...]]:
         """Turkish ``morpheme_lists`` and ``lemma_tokens`` from Akana, sentence by sentence.
 
@@ -211,7 +211,7 @@ class Preprocessor:
         entry plus derivational suffixes, ``units.stems.govde``) replaces it (2026-11-29, Efe).
         ``akana`` is a required dependency (K1).
         """
-        cumleler = kural_cumleleri(surface, "tr")
+        cumleler = kural_cumleleri(surface, "tr", metin=metin)
         morf = self._morph()
         secilen = [a for c in cumleler for a in morf.analyze_sentence(c)]
         morfemler = tuple(m for m, _ in secilen)
@@ -282,7 +282,7 @@ class Preprocessor:
         kokler: tuple[tuple[str, ...], ...] = ()
         if self.lang == "tr":
             # İngilizcede morpheme_lists boş (K11), lemma spaCy'nin.
-            morfemler, lemma, kokler = self._akana(surface, pos)
+            morfemler, lemma, kokler = self._akana(surface, pos, raw_text)
 
         return ProcessedText(
             raw_text=raw_text,
