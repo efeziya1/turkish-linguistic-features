@@ -61,7 +61,7 @@ print(len(oz))
 ```
 
 ```text
-201
+202
 ```
 
 The first sentence is from Chomsky's *Syntactic Structures* (1957).
@@ -118,7 +118,7 @@ The text has 26 words; `mattr` requires at least 100. The library does not
 invent a number from insufficient data — it returns `nan`.
 
 The shorter the text, the more `nan`: in a three-word text (`A short sentence.`) **41 of
-201** features return `nan`. That is not an error. See **[What NaN means](explanation/nan.md)**.
+202** features return `nan`. That is not an error. See **[What NaN means](explanation/nan.md)**.
 
 ## 6. See where a feature comes from
 
@@ -165,7 +165,7 @@ or the notebook's folder in Jupyter. A folder name such as `"corpus/"` is looked
 this folder too. To save it elsewhere, give the full path:
 `"C:/Users/yourname/Desktop/features.csv"`. A file with the same name is overwritten.
 
-Each file becomes one row: 3 rows, 204 columns (201 features plus three identity
+Each file becomes one row: 3 rows, 205 columns (202 features plus three identity
 columns):
 
 ```text

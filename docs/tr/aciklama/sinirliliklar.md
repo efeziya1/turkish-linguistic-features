@@ -32,17 +32,16 @@ metinlerle belirlendi ve Türkçe metinlerle sınanmadı. Türkçede de geçerli
 bu gösterilmedi. Bir sabitin bir derlemde denenmesi
 için: [Eşikleri değiştirmek](../nasil/parametreler.md).
 
-### On iki künye ikincil kaynaktan
+### Altı künye ikincil kaynaktan
 
-**12** künye (Türkçede 11) `as cited in` ile işaretlidir: Birincil kaynağa (İng. *primary
+**6** künye (Türkçede 5) `as cited in` ile işaretlidir: Birincil kaynağa (İng. *primary
 source*) ulaşılamadı, formül aktaran kaynaktan alındı. Örnek:
 
 ```text
-Herdan (1960/1964), as cited in Tweedie & Baayen (1998) p.327, eq. (5)
+Maas (1972), as cited in Tweedie & Baayen (1998) p.327, eq. (7)
 ```
 
-Etkilenen ölçüler arasında `herdan_c`, `herdan_vm`, `honore_r`, `maas_a2`,
-`dugast_u`, `simpson_d`, `guiraud_r`, `lix`, `cttr`, `summer_s` var. Formüller aktaran
+Etkilenen ölçüler `herdan_vm`, `honore_r`, `maas_a2`, `guiraud_r`, `lix` ve `summer_s`'dir. Formüller aktaran
 kaynakla karşılaştırıldı, ama **birincil kaynağın kendisiyle** karşılaştırılamadı.
 
 ### Dil modelinin doğruluğu
@@ -53,6 +52,10 @@ değişirse bu sayılar değişir.
 
 spaCy'nin Türkçe modeli resmî yazılı metinlerle eğitilmiştir; başka türden metinlerde
 etiketler daha az doğru olabilir.
+
+Bağımlılık ağaçları da modelden gelir. UD'nin elle işaretlenmiş Türkçe ağaçlarında (BOUN ve
+IMST test bölümleri) baş-son bağların payı 0,766 ve 0,714'tür. spaCy aynı tümcelerde 0,805 ve
+0,785 verir. Bu yüzden `head_final_ratio` elle işaretlenmiş ağaçlara göre biraz yüksek çıkar.
 
 Sözcük ve tümce aracın kendi kuralıyla sayılır
 ([Kavramlar](kavramlar.md#sozcuk-ve-tumce)). Hangi özniteliğin hangi sözcüğü kullandığını
@@ -68,15 +71,20 @@ sayımlarına ve okunabilirlik formüllerine dokunmaz. Köşe yazılarında söz
 
 ### Türkçe biçimbilim Akana'ya bağlı
 
-`morphological_akana` grubundaki 23 öznitelik, Türkçe sözlükbirimler ve özel adlar Akana'dan
+`morphological_akana` grubundaki 28 öznitelik, Türkçe sözlükbirimler ve özel adlar Akana'dan
 gelir. Bir sözcüğün birden çok çözümlemesi varsa Akana tümceye bakarak birini seçer; seçim bazen
 yanlıştır: *Bakan dün geldi* tümcesinde `bakan` fiilimsi (bak-an) sayılır. Özel adları bulan ad
 tanıyıcı da aynı zamanda sözcük olan bazı adları kaçırır: *Kitabı Sevgi bana verdi* tümcesinde
 `Sevgi` ad (`NOUN`) sayılır.
 
+Biçimbilimsel çözümleyicilerin (spaCy ve Akana) ürettiği öznitelikler dikkatle yorumlanmalıdır.
+Bu çözümleyicilerin doğruluğu sınırlıdır. Hatalar bütün ulamlara eşit dağılmaz. Bazı ulamlar
+olduğundan az, bazıları olduğundan çok sayılabilir. Daha doğru sonuçlar için daha kapsamlı ve
+daha doğru çözümleyiciler gerekir.
+
 ### Özniteliklerin çoğu için yayımlanmış örnek yok
 
-**141 aday özniteliğin 23'ü** yayımlanmış bir örnekle karşılaştırıldı ve hepsi örtüştü (✅). **118'i** için
+**142 aday özniteliğin 23'ü** yayımlanmış bir örnekle karşılaştırıldı ve hepsi örtüştü (✅). **119'u** için
 kaynaklarda yayımlanmış bir örnek bulunamadı (🔍 açık): Kaynakların çoğu formülü yayımlar,
 ama formülü bir metne uyguladığı bir örnek vermez. Ayrıntı:
 [doğrulama sistemi](dogrulama.md).

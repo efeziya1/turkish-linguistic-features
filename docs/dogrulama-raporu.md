@@ -17,34 +17,34 @@ Sayılar testlerin denetlediği karşılaştırma tablosundan üretilir; rapor e
 
 ## Özet
 
-### Türkçe — 230 anahtar
+### Türkçe — 236 anahtar
 
-**Doğrulama adayı — 141 öznitelik** (62 karşılaştırma: bir öznitelik, mümkün olduğunda birden çok yayımlanmış örnekle sınanmıştır)
+**Doğrulama adayı — 142 öznitelik** (62 karşılaştırma: bir öznitelik, mümkün olduğunda birden çok yayımlanmış örnekle sınanmıştır)
 
 | Durum | Öznitelik sayısı |
 |---|---|
 | ✅ örtüşen | 23 |
-| 🔍 açık — kaynakta sayısal örnek yok | 118 |
+| 🔍 açık — kaynakta sayısal örnek yok | 119 |
 
 
-**Doğrulama adayı olmayan — 89 öznitelik.** Bunlarda aranacak yayımlanmış bir sayı yoktur.
+**Doğrulama adayı olmayan — 94 öznitelik.** Bunlarda aranacak yayımlanmış bir sayı yoktur.
 
 | Durum | Öznitelik sayısı |
 |---|---|
 | ⚪ yalın tanım — kaynak yok | 17 |
-| ⚫ etiket oranı — ölçü değil | 65 |
+| ⚫ etiket oranı — ölçü değil | 70 |
 | 🔧 araca özgü — uygulaması araca ait | 5 |
 | 📐 kalibre edilmiş — eşiği aracın kalibrasyonundan | 2 |
 
-### İngilizce — 201 anahtar
+### İngilizce — 202 anahtar
 
-**Doğrulama adayı — 134 öznitelik** (49 karşılaştırma: bir öznitelik, mümkün olduğunda birden çok yayımlanmış örnekle sınanmıştır)
+**Doğrulama adayı — 135 öznitelik** (49 karşılaştırma: bir öznitelik, mümkün olduğunda birden çok yayımlanmış örnekle sınanmıştır)
 
 | Durum | Öznitelik sayısı |
 |---|---|
 | ✅ örtüşen | 21 |
 | 🟡 belgelenmiş sapma | 2 |
-| 🔍 açık — kaynakta sayısal örnek yok | 111 |
+| 🔍 açık — kaynakta sayısal örnek yok | 112 |
 
 
 **Doğrulama adayı olmayan — 67 öznitelik.** Bunlarda aranacak yayımlanmış bir sayı yoktur.
@@ -56,7 +56,7 @@ Sayılar testlerin denetlediği karşılaştırma tablosundan üretilir; rapor e
 | 🔧 araca özgü — uygulaması araca ait | 4 |
 | 📐 kalibre edilmiş — eşiği aracın kalibrasyonundan | 2 |
 
-## İki dilde aynı — 193 anahtar
+## İki dilde aynı — 194 anahtar
 
 Bu satırlar dile bağlı değildir, iki dilde aynı sonucu verir. Bir anahtarın birden çok kaynak örneği olabilir; her biri ayrı satırdır.
 
@@ -115,7 +115,7 @@ Bu satırlar dile bağlı değildir, iki dilde aynı sonucu verir. Bir anahtarı
 
 ### 🔍 Açık — doğrulanabilir, henüz doğrulanmadı
 
-107 anahtar. Kaynak formülü ya da özniteliği yayımlamış, ama onu bir metne uygulayıp sonucunu vermemiş.
+108 anahtar. Kaynak formülü ya da özniteliği yayımlamış, ama onu bir metne uygulayıp sonucunu vermemiş.
 
 | Anahtar | Kaynak | Durum |
 |---|---|---|
@@ -123,16 +123,16 @@ Bu satırlar dile bağlı değildir, iki dilde aynı sonucu verir. Bir anahtarı
 | `word_len_mean` | Zheng et al. (2006) Table 3, p.385, no. 57 "Average word length"; the table does not give the unit, characters are used because nos. 55–56 measure words in characters | 🔍 |
 | `word_letter_mean` | Mendenhall (1887) p.237 "mean word-length"; letters per word, p.239 ("counting the number of letters in every word") and p.241. The source does not say what counts as a word; apostrophes and hyphens are not letters, and a word with a digit (1962'de, 451) is left out | 🔍 |
 | `yule_k` | Yule (1944) p.53, eq. (3.22); Yule counts one word class, mostly nouns (p.3), with the inflected forms of a word as one entry (p.33), this library counts surface forms of all words | 🔍 |
-| `simpson_d` | Simpson (1949), as cited in Bestgen (2023) p.4 (preprint) | 🔍 |
+| `simpson_d` | Simpson (1949) p.688, l = Σn(n − 1) / N(N − 1), the chance that two individuals chosen at random belong to the same group | 🔍 |
 | `type_count` | Tweedie & Baayen (1998) p.325, the vocabulary size V(N); Zheng et al. (2006) Table 3, p.385, no. 60 "Total different words/M", here not divided by M | 🔍 |
 | `hapax_count` | Tweedie & Baayen (1998) p.325, V(1, N) "the number of hapax legomena"; Zheng et al. (2006) Table 3, p.385, no. 61 "Hapax legomena" ("Frequency of once-occurring words") | 🔍 |
 | `dislegomena_count` | Tweedie & Baayen (1998) p.329, V(2, N) "dis legomena"; Zheng et al. (2006) Table 3, p.385, no. 62 "Hapax dislegomena" ("Frequency of twice-occurring words") | 🔍 |
 | `hapax_ratio` | de Vel (2000) Table 2, attribute 14 "Ratio of words used once to total number of vocabulary words"; de Vel counts only words of 3 or more characters (p.3), this library counts all words | 🔍 |
 | `mattr` | Covington & McFall (2010); default window 50 — C&M recommend a window of 500 (p.97); 50 is used here so that texts of 100+ words can be measured (mattr needs 2 × window) | 🔍 |
-| `herdan_c` | Herdan (1960/1964), as cited in Tweedie & Baayen (1998) p.327, eq. (5); Herdan (1964) pp.73–74 counts the inflected forms of a word as one word, this library counts surface forms | 🔍 |
-| `dugast_u` | Dugast (1978), as cited in Malvern et al. (2004) eq. 2.7 | 🔍 |
+| `herdan_c` | Herdan (1964) p.147, eq. (15.8), log V = C log N; pp.73–74 count the inflected forms of a word as one word, this library counts surface forms | 🔍 |
+| `dugast_u` | Dugast (1978) p.32, note 3, U = n² / (n − v) with n = log N, v = log V; the division sign is missing in print ("U = n²(n − v)"), the next line, v = n − n²/U, gives it | 🔍 |
 | `guiraud_r` | Guiraud (1954) p.53, alternative form (all word types), as cited in Daller (2010); his actual law is V/√(2N), content words only | 🔍 |
-| `cttr` | Carroll (1964), as cited in Torruella & Capsada (2013) p.448 | 🔍 |
+| `cttr` | Carroll (1964) p.54, the number of different words divided by the square root of twice the number of words | 🔍 |
 | `summer_s` | Somers (1966), as cited in Torruella & Capsada (2013) p.448, where it is named "Summer"; the source gives no logarithm base, the natural logarithm is this library's choice | 🔍 |
 | `maas_a2` | Maas (1972), as cited in Tweedie & Baayen (1998) p.327, eq. (7); natural logarithm, which reproduces the values in Torruella & Capsada (2013) Table 1; all logarithms in this library are natural | 🔍 |
 | `herdan_vm` | Herdan (1955), as cited in Tweedie & Baayen (1998) p.330, eq. (18) | 🔍 |
@@ -149,7 +149,7 @@ Bu satırlar dile bağlı değildir, iki dilde aynı sonucu verir. Bir anahtarı
 | `wordfreq_rare_ratio` | van Heuven et al. (2014) Table 1 (Zipf ≤ 3 = low frequency) | 🔍 |
 | `vocd_d` | Malvern et al. (2004) pp.56–57; procedure from McCarthy & Jarvis (2010) p.383 | 🔍 |
 | `hdd` | McCarthy & Jarvis (2007) pp.465–466 (ATTR-42, p.472); the name HD-D and the 42-word sample from McCarthy & Jarvis (2010) p.383, which reports the sum of probabilities (0–42), this library divides it by 42 | 🔍 |
-| `msttr` | Johnson (1944), as cited in Malvern et al. (2004) p.25 and McCarthy & Jarvis (2010) p.385 | 🔍 |
+| `msttr` | Johnson (1944) p.2, the mean segmental TTR: segments of, say, 100 words, the TTR of each segment averaged | 🔍 |
 | `lexical_density` | Lu (2012) p.192; definition in the broad Hallidayan sense — all open-class words; Lu counts only adverbs derived from adjectives, the tool counts all adverbs | 🔍 |
 | `zipf_exponent` | Piantadosi (2014) eq. (1); the same source criticizes estimating r and f(r) from the same corpus | 🔍 |
 | `zipf_r2` | Piantadosi (2014) eq. (1); the same source criticizes estimating r and f(r) from the same corpus | 🔍 |
@@ -171,6 +171,7 @@ Bu satırlar dile bağlı değildir, iki dilde aynı sonucu verir. Bir anahtarı
 | `verb_dist_mean` | QUITA §6.2.1 | 🔍 |
 | `posddev` | Deutsch, Jasbi & Shieber (2020) Definition 3.3 (POSDdev); computed over ratios, 12 UD tags | 🔍 |
 | `posdiv` | Deutsch, Jasbi & Shieber (2020) Definition 3.4 (POSdiv); natural logarithm (nats), the source uses bits | 🔍 |
+| `head_final_ratio` | Liu (2010) pp.1569–1570, head-final share of all dependencies in the sample, here a ratio instead of a percentage; the source does not mention punctuation. The Turkish (94.1%) and English (51.2%) values in Table 3 come from other treebank annotation schemes and are not comparison rows | 🔍 |
 | `front_vowel_ratio` | Harrison, Dras & Kapicioglu (2002) p.222, (6), vowel frequencies by front and back class; vowel classes as in Göksel & Kerslake (2005) ch. 2 | 🔍 |
 | `back_vowel_ratio` | Harrison, Dras & Kapicioglu (2002) p.222, (6), vowel frequencies by front and back class; vowel classes as in Göksel & Kerslake (2005) ch. 2 | 🔍 |
 | `syllable_count` | Kincaid et al. (1975) p.38, "Instructions for Recalculated Flesch Formula", step 3 "Count the number of syllables" | 🔍 |
@@ -300,7 +301,7 @@ Bu satırlar dile bağlı değildir, iki dilde aynı sonucu verir. Bir anahtarı
 | `emoji_ratio` | — | ⚪ |
 | `emoji_variety` | — | ⚪ |
 
-## Yalnız Türkçede — 37 anahtar
+## Yalnız Türkçede — 42 anahtar
 
 
 ### Sayısal karşılaştırması olanlar
@@ -349,7 +350,7 @@ Bu satırlar dile bağlı değildir, iki dilde aynı sonucu verir. Bir anahtarı
 
 ### Doğrulama adayı olmayanlar
 
-23 anahtar. Bunlarda aranacak yayımlanmış bir sayı yoktur.
+28 anahtar. Bunlarda aranacak yayımlanmış bir sayı yoktur.
 
 | Anahtar | Kaynak | Durum |
 |---|---|---|
@@ -361,11 +362,14 @@ Bu satırlar dile bağlı değildir, iki dilde aynı sonucu verir. Bir anahtarı
 | `akana_tense_past_nar_ratio` | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) | ⚫ |
 | `akana_tense_present_ratio` | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) | ⚫ |
 | `akana_tense_future_ratio` | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) | ⚫ |
+| `akana_tense_aorist_ratio` | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) | ⚫ |
+| `akana_tense_prog_ratio` | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) | ⚫ |
 | `akana_modal_possibility_ratio` | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) | ⚫ |
 | `akana_modal_necessity_ratio` | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) | ⚫ |
 | `akana_negation_ratio` | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) | ⚫ |
 | `akana_passive_ratio` | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) | ⚫ |
 | `akana_plural_ratio` | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) | ⚫ |
+| `akana_possessive_ratio` | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) | ⚫ |
 | `akana_case_acc_ratio` | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) | ⚫ |
 | `akana_case_dat_ratio` | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) | ⚫ |
 | `akana_case_loc_ratio` | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) | ⚫ |
@@ -374,6 +378,8 @@ Bu satırlar dile bağlı değildir, iki dilde aynı sonucu verir. Bir anahtarı
 | `akana_case_ins_ratio` | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) | ⚫ |
 | `akana_conditional_suffix_ratio` | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) | ⚫ |
 | `akana_causative_suffix_ratio` | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) | ⚫ |
+| `akana_mood_imp_ratio` | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) | ⚫ |
+| `akana_mood_opt_ratio` | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) | ⚫ |
 | `akana_question_particle_ratio` | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) | ⚫ |
 | `harmony_rounding_ratio` | Göksel & Kerslake (2005) §3.1 — rounding harmony, strictly a suffix phenomenon; measuring the share of words that obey it as a whole-word pattern is this library's own decision | 🔧 |
 

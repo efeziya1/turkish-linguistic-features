@@ -63,7 +63,7 @@ print(len(oz))
 ```
 
 ```text
-230
+236
 ```
 
 Metnin ilk tümcesi Chomsky'nin *Syntactic Structures* (1957) kitabındandır.
@@ -112,8 +112,8 @@ nan
 Metin 25 sözcük; `mattr` en az 100 sözcük ister. Araç eksik veriyle
 sayı **uydurmaz**, `nan` (İng. *not a number*, "sayı değil") döndürür.
 
-Metin kısaldıkça `nan` artar: Üç sözcüklük bir metinde (`Kısa bir tümce.`) 230
-öznitelikten **44'ü** `nan` döner. Bu bir hata değildir. Ayrıntı: **[NaN ne demek](aciklama/nan.md)**.
+Metin kısaldıkça `nan` artar: Üç sözcüklük bir metinde (`Kısa bir tümce.`) 236
+öznitelikten **48'i** `nan` döner. Bu bir hata değildir. Ayrıntı: **[NaN ne demek](aciklama/nan.md)**.
 
 ## 6. Bir özniteliğin kaynağını görmek
 
@@ -160,7 +160,7 @@ komutunun verildiği klasör, Jupyter'de defterin bulunduğu klasör. `"derlem/"
 klasör adı da bu klasörde aranır. Başka bir yere kaydetmek için tam yol yazılır:
 `"C:/Users/adiniz/Desktop/oznitelikler.csv"`. Aynı adda bir dosya varsa üzerine yazılır.
 
-Tabloda her dosya bir satır olur: 3 satır, 233 sütun. 233 sütun = 230 öznitelik + üç
+Tabloda her dosya bir satır olur: 3 satır, 239 sütun. 239 sütun = 236 öznitelik + üç
 kimlik sütunu:
 
 ```text

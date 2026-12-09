@@ -76,9 +76,9 @@ karşılaştırılabilir.
 
 Aynı kalıbın başka biçimleri:
 
-- `"Herdan (1960/1964), as cited in Tweedie & Baayen (1998) p.327, eq. (5)"`
+- `"Maas (1972), as cited in Tweedie & Baayen (1998) p.327, eq. (7)"`
   — **birincil kaynağa ulaşılamadı**, formül aktaran kaynaktan (İng. *as cited in*)
-  alındı. İki dilde **12** künye böyledir (Türkçede 11; on ikincisi yalnız İngilizcede
+  alındı. İki dilde **6** künye böyledir (Türkçede 5; altıncısı yalnız İngilizcede
   hesaplanan LIX) ve hepsi `as cited in` ile işaretlidir.
 - `"McLaughlin (1969) p.641; polysyllabic = 3+ syllables — the ratio form of
   SMOG's input, not the source's own measure"` — ölçü kaynaktan türetilmiş
@@ -103,7 +103,7 @@ Bir dış etiket şemasının kategorisini sayan anahtarların künyesi ise `Non
 değildir, şemayı gösterir (`case_loc_ratio` → UD; `akana_case_loc_ratio` →
 Akana).
 
-Türkçedeki 230 anahtarın **17'sinin** künyesi yoktur.
+Türkçedeki 236 anahtarın **17'sinin** künyesi yoktur.
 
 ## Kaynakçayı oluşturmak
 
@@ -118,7 +118,7 @@ for r in sorted(kaynaklar):
     print(r)
 ```
 
-Bu yalnız **kullanılan** özniteliklerin kaynakçasını verir — 64
+Bu yalnız **kullanılan** özniteliklerin kaynakçasını verir — 65
 eserin tamamını değil.
 
 ## Sayı gerçekten tutuyor mu

@@ -6,17 +6,17 @@
 `word_len_mean`, `atesman`: her biri bir özniteliktir. Adları küçük harfle, sözcükler alt çizgiyle
 ayrılarak yazılır.
 
-Türkçedeki 230 öznitelik, dayandıkları kaynak bakımından beş türe ayrılır:
+Türkçedeki 236 öznitelik, dayandıkları kaynak bakımından beş türe ayrılır:
 
 | Tür | Sayı | Ne | Örnek |
 |---|---:|---|---|
-| **Alanyazın ölçüsü** (İng. *literature measure*) | 141 | Alanyazında önerilmiş bir ölçü; künyesi vardır | `mattr`, `mtld`, `atesman` |
-| **Etiket oranı** (İng. *tag ratio*) | 65 | spaCy'nin ya da Akana'nın sözcüklere verdiği bir etiketin metindeki payı; künyesi etiketi tanımlayan şemadır, ölçünün kendisi değil | `pos_noun_ratio` (Evrensel Bağımlılıklar), `akana_case_loc_ratio` (Akana) |
+| **Alanyazın ölçüsü** (İng. *literature measure*) | 142 | Alanyazında önerilmiş bir ölçü; künyesi vardır | `mattr`, `mtld`, `atesman` |
+| **Etiket oranı** (İng. *tag ratio*) | 70 | spaCy'nin ya da Akana'nın sözcüklere verdiği bir etiketin metindeki payı; künyesi etiketi tanımlayan şemadır, ölçünün kendisi değil | `pos_noun_ratio` (Evrensel Bağımlılıklar), `akana_case_loc_ratio` (Akana) |
 | **Yalın tanım** (İng. *plain definition*) | 17 | Alanyazında adı olan bir ölçüye dayanmaz; künyesi yoktur | `question_sent_ratio`: soru işaretiyle biten tümcelerin payı |
 | **Araca özgü** (İng. *tool-specific*) | 5 | Formülü ya da kavramı alanyazından alınmıştır; ölçüyü ve hangi veriye uygulanacağını araç belirler | `sent_len_entropy`: Shannon entropisinin tümce uzunluklarına uygulanması; `harmony_rounding_ratio`: küçük ünlü uyumu kuralına uyan sözcüklerin payı |
 | **Kalibre edilmiş** (İng. *calibrated*) | 2 | Eşiği bu aracın derlemlerde yaptığı ölçümden gelir | `short_sent_ratio`, `long_sent_ratio` |
 
-230 anahtarın 213'ünün künyesi vardır, 17'sinin yoktur. Bu ayrım, hangi özniteliğin
+236 anahtarın 219'unun künyesi vardır, 17'sinin yoktur. Bu ayrım, hangi özniteliğin
 kaynağında yayımlanmış bir örnekle sınanabileceğini de belirler
 ([Doğrulama sistemi](dogrulama.md)).
 
@@ -210,13 +210,13 @@ işareti sayılmaz (`Cevap tek: o. Başka yok.` iki tümcedir).
 
 - bazı **okunabilirlik formülleri** kendi kaynaklarının sayım kuralını izler
   (aşağıdaki tablo);
-- **sözdizimsel öznitelikler** (`syntactic`) spaCy'nin türcelerini ve ayrıştırıcısının
-  (İng. *parser*) bulduğu tümceleri kullanır. Bu gruptaki bağımlılık ölçüleri
-  (`arc_len_mean`, `parse_depth_mean`) bağımlılık ağacı üzerinden hesaplanır. Bağımlılık
-  ağacında her tümcenin yalnız bir bağımsız birimi (kök) vardır (Robinson 1970, aktaran Özgen 2021 s.217). Aracın tümcesi bazen iki ağaç içerir.
-  `Kalabalık dağıldı... ama kimse eve gitmedi.` araçta tek tümce, ayrıştırıcıda iki ağaçtır.
-  Sözcük kuralı aynıdır: noktalama ve içinde
-  harf ya da rakam olmayan türceler (emoji) sözcük sayılmaz.
+- **sözdizimsel öznitelikler** (`syntactic`) spaCy'nin türcelerini ve ayrıştırıcısının (İng.
+  *parser*) bulduğu tümceleri kullanır. Bu gruptaki bağımlılık ölçüleri (`arc_len_mean`,
+  `parse_depth_mean`, `head_final_ratio`) bağımlılık ağacı üzerinden hesaplanır. Bağımlılık
+  ağacında her tümcenin yalnız bir bağımsız birimi (kök) vardır (Robinson 1970 s.260). Aracın
+  tümcesi bazen iki ağaç içerir. `Kalabalık dağıldı... ama kimse eve gitmedi.` araçta tek tümce,
+  ayrıştırıcıda iki ağaçtır. Sözcük kuralı aynıdır: noktalama ve içinde harf ya da rakam olmayan
+  türceler (emoji) sözcük sayılmaz.
 
 ### Okunabilirlik formüllerinde sayım
 
@@ -318,7 +318,7 @@ biçimbirim çözümlemesi · Türkçe sözlükbirim · özel adlar
    ↓  3. aracın kuralları
 sözcük ve tümce sınırları; her sözcük etiketini kendi türcesinden alır
    ↓  4. öznitelik hesaplayıcıları
-230 sayı (İngilizcede 201)
+236 sayı (İngilizcede 202)
 ```
 
 Akana, Türkçe biçimbirim çözümleyicisidir: Zemberek'in kurallarını taşıyan, Rust ile yazılmış ve
@@ -328,7 +328,7 @@ Python'dan çağrılan bir pakettir. Java gibi ek bir ortam gerektirmez. Bir sö
 sözcüklere bakan birkaç kuralla düzeltir.
 
 **spaCy modeli ve Akana sonuçların parçasıdır.** Biri değişirse ona dayanan öznitelikler de
-değişir. Türkçedeki 230 öznitelikten 104'ü bu iki çözümleyiciden en az birine dayanır; kalan
+değişir. Türkçedeki 236 öznitelikten 110'u bu iki çözümleyiciden en az birine dayanır; kalan
 126'sı yalnız aracın kendi kurallarıyla hesaplanır. Bu yüzden bir sonucu yeniden
 üretebilmek için aracın sürümüyle birlikte spaCy modelinin ve Akana'nın sürümü de verilmelidir.
 Araç Python 3.10 ve sonrasıyla, spaCy 3.8 ve sonraki 3.x sürümleriyle ve Akana 0.12.0 ile

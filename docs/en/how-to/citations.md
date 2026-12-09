@@ -75,10 +75,10 @@ you can find the formula in its source and compare it with the tool's implementa
 
 Other forms of the same pattern:
 
-- `"Herdan (1960/1964), as cited in Tweedie & Baayen (1998) p.327, eq. (5)"`
+- `"Maas (1972), as cited in Tweedie & Baayen (1998) p.327, eq. (7)"`
   — **the primary source could not be obtained**; the formula was taken
-  from the citing work. **12** citations are like this across both languages (11 in
-  Turkish; the twelfth is LIX, computed for English only), and all of them carry
+  from the citing work. **6** citations are like this across both languages (5 in
+  Turkish; the sixth is LIX, computed for English only), and all of them carry
   `as cited in`.
 - `"McLaughlin (1969) p.641; polysyllabic = 3+ syllables — the ratio form
   of SMOG's input, not the source's own measure"` — derived from the
@@ -102,7 +102,7 @@ measure**; it is a plain definition: `punct_dash_ratio` ("dashes / all punctuati
 have a citation, pointing at the scheme (`case_loc_ratio` → UD;
 `akana_case_loc_ratio` → Akana).
 
-**17 of the 230** Turkish keys have no citation.
+**17 of the 236** Turkish keys have no citation.
 
 ## Building a bibliography for your methods section
 
@@ -117,7 +117,7 @@ for r in sorted(refs):
     print(r)
 ```
 
-This gives you the bibliography for the features **you actually used**, not all 64 works.
+This gives you the bibliography for the features **you actually used**, not all 65 works.
 
 ## Does the number actually match?
 

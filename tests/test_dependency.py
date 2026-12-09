@@ -25,10 +25,26 @@ IKI_KELIME = ((0, "PROPN", "nsubj", 1), (1, "VERB", "root", 1), (2, "PUNCT", "pu
 UC_KELIME = ((0, "NOUN", "obl", 2), (1, "NOUN", "obj", 2), (2, "VERB", "root", 2))
 
 
-def test_16_anahtar():
+def test_17_anahtar():
     sonuc = dependency_features((IKI_KELIME,))
-    assert len(sonuc) == 16
-    assert {"arc_len_mean", "parse_depth_mean", "sentfinal_other_ratio"} <= set(sonuc)
+    assert len(sonuc) == 17
+    assert {"arc_len_mean", "parse_depth_mean", "head_final_ratio",
+            "sentfinal_other_ratio"} <= set(sonuc)
+
+
+BAS_ILK = ((0, "VERB", "root", 0), (1, "NOUN", "obj", 0))
+
+
+def test_bas_son_orani_noktalama_ve_kok_disarida():
+    """İki kelime: Ali → geldi baş-son; nokta başından sonra ama sayılmaz (Liu 2010 s.1570)."""
+    assert dependency_features((IKI_KELIME,))["head_final_ratio"] == 1.0
+    assert dependency_features((BAS_ILK,))["head_final_ratio"] == 0.0
+
+
+def test_bas_son_orani_bag_havuzu():
+    """Bütün bağlar tek havuzda: 2 baş-son + 1 baş-ilk → 2/3; cümle ortalaması 0.5 olurdu."""
+    sonuc = dependency_features((UC_KELIME, BAS_ILK))
+    assert sonuc["head_final_ratio"] == pytest.approx(2 / 3, abs=1e-5)
 
 
 def test_jing_liu_ornegi_noktalama_atilir():
@@ -99,7 +115,7 @@ def test_yalniz_noktalama_cumlesi_sayilmaz():
 def test_bos_girdi():
     for girdi in ((), (((0, "PUNCT", "punct", 0),),)):
         sonuc = dependency_features(girdi)
-        assert len(sonuc) == 16 and all(math.isnan(v) for v in sonuc.values())
+        assert len(sonuc) == 17 and all(math.isnan(v) for v in sonuc.values())
 
 
 def test_emoji_is_not_a_word_when_the_texts_are_given():

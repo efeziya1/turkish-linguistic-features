@@ -34,17 +34,16 @@ been tested on Turkish texts. They may hold for Turkish too, but this has not be
 To try a constant on your own corpus:
 [Change the thresholds](../how-to/parameters.md).
 
-### Twelve citations are secondary
+### Six citations are secondary
 
-**12** citations (11 in Turkish) carry `as cited in`: the primary source could not
+**6** citations (5 in Turkish) carry `as cited in`: the primary source could not
 be obtained and the formula was taken from the citing work. For example:
 
 ```text
-Herdan (1960/1964), as cited in Tweedie & Baayen (1998) p.327, eq. (5)
+Maas (1972), as cited in Tweedie & Baayen (1998) p.327, eq. (7)
 ```
 
-Affected measures include `herdan_c`, `herdan_vm`, `honore_r`, `maas_a2`,
-`dugast_u`, `simpson_d`, `guiraud_r`, `lix`, `cttr` and `summer_s`. The formulas were
+The affected measures are `herdan_vm`, `honore_r`, `maas_a2`, `guiraud_r`, `lix` and `summer_s`. The formulas were
 checked against the citing source, but could not be checked against the **primary source
 itself**.
 
@@ -56,6 +55,11 @@ these numbers change.
 
 The Turkish spaCy model was trained on formal written texts; on other kinds of text its
 tags may be less accurate.
+
+The dependency trees come from the model too. In UD's hand-annotated Turkish trees (the BOUN
+and IMST test sets) the share of head-final dependencies is 0.766 and 0.714. spaCy gives 0.805
+and 0.785 on the same sentences. So `head_final_ratio` comes out slightly higher than in the
+hand-annotated trees.
 
 Words and sentences are counted with the tool's own rules
 ([Concepts](concepts.md#word-and-sentence)).
@@ -72,16 +76,21 @@ token.
 
 ### Turkish morphology depends on Akana
 
-The 23 features in the `morphological_akana` group, the Turkish lemmas and proper nouns come
+The 28 features in the `morphological_akana` group, the Turkish lemmas and proper nouns come
 from Akana. When a word has several analyses, Akana picks one by looking at the sentence; the
 choice is sometimes wrong: in *Bakan dün geldi* 'the minister came yesterday' `bakan` counts
 as a verbal (bak-an). The named entity recognizer that finds proper nouns also misses some
 names that are ordinary words too: in *Kitabı Sevgi bana verdi* 'Sevgi gave me the book'
 `Sevgi` counts as a noun (`NOUN`).
 
+Features produced by the morphological analyzers (spaCy and Akana) should be interpreted with
+care. The accuracy of these analyzers is limited. Errors are not spread evenly across
+categories. Some categories may be counted too low, others too high. More accurate results
+need more comprehensive and more accurate analyzers.
+
 ### Most features have no published example
 
-Of the **141 candidate features, 23 were compared with a published example and all matched** (✅). For **118**, no
+Of the **142 candidate features, 23 were compared with a published example and all matched** (✅). For **119**, no
 published example was found in the sources (🔍 open): most sources publish a formula but
 no example of applying it to a text.
 Details: [The verification system](verification.md).

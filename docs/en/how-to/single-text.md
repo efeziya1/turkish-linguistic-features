@@ -17,13 +17,13 @@ values are numbers.
 tr = tlf.analyze(tr_text, lang="tr")
 en = tlf.analyze(en_text, lang="en")
 
-len(tr)   # 230
-len(en)   # 201
+len(tr)   # 236
+len(en)   # 202
 ```
 
-The 29 extra Turkish features come from:
+The 34 extra Turkish features come from:
 
-- **+23** Akana suffix analysis: the `morphological_akana` group (suffix
+- **+28** Akana suffix analysis: the `morphological_akana` group (suffix
   chain, case markers, mood and tense; every key starts with `akana_`) —
   Turkish only.
 - **+2** vowel harmony (`harmony_fronting_ratio`, `harmony_rounding_ratio`) —
@@ -45,7 +45,7 @@ The `phonological` group has 17 features in Turkish and 15 in English.
 
 ## Ask for specific groups
 
-If you do not need all 230 features, pick groups; the output then carries
+If you do not need all 236 features, pick groups; the output then carries
 only those groups' keys:
 
 ```python
@@ -64,12 +64,12 @@ The groups, with their Turkish feature counts:
 |---|---|---|---|
 | `lexical` | Lexical richness & frequency | lexical diversity, word frequency and lexical density | 38 |
 | `chars` | Character frequencies | the share of each letter | 32 |
-| `morphological_akana` | Morphological features (Akana) | ratios from morpheme analysis | 23 |
+| `morphological_akana` | Morphological features (Akana) | ratios from morpheme analysis | 28 |
 | `punctuation` | Punctuation & orthography | punctuation, capitals, digits, emoji | 23 |
 | `morphological` | Morphological features (spaCy) | case, tense, person, aspect, voice | 19 |
 | `frequency_structure` | Frequency structure | frequency-structure measures based on the h-point, Zipf's law and the law of abbreviation | 19 |
 | `pos` | Parts of speech | part-of-speech shares and variation | 17 |
-| `syntactic` | Syntactic features | dependency distance, hierarchical distance, part of speech of the sentence-final word | 16 |
+| `syntactic` | Syntactic features | dependency distance, hierarchical distance, share of head-final dependencies, part of speech of the sentence-final word | 17 |
 | `phonological` | Phonological features | vowel and consonant distribution, vowel harmony, syllable count | 17 |
 | `readability` | Readability | readability formulas and their components | 13 |
 | `sentence` | Sentence features | sentence count, length and question share | 10 |

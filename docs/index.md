@@ -1,15 +1,15 @@
 # turkish-linguistic-features
 
-Türkçe metinden **230**, İngilizce metinden **201 nicel dilbilimsel öznitelik**
-çıkarır. Her özniteliğin formülü yazılıdır; Türkçedeki 230 özniteliğin 213'ü,
-İngilizcedeki 201 özniteliğin 184'ü alanyazında bir kaynağa dayanır, geri
+Türkçe metinden **236**, İngilizce metinden **202 nicel dilbilimsel öznitelik**
+çıkarır. Her özniteliğin formülü yazılıdır; Türkçedeki 236 özniteliğin 219'u,
+İngilizcedeki 202 özniteliğin 185'i alanyazında bir kaynağa dayanır, geri
 kalanı yalın tanımdır (örneğin tirenin noktalama işaretleri içindeki payı).
 [Doğrulama raporu](dogrulama-raporu.md), hangilerinin kaynağın yayımladığı bir
 sayıyla karşılaştırıldığını gösterir.
 
-Extracts 230 quantitative linguistic features from Turkish text and 201 from
-English. Every feature has its formula written out; 213 of the Turkish features
-and 184 of the English ones cite a source in the literature, and the rest are
+Extracts 236 quantitative linguistic features from Turkish text and 202 from
+English. Every feature has its formula written out; 219 of the Turkish features
+and 185 of the English ones cite a source in the literature, and the rest are
 plain definitions (such as the dash's share of punctuation marks). The
 [verification report](verification-report.md) shows which ones have been
 checked against a number their source published.
@@ -71,21 +71,21 @@ oz["atesman"]         # 89.355  (Ateşman 1997 okunabilirlik)
 
 | | Türkçe · Turkish (TR) | İngilizce · English (EN) |
 |---|---:|---:|
-| Öznitelik · Features | 230 | 201 |
-| Künyesi olan öznitelik · With a citation | 213 | 184 |
+| Öznitelik · Features | 236 | 202 |
+| Künyesi olan öznitelik · With a citation | 219 | 185 |
 | Künyesi olmayan, yalın tanım · Plain definition, no citation | 17 | 17 |
 | Yayımlanmış bir örnekle sınanan öznitelik · Tested against a published example | 23 | 23 |
 | — örtüşen (✅) · matching | 23 | 21 |
 | — tolerans dışında, nedeni açıklanmış (🟡) · outside the tolerance, reason documented | 0 | 2 |
-| Yayımlanmış örnek bulunamadığı için sınanamayan öznitelik (🔍) · Not tested, no published example found | 118 | 111 |
-| Künyesi olan ama doğrulama adayı olmayan öznitelik (⚫ 🔧 📐) · Cited, not a verification candidate | 72 | 50 |
+| Yayımlanmış örnek bulunamadığı için sınanamayan öznitelik (🔍) · Not tested, no published example found | 119 | 112 |
+| Künyesi olan ama doğrulama adayı olmayan öznitelik (⚫ 🔧 📐) · Cited, not a verification candidate | 77 | 50 |
 
 Bir öznitelik, mümkün olduğunda birden çok yayımlanmış örnekle sınanmıştır.
 
-Kaynakçada 64 eser var (iki dil için tek kaynakça).
+Kaynakçada 65 eser var (iki dil için tek kaynakça).
 
 Where possible, a feature was tested against more than one published example. The
-bibliography has 64 works (one bibliography for both languages).
+bibliography has 65 works (one bibliography for both languages).
 
 Künye, formülün kaynağını sayfa ve formül numarasıyla verir. Doğrulama
 raporu ise aracın sonucunu, kaynağın aynı girdi için yayımladığı sonuçla karşılaştırır. İkisinin farkı ve raporun nasıl okunacağı:

@@ -14,7 +14,7 @@ Sonuç: [doğrulama raporu](../../dogrulama-raporu.md)
 ### 1. Formül eşdeğerliği
 
 Künyesi olan bütün özniteliklerin formülü kaynağıyla karşılaştırılarak kontrol
-edildi; kaynak çoğunlukla birincil, Türkçede 11 künyede ikincildir (aktaran, İng. *as cited in*).
+edildi; kaynak çoğunlukla birincil, Türkçede 5 künyede ikincildir (aktaran, İng. *as cited in*).
 Her künye, formülün kaynakta geçtiği sayfayı ve numarasını gösterir (örneğin
 `p.327, eq. (5)`). Testler formülü ve sınır durumlarını sınar.
 Künyesi olmayan 17 öznitelik yalın tanımdır; karşılaştırılacak bir kaynakları yoktur.
@@ -22,7 +22,7 @@ Künyesi olmayan 17 öznitelik yalın tanımdır; karşılaştırılacak bir kay
 ### 2. Kaynak sayısı doğrulaması
 
 Birinci katmanın üstüne eklenen ek bir kontroldür: Kaynağın bir metin ya da girdi için
-yayımladığı sonuç bulunur ve aracın sonucuyla karşılaştırılır. Doğrulama adayı olan 141
+yayımladığı sonuç bulunur ve aracın sonucuyla karşılaştırılır. Doğrulama adayı olan 142
 özniteliğin 23'ü bu katmanda doğrulanmıştır. Bu sayfanın geri kalanı bu katmanı anlatır.
 
 İkinci katman birincinin koşulu değildir. 🔍 açık işaretli bir özniteliğin formülü
@@ -30,7 +30,7 @@ yayımladığı sonuç bulunur ve aracın sonucuyla karşılaştırılır. Doğr
 
 ## Önce: her öznitelik doğrulanamaz
 
-230 özniteliğin bir kısmı, tanımı gereği
+236 özniteliğin bir kısmı, tanımı gereği
 **doğrulama adayı bile değildir**:
 
 | | Neden aday değil |
@@ -40,7 +40,7 @@ yayımladığı sonuç bulunur ve aracın sonucuyla karşılaştırılır. Doğr
 | 🔧 **araca özgü** (İng. *tool-specific*) | Formül bir kaynaktandır, **nereye uygulanacağını araç belirler**. `sent_len_entropy` Shannon'ın entropisidir, ama tümce uzunluklarına uygulanması aracın kararıdır. |
 | 📐 **kalibre edilmiş** (İng. *calibrated*) | Eşik aracın kendi kalibrasyonundan gelir: `long_sent_ratio`. |
 
-Türkçede **89 öznitelik** bu dört türden biridir; kalan **141 öznitelik** doğrulama adayıdır.
+Türkçede **94 öznitelik** bu dört türden biridir; kalan **142 öznitelik** doğrulama adayıdır.
 Bir öznitelik, mümkün olduğunda birden çok yayımlanmış örnekle sınanmıştır.
 
 ## Adayların dört durumu
@@ -52,7 +52,7 @@ Bir öznitelik, mümkün olduğunda birden çok yayımlanmış örnekle sınanm�
 | 🔍 **açık** (İng. *open*) | Kaynak formülü verir ama formülü bir metne uyguladığı bir örnek vermez; yayımlanmış bir örnek bulunursa doğrulanabilir. |
 | ❌ **uyuşmazlık** (İng. *mismatch*) | **Açıklanmamış** fark. **Yayın kapısı (İng. *release gate*): bir tane bile varsa sürüm çıkmaz.** |
 
-Bugünkü durum: **141 aday özniteliğin 23'ü doğrulanmış** (✅), 118'i 🔍 açıktır. Türkçede 🟡 yoktur;
+Bugünkü durum: **142 aday özniteliğin 23'ü doğrulanmış** (✅), 119'u 🔍 açıktır. Türkçede 🟡 yoktur;
 İngilizcede iki öznitelik 🟡: `ari` kaynaktan %4,0 (0,49 puan), `flesch_kincaid_grade` %3,1
 (0,33 puan) sapar. İkisinde de kaynak sayımı 1975'te elle yapmıştır. `flesch_kincaid_grade`
 farkının bir nedeni daha vardır. Kaynak sıralamayı ayıran noktalı virgülleri tümce sonu saymamış
@@ -77,7 +77,7 @@ ve sözcük/tümce 4". Formülü ve katsayıları doğrular, çözümleme hattı
 doğrulamaz. Türkçede doğrulanan 23 özniteliğin 20'si bu yolla sınanmıştır; uçtan uca sınananlar
 Ateşman, Çetinkaya-Uzun ve Bezirci-Yılmaz formülleridir.
 
-## Neden 118 öznitelik hâlâ 🔍 açık
+## Neden 119 öznitelik hâlâ 🔍 açık
 
 Kaynak formülü ya da özniteliği yayımlamış, ama onu bir metne uygulayıp sonucunu vermemiş.
 Bu, nicel dilbilim alanyazınında **olağandır**. Böyle bir sayı olmayınca
@@ -94,7 +94,7 @@ Gruplara göre (öznitelik sayıları):
 | `frequency_structure` | 11 | 7 |
 | `lexical` | 5 | 32 |
 | `readability` | 3 | 10 |
-| `syntactic` | 2 | 0 |
+| `syntactic` | 2 | 1 |
 | `pos` | 1 | 4 |
 | `morphological` | 1 | 0 |
 | `chars` | 0 | 32 |
@@ -129,7 +129,7 @@ On dört özniteliğin hepsi iki metinde de kaynakla örtüşür.
 
 ## Kısaca: ne kadarı sınanabildi
 
-Türkçedeki 141 alanyazın ölçüsünün yalnız 23'ü kaynağın yayımladığı bir hesaplama örneğiyle
+Türkçedeki 142 alanyazın ölçüsünün yalnız 23'ü kaynağın yayımladığı bir hesaplama örneğiyle
 karşılaştırılabildi ve hepsi kaynakla örtüşür. Bu
 özniteliklerden yalnız üçü uçtan uca, yani sözcük, seslem ve tümce sayımıyla birlikte
 sınanabildi. Kaynakların çoğu ölçüyü formülüyle tanımlar, ama formülü bir metne uygulayıp

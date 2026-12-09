@@ -10,6 +10,7 @@ from turkish_linguistic_features.features.morphological import (
     akana_negation_ratio,
     akana_passive_ratio,
     akana_plural_ratio,
+    akana_possessive_ratio,
     akana_question_particle_ratio,
     akana_suffix_char_length_ratio,
     akana_verb_suffix_diversity,
@@ -173,6 +174,11 @@ GELEMEDIM = [("Verb", "gel", False), ("Unable", "eme", False), ("Past", "di", Fa
 GELEBILIRIM = [("Verb", "gel", False), ("Able", "ebil", True), ("Verb", "", False),
                ("Aor", "ir", False), ("A1sg", "im", False)]
 GITMELIYIM = [("Verb", "git", False), ("Neces", "meli", False), ("A1sg", "yim", False)]
+GELIYOR = [("Verb", "gel", False), ("Prog1", "iyor", False), ("A3sg", "", False)]
+GELMEKTE = [("Verb", "gel", False), ("Prog2", "mekte", False), ("A3sg", "", False)]
+GEL = [("Verb", "gel", False), ("Imp", "", False), ("A2sg", "", False)]
+GIDELIM = [("Verb", "gid", False), ("Opt", "e", False), ("A1pl", "lim", False)]
+KAPISI = [("Noun", "kapı", False), ("A3sg", "", False), ("P3sg", "sı", False)]
 GIDIYORDUM = [("Verb", "gid", False), ("Prog1", "iyor", False), ("Past", "du", False), ("A1sg", "m", False)]
 GELIRSE = [("Verb", "gel", False), ("Aor", "ir", False), ("Cond", "se", False), ("A3sg", "", False)]
 YAPTIRDI = [("Verb", "yap", False), ("Caus", "tır", True), ("Verb", "", False),
@@ -258,6 +264,29 @@ def test_simdiki_genis_zaman_ve_ek_fiil():
     assert tense_ratios(*_z(EVDEYDI))["akana_tense_past_def_ratio"] == 1.0
 
 
+def test_genis_ve_simdiki_zaman_ayri():
+    """Geniş zaman ve -yor / -makta ayrı; son zaman eki kuralı (gidiyordum geçmiş, şimdiki
+    sayılmaz); ikisinin toplamı akana_tense_present_ratio (2026-12-09, Efe)."""
+    sonuc = tense_ratios(*_z(GELIRSE, GELMEM, GELIYOR, GELMEKTE, GIDIYORDUM, EV))
+    assert sonuc["akana_tense_aorist_ratio"] == pytest.approx(2 / 5, abs=1e-5)
+    assert sonuc["akana_tense_prog_ratio"] == pytest.approx(2 / 5, abs=1e-5)
+    assert sonuc["akana_tense_present_ratio"] == pytest.approx(4 / 5, abs=1e-5)
+
+
+def test_emir_ve_istek():
+    """Payda fiil: gel (emir), gidelim (istek), gelmedim; isim paydaya girmez."""
+    sonuc = mood_suffix_ratios(*_z(GEL, GIDELIM, GELMEDIM, EV))
+    assert sonuc["akana_mood_imp_ratio"] == pytest.approx(1 / 3, abs=1e-5)
+    assert sonuc["akana_mood_opt_ratio"] == pytest.approx(1 / 3, abs=1e-5)
+
+
+def test_iyelik_orani():
+    """kitaplarımızda (P1pl), kapısı (P3sg), ev (iyeliksiz); Unk paydaya girmez → 2/3."""
+    sonuc = akana_possessive_ratio(*_z(KITAPLARIMIZDA, KAPISI, EV, BILINMEYEN))
+    assert sonuc["akana_possessive_ratio"] == pytest.approx(2 / 3, abs=1e-5)
+    assert math.isnan(akana_possessive_ratio([], [])["akana_possessive_ratio"])
+
+
 def test_sart_ve_ettirgen():
     sonuc = mood_suffix_ratios(*_z(GELIRSE, YAPTIRDI, EV))
     assert sonuc["akana_conditional_suffix_ratio"] == 0.5
@@ -336,14 +365,14 @@ def test_fiil_eki_cesitliligi_gecersiz_ayar_hata(ayar):
         akana_verb_suffix_diversity(*_z(*([GELMEDIM] * 10)), FeatureParams(**ayar))
 
 
-def test_akana_morfoloji_23_anahtar():
-    assert len(akana_morfoloji(*_z(KITAPLARIMIZDA, GELMEDIM))) == 23
+def test_akana_morfoloji_28_anahtar():
+    assert len(akana_morfoloji(*_z(KITAPLARIMIZDA, GELMEDIM))) == 28
 
 
 def test_bos_morfem_listesi():
-    """Boş girdi → 23'ü de NaN (K4)."""
+    """Boş girdi → 28'i de NaN (K4)."""
     sonuc = akana_morfoloji([], [])
-    assert len(sonuc) == 23 and all(math.isnan(v) for v in sonuc.values())
+    assert len(sonuc) == 28 and all(math.isnan(v) for v in sonuc.values())
 
 
 def test_akana_hizasiz_girdi_hata():

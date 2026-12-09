@@ -13,7 +13,7 @@ The result: [verification report](../../verification-report.md)
 ### 1. Formula equivalence
 
 The formula of every feature with a citation was checked against its
-source; the source is mostly primary, secondary in 11 Turkish citations (`as cited in`). Each
+source; the source is mostly primary, secondary in 5 Turkish citations (`as cited in`). Each
 citation shows the page and number of the formula in the source (e.g.
 `p.327, eq. (5)`). Tests exercise the formula and its edge cases. The 17 features without a citation are plain definitions; there is no
 source to check them against.
@@ -21,7 +21,7 @@ source to check them against.
 ### 2. Source-number verification
 
 An extra check on top of the first layer: the result a source published for a text or an
-input is found and compared with the tool's result. 23 of the 141 candidate features are
+input is found and compared with the tool's result. 23 of the 142 candidate features are
 verified in this layer.
 The rest of this page is about this layer.
 
@@ -31,7 +31,7 @@ it against.
 
 ## First: not every feature can be verified
 
-By definition, some of the 230 features are **not even candidates** for verification:
+By definition, some of the 236 features are **not even candidates** for verification:
 
 | | Why not a candidate |
 |---|---|
@@ -40,7 +40,7 @@ By definition, some of the 230 features are **not even candidates** for verifica
 | 🔧 **tool-specific** | The formula comes from a source, but **what it is applied to is the tool's decision**. `sent_len_entropy` is Shannon's entropy, but applying it to sentence lengths is the tool's decision. |
 | 📐 **calibrated** | The threshold comes from the tool's own calibration: `long_sent_ratio`. |
 
-In Turkish, **89 features** are one of these four; the remaining **141 features** are
+In Turkish, **94 features** are one of these four; the remaining **142 features** are
 verification candidates. Where possible, a feature was tested against more than one
 published example.
 
@@ -53,8 +53,8 @@ published example.
 | 🔍 **open** | The source gives the formula but no example of applying it to a text; it can be verified once a published example is found. |
 | ❌ **mismatch** | An **unexplained** difference. **Release gate: a single one blocks a release.** |
 
-Where things stand today: **23 of the 141 candidate features are verified** (✅),
-118 are 🔍 open. Turkish has no 🟡; in English two features are 🟡: `ari` deviates from the
+Where things stand today: **23 of the 142 candidate features are verified** (✅),
+119 are 🔍 open. Turkish has no 🟡; in English two features are 🟡: `ari` deviates from the
 source by 4.0% (0.49 points), `flesch_kincaid_grade` by 3.1% (0.33 points). For both, the
 source counted by hand in 1975. The `flesch_kincaid_grade` difference has one more cause. The
 source appears not to have counted semicolons that separate list items as sentence ends, while
@@ -81,7 +81,7 @@ step leading to it is correct.
 and its coefficients, not the pipeline. Of the 23 verified Turkish features, 20 were tested
 this way; the end-to-end ones are the Ateşman, Çetinkaya-Uzun and Bezirci-Yılmaz formulas.
 
-## Why 118 features are still 🔍 open
+## Why 119 features are still 🔍 open
 
 The source published the formula or the feature but never applied it to a text and
 printed the result. In quantitative linguistics this is **common**. With no such
@@ -98,7 +98,7 @@ By group (number of features):
 | `frequency_structure` | 11 | 7 |
 | `lexical` | 5 | 32 |
 | `readability` | 3 | 10 |
-| `syntactic` | 2 | 0 |
+| `syntactic` | 2 | 1 |
 | `pos` | 1 | 4 |
 | `morphological` | 1 | 0 |
 | `chars` | 0 | 32 |
@@ -134,7 +134,7 @@ All fourteen features match the source on both texts.
 
 ## In short: how much could be checked
 
-Only 23 of the 141 Turkish literature measures could be compared with a worked example
+Only 23 of the 142 Turkish literature measures could be compared with a worked example
 their source published, and all of them match the source. Only three of these features could be tested end to end, that is, together with
 word, syllable and sentence counting. Most sources define a measure by its formula but do
 not apply it to a text and publish the result.

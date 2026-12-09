@@ -95,9 +95,10 @@ _SYLLABLE_READABILITY = (
 )
 _AKANA_VERB = (
     "akana_verb_suffix_diversity", "akana_tense_past_def_ratio", "akana_tense_past_nar_ratio",
-    "akana_tense_present_ratio", "akana_tense_future_ratio",
+    "akana_tense_present_ratio", "akana_tense_aorist_ratio", "akana_tense_prog_ratio",
+    "akana_tense_future_ratio",
     "akana_negation_ratio", "akana_passive_ratio", "akana_conditional_suffix_ratio",
-    "akana_causative_suffix_ratio",
+    "akana_causative_suffix_ratio", "akana_mood_imp_ratio", "akana_mood_opt_ratio",
     "akana_modal_possibility_ratio", "akana_modal_necessity_ratio",
 )
 _POS_TAG_KEYS = (
@@ -112,18 +113,21 @@ _POS_TAG_KEYS = (
 )
 _AKANA_TAG_KEYS = (
     "akana_tense_past_def_ratio", "akana_tense_past_nar_ratio", "akana_tense_present_ratio",
+    "akana_tense_aorist_ratio", "akana_tense_prog_ratio",
     "akana_tense_future_ratio", "akana_negation_ratio",
-    "akana_passive_ratio", "akana_plural_ratio", "akana_case_acc_ratio", "akana_case_dat_ratio",
+    "akana_passive_ratio", "akana_plural_ratio", "akana_possessive_ratio",
+    "akana_case_acc_ratio", "akana_case_dat_ratio",
     "akana_case_loc_ratio",
     "akana_case_abl_ratio", "akana_case_gen_ratio", "akana_case_ins_ratio",
     "akana_conditional_suffix_ratio",
-    "akana_causative_suffix_ratio", "akana_modal_possibility_ratio", "akana_modal_necessity_ratio",
+    "akana_causative_suffix_ratio", "akana_mood_imp_ratio", "akana_mood_opt_ratio",
+    "akana_modal_possibility_ratio", "akana_modal_necessity_ratio",
     "akana_question_particle_ratio", "akana_verb_suffix_diversity", "akana_suffix_bigram_entropy",
 )
 _AKANA_WORD = (
     "akana_agglutination_depth", "akana_suffix_char_length_ratio", "akana_suffix_bigram_entropy",
-    "akana_derivational_suffix_ratio", "akana_plural_ratio", "akana_case_acc_ratio",
-    "akana_case_dat_ratio",
+    "akana_derivational_suffix_ratio", "akana_plural_ratio", "akana_possessive_ratio",
+    "akana_case_acc_ratio", "akana_case_dat_ratio",
     "akana_case_loc_ratio", "akana_case_abl_ratio", "akana_case_gen_ratio", "akana_case_ins_ratio",
     "akana_question_particle_ratio",
 )
@@ -234,7 +238,8 @@ TERMS: dict[str, tuple[dict[str, str | None], dict[str, str | None]]] = {
                                               "kalyoncu_k3", "kalyoncu_k4")),
     ),
     "morph_feature": ({"morphological": "spacy_morph"}, {"surface_per_lemma": None}),
-    "dependency": ({}, _hepsi("spacy_head", ("arc_len_mean", "parse_depth_mean"))),
+    "dependency": ({}, _hepsi("spacy_head", ("arc_len_mean", "parse_depth_mean",
+                                             "head_final_ratio"))),
     "zipf_score": ({}, _hepsi("wordfreq_zipf", ("wordfreq_mean", "wordfreq_rare_ratio"))),
     "akana_tag": ({}, _hepsi("akana_tag", _AKANA_TAG_KEYS)),
     "stem": ({}, _hepsi("akana_lemma_derivations", (

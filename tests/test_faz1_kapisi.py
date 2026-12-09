@@ -129,7 +129,8 @@ DURUMLAR: dict[str, tuple[tuple, tuple]] = {
 }
 for _ad in ("akana_agglutination_depth", "case_suffix_ratios", "akana_derivational_suffix_ratio",
             "modal_suffix_ratios", "mood_suffix_ratios", "akana_negation_ratio", "akana_passive_ratio",
-            "akana_plural_ratio", "akana_question_particle_ratio", "akana_suffix_char_length_ratio",
+            "akana_plural_ratio", "akana_possessive_ratio", "akana_question_particle_ratio",
+            "akana_suffix_char_length_ratio",
             "suffix_ngrams", "tense_ratios", "akana_verb_suffix_diversity", "akana_morfoloji"):
     DURUMLAR[f"morphological.{_ad}"] = (([], []), (ZEYREK_EV, POS_EV))
 

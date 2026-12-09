@@ -65,9 +65,9 @@ published is a separate question — see the
 | `sentence` | 10 | Sentence features |
 | `paragraph` | 3 | Paragraph structure |
 | `pos` | 17 | Parts of speech |
-| `syntactic` | 16 | Syntactic features |
+| `syntactic` | 17 | Syntactic features |
 | `morphological` | 19 | Morphological features (spaCy) |
-| `morphological_akana` | 23 | Morphological features (Akana) |
+| `morphological_akana` | 28 | Morphological features (Akana) |
 | `phonological` | 17 | Phonological features |
 | `readability` | 21 | Readability |
 | `punctuation` | 23 | Punctuation & orthography |
@@ -92,12 +92,12 @@ published is a separate question — see the
 | `word_letter_mean` | mean word length in letters |  | `sum(c) / n, c = letters in each word, n = words with a letter and no digit` | at least 1 word with a letter and no digit | Mendenhall (1887) p.237 "mean word-length"; letters per word, p.239 ("counting the number of letters in every word") and p.241. The source does not say what counts as a word; apostrophes and hyphens are not letters, and a word with a digit (1962'de, 451) is left out |
 | `ttr` | type-token ratio; falls as the text grows |  | `V / N` | at least 1 word | Malvern et al. (2004); QUITA §6.1.1 |
 | `mattr` | moving-average TTR | TTR in a moving window, so it is much less affected by text length than ttr; higher = fewer repeated words. The window here is 50 words. | `mean(ttr(w)), w = each run of mattr_window consecutive words` | at least 100 words (2 x mattr_window) | Covington & McFall (2010); default window 50 — C&M recommend a window of 500 (p.97); 50 is used here so that texts of 100+ words can be measured (mattr needs 2 × window) |
-| `herdan_c` | Herdan's C (LogTTR) | Higher = a more varied vocabulary. It is not independent of text length. | `ln(V) / ln(N)` | at least 2 words | Herdan (1960/1964), as cited in Tweedie & Baayen (1998) p.327, eq. (5); Herdan (1964) pp.73–74 counts the inflected forms of a word as one word, this library counts surface forms |
+| `herdan_c` | Herdan's C (LogTTR) | Higher = a more varied vocabulary. It is not independent of text length. | `ln(V) / ln(N)` | at least 2 words | Herdan (1964) p.147, eq. (15.8), log V = C log N; pp.73–74 count the inflected forms of a word as one word, this library counts surface forms |
 | `sichel_s` | share of types occurring exactly twice |  | `V2 / V` | at least 1 word | Tweedie & Baayen (1998) p.329, eq. (12); they cite Sichel (1975), but the ratio does not appear in that article |
 | `mtld` | measure of textual lexical diversity | Higher = a more varied vocabulary. In McCarthy & Jarvis's tests it was the only diversity index that did not vary with text length. | `mean(N / k_fwd, N / k_bwd), k = full factors + (1 - ttr of the remainder) / (1 - mtld_threshold); a factor ends where the running ttr falls to mtld_threshold` | at least 100 words (mtld_min_tokens) with some repetition | McCarthy (2005) is the dissertation that introduced the measure — its abstract (p.vii) reads "we introduce and test a new measure of lexical diversity: the measure of textual, lexical diversity (MTLD)"; the body of the dissertation could not be obtained, so no page is given. The procedure implemented follows McCarthy & Jarvis (2010) pp.383–385 |
-| `dugast_u` | Dugast's Uber index | Higher = a more varied vocabulary. It is not independent of text length. | `(ln N)^2 / (ln N - ln V)` | at least 2 words, at least one repeated | Dugast (1978), as cited in Malvern et al. (2004) eq. 2.7 |
+| `dugast_u` | Dugast's Uber index | Higher = a more varied vocabulary. It is not independent of text length. | `(ln N)^2 / (ln N - ln V)` | at least 2 words, at least one repeated | Dugast (1978) p.32, note 3, U = n² / (n − v) with n = log N, v = log V; the division sign is missing in print ("U = n²(n − v)"), the next line, v = n − n²/U, gives it |
 | `guiraud_r` | Guiraud's root TTR | Higher = a more varied vocabulary. It is not independent of text length: it rises over the first few hundred words, then falls. | `V / sqrt(N)` | at least 1 word | Guiraud (1954) p.53, alternative form (all word types), as cited in Daller (2010); his actual law is V/√(2N), content words only |
-| `cttr` | Carroll's corrected TTR | Higher = a more varied vocabulary. It is not independent of text length: it rises over the first few hundred words, then falls. | `V / sqrt(2 * N)` | at least 1 word | Carroll (1964), as cited in Torruella & Capsada (2013) p.448 |
+| `cttr` | Carroll's corrected TTR | Higher = a more varied vocabulary. It is not independent of text length: it rises over the first few hundred words, then falls. | `V / sqrt(2 * N)` | at least 1 word | Carroll (1964) p.54, the number of different words divided by the square root of twice the number of words |
 | `summer_s` | Summer's S, log-log type-token ratio | Higher = a more varied vocabulary. It is not independent of text length. | `ln(ln V) / ln(ln N)` | at least 3 words and 2 distinct words | Somers (1966), as cited in Torruella & Capsada (2013) p.448, where it is named "Summer"; the source gives no logarithm base, the natural logarithm is this library's choice |
 | `maas_a2` | Maas' a²; higher = more repetitive |  | `(ln N - ln V) / (ln N)^2` | at least 2 words | Maas (1972), as cited in Tweedie & Baayen (1998) p.327, eq. (7); natural logarithm, which reproduces the values in Torruella & Capsada (2013) Table 1; all logarithms in this library are natural |
 | `herdan_vm` | Herdan's Vm; higher = more repetitive |  | `sqrt(sum(f^2) / N^2 - 1 / V)` | at least 1 word | Herdan (1955), as cited in Tweedie & Baayen (1998) p.330, eq. (18) |
@@ -105,15 +105,15 @@ published is a separate question — see the
 | `heaps_beta` | vocabulary growth rate | Higher = new words keep appearing as the text goes on; near 1, almost every word is new. | `slope of the least-squares fit ln V ~ ln N over the first floor(i * N / heaps_points) words, i = 1 … heaps_points; not clipped` | at least 20 words (heaps_points) | Heaps (1978) p.207, eq. (7.12)–(7.13); measured at 20 equally spaced points through the text as in Tweedie & Baayen (1998) p.333 |
 | `heaps_k` | Heaps' k: the level vocabulary growth starts from |  | `exp(intercept) of the heaps_beta fit, so that V ≈ heaps_k * N^heaps_beta` | at least 20 words (heaps_points) | Heaps (1978) p.207, eq. (7.12)–(7.13), where k and β are "constants that depend on the particular text" |
 | `heaps_r2` | fit quality of the Heaps line |  | `R^2 of the heaps_beta fit` | at least 20 words (heaps_points), and new words must appear after the first point | Heaps (1978) p.207, eq. (7.13) |
-| `entropy` | Shannon entropy of word frequencies | Higher = word use spread more evenly over more words, a more varied vocabulary. | `-sum(p * ln p)` | at least 1 word | Shannon (1948), as cited in QUITA §6.1.12 |
+| `entropy` | Shannon entropy of word frequencies | Higher = word use spread more evenly over more words, a more varied vocabulary. | `-sum(p * ln p)` | at least 1 word | Shannon (1948) p.393, Theorem 2 |
 | `yule_k` | Yule's K; higher = more repetitive |  | `10000 * (sum(f^2) - N) / N^2` | at least 1 word | Yule (1944) p.53, eq. (3.22); Yule counts one word class, mostly nouns (p.3), with the inflected forms of a word as one entry (p.33), this library counts surface forms of all words |
-| `simpson_d` | chance that two words drawn without replacement are the same type | Higher = more repetition, a less varied vocabulary. | `sum(f * (f - 1)) / (N * (N - 1))` | at least 2 words | Simpson (1949), as cited in Bestgen (2023) p.4 (preprint) |
+| `simpson_d` | chance that two words drawn without replacement are the same type | Higher = more repetition, a less varied vocabulary. | `sum(f * (f - 1)) / (N * (N - 1))` | at least 2 words | Simpson (1949) p.688, l = Σn(n − 1) / N(N − 1), the chance that two individuals chosen at random belong to the same group |
 | `brunet_w` | Brunet's W | Lower = a richer vocabulary; values typically fall between 10 and 20. Often said to be independent of text length, but it rises in longer texts. | `N^((V - b)^(-a)), a = brunet_w_a, b = brunet_w_b` | more than brunet_w_b distinct words (21 by default) | Brunet (1978) p.65 (with b), p.49 (b = 0); Brunet counts V in lemmas (p.53), this library in surface forms |
 | `hapax_ratio` | share of types occurring once |  | `V1 / V` | at least 1 word | de Vel (2000) Table 2, attribute 14 "Ratio of words used once to total number of vocabulary words"; de Vel counts only words of 3 or more characters (p.3), this library counts all words |
 | `hapax_token_ratio` | share of tokens that occur once |  | `V1 / N` | at least 1 word | QUITA §6.1.6 |
 | `vocd_d` | voc-D | Higher = a more varied vocabulary; D values usually fall between 10 and 100. It can still vary with text length. | `D of ttr = (D / n) * (sqrt(1 + 2 * n / D) - 1), least-squares fit to the mean ttr of vocd_num_samples random samples of n words without replacement, n = vocd_sample_min … vocd_sample_max; mean of vocd_num_runs runs` | at least 50 words (vocd_min_tokens, vocd_sample_max) | Malvern et al. (2004) pp.56–57; procedure from McCarthy & Jarvis (2010) p.383 |
 | `hdd` | HD-D | Higher = a more varied vocabulary; an alternative to vocd_d that gives close results. | `sum(1 - C(N - f, n) / C(N, n)) / n, n = hdd_sample_size, C = binomial coefficient` | at least 42 words (hdd_sample_size) | McCarthy & Jarvis (2007) pp.465–466 (ATTR-42, p.472); the name HD-D and the 42-word sample from McCarthy & Jarvis (2010) p.383, which reports the sum of probabilities (0–42), this library divides it by 42 |
-| `msttr` | mean segmental TTR | Higher = a more varied vocabulary. TTR is averaged over segments of the same size (100 words), so it depends less on text length than ttr does. | `mean(ttr(s)), s = each full, non-overlapping run of msttr_segment_size words` | at least 100 words (msttr_segment_size) | Johnson (1944), as cited in Malvern et al. (2004) p.25 and McCarthy & Jarvis (2010) p.385 |
+| `msttr` | mean segmental TTR | Higher = a more varied vocabulary. TTR is averaged over segments of the same size (100 words), so it depends less on text length than ttr does. | `mean(ttr(s)), s = each full, non-overlapping run of msttr_segment_size words` | at least 100 words (msttr_segment_size) | Johnson (1944) p.2, the mean segmental TTR: segments of, say, 100 words, the TTR of each segment averaged |
 | `noun_variation` | noun variation NV |  | `distinct noun lemmas / lexical words` | at least 1 lexical word (NOUN, PROPN, VERB, ADJ, ADV) | Lu (2012) Table 2 |
 | `verb_variation` | verb variation VV1 |  | `distinct verb lemmas / verbs` | at least 1 verb | Lu (2012) Table 2 |
 | `adj_variation` | adjective variation AdjV |  | `distinct adjective lemmas / lexical words` | at least 1 lexical word | Lu (2012) Table 2 |
@@ -201,12 +201,13 @@ published is a separate question — see the
 
 ## `syntactic` — Syntactic features {data-toc-label="Syntactic features"}
 
-16 keys.
+17 keys.
 
 | Key | Description | Interpretation | Formula | Requires | Source |
 |---|---|---|---|---|---|
 | `arc_len_mean` | mean dependency distance (MDD2) | Higher = words sit farther from the words they depend on, which makes sentences harder to process. Liu found averages below 3 words across 20 languages. | `mean over sentences of mean abs(word position - head position), non-word tokens removed, root excluded` | at least 1 sentence with 2 words | Liu (2008) eq. (1); text level from Jing & Liu (2015) p.164, eq. (3) (MDD2) |
 | `parse_depth_mean` | mean hierarchical distance (MHD2) | Higher = deeper sentence trees (syntactic complexity in the hierarchical dimension); like arc_len_mean, it grows with sentence length. | `mean over sentences of mean steps to the root, capped at max_parse_depth` | at least 1 sentence with 2 words | Jing & Liu (2015) p.164, eq. (2) and (4) (MHD2) |
+| `head_final_ratio` | share of head-final dependencies (dependent before its head) | Higher = more words come before the words they depend on (head-final order); in Turkish it falls as inverted word order grows. Turkish and English values come from different annotation schemes and are not comparable. | `dependencies whose dependent comes before its head / dependencies, all sentences pooled, non-word tokens removed, root excluded` | at least 1 sentence with 2 words | Liu (2010) pp.1569–1570, head-final share of all dependencies in the sample, here a ratio instead of a percentage; the source does not mention punctuation. The Turkish (94.1%) and English (51.2%) values in Table 3 come from other treebank annotation schemes and are not comparison rows |
 | `sentfinal_noun_ratio` | share of sentences ending in a NOUN |  | `sentences ending in X / sentences` | at least 1 sentence with a word | de Marneffe et al. (2021) Table 1 (UPOS tag set) |
 | `sentfinal_propn_ratio` | share of sentences ending in a PROPN |  | `sentences ending in X / sentences` | at least 1 sentence with a word | de Marneffe et al. (2021) Table 1 (UPOS tag set) |
 | `sentfinal_verb_ratio` | share of sentences ending in a VERB |  | `sentences ending in X / sentences` | at least 1 sentence with a word | de Marneffe et al. (2021) Table 1 (UPOS tag set) |
@@ -250,7 +251,7 @@ published is a separate question — see the
 
 ## `morphological_akana` — Morphological features (Akana) {data-toc-label="Morphological features (Akana)"}
 
-23 keys.
+28 keys.
 
 | Key | Description | Interpretation | Formula | Requires | Source |
 |---|---|---|---|---|---|
@@ -262,10 +263,13 @@ published is a separate question — see the
 | `akana_tense_past_def_ratio` | share of verbs in the definite past (-DI) |  | `verbs whose last tense tag is X / verbs` | at least 1 verb | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) |
 | `akana_tense_past_nar_ratio` | share of verbs in the reported past (-mIş) |  | `verbs whose last tense tag is X / verbs` | at least 1 verb | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) |
 | `akana_tense_present_ratio` | share of verbs in the present |  | `verbs whose last tense tag is X / verbs` | at least 1 verb | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) |
+| `akana_tense_aorist_ratio` | share of verbs in the aorist (-Ir/-Ar) |  | `verbs whose last tense tag is Aor / verbs` | at least 1 verb | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) |
+| `akana_tense_prog_ratio` | share of verbs in the progressive (-Iyor, -mAktA) |  | `verbs whose last tense tag is Prog1 or Prog2 / verbs` | at least 1 verb | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) |
 | `akana_tense_future_ratio` | share of verbs in the future (-AcAk) |  | `verbs whose last tense tag is X / verbs` | at least 1 verb | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) |
 | `akana_negation_ratio` | share of negative verbs |  | `verbs with Neg or Unable / verbs` | at least 1 verb | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) |
 | `akana_passive_ratio` | share of passive verbs |  | `verbs with Pass / verbs` | at least 1 verb | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) |
 | `akana_plural_ratio` | share of plural nominals |  | `words with A3pl on a non-verb part / analyzed words` | at least 1 analyzed word | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) |
+| `akana_possessive_ratio` | share of words with a possessive suffix |  | `words with P1sg, P2sg, P3sg, P1pl, P2pl or P3pl / analyzed words` | at least 1 analyzed word | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) |
 | `akana_case_acc_ratio` | share of words in the accusative case |  | `words with X / analyzed words` | at least 1 analyzed word | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) |
 | `akana_case_dat_ratio` | share of words in the dative case |  | `words with X / analyzed words` | at least 1 analyzed word | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) |
 | `akana_case_loc_ratio` | share of words in the locative case |  | `words with X / analyzed words` | at least 1 analyzed word | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) |
@@ -274,6 +278,8 @@ published is a separate question — see the
 | `akana_case_ins_ratio` | share of words in the instrumental case |  | `words with X / analyzed words` | at least 1 analyzed word | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) |
 | `akana_conditional_suffix_ratio` | share of conditional verbs |  | `verbs with Cond / verbs` | at least 1 verb | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) |
 | `akana_causative_suffix_ratio` | share of causative verbs |  | `verbs with Caus / verbs` | at least 1 verb | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) |
+| `akana_mood_imp_ratio` | share of imperative verbs |  | `verbs with Imp / verbs` | at least 1 verb | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) |
+| `akana_mood_opt_ratio` | share of optative verbs |  | `verbs with Opt / verbs` | at least 1 verb | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) |
 | `akana_modal_possibility_ratio` | share of ability verbs |  | `verbs with Able or Unable / verbs` | at least 1 verb | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) |
 | `akana_modal_necessity_ratio` | share of necessity verbs |  | `verbs with Neces / verbs` | at least 1 verb | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) |
 | `akana_question_particle_ratio` | share of question particles |  | `words with root Ques / analyzed words` | at least 1 analyzed word | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) |
@@ -378,7 +384,7 @@ Created only when you pass `custom_ngrams` to `analyze()`.
 
 ## Bibliography
 
-64 works. Every citation above names at least one of these verbatim, and every entry here is named by at least one citation or a page of these docs — both directions are tested.
+65 works. Every citation above names at least one of these verbatim, and every entry here is named by at least one citation or a page of these docs — both directions are tested.
 
 **Akana**
 :   Akana — a Rust port of the Zemberek morphological analyzer, with Python bindings (Altai Yapay Zeka Teknolojileri A.Ş.). Version 0.12.0. github.com/altaidevorg/akana
@@ -392,14 +398,11 @@ Created only when you pass `custom_ngrams` to `analyze()`.
 **Ateşman (1997)**
 :   Ateşman, E. (1997). Türkçede okunabilirliğin ölçülmesi. Dil Dergisi, 58, 71–74. Ankara Üniversitesi TÖMER. ISSN 1300-3542.
 
-**Bestgen (2023)**
-:   Bestgen, Y. (2023). Measuring lexical diversity in texts: The twofold length problem. arXiv:2307.04626. Published version: Language Learning, 74(3), 638–671 (2024), DOI 10.1111/lang.12630 — the preprint was used here.
-
 **Bezirci & Yılmaz (2010)**
 :   Bezirci, B., & Yılmaz, A. E. (2010). Türkçe için yeni bir okunabilirlik ölçütü önerisi. SIU2010 — IEEE 18. Sinyal İşleme ve İletişim Uygulamaları Kurultayı, Diyarbakır, 368–371.
 
 **Björnsson (1968)**
-:   Björnsson, C. H. (1968). Läsbarhet. Stockholm: Bokförlaget Liber. (Book.) The record was verified from three secondary reference lists: Anderson (1983), Çetinkaya (2010), Falkenjack et al. (2013). The primary source could not be obtained.
+:   Björnsson, C. H. (1968). Läsbarhet. Pedagogiskt utvecklingsarbete vid Stockholms skolor 6. Stockholm: Bokförlaget Liber. 269 pp. The record was verified from three secondary reference lists: Anderson (1983), Çetinkaya (2010), Falkenjack et al. (2013); series and extent from Google Books. The primary source could not be obtained.
 
 **Brezina & Pallotti (2019)**
 :   Brezina, V., & Pallotti, G. (2019). Morphological complexity in written L2 texts. Second Language Research, 35(1), 99–119. DOI 10.1177/0267658316643125
@@ -408,7 +411,7 @@ Created only when you pass `custom_ngrams` to `analyze()`.
 :   Brunet, E. (1978). Le vocabulaire de Jean Giraudoux: Structure et évolution. Genève: Slatkine.
 
 **Carroll (1964)**
-:   Carroll, J. B. (1964). Language and Thought. Englewood Cliffs, NJ: Prentice-Hall. The record was verified from the reference list of Torruella & Capsada (2013). The primary source could not be obtained.
+:   Carroll, J. B. (1964). Language and Thought. Foundations of Modern Psychology Series. Englewood Cliffs, NJ: Prentice-Hall.
 
 **Čech, Garabík & Altmann (2015)**
 :   Čech, R., Garabík, R., & Altmann, G. (2015). Testing the thematic concentration of text. Journal of Quantitative Linguistics, 22(3), 215–232. DOI 10.1080/09296174.2015.1037157
@@ -438,7 +441,7 @@ Created only when you pass `custom_ngrams` to `analyze()`.
 :   Deutsch, T., Jasbi, M., & Shieber, S. (2020). Linguistic features for readability assessment. Proceedings of the 15th Workshop on Innovative Use of NLP for Building Educational Applications (BEA), 1–17. DOI 10.18653/v1/2020.bea-1.1
 
 **Dugast (1978)**
-:   Dugast, D. (1978). Sur quoi se fonde la notion d'étendue théoretique du vocabulaire? Le Français Moderne, 46(1), 25–32. The record was verified from four secondary reference lists: Malvern et al. (2004), McCarthy & Jarvis (2010), Šišková (2012) and an authorship-attribution review. The primary source could not be obtained. The literature often cites Dugast (1978, 1979) together; 1979 is a separate work (Vocabulaire et stylistique I, Travaux de linguistique quantitative 8, Genève: Slatkine-Champion) and is not used here.
+:   Dugast, D. (1978). Sur quoi se fonde la notion d'étendue théorique du vocabulaire? Le Français Moderne, 46(1), 25–32. The literature often cites Dugast (1978, 1979) together; 1979 is a separate work (Vocabulaire et stylistique I, Travaux de linguistique quantitative 8, Genève: Slatkine-Champion) and is not used here.
 
 **Flesch (1948)**
 :   Flesch, R. (1948). A new readability yardstick. Journal of Applied Psychology, 32(3), 221–233. DOI 10.1037/h0057532
@@ -447,7 +450,7 @@ Created only when you pass `custom_ngrams` to `analyze()`.
 :   Göksel, A., & Kerslake, C. (2005). Turkish: A Comprehensive Grammar. London & New York: Routledge. 535 pp. ISBN 0-415-11494-2 (pbk), 0-415-21761-X (hbk).
 
 **Guiraud (1954)**
-:   Guiraud, P. (1954). Les Caractères Statistiques du Vocabulaire. Essai de méthodologie. Paris: Presses Universitaires de France.
+:   Guiraud, P. (1954). Les Caractères Statistiques du Vocabulaire. Essai de méthodologie. Paris: Presses Universitaires de France. 116 pp. The record was verified from library catalogues (WorldCat, HathiTrust). The primary source could not be obtained.
 
 **Harrison, Dras & Kapicioglu (2002)**
 :   Harrison, K. D., Dras, M., & Kapicioglu, B. (2002). Agent-based modeling of the evolution of vowel harmony. Proceedings of the North East Linguistic Society 32, 217–236. hdl 20.500.14394/37069
@@ -458,8 +461,8 @@ Created only when you pass `custom_ngrams` to `analyze()`.
 **Herdan (1955)**
 :   Herdan, G. (1955). A new derivation and interpretation of Yule's characteristic K. Zeitschrift für Angewandte Mathematik und Physik, 6. The record was verified from the reference list of Tweedie & Baayen (1998). The primary source could not be obtained.
 
-**Herdan (1960/1964)**
-:   Herdan, G. (1960). Type-Token Mathematics. The Hague: Mouton. / Herdan, G. (1964). Quantitative Linguistics. London: Butterworths.
+**Herdan (1964)**
+:   Herdan, G. (1964). Quantitative Linguistics. London: Butterworths.
 
 **Honoré (1979)**
 :   Honoré, A. (1979). Some simple measures of richness of vocabulary. Association for Literary and Linguistic Computing Bulletin, 7(2), 172–177. The record was verified from the reference list of Tweedie & Baayen (1998). The primary source could not be obtained.
@@ -485,11 +488,14 @@ Created only when you pass `custom_ngrams` to `analyze()`.
 **Liu (2008)**
 :   Liu, H. (2008). Dependency distance as a metric of language comprehension difficulty. Journal of Cognitive Science, 9(2), 159–191. DOI 10.17791/jcs.2008.9.2.159
 
+**Liu (2010)**
+:   Liu, H. (2010). Dependency direction as a means of word-order typology: A method based on dependency treebanks. Lingua, 120, 1567–1578. DOI 10.1016/j.lingua.2009.10.001
+
 **Lu (2012)**
 :   Lu, X. (2012). The relationship of lexical richness to the quality of ESL learners' oral narratives. The Modern Language Journal, 96(2), 190–208. DOI 10.1111/j.1540-4781.2011.01232.x
 
 **Maas (1972)**
-:   Maas, H.-D. (1972). Zusammenhang zwischen Wortschatzumfang und Länge eines Textes. Zeitschrift für Literaturwissenschaft und Linguistik, 8, 73–79. The record was verified from the reference list of Tweedie & Baayen (1998). The primary source could not be obtained.
+:   Maas, H.-D. (1972). Über den Zusammenhang zwischen Wortschatzumfang und Länge eines Textes. Zeitschrift für Literaturwissenschaft und Linguistik, Heft 8, 73–96. The title and first page were verified from the journal contents list at IDS Mannheim; the next article starts on p.97. Tweedie & Baayen (1998) give the title without "Über den" and pp.73–79. The primary source could not be obtained.
 
 **Malvern et al. (2004)**
 :   Malvern, D., Richards, B., Chipere, N., & Durán, P. (2004). Lexical Diversity and Language Development: Quantification and Assessment. Basingstoke: Palgrave Macmillan. ISBN 978-1-4039-0232-0. DOI 10.1057/9780230511804.
@@ -530,6 +536,9 @@ Created only when you pass `custom_ngrams` to `analyze()`.
 **QUITA**
 :   Kubát, M., Matlach, V., & Čech, R. (2014). QUITA — Quantitative Index Text Analyzer. Lüdenscheid: RAM-Verlag. ISBN 978-3-942303-28-6.
 
+**Robinson (1970)**
+:   Robinson, J. J. (1970). Dependency structures and transformational rules. Language, 46(2), 259–285. JSTOR 412278
+
 **Shannon (1948)**
 :   Shannon, C. E. (1948). A mathematical theory of communication. Bell System Technical Journal, 27(3), 379–423; 27(4), 623–656. DOI 10.1002/j.1538-7305.1948.tb01338.x
 
@@ -543,7 +552,7 @@ Created only when you pass `custom_ngrams` to `analyze()`.
 :   Smith, E. A., & Senter, R. J. (1967). Automated readability index. AMRL-TR-66-220. Wright-Patterson AFB, OH: Aerospace Medical Research Laboratories. 22 pp.
 
 **Somers (1966)**
-:   Somers, H. H. (1966). Statistical methods in literary analysis. In J. Leeds (Ed.), The Computer and Literary Style (pp. 128–140). Kent, OH: Kent State University Press. The record was verified from the reference list of Torruella & Capsada (2013). The primary source could not be obtained.
+:   Somers, H. H. (1966). Statistical methods in literary analysis. In J. Leed (Ed.), The Computer and Literary Style: Introductory Essays and Studies (Kent Studies in English 2, pp. 128–140). Kent, OH: Kent State University Press. The pages are from the reference list of Torruella & Capsada (2013), which names the editor Leeds; editor, title and series were verified from library catalogues. The primary source could not be obtained.
 
 **This library's threshold calibration**
 :   This library's own measurement, not a published source. short_sent_threshold and long_sent_threshold were derived from the 15th and 85th percentiles of the sentence-length distribution of newspaper columns under the default sentence and word rules: TR 137 columnists / 4,321 articles / 197,942 sentences, EN 30 columnists / 1,485 articles / 52,668 sentences. Method and raw percentile table: docs/threshold-calibration.md.

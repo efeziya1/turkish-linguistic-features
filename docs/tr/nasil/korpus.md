@@ -66,7 +66,7 @@ Dosyanın nereye kaydedildiği: [Öğretici, 7. adım](../baslangic.md#7-bir-der
 
 ## Ne çıkıyor
 
-Her dosya bir satır: 3 satır, 233 sütun. 233 sütun = 230 öznitelik (İng. *feature*) + üç
+Her dosya bir satır: 3 satır, 239 sütun. 239 sütun = 236 öznitelik (İng. *feature*) + üç
 kimlik sütunu:
 
 ```text

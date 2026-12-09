@@ -4,7 +4,7 @@
 
 - ``morphological`` (19, T15, spaCy): ``spacy_morph_ratios`` (18) ·
   ``surface_per_lemma`` (1)
-- ``morphological_akana`` (23, T16, yalnız Türkçe): ``akana_morfoloji``;
+- ``morphological_akana`` (28, T16, yalnız Türkçe): ``akana_morfoloji``;
   kararlar aşağıda, "T16" bölümünde.
 
 T15 kararları (2026-09-17, Efe):
@@ -115,7 +115,9 @@ def surface_per_lemma(surface_tokens: list[str], pos_data: list[tuple[str, str]]
 #   yazıda görünen ekleri sayar; tür etiketleri ek değildir. Etiket oranları
 #   görünmeyen etiketi de okur (``gelmem``: görünmeyen ``Aor``).
 # - Yapım eki: Akana'nın türetimsellik işareti (çatı ve ``-ebil`` dahil).
-# - Birleşik zamanda son zaman eki sayılır (``gidiyordum`` → geçmiş).
+# - Birleşik zamanda son zaman eki sayılır (``gidiyordum`` → geçmiş). Geniş zaman ve şimdiki
+#   zaman oranları da bu kuralla sayılır; toplamları ``akana_tense_present_ratio`` (2026-12-09,
+#   Efe; 0.5.0'da yeniden bakılacak).
 # - ``-eme`` (``Unable``) hem olumsuzluk hem yeterlilik.
 # - Çoğul: ``A3pl`` isim parçasına bağlıysa (``öğrencilerdi``), fiil
 #   parçasına bağlıysa kişi eki (``geldiler``).
@@ -131,6 +133,10 @@ _ZAMANLAR: dict[str, str] = {
 }
 _ZAMAN_ANAHTARLARI = ("akana_tense_past_def_ratio", "akana_tense_past_nar_ratio",
                       "akana_tense_present_ratio", "akana_tense_future_ratio")
+# Şimdiki zamanın iki parçası (2026-12-09, Efe): geniş zaman ve -yor / -makta.
+_SIMDIKI_ALT: dict[str, str] = {"Aor": "akana_tense_aorist_ratio",
+                                "Prog1": "akana_tense_prog_ratio", "Prog2": "akana_tense_prog_ratio"}
+_IYELIK = frozenset({"P1sg", "P2sg", "P3sg", "P1pl", "P2pl", "P3pl"})
 _DURUMLAR = (("Acc", "akana_case_acc_ratio"), ("Dat", "akana_case_dat_ratio"),
              ("Loc", "akana_case_loc_ratio"), ("Abl", "akana_case_abl_ratio"),
              ("Gen", "akana_case_gen_ratio"), ("Ins", "akana_case_ins_ratio"))
@@ -247,15 +253,20 @@ def tense_ratios(morpheme_lists: list[list[Morpheme]],
                  pos_data: list[tuple[str, str]]) -> dict[str, float]:
     """Zaman eki taşıyan fiil / fiil; fiilin son zaman eki sayılır.
 
-    Şimdiki/geniş = ``Prog1`` (-yor), ``Prog2`` (-makta), ``Aor`` (-r).
+    Şimdiki/geniş = ``Prog1`` (-yor), ``Prog2`` (-makta), ``Aor`` (-r). Bunun iki parçası
+    ayrıca verilir: ``akana_tense_aorist_ratio`` (``Aor``) ve ``akana_tense_prog_ratio``
+    (``Prog1``, ``Prog2``).
     """
     fiiller = _fiiller(_kelime_morfemleri(morpheme_lists, pos_data))
     sayac: Counter[str] = Counter()
     for m in fiiller:
-        zamanlar = [_ZAMANLAR[e[0]] for e in _ekler(m) if e[0] in _ZAMANLAR]
+        zamanlar = [e[0] for e in _ekler(m) if e[0] in _ZAMANLAR]
         if zamanlar:
-            sayac[zamanlar[-1]] += 1
-    return {k: _oran(sayac[k], len(fiiller)) for k in _ZAMAN_ANAHTARLARI}
+            sayac[_ZAMANLAR[zamanlar[-1]]] += 1
+            if zamanlar[-1] in _SIMDIKI_ALT:
+                sayac[_SIMDIKI_ALT[zamanlar[-1]]] += 1
+    return {k: _oran(sayac[k], len(fiiller))
+            for k in _ZAMAN_ANAHTARLARI + ("akana_tense_aorist_ratio", "akana_tense_prog_ratio")}
 
 
 def modal_suffix_ratios(morpheme_lists: list[list[Morpheme]],
@@ -285,10 +296,12 @@ def akana_passive_ratio(morpheme_lists: list[list[Morpheme]],
 
 def mood_suffix_ratios(morpheme_lists: list[list[Morpheme]],
                        pos_data: list[tuple[str, str]]) -> dict[str, float]:
-    """Şart (``-se``) ve ettirgen (``-dır``, ``-t``) fiil / fiil."""
+    """Şart (``-se``), ettirgen (``-dır``, ``-t``), emir (``gel``) ve istek (``-e``) fiil / fiil."""
     fiiller = _fiiller(_kelime_morfemleri(morpheme_lists, pos_data))
     return {"akana_conditional_suffix_ratio": _fiil_orani(fiiller, {"Cond"}),
-            "akana_causative_suffix_ratio": _fiil_orani(fiiller, {"Caus"})}
+            "akana_causative_suffix_ratio": _fiil_orani(fiiller, {"Caus"}),
+            "akana_mood_imp_ratio": _fiil_orani(fiiller, {"Imp"}),
+            "akana_mood_opt_ratio": _fiil_orani(fiiller, {"Opt"})}
 
 
 def _isim_cogulu(m: list[Morpheme]) -> bool:
@@ -307,6 +320,14 @@ def akana_plural_ratio(morpheme_lists: list[list[Morpheme]],
     """Çoğul (``-ler`` isim parçasında) kelime / kelime."""
     kelimeler = _kelime_morfemleri(morpheme_lists, pos_data)
     return {"akana_plural_ratio": _oran(sum(1 for m in kelimeler if _isim_cogulu(m)), len(kelimeler))}
+
+
+def akana_possessive_ratio(morpheme_lists: list[list[Morpheme]],
+                           pos_data: list[tuple[str, str]]) -> dict[str, float]:
+    """İyelik eki (``P1sg``–``P3pl``) taşıyan kelime / kelime; ``Pnon`` sayılmaz."""
+    kelimeler = _kelime_morfemleri(morpheme_lists, pos_data)
+    return {"akana_possessive_ratio": _oran(sum(1 for m in kelimeler if _etiketler(m) & _IYELIK),
+                                            len(kelimeler))}
 
 
 def case_suffix_ratios(morpheme_lists: list[list[Morpheme]],
@@ -328,11 +349,12 @@ def akana_question_particle_ratio(morpheme_lists: list[list[Morpheme]],
 
 def akana_morfoloji(morpheme_lists: list[list[Morpheme]], pos_data: list[tuple[str, str]],
                      params: FeatureParams = DEFAULT_PARAMS) -> dict[str, float]:
-    """``morphological_akana`` grubunun 23 anahtarı."""
+    """``morphological_akana`` grubunun 28 anahtarı."""
     sonuc: dict[str, float] = {}
     for fonksiyon in (akana_agglutination_depth, akana_suffix_char_length_ratio, suffix_ngrams,
                       akana_derivational_suffix_ratio, tense_ratios, modal_suffix_ratios,
-                      akana_negation_ratio, akana_passive_ratio, akana_plural_ratio, case_suffix_ratios,
+                      akana_negation_ratio, akana_passive_ratio, akana_plural_ratio, akana_possessive_ratio,
+                      case_suffix_ratios,
                       mood_suffix_ratios, akana_question_particle_ratio):
         sonuc.update(fonksiyon(morpheme_lists, pos_data))
     sonuc.update(akana_verb_suffix_diversity(morpheme_lists, pos_data, params))

@@ -6,17 +6,17 @@ A **feature** is a single number extracted from a text. `ttr`,
 `word_len_mean`, `atesman`: each is one feature. Names are lowercase, with words joined
 by underscores.
 
-By the kind of source they rest on, the 230 Turkish features fall into five types:
+By the kind of source they rest on, the 236 Turkish features fall into five types:
 
 | Type | Count | What | Example |
 |---|---:|---|---|
-| **Literature measure** | 141 | A measure proposed in the literature; it has a citation | `mattr`, `mtld`, `atesman` |
-| **Tag ratio** | 65 | The share of a tag that spaCy or Akana gives to words; the citation points at the scheme that defines the tag, not at a measure | `pos_noun_ratio` (Universal Dependencies), `akana_case_loc_ratio` (Akana) |
+| **Literature measure** | 142 | A measure proposed in the literature; it has a citation | `mattr`, `mtld`, `atesman` |
+| **Tag ratio** | 70 | The share of a tag that spaCy or Akana gives to words; the citation points at the scheme that defines the tag, not at a measure | `pos_noun_ratio` (Universal Dependencies), `akana_case_loc_ratio` (Akana) |
 | **Plain definition** | 17 | Not based on a named measure in the literature; no citation | `question_sent_ratio`: the share of sentences ending in a question mark |
 | **Tool-specific** | 5 | The formula or the concept comes from the literature; the measure and what it is applied to are this tool's decision | `sent_len_entropy`: Shannon entropy applied to sentence lengths; `harmony_rounding_ratio`: the share of words that follow the rounding harmony rule |
 | **Calibrated** | 2 | The threshold comes from this tool's corpus measurement | `short_sent_ratio`, `long_sent_ratio` |
 
-Of 230 keys, 213 have a citation and 17 do not. The type also decides whether a feature
+Of 236 keys, 219 have a citation and 17 do not. The type also decides whether a feature
 can be checked against a worked example its source published
 ([The verification system](verification.md)).
 
@@ -210,14 +210,13 @@ Two kinds of feature do not use this rule:
 
 - some **readability formulas** follow the counting their own source prescribes
   (table below);
-- the **syntactic features** (`syntactic`) use spaCy's tokens and the sentences its
-  parser finds. The dependency measures in this group (`arc_len_mean`,
-  `parse_depth_mean`) are computed on the dependency tree. In a dependency tree
-  each sentence has only one independent unit, the root (Robinson 1970, as cited in Özgen
-  2021 p.217). The tool's sentence sometimes holds two trees. `Kalabalık dağıldı... ama kimse
-  eve gitmedi.` is one sentence for the tool and two trees for the parser. The word rule is
-  the same: punctuation and tokens with no letter or digit
-  (emoji) are not words.
+- the **syntactic features** (`syntactic`) use spaCy's tokens and the sentences its parser
+  finds. The dependency measures in this group (`arc_len_mean`, `parse_depth_mean`,
+  `head_final_ratio`) are computed on the dependency tree. In a dependency tree each sentence
+  has only one independent unit, the root (Robinson 1970 p.260). The tool's sentence sometimes
+  holds two trees. `Kalabalık dağıldı... ama kimse eve gitmedi.` is one sentence for the tool
+  and two trees for the parser. The word rule is the same: punctuation and tokens with no letter
+  or digit (emoji) are not words.
 
 ### Counting in the readability formulas
 
@@ -315,7 +314,7 @@ morpheme analysis · Turkish lemmas · proper nouns
    ↓  3. the tool's own rules
 word and sentence boundaries; each word takes its tags from its own token
    ↓  4. feature calculators
-230 numbers (201 in English)
+236 numbers (202 in English)
 ```
 
 Akana is a Turkish morphological analyzer: a port of Zemberek's rules, written in Rust and
@@ -325,7 +324,7 @@ treebanks and corrects the ranking with a few rules that look at nearby words in
 sentence.
 
 **The spaCy model and Akana are part of the result.** If either changes, the features that
-depend on it change too. Of the 230 Turkish features, 104 depend on at least one of the two
+depend on it change too. Of the 236 Turkish features, 110 depend on at least one of the two
 analyzers; the other 126 are computed with the tool's own rules alone. To reproduce a
 result, report the versions of the spaCy model and Akana along with the tool's version.
 The tool works with Python 3.10 and later, spaCy 3.8 and later 3.x versions, and Akana

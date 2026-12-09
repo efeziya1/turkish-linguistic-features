@@ -10,8 +10,8 @@ doğrulanabiliyor; bir öznitelik bozulduğunda hatanın NLP'de mi formülde mi
 olduğu tek bakışta belli oluyor.
 
 **Grup girdisi yoksa grup sessizce atlanır.** ``dep_data`` verilmezse
-``syntactic`` (16), ``morph_tags`` verilmezse ``morphological`` (19),
-``morpheme_lists`` verilmezse ``morphological_akana`` (23) hiç üretilmez —
+``syntactic`` (17), ``morph_tags`` verilmezse ``morphological`` (19),
+``morpheme_lists`` verilmezse ``morphological_akana`` (28) hiç üretilmez —
 hata da verilmez. Bu üç alan ``pos_data`` ile **hizalı** olmak zorunda, boş
 liste geçerli bir "hizalı" değer değil. ``analyze()`` yolunda ``Preprocessor``
 üçünü de doldurur (T21), yani taban şema bundan etkilenmez.
@@ -411,7 +411,7 @@ def _extract_features(
         feats.update(activity_ratio(wv.pos))
         feats.update(pos_distribution_stats(wv.pos, wv.sentences))
 
-    # ── syntactic (16) — girdi yoksa atlanır ──────────────────────
+    # ── syntactic (17) — girdi yoksa atlanır ──────────────────────
     if istiyor("syntactic") and dep_data is not None:
         feats.update(dependency_features(dep_data, params, sentences_as_tokens))
 
@@ -423,7 +423,7 @@ def _extract_features(
         feats.update(surface_per_lemma(wv.words, wv.pos, wv.lemmas, lang))
         feats.update(spacy_morph_ratios(wv.morph, wv.pos))
 
-    # ── morphological_akana (23) — yalnız Türkçe ─────────────────────
+    # ── morphological_akana (28) — yalnız Türkçe ─────────────────────
     # K11: dil şemayı belirler. İngilizcede grup hiç üretilmez; Akana
     # İngilizce çözümlemiyor, kurmak bir şeyi değiştirmez.
     if istiyor("morphological_akana") and lang == "tr" and wv.morphemes is not None:

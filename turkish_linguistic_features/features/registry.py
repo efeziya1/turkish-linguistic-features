@@ -101,7 +101,8 @@ STATIC_GROUP_KEYS: dict[str, tuple[str, ...]] = {
         'pronoun_ratio', 'verb_dist_mean', 'activity_ratio', 'posddev', 'posdiv',
     ),
     "syntactic": (
-        'arc_len_mean', 'parse_depth_mean', 'sentfinal_noun_ratio', 'sentfinal_propn_ratio',
+        'arc_len_mean', 'parse_depth_mean', 'head_final_ratio', 'sentfinal_noun_ratio',
+        'sentfinal_propn_ratio',
         'sentfinal_verb_ratio', 'sentfinal_adj_ratio', 'sentfinal_adv_ratio', 'sentfinal_det_ratio',
         'sentfinal_adp_ratio',
         'sentfinal_intj_ratio', 'sentfinal_cconj_ratio', 'sentfinal_sconj_ratio', 'sentfinal_num_ratio',
@@ -117,12 +118,15 @@ STATIC_GROUP_KEYS: dict[str, tuple[str, ...]] = {
     "morphological_akana": (
         'akana_agglutination_depth', 'akana_suffix_char_length_ratio', 'akana_suffix_bigram_entropy',
         'akana_derivational_suffix_ratio', 'akana_verb_suffix_diversity', 'akana_tense_past_def_ratio',
-        'akana_tense_past_nar_ratio', 'akana_tense_present_ratio', 'akana_tense_future_ratio',
+        'akana_tense_past_nar_ratio', 'akana_tense_present_ratio', 'akana_tense_aorist_ratio',
+        'akana_tense_prog_ratio', 'akana_tense_future_ratio',
         'akana_negation_ratio', 'akana_passive_ratio',
-        'akana_plural_ratio', 'akana_case_acc_ratio', 'akana_case_dat_ratio', 'akana_case_loc_ratio',
+        'akana_plural_ratio', 'akana_possessive_ratio', 'akana_case_acc_ratio', 'akana_case_dat_ratio',
+        'akana_case_loc_ratio',
         'akana_case_abl_ratio',
         'akana_case_gen_ratio', 'akana_case_ins_ratio', 'akana_conditional_suffix_ratio',
-        'akana_causative_suffix_ratio', 'akana_modal_possibility_ratio',
+        'akana_causative_suffix_ratio', 'akana_mood_imp_ratio', 'akana_mood_opt_ratio',
+        'akana_modal_possibility_ratio',
         'akana_modal_necessity_ratio', 'akana_question_particle_ratio',
     ),
     "phonological": (

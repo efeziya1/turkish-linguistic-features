@@ -143,6 +143,7 @@ FEATURE_DESCRIPTIONS: dict[str, str] = {
     # ── syntactic ───────────────────────────────────────────
     'arc_len_mean': 'mean dependency distance (MDD2)',
     'parse_depth_mean': 'mean hierarchical distance (MHD2)',
+    'head_final_ratio': 'share of head-final dependencies (dependent before its head)',
     'sentfinal_noun_ratio': 'share of sentences ending in a NOUN',
     'sentfinal_propn_ratio': 'share of sentences ending in a PROPN',
     'sentfinal_verb_ratio': 'share of sentences ending in a VERB',
@@ -186,6 +187,8 @@ FEATURE_DESCRIPTIONS: dict[str, str] = {
     'akana_tense_past_def_ratio': 'share of verbs in the definite past (-DI)',
     'akana_tense_past_nar_ratio': 'share of verbs in the reported past (-mIş)',
     'akana_tense_present_ratio': 'share of verbs in the present',
+    'akana_tense_aorist_ratio': 'share of verbs in the aorist (-Ir/-Ar)',
+    'akana_tense_prog_ratio': 'share of verbs in the progressive (-Iyor, -mAktA)',
     'akana_tense_future_ratio': 'share of verbs in the future (-AcAk)',
     'akana_negation_ratio': 'share of negative verbs',
     'akana_passive_ratio': 'share of passive verbs',
@@ -201,6 +204,9 @@ FEATURE_DESCRIPTIONS: dict[str, str] = {
     'akana_modal_possibility_ratio': 'share of ability verbs',
     'akana_modal_necessity_ratio': 'share of necessity verbs',
     'akana_question_particle_ratio': 'share of question particles',
+    'akana_possessive_ratio': 'share of words with a possessive suffix',
+    'akana_mood_imp_ratio': 'share of imperative verbs',
+    'akana_mood_opt_ratio': 'share of optative verbs',
     # ── phonological ────────────────────────────────────────────────
     'vowel_ratio': 'share of vowels',
     'front_vowel_ratio': 'share of front vowels among vowels',
@@ -387,6 +393,9 @@ FEATURE_FORMULAS: dict[str, str] = {
         'mean over sentences of mean abs(word position - head position), non-word tokens removed, '
         'root excluded',
     'parse_depth_mean': 'mean over sentences of mean steps to the root, capped at max_parse_depth',
+    'head_final_ratio':
+        'dependencies whose dependent comes before its head / dependencies, all sentences '
+        'pooled, non-word tokens removed, root excluded',
     'sentfinal_noun_ratio': 'sentences ending in X / sentences',
     'sentfinal_propn_ratio': 'sentences ending in X / sentences',
     'sentfinal_verb_ratio': 'sentences ending in X / sentences',
@@ -432,6 +441,8 @@ FEATURE_FORMULAS: dict[str, str] = {
     'akana_tense_past_def_ratio': 'verbs whose last tense tag is X / verbs',
     'akana_tense_past_nar_ratio': 'verbs whose last tense tag is X / verbs',
     'akana_tense_present_ratio': 'verbs whose last tense tag is X / verbs',
+    'akana_tense_aorist_ratio': 'verbs whose last tense tag is Aor / verbs',
+    'akana_tense_prog_ratio': 'verbs whose last tense tag is Prog1 or Prog2 / verbs',
     'akana_tense_future_ratio': 'verbs whose last tense tag is X / verbs',
     'akana_negation_ratio': 'verbs with Neg or Unable / verbs',
     'akana_passive_ratio': 'verbs with Pass / verbs',
@@ -447,6 +458,9 @@ FEATURE_FORMULAS: dict[str, str] = {
     'akana_modal_possibility_ratio': 'verbs with Able or Unable / verbs',
     'akana_modal_necessity_ratio': 'verbs with Neces / verbs',
     'akana_question_particle_ratio': 'words with root Ques / analyzed words',
+    'akana_possessive_ratio': 'words with P1sg, P2sg, P3sg, P1pl, P2pl or P3pl / analyzed words',
+    'akana_mood_imp_ratio': 'verbs with Imp / verbs',
+    'akana_mood_opt_ratio': 'verbs with Opt / verbs',
     # ── phonological ────────────────────────────────────────────────
     'vowel_ratio': 'vowels / alphabet letters',
     'front_vowel_ratio': 'front vowels / vowels (front + back = 1)',
@@ -633,6 +647,7 @@ FEATURE_REQUIRES: dict[str, str] = {
     # ── syntactic ───────────────────────────────────────────
     'arc_len_mean': 'at least 1 sentence with 2 words',
     'parse_depth_mean': 'at least 1 sentence with 2 words',
+    'head_final_ratio': 'at least 1 sentence with 2 words',
     'sentfinal_noun_ratio': 'at least 1 sentence with a word',
     'sentfinal_propn_ratio': 'at least 1 sentence with a word',
     'sentfinal_verb_ratio': 'at least 1 sentence with a word',
@@ -676,6 +691,8 @@ FEATURE_REQUIRES: dict[str, str] = {
     'akana_tense_past_def_ratio': 'at least 1 verb',
     'akana_tense_past_nar_ratio': 'at least 1 verb',
     'akana_tense_present_ratio': 'at least 1 verb',
+    'akana_tense_aorist_ratio': 'at least 1 verb',
+    'akana_tense_prog_ratio': 'at least 1 verb',
     'akana_tense_future_ratio': 'at least 1 verb',
     'akana_negation_ratio': 'at least 1 verb',
     'akana_passive_ratio': 'at least 1 verb',
@@ -691,6 +708,9 @@ FEATURE_REQUIRES: dict[str, str] = {
     'akana_modal_possibility_ratio': 'at least 1 verb',
     'akana_modal_necessity_ratio': 'at least 1 verb',
     'akana_question_particle_ratio': 'at least 1 analyzed word',
+    'akana_possessive_ratio': 'at least 1 analyzed word',
+    'akana_mood_imp_ratio': 'at least 1 verb',
+    'akana_mood_opt_ratio': 'at least 1 verb',
     # ── phonological ────────────────────────────────────────────────
     'vowel_ratio': 'at least 1 alphabet letter',
     'front_vowel_ratio': 'at least 1 vowel',
@@ -771,9 +791,8 @@ FEATURE_CITATIONS: dict[str, str] = {
         '50 is used here so that texts of 100+ words can be measured (mattr needs '
         '2 × window)',
     'herdan_c':
-        'Herdan (1960/1964), as cited in Tweedie & Baayen (1998) p.327, eq. (5); Herdan (1964) '
-        'pp.73–74 counts the inflected forms of a word as one word, this library counts surface '
-        'forms',
+        'Herdan (1964) p.147, eq. (15.8), log V = C log N; pp.73–74 count the inflected forms of a '
+        'word as one word, this library counts surface forms',
     'sichel_s':
         'Tweedie & Baayen (1998) p.329, eq. (12); they cite Sichel (1975), but the ratio does not '
         'appear in that article',
@@ -783,11 +802,15 @@ FEATURE_CITATIONS: dict[str, str] = {
         'diversity: the measure of textual, lexical diversity (MTLD)"; the body of the '
         'dissertation could not be obtained, so no page is given. The procedure '
         'implemented follows McCarthy & Jarvis (2010) pp.383–385',
-    'dugast_u': 'Dugast (1978), as cited in Malvern et al. (2004) eq. 2.7',
+    'dugast_u':
+        'Dugast (1978) p.32, note 3, U = n² / (n − v) with n = log N, v = log V; the division sign '
+        'is missing in print ("U = n²(n − v)"), the next line, v = n − n²/U, gives it',
     'guiraud_r':
         'Guiraud (1954) p.53, alternative form (all word types), as cited in Daller '
         '(2010); his actual law is V/√(2N), content words only',
-    'cttr': 'Carroll (1964), as cited in Torruella & Capsada (2013) p.448',
+    'cttr':
+        'Carroll (1964) p.54, the number of different words divided by the square root of twice '
+        'the number of words',
     'summer_s':
         'Somers (1966), as cited in Torruella & Capsada (2013) p.448, where it is named '
         "\"Summer\"; the source gives no logarithm base, the natural logarithm is this library's "
@@ -809,7 +832,8 @@ FEATURE_CITATIONS: dict[str, str] = {
     # aynı (Shannon 1948); ayrıldıkları yer formülün NEYE uygulandığı. Künye
     # bunu tek tek söylüyor — "Shannon (1948)" deyip bırakmak, dağılımın
     # seçimini de Shannon'a mal ederdi (2026-09-23, Efe).
-    'entropy': 'Shannon (1948), as cited in QUITA §6.1.12',
+    'entropy':
+        'Shannon (1948) p.393, Theorem 2',
     'punct_entropy':
         'Shannon (1948) Theorem 2 — the entropy formula; applying it to the distribution of '
         "punctuation types is this library's own decision",
@@ -837,7 +861,9 @@ FEATURE_CITATIONS: dict[str, str] = {
         'Yule (1944) p.53, eq. (3.22); Yule counts one word class, mostly nouns (p.3), with the '
         'inflected forms of a word as one entry (p.33), this library counts surface forms of all '
         'words',
-    'simpson_d': 'Simpson (1949), as cited in Bestgen (2023) p.4 (preprint)',
+    'simpson_d':
+        'Simpson (1949) p.688, l = Σn(n − 1) / N(N − 1), the chance that two individuals chosen '
+        'at random belong to the same group',
     'brunet_w':
         'Brunet (1978) p.65 (with b), p.49 (b = 0); Brunet counts V in lemmas (p.53), this '
         'library in surface forms',
@@ -849,8 +875,8 @@ FEATURE_CITATIONS: dict[str, str] = {
         'sample from McCarthy & Jarvis (2010) p.383, which reports the sum of probabilities '
         '(0–42), this library divides it by 42',
     'msttr':
-        'Johnson (1944), as cited in Malvern et al. (2004) p.25 and McCarthy & Jarvis '
-        '(2010) p.385',
+        'Johnson (1944) p.2, the mean segmental TTR: segments of, say, 100 words, the TTR of each '
+        'segment averaged',
     'noun_variation': 'Lu (2012) Table 2',
     'verb_variation': 'Lu (2012) Table 2',
     'adj_variation': 'Lu (2012) Table 2',
@@ -924,6 +950,11 @@ FEATURE_CITATIONS: dict[str, str] = {
     'arc_len_mean':
         'Liu (2008) eq. (1); text level from Jing & Liu (2015) p.164, eq. (3) (MDD2)',
     'parse_depth_mean': 'Jing & Liu (2015) p.164, eq. (2) and (4) (MHD2)',
+    'head_final_ratio':
+        'Liu (2010) pp.1569–1570, head-final share of all dependencies in the sample, here a '
+        'ratio instead of a percentage; the source does not mention punctuation. The Turkish '
+        '(94.1%) and English (51.2%) values in Table 3 come from other treebank annotation '
+        'schemes and are not comparison rows',
     'sentfinal_noun_ratio': 'de Marneffe et al. (2021) Table 1 (UPOS tag set)',
     'sentfinal_propn_ratio': 'de Marneffe et al. (2021) Table 1 (UPOS tag set)',
     'sentfinal_verb_ratio': 'de Marneffe et al. (2021) Table 1 (UPOS tag set)',
@@ -1009,6 +1040,12 @@ FEATURE_CITATIONS: dict[str, str] = {
     'akana_tense_present_ratio':
         "Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın "
         '(2007)',
+    'akana_tense_aorist_ratio':
+        "Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın "
+        '(2007)',
+    'akana_tense_prog_ratio':
+        "Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın "
+        '(2007)',
     'akana_tense_future_ratio':
         "Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın "
         '(2007)',
@@ -1052,6 +1089,15 @@ FEATURE_CITATIONS: dict[str, str] = {
         "Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın "
         '(2007)',
     'akana_question_particle_ratio':
+        "Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın "
+        '(2007)',
+    'akana_possessive_ratio':
+        "Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın "
+        '(2007)',
+    'akana_mood_imp_ratio':
+        "Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın "
+        '(2007)',
+    'akana_mood_opt_ratio':
         "Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın "
         '(2007)',
     # ── phonological ────────────────────────────────────────────
@@ -1276,6 +1322,10 @@ FEATURE_INTERPRETATIONS: dict[str, str] = {
                     'languages.',
     'parse_depth_mean': 'Higher = deeper sentence trees (syntactic complexity in the hierarchical '
                         'dimension); like arc_len_mean, it grows with sentence length.',
+    'head_final_ratio': 'Higher = more words come before the words they depend on (head-final '
+                        'order); in Turkish it falls as inverted word order grows. Turkish and '
+                        'English values come from different annotation schemes and are not '
+                        'comparable.',
     # readability — Ateşman (1997) p.74; Bezirci & Yılmaz (2010) p.371; Çetinkaya (2010) p.88,
     # Table 13; Kalyoncu (2025) pp.102-105, Tables 36-39; Flesch (1948) p.230, Table 5;
     # Kincaid et al. (1975); McLaughlin (1969) p.639; Smith & Senter (1967); Coleman & Liau (1975)
@@ -1331,19 +1381,15 @@ BIBLIOGRAPHY: dict[str, str] = {
     'Ateşman (1997)':
         'Ateşman, E. (1997). Türkçede okunabilirliğin ölçülmesi. Dil Dergisi, 58, '
         '71–74. Ankara Üniversitesi TÖMER. ISSN 1300-3542.',
-    'Bestgen (2023)':
-        'Bestgen, Y. (2023). Measuring lexical diversity in texts: The twofold length '
-        'problem. arXiv:2307.04626. Published version: Language Learning, 74(3), '
-        '638–671 (2024), DOI 10.1111/lang.12630 — the preprint was used here.',
     'Bezirci & Yılmaz (2010)':
         'Bezirci, B., & Yılmaz, A. E. (2010). Türkçe için yeni bir okunabilirlik '
         'ölçütü önerisi. SIU2010 — IEEE 18. Sinyal İşleme ve İletişim Uygulamaları '
         'Kurultayı, Diyarbakır, 368–371.',
     'Björnsson (1968)':
-        'Björnsson, C. H. (1968). Läsbarhet. Stockholm: Bokförlaget Liber. (Book.) The '
-        'record was verified from three secondary reference lists: Anderson (1983), '
-        'Çetinkaya (2010), Falkenjack et al. (2013). The primary source could not be '
-        'obtained.',
+        'Björnsson, C. H. (1968). Läsbarhet. Pedagogiskt utvecklingsarbete vid Stockholms '
+        'skolor 6. Stockholm: Bokförlaget Liber. 269 pp. The record was verified from three '
+        'secondary reference lists: Anderson (1983), Çetinkaya (2010), Falkenjack et al. (2013); '
+        'series and extent from Google Books. The primary source could not be obtained.',
     'Brezina & Pallotti (2019)':
         'Brezina, V., & Pallotti, G. (2019). Morphological complexity in written L2 texts. '
         'Second Language Research, 35(1), 99–119. DOI 10.1177/0267658316643125',
@@ -1351,9 +1397,8 @@ BIBLIOGRAPHY: dict[str, str] = {
         'Brunet, E. (1978). Le vocabulaire de Jean Giraudoux: Structure et évolution. '
         'Genève: Slatkine.',
     'Carroll (1964)':
-        'Carroll, J. B. (1964). Language and Thought. Englewood Cliffs, NJ: Prentice-Hall. '
-        'The record was verified from the reference list of Torruella & Capsada (2013). The '
-        'primary source could not be obtained.',
+        'Carroll, J. B. (1964). Language and Thought. Foundations of Modern Psychology '
+        'Series. Englewood Cliffs, NJ: Prentice-Hall.',
     'Coleman & Liau (1975)':
         'Coleman, M., & Liau, T. L. (1975). A computer readability formula designed '
         'for machine scoring. Journal of Applied Psychology, 60(2), 283–284. '
@@ -1384,11 +1429,8 @@ BIBLIOGRAPHY: dict[str, str] = {
         'of NLP for Building Educational Applications (BEA), 1–17. '
         'DOI 10.18653/v1/2020.bea-1.1',
     'Dugast (1978)':
-        "Dugast, D. (1978). Sur quoi se fonde la notion d'étendue théoretique du "
-        'vocabulaire? Le Français Moderne, 46(1), 25–32. The record was verified from '
-        'four secondary reference lists: Malvern et al. (2004), McCarthy & Jarvis '
-        '(2010), Šišková (2012) and an authorship-attribution review. The primary '
-        'source could not be obtained. The literature often cites Dugast (1978, 1979) '
+        "Dugast, D. (1978). Sur quoi se fonde la notion d'étendue théorique du "
+        'vocabulaire? Le Français Moderne, 46(1), 25–32. The literature often cites Dugast (1978, 1979) '
         'together; 1979 is a separate work (Vocabulaire et stylistique I, Travaux de '
         'linguistique quantitative 8, Genève: Slatkine-Champion) and is not used here.',
     'Flesch (1948)':
@@ -1396,7 +1438,9 @@ BIBLIOGRAPHY: dict[str, str] = {
         'Psychology, 32(3), 221–233. DOI 10.1037/h0057532',
     'Guiraud (1954)':
         'Guiraud, P. (1954). Les Caractères Statistiques du Vocabulaire. Essai de '
-        'méthodologie. Paris: Presses Universitaires de France.',
+        'méthodologie. Paris: Presses Universitaires de France. 116 pp. The record was '
+        'verified from library catalogues (WorldCat, HathiTrust). The primary source could '
+        'not be obtained.',
     'Göksel & Kerslake (2005)':
         'Göksel, A., & Kerslake, C. (2005). Turkish: A Comprehensive Grammar. '
         'London & New York: Routledge. 535 pp. ISBN 0-415-11494-2 (pbk), 0-415-21761-X (hbk).',
@@ -1411,9 +1455,8 @@ BIBLIOGRAPHY: dict[str, str] = {
         "Herdan, G. (1955). A new derivation and interpretation of Yule's characteristic K. "
         'Zeitschrift für Angewandte Mathematik und Physik, 6. The record was verified from the '
         'reference list of Tweedie & Baayen (1998). The primary source could not be obtained.',
-    'Herdan (1960/1964)':
-        'Herdan, G. (1960). Type-Token Mathematics. The Hague: Mouton. / Herdan, G. '
-        '(1964). Quantitative Linguistics. London: Butterworths.',
+    'Herdan (1964)':
+        'Herdan, G. (1964). Quantitative Linguistics. London: Butterworths.',
     'Honoré (1979)':
         'Honoré, A. (1979). Some simple measures of richness of vocabulary. Association for '
         'Literary and Linguistic Computing Bulletin, 7(2), 172–177. The record was verified from '
@@ -1447,15 +1490,20 @@ BIBLIOGRAPHY: dict[str, str] = {
         'Liu, H. (2008). Dependency distance as a metric of language comprehension '
         'difficulty. Journal of Cognitive Science, 9(2), 159–191. '
         'DOI 10.17791/jcs.2008.9.2.159',
+    'Liu (2010)':
+        'Liu, H. (2010). Dependency direction as a means of word-order typology: A method '
+        'based on dependency treebanks. Lingua, 120, 1567–1578. '
+        'DOI 10.1016/j.lingua.2009.10.001',
     'Lu (2012)':
         'Lu, X. (2012). The relationship of lexical richness to the quality of ESL '
         "learners' oral narratives. The Modern Language Journal, 96(2), 190–208. "
         'DOI 10.1111/j.1540-4781.2011.01232.x',
     'Maas (1972)':
-        'Maas, H.-D. (1972). Zusammenhang zwischen Wortschatzumfang und Länge eines Textes. '
-        'Zeitschrift für Literaturwissenschaft und Linguistik, 8, 73–79. The record was '
-        'verified from the reference list of Tweedie & Baayen (1998). The primary source '
-        'could not be obtained.',
+        'Maas, H.-D. (1972). Über den Zusammenhang zwischen Wortschatzumfang und Länge eines '
+        'Textes. Zeitschrift für Literaturwissenschaft und Linguistik, Heft 8, 73–96. The title '
+        'and first page were verified from the journal contents list at IDS Mannheim; the next '
+        'article starts on p.97. Tweedie & Baayen (1998) give the title without "Über den" and '
+        'pp.73–79. The primary source could not be obtained.',
     'Malvern et al. (2004)':
         'Malvern, D., Richards, B., Chipere, N., & Durán, P. (2004). Lexical '
         'Diversity and Language Development: Quantification and Assessment. '
@@ -1503,6 +1551,9 @@ BIBLIOGRAPHY: dict[str, str] = {
     'QUITA':
         'Kubát, M., Matlach, V., & Čech, R. (2014). QUITA — Quantitative Index Text '
         'Analyzer. Lüdenscheid: RAM-Verlag. ISBN 978-3-942303-28-6.',
+    'Robinson (1970)':
+        'Robinson, J. J. (1970). Dependency structures and transformational rules. Language, '
+        '46(2), 259–285. JSTOR 412278',
     'Shannon (1948)':
         'Shannon, C. E. (1948). A mathematical theory of communication. Bell System '
         'Technical Journal, 27(3), 379–423; 27(4), 623–656. '
@@ -1519,10 +1570,12 @@ BIBLIOGRAPHY: dict[str, str] = {
         'AMRL-TR-66-220. Wright-Patterson AFB, OH: Aerospace Medical Research '
         'Laboratories. 22 pp.',
     'Somers (1966)':
-        'Somers, H. H. (1966). Statistical methods in literary analysis. In J. Leeds (Ed.), The '
-        'Computer and Literary Style (pp. 128–140). Kent, OH: Kent State University Press. The '
-        'record was verified from the reference list of Torruella & Capsada (2013). The '
-        'primary source could not be obtained.',
+        'Somers, H. H. (1966). Statistical methods in literary analysis. In J. Leed (Ed.), The '
+        'Computer and Literary Style: Introductory Essays and Studies (Kent Studies in English '
+        '2, pp. 128–140). Kent, OH: Kent State University Press. The pages are from the '
+        'reference list of Torruella & Capsada (2013), which names the editor Leeds; editor, '
+        'title and series were verified from library catalogues. The primary source could not '
+        'be obtained.',
     'Torruella & Capsada (2013)':
         'Torruella, J., & Capsada, R. (2013). Lexical statistics and tipological structures: '
         'A measure of lexical richness. Procedia - Social and Behavioral Sciences, 95, '

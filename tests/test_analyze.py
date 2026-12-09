@@ -13,8 +13,8 @@ from turkish_linguistic_features import analyze
 tr_model = pytest.mark.tr_model
 en_model = pytest.mark.en_model
 
-TR_TABAN = 230
-EN_TABAN = 201
+TR_TABAN = 236
+EN_TABAN = 202
 
 
 # ── önbellek — model gerektirmez ──────────────────────────────────────
@@ -234,7 +234,7 @@ def test_desteklenmeyen_dil():
 
 @tr_model
 def test_akana_grubu_gercekten_olculuyor():
-    """23 ``morphological_akana`` anahtarı üretilmeli ve hepsi NaN olmamalı.
+    """28 ``morphological_akana`` anahtarı üretilmeli ve hepsi NaN olmamalı.
 
     ``akana`` zorunlu bağımlılık (K1) — "kurulu değil" senaryosu yok. Grup
     üretiliyor ama her değer NaN çıkıyorsa Akana sessizce boş dönüyordur.
@@ -245,7 +245,7 @@ def test_akana_grubu_gercekten_olculuyor():
 
     feats = analyze("Kitaplarımızda yazıyordu. Gelmedim çünkü çağırmadılar.", lang="tr")
     akana_anahtarlari = STATIC_GROUP_KEYS["morphological_akana"]
-    assert len(akana_anahtarlari) == 23
+    assert len(akana_anahtarlari) == 28
     assert set(akana_anahtarlari) <= set(feats)
     olculen = [feats[k] for k in akana_anahtarlari if not math.isnan(feats[k])]
     assert olculen, "morphological_akana'nın tamamı NaN — Akana boş dönüyor"

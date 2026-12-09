@@ -57,9 +57,9 @@ BOS_GIRDI = dict(raw_text="", surface_tokens=[], lemma_tokens=[], pos_data=[],
                  sentences_as_tokens=[], morpheme_lists=[], morph_tags=[], lang="tr")
 
 # Sözleşme §6'dan türetilmiş beklenti — koddan ölçülmedi.
-# TR taban 230; `dep_data` verilmediği için `syntactic` (16) atlanır.
-TR_DEP_SIZ = 230 - 16
-EN_DEP_SIZ = 201 - 16
+# TR taban 236; `dep_data` verilmediği için `syntactic` (17) atlanır.
+TR_DEP_SIZ = 236 - 17
+EN_DEP_SIZ = 202 - 17
 
 
 # ── 🔴 registry tutarlılık testi — projenin sigortası ─────────────────
@@ -214,7 +214,7 @@ def test_hizalanmasi_gereken_uc_alan_yoksa_grup_atlanir():
     feats = _extract_features(**eksik)
     for grup in ("morphological", "morphological_akana", "syntactic"):
         assert not (set(STATIC_GROUP_KEYS[grup]) & set(feats)), grup
-    assert len(feats) == TR_DEP_SIZ - 19 - 23
+    assert len(feats) == TR_DEP_SIZ - 19 - 28
 
 
 # ── kullanıcı n-gramları ──────────────────────────────────────────────

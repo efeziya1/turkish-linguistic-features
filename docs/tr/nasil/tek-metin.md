@@ -16,13 +16,13 @@ oz = tlf.analyze(metin, lang="tr")
 tr = tlf.analyze(tr_metin, lang="tr")
 en = tlf.analyze(en_metin, lang="en")
 
-len(tr)   # 230
-len(en)   # 201
+len(tr)   # 236
+len(en)   # 202
 ```
 
-Türkçedeki 29 fazla öznitelik şunlardan gelir:
+Türkçedeki 34 fazla öznitelik şunlardan gelir:
 
-- **+23** Akana biçimbirim (İng. *morpheme*) çözümlemesi: `morphological_akana` grubu (ek
+- **+28** Akana biçimbirim (İng. *morpheme*) çözümlemesi: `morphological_akana` grubu (ek
   zinciri, durum ekleri, kip ve zaman; anahtarların hepsi `akana_` ile başlar); yalnız
   Türkçe.
 - **+2** büyük ve küçük ünlü uyumu (`harmony_fronting_ratio`, `harmony_rounding_ratio`);
@@ -44,7 +44,7 @@ katsayıları Türkçe metinlerden yeniden hesaplamıştır. Bu yüzden Türkçe
 
 ## Yalnız bazı grupları istemek
 
-230 özniteliğin hepsi gerekmiyorsa grup seçilebilir; çıktı yalnız o grupların
+236 özniteliğin hepsi gerekmiyorsa grup seçilebilir; çıktı yalnız o grupların
 anahtarlarını taşır:
 
 ```python
@@ -63,12 +63,12 @@ Gruplar ve Türkçede kaç öznitelik içerdikleri:
 |---|---|---|---|
 | `lexical` | Sözcüksel zenginlik ve sıklık | sözcüksel çeşitlilik (İng. *lexical diversity*), sözcük sıklığı ve sözcüksel yoğunluk | 38 |
 | `chars` | Karakter sıklıkları | her harfin oranı | 32 |
-| `morphological_akana` | Biçimbilimsel öznitelikler (Akana) | biçimbirim çözümlemesine dayalı oranlar | 23 |
+| `morphological_akana` | Biçimbilimsel öznitelikler (Akana) | biçimbirim çözümlemesine dayalı oranlar | 28 |
 | `punctuation` | Noktalama ve yazım | noktalama, büyük harf, rakam, emoji | 23 |
 | `morphological` | Biçimbilimsel öznitelikler (spaCy) | durum, zaman, kişi, görünüş, çatı | 19 |
 | `frequency_structure` | Sıklık yapısı | h-noktasına, Zipf yasasına ve kısalık yasasına dayalı sıklık yapısı ölçüleri | 19 |
 | `pos` | Sözcük türleri | sözcük türlerinin (İng. *parts of speech*) oranları ve çeşitliliği | 17 |
-| `syntactic` | Sözdizimsel öznitelikler | bağımlılık uzaklığı, hiyerarşik uzaklık, tümce sonundaki sözcüğün türü | 16 |
+| `syntactic` | Sözdizimsel öznitelikler | bağımlılık uzaklığı, hiyerarşik uzaklık, baş-son bağların payı, tümce sonundaki sözcüğün türü | 17 |
 | `phonological` | Sesbilimsel öznitelikler | ünlü ve ünsüz dağılımı, ünlü uyumu, seslem sayısı | 17 |
 | `readability` | Okunabilirlik | okunabilirlik formülleri ve bileşenleri | 13 |
 | `sentence` | Tümce öznitelikleri | tümce sayısı, uzunluğu ve soru tümcesi oranı | 10 |
