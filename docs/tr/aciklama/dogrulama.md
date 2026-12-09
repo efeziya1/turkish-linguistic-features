@@ -53,8 +53,8 @@ Bir öznitelik, mümkün olduğunda birden çok yayımlanmış örnekle sınanm�
 | ❌ **uyuşmazlık** (İng. *mismatch*) | **Açıklanmamış** fark. **Yayın kapısı (İng. *release gate*): bir tane bile varsa sürüm çıkmaz.** |
 
 Bugünkü durum: **141 aday özniteliğin 23'ü doğrulanmış** (✅), 118'i 🔍 açıktır. Türkçede 🟡 yoktur;
-İngilizcede iki öznitelik 🟡: `ari` kaynaktan %4,4 (0,54 puan), `flesch_kincaid_grade` %3,4
-(0,37 puan) sapar. İkisinin de nedeni, kaynağın 1975'te karakterleri elle saymasıdır; parça
+İngilizcede iki öznitelik 🟡: `ari` kaynaktan %4,0 (0,49 puan), `flesch_kincaid_grade` %3,1
+(0,33 puan) sapar. İkisinin de nedeni, kaynağın 1975'te karakterleri elle saymasıdır; parça
 parça sayılar [doğrulama raporunun](../../dogrulama-raporu.md) ekindedir.
 
 Tolerans yayımlanan değerin **%1'i** (göreli tolerans, İng. *relative tolerance*). Kaynaklar ara değerleri

@@ -449,8 +449,8 @@ def _kincaid_oznitelikler() -> dict[int, dict[str, float]]:
     """18 pasajın öznitelikleri; 18 ``analyze()`` çağrısı bir kez yapılır.
 
     Başlık satırı (``passage_NN.title.txt``) sayıma **dahil edilmiyor**.
-    Kaynak bunu söylemiyor; ölçüldü: başlıklı varyant 18 pasajın hepsinde
-    daha kötü (ARI ortalama mutlak fark 1,20 vs 0,54).
+    Kaynak bunu söylemiyor; ölçüldü: başlığı boş satırla ayrı paragraf olarak ekleyen varyant
+    18 pasajın hepsinde daha kötü (ARI ortalama mutlak fark 1,23 vs 0,49; 2026-12-09).
     """
     if not _KINCAID_ONBELLEK:
         for n in range(1, 19):
@@ -488,8 +488,8 @@ _KINCAID_GEREKCE_ARI = _iki(
     "sayısı orada çelişiyor: Tablo 1'in ARI 20,3'ü vuruş/sözcük 6,270 "
     "gerektiriyor, metnin gerçek değeri 5,475; üstelik o ARI'nın ima ettiği "
     "sözcük/tümce FKGL'yi 18,70 yapıyor, oysa Tablo 2 16,7 basmış. Aracın "
-    "vuruş tanımı ayrıca sınandı: boşluğu sayıma katmak farkı 0,54'ten "
-    "4,32'ye çıkarıyor, yani boşluksuz sayım doğru.",
+    "vuruş tanımı ayrıca sınandı: boşluğu sayıma katmak farkı 0,49'dan "
+    "4,20'ye çıkarıyor, yani boşluksuz sayım doğru.",
     "The source's numbers were produced **by hand** in 1975 with a mechanical "
     "counter attached to a typewriter (Appendix B, ARI instructions). In 17 of "
     "the 18 passages, the stroke count that would yield the source's ARI is "
@@ -499,7 +499,7 @@ _KINCAID_GEREKCE_ARI = _iki(
     "word, while the text's actual value is 5.475; moreover, the words per "
     "sentence implied by that ARI give an FKGL of 18.70, whereas Table 2 "
     "printed 16.7. The tool's stroke definition was tested separately: counting "
-    "spaces raises the difference from 0.54 to 4.32, so counting without "
+    "spaces raises the difference from 0.49 to 4.20, so counting without "
     "spaces is correct.",
 )
 _KINCAID_GEREKCE_FKGL = _iki(

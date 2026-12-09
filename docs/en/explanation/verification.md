@@ -55,7 +55,7 @@ published example.
 
 Where things stand today: **23 of the 141 candidate features are verified** (✅),
 118 are 🔍 open. Turkish has no 🟡; in English two features are 🟡: `ari` deviates from the
-source by 4.4% (0.54 points), `flesch_kincaid_grade` by 3.4% (0.37 points). For both, the
+source by 4.0% (0.49 points), `flesch_kincaid_grade` by 3.1% (0.33 points). For both, the
 reason is that the source counted characters by hand in 1975; the passage-by-passage numbers
 are in the appendix of the [verification report](../../verification-report.md).
 
