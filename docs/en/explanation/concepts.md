@@ -211,7 +211,12 @@ Two kinds of feature do not use this rule:
 - some **readability formulas** follow the counting their own source prescribes
   (table below);
 - the **syntactic features** (`syntactic`) use spaCy's tokens and the sentences its
-  parser finds. The word rule is the same: punctuation and tokens with no letter or digit
+  parser finds. The dependency measures in this group (`arc_len_mean`,
+  `parse_depth_mean`) are computed on the dependency tree. In a dependency tree
+  each sentence has only one independent unit, the root (Robinson 1970, as cited in Özgen
+  2021 p.217). The tool's sentence sometimes holds two trees. `Kalabalık dağıldı... ama kimse
+  eve gitmedi.` is one sentence for the tool and two trees for the parser. The word rule is
+  the same: punctuation and tokens with no letter or digit
   (emoji) are not words.
 
 ### Counting in the readability formulas

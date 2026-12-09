@@ -211,7 +211,11 @@ işareti sayılmaz (`Cevap tek: o. Başka yok.` iki tümcedir).
 - bazı **okunabilirlik formülleri** kendi kaynaklarının sayım kuralını izler
   (aşağıdaki tablo);
 - **sözdizimsel öznitelikler** (`syntactic`) spaCy'nin türcelerini ve ayrıştırıcısının
-  (İng. *parser*) bulduğu tümceleri kullanır. Sözcük kuralı aynıdır: noktalama ve içinde
+  (İng. *parser*) bulduğu tümceleri kullanır. Bu gruptaki bağımlılık ölçüleri
+  (`arc_len_mean`, `parse_depth_mean`) bağımlılık ağacı üzerinden hesaplanır. Bağımlılık
+  ağacında her tümcenin yalnız bir bağımsız birimi (kök) vardır (Robinson 1970, aktaran Özgen 2021 s.217). Aracın tümcesi bazen iki ağaç içerir.
+  `Kalabalık dağıldı... ama kimse eve gitmedi.` araçta tek tümce, ayrıştırıcıda iki ağaçtır.
+  Sözcük kuralı aynıdır: noktalama ve içinde
   harf ya da rakam olmayan türceler (emoji) sözcük sayılmaz.
 
 ### Okunabilirlik formüllerinde sayım
