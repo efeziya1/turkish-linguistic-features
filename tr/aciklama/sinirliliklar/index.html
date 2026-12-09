@@ -1155,6 +1155,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#tumce-snr-yazma-gore-belirlenir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tümce sınırı yazıma göre belirlenir
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#seslem-saymnda-okunusla-saylanlar-ve-atlananlar" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2360,6 +2371,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#tumce-snr-yazma-gore-belirlenir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tümce sınırı yazıma göre belirlenir
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#seslem-saymnda-okunusla-saylanlar-ve-atlananlar" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2488,12 +2510,12 @@ tümce uzunluğu dağılımının 15. ve 85. yüzdeliğinden türetildi:</p>
 <tr>
 <td>Türkçe</td>
 <td style="text-align: right;">137</td>
-<td style="text-align: right;">198.358</td>
+<td style="text-align: right;">197.942</td>
 </tr>
 <tr>
 <td>İngilizce</td>
 <td style="text-align: right;">30</td>
-<td style="text-align: right;">52.743</td>
+<td style="text-align: right;">52.668</td>
 </tr>
 </tbody>
 </table>
@@ -2571,6 +2593,19 @@ yazar:</p>
 satır sonu paragraf saymaz. Metinde boş satır yoksa metnin tamamı tek paragraf
 sayılır; bu, PDF ve EPUB'dan çıkarılan metinlerde sık olur. 1000 sözcüğü geçen
 bir metinde hiç paragraf sınırı yoksa <code>ParagraphStructureWarning</code> uyarısı verilir.</p>
+<h3 id="tumce-snr-yazma-gore-belirlenir">Tümce sınırı yazıma göre belirlenir<a class="headerlink" href="#tumce-snr-yazma-gore-belirlenir" title="Permanent link">&para;</a></h3>
+<p>Tümce kuralı tümcenin büyük harfle başladığını varsayar. <code>?</code>, <code>!</code> ya da <code>…</code>'dan sonra küçük
+harfle başlayan sözcük tümceyi sürdürür sayılır (<code>Geliyor musun? diye sordu.</code> tek tümcedir).
+Yazar yeni bir tümceyi küçük harfle başlatmışsa iki tümce bire iner. <code>Biliyor musunuz? kavramlar
+değişti mi, her şey değişiyor.</code> tek tümce sayılır. Listedeki bir kısaltmayla biten tümcenin
+ardından sayıyla başlayan tümce de öncekiyle birleşir (<code>Elma, armut vb. 1999'da fiyatlar arttı.</code>).</p>
+<p>İki noktadan sonra büyük harf gelirse tümce biter. Bu kural okunabilirlik kaynaklarının tümce
+tanımına dayanır (Kincaid vd. 1975, Çetinkaya 2010, Anderson 1983). İki noktadan sonra tümce
+değil de bir ad ya da öbek gelirse o da ayrı tümce sayılır. <code>…bir subaya yoğunlaşmaya başladı:
+Napolyon Bonapart.</code> iki tümcedir. Tümceyle ad öbeğini ayırmak için yüklemi bulmak gerekir, tümce
+kuralı ise yalnız yazıma bakar.</p>
+<p>Boş satır tümceyi bitirir, paragraf işaretsiz bitse de. Boş satırla ayrılmış dizeler (şiir)
+ayrı tümce sayılır.</p>
 <h3 id="seslem-saymnda-okunusla-saylanlar-ve-atlananlar">Seslem sayımında okunuşla sayılanlar ve atlananlar<a class="headerlink" href="#seslem-saymnda-okunusla-saylanlar-ve-atlananlar" title="Permanent link">&para;</a></h3>
 <p>Seslem öznitelikleri ve okunabilirlik formülleri sayıları, kısaltmaları ve simgeleri
 okunuşlarıyla sayar. Okunuş dile göre değiştiği için kurallar iki dilde ayrıdır.

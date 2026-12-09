@@ -1743,6 +1743,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#sentence-boundaries-follow-the-writing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sentence boundaries follow the writing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#what-the-syllable-count-reads-aloud-and-what-it-skips" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2360,6 +2371,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#sentence-boundaries-follow-the-writing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sentence boundaries follow the writing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#what-the-syllable-count-reads-aloud-and-what-it-skips" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2489,12 +2511,12 @@ and the default word:</p>
 <tr>
 <td>Turkish</td>
 <td style="text-align: right;">137</td>
-<td style="text-align: right;">198,358</td>
+<td style="text-align: right;">197,942</td>
 </tr>
 <tr>
 <td>English</td>
 <td style="text-align: right;">30</td>
-<td style="text-align: right;">52,743</td>
+<td style="text-align: right;">52,668</td>
 </tr>
 </tbody>
 </table>
@@ -2578,6 +2600,20 @@ single line break does not count. If the text has no blank lines, the whole
 text counts as one paragraph; this is common in text extracted from PDF and
 EPUB. If a text longer than 1000 words has no paragraph boundary at all, a
 <code>ParagraphStructureWarning</code> is issued.</p>
+<h3 id="sentence-boundaries-follow-the-writing">Sentence boundaries follow the writing<a class="headerlink" href="#sentence-boundaries-follow-the-writing" title="Permanent link">&para;</a></h3>
+<p>The sentence rule assumes that a sentence begins with a capital. A lowercase word after <code>?</code>,
+<code>!</code> or <code>…</code> continues the sentence (<code>Are you coming? he asked.</code> is one sentence). When the author
+began a new sentence in lowercase, two sentences become one. <code>Biliyor musunuz? kavramlar
+değişti mi, her şey değişiyor.</code> counts as one sentence. A sentence that ends with an
+abbreviation from the list joins the next one when that one begins with a number
+(<code>Elma, armut vb. 1999'da fiyatlar arttı.</code>).</p>
+<p>A capital after a colon ends the sentence. The rule rests on the sentence definitions of the
+readability sources (Kincaid et al. 1975, Çetinkaya 2010, Anderson 1983). When a name or a
+phrase follows the colon instead of a sentence, it counts as a sentence too. <code>…attention
+turned to a young officer: Napoleon Bonaparte.</code> is two sentences. Telling a sentence from a
+noun phrase needs the predicate, and the sentence rule looks only at the writing.</p>
+<p>A blank line ends the sentence, even when the paragraph ends without a mark. Lines of verse
+separated by blank lines count as separate sentences.</p>
 <h3 id="what-the-syllable-count-reads-aloud-and-what-it-skips">What the syllable count reads aloud, and what it skips<a class="headerlink" href="#what-the-syllable-count-reads-aloud-and-what-it-skips" title="Permanent link">&para;</a></h3>
 <p>The syllable features and the readability formulas count numbers, abbreviations and
 symbols as they are read aloud. The reading depends on the language, so the rules differ

@@ -2567,14 +2567,31 @@ formülleri kendi kaynaklarının kuralını (aşağıda), <code>morphological_a
 <h3 id="tumce">Tümce<a class="headerlink" href="#tumce" title="Permanent link">&para;</a></h3>
 <p>Tümceyi (İng. <em>sentence</em>) bitirenler:</p>
 <ul>
-<li><strong><code>.</code> <code>?</code> <code>!</code> <code>…</code></strong>: her zaman tümce bitirir. Üç nokta <code>...</code> diye de yazılabilir.</li>
+<li><strong><code>.</code> <code>?</code> <code>!</code> <code>…</code></strong>: tümce bitirir. Üç nokta <code>...</code> diye de yazılabilir. Ardından küçük
+  harfle başlayan bir sözcük geliyorsa bitirmeyebilir (aşağıda).</li>
 <li><strong>Art arda gelen işaretler</strong> (<code>?!</code>, <code>!!!</code>) tek bir tümce sonu sayılır.</li>
 <li><strong><code>:</code></strong>: ardından büyük harfle başlayan bir sözcük, tırnak, çizgi ya da açılış ayracı
   geliyorsa tümce bitirir. Küçük harf ya da sayı geliyorsa (liste, açıklama, <code>10:30</code>)
   bitirmez.</li>
+<li><strong>paragraf sonu</strong>: boş satırdan önceki paragraf işaretsiz bitse de (ara başlık, imza) tümce
+  orada biter. Üç istisnası var. Paragraf <code>:</code> ile bitiyorsa iki nokta kuralı karar verir.
+  Paragraf virgülle bitiyorsa tümce sürer. Paragraf harfle bitip sonraki paragraf küçük harfle
+  başlıyorsa da tümce sürer.</li>
 <li><strong>metnin sonu</strong>: işaret olmasa da.</li>
 </ul>
-<p>Türkçede kısaltmadan sonraki nokta için üç kural var:</p>
+<p>Tümce büyük harfle başlar. Bu yüzden <code>?</code>, <code>!</code> ya da <code>…</code>'dan sonra küçük harfle başlayan bir
+sözcük gelirse tümce bitmez (<code>Geliyor musun? diye sordu.</code>). Araya kapanış tırnağı ya da kapanan
+ayraç girebilir (<code>"Gel!" dedi.</code>, <code>Bu önemli(!) adamları zapt eder.</code>). Çizgi atlanmaz, çünkü yeni
+bir konuşma sırası da açabilir. Boşluklu üç nokta (<code>. . .</code>) da üç noktadır. Noktadan sonra küçük
+harfli sözcük, ancak araya kapanış tırnağı girmişse tümceyi sürdürür (<code>"Yarın gelirim." dedi.</code>).
+Kapanış tırnağından sonra virgül gelirse tümce sürer, ardından büyük harf gelse de (<code>"Gel!", Ali
+dedi.</code>). Kapanış tırnağından sonra büyük harf gelirse tümce biter. Araya boş satır girmişse de
+biter.</p>
+<p>Kapanış tırnağı önceki tümcede kalır, açılış tırnağı sonraki tümceye geçer. Düz tırnak (<code>"</code>,
+<code>'</code>) hem açar hem kapar. Önünde boşluk olup arkasında olmayan düz tırnak açılış sayılır.</p>
+<p>Virgülden önceki nokta tümce bitirmez, çünkü bir kısaltmanın, sıra sayısının ya da üç noktanın
+noktasıdır (<code>Ford Motor Co., Detroit</code>, <code>İş Bankası Yay., 2008</code>).</p>
+<p>Türkçede kısaltmadan sonraki nokta için beş kural var:</p>
 <ul>
 <li><strong>Büyük harfle yazılan kısaltmalar</strong> (<code>Dr.</code>, <code>Cad.</code>, <code>Ltd.</code>) tümce bitirmez. Bu kısaltmalar
   ardındaki ada bağlanır.</li>
@@ -2582,7 +2599,16 @@ formülleri kendi kaynaklarının kuralını (aşağıda), <code>morphological_a
   bitirir, küçük harf gelirse bitirmez.</li>
 <li><strong><code>bkz.</code></strong> (bakınız) ardından büyük harf gelse de tümce bitirmez, çünkü onu gösterilen yer
   izler (<code>bkz. Ek 2</code>).</li>
+<li><strong>Kısaltma listesindekiler</strong> (<code>No.</code>, <code>sf.</code>, <code>Fr.</code>) ardından küçük harf ya da rakam gelirse
+  tümce bitirmez (<code>Kapı No. 5</code>). Çok parçalı bir kısaltmanın iç noktası hiç bitirmez
+  (<code>Arş. Gör.</code>). Liste TDK'nın Kısaltmalar Dizini'ne ve Akana'nın kısaltma listesine dayanır.
+  Çeviri haber metinlerinde sık geçen İngilizce şirket türleri (<code>Co.</code>, <code>Corp.</code>, <code>Inc.</code>) de
+  listededir. Yazıldığı gibi tanınır: <code>Org.</code> kısaltmadır, <code>org.</code> değildir. Gerçek bir sözcükle
+  aynı yazılanlar (<code>top.</code>, <code>tel.</code>) ve tek harfliler listede yoktur.</li>
+<li><strong><code>St.</code></strong> ardından büyük harf gelse de tümce bitirmez, çünkü bir özel addan önce gelir
+  (<code>St. Petersburg</code>, <code>St. Joseph Lisesi</code>).</li>
 </ul>
+<p>Kısaltmanın noktasından sonra boş satır geliyorsa tümce biter.</p>
 <p>İngilizcede spaCy'nin noktasıyla birlikte tek parça tuttuğu kısaltmalar (<code>Dr.</code>, <code>Jan.</code>)
 tümce bitirmez.</p>
 <table>
@@ -2624,6 +2650,42 @@ tümce bitirmez.</p>
 <tr>
 <td><code>Ayrıntı için bkz. Ek 2.</code></td>
 <td>1: <code>bkz.</code> tümce bitirmez</td>
+</tr>
+<tr>
+<td><code>"Gel!" dedi ve gitti.</code></td>
+<td>1: <code>!</code> sonrası küçük harf</td>
+</tr>
+<tr>
+<td><code>Geliyor musun? diye sordu.</code></td>
+<td>1: <code>?</code> sonrası küçük harf</td>
+</tr>
+<tr>
+<td><code>"Nereye?" Ali sordu.</code></td>
+<td>2: kapanış tırnağından sonra büyük harf</td>
+</tr>
+<tr>
+<td><code>Kapı No. 5 açık.</code></td>
+<td>1: listedeki kısaltmadan sonra rakam</td>
+</tr>
+<tr>
+<td><code>Bu önemli(!) adamları zapt eder.</code></td>
+<td>1: kapanan ayraçtan sonra küçük harf</td>
+</tr>
+<tr>
+<td><code>"Gel!", Ali dedi.</code></td>
+<td>1: kapanış tırnağından sonra virgül</td>
+</tr>
+<tr>
+<td><code>St. Joseph Lisesi'ne girdi.</code></td>
+<td>1: <code>St.</code> tümce bitirmez</td>
+</tr>
+<tr>
+<td><code>Ford Motor Co., Detroit'te kuruldu.</code></td>
+<td>1: virgülden önceki nokta</td>
+</tr>
+<tr>
+<td><code>Ara başlık</code>, boş satır, <code>Metin başlıyor.</code></td>
+<td>2: paragraf sonu</td>
 </tr>
 <tr>
 <td><code>Geldi ve gitti</code></td>
@@ -2702,6 +2764,10 @@ kaynağın hesapladığı biçimde hesaplanır.</p>
 </tr>
 </tbody>
 </table>
+<p>Tablodaki formüllerden kendi tümce kuralı olanlarda (Çetinkaya-Uzun, Flesch, Flesch-Kincaid,
+RIX) küçük harfin tümceyi sürdürmesi ve paragraf sonu kuralları uygulanmaz. RIX'in kaynağı
+doğrudan konuşma için kendi kuralını koyar. Kısaltma kuralları, <code>St.</code>, virgülden önceki nokta
+ve kısaltmadan sonraki boş satır bu formüllerde de geçerlidir.</p>
 <p>Harfle ölçülen sözcük uzunluğu (<code>word_letter_mean</code>) da aynı biçimde hesaplanır
 (Mendenhall 1887, s.239). Karakterle ölçülen sözcük uzunluğu (<code>word_len_mean</code>) ise
 bütün sözcükleri ve bütün karakterleri sayar.</p>

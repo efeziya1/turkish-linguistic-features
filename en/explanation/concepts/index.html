@@ -2569,14 +2569,32 @@ words Akana can analyze.</p>
 <h3 id="sentence">Sentence<a class="headerlink" href="#sentence" title="Permanent link">&para;</a></h3>
 <p>A sentence ends at:</p>
 <ul>
-<li><strong><code>.</code> <code>?</code> <code>!</code> <code>…</code></strong>: always end a sentence. The ellipsis can also be written <code>...</code>.</li>
+<li><strong><code>.</code> <code>?</code> <code>!</code> <code>…</code></strong>: end a sentence. The ellipsis can also be written <code>...</code>. When a word
+  starting with a lowercase letter follows, they may not (below).</li>
 <li><strong>Marks in a row</strong> (<code>?!</code>, <code>!!!</code>) count as one sentence end.</li>
 <li><strong><code>:</code></strong>: ends a sentence when a word starting with a capital, a quote, a dash or an
   opening bracket follows. When a lowercase word or a number follows (a list, an
   explanation, <code>10:30</code>), it does not.</li>
+<li><strong>the end of a paragraph</strong>: the sentence ends before a blank line even when the paragraph
+  ends without a mark (a heading, a signature). There are three exceptions. When the paragraph
+  ends with <code>:</code>, the colon rule decides. When it ends with a comma, the sentence goes on. When
+  it ends with a letter and the next paragraph begins in lowercase, the sentence goes on too.</li>
 <li><strong>the end of the text</strong>, even without a mark.</li>
 </ul>
-<p>In Turkish, three rules apply to the dot after an abbreviation:</p>
+<p>A sentence begins with a capital. So after <code>?</code>, <code>!</code> or <code>…</code> a word starting with a lowercase
+letter does not begin a new sentence (<code>Are you coming? he asked.</code>). A closing quote or a
+closing bracket may come between (<code>"Go!" he said.</code>, <code>The collapse (or is it indifference?) is
+such that…</code>). A dash is not skipped, because it can also open a new turn in a dialogue. A
+spaced ellipsis (<code>. . .</code>) is an ellipsis too. After a dot, a lowercase word continues the
+sentence only when a closing quote comes between (<code>"I'll come tomorrow." he said.</code>). A comma
+after a closing quote continues the sentence, even before a capital (<code>"Go!", Tom said.</code>). A
+capital after a closing quote ends the sentence. So does a blank line.</p>
+<p>A closing quote stays in the sentence before it, an opening quote moves to the sentence
+after it. A straight quote (<code>"</code>, <code>'</code>) can open or close. A straight quote with a space before
+it and none after it counts as opening.</p>
+<p>A dot before a comma does not end a sentence, because it is the dot of an abbreviation, an
+ordinal or an ellipsis (<code>Ford Motor Co., Detroit</code>, <code>name, address, etc., are required</code>).</p>
+<p>In Turkish, five rules apply to the dot after an abbreviation:</p>
 <ul>
 <li><strong>Abbreviations written with a capital</strong> (<code>Dr.</code>, <code>Cad.</code>, <code>Ltd.</code>) do not end a sentence.
   These abbreviations lead into the name after them.</li>
@@ -2584,7 +2602,17 @@ words Akana can analyze.</p>
   follows, and do not when a lowercase letter follows.</li>
 <li><strong><code>bkz.</code></strong> (<em>bakınız</em>, "see") does not end a sentence even before a capital, because the
   place referred to follows it (<code>bkz. Ek 2</code>).</li>
+<li><strong>Abbreviations in the abbreviation list</strong> (<code>No.</code>, <code>sf.</code>, <code>Fr.</code>) do not end a sentence when a
+  lowercase letter or a digit follows (<code>Kapı No. 5</code>). The inner dot of a multi-part
+  abbreviation never ends one (<code>Arş. Gör.</code>). The list rests on the Turkish Language
+  Association's abbreviation index (TDK, Kısaltmalar Dizini) and Akana's abbreviation list.
+  English company types, frequent in translated news (<code>Co.</code>, <code>Corp.</code>, <code>Inc.</code>), are in the list
+  too. An entry is recognized as written: <code>Org.</code> is an abbreviation, <code>org.</code> is not. Entries
+  spelled like a real word (<code>top.</code>, <code>tel.</code>) and single letters are not in the list.</li>
+<li><strong><code>St.</code></strong> does not end a sentence even before a capital, because a proper name follows it
+  (<code>St. Petersburg</code>, <code>St. Joseph Lisesi</code>).</li>
 </ul>
+<p>A blank line after the dot of an abbreviation ends the sentence.</p>
 <p>In English, abbreviations that spaCy keeps together with their dot (<code>Dr.</code>, <code>Jan.</code>) do not end
 a sentence.</p>
 <table>
@@ -2622,6 +2650,30 @@ a sentence.</p>
 <tr>
 <td><code>Elma, armut vb. Sonra eve döndük.</code></td>
 <td>2: a capital after <code>vb.</code></td>
+</tr>
+<tr>
+<td><code>"Where?" he asked.</code></td>
+<td>1: lowercase after <code>?</code></td>
+</tr>
+<tr>
+<td><code>"Where?" Tom asked.</code></td>
+<td>2: a capital after a closing quote</td>
+</tr>
+<tr>
+<td><code>"Go!", Tom said.</code></td>
+<td>1: a comma after a closing quote</td>
+</tr>
+<tr>
+<td><code>It was (sadly!) true.</code></td>
+<td>1: lowercase after a closing bracket</td>
+</tr>
+<tr>
+<td><code>Ford Motor Co., Detroit, grew.</code></td>
+<td>1: a dot before a comma</td>
+</tr>
+<tr>
+<td><code>A heading</code>, a blank line, <code>The text begins.</code></td>
+<td>2: the end of a paragraph</td>
 </tr>
 <tr>
 <td><code>He came and went</code></td>
@@ -2700,6 +2752,10 @@ formula is computed the way its source computed it.</p>
 </tr>
 </tbody>
 </table>
+<p>Of the formulas in the table, those with a sentence rule of their own (Çetinkaya-Uzun, Flesch,
+Flesch-Kincaid, RIX) do not use the rules for a lowercase word and for the end of a paragraph.
+RIX's source sets its own rule for direct speech. The abbreviation rules, <code>St.</code>, the dot before
+a comma and the blank line after an abbreviation apply in these formulas too.</p>
 <p>The word length in letters (<code>word_letter_mean</code>) is computed the same way (Mendenhall 1887,
 p.239). The word length in characters (<code>word_len_mean</code>) counts every word and every
 character.</p>
