@@ -2,7 +2,7 @@
 
 ## [0.4.0] - 2026-12-09
 
-This release replaces the Turkish morphological analyser: Akana instead of Zeyrek. Keys that
+This release replaces the Turkish morphological analyzer: Akana instead of Zeyrek. Keys that
 came from Zeyrek are renamed, and Turkish morphology, lemma and part-of-speech values change.
 Code that reads `zeyrek_*` keys or selects the `morphological_zeyrek` group must be updated.
 Keys: Turkish 236, English 202: both languages now count the same 32 letters (`char_*`).
@@ -29,7 +29,7 @@ lemma-based values change.
   text, as separate lists. They are the units the features count: `len(units["words"])` equals
   `word_count`, `len(units["sentences"])` equals `sent_count` and the syllables add up to
   `syllable_count`; lemmas, tags and syllables line up with the words (`nan` syllables where
-  the reading cannot be taken from the text).
+  the reading cannot be taken from the text). The public API has 12 names.
 - `ngram_matches(text, n)`: given a whole number instead of a phrase, lists every run of `n`
   words in the text with its count, most frequent first (`1`: word forms, `2`: two-word
   sequences). Counted like phrases: lowercased written forms, within a sentence, overlaps
@@ -51,7 +51,7 @@ lemma-based values change.
   consonant is a letter that is not a vowel (`y` too, in English). No citation: plain
   definitions. Keys: Turkish 226 → 229, English 196 → 199.
 - `describe_feature` returns `interpretation`: what a value says about the text, from the cited
-  source (what a higher value means, score bands, grade levels), for 37 measures whose reading is
+  source (what a higher value means, score bands, grade levels), for 40 measures whose reading is
   not plain from the description, `None` for the rest. The feature reference shows it in a new
   column.
 - `word_letter_mean`: mean word length in letters (Mendenhall 1887). Apostrophes and hyphens
@@ -74,19 +74,19 @@ lemma-based values change.
 - **Renamed:** the 23 `zeyrek_*` keys are now `akana_*`; the group `morphological_zeyrek` is
   now `morphological_akana`; the rule source `zeyrek` in `describe_feature(key)["definitions"]`
   is now `akana`.
-- **Turkish proper nouns come from Akana's named entity recogniser.** Words inside a person,
-  place or organisation name are tagged `PROPN`, whatever spaCy's tag; `syntactic` keeps spaCy's
+- **Turkish proper nouns come from Akana's named entity recognizer.** Words inside a person,
+  place or organization name are tagged `PROPN`, whatever spaCy's tag; `syntactic` keeps spaCy's
   tags. On the test sections of ten UD Turkish treebanks (85,629 words), proper-noun F1 rises from
   75.6 (spaCy) to 84.5; a capital-letter rule reached 79.3. The capital-letter rule of the
   `kalyoncu_*` keys is removed.
 - In the `kalyoncu_*` keys, the -ken of a noun with the copula (`öğrenciyken`) counts as a verbal,
   and a written number is a number only if spaCy tags it `NUM` or the root of the chosen analysis
   is `Num`. -alı, -casına and -maksızın now count as verbals (Zeyrek did not produce these tags).
-- **Values change.** With the analyser change alone, on the 57 TOMA texts, 67 of the 214 Turkish keys that 0.3.0 also has change: all 23 `akana_*` keys
+- **Values change.** With the analyzer change alone, on the 57 TOMA texts, 67 of the 214 Turkish keys that 0.3.0 also has change: all 23 `akana_*` keys
   (mean plural ratio 0.055 → 0.081, accusative 0.070 → 0.038, -miş 0.071 → 0.129), 13
   part-of-speech keys (`pos_propn_ratio` 0.019 → 0.033), 21 lemma-based lexical and frequency
   measures, 2 `morphological` keys and the 8 `kalyoncu_*` keys. English values are unchanged.
-- Unanalysed punctuation gets the root tag `Unk` instead of `Punc`; both were already left out
+- Unanalyzed punctuation gets the root tag `Unk` instead of `Punc`; both were already left out
   of every denominator.
 - **More written forms get a syllable count** (Turkish). A quote between letters is read as an
   apostrophe (`siyaset"i` = 4), brackets inside a word are dropped (`konul(a)mayan` = 5), words
@@ -102,14 +102,14 @@ lemma-based values change.
   `hmm` counts 3). Also read: `x`/`*` between numbers as *çarpı* (`4x4` = 4), letters + number (`F1` = 2,
   `TR325` = 7; up to four letter/number parts: `5N1K` = 4), an elided letter (`n'olmuş` = 2), a shortened year (`Dersim'38` = 6), words
   joined by a dash or `_`; apostrophe look-alikes (`´`, `` ` ``, `‘`) count as apostrophes.
-  Unsyllabified words in 2,500 Turkish columns: 0.38% → 0.03%. On the 57 TOMA
+  Unsyllabified words in 2,500 Turkish columns: 0.38% → 0.01%. On the 57 TOMA
   texts four texts change slightly (Ateşman by at most 0.27).
 - **One sentence definition.** A sentence with no letter in it (`Bu bir tümce. 1999! Bitti.`)
   now counts as a sentence everywhere. Until now `sent_count`, the sentence-length keys,
   `sents_per_para_mean` and the `kalyoncu_*` keys left it out, while the readability formulas
   and `text_units` kept it. No value changes on the 57 TOMA texts.
 - Turkish abbreviations and sentences: a lower-case abbreviation (`vb.`, `dk.`) ends a sentence
-  when a capital follows (`Elma, armut vb. Sonra eve döndük.` is two sentences); a capitalised
+  when a capital follows (`Elma, armut vb. Sonra eve döndük.` is two sentences); a capitalized
   one (`Dr.`, `Cad.`, `Ltd.`) never does; `bkz.` never does (`bkz. Ek 2'de`). Until now `vb.`
   and the other abbreviations spaCy keeps with their dot never ended a sentence, and a capital
   after `bkz.` did. On the 57 TOMA texts one text changes (62 → 63 sentences).
@@ -132,7 +132,7 @@ lemma-based values change.
 - **More units and numbers are read in both languages:** compound units (`m/s` = metre bölü
   saniye, meters per second; `m2` = metrekare; in Turkish also with a suffix, `m/s’dir`), and a
   lowercase unit written apart after a number (`10 m`, `2 s`). A single letter on its own is
-  read by its name (`b` = be; Turkish `ğ` = yumuşak ge and `w` = dabılyu, 3 each).
+  read by its name (`b` = be; Turkish `ğ` = yumuşak ge, 4, and `w` = dabılyu, 3).
 - **Turkish Roman numerals** of two or more letters are read as numbers (`III’te` = üçte), and
   with a dot as ordinals (`XVI. yüzyıl` = on altıncı).
 - **Threshold calibration re-measured with 0.4.0** and its sentence rule: Turkish columns now
@@ -242,6 +242,9 @@ lemma-based values change.
   Kerslake (2005), the measure is the library's.
 - The `hapax_ratio` citation says that de Vel (2000) counts only words of 3 or more characters
   and this library counts all words.
+- Seven citations name the primary source instead of a secondary one: `cttr`, `dugast_u`,
+  `entropy`, `heaps_beta`, `herdan_c`, `msttr` and `simpson_d`. Secondary citations go from 13
+  to 6 (Turkish 12 → 5). The bibliography has 66 works (58 in 0.3.0).
 - Stale counts in the docs corrected (features without a citation, secondary citations,
   verified features, the group example); a test now checks every count against the code.
 - More stale numbers in the docs corrected: the feature counts in the site description and
@@ -260,7 +263,6 @@ lemma-based values change.
   in `custom_ngrams` works in Turkish only.
 - The README says how to cite the tool, the landing page is in both languages throughout, and
   English text in the docs uses American spelling.
-- The letter `ğ` read on its own counts four syllables (yumuşak ge), not three.
 - `rr_mcintosh` is computed from the unrounded repeat rate; the rounded one gave 1.000001
   when every lemma occurs once, above the documented [0, 1].
 - `kalyoncu_kl` applies Kalyoncu's rule 2 (an inflected form of a listed word is in the list)
@@ -276,7 +278,7 @@ lemma-based values change.
 - A punctuation mark between `yüzde`, `bin`, `milyon` or `milyar` and the number
   (`yüzde – 26. Genç`) no longer makes the number an ordinal word in a sentence that ends there.
 - `question_sent_ratio` counts sentences ending in `?!` or `?..`.
-- A number before a capitalised word ends the sentence when it has four digits or follows
+- A number before a capitalized word ends the sentence when it has four digits or follows
   `yüzde`, `bin`, `milyon`, `milyar`, `sayısı` or `ortalaması` (`Yıl 1953. Bunun…`); it is
   read as a number, not an ordinal.
 - English: a list number after a sentence end or a colon (`scars. 2. Obama`) is no longer a
