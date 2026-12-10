@@ -136,44 +136,8 @@ A sentence ends at:
   it ends with a letter and the next paragraph begins in lowercase, the sentence goes on too.
 - **the end of the text**, even without a mark.
 
-A sentence begins with a capital. So after `?`, `!` or `…` a word starting with a lowercase
-letter does not begin a new sentence (`Are you coming? he asked.`). A closing quote or a
-closing bracket may come between (`"Go!" he said.`, `The collapse (or is it indifference?) is
-such that…`). A dash is not skipped, because it can also open a new turn in a dialogue. A
-spaced ellipsis (`. . .`) is an ellipsis too. After a dot, a lowercase word continues the
-sentence only when a closing quote comes between (`"I'll come tomorrow." he said.`). A comma
-after a closing quote continues the sentence, even before a capital (`"Go!", Tom said.`). A
-capital after a closing quote ends the sentence. So does a blank line.
-
-A closing quote stays in the sentence before it, an opening quote moves to the sentence
-after it. A straight quote (`"`, `'`) can open or close. A straight quote with a space before
-it and none after it counts as opening.
-
-A dot before a comma does not end a sentence, because it is the dot of an abbreviation, an
-ordinal or an ellipsis (`Ford Motor Co., Detroit`, `name, address, etc., are required`).
-
-In Turkish, five rules apply to the dot after an abbreviation:
-
-- **Abbreviations written with a capital** (`Dr.`, `Cad.`, `Ltd.`) do not end a sentence.
-  These abbreviations lead into the name after them.
-- **Abbreviations written in lowercase** (`vb.`, `dk.`, `km.`) end a sentence when a capital
-  follows, and do not when a lowercase letter follows.
-- **`bkz.`** (*bakınız*, "see") does not end a sentence even before a capital, because the
-  place referred to follows it (`bkz. Ek 2`).
-- **Abbreviations in the abbreviation list** (`No.`, `sf.`, `Fr.`) do not end a sentence when a
-  lowercase letter or a digit follows (`Kapı No. 5`). The inner dot of a multi-part
-  abbreviation never ends one (`Arş. Gör.`). The list rests on the Turkish Language
-  Association's abbreviation index (TDK, Kısaltmalar Dizini) and Akana's abbreviation list.
-  English company types, frequent in translated news (`Co.`, `Corp.`, `Inc.`), are in the list
-  too. An entry is recognized as written: `Org.` is an abbreviation, `org.` is not. Entries
-  spelled like a real word (`top.`, `tel.`) and single letters are not in the list.
-- **`St.`** does not end a sentence even before a capital, because a proper name follows it
-  (`St. Petersburg`, `St. Joseph Lisesi`).
-
-A blank line after the dot of an abbreviation ends the sentence.
-
-In English, abbreviations that spaCy keeps together with their dot (`Dr.`, `Jan.`) do not end
-a sentence.
+A sentence begins with a capital. So after `?`, `!` or `…` a word starting with a lowercase letter
+does not begin a new sentence (`Are you coming? he asked.`).
 
 | Text | Sentences |
 |---|---|
@@ -192,19 +156,67 @@ a sentence.
 | `A heading`, a blank line, `The text begins.` | 2: the end of a paragraph |
 | `He came and went` | 1: no mark; the text ends |
 
+??? note "Detailed sentence rules (quotes, abbreviations, ordinals, lists)"
+
+    **Quotes and brackets**
+
+    A closing quote or a closing bracket may come between `?`, `!` or `…` and the lowercase word
+    (`"Go!" he said.`, `The collapse (or is it
+    indifference?) is such that…`). A dash is not skipped, because it can also open a new turn in a
+    dialogue. A spaced ellipsis (`. . .`) is an ellipsis too. After a dot, a lowercase word continues
+    the sentence only when a closing quote comes between (`"I'll come tomorrow." he said.`). A comma
+    after a closing quote continues the sentence, even before a capital (`"Go!", Tom said.`). A capital
+    after a closing quote ends the sentence. So does a blank line.
+
+    A closing quote stays in the sentence before it, an opening quote moves to the sentence
+    after it. A straight quote (`"`, `'`) can open or close. A straight quote with a space before
+    it and none after it counts as opening.
+
+    **Abbreviations**
+
+    A dot before a comma does not end a sentence, because it is the dot of an abbreviation, an
+    ordinal or an ellipsis (`Ford Motor Co., Detroit`, `name, address, etc., are required`).
+
+    In Turkish, five rules apply to the dot after an abbreviation:
+
+    - **Abbreviations written with a capital** (`Dr.`, `Cad.`, `Ltd.`) do not end a sentence.
+      These abbreviations lead into the name after them.
+    - **Abbreviations written in lowercase** (`vb.`, `dk.`, `km.`) end a sentence when a capital
+      follows, and do not when a lowercase letter follows.
+    - **`bkz.`** (*bakınız*, "see") does not end a sentence even before a capital, because the
+      place referred to follows it (`bkz. Ek 2`).
+    - **Abbreviations in the abbreviation list** (`No.`, `sf.`, `Fr.`) do not end a sentence when a
+      lowercase letter or a digit follows (`Kapı No. 5`). The inner dot of a multi-part
+      abbreviation never ends one (`Arş. Gör.`). The list rests on the Turkish Language
+      Association's abbreviation index (TDK, Kısaltmalar Dizini) and Akana's abbreviation list.
+      English company types, frequent in translated news (`Co.`, `Corp.`, `Inc.`), are in the list
+      too. An entry is recognized as written: `Org.` is an abbreviation, `org.` is not. Entries
+      spelled like a real word (`top.`, `tel.`) and single letters are not in the list.
+    - **`St.`** does not end a sentence even before a capital, because a proper name follows it
+      (`St. Petersburg`, `St. Joseph Lisesi`).
+
+    A blank line after the dot of an abbreviation ends the sentence.
+
+    In English, abbreviations that spaCy keeps together with their dot (`Dr.`, `Jan.`) do not end
+    a sentence.
+
+    **Ordinals**
+
+    In Turkish, a dot after digits is the dot of an ordinal when a word follows it, and does not
+    end a sentence (`3. kat`). A four-digit number (`Yıl 1999. Bitti.`) or a number after
+    `yüzde`, `bin`, `milyon`, `milyar`, `sayısı` or `ortalaması` (`yüzde 26. Genç`) ends the sentence before a
+    capitalized word. Otherwise `Toplam 3. Sonra geldi.` is one sentence: in writing, `3. Sonra` and
+    `2. Dünya Savaşı` have the same form, and the rule cannot tell them apart.
+
+    **List numbers**
+
+    A list number after a sentence end or a `:` does not end a sentence: in English `Why? 2. So.`
+    is two sentences (Turkish keeps `2.` as one unit anyway). Letters and Roman numerals are not
+    list markers (`Cevap tek: o. Başka yok.` is two sentences).
+
 A sentence's length is the number of words in it. A sentence made only of a number is a
 sentence too: `This is one. 1999! Done.` has 3 sentences. All features and `text_units`
 count sentences the same way.
-
-In Turkish, a dot after digits is the dot of an ordinal when a word follows it, and does not
-end a sentence (`3. kat`). A four-digit number (`Yıl 1999. Bitti.`) or a number after
-`yüzde`, `bin`, `milyon`, `milyar`, `sayısı` or `ortalaması` (`yüzde 26. Genç`) ends the sentence before a
-capitalized word. Otherwise `Toplam 3. Sonra geldi.` is one sentence: in writing, `3. Sonra` and
-`2. Dünya Savaşı` have the same form, and the rule cannot tell them apart.
-
-A list number after a sentence end or a `:` does not end a sentence: in English `Why? 2. So.`
-is two sentences (Turkish keeps `2.` as one unit anyway). Letters and Roman numerals are not
-list markers (`Cevap tek: o. Başka yok.` is two sentences).
 
 Two kinds of feature do not use this rule:
 
@@ -253,8 +265,9 @@ spaCy splits text by its own rules, so one word can span several tokens: `Ankara
 becomes the tokens `Ankara`, `-` and `İstanbul`. The word is then counted once; its part of
 speech, morphological tags and lemma come from the first token inside it that is not
 punctuation. The Turkish lemma is the stem: Akana's dictionary entry plus derivational
-suffixes, with inflection dropped (`gazetecilerin` → `gazeteci`, `önemli` → `önemli`); verbs
-are written without -mak/-mek (`gel`). English lemmas are spaCy's.
+suffixes, with inflection dropped (`gazetecilerin` → `gazeteci`, `önemli` → `önemli`). The stem
+stops before voice, verbal, compound-verb and copula suffixes. Verbs are written without
+-mak/-mek (`gel`). English lemmas are spaCy's.
 
 In Turkish, proper nouns are found by Akana's named entity recognizer. Every word the
 recognizer calls part of a person, place or organization name counts as a proper noun

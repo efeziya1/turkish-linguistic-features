@@ -69,7 +69,7 @@ Değerler `FeatureParams(...)` oluşturulduğu anda denetlenir. Kurallar şunlar
 - `vocd_sample_min`, `vocd_sample_max`'tan büyük olmamalı.
 - Kısa tümce eşiği uzun tümce eşiğinden büyük olmamalı.
 
-Bir kural tutmazsa hata verilir. Mesaj alanın adını ve varsayılan değerini söyler:
+Bir kural tutmazsa hata verilir. İleti alanın adını ve varsayılan değerini söyler:
 
 ```text
 ValueError: mattr_window must be a whole number of at least 1 (default 50), not 0

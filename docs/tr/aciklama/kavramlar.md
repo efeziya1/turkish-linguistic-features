@@ -59,7 +59,7 @@ hesaplatılabilir.
 oz = tlf.analyze(metin, lang="tr", groups=["readability", "lexical"])
 ```
 
-Gruplar, içerikleri ve büyüklükleri [Tek metni analiz etmek](../nasil/tek-metin.md)
+Gruplar, içerikleri ve büyüklükleri [Tek metni çözümlemek](../nasil/tek-metin.md)
 sayfasındadır.
 
 ## Kalıptan üretilen anahtarlar
@@ -133,42 +133,8 @@ Tümceyi (İng. *sentence*) bitirenler:
   başlıyorsa da tümce sürer.
 - **metnin sonu**: işaret olmasa da.
 
-Tümce büyük harfle başlar. Bu yüzden `?`, `!` ya da `…`'dan sonra küçük harfle başlayan bir
-sözcük gelirse tümce bitmez (`Geliyor musun? diye sordu.`). Araya kapanış tırnağı ya da kapanan
-ayraç girebilir (`"Gel!" dedi.`, `Bu önemli(!) adamları zapt eder.`). Çizgi atlanmaz, çünkü yeni
-bir konuşma sırası da açabilir. Boşluklu üç nokta (`. . .`) da üç noktadır. Noktadan sonra küçük
-harfli sözcük, ancak araya kapanış tırnağı girmişse tümceyi sürdürür (`"Yarın gelirim." dedi.`).
-Kapanış tırnağından sonra virgül gelirse tümce sürer, ardından büyük harf gelse de (`"Gel!", Ali
-dedi.`). Kapanış tırnağından sonra büyük harf gelirse tümce biter. Araya boş satır girmişse de
-biter.
-
-Kapanış tırnağı önceki tümcede kalır, açılış tırnağı sonraki tümceye geçer. Düz tırnak (`"`,
-`'`) hem açar hem kapar. Önünde boşluk olup arkasında olmayan düz tırnak açılış sayılır.
-
-Virgülden önceki nokta tümce bitirmez, çünkü bir kısaltmanın, sıra sayısının ya da üç noktanın
-noktasıdır (`Ford Motor Co., Detroit`, `İş Bankası Yay., 2008`).
-
-Türkçede kısaltmadan sonraki nokta için beş kural var:
-
-- **Büyük harfle yazılan kısaltmalar** (`Dr.`, `Cad.`, `Ltd.`) tümce bitirmez. Bu kısaltmalar
-  ardındaki ada bağlanır.
-- **Küçük harfle yazılan kısaltmalar** (`vb.`, `dk.`, `km.`) ardından büyük harf gelirse tümce
-  bitirir, küçük harf gelirse bitirmez.
-- **`bkz.`** (bakınız) ardından büyük harf gelse de tümce bitirmez, çünkü onu gösterilen yer
-  izler (`bkz. Ek 2`).
-- **Kısaltma listesindekiler** (`No.`, `sf.`, `Fr.`) ardından küçük harf ya da rakam gelirse
-  tümce bitirmez (`Kapı No. 5`). Çok parçalı bir kısaltmanın iç noktası hiç bitirmez
-  (`Arş. Gör.`). Liste TDK'nın Kısaltmalar Dizini'ne ve Akana'nın kısaltma listesine dayanır.
-  Çeviri haber metinlerinde sık geçen İngilizce şirket türleri (`Co.`, `Corp.`, `Inc.`) de
-  listededir. Yazıldığı gibi tanınır: `Org.` kısaltmadır, `org.` değildir. Gerçek bir sözcükle
-  aynı yazılanlar (`top.`, `tel.`) ve tek harfliler listede yoktur.
-- **`St.`** ardından büyük harf gelse de tümce bitirmez, çünkü bir özel addan önce gelir
-  (`St. Petersburg`, `St. Joseph Lisesi`).
-
-Kısaltmanın noktasından sonra boş satır geliyorsa tümce biter.
-
-İngilizcede spaCy'nin noktasıyla birlikte tek parça tuttuğu kısaltmalar (`Dr.`, `Jan.`)
-tümce bitirmez.
+Tümce büyük harfle başlar. Bu yüzden `?`, `!` ya da `…`'dan sonra küçük harfle başlayan bir sözcük
+gelirse tümce bitmez (`Geliyor musun? diye sordu.`).
 
 | Metin | Tümce |
 |---|---|
@@ -191,19 +157,65 @@ tümce bitirmez.
 | `Ara başlık`, boş satır, `Metin başlıyor.` | 2: paragraf sonu |
 | `Geldi ve gitti` | 1: işaret yok, metin bitiyor |
 
+??? note "Ayrıntılı tümce kuralları (tırnak, kısaltma, sıra sayısı, liste)"
+
+    **Tırnaklar ve ayraçlar**
+
+    `?`, `!` ya da `…` ile küçük harf arasına kapanış tırnağı ya da kapanan ayraç girebilir
+    (`"Gel!" dedi.`, `Bu önemli(!) adamları zapt
+    eder.`). Çizgi atlanmaz, çünkü yeni bir konuşma sırası da açabilir. Boşluklu üç nokta (`. . .`) da
+    üç noktadır. Noktadan sonra küçük harfli sözcük, ancak araya kapanış tırnağı girmişse tümceyi
+    sürdürür (`"Yarın gelirim." dedi.`). Kapanış tırnağından sonra virgül gelirse tümce sürer, ardından
+    büyük harf gelse de (`"Gel!", Ali dedi.`). Kapanış tırnağından sonra büyük harf gelirse tümce biter.
+    Araya boş satır girmişse de biter.
+
+    Kapanış tırnağı önceki tümcede kalır, açılış tırnağı sonraki tümceye geçer. Düz tırnak (`"`,
+    `'`) hem açar hem kapar. Önünde boşluk olup arkasında olmayan düz tırnak açılış sayılır.
+
+    **Kısaltmalar**
+
+    Virgülden önceki nokta tümce bitirmez, çünkü bir kısaltmanın, sıra sayısının ya da üç noktanın
+    noktasıdır (`Ford Motor Co., Detroit`, `İş Bankası Yay., 2008`).
+
+    Türkçede kısaltmadan sonraki nokta için beş kural var:
+
+    - **Büyük harfle yazılan kısaltmalar** (`Dr.`, `Cad.`, `Ltd.`) tümce bitirmez. Bu kısaltmalar
+      ardındaki ada bağlanır.
+    - **Küçük harfle yazılan kısaltmalar** (`vb.`, `dk.`, `km.`) ardından büyük harf gelirse tümce
+      bitirir, küçük harf gelirse bitirmez.
+    - **`bkz.`** (bakınız) ardından büyük harf gelse de tümce bitirmez, çünkü onu gösterilen yer
+      izler (`bkz. Ek 2`).
+    - **Kısaltma listesindekiler** (`No.`, `sf.`, `Fr.`) ardından küçük harf ya da rakam gelirse
+      tümce bitirmez (`Kapı No. 5`). Çok parçalı bir kısaltmanın iç noktası hiç bitirmez
+      (`Arş. Gör.`). Liste TDK'nın Kısaltmalar Dizini'ne ve Akana'nın kısaltma listesine dayanır.
+      Çeviri haber metinlerinde sık geçen İngilizce şirket türleri (`Co.`, `Corp.`, `Inc.`) de
+      listededir. Yazıldığı gibi tanınır: `Org.` kısaltmadır, `org.` değildir. Gerçek bir sözcükle
+      aynı yazılanlar (`top.`, `tel.`) ve tek harfliler listede yoktur.
+    - **`St.`** ardından büyük harf gelse de tümce bitirmez, çünkü bir özel addan önce gelir
+      (`St. Petersburg`, `St. Joseph Lisesi`).
+
+    Kısaltmanın noktasından sonra boş satır geliyorsa tümce biter.
+
+    İngilizcede spaCy'nin noktasıyla birlikte tek parça tuttuğu kısaltmalar (`Dr.`, `Jan.`)
+    tümce bitirmez.
+
+    **Sıra sayıları**
+
+    Türkçede rakamdan sonraki nokta, ardından bir sözcük geliyorsa sıra sayısının noktası sayılır
+    ve tümce bitirmez (`3. kat`). Dört basamaklı sayı (`Yıl 1999. Bitti.`) ya da önünde
+    `yüzde`, `bin`, `milyon`, `milyar`, `sayısı`, `ortalaması` olan sayı (`yüzde 26. Genç`) büyük harften önce tümce
+    bitirir. Bunların dışında `Toplam 3. Sonra geldi.` tek tümcedir. Yazıda `3. Sonra` ile `2. Dünya
+    Savaşı` aynı biçimdedir ve kural ikisini ayırt edemez.
+
+    **Liste numaraları**
+
+    Tümce sonundan ya da `:` işaretinden sonra gelen liste numarası tümce bitirmez. İngilizcede `Why? 2.
+    So.` iki tümcedir (Türkçe `2.`'yi zaten tek birim tutar). Harf ve Roma rakamı liste
+    işareti sayılmaz (`Cevap tek: o. Başka yok.` iki tümcedir).
+
 Tümce uzunluğu tümcedeki sözcük sayısıdır. Yalnız sayıdan oluşan tümce de tümcedir:
 `Bu bir tümce. 1999! Bitti.` 3 tümcedir. Bütün öznitelikler ve `text_units` tümceyi aynı
 biçimde sayar.
-
-Türkçede rakamdan sonraki nokta, ardından bir sözcük geliyorsa sıra sayısının noktası sayılır
-ve tümce bitirmez (`3. kat`). Dört basamaklı sayı (`Yıl 1999. Bitti.`) ya da önünde
-`yüzde`, `bin`, `milyon`, `milyar`, `sayısı`, `ortalaması` olan sayı (`yüzde 26. Genç`) büyük harften önce tümce
-bitirir. Bunların dışında `Toplam 3. Sonra geldi.` tek tümcedir. Yazıda `3. Sonra` ile `2. Dünya
-Savaşı` aynı biçimdedir ve kural ikisini ayırt edemez.
-
-Tümce sonundan ya da `:` işaretinden sonra gelen liste numarası tümce bitirmez. İngilizcede `Why? 2.
-So.` iki tümcedir (Türkçe `2.`'yi zaten tek birim tutar). Harf ve Roma rakamı liste
-işareti sayılmaz (`Cevap tek: o. Başka yok.` iki tümcedir).
 
 İki tür öznitelik bu kuralı kullanmaz:
 
@@ -253,7 +265,8 @@ spaCy metni kendi kurallarıyla böldüğü için bir sözcük birden çok türc
 bir kez sayılır; sözcük türü etiketi (İng. *POS tag*), biçimbilimsel etiketleri ve
 sözlükbirimi (İng. *lemma*) içindeki noktalama olmayan ilk türceden alınır.
 Türkçe sözlükbirim gövdedir. Akana'nın sözlük maddesine yapım ekleri eklenir, çekim ekleri atılır
-(`gazetecilerin` → `gazeteci`, `önemli` → `önemli`). Eylem -mak/-mek eki olmadan yazılır (`gel`).
+(`gazetecilerin` → `gazeteci`, `önemli` → `önemli`). Gövde çatı, eylemsi, birleşik eylem ve ek eylem
+eklerinde durur. Eylem -mak/-mek eki olmadan yazılır (`gel`).
 İngilizce sözlükbirim spaCy'ninkidir.
 
 Türkçede özel adları Akana'nın ad tanıyıcısı (İng. *named entity recognizer*) bulur. Ad

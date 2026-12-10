@@ -128,9 +128,12 @@ MIT — see `LICENSE`. The word list `turkish_linguistic_features/data/kalyoncu_
 is not covered by the MIT license; its source is Kalyoncu (2025).
 
 Turkish morphology comes from [Akana](https://github.com/altaidevorg/akana), installed as a
-dependency (`akana==0.12.0`). Akana's code is under MIT or Apache-2.0, at your option; the
-Zemberek dictionary compiled into it is under Apache-2.0. Some data files compiled into Akana,
-among them the frequency scores it ranks analyses by, are derived from Universal Dependencies
-Turkish treebanks and are distributed under CC BY-SA 4.0 (see Akana's `THIRD_PARTY_NOTICES`).
-tlf only depends on Akana and does not include these files, so tlf's own MIT license does not
-change.
+dependency (`akana==0.12.0`).
+
+- **Akana's code** is under MIT or Apache-2.0, at your option. The Zemberek dictionary
+  compiled into it is under Apache-2.0.
+- **Some data files compiled into Akana**, among them the frequency scores it ranks analyses
+  by, are derived from Universal Dependencies Turkish treebanks and are distributed under
+  CC BY-SA 4.0 (see Akana's `THIRD_PARTY_NOTICES`).
+- **tlf's license:** tlf only depends on Akana and does not include these files, so tlf's own
+  MIT license does not change.

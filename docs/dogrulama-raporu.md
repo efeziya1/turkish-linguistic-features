@@ -200,31 +200,23 @@ Bu satırlar dile bağlı değildir, iki dilde aynı sonucu verir. Bir anahtarı
 | `secondary_thematic_concentration` | QUITA §6.2.6 p.54 | Text 4 · Tablo 6.10 · h=6 | formül | 0.148 | 0.148 | +0.000 | ✅ |
 | `sent_len_mean` | Yule (1939) p.371 | Bacon · Tablo A · 936 tümce | formül | 48.450 | 48.454 | +0.004 | ✅ |
 | `sent_len_std` | Yule (1939) p.371 | Bacon · Tablo A · 936 tümce | formül | 32.380 | 32.376 | -0.004 | ✅ |
-| `activity_ratio` | QUITA §6.2.2 | Text 1 · 26 fiil / 14 sıfat | formül | 0.650 | 0.650 | +0.000 | ✅ |
-| `activity_ratio` | QUITA §6.2.2 | Text 2 · 35 fiil / 8 sıfat | formül | 0.814 | 0.814 | -0.000 | ✅ |
+| `activity_ratio` | QUITA §6.2.2 | Text 1 · 26 eylem / 14 sıfat | formül | 0.650 | 0.650 | +0.000 | ✅ |
+| `activity_ratio` | QUITA §6.2.2 | Text 2 · 35 eylem / 8 sıfat | formül | 0.814 | 0.814 | -0.000 | ✅ |
 | `arc_len_mean` | Jing & Liu (2015) p.164 | Figure 3 · 'Mr. Nixon was to…' | formül | 1.167 | 1.167 | +0.000 | ✅ |
 | `arc_len_mean` | Liu (2008) eq. (1) | 'I actually live in Beijing' · 5/4 | formül | 1.250 | 1.250 | +0.000 | ✅ |
 | `parse_depth_mean` | Jing & Liu (2015) p.164 | Figure 3 · MHD = 12/6 | formül | 2.000 | 2.000 | +0.000 | ✅ |
 | `head_final_ratio` | Liu (2010) p.1570 | Tablo 2 · Japonca · 97040 baş-son, 11937 baş-ilk | formül | 0.890 | 0.890 | +0.000 | ✅ |
 | `surface_per_lemma` | Xanthos & Gillis (2010) p.12 | have, are, have, am, are (HAVE, BE) | formül | 1.500 | 1.500 | +0.000 | ✅ |
 
-**`yule_k` notu:** Yule yalnız adları sayıyor (s.17); satır formülü Yule'ün kendi sıklık dağılımıyla sınar.
+**`yule_k`, `hapax_ratio` notu:** Yule yalnız adları sayıyor (s.17); satır formülü Yule'ün kendi sıklık dağılımıyla sınar.
 
 **`ttr` notu:** Kaynağın kendi sayıları (V=121, N=202) 121/202 = 0,599 verir; kaynak bu sonucu yuvarlamak yerine kesmiş ve 0,59 basmış (iki ondalığa yuvarlanmışı 0,60). Aracın değeri aritmetiğe uyuyor; fark yayımlanan değerin %1,5'i ve toleransı yalnız bu nedenle aşıyor. Aracın değeri kaynağın kendi sayılarıyla yapılan hesaba uyduğu için örtüşen sayılır.
 
-**`hapax_ratio` notu:** Yule yalnız adları sayıyor (s.17); satır formülü Yule'ün kendi sıklık dağılımıyla sınar.
-
 **`thematic_concentration` notu:** QUITA tematik sözcükleri elle seçiyor (s.50); satırda sözcüklere gerçek türleri verildi, tlf aynı sözcükleri seçiyor. Kaynağın hesabı (s.51) iki terimi topluyor: 2·(3·7)/198 = 42/198 ve 2·(1·6)/198 = 12/198. Kaynak ikinci terimde 2 çarpanını atlamış ve 48/198 = 0,242424 basmış. Kendi girdileri 54/198 = 0,272727 verir; aracın değeri bu.
 
-**`thematic_concentration` notu:** QUITA tematik sözcükleri elle seçiyor (s.50); satırda sözcüklere gerçek türleri verildi, tlf aynı sözcükleri seçiyor.
+**`thematic_concentration`, `secondary_thematic_concentration` notu:** QUITA tematik sözcükleri elle seçiyor (s.50); satırda sözcüklere gerçek türleri verildi, tlf aynı sözcükleri seçiyor.
 
-**`secondary_thematic_concentration` notu:** QUITA tematik sözcükleri elle seçiyor (s.50); satırda sözcüklere gerçek türleri verildi, tlf aynı sözcükleri seçiyor.
-
-**`secondary_thematic_concentration` notu:** QUITA tematik sözcükleri elle seçiyor (s.50); satırda sözcüklere gerçek türleri verildi, tlf aynı sözcükleri seçiyor.
-
-**`sent_len_mean` notu:** Yule tümceyi dilbilgisel bütünlükle belirliyor (s.363–364); satır formülü Yule'ün 5 sözcüklük sınıflarının orta değerleriyle sınar.
-
-**`sent_len_std` notu:** Yule tümceyi dilbilgisel bütünlükle belirliyor (s.363–364); satır formülü Yule'ün 5 sözcüklük sınıflarının orta değerleriyle sınar.
+**`sent_len_mean`, `sent_len_std` notu:** Yule tümceyi dilbilgisel bütünlükle belirliyor (s.363–364); satır formülü Yule'ün 5 sözcüklük sınıflarının orta değerleriyle sınar.
 
 ### 🔍 Açık — doğrulanabilir, henüz doğrulanmadı
 
@@ -493,14 +485,14 @@ Bu satırlar dile bağlı değildir, iki dilde aynı sonucu verir. Bir anahtarı
 | `ari` | Kincaid et al. (1975) p.8, Table 1 | Appendix A · 18 passages, mean | uçtan uca | 12.300 | 11.811 | -0.489 | 🟡 |
 | `coleman_liau` | Coleman & Liau (1975) p.284 | iki denklemin bileşimi · 13 sözcük, 2 tümce | formül | 7.704 | 7.705 | +0.000 | ✅ |
 | `coleman_liau` | Coleman & Liau (1975) p.284, Table 1 | cloze 40.4% → 12. sınıf | formül | 12.000 | 11.994 | -0.006 | ✅ |
-| `flesch_reading_ease` | Flesch (1948) p.227 | Tablo 4 · New Yorker · 20 sözcük/tümce, 148 hece/100 | formül | 61.000 | 61.327 | +0.327 | ✅ |
-| `flesch_reading_ease` | Flesch (1948) p.227 | Tablo 4 · Reader's Digest · 16 sözcük/tümce, 145 hece/100 | formül | 68.000 | 67.925 | -0.075 | ✅ |
-| `flesch_reading_ease` | Flesch (1948) p.232 | Tablo 7 · New Yorker · 18 sözcük/tümce, 145 hece/100 | formül | 66.000 | 65.895 | -0.105 | ✅ |
+| `flesch_reading_ease` | Flesch (1948) p.227 | Tablo 4 · New Yorker · 20 sözcük/tümce, 148 seslem/100 | formül | 61.000 | 61.327 | +0.327 | ✅ |
+| `flesch_reading_ease` | Flesch (1948) p.227 | Tablo 4 · Reader's Digest · 16 sözcük/tümce, 145 seslem/100 | formül | 68.000 | 67.925 | -0.075 | ✅ |
+| `flesch_reading_ease` | Flesch (1948) p.232 | Tablo 7 · New Yorker · 18 sözcük/tümce, 145 seslem/100 | formül | 66.000 | 65.895 | -0.105 | ✅ |
 | `flesch_kincaid_grade` | Kincaid et al. (1975) p.12, Table 2 | Appendix A · 18 passages, mean | uçtan uca | 10.700 | 10.371 | -0.329 | 🟡 |
 
 **`ari` sapması:** Kaynağın sayıları 1975'te daktiloya takılı mekanik bir sayaçla **elle** üretildi (Ek B, ARI talimatı). 18 pasajın 17'sinde, kaynağın ARI'sını verecek vuruş sayısı aracın saydığının 0,996-1,041 katı — yani birkaç karakterlik fark. Pasaj 2 aykırı (oran 1,145) ve kaynağın kendi iki sayısı orada çelişiyor: Tablo 1'in ARI 20,3'ü vuruş/sözcük 6,270 gerektiriyor, metnin gerçek değeri 5,475; üstelik o ARI'nın ima ettiği sözcük/tümce FKGL'yi 18,70 yapıyor, oysa Tablo 2 16,7 basmış. Aracın vuruş tanımı ayrıca sınandı: boşluğu sayıma katmak farkı 0,49'dan 4,20'ye çıkarıyor, yani boşluksuz sayım doğru.
 
-**`flesch_kincaid_grade` sapması:** İki kaynağı var. Kaynak sayımı 1975'te elle yaptı. Ayrıca sıralamayı ayıran noktalı virgülleri tümce sonu saymamış görünüyor. Araç her noktalı virgülü tümce sonu sayıyor: Kincaid ve ark. noktalı virgülün genellikle bağımsız tümceciği gösterdiğini yazıyor (s.38), bu ayrım insan yargısı gerektiriyor (Sınırlılıklar sayfası). En büyük iki sapma noktalı virgülle sıralama içeren pasajlarda: 12 (-4,28) ve 5 (-1,05). Pasaj başına sapma 18'in 15'inde 0,6'nın altında. Ortalamalar arasındaki fark 0,37 sınıf düzeyi — okunabilirlik sınıflandırmasını değiştirmeyecek kadar küçük.
+**`flesch_kincaid_grade` sapması:** İki kaynağı var. Kaynak sayımı 1975'te elle yaptı. Ayrıca sıralamayı ayıran noktalı virgülleri tümce sonu saymamış görünüyor. Araç her noktalı virgülü tümce sonu sayar. Kincaid vd. (s.38) noktalı virgülün genellikle bağımsız tümceciği gösterdiğini yazar, ama bu ayrım insan yargısı gerektirir (Sınırlılıklar sayfası). En büyük iki sapma noktalı virgülle sıralama içeren pasajlardadır: 12 (-4,28) ve 5 (-1,05). Pasaj başına sapma 18'in 15'inde 0,6'nın altındadır. Ortalamalar arasındaki fark 0,33 sınıf düzeyidir. Bu fark okunabilirlik sınıflandırmasını değiştirmeyecek kadar küçüktür.
 
 ### 🔍 Açık — doğrulanabilir, henüz doğrulanmadı
 
@@ -522,7 +514,7 @@ Bu satırlar dile bağlı değildir, iki dilde aynı sonucu verir. Bir anahtarı
 
 ## Seslemlere ayırma — 10/10
 
-Seslemlere ayırma sekiz `syllable_*` anahtarını ve seslem kullanan üç Türkçe okunabilirlik formülünü (Ateşman, Çetinkaya-Uzun, Bezirci-Yılmaz) birden besliyor. Aşağıdaki karşılaştırma **sayıyı değil bölütlemeyi** sınıyor: yanlış yerden bölünmüş bir sözcük doğru sayıda seslem verebilir, sayı karşılaştırması onu yakalamaz.
+Türkçe seslem sayısı ünlü sayımından gelir. Aşağıdaki karşılaştırma aracın Türkçe heceleyicisini TDK'nın örnekleriyle sınar. Sınanan **sayı değil bölütlemedir**. Yanlış yerden bölünmüş bir sözcük doğru sayıda seslem verebilir, sayı karşılaştırması onu yakalamaz.
 
 Kaynak: TDK, "Hece Yapısı ve Satır Sonunda Kelimelerin Bölünmesi" (tdk.gov.tr, 2019).
 

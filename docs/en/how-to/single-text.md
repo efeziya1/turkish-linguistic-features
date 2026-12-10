@@ -1,5 +1,8 @@
 # Analyze a single text
 
+This page covers analyzing one text, picking groups, counting your own phrases
+(`custom_ngrams`, `ngram_matches`) and seeing the units that are counted (`text_units`).
+
 ## The short version
 
 ```python
@@ -181,23 +184,25 @@ tlf.ngram_matches(text, 2, lang="en", top=2)
 
 The tags come from the Universal Dependencies scheme and are the same in both languages:
 
-| Tag | Part of speech | Example |
-|---|---|---|
-| `NOUN` | noun | `house`, `books` |
-| `PROPN` | proper noun | `Anna`, `London` |
-| `VERB` | verb | `bought`, `leaving` |
-| `ADJ` | adjective | `old`, `big` |
-| `ADV` | adverb | `quickly` |
-| `PRON` | pronoun | `she`, `them` |
-| `DET` | determiner | `the`, `every` |
-| `NUM` | numeral | `two`, `three` |
-| `ADP` | adposition | `in`, `at` |
-| `AUX` | auxiliary | `will`, `is` |
-| `CCONJ` | coordinating conjunction | `and`, `but` |
-| `SCONJ` | subordinating conjunction | rare in Turkish; English `because`, `if` |
-| `PART` | particle | rare in Turkish; English `not`, `to` |
-| `INTJ` | interjection | `oh`, `wow` |
-| `X` | other | foreign word, typo |
+??? note "The 15 tags and examples"
+
+    | Tag | Part of speech | Example |
+    |---|---|---|
+    | `NOUN` | noun | `house`, `books` |
+    | `PROPN` | proper noun | `Anna`, `London` |
+    | `VERB` | verb | `bought`, `leaving` |
+    | `ADJ` | adjective | `old`, `big` |
+    | `ADV` | adverb | `quickly` |
+    | `PRON` | pronoun | `she`, `them` |
+    | `DET` | determiner | `the`, `every` |
+    | `NUM` | numeral | `two`, `three` |
+    | `ADP` | adposition | `in`, `at` |
+    | `AUX` | auxiliary | `will`, `is` |
+    | `CCONJ` | coordinating conjunction | `and`, `but` |
+    | `SCONJ` | subordinating conjunction | rare in Turkish; English `because`, `if` |
+    | `PART` | particle | rare in Turkish; English `not`, `to` |
+    | `INTJ` | interjection | `oh`, `wow` |
+    | `X` | other | foreign word, typo |
 
 Punctuation (`PUNCT`) and symbols (`SYM`) are not words, so they never match in a phrase.
 The tag comes from the spaCy model; the same word can get different tags in different

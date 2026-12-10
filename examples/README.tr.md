@@ -15,7 +15,7 @@ Türkçe · [English](README.md)
 | `07_nan_haritasi.py` | Metnim ne kadar kısa olabilir? | [NaN ne demek](../docs/tr/aciklama/nan.md) |
 | `08_tekrarlanabilirlik.py` | Aynı metin yarın da aynı sayıları verir mi? | [Eşikleri değiştirmek](../docs/tr/nasil/parametreler.md) |
 | `09_uzunluk_duyarliligi.py` | Hangi zenginlik ölçüsü metin boyundan bağımsız? | [Sınırlılıklar](../docs/tr/aciklama/sinirliliklar.md) |
-| `10_kelime_oruntuleri.py` | Kendi aradığım kalıbı nasıl sayarım, neyle eşleştiğini nasıl görürüm? | [Tek metni analiz etmek](../docs/tr/nasil/tek-metin.md) |
+| `10_kelime_oruntuleri.py` | Kendi aradığım kalıbı nasıl sayarım, neyle eşleştiğini nasıl görürüm? | [Tek metni çözümlemek](../docs/tr/nasil/tek-metin.md) |
 
 ## Çalıştırma
 
@@ -49,4 +49,4 @@ betiğin nasıl çalıştığını gösterir, sayılarını yorumlamak için de�
 
 ---
 
-**Bütün dokümantasyon → [docs/](../docs/index.md)** (Türkçe ve İngilizce)
+**Bütün belgeler → [docs/](../docs/index.md)** (Türkçe ve İngilizce)

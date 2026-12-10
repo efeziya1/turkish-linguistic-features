@@ -36,16 +36,11 @@ To try a constant on your own corpus:
 
 ### Six citations are secondary
 
-**6** citations (5 in Turkish) carry `as cited in`: the primary source could not
-be obtained and the formula was taken from the citing work. For example:
-
-```text
-Maas (1972), as cited in Tweedie & Baayen (1998) p.327, eq. (7)
-```
-
-The affected measures are `herdan_vm`, `honore_r`, `maas_a2`, `guiraud_r`, `lix` and `summer_s`. The formulas were
-checked against the citing source, but could not be checked against the **primary source
-itself**.
+**6** citations (5 in Turkish) carry `as cited in`. The primary source could not be obtained,
+so the formula was taken from the citing work (for example, `Maas (1972), as cited in Tweedie &
+Baayen (1998) p.327, eq. (7)`). The affected measures are `herdan_vm`, `honore_r`, `maas_a2`,
+`guiraud_r`, `lix` and `summer_s`. The formulas were checked against the citing source, but
+could not be checked against the **primary source itself**.
 
 ### Accuracy of the language model
 
@@ -169,83 +164,89 @@ language. They are left out of the syllable count. E-mail and web addresses are 
 In the newspaper columns, only 0.01% of Turkish words and 0.03% of English words are left
 out because their reading cannot be determined.
 
-The forms below are counted by their reading in both languages. The number in brackets is
-the number of syllables.
+In Turkish the base rule is the number of vowels. In English, syllables come from `textstat` and
+NLTK's cmudict pronouncing dictionary. One known limitation is dotted numbers in Turkish. Decimals
+that look like times (`4.50` lira) are read as times and come out two syllables short.
 
-| Form | In Turkish | In English |
-|---|---|---|
-| `1918` (number) | bin dokuz yüz on sekiz (7) | nineteen eighteen (4) |
-| `1.5` (decimal) | bir nokta beş (4) | one point five (3) |
-| `10:30` (time, score) | on otuz (3) | ten thirty (3) |
-| `%50`, `50%` (symbol) | yüzde elli (4) | fifty percent (4) |
-| `cm`, `3kg` (unit) | santimetre (4) · üç kilogram (4) | centimeters (4) · three kilograms (4) |
-| `m/s`, `m2` (compound unit) | metre bölü saniye (7) · metrekare (4) | meters per second (5) · meters squared (3) |
-| `10 m` (unit written apart after a number) | on metre (3) | ten meters (3) |
-| `1/2` (fraction) | bir bölü iki (5) | one over two (4) |
-| `4x4` (`x` between numbers) | dört çarpı dört (4) | four by four (3) |
-| `4+4+4` (joined by a symbol) | dört artı dört artı dört (7) | four plus four plus four (5) |
-| `ve/veya`, `and/or` (joined by a slash) | ve veya (3) | and or (2) |
-| `2013/2014` (year range) | iki bin on üç iki bin on dört (10) | twenty thirteen twenty fourteen (8) |
-| `12/05/2020` (date) | on iki sıfır beş iki bin yirmi (11) | twelve zero five twenty twenty (8) |
-| `F1` (letter + number) | fe bir (2) | ef one (2) |
-| `TBMM`, `NHS` (vowelless abbreviation, letter by letter) | te-be-me-me (4) | en-aitch-ess (3) |
-| `tv` (vowelless lowercase abbreviation) | te ve (2) | tee vee (2) |
-| `b` (letter on its own) | be (1) | bee (1) |
+??? note "Forms counted by their reading, and the rules of each language (full list)"
 
-#### Specific to Turkish
+    The forms below are counted by their reading in both languages. The number in brackets is
+    the number of syllables.
 
-A word's syllable count is its number of vowels (`kitap` → 2). A suffix after an apostrophe
-is counted too (`Ankara'da` → 4). Letter names are read in Turkish (`ğ` → yumuşak ge,
-`w` → dabılyu).
+    | Form | In Turkish | In English |
+    |---|---|---|
+    | `1918` (number) | bin dokuz yüz on sekiz (7) | nineteen eighteen (4) |
+    | `1.5` (decimal) | bir nokta beş (4) | one point five (3) |
+    | `10:30` (time, score) | on otuz (3) | ten thirty (3) |
+    | `%50`, `50%` (symbol) | yüzde elli (4) | fifty percent (4) |
+    | `cm`, `3kg` (unit) | santimetre (4) · üç kilogram (4) | centimeters (4) · three kilograms (4) |
+    | `m/s`, `m2` (compound unit) | metre bölü saniye (7) · metrekare (4) | meters per second (5) · meters squared (3) |
+    | `10 m` (unit written apart after a number) | on metre (3) | ten meters (3) |
+    | `1/2` (fraction) | bir bölü iki (5) | one over two (4) |
+    | `4x4` (`x` between numbers) | dört çarpı dört (4) | four by four (3) |
+    | `4+4+4` (joined by a symbol) | dört artı dört artı dört (7) | four plus four plus four (5) |
+    | `ve/veya`, `and/or` (joined by a slash) | ve veya (3) | and or (2) |
+    | `2013/2014` (year range) | iki bin on üç iki bin on dört (10) | twenty thirteen twenty fourteen (8) |
+    | `12/05/2020` (date) | on iki sıfır beş iki bin yirmi (11) | twelve zero five twenty twenty (8) |
+    | `F1` (letter + number) | fe bir (2) | ef one (2) |
+    | `TBMM`, `NHS` (vowelless abbreviation, letter by letter) | te-be-me-me (4) | en-aitch-ess (3) |
+    | `tv` (vowelless lowercase abbreviation) | te ve (2) | tee vee (2) |
+    | `b` (letter on its own) | be (1) | bee (1) |
 
-A number followed by a dot is usually read as an ordinal. When a word or a comma follows the
-dot, the number is read as an ordinal (`3. kat` → üçüncü kat, `2. Dünya Savaşı` → ikinci).
-A number followed by a capitalized word is not read as an ordinal in two cases:
+    **Specific to Turkish**
 
-- it has four digits,
-- it comes after one of the words `yüzde`, `bin`, `milyon`, `milyar`, `sayısı` or
-  `ortalaması`.
+    A word's syllable count is its number of vowels (`kitap` → 2). A suffix after an apostrophe
+    is counted too (`Ankara'da` → 4). Letter names are read in Turkish (`ğ` → yumuşak ge,
+    `w` → dabılyu).
 
-`Yıl 1953. Bunun` is read bin dokuz yüz elli üç, and `yüzde 26. Genç` is read yüzde yirmi
-altı. `Sonuç 3.` at the end of a text is read üç.
+    A number followed by a dot is usually read as an ordinal. When a word or a comma follows the
+    dot, the number is read as an ordinal (`3. kat` → üçüncü kat, `2. Dünya Savaşı` → ikinci).
+    A number followed by a capitalized word is not read as an ordinal in two cases:
 
-How a dot inside a number is read depends on the digits. With an hour of 0–24 before the dot
-and two digits of 00–59 after it, the number is read as a time (`8.15` → sekiz on beş,
-`12.30` → on iki otuz). Otherwise it is a decimal, read with "nokta" (`1.5` → bir nokta beş,
-`1.60`, `25.30` → yirmi beş nokta otuz). A single `0` is not taken as an hour (`0.25` →
-sıfır nokta yirmi beş; midnight is written `00.25`). Three digits after the dot make a
-thousands group (`2.850` → iki bin sekiz yüz elli). Decimals that look like times (`4.50`
-lira) are read as times. They come out two syllables short, because "nokta" is not read.
+    - it has four digits,
+    - it comes after one of the words `yüzde`, `bin`, `milyon`, `milyar`, `sayısı` or
+      `ortalaması`.
 
-Other forms read only in Turkish are in the table below.
+    `Yıl 1953. Bunun` is read bin dokuz yüz elli üç, and `yüzde 26. Genç` is read yüzde yirmi
+    altı. `Sonuç 3.` at the end of a text is read üç.
 
-| Form | Reading | Syllables |
-|---|---|---:|
-| `III’te`, `XVI.` (Roman numeral; single `I`, `V`, `X` as letters) | üçte · on altıncı | 2 · 4 |
-| `13.3.2008` (date with dots) | on üç üç iki bin sekiz | 8 |
-| `A2'den` (letter + number + suffix) | a iki den | 4 |
-| `5N1K` | beş ne bir ke | 4 |
-| `Dersim'38` (shortened year) | dersim otuz sekiz | 6 |
+    How a dot inside a number is read depends on the digits. With an hour of 0–24 before the dot
+    and two digits of 00–59 after it, the number is read as a time (`8.15` → sekiz on beş,
+    `12.30` → on iki otuz). Otherwise it is a decimal, read with "nokta" (`1.5` → bir nokta beş,
+    `1.60`, `25.30` → yirmi beş nokta otuz). A single `0` is not taken as an hour (`0.25` →
+    sıfır nokta yirmi beş; midnight is written `00.25`). Three digits after the dot make a
+    thousands group (`2.850` → iki bin sekiz yüz elli). Decimals that look like times (`4.50`
+    lira) are read as times. They come out two syllables short, because "nokta" is not read.
 
-#### Specific to English
+    Other forms read only in Turkish are in the table below.
 
-The syllables of English words are counted with the `textstat` library, from NLTK's cmudict
-pronouncing dictionary. Every spoken word has at least one syllable. So when `textstat`
-gives a word 0 (`shh`), the tool counts 1. A possessive `'s` is split off and only the word
-is counted (`Galileo's` → 4). In English, a lowercase word without a vowel is not read
-letter by letter and counts as one syllable. `tv` counts 2 because the pronouncing
-dictionary lists it.
+    | Form | Reading | Syllables |
+    |---|---|---:|
+    | `III’te`, `XVI.` (Roman numeral; single `I`, `V`, `X` as letters) | üçte · on altıncı | 2 · 4 |
+    | `13.3.2008` (date with dots) | on üç üç iki bin sekiz | 8 |
+    | `A2'den` (letter + number + suffix) | a iki den | 4 |
+    | `5N1K` | beş ne bir ke | 4 |
+    | `Dersim'38` (shortened year) | dersim otuz sekiz | 6 |
 
-A dot inside a number is always a decimal point in English (`8.15` → eight point one five,
-`2.850` → two point eight five zero). Roman numerals are not read as numbers, and dates with
-dots are left out.
+    **Specific to English**
 
-Other forms read only in English are in the table below.
+    The syllables of English words are counted with the `textstat` library, from NLTK's cmudict
+    pronouncing dictionary. Every spoken word has at least one syllable. So when `textstat`
+    gives a word 0 (`shh`), the tool counts 1. A possessive `'s` is split off and only the word
+    is counted (`Galileo's` → 4). In English, a lowercase word without a vowel is not read
+    letter by letter and counts as one syllable. `tv` counts 2 because the pronouncing
+    dictionary lists it.
 
-| Form | Reading | Syllables |
-|---|---|---:|
-| `80th`, `1990s` (ordinal, decade) | eightieth · nineteen nineties | 3 · 4 |
-| `$5m` (amount) | five million dollars | 5 |
+    A dot inside a number is always a decimal point in English (`8.15` → eight point one five,
+    `2.850` → two point eight five zero). Roman numerals are not read as numbers, and dates with
+    dots are left out.
+
+    Other forms read only in English are in the table below.
+
+    | Form | Reading | Syllables |
+    |---|---|---:|
+    | `80th`, `1990s` (ordinal, decade) | eightieth · nineteen nineties | 3 · 4 |
+    | `$5m` (amount) | five million dollars | 5 |
 
 ### Phonological measures are computed from letters
 

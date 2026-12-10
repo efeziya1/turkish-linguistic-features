@@ -66,7 +66,7 @@ nav:
       - Öğretici: tr/baslangic.md
       - Nasıl yapılır:
           - tr/nasil/index.md
-          - Tek metni analiz etmek: tr/nasil/tek-metin.md
+          - Tek metni çözümlemek: tr/nasil/tek-metin.md
           - Derlemi CSV'ye çıkarmak: tr/nasil/korpus.md
           - Metni parçalara bölmek: tr/nasil/segmentleme.md
           - İki sürümü karşılaştırmak: tr/nasil/karsilastirma.md
@@ -98,10 +98,10 @@ nav:
           - Limitations: en/explanation/limitations.md
       - Glossary: en/glossary.md
   - Öznitelikler · Features: reference/features.md
-  - Reference:
+  - Başvuru · Reference:
       - reference/index.md
       - Public API: reference/api.md
-  - Verification:
+  - Doğrulama · Verification:
       - Doğrulama raporu (TR): dogrulama-raporu.md
       - Verification report (EN): verification-report.md
       - Eşik kalibrasyonu (TR): esik-kalibrasyonu.md

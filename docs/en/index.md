@@ -29,7 +29,7 @@ The library has **twelve** public names. That is all of them:
 |---|---|
 | `analyze` | Extracts every feature from one text |
 | `analyze_corpus` | Runs `analyze` on every text in a folder |
-| `ngram_matches` | Shows what a given sequence of words, lemmas or POS tags (such as `["GO", "home"]` or `["ADJ", "NOUN"]`) matched in a text, with counts; given a number instead (`2`), lists every word sequence of that length, most frequent first |
+| `ngram_matches` | Lists what a sequence of words, lemmas or POS tags matched, or the most frequent sequences of a given length, with counts ([details](how-to/single-text.md#count-your-own-phrases)) |
 | `text_units` | Returns the words, lemmas, POS tags, syllable counts and sentences of a text as separate lists; these are the units the features count |
 | `segment_text` | Splits a text into fixed-size segments |
 | `save_csv` | Writes the resulting rows to CSV |

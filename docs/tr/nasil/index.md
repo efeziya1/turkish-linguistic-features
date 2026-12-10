@@ -8,7 +8,7 @@ Bu sayfalar kurulumun yapıldığını varsayar. Araca yeni başlayanlar için e
 
 | Sayfa | Hangi soruya cevap verir |
 |---|---|
-| [Tek metni analiz etmek](tek-metin.md) | Elimde bir metin var, sayıları nasıl alırım? |
+| [Tek metni çözümlemek](tek-metin.md) | Elimde bir metin var, sayıları nasıl alırım? |
 | [Kendi sözcük dizilerini saymak](tek-metin.md#kendi-sozcuk-dizilerini-saymak) | Aradığım bir sözcüğü, sözlükbirimi ya da sözcük türü dizisini nasıl sayarım, neyle eşleştiğini nasıl görürüm? |
 | [Sayılan birimleri görmek](tek-metin.md#saylan-birimleri-gormek) | Araç hangi sözcükleri, sözlükbirimleri ve tümceleri saydı? |
 | [Derlemi CSV'ye çıkarmak](korpus.md) | Bir klasör dolusu dosyayı nasıl tabloya çeviririm? |

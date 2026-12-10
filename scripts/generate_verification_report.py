@@ -519,21 +519,21 @@ _KINCAID_GEREKCE_ARI = _iki(
 _KINCAID_GEREKCE_FKGL = _iki(
     "İki kaynağı var. Kaynak sayımı 1975'te elle yaptı. Ayrıca sıralamayı "
     "ayıran noktalı virgülleri tümce sonu saymamış görünüyor. Araç her noktalı "
-    "virgülü tümce sonu sayıyor: Kincaid ve ark. noktalı virgülün genellikle "
-    "bağımsız tümceciği gösterdiğini yazıyor (s.38), bu ayrım insan yargısı "
-    "gerektiriyor (Sınırlılıklar sayfası). En büyük iki sapma noktalı virgülle "
-    "sıralama içeren pasajlarda: 12 (-4,28) ve 5 (-1,05). Pasaj başına sapma "
-    "18'in 15'inde 0,6'nın altında. Ortalamalar arasındaki fark 0,37 sınıf "
-    "düzeyi — okunabilirlik sınıflandırmasını değiştirmeyecek kadar küçük.",
+    "virgülü tümce sonu sayar. Kincaid vd. (s.38) noktalı virgülün genellikle "
+    "bağımsız tümceciği gösterdiğini yazar, ama bu ayrım insan yargısı "
+    "gerektirir (Sınırlılıklar sayfası). En büyük iki sapma noktalı virgülle "
+    "sıralama içeren pasajlardadır: 12 (-4,28) ve 5 (-1,05). Pasaj başına sapma "
+    "18'in 15'inde 0,6'nın altındadır. Ortalamalar arasındaki fark 0,33 sınıf "
+    "düzeyidir. Bu fark okunabilirlik sınıflandırmasını değiştirmeyecek kadar küçüktür.",
     "Two causes. The source counted by hand in 1975. It also appears not to "
     "have counted semicolons that separate list items as sentence ends. The "
-    "tool counts every semicolon as a sentence end: Kincaid et al. write that "
-    "a semicolon usually marks an independent clause (p.38), and that "
-    "distinction needs human judgment (Limitations page). The two largest "
-    "deviations are in passages with lists separated by semicolons: 12 "
-    "(-4.28) and 5 (-1.05). The per-passage deviation is below 0.6 in 15 of "
-    "the 18 passages. The difference between the means is 0.37 grade levels — "
-    "too small to change the readability classification.",
+    "tool counts every semicolon as a sentence end. Kincaid et al. (p.38) write "
+    "that a semicolon usually marks an independent clause, but that distinction "
+    "needs human judgment (Limitations page). The two largest deviations are in "
+    "passages with lists separated by semicolons: 12 (-4.28) and 5 (-1.05). The "
+    "per-passage deviation is below 0.6 in 15 of the 18 passages. The difference "
+    "between the means is 0.33 grade levels, too small to change the readability "
+    "classification.",
 )
 
 
@@ -635,9 +635,9 @@ KARSILASTIRMALAR: dict[str, list[Karsilastirma]] = {
                       lambda: _kincaid_ort("fkgl"), _KINCAID_GEREKCE_FKGL),
     ],
     "activity_ratio": [
-        Karsilastirma("QUITA §6.2.2", _iki("Text 1 · 26 fiil / 14 sıfat", "Text 1 · 26 verbs / 14 adjectives"),
+        Karsilastirma("QUITA §6.2.2", _iki("Text 1 · 26 eylem / 14 sıfat", "Text 1 · 26 verbs / 14 adjectives"),
                       0.65, lambda: _quita_activity(26, 14), tur=FORMUL),
-        Karsilastirma("QUITA §6.2.2", _iki("Text 2 · 35 fiil / 8 sıfat", "Text 2 · 35 verbs / 8 adjectives"),
+        Karsilastirma("QUITA §6.2.2", _iki("Text 2 · 35 eylem / 8 sıfat", "Text 2 · 35 verbs / 8 adjectives"),
                       0.814, lambda: _quita_activity(35, 8), tur=FORMUL),
     ],
     "coleman_liau": [
@@ -951,14 +951,14 @@ def _flesch_tablo4(tumce_uzunlugu: int, hece_yuzde: int) -> float:
 
 
 KARSILASTIRMALAR.setdefault("flesch_reading_ease", []).extend([
-    Karsilastirma("Flesch (1948) p.227", _iki("Tablo 4 · New Yorker · 20 sözcük/tümce, 148 hece/100",
+    Karsilastirma("Flesch (1948) p.227", _iki("Tablo 4 · New Yorker · 20 sözcük/tümce, 148 seslem/100",
                                             "Table 4 · New Yorker · 20 words/sentence, 148 syllables/100"),
                   61, lambda: _flesch_tablo4(20, 148), tur=FORMUL, basamak=0),
     Karsilastirma("Flesch (1948) p.227",
-                  _iki("Tablo 4 · Reader's Digest · 16 sözcük/tümce, 145 hece/100",
+                  _iki("Tablo 4 · Reader's Digest · 16 sözcük/tümce, 145 seslem/100",
                        "Table 4 · Reader's Digest · 16 words/sentence, 145 syllables/100"),
                   68, lambda: _flesch_tablo4(16, 145), tur=FORMUL, basamak=0),
-    Karsilastirma("Flesch (1948) p.232", _iki("Tablo 7 · New Yorker · 18 sözcük/tümce, 145 hece/100",
+    Karsilastirma("Flesch (1948) p.232", _iki("Tablo 7 · New Yorker · 18 sözcük/tümce, 145 seslem/100",
                                             "Table 7 · New Yorker · 18 words/sentence, 145 syllables/100"),
                   66, lambda: _flesch_tablo4(18, 145), tur=FORMUL, basamak=0),
 ])
@@ -1153,10 +1153,9 @@ for _anahtar, (_bolum, _b1, _b2, _o1, _o2) in _QUITA_ORNEKLER.items():
 
 # ── dizge karşılaştırmaları ───────────────────────────────────────────
 #
-# Sayı değil bölütleme sınanıyor. Heceleme 8 ``syllable_*`` anahtarını ve üç
-# Türkçe okunabilirlik formülünü birden besliyor, yani buradaki bir hata
-# yukarı doğru yayılır. Sayı karşılaştırması bunu yakalamaz: yanlış yerden
-# bölünmüş bir kelime doğru sayıda hece verebilir.
+# Sayı değil bölütleme sınanıyor. Seslem sayısı ünlü sayımından gelir; bu
+# karşılaştırma ``_syllabify_tr``'nin bölütlemesini TDK örnekleriyle sınar.
+# Yanlış yerden bölünmüş bir kelime doğru sayıda hece verebilir.
 #
 # Kaynak: TDK, "Hece Yapısı ve Satır Sonunda Kelimelerin Bölünmesi"
 # (tdk.gov.tr, 2019) — örnekler kuralın kendi yayımlanmış örnekleri.
@@ -1331,12 +1330,10 @@ _METIN = {
         "disi_basligi": "\n### Doğrulama adayı olmayanlar\n\n",
         "disi_ozet": "{n} anahtar. Bunlarda aranacak yayımlanmış bir sayı yoktur.\n\n",
         "hece": "\n## Seslemlere ayırma — {tam}/{top}\n\n"
-                "Seslemlere ayırma sekiz `syllable_*` anahtarını ve seslem kullanan üç "
-                "Türkçe okunabilirlik formülünü (Ateşman, Çetinkaya-Uzun, Bezirci-Yılmaz) "
-                "birden besliyor. Aşağıdaki "
-                "karşılaştırma **sayıyı değil bölütlemeyi** sınıyor: yanlış "
-                "yerden bölünmüş bir sözcük doğru sayıda seslem verebilir, sayı "
-                "karşılaştırması onu yakalamaz.\n\n"
+                "Türkçe seslem sayısı ünlü sayımından gelir. Aşağıdaki karşılaştırma "
+                "aracın Türkçe heceleyicisini TDK'nın örnekleriyle sınar. Sınanan "
+                "**sayı değil bölütlemedir**. Yanlış yerden bölünmüş bir sözcük doğru "
+                "sayıda seslem verebilir, sayı karşılaştırması onu yakalamaz.\n\n"
                 "Kaynak: TDK, \"Hece Yapısı ve Satır Sonunda Kelimelerin "
                 "Bölünmesi\" (tdk.gov.tr, 2019).\n\n"
                 "| Sözcük | TDK | Araç | Durum |\n|---|---|---|---|\n",
@@ -1387,12 +1384,11 @@ _METIN = {
         "disi_basligi": "\n### Not verification candidates\n\n",
         "disi_ozet": "{n} {keys}. There is no published number to look for in these.\n\n",
         "hece": "\n## Syllabification — {tam}/{top}\n\n"
-                "Syllabification feeds eight `syllable_*` keys and the three "
-                "Turkish readability formulas that use syllables (Ateşman, Çetinkaya-Uzun, "
-                "Bezirci-Yılmaz) at once. The comparison below "
-                "tests **the split, not the count**: a word broken in the "
-                "wrong place can still yield the right number of syllables, "
-                "and a count comparison would not catch it.\n\n"
+                "Turkish syllable counts come from vowel counts. The comparison below "
+                "tests the tool's Turkish syllabifier against TDK's examples. It tests "
+                "**the split, not the count**. A word broken in the wrong place can "
+                "still yield the right number of syllables, and a count comparison "
+                "would not catch it.\n\n"
                 "Source: TDK, \"Hece Yapısı ve Satır Sonunda Kelimelerin "
                 "Bölünmesi\" (tdk.gov.tr, 2019).\n\n"
                 "| Word | TDK | Tool | Status |\n|---|---|---|---|\n",
@@ -1535,12 +1531,18 @@ def uret(dil: str = "tr") -> str:
                     f"| {kanit.get(s['tur'], s['tur'])} "
                     f"| {s['beklenen']:.3f} | {s['bizim']:.3f} | {s['fark']:+.3f} "
                     f"| {_SIMGE[s['durum']]} |\n")
+            # Aynı not birden çok satırda (ya da anahtarda) geçiyorsa bir kez basılır,
+            # anahtarlar yan yana yazılır.
+            notlar: dict[tuple[str, str], list[str]] = {}
             for s in olculen:
                 if s["gerekce"]:
                     # Örtüşen karşılaştırmanın gerekçesi sapma değil, nottur.
                     sablon = m["not"] if s["durum"] == BIREBIR else m["sapma"]
-                    parcalar.append(sablon.format(anahtar=s["anahtar"],
-                                                  gerekce=_dilde(s["gerekce"], dil)))
+                    anahtarlar = notlar.setdefault((sablon, _dilde(s["gerekce"], dil)), [])
+                    if s["anahtar"] not in anahtarlar:
+                        anahtarlar.append(s["anahtar"])
+            for (sablon, gerekce), anahtarlar in notlar.items():
+                parcalar.append(sablon.format(anahtar="`, `".join(anahtarlar), gerekce=gerekce))
         # 🔍 açık ve "aday olmayan" ayrı bölümler — tek listede toplamak
         # aranacak sayısı olanla olmayanı karıştırıyordu.
         acik = [s for s in kume if s["durum"] == ACIK]

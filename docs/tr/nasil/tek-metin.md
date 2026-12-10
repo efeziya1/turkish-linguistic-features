@@ -1,4 +1,7 @@
-# Tek metni analiz etmek
+# Tek metni çözümlemek
+
+Bu sayfa tek bir metni çözümlemeyi, grup seçmeyi, kendi sözcük dizilerini saymayı
+(`custom_ngrams`, `ngram_matches`) ve sayılan birimleri görmeyi (`text_units`) anlatır.
 
 ## En kısa hâli
 
@@ -186,23 +189,25 @@ tlf.ngram_matches(metin, 2, lang="tr", top=2)
 Etiketler Evrensel Bağımlılıklar (İng. *Universal Dependencies*) şemasından gelir ve iki dilde
 aynıdır:
 
-| Etiket | Sözcük türü | Örnek |
-|---|---|---|
-| `NOUN` | ad | `ev`, `kitap` |
-| `PROPN` | özel ad | `Ali`, `İstanbul` |
-| `VERB` | eylem | `geldi`, `okuyor` |
-| `ADJ` | sıfat | `güzel`, `büyük` |
-| `ADV` | belirteç | `hızla`, `yavaşça` |
-| `PRON` | adıl | `ben`, `bunu` |
-| `DET` | belirleyici | `bir`, `her` |
-| `NUM` | sayı | `iki`, `1999` |
-| `ADP` | ilgeç | `için`, `gibi` |
-| `AUX` | yardımcı sözcük | `değil`, `mi` |
-| `CCONJ` | sıralama bağlacı | `ve`, `ama`, `ki` |
-| `SCONJ` | yantümce bağlacı | Türkçede seyrek; İngilizce `because`, `if` |
-| `PART` | parçacık | Türkçede seyrek; İngilizce `not`, `to` |
-| `INTJ` | ünlem | `hadi`, `sakın` |
-| `X` | öteki | yabancı sözcük, yazım hatası |
+??? note "15 etiket ve örnekleri"
+
+    | Etiket | Sözcük türü | Örnek |
+    |---|---|---|
+    | `NOUN` | ad | `ev`, `kitap` |
+    | `PROPN` | özel ad | `Ali`, `İstanbul` |
+    | `VERB` | eylem | `geldi`, `okuyor` |
+    | `ADJ` | sıfat | `güzel`, `büyük` |
+    | `ADV` | belirteç | `hızla`, `yavaşça` |
+    | `PRON` | adıl | `ben`, `bunu` |
+    | `DET` | belirleyici | `bir`, `her` |
+    | `NUM` | sayı | `iki`, `1999` |
+    | `ADP` | ilgeç | `için`, `gibi` |
+    | `AUX` | yardımcı sözcük | `değil`, `mi` |
+    | `CCONJ` | sıralama bağlacı | `ve`, `ama`, `ki` |
+    | `SCONJ` | yantümce bağlacı | Türkçede seyrek; İngilizce `because`, `if` |
+    | `PART` | parçacık | Türkçede seyrek; İngilizce `not`, `to` |
+    | `INTJ` | ünlem | `hadi`, `sakın` |
+    | `X` | öteki | yabancı sözcük, yazım hatası |
 
 Noktalama (`PUNCT`) ve simge (`SYM`) sözcük sayılmadığı için dizilerde eşleşmez. Etiketi
 spaCy modeli verir; aynı sözcük tümceye göre farklı etiket alabilir.

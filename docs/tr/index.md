@@ -28,7 +28,7 @@ Aracın Python'dan çağrılan **on iki** adı var, hepsi bu kadar:
 |---|---|
 | `analyze` | Bir metinden bütün öznitelikleri (İng. *features*) çıkarır |
 | `analyze_corpus` | Bir klasördeki her metin için `analyze` çalıştırır |
-| `ngram_matches` | Verilen bir sözcük dizisinin (İng. *n-gram*) metinde neyle eşleştiğini, sıklıklarıyla gösterir; dizi sözcüklerden, sözlükbirimlerden ya da sözcük türü etiketlerinden (`["EV", "VERB"]`, `["ADJ", "NOUN"]` gibi) oluşabilir; dizi yerine bir sayı verilirse (`2`) o uzunluktaki bütün sözcük dizilerini en sık olandan başlayarak listeler |
+| `ngram_matches` | Bir sözcük dizisinin (İng. *n-gram*; sözcük, sözlükbirim ya da etiket) eşleşmelerini ya da belli uzunluktaki en sık dizileri sıklıklarıyla listeler ([ayrıntı](nasil/tek-metin.md#kendi-sozcuk-dizilerini-saymak)) |
 | `text_units` | Metnin sözcüklerini, sözlükbirimlerini (İng. *lemmas*), sözcük türü etiketlerini, seslem sayılarını ve tümcelerini ayrı listeler hâlinde verir; bunlar özniteliklerin saydığı birimlerdir |
 | `segment_text` | Metni eşit büyüklükte parçalara böler |
 | `save_csv` | Çıkan satırları CSV'ye yazar |

@@ -117,6 +117,19 @@ def _satir(anahtar: str) -> str:
             f"| `{d['formula']}` | {d['requires']} | {kunye} |\n")
 
 
+def _dil_notu() -> str:
+    """Bir dilde olmayan anahtarı bulunan iki grubun dile göre sayıları (analyze'dan)."""
+    import turkish_linguistic_features as tlf
+    metin = {"tr": "Kısa bir tümce. " * 5, "en": "A short sentence. " * 5}
+    k = {(g, d): set(tlf.analyze(metin[d], lang=d, groups=[g]))
+         for g in ("phonological", "readability") for d in ("tr", "en")}
+    tr_r, en_r = k["readability", "tr"], k["readability", "en"]
+    return (f"`phonological` has {len(k['phonological', 'tr'])} keys in Turkish and "
+            f"{len(k['phonological', 'en'])} in English (no vowel harmony); `readability` has "
+            f"{len(tr_r)} keys in Turkish and {len(en_r)} in English ({len(tr_r - en_r)} "
+            f"Turkish-only, {len(en_r - tr_r)} English-only, {len(tr_r & en_r)} shared).")
+
+
 def uret() -> str:
     p = [BASLIK]
 
@@ -130,7 +143,7 @@ def uret() -> str:
         else:
             sayi = str(n)
         p.append(f"| `{g}` | {sayi} | {etiket} |\n")
-    p.append("\n`morphological_akana` is produced for Turkish only.\n\n")
+    p.append("\n`morphological_akana` is produced for Turkish only. " + _dil_notu() + "\n\n")
 
     for g, etiket in GROUP_LABELS.items():
         anahtarlar = STATIC_GROUP_KEYS.get(g, ())

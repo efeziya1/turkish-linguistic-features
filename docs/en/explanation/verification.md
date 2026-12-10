@@ -61,18 +61,19 @@ source appears not to have counted semicolons that separate list items as senten
 the tool counts every semicolon ([Limitations](limitations.md)). The passage-by-passage
 numbers are in the appendix of the [verification report](../../verification-report.md).
 
-The tolerance is **1% of the published value** (relative). Sources print
-rounded intermediate values, so exact equality is not expected.
+A comparison is ✅ when one of three conditions holds:
 
-When a source prints a value with few decimals, 1% can be smaller than the rounding of that
-last decimal. The source prints 0.14 and the tool's value is 0.1414. So there is a second
-condition. If the tool's value, rounded to the decimals the source printed, equals the
-published value, the comparison is also ✅. Halves are rounded up. This condition applies only
-to comparisons where the number of decimals is written down.
-
-Sometimes a source also prints the inputs of a calculation, and the result it prints contradicts
-them. For example, it dropped a factor in one term. If the tool's value equals the result of the
-source's own inputs, the comparison is also ✅. The contradiction is noted under the row.
+- **1% tolerance.** The difference is within **1% of the published value** (relative).
+  Sources print rounded intermediate values, so exact equality is not expected.
+- **Equal at the printed decimals.** When a source prints a value with few decimals, 1% can be
+  smaller than the rounding of that last decimal. The source prints 0.14 and the tool's value
+  is 0.1414. If the tool's value, rounded to the decimals the source printed, equals the
+  published value, the comparison is ✅. Halves are rounded up. This condition applies only to
+  comparisons where the number of decimals is written down.
+- **The source's own arithmetic.** Sometimes a source also prints the inputs of a calculation,
+  and the result it prints contradicts them. For example, it dropped a factor in one term. If
+  the tool's value equals the result of the source's own inputs, the comparison is ✅. The
+  contradiction is noted under the row.
 
 A difference beyond the tolerance counts as 🟡 when its cause has been measured and written
 down.

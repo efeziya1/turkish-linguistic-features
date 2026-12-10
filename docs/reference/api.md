@@ -46,7 +46,7 @@ Extracts every feature from one text. Returns a flat `dict`; values are
 | `model` | spaCy model name. Defaults: `tr_core_news_md`, `en_core_web_sm` |
 | `groups` | Restrict to these groups; `None` means all |
 | `params` | Thresholds and window sizes. **`None` selects language-calibrated values** |
-| `custom_ngrams` | Word sequences to count, one key `ngram_{...}_count` each. In a phrase, a UD tag (`NOUN`, `VERB` …) matches any word with that tag; any other all-uppercase item of 2+ letters (`EV`, `GO`) matches any word with that lemma, and with a `+` at the end (`GAZETE+`) also, in Turkish, any word derived from it; anything else matches the lowercased written form. Matches stay inside a sentence. Two different phrases that make the same key (`["a", "b"]`, `["a_b"]`) raise `ValueError`. See `ngram_matches` for what matched |
+| `custom_ngrams` | Sequences of words, lemmas (`UPPERCASE`; in Turkish `GAZETE+` also finds derived words) or UD tags to count within sentences, one `ngram_{...}_count` key each. Two phrases that make the same key raise `ValueError` ([matching rules](../en/how-to/single-text.md#what-an-item-matches)) |
 | `show_progress` | Print progress to stdout |
 | `warn` | `False` silences `MissingDependencyWarning` and `ParagraphStructureWarning`; does not change the result |
 
@@ -72,7 +72,7 @@ ngram_matches(
 
 What one `custom_ngrams` phrase matched in a text, most frequent first. The
 matching is the same as in `analyze` (words, lemmas and UD tags; see the
-`custom_ngrams` row above), so the values add up to the phrase's
+[matching rules](../en/how-to/single-text.md#what-an-item-matches)), so the values add up to the phrase's
 `ngram_{...}_count`.
 
 ```python

@@ -29,7 +29,7 @@ documentation.
 | **token** | türce | The smallest unit spaCy splits text into; punctuation is a token of its own. In the type-token ratio, each word instance in a text |
 | **type** | tür | One of the distinct words in a text; `house` occurring three times is one type |
 | **type-token ratio (TTR)** | tür/türce oranı | Number of types ÷ number of tokens |
-| **lemma** | sözlükbirim | A word's dictionary form; from Akana for Turkish, from spaCy for English |
+| **lemma** | sözlükbirim | A word's form with inflection dropped. In Turkish it is the stem. Derivational suffixes stay, verbs are written without -mak/-mek (`gazetecilerin` → `gazeteci`, `geldi` → `gel`). From Akana. In English it is spaCy's lemma (`went` → `go`) |
 | **morpheme** | biçimbirim | A root or suffix in Akana's analysis |
 | **part of speech** | sözcük türü | Noun, verb, adjective… |
 | **POS tag** | sözcük türü etiketi | One of the 17 Universal Dependencies part-of-speech tags (`NOUN`, `VERB`, `ADJ`…) |

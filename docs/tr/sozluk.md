@@ -1,6 +1,6 @@
 # Terim sözlüğü
 
-Belgeler boyunca bu karşılıklar kullanılır. Her sayfada bir terim ilk geçtiğinde İngilizcesi parantez içinde verilir:
+Belgeler boyunca bu karşılıklar kullanılır. Her sayfada bir terim ilk geçtiğinde İngilizcesi ayraç içinde verilir:
 "türce (İng. *token*)". Unutulan bir terimin karşılığı burada bulunur.
 
 ## Aracın kavramları
@@ -10,7 +10,7 @@ Belgeler boyunca bu karşılıklar kullanılır. Her sayfada bir terim ilk geçt
 | **öznitelik** | feature | Metinden çıkarılan tek bir sayı (`ttr`, `atesman`) |
 | **anahtar** | key | Özniteliğin adı; `analyze`'ın döndürdüğü sözlükteki anahtar |
 | **grup** | group | Özniteliklerin 12 kümesinden biri (`lexical`, `readability`…; `custom_ngrams` ile 13) |
-| **künye** | citation | Kısa kaynak gösterimi; yöntem bölümünde parantez içinde verilen |
+| **künye** | citation | Kısa kaynak gösterimi; yöntem bölümünde ayraç içinde verilen |
 | **kaynakça kaydı** | reference | Eserin tam kaydı; kaynakçaya kopyalanan |
 | **öznitelik dizini** | registry | Her özniteliğin tanımının, formülünün ve künyesinin durduğu tek yer |
 | **çözümleme hattı** | pipeline | Ham metinden sayılara giden adımlar: spaCy, Akana ve aracın kuralları |
@@ -28,7 +28,7 @@ Belgeler boyunca bu karşılıklar kullanılır. Her sayfada bir terim ilk geçt
 | **türce** | token | spaCy'nin metni böldüğü en küçük birim; noktalama da ayrı türcedir. Tür/türce oranında ise metindeki her sözcük bir türcedir |
 | **tür** | type | Metindeki farklı sözcüklerden biri; `ev` üç kez geçse de bir türdür |
 | **tür/türce oranı** | type-token ratio (TTR) | Tür sayısı / türce sayısı |
-| **sözlükbirim** | lemma | Sözcüğün sözlükteki biçimi; Türkçede Akana'dan, İngilizcede spaCy'den |
+| **sözlükbirim** | lemma | Sözcüğün çekim ekleri atılmış biçimi. Türkçede gövdedir. Yapım ekleri kalır, eylem -mak/-mek eki olmadan yazılır (`gazetecilerin` → `gazeteci`, `geldi` → `gel`). Akana'dan gelir. İngilizcede spaCy'nin sözlükbirimidir (`went` → `go`) |
 | **biçimbirim** | morpheme | Akana çözümlemesindeki kök ya da ek |
 | **sözcük türü** | part of speech | Ad, eylem, sıfat… |
 | **sözcük türü etiketi** | POS tag | Evrensel Bağımlılıklar'ın 17 etiketinden biri (`NOUN`, `VERB`, `ADJ`…) |

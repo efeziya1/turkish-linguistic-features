@@ -56,7 +56,7 @@ tlf.describe_feature("mattr")
 | `inputs` | Hesap için hangi ön işleme çıktısına ihtiyaç duyduğu |
 | `params` | Hangi `FeatureParams` alanının onu etkilediği |
 | `requires` | Sayı üretmesi için gereken en az veri; sağlanmazsa `nan` |
-| `citation` | **Künye**: kısa kaynak gösterimi, yöntem bölümünde parantez içinde verilen |
+| `citation` | **Künye**: kısa kaynak gösterimi, yöntem bölümünde ayraç içinde verilen |
 | `references` | **Kaynakça kaydı** (İng. *reference*): eserin tam kaydı, kaynakçaya kopyalanacak olan |
 | `definitions` | `formula`daki terimlerin (sözcük, tür, seslem…) nasıl tanımlandığı ve tanımın kimden geldiği (`tlf`, `spacy`, `akana`, `textstat`, `wordfreq`). Tanımı dile göre değişen terimlerde dil `describe_feature(key, lang="tr")` ile seçilir |
 

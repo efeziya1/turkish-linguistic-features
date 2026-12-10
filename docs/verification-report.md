@@ -209,23 +209,15 @@ These rows do not depend on the language and give the same result in both. A key
 | `head_final_ratio` | Liu (2010) p.1570 | Table 2 · Japanese · 97040 head-final, 11937 head-initial | formula | 0.890 | 0.890 | +0.000 | ✅ |
 | `surface_per_lemma` | Xanthos & Gillis (2010) p.12 | have, are, have, am, are (HAVE, BE) | formula | 1.500 | 1.500 | +0.000 | ✅ |
 
-**`yule_k` note:** Yule counts nouns only (p.17); the row checks the formula with his own frequency distribution.
+**`yule_k`, `hapax_ratio` note:** Yule counts nouns only (p.17); the row checks the formula with his own frequency distribution.
 
 **`ttr` note:** The source's own counts (V=121, N=202) give 121/202 = 0.599; the source truncated that result instead of rounding it and printed 0.59 (rounded to two decimals it is 0.60). The tool's value follows the arithmetic; the difference is 1.5% of the published value and exceeds the tolerance for this reason alone. It counts as a match because the tool's value agrees with the calculation from the source's own numbers.
 
-**`hapax_ratio` note:** Yule counts nouns only (p.17); the row checks the formula with his own frequency distribution.
-
 **`thematic_concentration` note:** QUITA picks the thematic words by hand (p.50); the row gives the words their real parts of speech, and tlf picks the same words. The source's calculation (p.51) adds two terms: 2·(3·7)/198 = 42/198 and 2·(1·6)/198 = 12/198. The source dropped the factor 2 in the second term and printed 48/198 = 0.242424. Its own inputs give 54/198 = 0.272727, which is the tool's value.
 
-**`thematic_concentration` note:** QUITA picks the thematic words by hand (p.50); the row gives the words their real parts of speech, and tlf picks the same words.
+**`thematic_concentration`, `secondary_thematic_concentration` note:** QUITA picks the thematic words by hand (p.50); the row gives the words their real parts of speech, and tlf picks the same words.
 
-**`secondary_thematic_concentration` note:** QUITA picks the thematic words by hand (p.50); the row gives the words their real parts of speech, and tlf picks the same words.
-
-**`secondary_thematic_concentration` note:** QUITA picks the thematic words by hand (p.50); the row gives the words their real parts of speech, and tlf picks the same words.
-
-**`sent_len_mean` note:** Yule decides sentences by grammatical completeness (pp.363–364); the row checks the formula with the mid-values of his 5-word classes.
-
-**`sent_len_std` note:** Yule decides sentences by grammatical completeness (pp.363–364); the row checks the formula with the mid-values of his 5-word classes.
+**`sent_len_mean`, `sent_len_std` note:** Yule decides sentences by grammatical completeness (pp.363–364); the row checks the formula with the mid-values of his 5-word classes.
 
 ### 🔍 Open — verifiable, not yet verified
 
@@ -501,7 +493,7 @@ These rows do not depend on the language and give the same result in both. A key
 
 **`ari` deviation:** The source's numbers were produced **by hand** in 1975 with a mechanical counter attached to a typewriter (Appendix B, ARI instructions). In 17 of the 18 passages, the stroke count that would yield the source's ARI is 0.996-1.041 times the tool's count — a difference of a few characters. Passage 2 is an outlier (ratio 1.145), and there the source's own two numbers contradict each other: Table 1's ARI of 20.3 requires 6.270 strokes per word, while the text's actual value is 5.475; moreover, the words per sentence implied by that ARI give an FKGL of 18.70, whereas Table 2 printed 16.7. The tool's stroke definition was tested separately: counting spaces raises the difference from 0.49 to 4.20, so counting without spaces is correct.
 
-**`flesch_kincaid_grade` deviation:** Two causes. The source counted by hand in 1975. It also appears not to have counted semicolons that separate list items as sentence ends. The tool counts every semicolon as a sentence end: Kincaid et al. write that a semicolon usually marks an independent clause (p.38), and that distinction needs human judgment (Limitations page). The two largest deviations are in passages with lists separated by semicolons: 12 (-4.28) and 5 (-1.05). The per-passage deviation is below 0.6 in 15 of the 18 passages. The difference between the means is 0.37 grade levels — too small to change the readability classification.
+**`flesch_kincaid_grade` deviation:** Two causes. The source counted by hand in 1975. It also appears not to have counted semicolons that separate list items as sentence ends. The tool counts every semicolon as a sentence end. Kincaid et al. (p.38) write that a semicolon usually marks an independent clause, but that distinction needs human judgment (Limitations page). The two largest deviations are in passages with lists separated by semicolons: 12 (-4.28) and 5 (-1.05). The per-passage deviation is below 0.6 in 15 of the 18 passages. The difference between the means is 0.33 grade levels, too small to change the readability classification.
 
 ### 🔍 Open — verifiable, not yet verified
 
@@ -523,7 +515,7 @@ These rows do not depend on the language and give the same result in both. A key
 
 ## Syllabification — 10/10
 
-Syllabification feeds eight `syllable_*` keys and the three Turkish readability formulas that use syllables (Ateşman, Çetinkaya-Uzun, Bezirci-Yılmaz) at once. The comparison below tests **the split, not the count**: a word broken in the wrong place can still yield the right number of syllables, and a count comparison would not catch it.
+Turkish syllable counts come from vowel counts. The comparison below tests the tool's Turkish syllabifier against TDK's examples. It tests **the split, not the count**. A word broken in the wrong place can still yield the right number of syllables, and a count comparison would not catch it.
 
 Source: TDK, "Hece Yapısı ve Satır Sonunda Kelimelerin Bölünmesi" (tdk.gov.tr, 2019).
 

@@ -74,7 +74,7 @@ published is a separate question — see the
 | `chars` | 32 | Character frequencies |
 | `custom_ngrams` | dynamic | User-defined n-grams |
 
-`morphological_akana` is produced for Turkish only.
+`morphological_akana` is produced for Turkish only. `phonological` has 17 keys in Turkish and 15 in English (no vowel harmony); `readability` has 13 keys in Turkish and 9 in English (12 Turkish-only, 8 English-only, 1 shared).
 
 
 ## `lexical` — Lexical richness & frequency {data-toc-label="Lexical richness & frequency"}
@@ -136,7 +136,7 @@ published is a separate question — see the
 | `gini_coef` | inequality of word use | 0 when every word occurs once (the richest vocabulary); higher = word use concentrated on fewer words. | `(V + 1 - 2 * sum(r * f(r)) / N) / V` | at least 1 word | QUITA §6.1.8 |
 | `curve_length` | arc length of the rank-frequency curve |  | `sum(sqrt((f(r) - f(r + 1))^2 + 1)), r = 1 … V - 1` | at least 1 word | QUITA §6.1.10 |
 | `curve_length_r` | share of the curve length below the h-point |  | `1 - L(h) / L, L(h) = sum over r = 1 … ceil(h) of sqrt((f(r) - f(r + 1))^2 + 1)` | at least 2 types | QUITA §6.1.11 |
-| `lambda_pa` | length-normalized curve length | Higher = a richer vocabulary; it also reflects how neighbouring frequencies relate, so texts with the same TTR can differ. | `L * ln(N) / N` | at least 1 word | QUITA §6.1.7; Popescu, Čech & Altmann (2011) |
+| `lambda_pa` | length-normalized curve length | Higher = a richer vocabulary; it also reflects how neighboring frequencies relate, so texts with the same TTR can differ. | `L * ln(N) / N` | at least 1 word | QUITA §6.1.7; Popescu, Čech & Altmann (2011) |
 | `adjusted_modulus` | distance from the h-point to the curve ends |  | `sqrt((f(1) / h)^2 + (V / h)^2) / ln(N)` | at least 2 words | QUITA §6.1.13 |
 | `writers_view_alpha` | angle at the h-point, in radians |  | `arccos(-((h - 1) * (f(1) - h) + (h - 1) * (V - h)) / (sqrt((h - 1)^2 + (f(1) - h)^2) * sqrt((h - 1)^2 + (V - h)^2))), in radians` | at least 1 word; undefined when the h-point meets a curve end | Popescu, Mačutek & Altmann (2009) eq. 4.5 |
 | `thematic_concentration` | weight of lexical words above the h-point | Higher = the text is more focused on its topic: some content words are used as often as the most common function words. | `sum(2 * (h - r') * f(r')) / (h * (h - 1) * f(1)), r' < h` | at least 2 types, one of them repeated | QUITA §6.2.5; thematic words = lexical words (NOUN, PROPN, VERB, ADJ, ADV), QUITA pp.50-51 leaves the choice to the researcher |

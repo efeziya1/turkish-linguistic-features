@@ -36,7 +36,7 @@ PYTHONPATH=. python examples/01_hizli_baslangic.py
 
 Turkish needs `tr_core_news_md`. The install command is in the [README](../README.md) at the
 repository root. If the model is missing, `analyze()` raises a `ModelNotFoundError` that
-contains the install command. `01` also analyses an English text, so it needs the
+contains the install command. `01` also analyzes an English text, so it needs the
 English model and cmudict as well.
 
 All of them run with the base install.

@@ -59,18 +59,19 @@ farkının bir nedeni daha vardır. Kaynak sıralamayı ayıran noktalı virgül
 görünür, araç her noktalı virgülü sayar ([Sınırlılıklar](sinirliliklar.md)). Parça parça
 sayılar [doğrulama raporunun](../../dogrulama-raporu.md) ekindedir.
 
-Tolerans yayımlanan değerin **%1'i** (göreli tolerans, İng. *relative tolerance*). Kaynaklar ara değerleri
-yuvarlayarak verdiği için tam eşitlik beklenmez.
+Bir karşılaştırma şu üç koşuldan biri tutarsa ✅ sayılır:
 
-Kaynak bir değeri az ondalıkla basmışsa %1 bazen o ondalığın yuvarlama payından küçük kalır.
-Kaynak 0,14 basmış, aracın değeri 0,1414 olabilir. Bu yüzden ikinci bir koşul daha var. Aracın
-değeri kaynağın bastığı ondalığa yuvarlanınca yayımlanan değere eşitse karşılaştırma yine ✅
-sayılır. Yarım değer yukarı yuvarlanır. Bu koşul yalnız ondalık sayısı yazılmış karşılaştırmalara
-uygulanır.
-
-Kaynak bazen hesabın girdilerini de basar ve bastığı sonuç bu girdilerle çelişir. Örneğin bir
-terimdeki çarpanı atlamıştır. Aracın değeri kaynağın kendi girdilerinin verdiği sonuca eşitse
-karşılaştırma yine ✅ sayılır. Çelişki karşılaştırmanın altında not olarak yazılır.
+- **%1 tolerans.** Fark yayımlanan değerin **%1'i** içindedir (göreli tolerans, İng. *relative
+  tolerance*). Kaynaklar ara değerleri yuvarlayarak verdiği için tam eşitlik beklenmez.
+- **Basılan ondalıkta eşitlik.** Kaynak bir değeri az ondalıkla basmışsa %1 bazen o ondalığın
+  yuvarlama payından küçük kalır. Kaynak 0,14 basmış, aracın değeri 0,1414 olabilir. Aracın
+  değeri kaynağın bastığı ondalığa yuvarlanınca yayımlanan değere eşitse karşılaştırma ✅
+  sayılır. Yarım değer yukarı yuvarlanır. Bu koşul yalnız ondalık sayısı yazılmış
+  karşılaştırmalara uygulanır.
+- **Kaynağın kendi aritmetiği.** Kaynak bazen hesabın girdilerini de basar ve bastığı sonuç bu
+  girdilerle çelişir. Örneğin bir terimdeki çarpanı atlamıştır. Aracın değeri kaynağın kendi
+  girdilerinin verdiği sonuca eşitse karşılaştırma ✅ sayılır. Çelişki karşılaştırmanın altında
+  not olarak yazılır.
 
 Toleransı aşan farkın nedeni ölçülüp yazılmışsa karşılaştırma 🟡 sayılır.
 

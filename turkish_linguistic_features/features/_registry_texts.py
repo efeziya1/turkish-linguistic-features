@@ -1313,7 +1313,7 @@ FEATURE_INTERPRETATIONS: dict[str, str] = {
                'function words, the words after it mostly content words.',
     'gini_coef': '0 when every word occurs once (the richest vocabulary); higher = word use '
                  'concentrated on fewer words.',
-    'lambda_pa': 'Higher = a richer vocabulary; it also reflects how neighbouring frequencies '
+    'lambda_pa': 'Higher = a richer vocabulary; it also reflects how neighboring frequencies '
                  'relate, so texts with the same TTR can differ.',
     'thematic_concentration': 'Higher = the text is more focused on its topic: some content words '
                               'are used as often as the most common function words.',
