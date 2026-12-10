@@ -1144,7 +1144,7 @@ FEATURE_CITATIONS: dict[str, str] = {
     # ── readability ─────────────────────────────────────────
     'bezirci_yilmaz': 'Bezirci & Yılmaz (2010) p.371, eq. (9)',
     'atesman': 'Ateşman (1997) p.74, eq. (2)',
-    'cetinkaya_uzun': 'Çetinkaya (2010) p.85; counting rules p.93',
+    'cetinkaya_uzun': 'Çetinkaya (2010) p.85; counting rules p.93; levels p.88',
     'flesch_reading_ease':
         'Flesch (1948) Formula A; coefficient .846, unit = syllables per 100 words',
     'flesch_kincaid_grade': 'Kincaid et al. (1975) p.14, Table 3, "New"',
@@ -1164,7 +1164,7 @@ FEATURE_CITATIONS: dict[str, str] = {
         'words" and does not say what counts as a word; letters are averaged over the words '
         'with a letter and no digit, as in word_letter_mean',
     'lix':
-        'Björnsson (1968), as cited in Anderson (1983) p.491; long word = 7+ letters',
+        'Björnsson (1968), as cited in Anderson (1983) p.491; levels p.494; long word = 7+ letters',
     'rix':
         'Anderson (1983) pp.495–496, Figure; a word is a piece bounded by white space, long = 7+ '
         'characters once hyphens, punctuation and brackets are left out; a sentence ends at . ? ! '
@@ -1282,8 +1282,7 @@ FEATURE_CITATIONS: dict[str, str] = {
 # gives no reading, the key has none and ``describe_feature`` returns ``None``. Score bands and
 # grade levels are copied from the source tables.
 FEATURE_INTERPRETATIONS: dict[str, str] = {
-    # lexical — Covington & McFall (2010) abstract; McCarthy & Jarvis (2010) pp.381-382, 383;
-    # Malvern et al. (2004) pp.25-29, 188
+    # lexical — Covington & McFall (2010) abstract; McCarthy & Jarvis (2010) pp.381-382, 383
     'mattr': 'TTR in a moving window, so it is much less affected by text length than ttr; '
              'higher = fewer repeated words. The window here is 50 words.',
     'mtld': 'Higher = a more varied vocabulary. In McCarthy & Jarvis\'s tests it was the only '
@@ -1291,15 +1290,12 @@ FEATURE_INTERPRETATIONS: dict[str, str] = {
     'vocd_d': 'Higher = a more varied vocabulary; D values usually fall between 10 and 100. It '
               'can still vary with text length.',
     'hdd': 'Higher = a more varied vocabulary; an alternative to vocd_d that gives close results.',
-    'guiraud_r': 'Higher = a more varied vocabulary. It is not independent of text length: it '
-                 'rises over the first few hundred words, then falls.',
-    'cttr': 'Higher = a more varied vocabulary. It is not independent of text length: it rises '
-            'over the first few hundred words, then falls.',
-    'herdan_c': 'Higher = a more varied vocabulary. It is not independent of text length.',
-    'summer_s': 'Higher = a more varied vocabulary. It is not independent of text length.',
-    'dugast_u': 'Higher = a more varied vocabulary. It is not independent of text length.',
-    'brunet_w': 'Lower = a richer vocabulary; values typically fall between 10 and 20. Often said '
-                'to be independent of text length, but it rises in longer texts.',
+    'guiraud_r': 'Higher = a more varied vocabulary.',
+    'cttr': 'Higher = a more varied vocabulary.',
+    'herdan_c': 'Higher = a more varied vocabulary.',
+    'summer_s': 'Higher = a more varied vocabulary.',
+    'dugast_u': 'Higher = a more varied vocabulary.',
+    'brunet_w': 'Lower = a richer vocabulary.',
     'msttr': 'Higher = a more varied vocabulary. TTR is averaged over segments of the same size '
              '(100 words), so it depends less on text length than ttr does.',
     'simpson_d': 'Higher = more repetition, a less varied vocabulary.',
@@ -1322,13 +1318,14 @@ FEATURE_INTERPRETATIONS: dict[str, str] = {
     'thematic_concentration': 'Higher = the text is more focused on its topic: some content words '
                               'are used as often as the most common function words.',
     'zipf_exponent': 'Higher = frequency more concentrated on the few most frequent words.',
-    'brevity_b': 'Higher = frequent words are much shorter than rare ones. It falls as the text '
-                 'grows; compare texts of different length with brevity_b_window.',
+    'brevity_b': 'Higher = frequent words are much shorter than rare ones. In this library\'s '
+                 'measurements it falls as the text grows; compare texts of different length '
+                 'with brevity_b_window.',
     # pos and syntactic — QUITA §6.2.2; Liu (2008) abstract; Jing & Liu (2015) abstract
     'activity_ratio': 'Higher = more verbs than adjectives (an active, eventful style); lower = a '
                       'more descriptive style.',
     'arc_len_mean': 'Higher = words sit farther from the words they depend on, which makes '
-                    'sentences harder to process. Liu found averages below 3 words across 20 '
+                    'sentences harder to process. Liu found averages below 4 words across 20 '
                     'languages.',
     'parse_depth_mean': 'Higher = deeper sentence trees (syntactic complexity in the hierarchical '
                         'dimension); like arc_len_mean, it grows with sentence length.',
