@@ -23,7 +23,7 @@ Künyesi olmayan 17 öznitelik yalın tanımdır; karşılaştırılacak bir kay
 
 Birinci katmanın üstüne eklenen ek bir kontroldür: Kaynağın bir metin ya da girdi için
 yayımladığı sonuç bulunur ve aracın sonucuyla karşılaştırılır. Doğrulama adayı olan 142
-özniteliğin 23'ü bu katmanda doğrulanmıştır. Bu sayfanın geri kalanı bu katmanı anlatır.
+özniteliğin 40'ı bu katmanda doğrulanmıştır. Bu sayfanın geri kalanı bu katmanı anlatır.
 
 İkinci katman birincinin koşulu değildir. 🔍 açık işaretli bir özniteliğin formülü
 şüpheli değildir; yalnız karşılaştırılacak yayımlanmış bir örnek bulunamamıştır.
@@ -52,7 +52,7 @@ Bir öznitelik, mümkün olduğunda birden çok yayımlanmış örnekle sınanm�
 | 🔍 **açık** (İng. *open*) | Kaynak formülü verir ama formülü bir metne uyguladığı bir örnek vermez; yayımlanmış bir örnek bulunursa doğrulanabilir. |
 | ❌ **uyuşmazlık** (İng. *mismatch*) | **Açıklanmamış** fark. **Yayın kapısı (İng. *release gate*): bir tane bile varsa sürüm çıkmaz.** |
 
-Bugünkü durum: **142 aday özniteliğin 23'ü doğrulanmış** (✅), 119'u 🔍 açıktır. Türkçede 🟡 yoktur;
+Bugünkü durum: **142 aday özniteliğin 40'ı doğrulanmış** (✅), 102'si 🔍 açıktır. Türkçede 🟡 yoktur;
 İngilizcede iki öznitelik 🟡: `ari` kaynaktan %4,0 (0,49 puan), `flesch_kincaid_grade` %3,1
 (0,33 puan) sapar. İkisinde de kaynak sayımı 1975'te elle yapmıştır. `flesch_kincaid_grade`
 farkının bir nedeni daha vardır. Kaynak sıralamayı ayıran noktalı virgülleri tümce sonu saymamış
@@ -61,6 +61,16 @@ sayılar [doğrulama raporunun](../../dogrulama-raporu.md) ekindedir.
 
 Tolerans yayımlanan değerin **%1'i** (göreli tolerans, İng. *relative tolerance*). Kaynaklar ara değerleri
 yuvarlayarak verdiği için tam eşitlik beklenmez.
+
+Kaynak bir değeri az ondalıkla basmışsa %1 bazen o ondalığın yuvarlama payından küçük kalır.
+Kaynak 0,14 basmış, aracın değeri 0,1414 olabilir. Bu yüzden ikinci bir koşul daha var. Aracın
+değeri kaynağın bastığı ondalığa yuvarlanınca yayımlanan değere eşitse karşılaştırma yine ✅
+sayılır. Yarım değer yukarı yuvarlanır. Bu koşul yalnız ondalık sayısı yazılmış karşılaştırmalara
+uygulanır.
+
+Kaynak bazen hesabın girdilerini de basar ve bastığı sonuç bu girdilerle çelişir. Örneğin bir
+terimdeki çarpanı atlamıştır. Aracın değeri kaynağın kendi girdilerinin verdiği sonuca eşitse
+karşılaştırma yine ✅ sayılır. Çelişki karşılaştırmanın altında not olarak yazılır.
 
 Toleransı aşan farkın nedeni ölçülüp yazılmışsa karşılaştırma 🟡 sayılır.
 
@@ -74,10 +84,10 @@ sayı tutuyorsa yalnız formül değil, ona giden bütün adımlar doğrudur.
 
 **Formül karşılaştırması** (İng. *formula comparison*), fonksiyona girdileri doğrudan verir — örneğin "seslem/sözcük 2,2
 ve sözcük/tümce 4". Formülü ve katsayıları doğrular, çözümleme hattını
-doğrulamaz. Türkçede doğrulanan 23 özniteliğin 20'si bu yolla sınanmıştır; uçtan uca sınananlar
+doğrulamaz. Türkçede doğrulanan 40 özniteliğin 37'si bu yolla sınanmıştır; uçtan uca sınananlar
 Ateşman, Çetinkaya-Uzun ve Bezirci-Yılmaz formülleridir.
 
-## Neden 119 öznitelik hâlâ 🔍 açık
+## Neden 102 öznitelik hâlâ 🔍 açık
 
 Kaynak formülü ya da özniteliği yayımlamış, ama onu bir metne uygulayıp sonucunu vermemiş.
 Bu, nicel dilbilim alanyazınında **olağandır**. Böyle bir sayı olmayınca
@@ -91,16 +101,16 @@ Gruplara göre (öznitelik sayıları):
 
 | Grup | ✅ | 🔍 |
 |---|---:|---:|
-| `frequency_structure` | 11 | 7 |
-| `lexical` | 5 | 32 |
-| `readability` | 3 | 10 |
-| `syntactic` | 2 | 1 |
+| `frequency_structure` | 14 | 4 |
+| `lexical` | 12 | 25 |
+| `readability` | 7 | 6 |
+| `syntactic` | 3 | 0 |
 | `pos` | 1 | 4 |
 | `morphological` | 1 | 0 |
 | `chars` | 0 | 32 |
 | `punctuation` | 0 | 12 |
 | `phonological` | 0 | 11 |
-| `sentence` | 0 | 6 |
+| `sentence` | 2 | 4 |
 | `paragraph` | 0 | 3 |
 | `morphological_akana` | 0 | 1 |
 
@@ -129,7 +139,7 @@ On dört özniteliğin hepsi iki metinde de kaynakla örtüşür.
 
 ## Kısaca: ne kadarı sınanabildi
 
-Türkçedeki 142 alanyazın ölçüsünün yalnız 23'ü kaynağın yayımladığı bir hesaplama örneğiyle
+Türkçedeki 142 alanyazın ölçüsünün yalnız 40'ı kaynağın yayımladığı bir hesaplama örneğiyle
 karşılaştırılabildi ve hepsi kaynakla örtüşür. Bu
 özniteliklerden yalnız üçü uçtan uca, yani sözcük, seslem ve tümce sayımıyla birlikte
 sınanabildi. Kaynakların çoğu ölçüyü formülüyle tanımlar, ama formülü bir metne uygulayıp

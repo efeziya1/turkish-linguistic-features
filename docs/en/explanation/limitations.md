@@ -90,7 +90,7 @@ need more comprehensive and more accurate analyzers.
 
 ### Most features have no published example
 
-Of the **142 candidate features, 23 were compared with a published example and all matched** (✅). For **119**, no
+Of the **142 candidate features, 40 were compared with a published example and all matched** (✅). For **102**, no
 published example was found in the sources (🔍 open): most sources publish a formula but
 no example of applying it to a text.
 Details: [The verification system](verification.md).
@@ -264,7 +264,8 @@ computed for every text of 20 words or more; a shorter text gives `nan`. Its val
 
 `brevity_b` is smaller in longer texts. Do not compare texts of different length with
 `brevity_b`; use `brevity_b_window`, the mean over sliding windows of 500 words. Both give
-`nan` for texts shorter than 500 words. Its value depends on the window size, so compare only values
+`nan` when a text has fewer than 500 syllabifiable words. Words that cannot be syllabified (an
+e-mail address) do not count. Its value depends on the window size, so compare only values
 computed with the same `brevity_window`.
 
 ### Measures that need human judgment are computed approximately

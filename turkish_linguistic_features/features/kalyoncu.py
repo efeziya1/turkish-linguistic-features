@@ -180,6 +180,20 @@ def _bir_kez_oran(govdeler: list[str], pencere: int) -> float:
     return 100 * toplam / ((n - pencere + 1) * pencere)
 
 
+def _kalyoncu_formulas(kl: float, ttr: float, kco: float, yco: float,
+                       ocu: float) -> dict[str, float]:
+    """K1–K4, beş bileşenden (Kalyoncu 2025 Tablo 31–34, s.96–99); yuvarlanmamış.
+
+    Bileşen NaN ise onu kullanan formül de NaN.
+    """
+    return {
+        "kalyoncu_k1": -29.829 + 0.508 * kl + 1.191 * ttr + 0.733 * kco - 0.66 * ocu,
+        "kalyoncu_k2": 25.457 + 0.877 * kl + 0.668 * ttr + 0.333 * ocu,
+        "kalyoncu_k3": 25.153 + 0.834 * kl + 0.686 * ttr + 0.226 * yco,
+        "kalyoncu_k4": 43.368 + 1.008 * kl + 0.624 * ocu,
+    }
+
+
 def kalyoncu_features(words: list[str], pos: list[tuple[str, str]], lemmas: list[str],
                       morphemes: list[Any], sentences: list[list[str]],
                       params: FeatureParams | None = None,
@@ -241,14 +255,8 @@ def kalyoncu_features(words: list[str], pos: list[tuple[str, str]], lemmas: list
         ocu = sozcuk / tumce
     else:
         kco = yco = ocu = math.nan
-    # Katsayılar Tablo 31–34 (s.96–99); bileşen NaN ise formül de NaN. Formüller
-    # yuvarlanmamış bileşenlerle hesaplanır, yalnız sonuç yuvarlanır (2026-12-08, Efe).
-    return {
-        "kalyoncu_kl": round(kl, 4), "kalyoncu_ttr": round(ttr, 4),
-        "kalyoncu_kco": round(kco, 4), "kalyoncu_yco": round(yco, 4),
-        "kalyoncu_ocu": round(ocu, 4),
-        "kalyoncu_k1": round(-29.829 + 0.508 * kl + 1.191 * ttr + 0.733 * kco - 0.66 * ocu, 4),
-        "kalyoncu_k2": round(25.457 + 0.877 * kl + 0.668 * ttr + 0.333 * ocu, 4),
-        "kalyoncu_k3": round(25.153 + 0.834 * kl + 0.686 * ttr + 0.226 * yco, 4),
-        "kalyoncu_k4": round(43.368 + 1.008 * kl + 0.624 * ocu, 4),
-    }
+    # Formüller yuvarlanmamış bileşenlerle hesaplanır, yalnız sonuç yuvarlanır (2026-12-08, Efe).
+    bilesenler = {"kalyoncu_kl": kl, "kalyoncu_ttr": ttr, "kalyoncu_kco": kco,
+                  "kalyoncu_yco": yco, "kalyoncu_ocu": ocu}
+    bilesenler.update(_kalyoncu_formulas(kl, ttr, kco, yco, ocu))
+    return {k: round(v, 4) for k, v in bilesenler.items()}

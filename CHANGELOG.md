@@ -38,8 +38,8 @@ lemma-based values change.
   p.207), `sent_len_std` and `sent_len_iqr` (spread of sentence lengths, Yule 1939). Keys:
   Turkish 217 → 221, English 187 → 191.
 - **Law of abbreviation:** `brevity_b`, how much shorter the frequent word forms of a text are
-  (Zipf 1935 p.38; measured as in Popescu et al. 2009 pp.198–200: ln L = C − b·ln F, length in
-  syllables, mean length per frequency class). It falls as texts grow, so `brevity_b_window`
+  (Zipf 1935 p.38; measured as in Popescu et al. 2009 pp.198–200: L = a·F^(−b) fitted by
+  least squares on L, length in syllables, mean length per frequency class). It falls as texts grow, so `brevity_b_window`
   averages it over sliding windows of `brevity_window` words (500), like `mattr`; both give
   `nan` for texts shorter than the window. Keys: Turkish 221 → 223, English 191 → 193.
 - **Emoji:** `emoji_count`, `emoji_ratio` (emoji per word) and `emoji_variety` (distinct emoji;
@@ -57,6 +57,10 @@ lemma-based values change.
 - `word_letter_mean`: mean word length in letters (Mendenhall 1887). Apostrophes and hyphens
   are not letters, and a word with a digit (`1962'de`) is left out; a superscript (`m²`) is
   not a digit. `word_len_mean` still counts characters. Keys: Turkish 229 → 230, English 200 → 201.
+- **More features verified.** The verification report compares more features with worked
+  examples printed in their sources: counts and results, never the texts. A comparison also
+  counts as a match when the library's value, rounded to the decimals the source printed,
+  equals the published value. Verified now: 40 Turkish and 35 English features.
 
 ### Changed
 
@@ -193,6 +197,8 @@ lemma-based values change.
 
 ### Fixed
 
+- `lambda_pa`, `vocab_richness_r4` and the measures built on the h-point are computed from
+  unrounded intermediate values. The last decimal can change.
 - **Clear errors for wrong arguments, before any model is loaded or file is read.** A wrong
   kind of argument raises `TypeError`, a wrong value `ValueError`, and the message shows the
   right form: a text that is not a `str`, `groups="lexical"` (was split into letters),

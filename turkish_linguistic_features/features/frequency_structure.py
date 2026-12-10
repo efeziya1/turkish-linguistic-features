@@ -67,6 +67,12 @@ def h_point(freqs: np.ndarray) -> float:
     çok kısa ve tekrarlı metinlerde) ``h = V`` döner: h gözlenen rank
     sayısını aşamaz. Boş girdide NaN.
     """
+    h = _h_point_unrounded(freqs)
+    return h if math.isnan(h) else round(h, 6)
+
+
+def _h_point_unrounded(freqs: np.ndarray) -> float:
+    """``h_point`` without rounding; the measures built on h use this (2026-12-10, Efe)."""
     if len(freqs) == 0:
         return math.nan
     for r, f in enumerate(freqs.tolist(), start=1):
@@ -74,7 +80,7 @@ def h_point(freqs: np.ndarray) -> float:
             return float(r)
         if f < r:
             f1 = freqs[r - 2]
-            return round(float((f1 * r - f * (r - 1)) / (1 + f1 - f)), 6)
+            return float((f1 * r - f * (r - 1)) / (1 + f1 - f))
     return float(len(freqs))
 
 
@@ -116,8 +122,13 @@ def gini_coef(freqs: np.ndarray, N: int, V: int) -> dict[str, float]:
     """
     if N == 0 or V == 0:
         return {"gini_coef": math.nan}
+    return {"gini_coef": round(_gini_unrounded(freqs, N, V), 6)}
+
+
+def _gini_unrounded(freqs: np.ndarray, N: int, V: int) -> float:
+    """``gini_coef`` without rounding, for ``vocab_richness_r4`` (2026-12-10, Efe)."""
     r = np.arange(1, V + 1, dtype=np.float64)
-    return {"gini_coef": round(float((V + 1 - 2 * np.sum(r * freqs) / N) / V), 6)}
+    return float((V + 1 - 2 * np.sum(r * freqs) / N) / V)
 
 
 def vocab_richness_r1(freqs: np.ndarray, N: int, h: float) -> dict[str, float]:
@@ -142,7 +153,7 @@ def vocab_richness_r4(freqs: np.ndarray, N: int, V: int) -> dict[str, float]:
     """
     if N == 0 or V == 0:
         return {"vocab_richness_r4": math.nan}
-    return {"vocab_richness_r4": round(1 - gini_coef(freqs, N, V)["gini_coef"], 6)}
+    return {"vocab_richness_r4": round(1 - _gini_unrounded(freqs, N, V), 6)}
 
 
 def _segments(freqs: np.ndarray) -> np.ndarray:
@@ -156,9 +167,13 @@ def curve_length(freqs: np.ndarray) -> dict[str, float]:
 
     Boşsa NaN; tek tipte eğri bir noktadır, uzunluk gerçekten 0.
     """
-    if len(freqs) == 0:
-        return {"curve_length": math.nan}
-    return {"curve_length": round(float(_segments(freqs).sum()), 4)}
+    L = _curve_length_unrounded(freqs)
+    return {"curve_length": L if math.isnan(L) else round(L, 4)}
+
+
+def _curve_length_unrounded(freqs: np.ndarray) -> float:
+    """``curve_length`` without rounding, for ``lambda_pa`` (2026-12-10, Efe)."""
+    return math.nan if len(freqs) == 0 else float(_segments(freqs).sum())
 
 
 def curve_length_indicator(freqs: np.ndarray, h: float) -> dict[str, float]:
@@ -314,16 +329,19 @@ def secondary_thematic_concentration(items: list[tuple[str, int]],
 
 # ── kısalık yasası (2026-12-02, Efe) ──────────────────────────────────
 # Zipf (1935, s.38) yasayı adlandırıyor, formül vermiyor. Ölçüm Popescu et al. (2009)
-# s.198–200: ln L = C − b·ln F; L sözcük biçiminin hece sayısı, F sıklık sınıfı; her sınıfta
+# s.198–200: L = a·F^(−b); L sözcük biçiminin hece sayısı, F sıklık sınıfı; her sınıfta
 # ortalama uzunluk; 5 ya da daha az sözcüklü sınıflar birleştirilir. Kaynak birleştirmeyi elle
 # yapıyor (5–6 ve 8–76); buradaki kural onun gruplarıyla tutarlı: en düşük sıklıktan başlayıp
 # sınıfları sırayla topla, grup 5 sözcüğü geçince kapat, sonda yetişmeyen artığı önceki gruba
 # kat. Grubun F'si sözcük başına ortalama sıklık (kaynakta 8–76 için 27,28, aralığın ortası
-# değil). Uydurma yöntemi kaynakta yazmıyor: zipf_exponent gibi ln–ln en küçük kareler.
+# değil). Uydurma: L = a·F^(−b), L ölçeğinde doğrusal olmayan en küçük kareler (2026-12-10, Efe).
+# Kaynak yöntemi yazmıyor; Tablo 10.1 ve 10.2'nin "Computed L" sütunları bununla çıkıyor,
+# ln–ln doğrusuyla çıkmıyor (10.1'de b 0,44 yerine 0,38; 10.2'de L − 1 = 0 noktası ln'siz).
 # Roman derleminde tüm metin b'si metin uzadıkça düşüyor; pencereli ortalama bunu gideriyor.
 
 _KISALIK_EN_AZ_SOZCUK = 5     # kaynağın "5 or fewer cases are not quite reliable" sınırı
-_KISALIK_EN_AZ_NOKTA = 3      # iki noktadan geçen doğru her zaman tam oturur
+_KISALIK_EN_AZ_NOKTA = 3      # iki noktaya iki parametreli eğri her zaman tam oturur
+_KISALIK_EN_COK_ADIM = 100    # Gauss–Newton; birkaç adımda yakınsıyor
 
 
 def _kisalik_egimi(siniflar: dict[int, list[int]]) -> float:
@@ -345,12 +363,60 @@ def _kisalik_egimi(siniflar: dict[int, list[int]]) -> float:
             gruplar.append(acik)
     if len(gruplar) < _KISALIK_EN_AZ_NOKTA:
         return math.nan
-    x = [math.log(f / n) for n, f, _ in gruplar]
-    y = [math.log(h / n) for n, _, h in gruplar]
-    xo, yo = sum(x) / len(x), sum(y) / len(y)
-    sxx = sum((a - xo) ** 2 for a in x)
-    sxy = sum((a - xo) * (b - yo) for a, b in zip(x, y, strict=True))
-    return -sxy / sxx                      # gruplar farklı F'li, sxx > 0
+    x = [math.log(f / n) for n, f, _ in gruplar]           # ln F
+    y = [h / n for n, _, h in gruplar]                     # L
+    return _us_yasasi_egimi(x, y)
+
+
+def _us_yasasi_egimi(x: list[float], y: list[float]) -> float:
+    """``y = a·exp(−b·x)``'in b'si, y ölçeğinde en küçük kareler (Gauss–Newton).
+
+    Başlangıç ln–ln doğrusu; hata kareleri toplamı düşmezse adım yarılanır.
+    Uzunluklar pozitif olduğu için en iyi b sonlu bir değerdir. x ortalamasına göre kaydırılır
+    (``a′·exp(−b·(x − x̄))``): b aynı kalır, birbirine yakın sınıflarda exp taşmaz.
+    """
+    ly = [math.log(v) for v in y]
+    xo, yo = sum(x) / len(x), sum(ly) / len(ly)
+    x = [u - xo for u in x]
+    sxx = sum(u * u for u in x)                            # gruplar farklı F'li, sxx > 0
+    b = -sum(u * (v - yo) for u, v in zip(x, ly, strict=True)) / sxx
+    a = math.exp(yo)
+    w = [math.exp(-b * u) for u in x]
+    r = [v - a * e for v, e in zip(y, w, strict=True)]
+    hata = sum(q * q for q in r)
+    for _ in range(_KISALIK_EN_COK_ADIM):
+        # J = [∂f/∂a, ∂f/∂b] = [w, −a·x·w]; 2×2 normal denklemler
+        s11 = s12 = s22 = g1 = g2 = 0.0
+        for u, e, q in zip(x, w, r, strict=True):
+            f = -a * u * e
+            s11 += e * e
+            s12 += e * f
+            s22 += f * f
+            g1 += e * q
+            g2 += f * q
+        det = s11 * s22 - s12 * s12
+        if det <= 0:
+            break
+        da, db = (s22 * g1 - s12 * g2) / det, (s11 * g2 - s12 * g1) / det
+        adim = 1.0
+        while True:
+            an, bn = a + adim * da, b + adim * db
+            try:
+                wn = [math.exp(-bn * u) for u in x]
+            except OverflowError:                          # aşırı büyük adım: daha kötü say
+                yeni = math.inf
+            else:
+                rn = [v - an * e for v, e in zip(y, wn, strict=True)]
+                yeni = sum(q * q for q in rn)
+            if yeni <= hata:
+                break
+            adim /= 2
+            if adim < 1e-10:
+                return b
+        a, b, w, r, hata = an, bn, wn, rn, yeni
+        if abs(adim * db) < 1e-10:
+            break
+    return b
 
 
 def _bicim_heceleri(bicimler: list[str], heceler: list[int | None]) -> tuple[list[str], dict[str, int]]:
@@ -379,8 +445,9 @@ def brevity_law(bicimler: list[str], heceler: list[int | None],
                 window: int) -> dict[str, float]:
     """Kısalık yasası: sık sözcüğün kısalığı, Popescu et al. (2009) s.198–200.
 
-    - ``brevity_b`` — tüm metinde ``ln L = C − b·ln F``'nin b'si. Büyük b: sık tekrarlanan
-      biçimler seyreklerden belirgin biçimde kısa. Uzunluğa duyarlı: metin uzadıkça düşer.
+    - ``brevity_b`` — tüm metinde ``L = a·F^(−b)``'nin b'si (L ölçeğinde en küçük kareler).
+      Büyük b: sık tekrarlanan biçimler seyreklerden belirgin biçimde kısa. Uzunluğa duyarlı:
+      metin uzadıkça düşer.
       ``window``'dan kısa metinde NaN, ``brevity_b_window`` ile aynı sınır (2026-12-02, Efe):
       iki ölçü de en az bir pencere ister.
     - ``brevity_b_window`` — 1'er kayan ``window``'luk pencerelerin b ortalaması (``mattr`` gibi).

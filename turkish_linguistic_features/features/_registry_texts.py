@@ -325,8 +325,12 @@ FEATURE_FORMULAS: dict[str, str] = {
     'verb_variation': 'distinct verb lemmas / verbs',
     'adj_variation': 'distinct adjective lemmas / lexical words',
     'adv_variation': 'distinct adverb lemmas / lexical words',
-    'wordfreq_mean': 'mean wordfreq Zipf score of lexical-word lemmas (unlisted = 0)',
-    'wordfreq_rare_ratio': 'lexical-word lemmas with Zipf score <= 3 / lexical words',
+    'wordfreq_mean':
+        'mean wordfreq Zipf score of lexical-word lemmas (unlisted = 0); Turkish verbs are looked '
+        'up as infinitives (gel → gelmek)',
+    'wordfreq_rare_ratio':
+        'lexical-word lemmas with Zipf score <= 3 / lexical words; Turkish verbs are looked up as '
+        'infinitives (gel → gelmek)',
     'lexical_density': '(NOUN + PROPN + VERB + ADJ + ADV) / all words, PUNCT and SYM excluded',
     # ── frequency_structure ─────────────────────────────────────
     'h_point':
@@ -338,7 +342,7 @@ FEATURE_FORMULAS: dict[str, str] = {
     'rr_mcintosh': '(1 - sqrt(repeat_rate)) / (1 - 1 / sqrt(V))',
     'gini_coef': '(V + 1 - 2 * sum(r * f(r)) / N) / V',
     'curve_length': 'sum(sqrt((f(r) - f(r + 1))^2 + 1)), r = 1 … V - 1',
-    'curve_length_r': '1 - L(h) / L',
+    'curve_length_r': '1 - L(h) / L, L(h) = sum over r = 1 … ceil(h) of sqrt((f(r) - f(r + 1))^2 + 1)',
     'lambda_pa': 'L * ln(N) / N',
     'adjusted_modulus': 'sqrt((f(1) / h)^2 + (V / h)^2) / ln(N)',
     'writers_view_alpha':
@@ -352,9 +356,11 @@ FEATURE_FORMULAS: dict[str, str] = {
         'q minimizing the residual of the least-squares fit ln f(r) ~ ln(r + q), q = 0, 0.1 … 10',
     'zipf_mandelbrot_s': 'abs(slope) of the fit ln f(r) ~ ln(r + zipf_mandelbrot_q)',
     'brevity_b':
-        '-slope of the least-squares fit ln s(f) ~ ln f, s(f) = mean syllables of the word forms with '
-        'frequency f; classes of 5 or fewer forms are merged upwards',
-    'brevity_b_window': 'mean(brevity_b(w)), w = each run of brevity_window consecutive words',
+        'b of the least-squares fit s(f) = a·f^(-b) on the syllable scale, s(f) = mean syllables of '
+        'the word forms with frequency f; classes of 5 or fewer forms are merged upwards',
+    'brevity_b_window':
+        'mean(brevity_b(w)) over the windows where it is defined, w = each run of brevity_window '
+        'consecutive syllabifiable words',
     # ── sentence ────────────────────────────────────────────────
     'sent_len_mean': 'mean words per sentence',
     'sent_count': 'sentences',
@@ -392,7 +398,9 @@ FEATURE_FORMULAS: dict[str, str] = {
     'arc_len_mean':
         'mean over sentences of mean abs(word position - head position), non-word tokens removed, '
         'root excluded',
-    'parse_depth_mean': 'mean over sentences of mean steps to the root, capped at max_parse_depth',
+    'parse_depth_mean':
+        'mean over sentences of mean steps to the root, capped at max_parse_depth, non-word tokens '
+        'removed, root excluded',
     'head_final_ratio':
         'dependencies whose dependent comes before its head / dependencies, all sentences '
         'pooled, non-word tokens removed, root excluded',
@@ -609,8 +617,10 @@ FEATURE_REQUIRES: dict[str, str] = {
     'zipf_r2': 'at least 10 distinct words, not all equally frequent',
     'zipf_mandelbrot_q': 'at least 10 distinct words',
     'zipf_mandelbrot_s': 'at least 10 distinct words',
-    'brevity_b': 'at least 500 words (brevity_window) and 3 frequency classes after merging',
-    'brevity_b_window': 'at least 500 words (brevity_window) and 3 frequency classes after merging',
+    'brevity_b':
+        'at least 500 syllabifiable words (brevity_window) and 3 frequency classes after merging',
+    'brevity_b_window':
+        'at least 500 syllabifiable words (brevity_window) and 3 frequency classes after merging',
     # ── sentence ────────────────────────────────────────────────
     'sent_len_mean': 'at least 1 sentence',
     'sent_count': 'at least 1 sentence',
@@ -735,7 +745,7 @@ FEATURE_REQUIRES: dict[str, str] = {
     'cetinkaya_uzun': 'at least 1 syllabifiable word',
     'flesch_reading_ease': 'at least 1 syllabifiable word',
     'flesch_kincaid_grade': 'at least 1 syllabifiable word',
-    'smog': 'at least 30 sentences',
+    'smog': 'at least 30 sentences and 1 syllabifiable word',
     'ari': 'at least 1 word',
     'coleman_liau': 'at least 1 word with a letter and no digit',
     'lix': 'at least 1 word',
@@ -916,11 +926,11 @@ FEATURE_CITATIONS: dict[str, str] = {
         'from the same corpus',
     'brevity_b':
         'Zipf (1935) p.38 names the law of abbreviation and gives no formula; measured as in '
-        'Popescu et al. (2009) pp.198–200, ln L = C − b·ln F: length of word forms in syllables, '
+        'Popescu et al. (2009) pp.198–200, L = a·F^(−b): length of word forms in syllables, '
         'mean length per frequency class, classes of 5 or fewer words merged. The source merges '
         'by hand; the rule here (merge upwards, leftover into the previous group) is consistent '
-        'with its Table 10.1. The source does not say how it fits; least squares on ln–ln as in '
-        'zipf_exponent',
+        'with its Table 10.1. The source does not name its fitting method; nonlinear least squares '
+        'on L reproduces the computed columns of its Tables 10.1 and 10.2, a fit on ln–ln does not',
     'brevity_b_window':
         'Zipf (1935) p.38; Popescu et al. (2009) pp.198–200, as in brevity_b, averaged over '
         "sliding windows as mattr does; the windowing and the window of 500 are this library's "
@@ -1381,6 +1391,10 @@ BIBLIOGRAPHY: dict[str, str] = {
     'Ateşman (1997)':
         'Ateşman, E. (1997). Türkçede okunabilirliğin ölçülmesi. Dil Dergisi, 58, '
         '71–74. Ankara Üniversitesi TÖMER. ISSN 1300-3542.',
+    'Bestgen (2023)':
+        'Bestgen, Y. (2023). Measuring lexical diversity in texts: The twofold length '
+        'problem. arXiv:2307.04626. Published version: Language Learning, 74(3), '
+        '638–671 (2024), DOI 10.1111/lang.12630 — the preprint was used here.',
     'Bezirci & Yılmaz (2010)':
         'Bezirci, B., & Yılmaz, A. E. (2010). Türkçe için yeni bir okunabilirlik '
         'ölçütü önerisi. SIU2010 — IEEE 18. Sinyal İşleme ve İletişim Uygulamaları '

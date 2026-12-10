@@ -74,18 +74,18 @@ oz["atesman"]         # 89.355  (Ateşman 1997 okunabilirlik)
 | Öznitelik · Features | 236 | 202 |
 | Künyesi olan öznitelik · With a citation | 219 | 185 |
 | Künyesi olmayan, yalın tanım · Plain definition, no citation | 17 | 17 |
-| Yayımlanmış bir örnekle sınanan öznitelik · Tested against a published example | 23 | 23 |
-| — örtüşen (✅) · matching | 23 | 21 |
+| Yayımlanmış bir örnekle sınanan öznitelik · Tested against a published example | 40 | 37 |
+| — örtüşen (✅) · matching | 40 | 35 |
 | — tolerans dışında, nedeni açıklanmış (🟡) · outside the tolerance, reason documented | 0 | 2 |
-| Yayımlanmış örnek bulunamadığı için sınanamayan öznitelik (🔍) · Not tested, no published example found | 119 | 112 |
+| Yayımlanmış örnek bulunamadığı için sınanamayan öznitelik (🔍) · Not tested, no published example found | 102 | 98 |
 | Künyesi olan ama doğrulama adayı olmayan öznitelik (⚫ 🔧 📐) · Cited, not a verification candidate | 77 | 50 |
 
 Bir öznitelik, mümkün olduğunda birden çok yayımlanmış örnekle sınanmıştır.
 
-Kaynakçada 65 eser var (iki dil için tek kaynakça).
+Kaynakçada 66 eser var (iki dil için tek kaynakça).
 
 Where possible, a feature was tested against more than one published example. The
-bibliography has 65 works (one bibliography for both languages).
+bibliography has 66 works (one bibliography for both languages).
 
 Künye, formülün kaynağını sayfa ve formül numarasıyla verir. Doğrulama
 raporu ise aracın sonucunu, kaynağın aynı girdi için yayımladığı sonuçla karşılaştırır. İkisinin farkı ve raporun nasıl okunacağı:

@@ -446,8 +446,8 @@ def guiraud_r(tokens: list[str]) -> dict[str, float]:
 
 
 def cttr(tokens: list[str]) -> dict[str, float]:
-    """Carroll'un düzeltilmiş TTR'si ``V / √(2N)`` (Carroll 1964, aktaran Torruella & Capsada
-    2013 s.448). ``guiraud_r``'nin √2'ye bölünmüş hâli; Guiraud'un asıl yasası da bu biçim.
+    """Carroll'un düzeltilmiş TTR'si ``V / √(2N)`` (Carroll 1964 s.54).
+    ``guiraud_r``'nin √2'ye bölünmüş hâli; Guiraud'un asıl yasası da bu biçim.
     Boşsa NaN."""
     if not tokens:
         return {"cttr": math.nan}

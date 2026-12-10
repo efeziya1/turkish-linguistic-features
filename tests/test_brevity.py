@@ -1,7 +1,7 @@
 """Kısalık yasası: ``brevity_b`` ve ``brevity_b_window`` (Popescu et al. 2009 s.198–200).
 
 Beklenen değerler testin içinde, kütüphaneden bağımsız olarak hesaplanır: sınıf ortalamaları
-elle, eğim ``np.polyfit`` ile.
+elle, eğim numpy ile L ölçeğinde doğrusal olmayan en küçük karelerle.
 """
 
 import math
@@ -10,7 +10,7 @@ import random
 import numpy as np
 import pytest
 
-from turkish_linguistic_features.features.frequency_structure import brevity_law
+from turkish_linguistic_features.features.frequency_structure import _us_yasasi_egimi, brevity_law
 
 
 def _metin(siniflar):
@@ -25,10 +25,24 @@ def _metin(siniflar):
 
 
 def _b(noktalar):
-    """``[(F, L), ...]`` → −eğim (ln L ~ ln F)."""
-    x = np.log([F for F, _ in noktalar])
-    y = np.log([L for _, L in noktalar])
-    return -np.polyfit(x, y, 1)[0]
+    """``[(F, L), ...]`` → ``L = a·F^(−b)``'nin b'si, L ölçeğinde en küçük kareler."""
+    F = np.array([F for F, _ in noktalar], dtype=float)
+    L = np.array([L for _, L in noktalar], dtype=float)
+    a, b = 2.0, 0.5
+    for _ in range(200):
+        w = F ** -b
+        J = np.column_stack([w, -a * w * np.log(F)])
+        da, db = np.linalg.lstsq(J, L - a * w, rcond=None)[0]
+        a, b = a + da, b + db
+    return b
+
+
+def test_popescu_tablo_10_1():
+    # Popescu et al. (2009) s.199–200, H-04: kaynak L = 3.3596·F^−0.4425 basıyor; tablodaki
+    # L'ler iki ondalığa yuvarlı olduğundan bu girdilerle b = 0.4427. ln–ln doğrusu 0.382 verirdi.
+    F = [1, 2, 3, 4, 5.5, 27.28]
+    L = [3.35, 2.44, 2.56, 1.43, 1.33, 1.00]
+    assert _us_yasasi_egimi([math.log(f) for f in F], L) == pytest.approx(0.4427, abs=1e-4)
 
 
 def test_uc_dolu_sinif():
@@ -57,6 +71,13 @@ def test_ucten_az_nokta_nan():
     assert math.isnan(brevity_law([], [], 500)["brevity_b"])
     # sınır yetse de tek sınıf: aynı sözcüğü tekrar eden metin
     assert math.isnan(brevity_law(["ve"] * 600, [1] * 600, 500)["brevity_b"])
+
+
+def test_asiri_adimda_tasma_olmaz():
+    # Yakın sınıflar, çok farklı uzunluklar: ilk Gauss–Newton adımı exp'i taşırıyordu.
+    F = [4013, 4059, 4107]
+    b = _us_yasasi_egimi([math.log(f) for f in F], [2.004014362181778, 2.0, 30.0])
+    assert math.isfinite(b)
 
 
 def test_hecelenemeyen_sozcuk_girmez():

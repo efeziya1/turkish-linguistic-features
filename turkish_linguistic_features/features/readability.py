@@ -245,7 +245,7 @@ def _general_formulas(raw_text: str, kelimeler: list[str], semboller: list[str],
     if lang != "en":
         return sonuc
     harfler = [_harf_sayisi(k) for k in kelimeler if _harf_sayilabilir(k)]
-    if harfler:
+    if harfler and cumle:      # no sentence: NaN, as for lix and ari (2026-12-10, Efe)
         sonuc["coleman_liau"] = round(0.0588 * 100 * sum(harfler) / len(harfler)
                                       - 0.296 * 100 * cumle / len(kelimeler) - 15.8, 4)
     if cumle:

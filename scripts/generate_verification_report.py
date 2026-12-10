@@ -150,6 +150,15 @@ TOLERANS_GORELI = 0.01
 _MUTLAK_TABAN = 1e-9
 
 
+def _basamakta_esit(bizim: float, beklenen: float, basamak: int) -> bool:
+    """Aracın değeri, kaynağın bastığı ondalığa yuvarlanınca yayımlanan değere eşit mi
+    (2026-12-10, Efe). Yarım değer yukarı yuvarlanır (0,145 → 0,15), kaynakların yaptığı gibi."""
+    from decimal import ROUND_HALF_UP, Decimal
+    birim = Decimal(1).scaleb(-basamak)
+    return (Decimal(repr(bizim)).quantize(birim, rounding=ROUND_HALF_UP)
+            == Decimal(repr(beklenen)).quantize(birim, rounding=ROUND_HALF_UP))
+
+
 # Kanıtın türü. Aradaki fark önemli: uçtan uca karşılaştırma kaynağın
 # **metnini** çözümleme hattından geçirir, yani tokenizasyonu, hecelemeyi ve cümle
 # bölmeyi de sınar. Formül karşılaştırması fonksiyona girdileri doğrudan
@@ -173,7 +182,8 @@ class Karsilastirma:
 
     def __init__(self, kaynak: str, ornek: str | dict[str, str], beklenen: float,
                  hesapla, gerekce: str | dict[str, str] = "",
-                 tur: str = UCTAN_UCA, aritmetik: float | None = None) -> None:
+                 tur: str = UCTAN_UCA, aritmetik: float | None = None,
+                 basamak: int | None = None) -> None:
         self.kaynak = kaynak
         self.ornek = ornek
         self.beklenen = beklenen
@@ -181,8 +191,12 @@ class Karsilastirma:
         self.gerekce = gerekce          # sapma varsa NEDEN
         self.tur = tur                  # UCTAN_UCA | FORMUL
         # Kaynağın kendi verdiği girdilerin aritmetik olarak verdiği değer; yalnız kaynağın
-        # bastığı sayı bununla çelişiyorsa yazılır (aritmetik istisnası, 2026-10-19, Efe).
+        # bastığı sayı bununla çelişiyorsa yazılır (aritmetik istisnası, 2026-10-19, Efe;
+        # 2026-12-10'da QUITA ttr Text 2'ye özel olmaktan çıkıp genel kural oldu).
         self.aritmetik = aritmetik
+        # Kaynağın bastığı ondalık sayısı (0,14 → 2). Verilirse, aracın değeri o ondalığa
+        # yuvarlanınca yayımlanan değere eşitse de örtüşür (2026-12-10, Efe).
+        self.basamak = basamak
 
 
 def _msp_ornegi() -> float:
@@ -658,6 +672,393 @@ KARSILASTIRMALAR: dict[str, list[Karsilastirma]] = {
 }
 
 
+# ── Torruella & Capsada (2013) s.449, Tablo 1 ─────────────────────────
+#
+# 418.301 sözcüklük eser 17 eşit bloğa bölünmüş; her blok ve toplam için N, V ve yedi
+# ölçü basılmış (2026-12-10, Efe). Metin yayımlanmıyor; kaynağın sayımları (N, V) formül
+# fonksiyonuna veriliyor. Kaynak değerleri 2–3 ondalıkla basıyor: karşılaştırma o ondalıkta.
+# MSTTR, MTLD ve HD-D metni ister, burada yok.
+# Yöntem: kaynak tür ve tokeni tanımlamıyor ("terms (types) and the total number of words in a
+# text (tokens)", s.448); sözcük biçimi mi sözlükbirim mi, noktalama nasıl sayıldı yazmıyor. Bu
+# satırlar yalnız formülü sınar. Kaynak yuvarlıyor, kesmiyor: 72 değerin 34'ü yalnız yuvarlamaya
+# uyuyor, kesmeye uyan yok (0,1353 → 0,14).
+_TC_N = [24606] * 3 + [24605] + [24606] * 13 + [418301]
+_TC_V = [3480, 3402, 3317, 3232, 3408, 3591, 3455, 3509, 3518, 3329, 3430, 3471, 3504, 3716,
+         3572, 3215, 3536, 16960]
+_TC_DEGER: dict[str, tuple[int, list[float]]] = {
+    "ttr": (2, [.14, .14, .13, .13, .14, .15, .14, .14, .14, .14, .14, .14, .14, .15, .15, .13,
+                .14, .04]),
+    "guiraud_r": (2, [22.18, 21.69, 21.15, 20.60, 21.73, 22.89, 22.03, 22.37, 22.43, 21.22, 21.87,
+                      22.13, 22.34, 23.69, 22.77, 20.50, 22.54, 26.22]),
+    "cttr": (2, [15.69, 15.34, 14.95, 14.57, 15.36, 16.19, 15.57, 15.82, 15.86, 15.01, 15.46,
+                 15.65, 15.80, 16.75, 16.10, 14.49, 15.94, 18.54]),
+    "maas_a2": (3, [.019, .019, .020, .020, .019, .019, .019, .019, .019, .020, .019, .019, .019,
+                    .018, .019, .020, .019, .019]),
+}
+
+
+def _tc_hesapla(anahtar: str, N: int, V: int) -> float:
+    """Kaynağın N ve V'si formül fonksiyonuna: V farklı sözcük, kalanı ilk sözcüğün tekrarı.
+    Bu dört ölçü yalnız N ile V'ye bakar."""
+    from turkish_linguistic_features.features import lexical as L
+    if anahtar == "ttr":
+        return L.type_token_ratio(N, V)["ttr"]
+    jetonlar = [f"w{i}" for i in range(V)] + ["w0"] * (N - V)
+    return getattr(L, anahtar)(jetonlar)[anahtar]
+
+
+def _tc_ornek(i: int) -> dict[str, str]:
+    N, V = _TC_N[i], _TC_V[i]
+    if i == len(_TC_N) - 1:
+        return _iki(f"Tablo 1 · toplam · N={N}, V={V}", f"Table 1 · total · N={N}, V={V}")
+    return _iki(f"Tablo 1 · blok {i + 1} · N={N}, V={V}", f"Table 1 · block {i + 1} · N={N}, V={V}")
+
+
+for _anahtar, (_basamak, _degerler) in _TC_DEGER.items():
+    KARSILASTIRMALAR.setdefault(_anahtar, []).extend(
+        Karsilastirma("Torruella & Capsada (2013) p.449", _tc_ornek(i), _degerler[i],
+                      (lambda a=_anahtar, i=i: _tc_hesapla(a, _TC_N[i], _TC_V[i])),
+                      tur=FORMUL, basamak=_basamak)
+        for i in range(len(_TC_N)))
+
+
+# ── Yule (1944) s.17, Tablo 2.4; s.57 ─────────────────────────────────
+#
+# Macaulay'nin Essay on Bacon denemesindeki adların sıklık dağılımı (2026-12-10, Efe). Yule
+# toplamları da basmış (S0 = 2048, S1 = 8045, S2 = 183.963); aşağıdaki dağılım üçünü de birebir
+# verir, yani tablo doğru aktarıldı. K s.57'deki tabloda (27·2), bir kez geçenlerin payı s.17'de
+# (48·3 %). Yöntem: Yule yalnız adları sayıyor ("the number of nouns … in a sample of 8045
+# occurrences of a noun", s.17), tlf bütün sözcüklerin yüzey biçimlerini; satırlar yalnız
+# formülü Yule'ün kendi sayımıyla sınar. Yule yuvarlıyor: 27,18 → 27,2 (kesme 27,1 verirdi).
+# Malvern vd. (2004) Tablo 3.2 aynı denemeyi Sichel'den aktarıyor ama örneklem 8 054 ve K 19,8;
+# veri Yule'ünkiyle aynı değil, o yüzden sichel_s için kullanılmadı.
+_YULE_T24 = {1: 990, 2: 367, 3: 173, 4: 112, 5: 72, 6: 47, 7: 41, 8: 31, 9: 34, 10: 17, 11: 24,
+             12: 19, 13: 10, 14: 10, 15: 13, 16: 3, 17: 10, 18: 7, 19: 6, 20: 5, 21: 1, 22: 4,
+             23: 7, 24: 2, 25: 1, 26: 5, 27: 3, 28: 4, 29: 1, 30: 3, 31: 2, 32: 1, 33: 1, 34: 1,
+             35: 1, 36: 1, 37: 1, 38: 2, 39: 4, 40: 1, 41: 1, 45: 2, 48: 1, 57: 1, 58: 1, 65: 1,
+             76: 1, 81: 1, 89: 1, 255: 1}
+_YULE_GEREKCE = _iki(
+    "Yule yalnız adları sayıyor (s.17); satır formülü Yule'ün kendi sıklık dağılımıyla sınar.",
+    "Yule counts nouns only (p.17); the row checks the formula with his own frequency "
+    "distribution.")
+
+
+def _yule_siklik() -> list[int]:
+    return sorted((x for x, f in _YULE_T24.items() for _ in range(f)), reverse=True)
+
+
+def _yule_k_t24() -> float:
+    import numpy as np
+
+    from turkish_linguistic_features.features.lexical import yules_k
+    return yules_k(np.array(_yule_siklik()))
+
+
+def _yule_hapax_t24() -> float:
+    from turkish_linguistic_features.features.lexical import hapax_ratio
+    return hapax_ratio([(f"n{i}", f) for i, f in enumerate(_yule_siklik())])["hapax_ratio"]
+
+
+KARSILASTIRMALAR.setdefault("yule_k", []).append(
+    Karsilastirma("Yule (1944) p.57", _iki("Tablo 2.4 · Macaulay, adlar · S1=8045, S2=183963",
+                                         "Table 2.4 · Macaulay, nouns · S1=8045, S2=183963"),
+                  27.2, _yule_k_t24, _YULE_GEREKCE, tur=FORMUL, basamak=1))
+KARSILASTIRMALAR.setdefault("hapax_ratio", []).append(
+    Karsilastirma("Yule (1944) p.17", _iki("Tablo 2.4 · Macaulay, adlar · V1=990, V=2048",
+                                         "Table 2.4 · Macaulay, nouns · V1=990, V=2048"),
+                  0.483, _yule_hapax_t24, _YULE_GEREKCE, tur=FORMUL, basamak=3))
+
+
+# ── Mendenhall (1887) s.241 ve s.243 ──────────────────────────────────
+#
+# Dickens'tan iki bin sözcüklük grup: her uzunlukta kaç sözcük olduğu basılmış (s.241); toplamlar
+# kaynağın kendi toplamlarını verir (1000 sözcük; 4507 ve 4508 harf). Kutsal Kitap için yalnız
+# toplamlar var (s.243); Mendenhall sayıların basından alındığını, doğruluğuna kefil olmadığını
+# yazıyor. Ortalama yalnız toplamlara bağlı; liste 4 ve 5 harfli sözcüklerle toplamları tutturur
+# (2026-12-10, Efe). Yöntem: Mendenhall "the number of letters in every word" sayıyor (s.239);
+# tire, kesme ve rakamlı sözcükleri anmıyor, tlf'nin kuralı künyede yazılı. Yuvarlama ayırt
+# edilemiyor: dört değerin hepsi iki yöntemle de aynı.
+_MEND_GRUP = {
+    1: [25, 169, 232, 187, 109, 78, 79, 48, 28, 20, 10, 10, 2, 3],
+    2: [33, 146, 248, 164, 135, 76, 73, 52, 35, 23, 6, 5, 2, 2],
+}
+
+
+def _mend_grup(no: int) -> float:
+    from turkish_linguistic_features.features.lexical import word_letter_stats
+    return word_letter_stats([_harf * uzunluk for uzunluk, n in enumerate(_MEND_GRUP[no], start=1)
+                              for _harf in ["a"] * n])
+
+
+def _mend_toplam(sozcuk: int, harf: int) -> float:
+    from turkish_linguistic_features.features.lexical import word_letter_stats
+    bes = harf - 4 * sozcuk
+    return word_letter_stats(["aaaaa"] * bes + ["aaaa"] * (sozcuk - bes))
+
+
+KARSILASTIRMALAR.setdefault("word_letter_mean", []).extend([
+    Karsilastirma("Mendenhall (1887) p.241", _iki("Dickens · 1. grup · 1000 sözcük, 4507 harf",
+                                                "Dickens · group 1 · 1000 words, 4507 letters"),
+                  4.507, lambda: _mend_grup(1), tur=FORMUL, basamak=3),
+    Karsilastirma("Mendenhall (1887) p.241", _iki("Dickens · 2. grup · 1000 sözcük, 4508 harf",
+                                                "Dickens · group 2 · 1000 words, 4508 letters"),
+                  4.508, lambda: _mend_grup(2), tur=FORMUL, basamak=3),
+    Karsilastirma("Mendenhall (1887) p.243",
+                  _iki("Eski Ahit · 592493 sözcük, 2728100 harf",
+                       "Old Testament · 592493 words, 2728100 letters"),
+                  4.604, lambda: _mend_toplam(592493, 2728100), tur=FORMUL, basamak=3),
+    Karsilastirma("Mendenhall (1887) p.243",
+                  _iki("Yeni Ahit · 181253 sözcük, 838380 harf",
+                       "New Testament · 181253 words, 838380 letters"),
+                  4.625, lambda: _mend_toplam(181253, 838380), tur=FORMUL, basamak=3),
+])
+
+
+# ── Yule (1939) s.385 Tablo A; s.371 ──────────────────────────────────
+#
+# Bacon'ın Essays'i, 936 tümce, 5 sözcüklük sınıflar (s.385, toplam sütunu; 2026-12-10, Efe).
+# Yule ortalamayı "all observations falling into any one interval have the mid-value of that
+# interval" varsayımıyla hesaplıyor (s.369); standart sapma da aynı orta değerlerle, gruplama
+# düzeltmesi yok, n'ye bölünüyor: bu dağılım s.371'deki M = 48,45, σ² = 1048,22, σ = 32,38'i verir
+# (Sheppard düzeltmesi 32,34 verirdi). tlf'nin sentence_stats'ı da n'ye böler. Yöntem: Yule tümceyi
+# dilbilgisel bütünlükle belirliyor ("grammatically complete expression", s.363–364), tlf yazımla;
+# satırlar yalnız formülü Yule'ün sınıflarıyla sınar. Yule'ün medyanı ve çeyrekleri sınıf içinde
+# ara değerle (s.369); tlf ham uzunlukla, o yüzden onlar karşılaştırma değil. Yuvarlıyor:
+# 32,376 → 32,38 (kesme 32,37).
+_YULE39_A = {3: 3, 8: 16, 13: 49, 18: 45, 23: 99, 28: 85, 33: 112, 38: 75, 43: 62, 48: 56, 53: 51,
+             58: 46, 63: 36, 68: 25, 73: 27, 78: 18, 83: 23, 88: 13, 93: 15, 98: 13, 103: 10,
+             108: 12, 113: 5, 118: 6, 123: 7, 128: 5, 133: 3, 138: 3, 143: 5, 148: 1, 153: 3, 168: 1,
+             188: 1, 198: 1, 213: 1, 228: 1, 233: 1, 313: 1}
+_YULE39_GEREKCE = _iki(
+    "Yule tümceyi dilbilgisel bütünlükle belirliyor (s.363–364); satır formülü Yule'ün 5 sözcüklük "
+    "sınıflarının orta değerleriyle sınar.",
+    "Yule decides sentences by grammatical completeness (pp.363–364); the row checks the formula "
+    "with the mid-values of his 5-word classes.")
+
+
+def _yule39(anahtar: str) -> float:
+    from turkish_linguistic_features.features.syntactic import sentence_stats
+    cumleler = [["w"] * uzunluk for uzunluk, n in _YULE39_A.items() for _ in range(n)]
+    return sentence_stats(cumleler)[anahtar]
+
+
+KARSILASTIRMALAR.setdefault("sent_len_mean", []).append(
+    Karsilastirma("Yule (1939) p.371", _iki("Bacon · Tablo A · 936 tümce", "Bacon · Table A · 936 sentences"),
+                  48.45, lambda: _yule39("sent_len_mean"), _YULE39_GEREKCE, tur=FORMUL, basamak=2))
+KARSILASTIRMALAR.setdefault("sent_len_std", []).append(
+    Karsilastirma("Yule (1939) p.371", _iki("Bacon · Tablo A · 936 tümce", "Bacon · Table A · 936 sentences"),
+                  32.38, lambda: _yule39("sent_len_std"), _YULE39_GEREKCE, tur=FORMUL, basamak=2))
+
+
+# ── Liu (2010) s.1570, Tablo 2 ────────────────────────────────────────
+#
+# Japonca ağaç bankasında 97.040 baş-son ve 11.937 baş-ilk bağ; kaynak %89 ve %11 basıyor
+# (2026-12-10, Efe). Bağlar tek havuzda sayılır (s.1570), tlf de öyle. Her bağ iki sözcüklü bir
+# tümce olarak verilir; yön yalnız sözcük sıralarına bağlı. Yöntem: Liu noktalamayı anmıyor, tlf
+# noktalamayı saymıyor (künyede yazılı); bu satır yalnız oranın hesabını sınar. Yüzde tam sayıya
+# basıldığı için karşılaştırma iki ondalıkta (0,89).
+def _liu_japonca() -> float:
+    from turkish_linguistic_features.features.dependency import dependency_features
+    bas_son = ((0, "NOUN", "dep", 1), (1, "VERB", "root", 1))
+    bas_ilk = ((0, "VERB", "root", 0), (1, "NOUN", "dep", 0))
+    return dependency_features([bas_son] * 97040 + [bas_ilk] * 11937)["head_final_ratio"]
+
+
+KARSILASTIRMALAR.setdefault("head_final_ratio", []).append(
+    Karsilastirma("Liu (2010) p.1570", _iki("Tablo 2 · Japonca · 97040 baş-son, 11937 baş-ilk",
+                                          "Table 2 · Japanese · 97040 head-final, 11937 head-initial"),
+                  0.89, _liu_japonca, tur=FORMUL, basamak=2))
+
+
+# ── QUITA §6.2.5–6.2.6, Tablo 6.7–6.10 (s.49–54) ───────────────────────
+#
+# İki şiirin sıra-sıklık listesi (Text 3 h=5,5; Text 4 h=6) ve elle yapılmış hesap (2026-12-10,
+# Efe). QUITA tematik sözcükleri araştırmacıya bırakıyor ("everybody must decide which words would
+# be considered to be thematic words", s.50); tlf içeriksel sözcük türüne bakıyor. Sözcüklere
+# gerçek türleri verilince tlf QUITA'nın seçtiği sözcükleri seçer (Text 3: said, love; Text 4:
+# wise, thrush, foolish, young). Eşit sıklıkta ortalama sıra, iki tarafta da. Text 3'ün TC'sinde
+# kaynak ikinci terimde 2 çarpanını unutmuş (s.51: 48/198 = 0,242424; kendi girdileri 54/198 =
+# 0,272727 verir); satır aritmetik istisnasıyla girer (istisna genelleştirildi, 2026-12-10, Efe).
+_QUITA_T3 = [("to", 8, "PART"), ("said", 7, "VERB"), ("i", 7, "PRON"), ("the", 6, "DET"),
+             ("love", 6, "NOUN"), ("we", 5, "PRON"), ("thee", 5, "PRON"), ("of", 4, "ADP"),
+             ("not", 4, "PART"), ("thou", 4, "PRON"), ("now", 3, "ADV"), ("in", 3, "ADP")]
+_QUITA_T4 = [("her", 16, "PRON"), ("the", 16, "DET"), ("wise", 8, "ADJ"), ("thrush", 8, "NOUN"),
+             ("she", 7, "PRON"), ("in", 6, "ADP"), ("foolish", 4, "ADJ"), ("young", 4, "ADJ"),
+             ("on", 4, "ADP"), ("were", 4, "AUX"), ("but", 4, "CCONJ"), ("and", 4, "CCONJ"),
+             ("a", 3, "DET"), ("all", 3, "DET"), ("pretty", 3, "ADJ"), ("to", 3, "PART")]
+_QUITA_TC_GEREKCE = _iki(
+    "QUITA tematik sözcükleri elle seçiyor (s.50); satırda sözcüklere gerçek türleri verildi, tlf "
+    "aynı sözcükleri seçiyor.",
+    "QUITA picks the thematic words by hand (p.50); the row gives the words their real parts of "
+    "speech, and tlf picks the same words.")
+
+
+def _quita_tematik(liste: list[tuple[str, int, str]], h: float, ikincil: bool) -> float:
+    from turkish_linguistic_features.features import frequency_structure as F
+    items = [(k, f) for k, f, _ in liste]
+    pos = [(k, p) for k, _, p in liste]
+    if ikincil:
+        return F.secondary_thematic_concentration(items, pos, h, "en")[
+            "secondary_thematic_concentration"]
+    return F.thematic_concentration(items, pos, h, "en")["thematic_concentration"]
+
+
+_QUITA_TC3_GEREKCE = _iki(
+    _QUITA_TC_GEREKCE["tr"] + " Kaynağın hesabı (s.51) iki terimi topluyor: 2·(3·7)/198 = 42/198 ve "
+    "2·(1·6)/198 = 12/198. Kaynak ikinci terimde 2 çarpanını atlamış ve 48/198 = 0,242424 basmış. "
+    "Kendi girdileri 54/198 = 0,272727 verir; aracın değeri bu.",
+    _QUITA_TC_GEREKCE["en"] + " The source's calculation (p.51) adds two terms: 2·(3·7)/198 = "
+    "42/198 and 2·(1·6)/198 = 12/198. The source dropped the factor 2 in the second term and "
+    "printed 48/198 = 0.242424. Its own inputs give 54/198 = 0.272727, which is the tool's value.")
+
+KARSILASTIRMALAR.setdefault("thematic_concentration", []).extend([
+    Karsilastirma("QUITA §6.2.5 p.51", _iki("Text 3 · Tablo 6.7 · h=5.5", "Text 3 · Table 6.7 · h=5.5"),
+                  0.242424, lambda: _quita_tematik(_QUITA_T3, 5.5, False), _QUITA_TC3_GEREKCE,
+                  tur=FORMUL, aritmetik=54 / 198),
+    Karsilastirma("QUITA §6.2.5 p.51", _iki("Text 4 · Tablo 6.8 · h=6", "Text 4 · Table 6.8 · h=6"),
+                  0.166667, lambda: _quita_tematik(_QUITA_T4, 6.0, False), _QUITA_TC_GEREKCE,
+                  tur=FORMUL, basamak=6),
+])
+KARSILASTIRMALAR.setdefault("secondary_thematic_concentration", []).extend([
+    Karsilastirma("QUITA §6.2.6 p.54", _iki("Text 3 · Tablo 6.9 · h=5.5", "Text 3 · Table 6.9 · h=5.5"),
+                  0.223864, lambda: _quita_tematik(_QUITA_T3, 5.5, True), _QUITA_TC_GEREKCE,
+                  tur=FORMUL, basamak=6),
+    Karsilastirma("QUITA §6.2.6 p.54", _iki("Text 4 · Tablo 6.10 · h=6", "Text 4 · Table 6.10 · h=6"),
+                  0.147727, lambda: _quita_tematik(_QUITA_T4, 6.0, True), _QUITA_TC_GEREKCE,
+                  tur=FORMUL, basamak=6),
+])
+
+
+# ── Flesch (1948) s.227, Tablo 4 ──────────────────────────────────────
+#
+# New Yorker (26 Ekim 1946) ve Reader's Digest (Kasım 1946): ortalama tümce uzunluğu, 100 sözcükte
+# hece ve "reading ease" puanı, hepsi tam sayıyla (2026-12-10, Efe). Girdiler formüle tlf'nin kendi
+# İngilizce formül fonksiyonundan verilir: W sözcük, S tümce, hece toplamı. Yöntem: Flesch heceyi
+# sözlükle ve okunuşla (s.228), tümceyi düşünce birimiyle sayıyor (s.229); satırlar yalnız
+# formülü sınar. Tablo 7 (s.232): New Yorker satırı eklendi; Life satırı eklenmedi (2026-12-10,
+# Efe). Life'ın basılan girdileri (22; 165) 44,9 verir, kaynak 46 basmış. Girdilerin yuvarlama
+# payı da açıklamıyor: 46 için tümce uzunluğu en çok 21,84 olmalı (hece 164,5 alınsa bile); 290
+# sözcüklük pasajda 21,5–21,84 aralığına düşen tam sayı tümce yok (13 tümce 22,31; 14 tümce 20,71).
+def _flesch_tablo4(tumce_uzunlugu: int, hece_yuzde: int) -> float:
+    from turkish_linguistic_features.features.readability import _english_formulas
+    tumce = 100
+    sozcuk = tumce_uzunlugu * tumce
+    hece = hece_yuzde * sozcuk // 100
+    iki = hece - sozcuk                      # iki heceli sözcük sayısı, kalanı tek heceli
+    heceler: list[int | None] = [2] * iki + [1] * (sozcuk - iki)
+    jetonlar = (["w"] * tumce_uzunlugu + ["."]) * tumce
+    return _english_formulas(["w"] * sozcuk, [], heceler, jetonlar)["flesch_reading_ease"]
+
+
+KARSILASTIRMALAR.setdefault("flesch_reading_ease", []).extend([
+    Karsilastirma("Flesch (1948) p.227", _iki("Tablo 4 · New Yorker · 20 sözcük/tümce, 148 hece/100",
+                                            "Table 4 · New Yorker · 20 words/sentence, 148 syllables/100"),
+                  61, lambda: _flesch_tablo4(20, 148), tur=FORMUL, basamak=0),
+    Karsilastirma("Flesch (1948) p.227",
+                  _iki("Tablo 4 · Reader's Digest · 16 sözcük/tümce, 145 hece/100",
+                       "Table 4 · Reader's Digest · 16 words/sentence, 145 syllables/100"),
+                  68, lambda: _flesch_tablo4(16, 145), tur=FORMUL, basamak=0),
+    Karsilastirma("Flesch (1948) p.232", _iki("Tablo 7 · New Yorker · 18 sözcük/tümce, 145 hece/100",
+                                            "Table 7 · New Yorker · 18 words/sentence, 145 syllables/100"),
+                  66, lambda: _flesch_tablo4(18, 145), tur=FORMUL, basamak=0),
+])
+
+
+# ── Bestgen (2023) Ek S2, Tablo S2.2 ──────────────────────────────────
+#
+# On yapay dizi (bir A, dokuz B), pencere 4: hapaksın yerine göre MATTR .286–.393 (2026-12-10,
+# Efe). Diziler yapay, metin değil. Ön baskıda basılı sayfa numarası yok; tablo adıyla anılıyor.
+# Yöntem: tokenler hazır harfler, sayım farkı yok. Kaynak üç ondalık basıyor.
+_BESTGEN_S22 = [(1, .286), (2, .321), (3, .357), (4, .393), (5, .393), (6, .393), (7, .393),
+                (8, .357), (9, .321), (10, .286)]
+
+
+def _bestgen_mattr(konum: int) -> float:
+    from turkish_linguistic_features.features.lexical import advanced_lexical_richness
+    dizi = ["B"] * 10
+    dizi[konum - 1] = "A"
+    return advanced_lexical_richness(dizi, window=4)["mattr"]
+
+
+KARSILASTIRMALAR.setdefault("mattr", []).extend(
+    Karsilastirma("Bestgen (2023) Table S2.2",
+                  _iki(f"satır {k} · {'B' * (k - 1)}A{'B' * (10 - k)} · pencere 4",
+                       f"line {k} · {'B' * (k - 1)}A{'B' * (10 - k)} · window 4"),
+                  deger, (lambda k=k: _bestgen_mattr(k)), tur=FORMUL, basamak=3)
+    for k, deger in _BESTGEN_S22)
+
+
+# ── Shannon (1948) s.408 ──────────────────────────────────────────────
+#
+# İki olasılıklı örnek: −[.99 log .99 + .01 log .01] = .081 bit (2026-12-10, Efe). Kütüphanenin
+# logaritması ln; beklenen değer yayımlanan sayının ln karşılığı (× ln 2), formül aynı. Girdi
+# 99'a 1 sıklık; yöntem farkı yok.
+KARSILASTIRMALAR.setdefault("entropy", []).append(
+    Karsilastirma("Shannon (1948) p.408",
+                  _iki("p = .99, .01; kaynak bit ile .081 → × ln 2",
+                       "p = .99, .01; source .081 in bits → × ln 2"),
+                  0.081 * math.log(2),
+                  lambda: __import__("turkish_linguistic_features.features.lexical",
+                                     fromlist=["shannon_entropy"]).shannon_entropy(
+                      __import__("numpy").array([99, 1])),
+                  tur=FORMUL))
+
+
+# ── Popescu vd. (2009) s.199–200, Tablo 10.1 ──────────────────────────
+#
+# Macarca H-04: birleştirilmiş sıklık sınıflarının F'si ve ortalama hece uzunluğu L; kaynak
+# L = 3,3596·F^−0,4425 basıyor (2026-12-10, Efe). Noktalar tlf'nin uydurma fonksiyonuna verilir;
+# satır sınıflama adımını değil uydurmayı sınar. Kaynağın L'leri iki ondalığa yuvarlı, bu girdilerle
+# b = 0,4427. Yöntem: kaynak uydurmayı yazmıyor; "Computed L" sütunu L ölçeğinde en küçük
+# karelerle çıkıyor, tlf de öyle uyduruyor.
+_POPESCU_T101 = [(1, 3.35), (2, 2.44), (3, 2.56), (4, 1.43), (5.5, 1.33), (27.28, 1.00)]
+
+
+def _popescu_b() -> float:
+    from turkish_linguistic_features.features.frequency_structure import _us_yasasi_egimi
+    return _us_yasasi_egimi([math.log(f) for f, _ in _POPESCU_T101], [L for _, L in _POPESCU_T101])
+
+
+KARSILASTIRMALAR.setdefault("brevity_b", []).append(
+    Karsilastirma("Popescu et al. (2009) p.199, Table 10.1",
+                  _iki("H-04 · 6 sıklık sınıfı · F 1–27,28", "H-04 · 6 frequency classes · F 1–27.28"),
+                  0.4425, _popescu_b, tur=FORMUL))
+
+
+# ── Kalyoncu vd. (2026) s.304, Görsel 2 (TOMA) ────────────────────────
+#
+# TOMA programının bir örnek metin için bastığı beş bileşen ve K1–K4 (2026-12-10, Efe). Bileşenler
+# formüllere tlf'nin kendi K fonksiyonundan verilir; satırlar yalnız katsayıları sınar. TOMA K'leri
+# yuvarlanmamış bileşenlerle hesaplayıp iki ondalık basıyor; buradaki girdiler basılan, yuvarlı
+# bileşenler, o yüzden son ondalıkta küçük fark olabilir (ondalık koşulu konmadı). Aynı sayfadaki
+# araştırmacı değerleri (K1=76,6 …) elle sayılmış bileşenlerden; kullanılmadı.
+_TOMA_BILESEN = {"kl": 8.04, "ttr": 41.32, "kco": 84.21, "yco": 18.9474, "ocu": 12.74}
+_TOMA_K = {"kalyoncu_k1": 76.79, "kalyoncu_k2": 64.35, "kalyoncu_k3": 64.48, "kalyoncu_k4": 59.42}
+
+
+def _toma(anahtar: str) -> float:
+    from turkish_linguistic_features.features.kalyoncu import _kalyoncu_formulas
+    return _kalyoncu_formulas(**_TOMA_BILESEN)[anahtar]
+
+
+for _anahtar, _deger in _TOMA_K.items():
+    KARSILASTIRMALAR.setdefault(_anahtar, []).append(
+        Karsilastirma("Kalyoncu et al. (2026) p.304, Figure 2",
+                      _iki("TOMA çıktısı · KL 8,04 · TTR 41,32 · KCO 84,21 · YCO 18,9474 · OCU 12,74",
+                           "TOMA output · KL 8.04 · TTR 41.32 · KCO 84.21 · YCO 18.9474 · OCU 12.74"),
+                      _deger, (lambda a=_anahtar: _toma(a)), tur=FORMUL))
+
+
+# ── Bakılıp eklenmeyen örnekler (2026-12-10, Efe) ─────────────────────
+#
+# - Smith & Senter (1967), ari: formül satırları eklenmedi. Satırlar ✅ olunca özette ari ✅
+#   görünür ve Kincaid'in uçtan uca sapması (🟡) gözden kaçar; formül Kincaid Ek A'dan sınanıyor.
+# - Çetinkaya (2010) s.94, Metin 10: kaynakta aynı metin için üç OTU var (13,08; 11,32; Ek 10
+#   sayımlarından 276/20 = 13,8). Basılan 37,15 hiçbiriyle tutarlı değil; satır eklenmedi.
+# - Lillas (2020, Vasa, pro gradu), LIX: öğrenci tezinin kendi hesabı; doğrulama kaynağı sayılmadı.
+# - Malvern vd. (2004), sichel_s: başka veri (yukarıda, Yule bloğunda).
+
+
 # ── QUITA kılavuzunun işlenmiş örnekleri ──────────────────────────────
 #
 # Kılavuz on göstergeyi iki örnek metin üzerinde baştan sona hesaplayıp
@@ -727,13 +1128,13 @@ _QUITA_T2_GEREKCE: dict[str, dict[str, str]] = {
         "yuvarlamak yerine kesmiş ve 0,59 basmış (iki ondalığa yuvarlanmışı 0,60). Aracın "
         "değeri aritmetiğe uyuyor; fark yayımlanan değerin %1,5'i ve toleransı yalnız bu "
         "nedenle aşıyor. Aracın değeri kaynağın kendi sayılarıyla yapılan hesaba uyduğu için "
-        "örtüşen sayılır; bu istisna yalnız bu karşılaştırmada uygulanır.",
+        "örtüşen sayılır.",
         "The source's own counts (V=121, N=202) give 121/202 = 0.599; the source "
         "truncated that result instead of rounding it and printed 0.59 (rounded to two "
         "decimals it is 0.60). The tool's value follows the arithmetic; the difference is 1.5% "
         "of the published value and exceeds the tolerance for this reason alone. It counts as "
         "a match because the tool's value agrees with the calculation from the source's own "
-        "numbers; this exception applies to this comparison only."),
+        "numbers."),
 }
 # Kaynağın kendi girdilerinin verdiği değer (aritmetik istisnası).
 _QUITA_T2_ARITMETIK: dict[str, float] = {"ttr": 121 / 202}
@@ -803,8 +1204,10 @@ def rapor_satirlari(lang: str = "tr") -> list[dict[str, object]]:
             # veriyorsa ✅; neden not olarak basılır.
             # Tolerans dışı bir fark NEDENİ YAZILIYSA 🟡, yazılı değilse ❌
             # — ❌ yayın kapısını kapatır.
-            if math.isclose(bizim, kars.beklenen, rel_tol=TOLERANS_GORELI,
-                            abs_tol=_MUTLAK_TABAN):
+            if (math.isclose(bizim, kars.beklenen, rel_tol=TOLERANS_GORELI,
+                             abs_tol=_MUTLAK_TABAN)
+                    or (kars.basamak is not None
+                        and _basamakta_esit(bizim, kars.beklenen, kars.basamak))):
                 durum = BIREBIR
             elif (kars.aritmetik is not None and gerekce
                   and math.isclose(bizim, kars.aritmetik, rel_tol=TOLERANS_GORELI,
@@ -849,7 +1252,7 @@ karşılaştırır. Durumların, toleransın ve kanıt türlerinin anlamı:
 [Doğrulama sistemi](tr/aciklama/dogrulama.md).
 
 ✅ örtüşen · 🟡 belgelenmiş sapma · 🔍 açık · ❌ uyuşmazlık · ⚪ yalın tanım ·
-⚫ etiket oranı · 🔧 araca özgü · 📐 kalibre edilmiş. Tolerans: yayımlanan değerin %1'i.
+⚫ etiket oranı · 🔧 araca özgü · 📐 kalibre edilmiş. Tolerans: yayımlanan değerin %1'i ya da kaynağın bastığı ondalıkta eşitlik.
 
 Sayılar testlerin denetlediği karşılaştırma tablosundan üretilir; rapor elle düzenlenmez.
 
@@ -867,7 +1270,7 @@ source it rests on**. What the statuses, the tolerance and the kinds of evidence
 [The verification system](en/explanation/verification.md).
 
 ✅ match · 🟡 documented deviation · 🔍 open · ❌ mismatch · ⚪ plain definition ·
-⚫ tag ratio · 🔧 tool-specific · 📐 calibrated. Tolerance: 1% of the published value.
+⚫ tag ratio · 🔧 tool-specific · 📐 calibrated. Tolerance: 1% of the published value, or equality at the decimals the source printed.
 
 The numbers are generated from the comparison table the tests check; the report is not
 edited by hand.

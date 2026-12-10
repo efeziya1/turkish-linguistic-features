@@ -819,3 +819,9 @@ def test_cumle_birimleri_hizasiz_girdi_hata():
     assert cumle_birimleri("", [], "tr") == []
     with pytest.raises(ValueError, match="preprocessing error"):
         cumle_birimleri("Ev.", [["Okul", "."]], "tr")
+
+
+def test_coleman_liau_tumce_yoksa_nan():
+    """Tümce sayısı 0 iken coleman_liau NaN, lix ve ari gibi (2026-12-10, Efe)."""
+    from turkish_linguistic_features.features.extractor import _general_formulas
+    assert math.isnan(_general_formulas("hello", ["hello"], [], [], "en")["coleman_liau"])

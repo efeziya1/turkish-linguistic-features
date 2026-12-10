@@ -313,3 +313,18 @@ def test_rr_mcintosh_is_1_when_every_type_occurs_once():
     for n in (3, 7, 11, 13):
         freqs = np.ones(n, dtype=np.int64)
         assert rr_mcintosh(_repeat_rate_unrounded(freqs, n), n)["rr_mcintosh"] == 1.0
+
+
+def test_ara_degerler_yuvarlanmadan_aktarilir():
+    """lambda_pa yuvarlanmamış L ile: [3, 2, 1, 1] için 1.0643; yuvarlanmış L 1.0642 verirdi
+    (2026-12-10, Efe). h_point'in kendisi 6 ondalığa yuvarlanır, türevleri yuvarlanmamış h alır."""
+    from turkish_linguistic_features.features.frequency_structure import (
+        _curve_length_unrounded,
+        _h_point_unrounded,
+        h_point,
+        lambda_pa,
+    )
+    fr = np.array([3, 2, 1, 1])
+    assert lambda_pa(_curve_length_unrounded(fr), 7)["lambda_pa"] == 1.0643
+    fr = np.array([5, 3, 2, 2, 1, 1, 1])
+    assert h_point(fr) == round(_h_point_unrounded(fr), 6)

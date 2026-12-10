@@ -84,7 +84,7 @@ daha doğru çözümleyiciler gerekir.
 
 ### Özniteliklerin çoğu için yayımlanmış örnek yok
 
-**142 aday özniteliğin 23'ü** yayımlanmış bir örnekle karşılaştırıldı ve hepsi örtüştü (✅). **119'u** için
+**142 aday özniteliğin 40'ı** yayımlanmış bir örnekle karşılaştırıldı ve hepsi örtüştü (✅). **102'si** için
 kaynaklarda yayımlanmış bir örnek bulunamadı (🔍 açık): Kaynakların çoğu formülü yayımlar,
 ama formülü bir metne uyguladığı bir örnek vermez. Ayrıntı:
 [doğrulama sistemi](dogrulama.md).
@@ -251,8 +251,8 @@ kısa metinde `nan` döner. Değeri metin uzunluğundan etkilenir.
 
 `brevity_b` uzun metinde daha küçük çıkar. Uzunluğu farklı metinler `brevity_b` ile
 karşılaştırılmaz; bunun için `brevity_b_window` vardır. Bu ölçü, 500 sözcüklük kayan
-pencerelerin ortalamasıdır. İki ölçü de 500 sözcükten kısa metinde `nan` döner. Değer pencere boyuna
-bağlıdır; yalnız aynı `brevity_window` ile hesaplanan değerler karşılaştırılır.
+pencerelerin ortalamasıdır. İki ölçü de hecelenebilen sözcüğü 500'den az olan metinde `nan` döner.
+Hecelenemeyen sözcükler (e-posta adresi gibi) bu sayıma girmez. Değer pencere boyuna bağlıdır; yalnız aynı `brevity_window` ile hesaplanan değerler karşılaştırılır.
 
 ### İnsan yargısı gerektiren ölçüler yaklaşık hesaplanır
 

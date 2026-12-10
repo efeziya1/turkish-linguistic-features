@@ -21,7 +21,7 @@ source to check them against.
 ### 2. Source-number verification
 
 An extra check on top of the first layer: the result a source published for a text or an
-input is found and compared with the tool's result. 23 of the 142 candidate features are
+input is found and compared with the tool's result. 40 of the 142 candidate features are
 verified in this layer.
 The rest of this page is about this layer.
 
@@ -53,8 +53,8 @@ published example.
 | 🔍 **open** | The source gives the formula but no example of applying it to a text; it can be verified once a published example is found. |
 | ❌ **mismatch** | An **unexplained** difference. **Release gate: a single one blocks a release.** |
 
-Where things stand today: **23 of the 142 candidate features are verified** (✅),
-119 are 🔍 open. Turkish has no 🟡; in English two features are 🟡: `ari` deviates from the
+Where things stand today: **40 of the 142 candidate features are verified** (✅),
+102 are 🔍 open. Turkish has no 🟡; in English two features are 🟡: `ari` deviates from the
 source by 4.0% (0.49 points), `flesch_kincaid_grade` by 3.1% (0.33 points). For both, the
 source counted by hand in 1975. The `flesch_kincaid_grade` difference has one more cause. The
 source appears not to have counted semicolons that separate list items as sentence ends, while
@@ -63,6 +63,16 @@ numbers are in the appendix of the [verification report](../../verification-repo
 
 The tolerance is **1% of the published value** (relative). Sources print
 rounded intermediate values, so exact equality is not expected.
+
+When a source prints a value with few decimals, 1% can be smaller than the rounding of that
+last decimal. The source prints 0.14 and the tool's value is 0.1414. So there is a second
+condition. If the tool's value, rounded to the decimals the source printed, equals the
+published value, the comparison is also ✅. Halves are rounded up. This condition applies only
+to comparisons where the number of decimals is written down.
+
+Sometimes a source also prints the inputs of a calculation, and the result it prints contradicts
+them. For example, it dropped a factor in one term. If the tool's value equals the result of the
+source's own inputs, the comparison is also ✅. The contradiction is noted under the row.
 
 A difference beyond the tolerance counts as 🟡 when its cause has been measured and written
 down.
@@ -78,10 +88,10 @@ step leading to it is correct.
 
 **Formula** feeds the inputs to the function directly — for example
 "syllables per word 2.2 and words per sentence 4". It verifies the formula
-and its coefficients, not the pipeline. Of the 23 verified Turkish features, 20 were tested
+and its coefficients, not the pipeline. Of the 40 verified Turkish features, 37 were tested
 this way; the end-to-end ones are the Ateşman, Çetinkaya-Uzun and Bezirci-Yılmaz formulas.
 
-## Why 119 features are still 🔍 open
+## Why 102 features are still 🔍 open
 
 The source published the formula or the feature but never applied it to a text and
 printed the result. In quantitative linguistics this is **common**. With no such
@@ -95,16 +105,16 @@ By group (number of features):
 
 | Group | ✅ | 🔍 |
 |---|---:|---:|
-| `frequency_structure` | 11 | 7 |
-| `lexical` | 5 | 32 |
-| `readability` | 3 | 10 |
-| `syntactic` | 2 | 1 |
+| `frequency_structure` | 14 | 4 |
+| `lexical` | 12 | 25 |
+| `readability` | 7 | 6 |
+| `syntactic` | 3 | 0 |
 | `pos` | 1 | 4 |
 | `morphological` | 1 | 0 |
 | `chars` | 0 | 32 |
 | `punctuation` | 0 | 12 |
 | `phonological` | 0 | 11 |
-| `sentence` | 0 | 6 |
+| `sentence` | 2 | 4 |
 | `paragraph` | 0 | 3 |
 | `morphological_akana` | 0 | 1 |
 
@@ -134,7 +144,7 @@ All fourteen features match the source on both texts.
 
 ## In short: how much could be checked
 
-Only 23 of the 142 Turkish literature measures could be compared with a worked example
+Only 40 of the 142 Turkish literature measures could be compared with a worked example
 their source published, and all of them match the source. Only three of these features could be tested end to end, that is, together with
 word, syllable and sentence counting. Most sources define a measure by its formula but do
 not apply it to a text and publish the result.

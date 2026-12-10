@@ -10,7 +10,7 @@ source it rests on**. What the statuses, the tolerance and the kinds of evidence
 [The verification system](en/explanation/verification.md).
 
 ✅ match · 🟡 documented deviation · 🔍 open · ❌ mismatch · ⚪ plain definition ·
-⚫ tag ratio · 🔧 tool-specific · 📐 calibrated. Tolerance: 1% of the published value.
+⚫ tag ratio · 🔧 tool-specific · 📐 calibrated. Tolerance: 1% of the published value, or equality at the decimals the source printed.
 
 The numbers are generated from the comparison table the tests check; the report is not
 edited by hand.
@@ -20,12 +20,12 @@ edited by hand.
 
 ### Turkish — 236 keys
 
-**Verification candidates — 142 features** (62 comparisons: where possible, a feature was tested against more than one published example)
+**Verification candidates — 142 features** (163 comparisons: where possible, a feature was tested against more than one published example)
 
 | Status | Features |
 |---|---|
-| ✅ match | 23 |
-| 🔍 open — no worked example in source | 119 |
+| ✅ match | 40 |
+| 🔍 open — no worked example in source | 102 |
 
 
 **Not verification candidates — 94 features.** There is no published number to look for in these.
@@ -39,13 +39,13 @@ edited by hand.
 
 ### English — 202 keys
 
-**Verification candidates — 135 features** (49 comparisons: where possible, a feature was tested against more than one published example)
+**Verification candidates — 135 features** (149 comparisons: where possible, a feature was tested against more than one published example)
 
 | Status | Features |
 |---|---|
-| ✅ match | 21 |
+| ✅ match | 35 |
 | 🟡 documented deviation | 2 |
-| 🔍 open — no worked example in source | 112 |
+| 🔍 open — no worked example in source | 98 |
 
 
 **Not verification candidates — 67 features.** There is no published number to look for in these.
@@ -66,8 +66,32 @@ These rows do not depend on the language and give the same result in both. A key
 
 | Key | Source | Example | Evidence | Expected | Tool | Diff | Status |
 |---|---|---|---|---|---|---|---|
+| `word_letter_mean` | Mendenhall (1887) p.241 | Dickens · group 1 · 1000 words, 4507 letters | formula | 4.507 | 4.507 | +0.000 | ✅ |
+| `word_letter_mean` | Mendenhall (1887) p.241 | Dickens · group 2 · 1000 words, 4508 letters | formula | 4.508 | 4.508 | +0.000 | ✅ |
+| `word_letter_mean` | Mendenhall (1887) p.243 | Old Testament · 592493 words, 2728100 letters | formula | 4.604 | 4.604 | +0.000 | ✅ |
+| `word_letter_mean` | Mendenhall (1887) p.243 | New Testament · 181253 words, 838380 letters | formula | 4.625 | 4.625 | +0.000 | ✅ |
+| `entropy` | Shannon (1948) p.408 | p = .99, .01; source .081 in bits → × ln 2 | formula | 0.056 | 0.056 | -0.000 | ✅ |
 | `entropy` | QUITA §6.1.12 | Text 1 · eq. (6.26); source 6.438043 in bits → × ln 2 | formula | 4.463 | 4.463 | +0.000 | ✅ |
 | `entropy` | QUITA §6.1.12 | Text 2 · eq. (6.26); source 6.395099 in bits → × ln 2 | formula | 4.433 | 4.433 | +0.000 | ✅ |
+| `yule_k` | Yule (1944) p.57 | Table 2.4 · Macaulay, nouns · S1=8045, S2=183963 | formula | 27.200 | 27.180 | -0.020 | ✅ |
+| `ttr` | Torruella & Capsada (2013) p.449 | Table 1 · block 1 · N=24606, V=3480 | formula | 0.140 | 0.141 | +0.001 | ✅ |
+| `ttr` | Torruella & Capsada (2013) p.449 | Table 1 · block 2 · N=24606, V=3402 | formula | 0.140 | 0.138 | -0.002 | ✅ |
+| `ttr` | Torruella & Capsada (2013) p.449 | Table 1 · block 3 · N=24606, V=3317 | formula | 0.130 | 0.135 | +0.005 | ✅ |
+| `ttr` | Torruella & Capsada (2013) p.449 | Table 1 · block 4 · N=24605, V=3232 | formula | 0.130 | 0.131 | +0.001 | ✅ |
+| `ttr` | Torruella & Capsada (2013) p.449 | Table 1 · block 5 · N=24606, V=3408 | formula | 0.140 | 0.139 | -0.001 | ✅ |
+| `ttr` | Torruella & Capsada (2013) p.449 | Table 1 · block 6 · N=24606, V=3591 | formula | 0.150 | 0.146 | -0.004 | ✅ |
+| `ttr` | Torruella & Capsada (2013) p.449 | Table 1 · block 7 · N=24606, V=3455 | formula | 0.140 | 0.140 | +0.000 | ✅ |
+| `ttr` | Torruella & Capsada (2013) p.449 | Table 1 · block 8 · N=24606, V=3509 | formula | 0.140 | 0.143 | +0.003 | ✅ |
+| `ttr` | Torruella & Capsada (2013) p.449 | Table 1 · block 9 · N=24606, V=3518 | formula | 0.140 | 0.143 | +0.003 | ✅ |
+| `ttr` | Torruella & Capsada (2013) p.449 | Table 1 · block 10 · N=24606, V=3329 | formula | 0.140 | 0.135 | -0.005 | ✅ |
+| `ttr` | Torruella & Capsada (2013) p.449 | Table 1 · block 11 · N=24606, V=3430 | formula | 0.140 | 0.139 | -0.001 | ✅ |
+| `ttr` | Torruella & Capsada (2013) p.449 | Table 1 · block 12 · N=24606, V=3471 | formula | 0.140 | 0.141 | +0.001 | ✅ |
+| `ttr` | Torruella & Capsada (2013) p.449 | Table 1 · block 13 · N=24606, V=3504 | formula | 0.140 | 0.142 | +0.002 | ✅ |
+| `ttr` | Torruella & Capsada (2013) p.449 | Table 1 · block 14 · N=24606, V=3716 | formula | 0.150 | 0.151 | +0.001 | ✅ |
+| `ttr` | Torruella & Capsada (2013) p.449 | Table 1 · block 15 · N=24606, V=3572 | formula | 0.150 | 0.145 | -0.005 | ✅ |
+| `ttr` | Torruella & Capsada (2013) p.449 | Table 1 · block 16 · N=24606, V=3215 | formula | 0.130 | 0.131 | +0.001 | ✅ |
+| `ttr` | Torruella & Capsada (2013) p.449 | Table 1 · block 17 · N=24606, V=3536 | formula | 0.140 | 0.144 | +0.004 | ✅ |
+| `ttr` | Torruella & Capsada (2013) p.449 | Table 1 · total · N=418301, V=16960 | formula | 0.040 | 0.041 | +0.001 | ✅ |
 | `ttr` | QUITA §6.1.1 | Text 1 · V/N = 119/179 | formula | 0.665 | 0.665 | -0.000 | ✅ |
 | `ttr` | QUITA §6.1.1 | Text 2 · V/N = 121/202 | formula | 0.590 | 0.599 | +0.009 | ✅ |
 | `brunet_w` | Brunet (1978) p.65 | phrase longue · N=30, V=28 | formula | 10.790 | 10.789 | -0.001 | ✅ |
@@ -80,9 +104,75 @@ These rows do not depend on the language and give the same result in both. A key
 | `brunet_w` | Brunet (1978) p.65 | chapitre · N=7564, V=2000 | formula | 11.250 | 11.250 | +0.000 | ✅ |
 | `brunet_w` | Brunet (1978) p.65 | texte · N=58325, V=5000 | formula | 12.650 | 12.650 | +0.000 | ✅ |
 | `brunet_w` | Brunet (1978) p.65 | corpus · N=311215, V=10000 | formula | 13.400 | 13.400 | +0.000 | ✅ |
+| `hapax_ratio` | Yule (1944) p.17 | Table 2.4 · Macaulay, nouns · V1=990, V=2048 | formula | 0.483 | 0.483 | +0.000 | ✅ |
 | `hapax_token_ratio` | QUITA §6.1.6 | Text 1 · 98/179 | formula | 0.547 | 0.547 | +0.000 | ✅ |
 | `hapax_token_ratio` | QUITA §6.1.6 | Text 2 · 92/202 | formula | 0.455 | 0.455 | +0.000 | ✅ |
+| `mattr` | Bestgen (2023) Table S2.2 | line 1 · ABBBBBBBBB · window 4 | formula | 0.286 | 0.286 | -0.000 | ✅ |
+| `mattr` | Bestgen (2023) Table S2.2 | line 2 · BABBBBBBBB · window 4 | formula | 0.321 | 0.321 | +0.000 | ✅ |
+| `mattr` | Bestgen (2023) Table S2.2 | line 3 · BBABBBBBBB · window 4 | formula | 0.357 | 0.357 | +0.000 | ✅ |
+| `mattr` | Bestgen (2023) Table S2.2 | line 4 · BBBABBBBBB · window 4 | formula | 0.393 | 0.393 | -0.000 | ✅ |
+| `mattr` | Bestgen (2023) Table S2.2 | line 5 · BBBBABBBBB · window 4 | formula | 0.393 | 0.393 | -0.000 | ✅ |
+| `mattr` | Bestgen (2023) Table S2.2 | line 6 · BBBBBABBBB · window 4 | formula | 0.393 | 0.393 | -0.000 | ✅ |
+| `mattr` | Bestgen (2023) Table S2.2 | line 7 · BBBBBBABBB · window 4 | formula | 0.393 | 0.393 | -0.000 | ✅ |
+| `mattr` | Bestgen (2023) Table S2.2 | line 8 · BBBBBBBABB · window 4 | formula | 0.357 | 0.357 | +0.000 | ✅ |
+| `mattr` | Bestgen (2023) Table S2.2 | line 9 · BBBBBBBBAB · window 4 | formula | 0.321 | 0.321 | +0.000 | ✅ |
+| `mattr` | Bestgen (2023) Table S2.2 | line 10 · BBBBBBBBBA · window 4 | formula | 0.286 | 0.286 | -0.000 | ✅ |
 | `mtld` | McCarthy & Jarvis (2010) p.385 | partial factor · TTR .887 → 40.4% | formula | 0.404 | 0.404 | +0.000 | ✅ |
+| `guiraud_r` | Torruella & Capsada (2013) p.449 | Table 1 · block 1 · N=24606, V=3480 | formula | 22.180 | 22.185 | +0.005 | ✅ |
+| `guiraud_r` | Torruella & Capsada (2013) p.449 | Table 1 · block 2 · N=24606, V=3402 | formula | 21.690 | 21.688 | -0.002 | ✅ |
+| `guiraud_r` | Torruella & Capsada (2013) p.449 | Table 1 · block 3 · N=24606, V=3317 | formula | 21.150 | 21.146 | -0.004 | ✅ |
+| `guiraud_r` | Torruella & Capsada (2013) p.449 | Table 1 · block 4 · N=24605, V=3232 | formula | 20.600 | 20.604 | +0.004 | ✅ |
+| `guiraud_r` | Torruella & Capsada (2013) p.449 | Table 1 · block 5 · N=24606, V=3408 | formula | 21.730 | 21.726 | -0.004 | ✅ |
+| `guiraud_r` | Torruella & Capsada (2013) p.449 | Table 1 · block 6 · N=24606, V=3591 | formula | 22.890 | 22.893 | +0.003 | ✅ |
+| `guiraud_r` | Torruella & Capsada (2013) p.449 | Table 1 · block 7 · N=24606, V=3455 | formula | 22.030 | 22.026 | -0.004 | ✅ |
+| `guiraud_r` | Torruella & Capsada (2013) p.449 | Table 1 · block 8 · N=24606, V=3509 | formula | 22.370 | 22.370 | -0.000 | ✅ |
+| `guiraud_r` | Torruella & Capsada (2013) p.449 | Table 1 · block 9 · N=24606, V=3518 | formula | 22.430 | 22.427 | -0.003 | ✅ |
+| `guiraud_r` | Torruella & Capsada (2013) p.449 | Table 1 · block 10 · N=24606, V=3329 | formula | 21.220 | 21.222 | +0.002 | ✅ |
+| `guiraud_r` | Torruella & Capsada (2013) p.449 | Table 1 · block 11 · N=24606, V=3430 | formula | 21.870 | 21.866 | -0.004 | ✅ |
+| `guiraud_r` | Torruella & Capsada (2013) p.449 | Table 1 · block 12 · N=24606, V=3471 | formula | 22.130 | 22.128 | -0.002 | ✅ |
+| `guiraud_r` | Torruella & Capsada (2013) p.449 | Table 1 · block 13 · N=24606, V=3504 | formula | 22.340 | 22.338 | -0.002 | ✅ |
+| `guiraud_r` | Torruella & Capsada (2013) p.449 | Table 1 · block 14 · N=24606, V=3716 | formula | 23.690 | 23.689 | -0.001 | ✅ |
+| `guiraud_r` | Torruella & Capsada (2013) p.449 | Table 1 · block 15 · N=24606, V=3572 | formula | 22.770 | 22.771 | +0.001 | ✅ |
+| `guiraud_r` | Torruella & Capsada (2013) p.449 | Table 1 · block 16 · N=24606, V=3215 | formula | 20.500 | 20.496 | -0.004 | ✅ |
+| `guiraud_r` | Torruella & Capsada (2013) p.449 | Table 1 · block 17 · N=24606, V=3536 | formula | 22.540 | 22.542 | +0.002 | ✅ |
+| `guiraud_r` | Torruella & Capsada (2013) p.449 | Table 1 · total · N=418301, V=16960 | formula | 26.220 | 26.223 | +0.003 | ✅ |
+| `cttr` | Torruella & Capsada (2013) p.449 | Table 1 · block 1 · N=24606, V=3480 | formula | 15.690 | 15.687 | -0.003 | ✅ |
+| `cttr` | Torruella & Capsada (2013) p.449 | Table 1 · block 2 · N=24606, V=3402 | formula | 15.340 | 15.336 | -0.004 | ✅ |
+| `cttr` | Torruella & Capsada (2013) p.449 | Table 1 · block 3 · N=24606, V=3317 | formula | 14.950 | 14.952 | +0.002 | ✅ |
+| `cttr` | Torruella & Capsada (2013) p.449 | Table 1 · block 4 · N=24605, V=3232 | formula | 14.570 | 14.569 | -0.001 | ✅ |
+| `cttr` | Torruella & Capsada (2013) p.449 | Table 1 · block 5 · N=24606, V=3408 | formula | 15.360 | 15.363 | +0.003 | ✅ |
+| `cttr` | Torruella & Capsada (2013) p.449 | Table 1 · block 6 · N=24606, V=3591 | formula | 16.190 | 16.188 | -0.003 | ✅ |
+| `cttr` | Torruella & Capsada (2013) p.449 | Table 1 · block 7 · N=24606, V=3455 | formula | 15.570 | 15.574 | +0.004 | ✅ |
+| `cttr` | Torruella & Capsada (2013) p.449 | Table 1 · block 8 · N=24606, V=3509 | formula | 15.820 | 15.818 | -0.002 | ✅ |
+| `cttr` | Torruella & Capsada (2013) p.449 | Table 1 · block 9 · N=24606, V=3518 | formula | 15.860 | 15.858 | -0.002 | ✅ |
+| `cttr` | Torruella & Capsada (2013) p.449 | Table 1 · block 10 · N=24606, V=3329 | formula | 15.010 | 15.006 | -0.004 | ✅ |
+| `cttr` | Torruella & Capsada (2013) p.449 | Table 1 · block 11 · N=24606, V=3430 | formula | 15.460 | 15.462 | +0.002 | ✅ |
+| `cttr` | Torruella & Capsada (2013) p.449 | Table 1 · block 12 · N=24606, V=3471 | formula | 15.650 | 15.647 | -0.003 | ✅ |
+| `cttr` | Torruella & Capsada (2013) p.449 | Table 1 · block 13 · N=24606, V=3504 | formula | 15.800 | 15.795 | -0.005 | ✅ |
+| `cttr` | Torruella & Capsada (2013) p.449 | Table 1 · block 14 · N=24606, V=3716 | formula | 16.750 | 16.751 | +0.001 | ✅ |
+| `cttr` | Torruella & Capsada (2013) p.449 | Table 1 · block 15 · N=24606, V=3572 | formula | 16.100 | 16.102 | +0.002 | ✅ |
+| `cttr` | Torruella & Capsada (2013) p.449 | Table 1 · block 16 · N=24606, V=3215 | formula | 14.490 | 14.493 | +0.003 | ✅ |
+| `cttr` | Torruella & Capsada (2013) p.449 | Table 1 · block 17 · N=24606, V=3536 | formula | 15.940 | 15.940 | -0.000 | ✅ |
+| `cttr` | Torruella & Capsada (2013) p.449 | Table 1 · total · N=418301, V=16960 | formula | 18.540 | 18.542 | +0.002 | ✅ |
+| `maas_a2` | Torruella & Capsada (2013) p.449 | Table 1 · block 1 · N=24606, V=3480 | formula | 0.019 | 0.019 | +0.000 | ✅ |
+| `maas_a2` | Torruella & Capsada (2013) p.449 | Table 1 · block 2 · N=24606, V=3402 | formula | 0.019 | 0.019 | +0.000 | ✅ |
+| `maas_a2` | Torruella & Capsada (2013) p.449 | Table 1 · block 3 · N=24606, V=3317 | formula | 0.020 | 0.020 | -0.000 | ✅ |
+| `maas_a2` | Torruella & Capsada (2013) p.449 | Table 1 · block 4 · N=24605, V=3232 | formula | 0.020 | 0.020 | -0.000 | ✅ |
+| `maas_a2` | Torruella & Capsada (2013) p.449 | Table 1 · block 5 · N=24606, V=3408 | formula | 0.019 | 0.019 | +0.000 | ✅ |
+| `maas_a2` | Torruella & Capsada (2013) p.449 | Table 1 · block 6 · N=24606, V=3591 | formula | 0.019 | 0.019 | -0.000 | ✅ |
+| `maas_a2` | Torruella & Capsada (2013) p.449 | Table 1 · block 7 · N=24606, V=3455 | formula | 0.019 | 0.019 | +0.000 | ✅ |
+| `maas_a2` | Torruella & Capsada (2013) p.449 | Table 1 · block 8 · N=24606, V=3509 | formula | 0.019 | 0.019 | +0.000 | ✅ |
+| `maas_a2` | Torruella & Capsada (2013) p.449 | Table 1 · block 9 · N=24606, V=3518 | formula | 0.019 | 0.019 | +0.000 | ✅ |
+| `maas_a2` | Torruella & Capsada (2013) p.449 | Table 1 · block 10 · N=24606, V=3329 | formula | 0.020 | 0.020 | -0.000 | ✅ |
+| `maas_a2` | Torruella & Capsada (2013) p.449 | Table 1 · block 11 · N=24606, V=3430 | formula | 0.019 | 0.019 | +0.000 | ✅ |
+| `maas_a2` | Torruella & Capsada (2013) p.449 | Table 1 · block 12 · N=24606, V=3471 | formula | 0.019 | 0.019 | +0.000 | ✅ |
+| `maas_a2` | Torruella & Capsada (2013) p.449 | Table 1 · block 13 · N=24606, V=3504 | formula | 0.019 | 0.019 | +0.000 | ✅ |
+| `maas_a2` | Torruella & Capsada (2013) p.449 | Table 1 · block 14 · N=24606, V=3716 | formula | 0.018 | 0.018 | +0.000 | ✅ |
+| `maas_a2` | Torruella & Capsada (2013) p.449 | Table 1 · block 15 · N=24606, V=3572 | formula | 0.019 | 0.019 | -0.000 | ✅ |
+| `maas_a2` | Torruella & Capsada (2013) p.449 | Table 1 · block 16 · N=24606, V=3215 | formula | 0.020 | 0.020 | -0.000 | ✅ |
+| `maas_a2` | Torruella & Capsada (2013) p.449 | Table 1 · block 17 · N=24606, V=3536 | formula | 0.019 | 0.019 | -0.000 | ✅ |
+| `maas_a2` | Torruella & Capsada (2013) p.449 | Table 1 · total · N=418301, V=16960 | formula | 0.019 | 0.019 | +0.000 | ✅ |
+| `brevity_b` | Popescu et al. (2009) p.199, Table 10.1 | H-04 · 6 frequency classes · F 1–27.28 | formula | 0.443 | 0.443 | +0.000 | ✅ |
 | `h_point` | QUITA §6.1.2 | Text 1 · rank 5 = frequency 5 | formula | 5.000 | 5.000 | +0.000 | ✅ |
 | `h_point` | QUITA §6.1.2 | Text 2 · interpolation, eq. (6.2) | formula | 4.750 | 4.750 | +0.000 | ✅ |
 | `vocab_richness_r1` | QUITA §6.1.3 | Text 1 · N=179, h=5 | formula | 0.835 | 0.835 | -0.000 | ✅ |
@@ -105,37 +195,53 @@ These rows do not depend on the language and give the same result in both. A key
 | `adjusted_modulus` | QUITA §6.1.13 | Text 2 · M=25.81931678; source 11.19973 in log₁₀ → / ln 10 | formula | 4.864 | 4.864 | +0.000 | ✅ |
 | `writers_view_alpha` | QUITA §6.2.3 | Text 1 · arccos(−0.374487816) | formula | 1.955 | 1.955 | -0.000 | ✅ |
 | `writers_view_alpha` | QUITA §6.2.3 | Text 2 · arccos(−0.269972586) | formula | 1.844 | 1.844 | +0.000 | ✅ |
+| `thematic_concentration` | QUITA §6.2.5 p.51 | Text 3 · Table 6.7 · h=5.5 | formula | 0.242 | 0.273 | +0.030 | ✅ |
+| `thematic_concentration` | QUITA §6.2.5 p.51 | Text 4 · Table 6.8 · h=6 | formula | 0.167 | 0.167 | +0.000 | ✅ |
+| `secondary_thematic_concentration` | QUITA §6.2.6 p.54 | Text 3 · Table 6.9 · h=5.5 | formula | 0.224 | 0.224 | +0.000 | ✅ |
+| `secondary_thematic_concentration` | QUITA §6.2.6 p.54 | Text 4 · Table 6.10 · h=6 | formula | 0.148 | 0.148 | +0.000 | ✅ |
+| `sent_len_mean` | Yule (1939) p.371 | Bacon · Table A · 936 sentences | formula | 48.450 | 48.454 | +0.004 | ✅ |
+| `sent_len_std` | Yule (1939) p.371 | Bacon · Table A · 936 sentences | formula | 32.380 | 32.376 | -0.004 | ✅ |
 | `activity_ratio` | QUITA §6.2.2 | Text 1 · 26 verbs / 14 adjectives | formula | 0.650 | 0.650 | +0.000 | ✅ |
 | `activity_ratio` | QUITA §6.2.2 | Text 2 · 35 verbs / 8 adjectives | formula | 0.814 | 0.814 | -0.000 | ✅ |
 | `arc_len_mean` | Jing & Liu (2015) p.164 | Figure 3 · 'Mr. Nixon was to…' | formula | 1.167 | 1.167 | +0.000 | ✅ |
 | `arc_len_mean` | Liu (2008) eq. (1) | 'I actually live in Beijing' · 5/4 | formula | 1.250 | 1.250 | +0.000 | ✅ |
 | `parse_depth_mean` | Jing & Liu (2015) p.164 | Figure 3 · MHD = 12/6 | formula | 2.000 | 2.000 | +0.000 | ✅ |
+| `head_final_ratio` | Liu (2010) p.1570 | Table 2 · Japanese · 97040 head-final, 11937 head-initial | formula | 0.890 | 0.890 | +0.000 | ✅ |
 | `surface_per_lemma` | Xanthos & Gillis (2010) p.12 | have, are, have, am, are (HAVE, BE) | formula | 1.500 | 1.500 | +0.000 | ✅ |
 
-**`ttr` note:** The source's own counts (V=121, N=202) give 121/202 = 0.599; the source truncated that result instead of rounding it and printed 0.59 (rounded to two decimals it is 0.60). The tool's value follows the arithmetic; the difference is 1.5% of the published value and exceeds the tolerance for this reason alone. It counts as a match because the tool's value agrees with the calculation from the source's own numbers; this exception applies to this comparison only.
+**`yule_k` note:** Yule counts nouns only (p.17); the row checks the formula with his own frequency distribution.
+
+**`ttr` note:** The source's own counts (V=121, N=202) give 121/202 = 0.599; the source truncated that result instead of rounding it and printed 0.59 (rounded to two decimals it is 0.60). The tool's value follows the arithmetic; the difference is 1.5% of the published value and exceeds the tolerance for this reason alone. It counts as a match because the tool's value agrees with the calculation from the source's own numbers.
+
+**`hapax_ratio` note:** Yule counts nouns only (p.17); the row checks the formula with his own frequency distribution.
+
+**`thematic_concentration` note:** QUITA picks the thematic words by hand (p.50); the row gives the words their real parts of speech, and tlf picks the same words. The source's calculation (p.51) adds two terms: 2·(3·7)/198 = 42/198 and 2·(1·6)/198 = 12/198. The source dropped the factor 2 in the second term and printed 48/198 = 0.242424. Its own inputs give 54/198 = 0.272727, which is the tool's value.
+
+**`thematic_concentration` note:** QUITA picks the thematic words by hand (p.50); the row gives the words their real parts of speech, and tlf picks the same words.
+
+**`secondary_thematic_concentration` note:** QUITA picks the thematic words by hand (p.50); the row gives the words their real parts of speech, and tlf picks the same words.
+
+**`secondary_thematic_concentration` note:** QUITA picks the thematic words by hand (p.50); the row gives the words their real parts of speech, and tlf picks the same words.
+
+**`sent_len_mean` note:** Yule decides sentences by grammatical completeness (pp.363–364); the row checks the formula with the mid-values of his 5-word classes.
+
+**`sent_len_std` note:** Yule decides sentences by grammatical completeness (pp.363–364); the row checks the formula with the mid-values of his 5-word classes.
 
 ### 🔍 Open — verifiable, not yet verified
 
-108 keys. The source published the formula or the feature but did not apply it to a text and print the result.
+95 keys. The source published the formula or the feature but did not apply it to a text and print the result.
 
 | Key | Source | Status |
 |---|---|---|
 | `word_count` | de Vel (2000) Table 2, attribute 1 "Total number of words"; Zheng et al. (2006) Table 3, p.385, no. 54 "Total number of words (M)" | 🔍 |
 | `word_len_mean` | Zheng et al. (2006) Table 3, p.385, no. 57 "Average word length"; the table does not give the unit, characters are used because nos. 55–56 measure words in characters | 🔍 |
-| `word_letter_mean` | Mendenhall (1887) p.237 "mean word-length"; letters per word, p.239 ("counting the number of letters in every word") and p.241. The source does not say what counts as a word; apostrophes and hyphens are not letters, and a word with a digit (1962'de, 451) is left out | 🔍 |
-| `yule_k` | Yule (1944) p.53, eq. (3.22); Yule counts one word class, mostly nouns (p.3), with the inflected forms of a word as one entry (p.33), this library counts surface forms of all words | 🔍 |
 | `simpson_d` | Simpson (1949) p.688, l = Σn(n − 1) / N(N − 1), the chance that two individuals chosen at random belong to the same group | 🔍 |
 | `type_count` | Tweedie & Baayen (1998) p.325, the vocabulary size V(N); Zheng et al. (2006) Table 3, p.385, no. 60 "Total different words/M", here not divided by M | 🔍 |
 | `hapax_count` | Tweedie & Baayen (1998) p.325, V(1, N) "the number of hapax legomena"; Zheng et al. (2006) Table 3, p.385, no. 61 "Hapax legomena" ("Frequency of once-occurring words") | 🔍 |
 | `dislegomena_count` | Tweedie & Baayen (1998) p.329, V(2, N) "dis legomena"; Zheng et al. (2006) Table 3, p.385, no. 62 "Hapax dislegomena" ("Frequency of twice-occurring words") | 🔍 |
-| `hapax_ratio` | de Vel (2000) Table 2, attribute 14 "Ratio of words used once to total number of vocabulary words"; de Vel counts only words of 3 or more characters (p.3), this library counts all words | 🔍 |
-| `mattr` | Covington & McFall (2010); default window 50 — C&M recommend a window of 500 (p.97); 50 is used here so that texts of 100+ words can be measured (mattr needs 2 × window) | 🔍 |
 | `herdan_c` | Herdan (1964) p.147, eq. (15.8), log V = C log N; pp.73–74 count the inflected forms of a word as one word, this library counts surface forms | 🔍 |
 | `dugast_u` | Dugast (1978) p.32, note 3, U = n² / (n − v) with n = log N, v = log V; the division sign is missing in print ("U = n²(n − v)"), the next line, v = n − n²/U, gives it | 🔍 |
-| `guiraud_r` | Guiraud (1954) p.53, alternative form (all word types), as cited in Daller (2010); his actual law is V/√(2N), content words only | 🔍 |
-| `cttr` | Carroll (1964) p.54, the number of different words divided by the square root of twice the number of words | 🔍 |
 | `summer_s` | Somers (1966), as cited in Torruella & Capsada (2013) p.448, where it is named "Summer"; the source gives no logarithm base, the natural logarithm is this library's choice | 🔍 |
-| `maas_a2` | Maas (1972), as cited in Tweedie & Baayen (1998) p.327, eq. (7); natural logarithm, which reproduces the values in Torruella & Capsada (2013) Table 1; all logarithms in this library are natural | 🔍 |
 | `herdan_vm` | Herdan (1955), as cited in Tweedie & Baayen (1998) p.330, eq. (18) | 🔍 |
 | `honore_r` | Honoré (1979), as cited in Tweedie & Baayen (1998) p.329, eq. (11) | 🔍 |
 | `heaps_beta` | Heaps (1978) p.207, eq. (7.12)–(7.13); measured at 20 equally spaced points through the text as in Tweedie & Baayen (1998) p.333 | 🔍 |
@@ -156,12 +262,7 @@ These rows do not depend on the language and give the same result in both. A key
 | `zipf_r2` | Piantadosi (2014) eq. (1); the same source criticizes estimating r and f(r) from the same corpus | 🔍 |
 | `zipf_mandelbrot_q` | Piantadosi (2014) eq. (2); the same source criticizes estimating r and f(r) from the same corpus | 🔍 |
 | `zipf_mandelbrot_s` | Piantadosi (2014) eq. (2); the same source criticizes estimating r and f(r) from the same corpus | 🔍 |
-| `brevity_b` | Zipf (1935) p.38 names the law of abbreviation and gives no formula; measured as in Popescu et al. (2009) pp.198–200, ln L = C − b·ln F: length of word forms in syllables, mean length per frequency class, classes of 5 or fewer words merged. The source merges by hand; the rule here (merge upwards, leftover into the previous group) is consistent with its Table 10.1. The source does not say how it fits; least squares on ln–ln as in zipf_exponent | 🔍 |
-| `thematic_concentration` | QUITA §6.2.5; thematic words = lexical words (NOUN, PROPN, VERB, ADJ, ADV), QUITA pp.50-51 leaves the choice to the researcher | 🔍 |
-| `secondary_thematic_concentration` | QUITA §6.2.6; thematic words as in thematic_concentration | 🔍 |
-| `sent_len_mean` | Flesch (1948) p.223, element (1) "Average Sentence Length in Words" | 🔍 |
 | `sent_len_median` | Yule (1939) p.369, median sentence length alongside the mean | 🔍 |
-| `sent_len_std` | Yule (1939) p.371, standard deviation of the sentence-length distributions; Yule worked from 5-word classes, this library from raw lengths | 🔍 |
 | `sent_len_iqr` | Yule (1939) p.369, interquartile range as the measure of dispersion; Yule interpolated the quartiles within 5-word classes, this library uses raw lengths | 🔍 |
 | `sent_count` | de Vel (2000) Table 2, attribute 3 "Number of sentences"; Zheng et al. (2006) Table 3, p.385, no. 247 "Total number of sentences" | 🔍 |
 | `sent_len_char_mean` | Zheng et al. (2006) Table 3, p.385, no. 58 "Average sentence length in terms of character" | 🔍 |
@@ -172,7 +273,6 @@ These rows do not depend on the language and give the same result in both. A key
 | `verb_dist_mean` | QUITA §6.2.1 | 🔍 |
 | `posddev` | Deutsch, Jasbi & Shieber (2020) Definition 3.3 (POSDdev); computed over ratios, 12 UD tags | 🔍 |
 | `posdiv` | Deutsch, Jasbi & Shieber (2020) Definition 3.4 (POSdiv); natural logarithm (nats), the source uses bits | 🔍 |
-| `head_final_ratio` | Liu (2010) pp.1569–1570, head-final share of all dependencies in the sample, here a ratio instead of a percentage; the source does not mention punctuation. The Turkish (94.1%) and English (51.2%) values in Table 3 come from other treebank annotation schemes and are not comparison rows | 🔍 |
 | `front_vowel_ratio` | Harrison, Dras & Kapicioglu (2002) p.222, (6), vowel frequencies by front and back class; vowel classes as in Göksel & Kerslake (2005) ch. 2 | 🔍 |
 | `back_vowel_ratio` | Harrison, Dras & Kapicioglu (2002) p.222, (6), vowel frequencies by front and back class; vowel classes as in Göksel & Kerslake (2005) ch. 2 | 🔍 |
 | `syllable_count` | Kincaid et al. (1975) p.38, "Instructions for Recalculated Flesch Formula", step 3 "Count the number of syllables" | 🔍 |
@@ -326,6 +426,10 @@ These rows do not depend on the language and give the same result in both. A key
 | `bezirci_yilmaz` | Bezirci & Yılmaz (2010) Table 3 | H values of the easiest text | formula | 3.030 | 3.025 | -0.005 | ✅ |
 | `bezirci_yilmaz` | Bezirci & Yılmaz (2010) Table 3 | H values of the hardest text | formula | 18.820 | 18.815 | -0.005 | ✅ |
 | `bezirci_yilmaz` | Bezirci & Yılmaz (2010) Table 3 | mean H values | formula | 8.300 | 8.341 | +0.041 | ✅ |
+| `kalyoncu_k1` | Kalyoncu et al. (2026) p.304, Figure 2 | TOMA output · KL 8.04 · TTR 41.32 · KCO 84.21 · YCO 18.9474 · OCU 12.74 | formula | 76.790 | 76.785 | -0.005 | ✅ |
+| `kalyoncu_k2` | Kalyoncu et al. (2026) p.304, Figure 2 | TOMA output · KL 8.04 · TTR 41.32 · KCO 84.21 · YCO 18.9474 · OCU 12.74 | formula | 64.350 | 64.352 | +0.002 | ✅ |
+| `kalyoncu_k3` | Kalyoncu et al. (2026) p.304, Figure 2 | TOMA output · KL 8.04 · TTR 41.32 · KCO 84.21 · YCO 18.9474 · OCU 12.74 | formula | 64.480 | 64.486 | +0.006 | ✅ |
+| `kalyoncu_k4` | Kalyoncu et al. (2026) p.304, Figure 2 | TOMA output · KL 8.04 · TTR 41.32 · KCO 84.21 · YCO 18.9474 · OCU 12.74 | formula | 59.420 | 59.422 | +0.002 | ✅ |
 
 **`bezirci_yilmaz` note:** The paper rounded its H6 intermediate value; the difference is 0.031 and both values fall in the same readability class (academic, 16+).
 
@@ -333,7 +437,7 @@ These rows do not depend on the language and give the same result in both. A key
 
 ### 🔍 Open — verifiable, not yet verified
 
-11 keys. The source published the formula or the feature but did not apply it to a text and print the result.
+7 keys. The source published the formula or the feature but did not apply it to a text and print the result.
 
 | Key | Source | Status |
 |---|---|---|
@@ -344,10 +448,6 @@ These rows do not depend on the language and give the same result in both. A key
 | `kalyoncu_kco` | Kalyoncu (2025) p.73; "judgment" counted as verb or verbal, as in his CYargi (p.73) | 🔍 |
 | `kalyoncu_yco` | Kalyoncu (2025) p.74 | 🔍 |
 | `kalyoncu_ocu` | Kalyoncu (2025) p.77; numbers read aloud, p.xiii | 🔍 |
-| `kalyoncu_k1` | Kalyoncu (2025) p.97, Table 31; grade levels p.102 | 🔍 |
-| `kalyoncu_k2` | Kalyoncu (2025) p.98, Table 32; grade levels p.103 | 🔍 |
-| `kalyoncu_k3` | Kalyoncu (2025) p.99, Table 33; grade levels p.104 | 🔍 |
-| `kalyoncu_k4` | Kalyoncu (2025) p.99, Table 34; grade levels p.105 | 🔍 |
 
 ### Not verification candidates
 
@@ -394,6 +494,9 @@ These rows do not depend on the language and give the same result in both. A key
 | `ari` | Kincaid et al. (1975) p.8, Table 1 | Appendix A · 18 passages, mean | end-to-end | 12.300 | 11.811 | -0.489 | 🟡 |
 | `coleman_liau` | Coleman & Liau (1975) p.284 | composition of the two equations · 13 words, 2 sentences | formula | 7.704 | 7.705 | +0.000 | ✅ |
 | `coleman_liau` | Coleman & Liau (1975) p.284, Table 1 | cloze 40.4% → grade 12 | formula | 12.000 | 11.994 | -0.006 | ✅ |
+| `flesch_reading_ease` | Flesch (1948) p.227 | Table 4 · New Yorker · 20 words/sentence, 148 syllables/100 | formula | 61.000 | 61.327 | +0.327 | ✅ |
+| `flesch_reading_ease` | Flesch (1948) p.227 | Table 4 · Reader's Digest · 16 words/sentence, 145 syllables/100 | formula | 68.000 | 67.925 | -0.075 | ✅ |
+| `flesch_reading_ease` | Flesch (1948) p.232 | Table 7 · New Yorker · 18 words/sentence, 145 syllables/100 | formula | 66.000 | 65.895 | -0.105 | ✅ |
 | `flesch_kincaid_grade` | Kincaid et al. (1975) p.12, Table 2 | Appendix A · 18 passages, mean | end-to-end | 10.700 | 10.371 | -0.329 | 🟡 |
 
 **`ari` deviation:** The source's numbers were produced **by hand** in 1975 with a mechanical counter attached to a typewriter (Appendix B, ARI instructions). In 17 of the 18 passages, the stroke count that would yield the source's ARI is 0.996-1.041 times the tool's count — a difference of a few characters. Passage 2 is an outlier (ratio 1.145), and there the source's own two numbers contradict each other: Table 1's ARI of 20.3 requires 6.270 strokes per word, while the text's actual value is 5.475; moreover, the words per sentence implied by that ARI give an FKGL of 18.70, whereas Table 2 printed 16.7. The tool's stroke definition was tested separately: counting spaces raises the difference from 0.49 to 4.20, so counting without spaces is correct.
@@ -402,13 +505,12 @@ These rows do not depend on the language and give the same result in both. A key
 
 ### 🔍 Open — verifiable, not yet verified
 
-4 keys. The source published the formula or the feature but did not apply it to a text and print the result.
+3 keys. The source published the formula or the feature but did not apply it to a text and print the result.
 
 | Key | Source | Status |
 |---|---|---|
 | `lix` | Björnsson (1968), as cited in Anderson (1983) p.491; long word = 7+ letters | 🔍 |
 | `rix` | Anderson (1983) pp.495–496, Figure; a word is a piece bounded by white space, long = 7+ characters once hyphens, punctuation and brackets are left out; a sentence ends at . ? ! : ;, and direct speech such as "Where?" he asked. is one sentence; 2 decimals. Not applied: headings and captions are not left out, the whole text is counted instead of samples, and direct speech going on with a capitalized word ("Where?" Tom asked.) still ends the sentence | 🔍 |
-| `flesch_reading_ease` | Flesch (1948) Formula A; coefficient .846, unit = syllables per 100 words | 🔍 |
 | `smog` | McLaughlin (1969) p.643, Table 1, eq. (d). The source counts polysyllabic words in 30 sentences taken from three parts of the text; here they are counted in the whole text and converted to a count per 30 sentences | 🔍 |
 
 ### Not verification candidates

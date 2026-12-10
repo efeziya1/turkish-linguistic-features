@@ -32,6 +32,8 @@ from ..units.stems import govde_fiil_mi, govde_gecmisi
 from ..units.words import cumle_metinleri, sentence_groups, tumce_kesimleri, word_units
 from .dependency import dependency_features
 from .frequency_structure import (
+    _curve_length_unrounded,
+    _h_point_unrounded,
     _repeat_rate_unrounded,
     adjusted_modulus,
     brevity_law,
@@ -368,9 +370,11 @@ def _extract_features(
         lemma_pos = _lemma_pos(wv.lemmas, wv.pos)
         lemmalar = [lem for lem, _ in lemma_pos]
         l_freqs, l_N, l_V, l_items = rank_word_freq_table(lemmalar, lang)
-        h = h_point(l_freqs)
+        # Measures built on h and L get the unrounded values; only the outputs are rounded
+        # (2026-12-10, Efe), as for rr_mcintosh below.
+        h = _h_point_unrounded(l_freqs)
         f1 = int(l_freqs[0]) if l_V else 0
-        feats["h_point"] = h
+        feats["h_point"] = h_point(l_freqs)
         feats.update(vocab_richness_r1(l_freqs, l_N, h))
         feats.update(vocab_richness_r4(l_freqs, l_N, l_V))
         rr = repeat_rate(l_freqs, l_N)
@@ -382,7 +386,7 @@ def _extract_features(
         egri = curve_length(l_freqs)
         feats.update(egri)
         feats.update(curve_length_indicator(l_freqs, h))
-        feats.update(lambda_pa(egri["curve_length"], l_N))
+        feats.update(lambda_pa(_curve_length_unrounded(l_freqs), l_N))
         feats.update(adjusted_modulus(f1, l_V, h, l_N))
         feats.update(writers_view(f1, l_V, h))
         feats.update(thematic_concentration(l_items, lemma_pos, h, lang))
