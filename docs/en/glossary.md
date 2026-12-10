@@ -52,7 +52,7 @@ documentation.
 |---|---|---|
 | **word** | sözcük | A whitespace-separated piece with edge punctuation stripped, containing a letter or digit; the word the tool counts |
 | **sentence** | tümce | A unit ending in `. ? ! …`; `:` only when a new sentence follows |
-| **corpus** | derlem | Texts analyzed together |
+| **corpus** | derlem | Texts selected and brought together for a purpose |
 | **measure** | ölçü | A calculation proposed in the literature (MTLD, the Ateşman formula) |
 | **lexical diversity** | sözcüksel çeşitlilik | How many different words a text uses (TTR, MATTR, MTLD) |
 | **lexical richness** | sözcüksel zenginlik | The breadth of the vocabulary; covers the diversity and frequency measures |

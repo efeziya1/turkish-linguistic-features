@@ -36,16 +36,10 @@ pip install "wordfreq>=3.0"
 
 Akana (Türkçe biçimbirim çözümleyicisi) araçla birlikte kendiliğinden kurulur.
 
-!!! note "Türkçe model"
+!!! note "Türkçe spaCy modeli"
 
-    Model yüklenirken `W094` uyarısı çıkar; zararsızdır. Paket dosyasının adındaki
-    sürüm (`1.0`) içindeki sürümden (`3.4.2`) farklıdır; `pip` bunu sorun etmez.
-
-Kurulum şöyle doğrulanır:
-
-```bash
-python -c "import spacy; spacy.load('tr_core_news_md'); print('tamam')"
-```
+    `tr_core_news_md` yüklenirken spaCy `W094` uyarısı verir; zararsızdır. Paket dosyasının
+    adındaki sürüm (`1.0`) içindeki sürümden (`3.4.2`) farklıdır; `pip` bunu sorun etmez.
 
 ## 3. İlk ölçüm
 
@@ -68,11 +62,10 @@ print(len(oz))
 
 Metnin ilk tümcesi Chomsky'nin *Syntactic Structures* (1957) kitabındandır.
 
-`lang` verilmezse varsayılan `"tr"` olur. Bu parametre atlanırsa İngilizce metin Türkçe model ve
-Türkçe öznitelik kümesiyle çözümlenir. İngilizce metin için her zaman `lang="en"` yazılmalıdır.
+`lang` verilmezse varsayılan `"tr"` olur. İngilizce metin için her zaman `lang="en"` yazılmalıdır.
 
 `analyze` **düz bir sözlük** döndürür. Anahtarlar öznitelik (İng. *feature*) adları, değerler
-sayılardır. İç içe yapı ve özel sınıf yoktur. Sonucu kullanmak için `pandas` gerekmez.
+sayılardır.
 
 ## 4. Çıktıyı okumak
 
@@ -92,12 +85,15 @@ Birkaç özniteliğin anlattığı:
 
 | Anahtar | Değer | Okunuşu |
 |---|---|---|
-| `ttr` | 0.96 | Tür/türce oranı (İng. *type-token ratio*). 25 sözcüğün 24'ü farklı; yalnız `bu` iki kez geçiyor. Kısa metinde TTR 1'e yakındır, metin uzadıkça düşer. |
+| `ttr` | 0.96 | Tür/türce oranı (İng. *type-token ratio*). Farklı sözcüklerin sayısı bütün sözcüklerin sayısına bölünür. Metin uzunluğundan etkilenir, metin uzadıkça düşer. |
 | `word_len_mean` | 6.04 | Sözcük başına 6,04 karakter. |
 | `sent_len_mean` | 8.3333 | Tümce başına 8,33 sözcük. |
 | `syllable_mean` | 2.48 | Sözcük başına 2,48 seslem (İng. *syllable*). |
 | `atesman` | 77.441 | Ateşman (1997) okunabilirlik puanı. Olağan düzyazının puanı 0 ile 100 arasındadır, ama formül bu aralığın dışına da çıkabilir. 70–89 arası "kolay" sayılır. |
 | `entropy` | 3.163424 | Sözcük dağılımının Shannon entropisi. Sözcüklerin metne ne kadar çeşitli ve dengeli dağıldığını gösterir. Doğal logaritmayla (nat birimiyle) hesaplanır. |
+
+Kaynağı bir yorum veren özniteliklerde bu yorum `describe_feature`'ın `interpretation` alanında durur.
+Örneğin `tlf.describe_feature("atesman")["interpretation"]`.
 
 ## 5. Neden bazı değerler `nan`?
 
@@ -130,10 +126,10 @@ Covington & McFall (2010); default window 50 — C&M recommend a window of 500 (
 Covington, M. A., & McFall, J. D. (2010). Cutting the Gordian knot: The moving-average type–token ratio (MATTR). Journal of Quantitative Linguistics, 17(2), 94–100. DOI 10.1080/09296171003643098
 ```
 
-`references` (kaynakça kaydı, İng. *reference*) kaynakçaya kopyalanacak kayıttır.
-`citation` (künye, İng. *citation*) kısa gösterimdir ve **neyin bilinmediğini de söyler**.
+`references` (kaynakça kaydı) kaynakçaya kopyalanacak kayıttır.
+`citation` (künye) kısa gösterimdir ve **neyin bilinmediğini de söyler**.
 Yukarıdaki örnekte varsayılan pencere boyunun kaynaktan gelmediği açıkça yazılıdır.
-`describe_feature`'ın verdiği öbür alanlar (formül, ölçek, gereken en az veri…): [Bir özniteliğin kaynağını
+`describe_feature`'ın verdiği diğer alanlar (formül, ölçek, gereken en az veri…): [Bir özniteliğin kaynağını
 bulmak](nasil/kunye.md).
 
 ## 7. Bir derlemi tabloya çevirmek
@@ -154,29 +150,8 @@ satirlar = tlf.analyze_corpus("derlem/", lang="tr")
 tlf.save_csv(satirlar, "oznitelikler.csv")
 ```
 
-**Dosya nereye kaydedilir?** Yalnız dosya adı yazılırsa (`"oznitelikler.csv"`), dosya Python'un
-çalıştırıldığı klasöre kaydedilir. Bu klasör terminalde `python betik.py` komutunun verildiği
-klasör, Jupyter'de defterin bulunduğu klasördür. `"derlem/"` gibi bir
-klasör adı da bu klasörde aranır. Başka bir yere kaydetmek için tam yol yazılır:
-`"C:/Users/kullanici/Desktop/oznitelikler.csv"`. Aynı adda bir dosya varsa üzerine yazılır.
-
-Tabloda her dosya bir satır olur: 3 satır, 239 sütun. 239 sütun = 236 öznitelik + üç
-kimlik sütunu:
-
-```text
-label=yazar_a  source=metin1     segment_id=0
-label=yazar_a  source=metin2     segment_id=0
-label=yazar_b  source=metin3     segment_id=0
-```
-
-`label` klasör adıdır (çoğu çalışmada yazar ya da sınıf), `source` dosya
-adıdır. CSV'nin ilk satırı:
-
-```text
-label,source,segment_id,lemma_count,word_count,word_len_mean,word_letter_mean,en...
-```
-
-Bu dosya `pandas`, R ya da SPSS ile doğrudan açılabilir.
+Her metin tabloda bir satır olur. Klasör düzenleri, sütunlar ve dosyanın nereye kaydedildiği:
+[Derlemi CSV'ye çıkarmak](nasil/korpus.md).
 
 ## Bitti — sırada ne var
 

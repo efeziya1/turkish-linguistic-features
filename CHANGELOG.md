@@ -4,7 +4,8 @@
 
 This release replaces the Turkish morphological analyzer: Akana instead of Zeyrek. Keys that
 came from Zeyrek are renamed, and Turkish morphology, lemma and part-of-speech values change.
-Code that reads `zeyrek_*` keys or selects the `morphological_zeyrek` group must be updated.
+Code that reads `zeyrek_*` keys or `lemma_count`, or selects the `morphological_zeyrek` group,
+must be updated.
 Keys: Turkish 236, English 202: both languages now count the same 32 letters (`char_*`).
 The Turkish lemma is now the stem (dictionary entry plus derivational suffixes), so
 lemma-based values change.
@@ -74,6 +75,8 @@ lemma-based values change.
 - **Renamed:** the 23 `zeyrek_*` keys are now `akana_*`; the group `morphological_zeyrek` is
   now `morphological_akana`; the rule source `zeyrek` in `describe_feature(key)["definitions"]`
   is now `akana`.
+- **Renamed:** `lemma_count` is now `lemma_type_count`. It counts distinct lemmas, as
+  `type_count` counts distinct words.
 - **Turkish proper nouns come from Akana's named entity recognizer.** Words inside a person,
   place or organization name are tagged `PROPN`, whatever spaCy's tag; `syntactic` keeps spaCy's
   tags. On the test sections of ten UD Turkish treebanks (85,629 words), proper-noun F1 rises from
@@ -115,7 +118,7 @@ lemma-based values change.
   after `bkz.` did. On the 57 TOMA texts one text changes (62 → 63 sentences).
 - **The Turkish lemma is the stem:** the dictionary entry plus derivational suffixes
   (`gazetecilerin` → `gazeteci`; `önemli` stays `önemli`, it used to be `önem`). Lemma-based keys
-  change slightly (`wordfreq_*`, `*_variation`, `lemma_count`, frequency-structure keys,
+  change slightly (`wordfreq_*`, `*_variation`, `lemma_type_count`, frequency-structure keys,
   `kalyoncu_ttr`). Verbs are still written without -mak/-mek; wordfreq looks them up with it.
 - **n-grams:** an uppercase item with a `+` also matches words derived from it (`GAZETE+` →
   `gazeteci`, `gazetecilik`); `GAZETE` matches `gazete` and its inflected forms only. `custom_ngrams` are counted even when `groups` leaves them out.
@@ -187,6 +190,8 @@ lemma-based values change.
 - `akana_suffix_bigram_entropy` and `brevity_b_window` are tool-specific (🔧) in the
   verification report: the formula comes from a source, and applying it here is this
   library's decision. They are no longer counted as verification candidates.
+- **`analyze_corpus(show_progress=True)`** prints the segment number (`#0`) only when
+  `segment_size` is given.
 
 ### Removed
 

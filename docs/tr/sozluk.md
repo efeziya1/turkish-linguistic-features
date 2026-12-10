@@ -51,7 +51,7 @@ Belgeler boyunca bu karşılıklar kullanılır. Her sayfada bir terim ilk geçt
 |---|---|---|
 | **sözcük** | word | Boşlukla ayrılan, kenar noktalaması atılan, harf ya da rakam içeren birim; aracın saydığı sözcük |
 | **tümce** | sentence | `. ? ! …` ile biten birim; `:` yalnız ardından yeni tümce geliyorsa |
-| **derlem** | corpus | Birlikte çözümlenen metinler |
+| **derlem** | corpus | Belli bir amaçla seçilip bir araya getirilmiş metinler |
 | **ölçü** | measure | Alanyazında önerilmiş bir hesaplama (MTLD, Ateşman formülü) |
 | **sözcüksel çeşitlilik** | lexical diversity | Metinde ne kadar farklı sözcük kullanıldığı (TTR, MATTR, MTLD) |
 | **sözcüksel zenginlik** | lexical richness | Sözcük dağarının genişliği; çeşitlilik ve sıklık ölçülerini kapsar |

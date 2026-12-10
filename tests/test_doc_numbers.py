@@ -195,13 +195,9 @@ CLAIMS = [
     ("docs/tr/baslangic.md", r"```text\n(?P<tr_keys>\d+)\n```"),
     ("docs/tr/baslangic.md", r"\(`Kısa bir tümce\.`\) (?P<tr_keys>\d+)\s+öznitelikten "
                              r"\*\*(?P<tr_short_nan>\d+)'\w+\*\*"),
-    ("docs/tr/baslangic.md", r"(?P<tr_csv_columns>\d+) sütun\. (?P<tr_csv_columns__b>\d+) sütun = "
-                             r"(?P<tr_keys>\d+) öznitelik"),
     ("docs/en/getting-started.md", r"```text\n(?P<en_keys>\d+)\n```"),
     ("docs/en/getting-started.md", r"\(`A short sentence\.`\) \*\*(?P<en_short_nan>\d+) of\s+"
                                    r"(?P<en_keys>\d+)\*\*"),
-    ("docs/en/getting-started.md", r"(?P<en_csv_columns>\d+) columns \((?P<en_keys>\d+) "
-                                   r"features plus three"),
     # ── how-to ─────────────────────────────────────────────────────────
     ("docs/tr/nasil/tek-metin.md", r"len\(tr\)\s+# (?P<tr_keys>\d+)\nlen\(en\)\s+# "
                                    r"(?P<en_keys>\d+)"),
@@ -227,10 +223,10 @@ CLAIMS = [
     ("docs/tr/nasil/tek-metin.md", r"\"lexical\"\]\)\nlen\(oz\)\s+# (?P<readability_lexical>\d+)"),
     ("docs/en/how-to/single-text.md", r"\"lexical\"\]\)\nlen\(oz\)\s+# "
                                       r"(?P<readability_lexical>\d+)"),
-    ("docs/tr/nasil/korpus.md", r"(?P<tr_csv_columns>\d+) sütun\. (?P<tr_csv_columns__b>\d+) "
-                                r"sütun = (?P<tr_keys>\d+) öznitelik"),
-    ("docs/en/how-to/corpus.md", r"(?P<tr_csv_columns>\d+) columns\. (?P<tr_csv_columns__b>\d+) "
-                                 r"columns = (?P<tr_keys>\d+) features"),
+    ("docs/tr/nasil/korpus.md", r"(?P<tr_csv_columns>\d+) sütun\. İlk üç sütun[^.]*\.\s+Kalan\s+"
+                                r"(?P<tr_keys>\d+) sütun"),
+    ("docs/en/how-to/corpus.md", r"(?P<tr_csv_columns>\d+) columns\. The first three[^.]*\.\s+"
+                                 r"The other (?P<tr_keys>\d+) are"),
     ("docs/tr/nasil/kunye.md", r"Türkçedeki (?P<tr_keys>\d+) anahtarın \*\*(?P<tr_uncited>\d+)'"),
     ("docs/en/how-to/citations.md", r"\*\*(?P<tr_uncited>\d+) of the (?P<tr_keys>\d+)\*\* Turkish "
                                     r"keys"),
@@ -342,7 +338,8 @@ CLAIMS = [
     ("docs/en/explanation/nan.md", r"\*\*(?P<en_short_nan>\d+) of (?P<en_keys>\d+)\*\*"),
 ]
 
-# The group table in both single-text pages: | `group` | … | count |
+# The group table in both single-text pages: | `group` | … | Turkish | English |
+# ("—" where the group is not produced for English).
 GRUP_TABLOSU = ["docs/tr/nasil/tek-metin.md", "docs/en/how-to/single-text.md"]
 
 
@@ -368,10 +365,12 @@ def test_doc_number_matches_the_code(facts, iddia):
 @pytest.mark.parametrize("dosya", GRUP_TABLOSU)
 def test_group_table_counts(facts, dosya):
     metin = (KOK / dosya).read_text(encoding="utf-8")
-    satirlar = re.findall(r"^\| `(\w+)` \|.*\| (\d+) \|$", metin, flags=re.M)
+    satirlar = re.findall(r"^\| `(\w+)` \|.*\| (\d+) \| (\d+|—) \|$", metin, flags=re.M)
     assert len(satirlar) >= 12, f"{dosya}: group table not found"
-    yanlis = [f"{g}: {n} ≠ {facts.get(f'tr_group_{g}')}" for g, n in satirlar
-              if int(n) != facts.get(f"tr_group_{g}")]
+    yanlis = [f"{g}: {n} ≠ {facts.get(f'{lang}_group_{g}')} ({lang})"
+              for g, *sayilar in satirlar
+              for lang, n in zip(("tr", "en"), sayilar, strict=True)
+              if (None if n == "—" else int(n)) != facts.get(f"{lang}_group_{g}")]
     assert not yanlis, f"{dosya}: " + "; ".join(yanlis)
 
 

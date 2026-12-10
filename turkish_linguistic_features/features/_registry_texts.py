@@ -49,7 +49,7 @@ __all__ = [
 # Anahtar → NE ölçtüğü.
 FEATURE_DESCRIPTIONS: dict[str, str] = {
     # ── lexical ─────────────────────────────────────────────────
-    'lemma_count': 'number of distinct lemmas',
+    'lemma_type_count': 'number of distinct lemmas',
     'word_count': 'number of words',
     'type_count': 'number of distinct words (V)',
     'hapax_count': 'number of words occurring once (V1)',
@@ -283,7 +283,7 @@ FEATURE_DESCRIPTIONS: dict[str, str] = {
 # satırı var.
 FEATURE_FORMULAS: dict[str, str] = {
     # ── lexical ─────────────────────────────────────────────────
-    'lemma_count': 'V over lemmas',
+    'lemma_type_count': 'V over lemmas',
     'word_count': 'words',
     'type_count': 'V',
     'hapax_count': 'V1',
@@ -561,7 +561,7 @@ FEATURE_FORMULAS: dict[str, str] = {
 # Anahtar → ölçüm şartı. Sağlanmazsa değer NaN (K4).
 FEATURE_REQUIRES: dict[str, str] = {
     # ── lexical ─────────────────────────────────────────────────
-    'lemma_count': 'at least 1 word',
+    'lemma_type_count': 'at least 1 word',
     'word_count': 'non-empty text (0 when it has no words)',
     'type_count': 'non-empty text (0 when it has no words)',
     'hapax_count': 'non-empty text (0 when it has no words)',

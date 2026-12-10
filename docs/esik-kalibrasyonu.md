@@ -87,9 +87,9 @@ ortalama 20,48 sözcüktür. Bu, Ateşman'ın Flesch'e dayanarak İngilizce içi
 sözcükten uzundur, ama Flesch'in (1948, s.230) metin türüne göre verdiği 8-29 sözcük
 aralığının içindedir; fark büyük olasılıkla metin türünden gelir.
 
-## Eşikler öbür dilde nereye düşer
+## Eşikler diğer dilde nereye düşer
 
-Bir dilin eşiği öbür dilin köşe yazılarına uygulanınca tümcelerin çok farklı bir payını
+Bir dilin eşiği diğer dilin köşe yazılarına uygulanınca tümcelerin çok farklı bir payını
 ayırır:
 
 | Eşik | Kendi dilinde | Öbür dilde |
@@ -99,7 +99,7 @@ ayırır:
 | İngilizce kısa (8 sözcükten kısa) | %12,4 | Türkçede %40,9 |
 | İngilizce uzun (32 sözcükten uzun) | %14,7 | Türkçede %1,7 |
 
-Hiçbir eşik öbür dilde kendi dilindeki yüzdeliğe denk gelmez. Yani aynı adı taşıyan
+Hiçbir eşik diğer dilde kendi dilindeki yüzdeliğe denk gelmez. Yani aynı adı taşıyan
 öznitelik, ortak bir eşikle iki dilde aynı şeyi ölçmez.
 
 ## Kapsam sınırı

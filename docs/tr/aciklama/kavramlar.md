@@ -33,7 +33,7 @@ Ad, özniteliğin ne ölçtüğünü söyler:
 |---|---|---|
 | `…_ratio` | 0 ile 1 arası pay | `hapax_ratio`, `pos_noun_ratio` |
 | `…_mean`, `…_median` | Ortalama, ortanca (İng. *median*) | `sent_len_mean`, `sent_len_median` |
-| `…_count` | Sayım | `word_count`, `sent_count`, `lemma_count` |
+| `…_count` | Sayım | `word_count`, `sent_count`, `lemma_type_count` |
 | Alanyazındaki adı | Adı yerleşik ölçü; `_ratio` almaz | `ttr`, `mattr`, `yule_k`, `posddev` |
 
 Biçimbilimsel öznitelikler iki çözümleyiciden (İng. *analyzer*) gelir. spaCy'nin
@@ -84,14 +84,14 @@ Her özniteliğin bir ölçeği (İng. *scale*) vardır:
 | `score` | Formülün ürettiği puan; sabit bir aralığı yok | `atesman`, `yule_k`, `mtld` |
 | `length` | Birimi harf, karakter, sözcük ya da tümce olan ortalama uzunluk | `word_len_mean`, `sent_len_mean` |
 | `nats` | Nat cinsinden entropi (doğal logaritma; araçtaki bütün logaritmalar ln) | `entropy`, `punct_entropy` |
-| `count` | Sayım | `lemma_count` |
+| `count` | Sayım | `lemma_type_count` |
 
 ## Sözcük ve tümce
 
 Bir özniteliğin değeri sözcüğün, tümcenin ve seslemin nasıl sayıldığına bağlıdır.
 Öznitelikler sözcüğü ve tümceyi aracın kendi kuralıyla sayar, modelin türcesiyle
 (İng. *token*) değildir. Bunlar **varsayılan sözcük** ve **varsayılan tümcedir**; bu adları
-kullanan öbür sayfalar buraya gönderir.
+kullanan diğer sayfalar buraya gönderir.
 
 ### Sözcük
 
@@ -298,7 +298,7 @@ tek türdür.
 - **`*_variation` ölçüleri.** Kaynakları bu ölçüleri sözlükbirimle tanımlar (Lu 2012).
 - **`wordfreq_mean` ve `wordfreq_rare_ratio`.** Sıklık listesinde Türkçe çekimli biçimler
   yoktur.
-- **`lemma_count` ve `surface_per_lemma`.** Adları gereği.
+- **`lemma_type_count` ve `surface_per_lemma`.** Adları gereği.
 
 Sözlükbirimi Türkçede Akana, İngilizcede spaCy verir. Bir özniteliğin neyi tür saydığı
 `describe_feature(key)["definitions"]` ile görülür.

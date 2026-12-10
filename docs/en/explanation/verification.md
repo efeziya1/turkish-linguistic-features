@@ -174,7 +174,7 @@ Five examples:
 
 | Feature | Definition | What belongs to the source |
 |---|---|---|
-| ⚪ `lemma_count` | number of different lemmas in the text | — (no source) |
+| ⚪ `lemma_type_count` | number of different lemmas in the text | — (no source) |
 | ⚪ `sent_syllable_mean` | mean syllables per sentence | — (no source) |
 | 🔧 `sent_len_entropy` | Shannon entropy (nats) of the distribution of sentence lengths | the entropy formula — Shannon (1948) |
 | 📐 `short_sent_ratio` | sentences shorter than 4 words / sentences (8 in English) | the threshold value — [threshold calibration](../../threshold-calibration.md) |

@@ -317,7 +317,7 @@ def _extract_features(
         feats.update({
             # `lemma_tokens` zaten noktalamasız (T21). Lemma yoksa
             # "ölçüldü ve sıfır çıktı" değil, ölçülemedi (K4).
-            "lemma_count": float(len(set(wv.lemmas))) if wv.lemmas else math.nan,
+            "lemma_type_count": float(len(set(wv.lemmas))) if wv.lemmas else math.nan,
             # Varsayılan kelime sayısı (2026-10-08, Efe): sayımları (ngram_*_count)
             # kelimeye bölmek isteyen için. Boş metin ölçülemez (K4); yalnız
             # noktalamadan oluşan metinde 0 gerçek sayımdır.

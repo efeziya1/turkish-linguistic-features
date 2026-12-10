@@ -33,7 +33,7 @@ A name is built so that it says what the feature measures:
 |---|---|---|
 | `…_ratio` | A share between 0 and 1 | `hapax_ratio`, `pos_noun_ratio` |
 | `…_mean`, `…_median` | Mean, median | `sent_len_mean`, `sent_len_median` |
-| `…_count` | A count | `word_count`, `sent_count`, `lemma_count` |
+| `…_count` | A count | `word_count`, `sent_count`, `lemma_type_count` |
 | The name in the literature | An established measure; no `_ratio` | `ttr`, `mattr`, `yule_k`, `posddev` |
 
 The morphological features come from two analyzers. Those from spaCy's Universal
@@ -88,7 +88,7 @@ Every feature has a scale:
 | `score` | A formula score with no fixed range | `atesman`, `yule_k`, `mtld` |
 | `length` | A mean length in letters, characters, words or sentences | `word_len_mean`, `sent_len_mean` |
 | `nats` | Entropy in nats (natural logarithm; every logarithm in the tool is ln) | `entropy`, `punct_entropy` |
-| `count` | A count | `lemma_count` |
+| `count` | A count | `lemma_type_count` |
 
 ## Word and sentence
 
@@ -297,7 +297,7 @@ Some features count types as lemmas. For them, `book` and `books` are one type.
 - **The `*_variation` measures.** Their source defines them on lemmas (Lu 2012).
 - **`wordfreq_mean` and `wordfreq_rare_ratio`.** The frequency list has no Turkish inflected
   forms.
-- **`lemma_count` and `surface_per_lemma`.** By their names.
+- **`lemma_type_count` and `surface_per_lemma`.** By their names.
 
 Lemmas come from Akana for Turkish and from spaCy for English. What a feature counts as a
 type is given by `describe_feature(key)["definitions"]`.

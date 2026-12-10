@@ -90,7 +90,7 @@ tlf.ngram_matches("Eski ev yıkıldı. Büyük bahçe kaldı.", ["ADJ", "NOUN"])
 
 Given a whole number `n` instead of a phrase, every run of `n` words in the
 text is listed with its count, by lowercased written form, counted the same way
-(within a sentence, overlaps included). `top` keeps only the `top` most frequent
+(within a sentence, overlaps included). `top=N` keeps only the N most frequent
 entries, with a phrase or a number; ties keep the order of first occurrence.
 
 ```python

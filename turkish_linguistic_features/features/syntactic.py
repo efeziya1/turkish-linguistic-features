@@ -319,7 +319,7 @@ def paragraph_stats(raw_text: str, cumleler: list[list[str]],
     Paragraf yoksa hepsi NaN; cümle yoksa ``sents_per_para_mean`` NaN.
     CV'ler 2026-10-07'de kaldırıldı (Efe).
 
-    Çok cümleli bir metin tek paragraf çıkıyorsa ``ParagraphStructureWarning``
+    1000 sözcüğü geçen bir metin tek paragraf çıkıyorsa ``ParagraphStructureWarning``
     basılır — sayılar değişmez (2026-09-24, Efe). Girdide paragraf sınırı
     olmaması yaygın: PDF/EPUB dökümlerinde satır sonları silinmiş oluyor ve
     ``para_len_mean`` sessizce bütün metnin kelime sayısına eşitleniyor.

@@ -100,7 +100,7 @@ d["citation"], d["references"]
 A `citation` of `None` means the key is **not a literature
 measure**; it is a plain definition: `punct_dash_ratio` ("dashes / all punctuation marks"),
 `uppercase_ratio` ("share of words that start with a capital"),
-`lemma_count` ("number of distinct lemmas"). Keys that count the categories of an external tag scheme do
+`lemma_type_count` ("number of distinct lemmas"). Keys that count the categories of an external tag scheme do
 have a citation, pointing at the scheme (`case_loc_ratio` → UD;
 `akana_case_loc_ratio` → Akana).
 

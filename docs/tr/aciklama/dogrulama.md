@@ -169,7 +169,7 @@ tlf.describe_feature("sent_len_entropy")["formula"]
 
 | Öznitelik | Tanım | Kaynağa ait olan |
 |---|---|---|
-| ⚪ `lemma_count` | metindeki farklı sözlükbirim sayısı | — (kaynağı yok) |
+| ⚪ `lemma_type_count` | metindeki farklı sözlükbirim sayısı | — (kaynağı yok) |
 | ⚪ `sent_syllable_mean` | tümce başına ortalama seslem | — (kaynağı yok) |
 | 🔧 `sent_len_entropy` | tümce uzunluklarının dağılımının Shannon entropisi (nat) | entropi formülü — Shannon (1948) |
 | 📐 `short_sent_ratio` | 4 sözcükten kısa tümce / tümce (İngilizcede 8) | eşik değeri — [eşik kalibrasyonu](../../esik-kalibrasyonu.md) |

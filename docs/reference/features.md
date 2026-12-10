@@ -83,7 +83,7 @@ published is a separate question — see the
 
 | Key | Description | Interpretation | Formula | Requires | Source |
 |---|---|---|---|---|---|
-| `lemma_count` | number of distinct lemmas |  | `V over lemmas` | at least 1 word | — |
+| `lemma_type_count` | number of distinct lemmas |  | `V over lemmas` | at least 1 word | — |
 | `word_count` | number of words |  | `words` | non-empty text (0 when it has no words) | de Vel (2000) Table 2, attribute 1 "Total number of words"; Zheng et al. (2006) Table 3, p.385, no. 54 "Total number of words (M)" |
 | `type_count` | number of distinct words (V) |  | `V` | non-empty text (0 when it has no words) | Tweedie & Baayen (1998) p.325, the vocabulary size V(N); Zheng et al. (2006) Table 3, p.385, no. 60 "Total different words/M", here not divided by M |
 | `hapax_count` | number of words occurring once (V1) |  | `V1` | non-empty text (0 when it has no words) | Tweedie & Baayen (1998) p.325, V(1, N) "the number of hapax legomena"; Zheng et al. (2006) Table 3, p.385, no. 61 "Hapax legomena" ("Frequency of once-occurring words") |

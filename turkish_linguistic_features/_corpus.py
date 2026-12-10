@@ -69,7 +69,8 @@ def analyze_corpus(path: str | Path, lang: str = "tr",
         Olduğu gibi ``analyze()``'a geçer; anlamları orada.
     show_progress
         Parça sayacı yazdırılsın mı: ``[12/87] Başlık #3`` (kaynak adı, uzantısız;
-        ``#`` parça numarası).
+        ``#`` parça numarası). ``segment_size`` verilmediyse parça numarası yazılmaz:
+        ``[12/87] Başlık`` (2026-12-10, Efe).
         Varsayılan ``False`` — kütüphane kendiliğinden ekrana yazmaz.
 
         ``analyze()``'a **her zaman** ``show_progress=False`` geçilir:
@@ -122,7 +123,8 @@ def analyze_corpus(path: str | Path, lang: str = "tr",
     satirlar: list[dict[str, object]] = []
     for i, kayit in enumerate(kayitlar, 1):
         if show_progress:
-            print(f"  [{i}/{len(kayitlar)}] {kayit['source']} #{kayit['segment_id']}")
+            parca = f" #{kayit['segment_id']}" if segment_size is not None else ""
+            print(f"  [{i}/{len(kayitlar)}] {kayit['source']}{parca}")
         # Parça parça `analyze`, toplu `nlp.pipe()` değil: ölçüldü (2026-10-09, Efe), toplam süreyi
         # TR'de %1,6, EN'de %4 kısaltıyordu; süre çözümlemede ve öznitelik hesabında. Bu yüzden
         # `Preprocessor.process_many` kaldırıldı.

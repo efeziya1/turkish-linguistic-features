@@ -88,6 +88,16 @@ def test_show_progress_acikken_parca_sayaci(tmp_path, capsys):
     cikti = capsys.readouterr().out
     assert f"[1/{len(satirlar)}]" in cikti
     assert cikti.count("[") == len(satirlar), "her parça için bir satır"
+    assert " #0" in cikti
+
+
+def test_show_progress_parcalanmadan_numara_yok(tmp_path, capsys):
+    """``segment_size`` yoksa satırda parça numarası (``#0``) yazılmaz (2026-12-10, Efe)."""
+    _korpus_yaz(tmp_path)
+    satirlar = analyze_corpus(tmp_path, lang="tr", show_progress=True)
+    cikti = capsys.readouterr().out
+    assert cikti.count("[") == len(satirlar)
+    assert "#" not in cikti
 
 
 def test_save_csv_zinciri_kapatiyor(tmp_path):

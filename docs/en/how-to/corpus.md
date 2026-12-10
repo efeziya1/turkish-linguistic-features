@@ -28,11 +28,19 @@ corpus/
 Note: in a name like `text_1.txt` the first part also becomes the label (label `"text"`,
 source `"1"`). The two layouts can coexist in one folder.
 
-**3. A single CSV or TSV file** — `analyze_corpus("corpus.csv")`. Each row is one text. The
-column headers are `text`, `label` and `source`; the Turkish ones are accepted too
-(`metin`, `etiket`, `kaynak`). Only the text column is required; without a `source` column, or
-where a row's `source` cell is empty, the row's `source` is the file name and the row number,
-header not counted (`corpus.csv` → `corpus-1`, `corpus-2`…). A `.tsv` file is read as tab-separated.
+**3. A single CSV or TSV file** — `analyze_corpus("corpus.csv")`. Each row is one text:
+
+```text
+text,label,source
+"The old house fell. …",author_a,text1     → label "author_a", source "text1"
+"I will come tomorrow. …",author_b,        → label "author_b", source "corpus-2"
+```
+
+- Only the `text` column is required.
+- The headers may also be in Turkish: `metin`, `etiket`, `kaynak`.
+- If `source` is empty or the column is missing, the row's `source` is the file name and the
+  row number (`corpus-1`, `corpus-2`…). The header row is not counted.
+- In a `.tsv` file the columns are separated by tabs.
 
 ??? note "All accepted headers"
 
@@ -44,12 +52,11 @@ header not counted (`corpus.csv` → `corpus-1`, `corpus-2`…). A `.tsv` file i
 
     Upper or lower case and spaces at either end do not matter (`TEXT`, `Metin`).
 
-The label does not have to be an author: period, genre, grade level, experimental arm,
-whatever you are measuring.
+Files must be **UTF-8**. If any file is not UTF-8, the analysis does not start. The error
+message lists every file that is not UTF-8 by name.
 
-Files must be **UTF-8**; if any is not, you get a list of all of them before the analysis
-starts. If an error occurs while a text is analyzed, the run stops and the message says
-which file it stopped at.
+If an error occurs while a text is analyzed, the run stops. The error message says which file
+it stopped at.
 
 ## Two calls
 
@@ -60,12 +67,16 @@ rows = tlf.analyze_corpus("corpus/", lang="tr")
 tlf.save_csv(rows, "features.csv")
 ```
 
-Where the file is saved: [Tutorial, step 7](../getting-started.md#7-turn-a-corpus-into-a-table).
+**Where is the file saved?** If you give only a file name (`"features.csv"`), the file is saved in
+the folder you run Python from. This is the folder where you typed `python script.py` in the
+terminal, or the notebook's folder in Jupyter. A folder name such as `"corpus/"` is looked up in
+this folder too. To save it elsewhere, give the full path:
+`"C:/Users/yourname/Desktop/features.csv"`. A file with the same name is overwritten.
 
 ## What comes out
 
-One row per file: 3 rows, 239 columns. 239 columns = 236 features plus three identity
-columns:
+One row per file: 3 rows, 239 columns. The first three columns say which text the row
+belongs to. The other 236 are the features:
 
 ```text
 label=author_a  source=text1     segment_id=0  ttr=1.0
@@ -82,45 +93,43 @@ label=author_b  source=text3     segment_id=0  ttr=1.0
 The CSV header:
 
 ```text
-label,source,segment_id,lemma_count,word_count,word_len_mean,word_letter_mean,en...
+label,source,segment_id,features...
 ```
 
 ## Watch progress
 
-For a large corpus:
+`show_progress=True` prints one line for each text analyzed. For a large corpus it shows how far
+the run has got:
 
 ```python
 rows = tlf.analyze_corpus("corpus/", lang="tr", show_progress=True)
 ```
 
 ```text
-  [1/3] text1 #0
-  [2/3] text2 #0
-  [3/3] text3 #0
+  [1/3] text1
+  [2/3] text2
+  [3/3] text3
 ```
+
+The numbers in brackets are the position and the total number of texts. Then comes the file
+name (`source`). If the texts are split into segments, the segment number follows after `#`.
 
 ## Split files into segments
 
-```python
-rows = tlf.analyze_corpus("corpus/", lang="tr", segment_size=1000)
-```
-
-For example, in a folder `one_file/` holding a single 648-word file:
+`segment_size=N` splits each file into segments of N words. Each segment becomes a separate row
+of the table. For example, in a folder `one_file/` holding a single 648-word file:
 
 ```python
-whole    = tlf.analyze_corpus("one_file/", lang="tr")
-segments = tlf.analyze_corpus("one_file/", lang="tr", segment_size=200)
-print(len(whole), len(segments))
+rows = tlf.analyze_corpus("one_file/", lang="tr", segment_size=200)
+print(len(rows))
 ```
-
-Output:
 
 ```text
-1 3
+3
 ```
 
-648 ÷ 200 = 3 full segments; the remaining 48 words are dropped under the
-default `min_fill=1.0`.
+Segments of 200 words give 3 full segments. The remaining 48 words are dropped, because the
+default `min_fill=1.0` keeps only full segments.
 
 A working example that compares sentence-length distributions across labels:
 [`examples/05_cumle_ritmi.py`](https://github.com/efeziya1/turkish-linguistic-features/blob/main/examples/05_cumle_ritmi.py).
@@ -129,8 +138,6 @@ A working example that compares sentence-length distributions across labels:
 
     `segment_size=1000` splits **each file separately** into 1000-word
     chunks. It does not concatenate the corpus and cut every 1000 words.
-    So every file leaves a remainder shorter than `segment_size`, and with the
-    default `min_fill=1.0` that remainder is **discarded**.
 
     Why and when to segment →
     [Split a text into segments](segmenting.md).

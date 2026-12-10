@@ -179,7 +179,7 @@ FEATURE_WORD: dict[str, str | None] = {
 
 # ── öteki terimler: (grup tablosu, öznitelik tablosu) ─────────────────
 
-_TYPE_LEMMA = ("lemma_count", "noun_variation", "verb_variation", "adj_variation",
+_TYPE_LEMMA = ("lemma_type_count", "noun_variation", "verb_variation", "adj_variation",
                "adv_variation", "wordfreq_mean", "wordfreq_rare_ratio", "surface_per_lemma")
 
 TERMS: dict[str, tuple[dict[str, str | None], dict[str, str | None]]] = {

@@ -35,16 +35,10 @@ pip install "wordfreq>=3.0"
 
 Akana (the Turkish morphological analyzer) is installed automatically with the tool.
 
-!!! note "The Turkish model"
+!!! note "The Turkish spaCy model"
 
-    Loading the model shows a `W094` warning; it is harmless. The version in the package file's
-    name (`1.0`) differs from the one inside it (`3.4.2`); `pip` does not mind.
-
-Check the install:
-
-```bash
-python -c "import spacy; spacy.load('en_core_web_sm'); print('ok')"
-```
+    Loading `tr_core_news_md` makes spaCy show a `W094` warning; it is harmless. The version in
+    the package file's name (`1.0`) differs from the one inside it (`3.4.2`); `pip` does not mind.
 
 ## 3. Your first measurement
 
@@ -67,11 +61,9 @@ print(len(oz))
 
 The first sentence is from Chomsky's *Syntactic Structures* (1957).
 
-`lang` defaults to `"tr"`. Leave it out and English text is analyzed with the
-Turkish model and the Turkish feature set, so always pass `lang="en"`.
+`lang` defaults to `"tr"`. Always pass `lang="en"` for English text.
 
-`analyze` returns a **flat dictionary**: keys are feature names, values are
-numbers. No nesting, no classes, no `pandas` requirement.
+`analyze` returns a **flat dictionary**. Keys are feature names, values are numbers.
 
 ## 4. Read the output
 
@@ -91,12 +83,15 @@ What a few features say:
 
 | Key | Value | Reading |
 |---|---|---|
-| `ttr` | 0.923 | Type-token ratio. 24 of the 26 words are distinct; only `this` and `sentence` occur twice. A short text stays close to 1; the ratio falls as a text grows. |
+| `ttr` | 0.923 | Type-token ratio. The number of distinct words is divided by the number of all words. It depends on text length and falls as the text grows. |
 | `word_len_mean` | 5.54 | 5.54 characters per word. |
 | `flesch_reading_ease` | 51.6 | Ordinary prose falls between 0 and 100, but that is not a hard limit; 50–60 is "fairly difficult" (Flesch 1948, Table 5). |
 | `flesch_kincaid_grade` | 8.21 | US grade level. |
 | `ari` | 10.08 | Automated Readability Index, also a grade level. |
 | `coleman_liau` | 13.35 | Another grade level, from letters and sentences per 100 words. |
+
+Where the source gives a reading of the value, it is in the `interpretation` field of `describe_feature`.
+For example `tlf.describe_feature("flesch_reading_ease")["interpretation"]`.
 
 !!! note "Three grade levels, three different numbers"
 
@@ -160,23 +155,8 @@ rows = tlf.analyze_corpus("corpus/", lang="en")
 tlf.save_csv(rows, "features.csv")
 ```
 
-**Where is the file saved?** If you give only a file name (`"features.csv"`), the file is saved in
-the folder you run Python from: the folder where you typed `python script.py` in the terminal,
-or the notebook's folder in Jupyter. A folder name such as `"corpus/"` is looked up in
-this folder too. To save it elsewhere, give the full path:
-`"C:/Users/yourname/Desktop/features.csv"`. A file with the same name is overwritten.
-
-Each file becomes one row: 3 rows, 205 columns (202 features plus three identity
-columns):
-
-```text
-label=author_a  source=text1     segment_id=0
-label=author_a  source=text2     segment_id=0
-label=author_b  source=text3     segment_id=0
-```
-
-`label` is the folder name (in most studies the author or the class),
-`source` is the file name. The CSV opens directly in `pandas`, R or SPSS.
+Each text becomes one row of the table. Directory layouts, the columns and where the file is
+saved: [Export a corpus to CSV](how-to/corpus.md).
 
 ## Done — what next
 

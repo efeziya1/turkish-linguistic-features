@@ -187,7 +187,7 @@ def test_describe_literatur_olcusu_degilse_citation_none():
     ``None`` ölçünün bize ait olduğunu **söylemez**; yalnız adlandırılmış bir
     literatür ölçüsü olmadığını söyler (2026-09-19, Efe).
     """
-    assert describe_feature("lemma_count")["citation"] is None
+    assert describe_feature("lemma_type_count")["citation"] is None
 
 
 def test_describe_ayarlanamayan_ozellik_bos_params():
@@ -251,7 +251,7 @@ def test_scale_gruptan_miras_alinir():
 
 def test_scale_istisnalari_gruptan_farkli():
     assert describe_feature("entropy")["scale"] == "nats"
-    assert describe_feature("lemma_count")["scale"] == "count"
+    assert describe_feature("lemma_type_count")["scale"] == "count"
     assert describe_feature("h_point")["scale"] == "score"
     assert describe_feature("verb_dist_mean")["scale"] == "length"
 
@@ -304,7 +304,7 @@ def test_inputs_kaydi_gercekten_okunan_alanlari_iceriyor():
         "lexical_density":         "pos_data",
         "posdiv":              "pos_data",
         "noun_variation":          "pos_data",   # lexical grubu
-        "lemma_count":             "lemma_tokens",
+        "lemma_type_count":             "lemma_tokens",
         "sent_count":              "surface_tokens",  # cümle tokenlardan bölünür
         "thematic_concentration":  "pos_data",   # frequency_structure grubu
     }
@@ -428,7 +428,7 @@ def test_describe_feature_tam_kaydi_dondurur():
 
 
 def test_citation_yoksa_references_bos():
-    d = describe_feature("lemma_count")
+    d = describe_feature("lemma_type_count")
     assert d["citation"] is None
     assert d["references"] == ()
 
@@ -550,7 +550,7 @@ def test_definitions_formulde_gecen_terim_kayitli(anahtar):
              "long_word": "7_plus_letters"}),
     ("ttr", {"word": "space_unit", "type": "lowercase_surface"}),
     # Tek kelime tanımı ve Türkçe Akana lemması (2026-10-07, Efe); `type` dile göre.
-    ("lemma_count", {"word": "space_unit", "type": "akana_lemma"}),
+    ("lemma_type_count", {"word": "space_unit", "type": "akana_lemma"}),
     ("pos_noun_ratio", {"word": "space_unit", "pos_tag": "spacy_upos"}),
     ("case_acc_ratio", {"word": "space_unit", "morph_feature": "spacy_morph"}),
     ("akana_case_acc_ratio", {"word": "akana_analysed_word", "akana_tag": "akana_tag"}),
@@ -567,7 +567,7 @@ def test_definitions_ornekler(anahtar, beklenen):
 
 def test_lemma_turu_dile_gore():
     """Türkçe lemma Akana'dan, İngilizce spaCy'den (2026-10-07, Efe)."""
-    assert _adlar("lemma_count", lang="en")["type"] == "spacy_lemma"
+    assert _adlar("lemma_type_count", lang="en")["type"] == "spacy_lemma"
     assert _adlar("ttr", lang="en")["type"] == "lowercase_surface"
 
 

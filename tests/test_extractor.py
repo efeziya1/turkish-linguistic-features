@@ -130,7 +130,7 @@ def test_brunet_v_yuzey_bicim():
     )
     feats = _extract_features(**girdi, groups=["lexical"])
     assert feats["type_count"] == 60
-    assert feats["lemma_count"] == 30
+    assert feats["lemma_type_count"] == 30
     assert feats["brunet_w"] == brunet_w(60, 60)["brunet_w"]
     assert feats["brunet_w"] != brunet_w(60, 30)["brunet_w"]
 
@@ -332,7 +332,7 @@ def test_varsayilan_kelime_tanimi_bosluk_birimi():
     assert oz["punct_period_ratio"] == 0.5
     # Tek kelime tanımı (2026-10-07, Efe): "E-posta" bir kelime, lemması ilk kelime
     # tokenının ("e") lemması; etiket grupları da iki kelime sayar.
-    assert oz["lemma_count"] == 2.0
+    assert oz["lemma_type_count"] == 2.0
 
 
 def test_etiket_gruplari_varsayilan_kelimeyi_sayar():

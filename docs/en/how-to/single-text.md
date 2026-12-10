@@ -26,11 +26,10 @@ len(en)   # 202
 
 The 34 extra Turkish features come from:
 
-- **+28** Akana suffix analysis: the `morphological_akana` group (suffix
-  chain, case markers, mood and tense; every key starts with `akana_`) —
-  Turkish only.
-- **+2** vowel harmony (`harmony_fronting_ratio`, `harmony_rounding_ratio`) —
-  a property of Turkish; not produced for English.
+- **+28** Akana morphological analysis: the `morphological_akana` group (morpheme
+  chain, case, mood and tense) — Turkish only.
+- **+2** front/back harmony (`harmony_fronting_ratio`) and rounding harmony
+  (`harmony_rounding_ratio`) — a property of Turkish; not produced for English.
 - **+4** readability: 12 Turkish-only features (the Ateşman, Çetinkaya-Uzun and
   Bezirci-Yılmaz formulas; Kalyoncu's four formulas and five
   components), 8 English-only features (the Flesch, Flesch-Kincaid,
@@ -61,22 +60,22 @@ preprocessing, which runs once in any case (on a 1000-word text all groups take 
 seconds, `readability` alone about 0.5 seconds). Picking groups is for narrowing the output
 to the features you need.
 
-The groups, with their Turkish feature counts:
+The groups and their feature counts in each language:
 
-| Group | Name | Contents | Features |
-|---|---|---|---|
-| `lexical` | Lexical richness & frequency | lexical diversity, word frequency and lexical density | 38 |
-| `chars` | Character frequencies | the share of each letter | 32 |
-| `morphological_akana` | Morphological features (Akana) | ratios from morpheme analysis | 28 |
-| `punctuation` | Punctuation & orthography | punctuation, capitals, digits, emoji | 23 |
-| `morphological` | Morphological features (spaCy) | case, tense, person, aspect, voice | 19 |
-| `frequency_structure` | Frequency structure | frequency-structure measures based on the h-point, Zipf's law and the law of abbreviation | 19 |
-| `pos` | Parts of speech | part-of-speech shares and variation | 17 |
-| `syntactic` | Syntactic features | dependency distance, hierarchical distance, share of head-final dependencies, part of speech of the sentence-final word | 17 |
-| `phonological` | Phonological features | vowel and consonant distribution, vowel harmony, syllable count | 17 |
-| `readability` | Readability | readability formulas and their components | 13 |
-| `sentence` | Sentence features | sentence count, length and question share | 10 |
-| `paragraph` | Paragraph structure | paragraph count and length | 3 |
+| Group | Name | Contents | Turkish | English |
+|---|---|---|---|---|
+| `lexical` | Lexical richness & frequency | lexical diversity, word frequency and lexical density | 38 | 38 |
+| `chars` | Character frequencies | the share of each letter | 32 | 32 |
+| `morphological_akana` | Morphological features (Akana) | ratios from morpheme analysis | 28 | — |
+| `punctuation` | Punctuation & orthography | punctuation, capitals, digits, emoji | 23 | 23 |
+| `morphological` | Morphological features (spaCy) | case, tense, person, aspect, voice | 19 | 19 |
+| `frequency_structure` | Frequency structure | frequency-structure measures based on the h-point, Zipf's law and the law of abbreviation | 19 | 19 |
+| `pos` | Parts of speech | part-of-speech shares and variation | 17 | 17 |
+| `syntactic` | Syntactic features | dependency distance, hierarchical distance, share of head-final dependencies, part of speech of the sentence-final word | 17 | 17 |
+| `phonological` | Phonological features | vowel and consonant distribution, vowel harmony, syllable count | 17 | 15 |
+| `readability` | Readability | readability formulas and their components | 13 | 9 |
+| `sentence` | Sentence features | sentence count, length and question share | 10 | 10 |
+| `paragraph` | Paragraph structure | paragraph count and length | 3 | 3 |
 
 `chars` counts letters only: one key for each of the same 32 letters in both languages (the
 Turkish and English alphabets together). A `w` in a Turkish text or an `ş` in an English text
@@ -86,8 +85,8 @@ is counted too. `morphological_akana` is produced for Turkish only.
 
 ## Count your own phrases
 
-If you are after a pattern the built-in features do not cover, pass it as a word sequence
-(*n-gram*) in `custom_ngrams`:
+`analyze` can also count word sequences of your choice (*n-grams*). Pass them in `custom_ngrams`.
+The match count of each sequence is added to the result as a key:
 
 ```python
 text = ("The old house was torn down. A new building went up, but the big garden "
@@ -97,7 +96,6 @@ oz["ngram_yet_nobody_count"]   # 1.0
 oz["ngram_ADJ_NOUN_count"]     # 4.0
 ```
 
-Each phrase becomes one key; its value is the number of matches in the text.
 A phrase may also be a single item; it then returns how many times that item occurs in the text.
 
 ### What an item matches
@@ -111,6 +109,9 @@ Each item in a phrase is read in this order:
 | The same with a `+` at the end (`GAZETE+`) | Any word whose lemma it is or, in Turkish, is derived from | uppercase (`GAZETE+`) |
 | Anything else (`house`, `izmir`, `I`) | The lowercased written form | lowercase (`house`) |
 
+The part-of-speech tags come from spaCy. Lemmas come from spaCy for English and from the
+analysis Akana chooses for Turkish.
+
 **Written form.** A lowercase item matches the written form: `old houses` does not
 match `old house`. It also catches capitalized spellings (`izmir` finds "Izmir" and
 "IZMIR"), but not inflected forms.
@@ -123,28 +124,28 @@ tlf.ngram_matches("He went home. She goes home.", ["GO", "home"], lang="en")
 # {'went home': 1, 'goes home': 1}
 ```
 
-**Tag.** `["ADJ", "NOUN"]` means an adjective followed directly by a noun.
-
-Details:
-
-- Words, lemmas and tags can be used together in one phrase: `["old", "HOUSE"]`, `["ADJ", "HOUSE"]`.
-- The lemma comes from the same place as in the rest of the library: spaCy for English,
-  the analysis Akana chooses for Turkish.
 - In Turkish, a `+` at the end of the item adds derived words: `GAZETE` finds "gazete" and
   "gazeteler", `GAZETE+` also finds "gazeteci" and "gazetecilik". `GAZETECİ+` does not find
   "gazete". English lemmas carry no derivation, so `+` changes nothing there.
 - Verbs are written without an infinitive marker: `GO`, Turkish `GİT`.
-- In Turkish, an uppercase item is lowercased by the Turkish rule: `İZMİR` → izmir,
-  `IRMAK` → ırmak; dotless `IZMIR` becomes ızmır.
-- A one-letter item is searched by its written form even in capitals: the `I` in
-  `["I", "VERB"]` is the word "I", not a lemma.
-- An all-capitals item that is also a tag name is searched as the tag: `PART` is the particle
-  tag, not the English lemma *part*. To search for such a word, use its lowercase written form
-  (`part`).
-- A match never crosses a sentence boundary: `down. A` is not adjacent.
-- The value is a plain count. To compare texts of different lengths, divide by
-  `word_count` (`oz["ngram_ADJ_NOUN_count"] / oz["word_count"]`) or bring the texts to the
-  same size first (`segment_size`).
+
+??? note "Special cases for all-capitals items"
+
+    - In Turkish, an uppercase item is lowercased by the Turkish rule: `İZMİR` → izmir,
+      `IRMAK` → ırmak; dotless `IZMIR` becomes ızmır.
+    - A one-letter item is searched by its written form even in capitals: the `I` in
+      `["I", "VERB"]` is the word "I", not a lemma.
+    - An all-capitals item that is also a tag name is searched as the tag: `PART` is the particle
+      tag, not the English lemma *part*. To search for such a word, use its lowercase written form
+      (`part`).
+
+**Tag.** `["ADJ", "NOUN"]` means an adjective followed directly by a noun. Words, lemmas and
+tags can be used together in one phrase: `["old", "HOUSE"]`, `["ADJ", "HOUSE"]`.
+
+**Counting.** A match never crosses a sentence boundary: `down. A` is not adjacent. The value
+is a plain count. To compare texts of different lengths, divide by `word_count`
+(`oz["ngram_ADJ_NOUN_count"] / oz["word_count"]`) or bring the texts to the same size first
+(`segment_size`).
 
 The count answers "how often". To see **what** the phrase matched:
 
@@ -163,7 +164,7 @@ The most frequent match comes first, and the counts add up to
 ### Most frequent word sequences
 
 Given a number instead of a phrase, `ngram_matches` lists every word sequence of that length
-in the text with its count: `2` gives all two-word sequences, `1` every word form. `top` keeps
+in the text with its count: `2` gives all two-word sequences, `1` every word form. `top=N` keeps
 only the N most frequent:
 
 ```python
@@ -172,13 +173,11 @@ tlf.ngram_matches(text, 2, lang="en", top=2)
 # {'went home': 2, 'he went': 1}
 ```
 
-- The counting follows the same rules as phrase search: words are lowercased, punctuation is
-  not counted, a sequence never crosses a sentence boundary, and overlapping sequences all
-  count.
-- Words are counted by written form: `house` and `houses` are separate rows.
-- Equal counts keep the order of first occurrence; at the `top` cut-off the one that occurs
-  first is kept.
-- `top` also works with a phrase: `tlf.ngram_matches(text, ["ADJ", "NOUN"], top=5)`.
+- The counting follows the same rules as phrase search. Words are counted by written form and
+  lowercased, and punctuation is not counted. A sequence never crosses a sentence boundary, and
+  overlapping sequences all count.
+- Equal counts keep the order of first occurrence.
+- `top=N` also works with a phrase: `tlf.ngram_matches(text, ["ADJ", "NOUN"], top=5)`.
 
 ### Part-of-speech tags
 
@@ -205,13 +204,11 @@ The tags come from the Universal Dependencies scheme and are the same in both la
     | `X` | other | foreign word, typo |
 
 Punctuation (`PUNCT`) and symbols (`SYM`) are not words, so they never match in a phrase.
-The tag comes from the spaCy model; the same word can get different tags in different
-sentences.
+The same word can get different tags in different sentences.
 
 ## See the units that are counted
 
-If you want to check which words a number came from, or make your own counts, you can see
-the counted units directly. `text_units` returns the words the features count
+`text_units` returns the words the features count
 ([the word definition](../explanation/concepts.md#word)), the lemmas, POS tags, syllable
 counts and sentences, as separate lists:
 
@@ -231,7 +228,7 @@ number came from. A word whose reading cannot be determined from the text (an e-
 address) has `nan` syllables and is excluded from the total
 ([Limitations](../explanation/limitations.md#what-the-syllable-count-reads-aloud-and-what-it-skips)).
 
-`lemma_count` in `analyze` only tells you how many *different* lemmas there are. To see how
+`lemma_type_count` in `analyze` only tells you how many *different* lemmas there are. To see how
 often each lemma occurs (a frequency list), you can use Python's own `Counter` (it
 does not come with the tool; it is part of Python):
 
@@ -260,8 +257,7 @@ oz = tlf.analyze(text, lang="en", warn=False)
 
 `warn=False` **does not change the computation** — it only silences the
 warning. The feature is still `nan`. The same setting also silences
-`ParagraphStructureWarning`, issued when a text of many sentences comes out as one
-paragraph.
+`ParagraphStructureWarning`, issued when a text over 1000 words has no paragraph boundary.
 
 ## Use a different spaCy model
 
@@ -276,8 +272,8 @@ the name is not one of them.
 !!! warning "Changing the model changes the numbers"
 
     Tokenization, part-of-speech tags, morphological tags and the
-    dependency parse all come from the model. Do not compare a table produced with one
-    model against a table produced with another in the same study.
+    dependency parse all come from the model. Outputs computed with different models should
+    not be compared.
 
 ## Full signature
 

@@ -1,6 +1,6 @@
 # How-to
 
-Each page finishes one job. You do not need to read them in order; go to the one you need.
+Each page finishes one job. The pages do not need to be read in order.
 
 These pages assume the tool is installed; if you have never used it, start with the
 **[tutorial](../getting-started.md)**.

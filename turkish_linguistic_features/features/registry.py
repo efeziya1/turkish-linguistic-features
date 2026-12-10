@@ -71,7 +71,7 @@ _CHAR_HARFLERI: frozenset[str] = frozenset(_KARAKTER_HARFLERI)
 
 STATIC_GROUP_KEYS: dict[str, tuple[str, ...]] = {
     "lexical": (
-        'lemma_count', 'word_count', 'type_count', 'hapax_count', 'dislegomena_count',
+        'lemma_type_count', 'word_count', 'type_count', 'hapax_count', 'dislegomena_count',
         'word_len_mean', 'word_letter_mean', 'ttr', 'mattr', 'herdan_c', 'sichel_s',
         'mtld', 'dugast_u', 'guiraud_r', 'cttr', 'summer_s', 'maas_a2',
         'herdan_vm', 'honore_r', 'heaps_beta', 'heaps_k', 'heaps_r2',
@@ -190,7 +190,7 @@ GROUP_INPUTS: dict[str, tuple[str, ...]] = {
 # YALNIZCA grup varsayılanından sapanlar (``FEATURE_SCALES`` gibi).
 FEATURE_INPUTS: dict[str, tuple[str, ...]] = {
     # lexical: etiket ya da lemma okuyanlar
-    "lemma_count": _LEMMA,
+    "lemma_type_count": _LEMMA,
     "noun_variation": _LEMMA,
     "verb_variation": _LEMMA,
     "adj_variation": _LEMMA,
@@ -263,7 +263,7 @@ GROUP_SCALES: dict[str, str] = {
 # yetmez.
 FEATURE_SCALES: dict[str, str] = {
     # lexical
-    "lemma_count": "count",
+    "lemma_type_count": "count",
     "word_count": "count",
     "sent_count": "count",
     "char_count": "count",
@@ -501,7 +501,7 @@ def describe_feature(key: str, lang: str | None = None) -> FeatureDescription:
         olan budur.
 
         ``citation`` ``None`` ise o anahtar adlandırılmış bir literatür
-        ölçüsü değildir, saf tanımdır (``punct_variety``, ``lemma_count``). Dış
+        ölçüsü değildir, saf tanımdır (``punct_variety``, ``lemma_type_count``). Dış
         bir etiket şemasının kategorisini sayan anahtarların künyesi
         ``None`` değildir, şemayı gösterir (``case_loc_ratio`` → UD;
         ``akana_case_loc_ratio`` → Akana).
@@ -517,7 +517,7 @@ def describe_feature(key: str, lang: str | None = None) -> FeatureDescription:
     'mean(ttr(w)), w = each run of mattr_window consecutive words'
     >>> describe_feature("mattr")["requires"]
     'at least 100 words (2 x mattr_window)'
-    >>> describe_feature("lemma_count")["citation"] is None
+    >>> describe_feature("lemma_type_count")["citation"] is None
     True
     """
     grup = get_group(key)                      # KeyError'ı o fırlatır

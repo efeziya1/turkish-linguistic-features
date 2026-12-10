@@ -1,7 +1,7 @@
 """Sözcüksel temel: frekans tablosu ve klasik kelime zenginliği ölçütleri.
 
 Bu modül 39 öznitelik anahtarı üretir (`lexical` grubunun 38'inden 35'i ve
-``frequency_structure`` grubunun dört Zipf ölçüsü; ``lemma_count`` ve ``word_count``
+``frequency_structure`` grubunun dört Zipf ölçüsü; ``lemma_type_count`` ve ``word_count``
 ``extractor``'da sayılır, ``lexical_density`` ``syntactic.py``'de):
 
 - T04 (10): ``ttr`` · ``entropy`` · ``yule_k`` · ``simpson_d`` · ``brunet_w`` ·
@@ -27,7 +27,7 @@ gerekmez — tokenizasyonu çağıran taraf yapmıştır.
 var: küçük harfli, noktalamasız **yüzey biçimler** sayılır; bu aracın tasarım
 kararıdır. Kaynağı başka birim kullanan ölçülerde fark künyede yazılır. Listeyi
 T20 hazırlar. İstisnalar: ``*_variation`` lemma sayar (Lu 2012),
-``lemma_count`` adı gereği lemma.
+``lemma_type_count`` adı gereği lemma.
 
 **K4 (2026-09-16, Efe):** ``0.0`` yalnız "ölçüldü ve sıfır çıktı" demektir.
 Ölçülemeyen değer — boş girdi, en az uzunluğun altı, boş alt küme, tanımsız

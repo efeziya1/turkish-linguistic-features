@@ -1,7 +1,6 @@
 # Nasıl yapılır
 
-Her sayfa bir işi baştan sona bitirir. Sayfalar sırayla okunmak zorunda değildir; her biri
-tek başına okunabilir.
+Her sayfa bir işi baştan sona bitirir. Sayfaların sırayla okunması gerekmez.
 
 Bu sayfalar kurulumun yapıldığını varsayar. Araca yeni başlayanlar için en uygun başlangıç
 **[öğretici](../baslangic.md)**dir.

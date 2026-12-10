@@ -97,7 +97,7 @@ d["citation"], d["references"]
 
 `citation` `None` ise o anahtar **bir alanyazın ölçüsü (İng. *literature measure*) değildir,** yalın
 bir tanımdır (İng. *plain definition*). Örneğin `punct_dash_ratio` "tire / bütün noktalama
-işaretleri", `uppercase_ratio` "büyük harfle başlayan sözcüklerin payı", `lemma_count` "farklı
+işaretleri", `uppercase_ratio` "büyük harfle başlayan sözcüklerin payı", `lemma_type_count` "farklı
 sözlükbirim sayısı" demektir.
 Bir dış etiket şemasının kategorisini sayan anahtarların künyesi ise `None`
 değildir, şemayı gösterir (`case_loc_ratio` → UD; `akana_case_loc_ratio` →
