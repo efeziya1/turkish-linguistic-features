@@ -2479,8 +2479,9 @@ The match count of each sequence is added to the result as a key:</p>
 </tr>
 </tbody>
 </table>
-<p>The part-of-speech tags come from spaCy. Lemmas come from spaCy for English and from the
-analysis Akana chooses for Turkish.</p>
+<p>The part-of-speech tags come from spaCy. In Turkish, names of people, places and organizations
+are found by Akana's named entity recognizer and tagged <code>PROPN</code>. Lemmas come from spaCy for
+English and from the analysis Akana chooses for Turkish.</p>
 <p><strong>Written form.</strong> A lowercase item matches the written form: <code>old houses</code> does not
 match <code>old house</code>. It also catches capitalized spellings (<code>izmir</code> finds "Izmir" and
 "IZMIR"), but not inflected forms.</p>

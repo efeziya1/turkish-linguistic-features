@@ -2137,20 +2137,13 @@ daha az etkilenir
 <h2 id="parca-boyu-sozcukle-olculur">Parça boyu sözcükle ölçülür<a class="headerlink" href="#parca-boyu-sozcukle-olculur" title="Permanent link">&para;</a></h2>
 <p><code>segment_size</code>, <code>analyze</code>'ın saydığı sözcüğü (İng. <em>word</em>) sayar. Bu birim boşlukla ayrılır, kenar
 noktalaması atılır ve en az bir harf ya da rakam içerir. Noktalama sözcük değildir
-(<a href="../../aciklama/kavramlar/#sozcuk">tam tanım</a>).
-<a href="../../baslangic/">Öğreticideki</a> 25 sözcüklük <code>metin</code> ile:</p>
-<div class="highlight"><pre><span></span><code><span class="n">uzun</span> <span class="o">=</span> <span class="s2">" "</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="n">metin</span><span class="p">]</span> <span class="o">*</span> <span class="mi">15</span><span class="p">)</span>                  <span class="c1"># 375 sözcük</span>
-<span class="n">parcalar</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">segment_text</span><span class="p">(</span><span class="n">uzun</span><span class="p">,</span> <span class="n">segment_size</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"tr"</span><span class="p">)</span>
-<span class="nb">len</span><span class="p">(</span><span class="n">parcalar</span><span class="p">)</span>                                  <span class="c1"># 3</span>
-</code></pre></div>
-<p>375 sözcük ÷ 100 = 3 tam parça (İng. <em>segment</em>), artan 75 sözcük atılır. Her parça
-<code>analyze</code>'da tam 100 sözcük eder; <code>mattr</code> gibi "en az 100 sözcük" isteyen bir
-ölçüye yeter.</p>
+(<a href="../../aciklama/kavramlar/#sozcuk">tam tanım</a>). Bu yüzden her parça (İng. <em>segment</em>)
+<code>analyze</code>'da tam <code>segment_size</code> sözcük eder.</p>
 <h2 id="son-parca-min_fill">Son parça: <code>min_fill</code><a class="headerlink" href="#son-parca-min_fill" title="Permanent link">&para;</a></h2>
 <p>Varsayılan <code>min_fill=1.0</code> yalnız <strong>tam</strong> parçaları tutar. Eksik kalan son
-parça atılır.</p>
-<div class="highlight"><pre><span></span><code><span class="n">tlf</span><span class="o">.</span><span class="n">segment_text</span><span class="p">(</span><span class="n">uzun</span><span class="p">,</span> <span class="n">segment_size</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"tr"</span><span class="p">)</span>                <span class="c1"># 3 parça</span>
-<span class="n">tlf</span><span class="o">.</span><span class="n">segment_text</span><span class="p">(</span><span class="n">uzun</span><span class="p">,</span> <span class="n">segment_size</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">min_fill</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"tr"</span><span class="p">)</span>  <span class="c1"># 4 parça</span>
+parça atılır. Örneğin 375 sözcüklük bir <code>metin</code> 100'lük parçalara bölünürse:</p>
+<div class="highlight"><pre><span></span><code><span class="n">tlf</span><span class="o">.</span><span class="n">segment_text</span><span class="p">(</span><span class="n">metin</span><span class="p">,</span> <span class="n">segment_size</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"tr"</span><span class="p">)</span>                <span class="c1"># 3 parça</span>
+<span class="n">tlf</span><span class="o">.</span><span class="n">segment_text</span><span class="p">(</span><span class="n">metin</span><span class="p">,</span> <span class="n">segment_size</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">min_fill</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"tr"</span><span class="p">)</span>  <span class="c1"># 4 parça</span>
 </code></pre></div>
 <p>Artık 75 sözcük, yani parçanın %75'i: <code>1.0</code> eşiğinin altında, <code>0.5</code>'in
 üstündedir.</p>
