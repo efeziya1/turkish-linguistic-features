@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Türkçe metinden 230, İngilizce metinden 201 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 230 quantitative linguistic features from Turkish text and 201 from English text">
+        <meta name="description" content="Türkçe metinden 236, İngilizce metinden 202 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 236 quantitative linguistic features from Turkish text and 202 from English text">
       
       
       
@@ -317,7 +317,7 @@
   
     
   
-  Reference
+  Başvuru · Reference
 
         </a>
       </li>
@@ -339,7 +339,7 @@
   
     
   
-  Verification
+  Doğrulama · Verification
 
         </a>
       </li>
@@ -625,7 +625,7 @@
   <span class="md-ellipsis">
     
   
-    Tek metni analiz etmek
+    Tek metni çözümlemek
   
 
     
@@ -750,10 +750,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#dosyalar-parcalara-bolerek-analiz-etmek" class="md-nav__link">
+  <a href="#dosyalar-parcalara-bolerek-cozumlemek" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Dosyaları parçalara bölerek analiz etmek
+        Dosyaları parçalara bölerek çözümlemek
       
     </span>
   </a>
@@ -1787,7 +1787,7 @@
   <span class="md-ellipsis">
     
   
-    Reference
+    Başvuru · Reference
   
 
     
@@ -1809,7 +1809,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Reference
+    Başvuru · Reference
   
 
           </label>
@@ -1892,7 +1892,7 @@
   <span class="md-ellipsis">
     
   
-    Verification
+    Doğrulama · Verification
   
 
     
@@ -1908,7 +1908,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Verification
+    Doğrulama · Verification
   
 
           </label>
@@ -2104,10 +2104,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#dosyalar-parcalara-bolerek-analiz-etmek" class="md-nav__link">
+  <a href="#dosyalar-parcalara-bolerek-cozumlemek" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Dosyaları parçalara bölerek analiz etmek
+        Dosyaları parçalara bölerek çözümlemek
       
     </span>
   </a>
@@ -2200,7 +2200,8 @@ sayılmaz. <code>.tsv</code> dosyası sekmeyle ayrılmış okunur.</p>
 <p>Büyük-küçük harf ve baştaki ya da sondaki boşluk fark etmez (<code>TEXT</code>, <code>Metin</code>).</p>
 </details>
 <p>Etiket yazar olmak zorunda değildir: dönem, tür, sınıf düzeyi, deney kolu, ne ölçülüyorsa o.</p>
-<p>Dosyalar <strong>UTF-8</strong> olmalı; olmayan dosya varsa analiz başlamadan hepsi adıyla listelenir.
+<p>Dosyalar <strong>UTF-8</strong> olmalıdır. UTF-8 olmayan dosya varsa çözümleme başlamadan hepsi adıyla
+listelenir.
 Bir metin çözümlenirken hata çıkarsa çalışma durur ve ileti hangi dosyada durduğunu söyler.</p>
 <h2 id="iki-cagr">İki çağrı<a class="headerlink" href="#iki-cagr" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">turkish_linguistic_features</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">tlf</span>
@@ -2210,7 +2211,7 @@ Bir metin çözümlenirken hata çıkarsa çalışma durur ve ileti hangi dosyad
 </code></pre></div>
 <p>Dosyanın nereye kaydedildiği: <a href="../../baslangic/#7-bir-derlemi-tabloya-cevirmek">Öğretici, 7. adım</a>.</p>
 <h2 id="ne-ckyor">Ne çıkıyor<a class="headerlink" href="#ne-ckyor" title="Permanent link">&para;</a></h2>
-<p>Her dosya bir satır: 3 satır, 233 sütun. 233 sütun = 230 öznitelik (İng. <em>feature</em>) + üç
+<p>Her dosya bir satır: 3 satır, 239 sütun. 239 sütun = 236 öznitelik (İng. <em>feature</em>) + üç
 kimlik sütunu:</p>
 <div class="highlight"><pre><span></span><code>label=yazar_a  source=metin1     segment_id=0  ttr=1.0
 label=yazar_a  source=metin2     segment_id=0  ttr=1.0
@@ -2249,7 +2250,7 @@ label=yazar_b  source=metin3     segment_id=0  ttr=1.0
   [2/3] metin2 #0
   [3/3] metin3 #0
 </code></pre></div>
-<h2 id="dosyalar-parcalara-bolerek-analiz-etmek">Dosyaları parçalara bölerek analiz etmek<a class="headerlink" href="#dosyalar-parcalara-bolerek-analiz-etmek" title="Permanent link">&para;</a></h2>
+<h2 id="dosyalar-parcalara-bolerek-cozumlemek">Dosyaları parçalara bölerek çözümlemek<a class="headerlink" href="#dosyalar-parcalara-bolerek-cozumlemek" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="n">satirlar</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">analyze_corpus</span><span class="p">(</span><span class="s2">"derlem/"</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"tr"</span><span class="p">,</span> <span class="n">segment_size</span><span class="o">=</span><span class="mi">1000</span><span class="p">)</span>
 </code></pre></div>
 <p>Örneğin 648 sözcüklük tek bir dosya içeren <code>tek_dosya/</code> klasöründe:</p>

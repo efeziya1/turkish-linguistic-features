@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Türkçe metinden 230, İngilizce metinden 201 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 230 quantitative linguistic features from Turkish text and 201 from English text">
+        <meta name="description" content="Türkçe metinden 236, İngilizce metinden 202 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 236 quantitative linguistic features from Turkish text and 202 from English text">
       
       
       
@@ -317,7 +317,7 @@
   
     
   
-  Reference
+  Başvuru · Reference
 
         </a>
       </li>
@@ -339,7 +339,7 @@
   
     
   
-  Verification
+  Doğrulama · Verification
 
         </a>
       </li>
@@ -615,7 +615,7 @@
   <span class="md-ellipsis">
     
   
-    Tek metni analiz etmek
+    Tek metni çözümlemek
   
 
     
@@ -1859,7 +1859,7 @@
   <span class="md-ellipsis">
     
   
-    Reference
+    Başvuru · Reference
   
 
     
@@ -1881,7 +1881,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Reference
+    Başvuru · Reference
   
 
           </label>
@@ -1964,7 +1964,7 @@
   <span class="md-ellipsis">
     
   
-    Verification
+    Doğrulama · Verification
   
 
     
@@ -1980,7 +1980,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Verification
+    Doğrulama · Verification
   
 
           </label>
@@ -2290,6 +2290,8 @@
 
 
 <h1 id="analyze-a-single-text">Analyze a single text<a class="headerlink" href="#analyze-a-single-text" title="Permanent link">&para;</a></h1>
+<p>This page covers analyzing one text, picking groups, counting your own phrases
+(<code>custom_ngrams</code>, <code>ngram_matches</code>) and seeing the units that are counted (<code>text_units</code>).</p>
 <h2 id="the-short-version">The short version<a class="headerlink" href="#the-short-version" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">turkish_linguistic_features</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">tlf</span>
 
@@ -2301,12 +2303,12 @@ values are numbers.</p>
 <div class="highlight"><pre><span></span><code><span class="n">tr</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">analyze</span><span class="p">(</span><span class="n">tr_text</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"tr"</span><span class="p">)</span>
 <span class="n">en</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">analyze</span><span class="p">(</span><span class="n">en_text</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"en"</span><span class="p">)</span>
 
-<span class="nb">len</span><span class="p">(</span><span class="n">tr</span><span class="p">)</span>   <span class="c1"># 230</span>
-<span class="nb">len</span><span class="p">(</span><span class="n">en</span><span class="p">)</span>   <span class="c1"># 201</span>
+<span class="nb">len</span><span class="p">(</span><span class="n">tr</span><span class="p">)</span>   <span class="c1"># 236</span>
+<span class="nb">len</span><span class="p">(</span><span class="n">en</span><span class="p">)</span>   <span class="c1"># 202</span>
 </code></pre></div>
-<p>The 29 extra Turkish features come from:</p>
+<p>The 34 extra Turkish features come from:</p>
 <ul>
-<li><strong>+23</strong> Akana suffix analysis: the <code>morphological_akana</code> group (suffix
+<li><strong>+28</strong> Akana suffix analysis: the <code>morphological_akana</code> group (suffix
   chain, case markers, mood and tense; every key starts with <code>akana_</code>) —
   Turkish only.</li>
 <li><strong>+2</strong> vowel harmony (<code>harmony_fronting_ratio</code>, <code>harmony_rounding_ratio</code>) —
@@ -2324,7 +2326,7 @@ Flesch is not given for Turkish text, nor Ateşman for English text.</p>
 <p>The <code>phonological</code> group has 17 features in Turkish and 15 in English.</p>
 <p><code>lang</code> accepts only <code>"tr"</code> and <code>"en"</code>. Anything else raises <code>ValueError</code>.</p>
 <h2 id="ask-for-specific-groups">Ask for specific groups<a class="headerlink" href="#ask-for-specific-groups" title="Permanent link">&para;</a></h2>
-<p>If you do not need all 230 features, pick groups; the output then carries
+<p>If you do not need all 236 features, pick groups; the output then carries
 only those groups' keys:</p>
 <div class="highlight"><pre><span></span><code><span class="n">oz</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">analyze</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"tr"</span><span class="p">,</span> <span class="n">groups</span><span class="o">=</span><span class="p">[</span><span class="s2">"readability"</span><span class="p">,</span> <span class="s2">"lexical"</span><span class="p">])</span>
 <span class="nb">len</span><span class="p">(</span><span class="n">oz</span><span class="p">)</span>     <span class="c1"># 51</span>
@@ -2360,7 +2362,7 @@ to the features you need.</p>
 <td><code>morphological_akana</code></td>
 <td>Morphological features (Akana)</td>
 <td>ratios from morpheme analysis</td>
-<td>23</td>
+<td>28</td>
 </tr>
 <tr>
 <td><code>punctuation</code></td>
@@ -2389,8 +2391,8 @@ to the features you need.</p>
 <tr>
 <td><code>syntactic</code></td>
 <td>Syntactic features</td>
-<td>dependency distance, hierarchical distance, part of speech of the sentence-final word</td>
-<td>16</td>
+<td>dependency distance, hierarchical distance, share of head-final dependencies, part of speech of the sentence-final word</td>
+<td>17</td>
 </tr>
 <tr>
 <td><code>phonological</code></td>
@@ -2432,7 +2434,7 @@ is counted too. <code>morphological_akana</code> is produced for Turkish only.</
 <span class="n">oz</span><span class="p">[</span><span class="s2">"ngram_ADJ_NOUN_count"</span><span class="p">]</span>     <span class="c1"># 4.0</span>
 </code></pre></div>
 <p>Each phrase becomes one key; its value is the number of matches in the text.
-A phrase may also be a single item.</p>
+A phrase may also be a single item; it then returns how many times that item occurs in the text.</p>
 <h3 id="what-an-item-matches">What an item matches<a class="headerlink" href="#what-an-item-matches" title="Permanent link">&para;</a></h3>
 <p>Each item in a phrase is read in this order:</p>
 <table>
@@ -2523,6 +2525,8 @@ only the N most frequent:</p>
 </ul>
 <h3 id="part-of-speech-tags">Part-of-speech tags<a class="headerlink" href="#part-of-speech-tags" title="Permanent link">&para;</a></h3>
 <p>The tags come from the Universal Dependencies scheme and are the same in both languages:</p>
+<details class="note">
+<summary>The 15 tags and examples</summary>
 <table>
 <thead>
 <tr>
@@ -2590,12 +2594,12 @@ only the N most frequent:</p>
 <tr>
 <td><code>SCONJ</code></td>
 <td>subordinating conjunction</td>
-<td><code>because</code>, <code>if</code></td>
+<td>rare in Turkish; English <code>because</code>, <code>if</code></td>
 </tr>
 <tr>
 <td><code>PART</code></td>
 <td>particle</td>
-<td><code>not</code>, <code>to</code></td>
+<td>rare in Turkish; English <code>not</code>, <code>to</code></td>
 </tr>
 <tr>
 <td><code>INTJ</code></td>
@@ -2609,6 +2613,7 @@ only the N most frequent:</p>
 </tr>
 </tbody>
 </table>
+</details>
 <p>Punctuation (<code>PUNCT</code>) and symbols (<code>SYM</code>) are not words, so they never match in a phrase.
 The tag comes from the spaCy model; the same word can get different tags in different
 sentences.</p>
@@ -2628,7 +2633,8 @@ counts and sentences, as separate lists:</p>
 <code>u["words"][3]</code>. The number of words equals <code>word_count</code>, the number of sentences
 <code>sent_count</code> and the syllables add up to <code>syllable_count</code>, so you can see which units a
 number came from. A word whose reading cannot be determined from the text (an e-mail or web
-address) has <code>nan</code> syllables and is excluded from the total.</p>
+address) has <code>nan</code> syllables and is excluded from the total
+(<a href="../../explanation/limitations/#what-the-syllable-count-reads-aloud-and-what-it-skips">Limitations</a>).</p>
 <p><code>lemma_count</code> in <code>analyze</code> only tells you how many <em>different</em> lemmas there are. To see how
 often each lemma occurs (a frequency list), you can use Python's own <code>Counter</code> (it
 does not come with the tool; it is part of Python):</p>

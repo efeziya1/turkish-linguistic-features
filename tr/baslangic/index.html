@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Türkçe metinden 230, İngilizce metinden 201 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 230 quantitative linguistic features from Turkish text and 201 from English text">
+        <meta name="description" content="Türkçe metinden 236, İngilizce metinden 202 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 236 quantitative linguistic features from Turkish text and 202 from English text">
       
       
       
@@ -317,7 +317,7 @@
   
     
   
-  Reference
+  Başvuru · Reference
 
         </a>
       </li>
@@ -339,7 +339,7 @@
   
     
   
-  Verification
+  Doğrulama · Verification
 
         </a>
       </li>
@@ -758,7 +758,7 @@
   <span class="md-ellipsis">
     
   
-    Tek metni analiz etmek
+    Tek metni çözümlemek
   
 
     
@@ -1807,7 +1807,7 @@
   <span class="md-ellipsis">
     
   
-    Reference
+    Başvuru · Reference
   
 
     
@@ -1829,7 +1829,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Reference
+    Başvuru · Reference
   
 
           </label>
@@ -1912,7 +1912,7 @@
   <span class="md-ellipsis">
     
   
-    Verification
+    Doğrulama · Verification
   
 
     
@@ -1928,7 +1928,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Verification
+    Doğrulama · Verification
   
 
           </label>
@@ -2232,13 +2232,13 @@ sürüm (<code>1.0</code>) içindeki sürümden (<code>3.4.2</code>) farklıdır
 <span class="n">oz</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">analyze</span><span class="p">(</span><span class="n">metin</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"tr"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">oz</span><span class="p">))</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code>230
+<div class="highlight"><pre><span></span><code>236
 </code></pre></div>
 <p>Metnin ilk tümcesi Chomsky'nin <em>Syntactic Structures</em> (1957) kitabındandır.</p>
-<p><code>lang</code> verilmezse varsayılan <code>"tr"</code>'dir; İngilizce metin için <code>lang="en"</code>
-yazılmalıdır.</p>
-<p><code>analyze</code> <strong>düz bir sözlük</strong> döndürür: anahtarlar öznitelik (İng. <em>feature</em>) adları,
-değerler sayılar. İç içe yapı yoktur; sonucu kullanmak için <code>pandas</code> gerekmez.</p>
+<p><code>lang</code> verilmezse varsayılan <code>"tr"</code> olur. Bu parametre atlanırsa İngilizce metin Türkçe model ve
+Türkçe öznitelik kümesiyle çözümlenir. İngilizce metin için her zaman <code>lang="en"</code> yazılmalıdır.</p>
+<p><code>analyze</code> <strong>düz bir sözlük</strong> döndürür. Anahtarlar öznitelik (İng. <em>feature</em>) adları, değerler
+sayılardır. İç içe yapı ve özel sınıf yoktur. Sonucu kullanmak için <code>pandas</code> gerekmez.</p>
 <h2 id="4-ckty-okumak">4. Çıktıyı okumak<a class="headerlink" href="#4-ckty-okumak" title="Permanent link">&para;</a></h2>
 <p>Bir özniteliğin değeri adıyla alınır:</p>
 <div class="highlight"><pre><span></span><code><span class="nb">print</span><span class="p">(</span><span class="n">oz</span><span class="p">[</span><span class="s2">"ttr"</span><span class="p">])</span>
@@ -2285,7 +2285,7 @@ değerler sayılar. İç içe yapı yoktur; sonucu kullanmak için <code>pandas<
 <tr>
 <td><code>entropy</code></td>
 <td>3.163424</td>
-<td>Sözcük dağılımının Shannon entropisi: Sözcüklerin metne ne kadar çeşitli ve dengeli dağıldığını gösterir. Doğal logaritmayla (nat birimiyle) hesaplanır.</td>
+<td>Sözcük dağılımının Shannon entropisi. Sözcüklerin metne ne kadar çeşitli ve dengeli dağıldığını gösterir. Doğal logaritmayla (nat birimiyle) hesaplanır.</td>
 </tr>
 </tbody>
 </table>
@@ -2296,8 +2296,8 @@ değerler sayılar. İç içe yapı yoktur; sonucu kullanmak için <code>pandas<
 </code></pre></div>
 <p>Metin 25 sözcük; <code>mattr</code> en az 100 sözcük ister. Araç eksik veriyle
 sayı <strong>uydurmaz</strong>, <code>nan</code> (İng. <em>not a number</em>, "sayı değil") döndürür.</p>
-<p>Metin kısaldıkça <code>nan</code> artar: Üç sözcüklük bir metinde (<code>Kısa bir tümce.</code>) 230
-öznitelikten <strong>44'ü</strong> <code>nan</code> döner. Bu bir hata değildir. Ayrıntı: <strong><a href="../aciklama/nan/">NaN ne demek</a></strong>.</p>
+<p>Metin kısaldıkça <code>nan</code> artar. Üç sözcüklük bir metinde (<code>Kısa bir tümce.</code>) 236 öznitelikten <strong>48'i</strong>
+<code>nan</code> döner. Bu bir hata değildir. Ayrıntı: <strong><a href="../aciklama/nan/">NaN ne demek</a></strong>.</p>
 <h2 id="6-bir-ozniteligin-kaynagn-gormek">6. Bir özniteliğin kaynağını görmek<a class="headerlink" href="#6-bir-ozniteligin-kaynagn-gormek" title="Permanent link">&para;</a></h2>
 <p>Bir çalışmada kullanılacak sayının nereden geldiği bilinmelidir:</p>
 <div class="highlight"><pre><span></span><code><span class="n">d</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">describe_feature</span><span class="p">(</span><span class="s2">"mattr"</span><span class="p">)</span>
@@ -2308,8 +2308,8 @@ sayı <strong>uydurmaz</strong>, <code>nan</code> (İng. <em>not a number</em>, 
 Covington, M. A., &amp; McFall, J. D. (2010). Cutting the Gordian knot: The moving-average type–token ratio (MATTR). Journal of Quantitative Linguistics, 17(2), 94–100. DOI 10.1080/09296171003643098
 </code></pre></div>
 <p><code>references</code> (kaynakça kaydı, İng. <em>reference</em>) kaynakçaya kopyalanacak kayıttır.
-<code>citation</code> (künye, İng. <em>citation</em>) kısa gösterimdir ve <strong>neyin bilinmediğini de söyler</strong>:
-yukarıdaki örnekte varsayılan pencere boyunun kaynaktan gelmediğini açıkça yazıyor.
+<code>citation</code> (künye, İng. <em>citation</em>) kısa gösterimdir ve <strong>neyin bilinmediğini de söyler</strong>.
+Yukarıdaki örnekte varsayılan pencere boyunun kaynaktan gelmediği açıkça yazılıdır.
 <code>describe_feature</code>'ın verdiği öbür alanlar (formül, ölçek, gereken en az veri…): <a href="../nasil/kunye/">Bir özniteliğin kaynağını
 bulmak</a>.</p>
 <h2 id="7-bir-derlemi-tabloya-cevirmek">7. Bir derlemi tabloya çevirmek<a class="headerlink" href="#7-bir-derlemi-tabloya-cevirmek" title="Permanent link">&para;</a></h2>
@@ -2324,12 +2324,12 @@ bulmak</a>.</p>
 <div class="highlight"><pre><span></span><code><span class="n">satirlar</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">analyze_corpus</span><span class="p">(</span><span class="s2">"derlem/"</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"tr"</span><span class="p">)</span>
 <span class="n">tlf</span><span class="o">.</span><span class="n">save_csv</span><span class="p">(</span><span class="n">satirlar</span><span class="p">,</span> <span class="s2">"oznitelikler.csv"</span><span class="p">)</span>
 </code></pre></div>
-<p><strong>Dosya nereye kaydedilir?</strong> Yalnız dosya adı yazılırsa (<code>"oznitelikler.csv"</code>),
-dosya Python'un çalıştırıldığı klasöre kaydedilir: Terminalde <code>python betik.py</code>
-komutunun verildiği klasör, Jupyter'de defterin bulunduğu klasör. <code>"derlem/"</code> gibi bir
+<p><strong>Dosya nereye kaydedilir?</strong> Yalnız dosya adı yazılırsa (<code>"oznitelikler.csv"</code>), dosya Python'un
+çalıştırıldığı klasöre kaydedilir. Bu klasör terminalde <code>python betik.py</code> komutunun verildiği
+klasör, Jupyter'de defterin bulunduğu klasördür. <code>"derlem/"</code> gibi bir
 klasör adı da bu klasörde aranır. Başka bir yere kaydetmek için tam yol yazılır:
-<code>"C:/Users/adiniz/Desktop/oznitelikler.csv"</code>. Aynı adda bir dosya varsa üzerine yazılır.</p>
-<p>Tabloda her dosya bir satır olur: 3 satır, 233 sütun. 233 sütun = 230 öznitelik + üç
+<code>"C:/Users/kullanici/Desktop/oznitelikler.csv"</code>. Aynı adda bir dosya varsa üzerine yazılır.</p>
+<p>Tabloda her dosya bir satır olur: 3 satır, 239 sütun. 239 sütun = 236 öznitelik + üç
 kimlik sütunu:</p>
 <div class="highlight"><pre><span></span><code>label=yazar_a  source=metin1     segment_id=0
 label=yazar_a  source=metin2     segment_id=0

@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Türkçe metinden 230, İngilizce metinden 201 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 230 quantitative linguistic features from Turkish text and 201 from English text">
+        <meta name="description" content="Türkçe metinden 236, İngilizce metinden 202 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 236 quantitative linguistic features from Turkish text and 202 from English text">
       
       
       
@@ -27,7 +27,7 @@
     
     
       
-        <title>Tek metni analiz etmek - turkish-linguistic-features</title>
+        <title>Tek metni çözümlemek - turkish-linguistic-features</title>
       
     
     
@@ -80,7 +80,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#tek-metni-analiz-etmek" class="md-skip">
+        <a href="#tek-metni-cozumlemek" class="md-skip">
           Ana içeriğe geç
         </a>
       
@@ -114,7 +114,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Tek metni analiz etmek
+              Tek metni çözümlemek
             
           </span>
         </div>
@@ -317,7 +317,7 @@
   
     
   
-  Reference
+  Başvuru · Reference
 
         </a>
       </li>
@@ -339,7 +339,7 @@
   
     
   
-  Verification
+  Doğrulama · Verification
 
         </a>
       </li>
@@ -634,7 +634,7 @@
   <span class="md-ellipsis">
     
   
-    Tek metni analiz etmek
+    Tek metni çözümlemek
   
 
     
@@ -652,7 +652,7 @@
   <span class="md-ellipsis">
     
   
-    Tek metni analiz etmek
+    Tek metni çözümlemek
   
 
     
@@ -1859,7 +1859,7 @@
   <span class="md-ellipsis">
     
   
-    Reference
+    Başvuru · Reference
   
 
     
@@ -1881,7 +1881,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Reference
+    Başvuru · Reference
   
 
           </label>
@@ -1964,7 +1964,7 @@
   <span class="md-ellipsis">
     
   
-    Verification
+    Doğrulama · Verification
   
 
     
@@ -1980,7 +1980,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Verification
+    Doğrulama · Verification
   
 
           </label>
@@ -2289,7 +2289,9 @@
   
 
 
-<h1 id="tek-metni-analiz-etmek">Tek metni analiz etmek<a class="headerlink" href="#tek-metni-analiz-etmek" title="Permanent link">&para;</a></h1>
+<h1 id="tek-metni-cozumlemek">Tek metni çözümlemek<a class="headerlink" href="#tek-metni-cozumlemek" title="Permanent link">&para;</a></h1>
+<p>Bu sayfa tek bir metni çözümlemeyi, grup seçmeyi, kendi sözcük dizilerini saymayı
+(<code>custom_ngrams</code>, <code>ngram_matches</code>) ve sayılan birimleri görmeyi (<code>text_units</code>) anlatır.</p>
 <h2 id="en-ksa-hali">En kısa hâli<a class="headerlink" href="#en-ksa-hali" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">turkish_linguistic_features</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">tlf</span>
 
@@ -2300,21 +2302,20 @@
 <div class="highlight"><pre><span></span><code><span class="n">tr</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">analyze</span><span class="p">(</span><span class="n">tr_metin</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"tr"</span><span class="p">)</span>
 <span class="n">en</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">analyze</span><span class="p">(</span><span class="n">en_metin</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"en"</span><span class="p">)</span>
 
-<span class="nb">len</span><span class="p">(</span><span class="n">tr</span><span class="p">)</span>   <span class="c1"># 230</span>
-<span class="nb">len</span><span class="p">(</span><span class="n">en</span><span class="p">)</span>   <span class="c1"># 201</span>
+<span class="nb">len</span><span class="p">(</span><span class="n">tr</span><span class="p">)</span>   <span class="c1"># 236</span>
+<span class="nb">len</span><span class="p">(</span><span class="n">en</span><span class="p">)</span>   <span class="c1"># 202</span>
 </code></pre></div>
-<p>Türkçedeki 29 fazla öznitelik şunlardan gelir:</p>
+<p>Türkçedeki 34 fazla öznitelik şunlardan gelir:</p>
 <ul>
-<li><strong>+23</strong> Akana biçimbirim (İng. <em>morpheme</em>) çözümlemesi: <code>morphological_akana</code> grubu (ek
-  zinciri, durum ekleri, kip ve zaman; anahtarların hepsi <code>akana_</code> ile başlar); yalnız
-  Türkçe.</li>
+<li><strong>+28</strong> Akana biçimbirim (İng. <em>morpheme</em>) çözümlemesi (<code>morphological_akana</code> grubu). Ek zinciri,
+  durum ekleri, kip ve zamanı ölçer. Anahtarların hepsi <code>akana_</code> ile başlar ve yalnız Türkçede
+  üretilir.</li>
 <li><strong>+2</strong> büyük ve küçük ünlü uyumu (<code>harmony_fronting_ratio</code>, <code>harmony_rounding_ratio</code>);
   Türkçenin özelliği, İngilizcede üretilmez.</li>
-<li><strong>+4</strong> okunabilirlik: Türkçeye özgü 12 öznitelik (Ateşman, Çetinkaya-Uzun ve
-  Bezirci-Yılmaz formülleri; Kalyoncu'nun dört formülü ve beş
-  bileşeni), İngilizceye özgü 8 öznitelik (Flesch, Flesch-Kincaid,
-  SMOG, ARI, Coleman-Liau, LIX ve RIX formülleri ile çok seslemli sözcük oranı); ortak olan
-  <code>long_word_ratio</code> iki dilde de var.</li>
+<li><strong>+4</strong> okunabilirlik. Türkçeye özgü 12 öznitelik vardır (Ateşman, Çetinkaya-Uzun ve Bezirci-Yılmaz
+  formülleri; Kalyoncu'nun dört formülü ve beş bileşeni). İngilizceye özgü 8 öznitelik vardır
+  (Flesch, Flesch-Kincaid, SMOG, ARI, Coleman-Liau, LIX ve RIX formülleri ile çok seslemli sözcük
+  oranı). Ortak olan <code>long_word_ratio</code> iki dilde de üretilir.</li>
 </ul>
 <p>Okunabilirlik formülü yalnız kurulduğu dilde hesaplanır. Bir formülün katsayıları kurulduğu
 dilin metinlerinden belirlenir; Ateşman (1997) da Flesch formülünü Türkçeye uygularken
@@ -2323,14 +2324,14 @@ katsayıları Türkçe metinlerden yeniden hesaplamıştır. Bu yüzden Türkçe
 <p><code>phonological</code> grubu Türkçede 17, İngilizcede 15 öznitelik içerir.</p>
 <p><code>lang</code> yalnız <code>"tr"</code> ve <code>"en"</code> alır. Başka bir değer <code>ValueError</code> verir.</p>
 <h2 id="yalnz-baz-gruplar-istemek">Yalnız bazı grupları istemek<a class="headerlink" href="#yalnz-baz-gruplar-istemek" title="Permanent link">&para;</a></h2>
-<p>230 özniteliğin hepsi gerekmiyorsa grup seçilebilir; çıktı yalnız o grupların
+<p>236 özniteliğin hepsi gerekmiyorsa grup seçilebilir; çıktı yalnız o grupların
 anahtarlarını taşır:</p>
 <div class="highlight"><pre><span></span><code><span class="n">oz</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">analyze</span><span class="p">(</span><span class="n">metin</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"tr"</span><span class="p">,</span> <span class="n">groups</span><span class="o">=</span><span class="p">[</span><span class="s2">"readability"</span><span class="p">,</span> <span class="s2">"lexical"</span><span class="p">])</span>
 <span class="nb">len</span><span class="p">(</span><span class="n">oz</span><span class="p">)</span>     <span class="c1"># 51</span>
 </code></pre></div>
-<p>Grup seçmek hızı pek değiştirmez: Sürenin çoğu spaCy ve Akana ön işlemesinde geçer ve
-bu her durumda bir kez yapılır (1000 sözcüklük bir metinde bütün gruplar yaklaşık 0,6
-saniye, yalnız <code>readability</code> yaklaşık 0,5 saniye). Grup seçimi, çıktıyı gereken
+<p>Grup seçmek hızı pek değiştirmez. Sürenin çoğu spaCy ve Akana ön işlemesinde geçer ve bu her durumda
+bir kez yapılır. 1000 sözcüklük bir metinde bütün gruplar yaklaşık 0,6 saniye, yalnız <code>readability</code>
+yaklaşık 0,5 saniye sürer. Grup seçimi, çıktıyı gereken
 özniteliklere indirmek içindir.</p>
 <p>Gruplar ve Türkçede kaç öznitelik içerdikleri:</p>
 <table>
@@ -2359,7 +2360,7 @@ saniye, yalnız <code>readability</code> yaklaşık 0,5 saniye). Grup seçimi, �
 <td><code>morphological_akana</code></td>
 <td>Biçimbilimsel öznitelikler (Akana)</td>
 <td>biçimbirim çözümlemesine dayalı oranlar</td>
-<td>23</td>
+<td>28</td>
 </tr>
 <tr>
 <td><code>punctuation</code></td>
@@ -2388,8 +2389,8 @@ saniye, yalnız <code>readability</code> yaklaşık 0,5 saniye). Grup seçimi, �
 <tr>
 <td><code>syntactic</code></td>
 <td>Sözdizimsel öznitelikler</td>
-<td>bağımlılık uzaklığı, hiyerarşik uzaklık, tümce sonundaki sözcüğün türü</td>
-<td>16</td>
+<td>bağımlılık uzaklığı, hiyerarşik uzaklık, baş-son bağların payı, tümce sonundaki sözcüğün türü</td>
+<td>17</td>
 </tr>
 <tr>
 <td><code>phonological</code></td>
@@ -2417,8 +2418,8 @@ saniye, yalnız <code>readability</code> yaklaşık 0,5 saniye). Grup seçimi, �
 </tr>
 </tbody>
 </table>
-<p><code>chars</code> yalnız harfleri sayar: İki dilde aynı 32 harfin her biri için bir anahtar (Türkçe ve
-İngilizce alfabelerin birleşimi). Türkçe bir metinde geçen <code>w</code> ya da İngilizce bir metinde geçen
+<p><code>chars</code> yalnız harfleri sayar. İki dilde aynı 32 harfin (Türkçe ve İngilizce alfabelerin birleşimi)
+her biri için bir anahtar üretilir. Türkçe bir metinde geçen <code>w</code> ya da İngilizce bir metinde geçen
 <code>ş</code> da sayılır. <code>morphological_akana</code> yalnız Türkçede üretilir.</p>
 <p>Bir özniteliğin hangi grupta olduğunu <code>describe_feature(anahtar)["group"]</code>
 söyler.</p>
@@ -2456,7 +2457,7 @@ olabilir; o zaman o ögenin metinde kaç kez geçtiğini verir.</p>
 </tr>
 <tr>
 <td>Aynısı, sonunda <code>+</code> (<code>GAZETE+</code>)</td>
-<td>Sözlükbirimi o olan ya da ondan türemiş her sözcük</td>
+<td>Sözlükbirimi o olan ya da Türkçede ondan türemiş her sözcük</td>
 <td>büyük harf (<code>GAZETE+</code>)</td>
 </tr>
 <tr>
@@ -2466,9 +2467,9 @@ olabilir; o zaman o ögenin metinde kaç kez geçtiğini verir.</p>
 </tr>
 </tbody>
 </table>
-<p><strong>Yazılı biçim araması.</strong> Küçük harfle yazılan öge sözcüğün yazılı biçimiyle eşleşir:
-<code>eski ev</code> ile <code>eski evi</code> ayrı eşleşmelerdir. Büyük harfli yazımları da yakalar: <code>izmir</code>,
-"İzmir" ve "İZMİR"i bulur, ama çekimli biçimleri ("İzmir'e") bulmaz.</p>
+<p><strong>Yazılı biçim araması.</strong> Küçük harfle yazılan öge sözcüğün yazılı biçimiyle eşleşir. <code>eski ev</code> ile
+<code>eski evi</code> ayrı eşleşmelerdir. Büyük harfli yazımları da yakalar. <code>izmir</code>, "İzmir" ve "İZMİR"i
+bulur, ama çekimli biçimleri ("İzmir'e") bulmaz.</p>
 <p><strong>Sözlükbirim araması.</strong> Çekimli biçimleri de yakalamak için öge tamamen büyük harfle
 yazılır; o sözlükbirimi taşıyan her sözcükle eşleşir:</p>
 <div class="highlight"><pre><span></span><code><span class="n">ornek</span> <span class="o">=</span> <span class="s2">"Eve gittim. Evden çıktık. Evdeki kedi uyudu."</span>
@@ -2480,21 +2481,21 @@ yazılır; o sözlükbirimi taşıyan her sözcükle eşleşir:</p>
 <code>yeni bir bina</code> eşleşmez, çünkü arada <code>bir</code> var.</p>
 <p>Ayrıntılar:</p>
 <ul>
-<li>Sözcük, sözlükbirim ve etiket aynı dizide birlikte kullanılabilir: <code>["eski", "EV", "GİT"]</code> →
-  <code>ngram_eski_EV_GİT_count</code>; <code>["ADJ", "EV"]</code>; <code>["çok", "ADJ"]</code> (<code>çok</code> sözcüğünden hemen
+<li>Sözcük, sözlükbirim ve etiket aynı dizide birlikte kullanılabilir. Örnekler: <code>["eski", "EV",
+  "GİT"]</code> (<code>ngram_eski_EV_GİT_count</code>), <code>["ADJ", "EV"]</code> ve <code>["çok", "ADJ"]</code> (<code>çok</code> sözcüğünden hemen
   sonra bir sıfat).</li>
 <li>Sözlükbirimin kaynağı aracın geri kalanıyla aynıdır: Türkçede Akana'nın seçtiği çözümleme,
   İngilizcede spaCy.</li>
-<li>Türemiş sözcükler için ögenin sonuna <code>+</code> konur: <code>GAZETE</code> "gazete" ve "gazeteler"i,
-  <code>GAZETE+</code> bunlara ek olarak "gazeteci" ve "gazetecilik"i de bulur. <code>GAZETECİ+</code> "gazete"yi
+<li>Türemiş sözcükler için ögenin sonuna <code>+</code> konur. <code>GAZETE</code> "gazete" ve "gazeteler"i bulur. <code>GAZETE+</code>
+  bunlara ek olarak "gazeteci" ve "gazetecilik"i de bulur. <code>GAZETECİ+</code> "gazete"yi
   bulmaz. İngilizcede türev ayrımı yapılmaz, <code>+</code> sonucu değiştirmez.</li>
 <li>Eylemler mastar eki olmadan yazılır: <code>GİT</code>, <code>GO</code> (<code>["GO", "home"]</code> → "went home",
   "goes home").</li>
-<li>Büyük harfli öge Türkçenin kuralıyla küçültülür: <code>İZMİR</code> → izmir, <code>IRMAK</code> → ırmak.
-  Noktasız <code>IZMIR</code> ise ızmır olur.</li>
-<li>Tek harfli öge, büyük harfle yazılsa da yazılı biçimiyle aranır: <code>["O", "VERB"]</code>'deki <code>O</code>
+<li>Türkçede büyük harfli öge Türkçenin kuralıyla küçük harfe indirilir. <code>İZMİR</code> <code>izmir</code>, <code>IRMAK</code>
+  <code>ırmak</code> olur. Noktasız <code>IZMIR</code> ise <code>ızmır</code> olur.</li>
+<li>Tek harfli öge, büyük harfle yazılsa da yazılı biçimiyle aranır. <code>["O", "VERB"]</code>'deki <code>O</code>
   sözlükbirim değil, "o" sözcüğüdür.</li>
-<li>Büyük harfle yazılan öge bir etiket adıyla aynıysa etiket olarak aranır: <code>PART</code> parçacık
+<li>Büyük harfle yazılan öge bir etiket adıyla aynıysa etiket olarak aranır. <code>PART</code> parçacık
   etiketidir, İngilizce <em>part</em> sözlükbirimi değildir. Böyle bir sözcük küçük harfle, yazılı
   biçimiyle aranır (<code>part</code>).</li>
 <li>Eşleşme tümce sınırını aşmaz: <code>kaldı. Ne</code> yan yana sayılmaz.</li>
@@ -2512,15 +2513,15 @@ aynıdır. Tümce ve konum bilgisi verilmez. Çalışan örnek:
 <a href="https://github.com/efeziya1/turkish-linguistic-features/blob/main/examples/10_kelime_oruntuleri.py"><code>examples/10_kelime_oruntuleri.py</code></a>.</p>
 <h3 id="en-sk-sozcuk-dizileri">En sık sözcük dizileri<a class="headerlink" href="#en-sk-sozcuk-dizileri" title="Permanent link">&para;</a></h3>
 <p>Dizi yerine bir sayı verilirse metindeki o uzunluktaki bütün sözcük dizileri sıklıklarıyla
-listelenir: <code>2</code> bütün ikilileri, <code>1</code> her sözcük biçimini verir. <code>top</code> yalnız en sık ilk
+listelenir. <code>2</code> bütün ikilileri, <code>1</code> her yazılı biçimi verir. <code>top</code> yalnız en sık ilk
 N diziyi bırakır:</p>
 <div class="highlight"><pre><span></span><code><span class="n">metin</span> <span class="o">=</span> <span class="s2">"Bir gün geldi. Bir gün gitti. Bir gün döndü."</span>
 <span class="n">tlf</span><span class="o">.</span><span class="n">ngram_matches</span><span class="p">(</span><span class="n">metin</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"tr"</span><span class="p">,</span> <span class="n">top</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
 <span class="c1"># {'bir gün': 3, 'gün geldi': 1}</span>
 </code></pre></div>
 <ul>
-<li>Sayım dizi aramasıyla aynı kurallara uyar: sözcükler küçük harfe indirilir, noktalama
-  sayılmaz, dizi tümce sınırını aşmaz, üst üste binen diziler de sayılır.</li>
+<li>Sayım dizi aramasıyla aynı kurallara uyar. Sözcükler küçük harfe indirilir ve noktalama sayılmaz.
+  Dizi tümce sınırını aşmaz; üst üste binen diziler de sayılır.</li>
 <li>Sözcükler yazılı biçimiyle sayılır: <code>ev</code> ile <code>eve</code> ayrı satırlardır.</li>
 <li>Eşit sayıda olanlar metindeki ilk geçiş sırasıyla gelir; <code>top</code> kesiminde eşit olanlardan
   önce geçen alınır.</li>
@@ -2529,6 +2530,8 @@ N diziyi bırakır:</p>
 <h3 id="sozcuk-turu-etiketleri">Sözcük türü etiketleri<a class="headerlink" href="#sozcuk-turu-etiketleri" title="Permanent link">&para;</a></h3>
 <p>Etiketler Evrensel Bağımlılıklar (İng. <em>Universal Dependencies</em>) şemasından gelir ve iki dilde
 aynıdır:</p>
+<details class="note">
+<summary>15 etiket ve örnekleri</summary>
 <table>
 <thead>
 <tr>
@@ -2615,6 +2618,7 @@ aynıdır:</p>
 </tr>
 </tbody>
 </table>
+</details>
 <p>Noktalama (<code>PUNCT</code>) ve simge (<code>SYM</code>) sözcük sayılmadığı için dizilerde eşleşmez. Etiketi
 spaCy modeli verir; aynı sözcük tümceye göre farklı etiket alabilir.</p>
 <h2 id="saylan-birimleri-gormek">Sayılan birimleri görmek<a class="headerlink" href="#saylan-birimleri-gormek" title="Permanent link">&para;</a></h2>
@@ -2648,10 +2652,10 @@ sözlükbirimin kaç kez geçtiğini, yani bir sıklık listesini görmek için 
 <h2 id="uyarlar-susturmak">Uyarıları susturmak<a class="headerlink" href="#uyarlar-susturmak" title="Permanent link">&para;</a></h2>
 <p>İsteğe bağlı <code>wordfreq</code> paketi kurulu değilse araç
 <code>MissingDependencyWarning</code> uyarısı verir ve ona bağlı iki özniteliği (<code>wordfreq_*</code>)
-<code>nan</code> bırakır. Bu bilerek kabul ediliyorsa uyarı kapatılabilir:</p>
+<code>nan</code> bırakır. Bu bilerek kabul ediliyorsa uyarı susturulabilir:</p>
 <div class="highlight"><pre><span></span><code><span class="n">oz</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">analyze</span><span class="p">(</span><span class="n">metin</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"tr"</span><span class="p">,</span> <span class="n">warn</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 </code></pre></div>
-<p><code>warn=False</code> <strong>hesaplamayı değiştirmez</strong>, yalnız uyarıyı bastırır. Eksik
+<p><code>warn=False</code> <strong>hesaplamayı değiştirmez</strong>, yalnız uyarıyı susturur. Eksik
 öznitelik yine <code>nan</code> döner. Aynı ayar, çok tümceli bir metin tek paragraf çıktığında
 verilen <code>ParagraphStructureWarning</code>'ı da susturur.</p>
 <h2 id="farkl-bir-spacy-modeli-kullanmak">Farklı bir spaCy modeli kullanmak<a class="headerlink" href="#farkl-bir-spacy-modeli-kullanmak" title="Permanent link">&para;</a></h2>

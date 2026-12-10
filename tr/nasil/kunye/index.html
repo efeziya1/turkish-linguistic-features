@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Türkçe metinden 230, İngilizce metinden 201 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 230 quantitative linguistic features from Turkish text and 201 from English text">
+        <meta name="description" content="Türkçe metinden 236, İngilizce metinden 202 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 236 quantitative linguistic features from Turkish text and 202 from English text">
       
       
       
@@ -317,7 +317,7 @@
   
     
   
-  Reference
+  Başvuru · Reference
 
         </a>
       </li>
@@ -339,7 +339,7 @@
   
     
   
-  Verification
+  Doğrulama · Verification
 
         </a>
       </li>
@@ -625,7 +625,7 @@
   <span class="md-ellipsis">
     
   
-    Tek metni analiz etmek
+    Tek metni çözümlemek
   
 
     
@@ -1787,7 +1787,7 @@
   <span class="md-ellipsis">
     
   
-    Reference
+    Başvuru · Reference
   
 
     
@@ -1809,7 +1809,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Reference
+    Başvuru · Reference
   
 
           </label>
@@ -1892,7 +1892,7 @@
   <span class="md-ellipsis">
     
   
-    Verification
+    Doğrulama · Verification
   
 
     
@@ -1908,7 +1908,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Verification
+    Doğrulama · Verification
   
 
           </label>
@@ -2147,8 +2147,8 @@
 
 <h1 id="bir-ozniteligin-kaynagn-bulmak">Bir özniteliğin kaynağını bulmak<a class="headerlink" href="#bir-ozniteligin-kaynagn-bulmak" title="Permanent link">&para;</a></h1>
 <p>Bir çalışmada kullanılan sayının nereden geldiği yazılmalıdır.
-Araç bunu hazır verir: Her özniteliğin tanımı, formülü ve künyesi (İng. <em>citation</em>)
-öznitelik dizininde (İng. <em>registry</em>) durur, <code>describe_feature</code> onu okur.</p>
+Araç bunu hazır verir. Her özniteliğin tanımı, formülü ve künyesi (İng. <em>citation</em>) öznitelik
+dizininde (İng. <em>registry</em>) durur. <code>describe_feature</code> onu okur.</p>
 <h2 id="describe_feature"><code>describe_feature</code><a class="headerlink" href="#describe_feature" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="n">tlf</span><span class="o">.</span><span class="n">describe_feature</span><span class="p">(</span><span class="s2">"mattr"</span><span class="p">)</span>
 </code></pre></div>
@@ -2233,7 +2233,7 @@ Araç bunu hazır verir: Her özniteliğin tanımı, formülü ve künyesi (İng
 </tr>
 <tr>
 <td><code>citation</code></td>
-<td><strong>Künye</strong>: kısa kaynak gösterimi, yöntem bölümünde parantez içinde verilen</td>
+<td><strong>Künye</strong>: kısa kaynak gösterimi, yöntem bölümünde ayraç içinde verilen</td>
 </tr>
 <tr>
 <td><code>references</code></td>
@@ -2258,9 +2258,9 @@ gelmiyor.</strong> Bu ayrımın künyeden okunabilmesi kasıtlıdır.</p>
 karşılaştırılabilir.</p>
 <p>Aynı kalıbın başka biçimleri:</p>
 <ul>
-<li><code>"Herdan (1960/1964), as cited in Tweedie &amp; Baayen (1998) p.327, eq. (5)"</code>
+<li><code>"Maas (1972), as cited in Tweedie &amp; Baayen (1998) p.327, eq. (7)"</code>
   — <strong>birincil kaynağa ulaşılamadı</strong>, formül aktaran kaynaktan (İng. <em>as cited in</em>)
-  alındı. İki dilde <strong>12</strong> künye böyledir (Türkçede 11; on ikincisi yalnız İngilizcede
+  alındı. İki dilde <strong>6</strong> künye böyledir (Türkçede 5; altıncısı yalnız İngilizcede
   hesaplanan LIX) ve hepsi <code>as cited in</code> ile işaretlidir.</li>
 <li><code>"McLaughlin (1969) p.641; polysyllabic = 3+ syllables — the ratio form of
   SMOG's input, not the source's own measure"</code> — ölçü kaynaktan türetilmiş
@@ -2272,14 +2272,14 @@ karşılaştırılabilir.</p>
 </code></pre></div>
 <div class="highlight"><pre><span></span><code>(None, ())
 </code></pre></div>
-<p><code>citation</code> <code>None</code> ise o anahtar <strong>bir alanyazın ölçüsü (İng. <em>literature measure</em>)
-değildir,</strong> yalın bir tanımdır (İng. <em>plain definition</em>): <code>punct_dash_ratio</code> ("tire / bütün noktalama işaretleri"),
-<code>uppercase_ratio</code> ("büyük harfle başlayan sözcüklerin payı"), <code>lemma_count</code>
-("farklı sözlükbirim sayısı").
+<p><code>citation</code> <code>None</code> ise o anahtar <strong>bir alanyazın ölçüsü (İng. <em>literature measure</em>) değildir,</strong> yalın
+bir tanımdır (İng. <em>plain definition</em>). Örneğin <code>punct_dash_ratio</code> "tire / bütün noktalama
+işaretleri", <code>uppercase_ratio</code> "büyük harfle başlayan sözcüklerin payı", <code>lemma_count</code> "farklı
+sözlükbirim sayısı" demektir.
 Bir dış etiket şemasının kategorisini sayan anahtarların künyesi ise <code>None</code>
 değildir, şemayı gösterir (<code>case_loc_ratio</code> → UD; <code>akana_case_loc_ratio</code> →
 Akana).</p>
-<p>Türkçedeki 230 anahtarın <strong>17'sinin</strong> künyesi yoktur.</p>
+<p>Türkçedeki 236 anahtarın <strong>17'sinin</strong> künyesi yoktur.</p>
 <h2 id="kaynakcay-olusturmak">Kaynakçayı oluşturmak<a class="headerlink" href="#kaynakcay-olusturmak" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="n">kullandiklarim</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"mattr"</span><span class="p">,</span> <span class="s2">"atesman"</span><span class="p">,</span> <span class="s2">"sent_len_mean"</span><span class="p">]</span>
 
@@ -2290,7 +2290,7 @@ Akana).</p>
 <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">kaynaklar</span><span class="p">):</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">r</span><span class="p">)</span>
 </code></pre></div>
-<p>Bu yalnız <strong>kullanılan</strong> özniteliklerin kaynakçasını verir — 64
+<p>Bu yalnız <strong>kullanılan</strong> özniteliklerin kaynakçasını verir — 66
 eserin tamamını değil.</p>
 <h2 id="say-gercekten-tutuyor-mu">Sayı gerçekten tutuyor mu<a class="headerlink" href="#say-gercekten-tutuyor-mu" title="Permanent link">&para;</a></h2>
 <p>Künye ölçünün kaynağını söyler; aracın sonucunun kaynakla <strong>örtüştüğünü</strong> söylemez. Onun

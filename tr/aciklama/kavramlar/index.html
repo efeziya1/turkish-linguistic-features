@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Türkçe metinden 230, İngilizce metinden 201 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 230 quantitative linguistic features from Turkish text and 201 from English text">
+        <meta name="description" content="Türkçe metinden 236, İngilizce metinden 202 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 236 quantitative linguistic features from Turkish text and 202 from English text">
       
       
       
@@ -317,7 +317,7 @@
   
     
   
-  Reference
+  Başvuru · Reference
 
         </a>
       </li>
@@ -339,7 +339,7 @@
   
     
   
-  Verification
+  Doğrulama · Verification
 
         </a>
       </li>
@@ -623,7 +623,7 @@
   <span class="md-ellipsis">
     
   
-    Tek metni analiz etmek
+    Tek metni çözümlemek
   
 
     
@@ -1892,7 +1892,7 @@
   <span class="md-ellipsis">
     
   
-    Reference
+    Başvuru · Reference
   
 
     
@@ -1914,7 +1914,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Reference
+    Başvuru · Reference
   
 
           </label>
@@ -1997,7 +1997,7 @@
   <span class="md-ellipsis">
     
   
-    Verification
+    Doğrulama · Verification
   
 
     
@@ -2013,7 +2013,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Verification
+    Doğrulama · Verification
   
 
           </label>
@@ -2360,7 +2360,7 @@
 <p><strong>Öznitelik</strong> (İng. <em>feature</em>), bir metinden çıkarılan tek bir sayıdır. <code>ttr</code>,
 <code>word_len_mean</code>, <code>atesman</code>: her biri bir özniteliktir. Adları küçük harfle, sözcükler alt çizgiyle
 ayrılarak yazılır.</p>
-<p>Türkçedeki 230 öznitelik, dayandıkları kaynak bakımından beş türe ayrılır:</p>
+<p>Türkçedeki 236 öznitelik, dayandıkları kaynak bakımından beş türe ayrılır:</p>
 <table>
 <thead>
 <tr>
@@ -2373,13 +2373,13 @@ ayrılarak yazılır.</p>
 <tbody>
 <tr>
 <td><strong>Alanyazın ölçüsü</strong> (İng. <em>literature measure</em>)</td>
-<td style="text-align: right;">141</td>
+<td style="text-align: right;">142</td>
 <td>Alanyazında önerilmiş bir ölçü; künyesi vardır</td>
 <td><code>mattr</code>, <code>mtld</code>, <code>atesman</code></td>
 </tr>
 <tr>
 <td><strong>Etiket oranı</strong> (İng. <em>tag ratio</em>)</td>
-<td style="text-align: right;">65</td>
+<td style="text-align: right;">70</td>
 <td>spaCy'nin ya da Akana'nın sözcüklere verdiği bir etiketin metindeki payı; künyesi etiketi tanımlayan şemadır, ölçünün kendisi değil</td>
 <td><code>pos_noun_ratio</code> (Evrensel Bağımlılıklar), <code>akana_case_loc_ratio</code> (Akana)</td>
 </tr>
@@ -2403,7 +2403,7 @@ ayrılarak yazılır.</p>
 </tr>
 </tbody>
 </table>
-<p>230 anahtarın 213'ünün künyesi vardır, 17'sinin yoktur. Bu ayrım, hangi özniteliğin
+<p>236 anahtarın 219'unun künyesi vardır, 17'sinin yoktur. Bu ayrım, hangi özniteliğin
 kaynağında yayımlanmış bir örnekle sınanabileceğini de belirler
 (<a href="../dogrulama/">Doğrulama sistemi</a>).</p>
 <p>Araç bir okunabilirlik formülünün yalnız sonucunu vermez; formüle giren ölçüleri, sözgelimi
@@ -2445,12 +2445,11 @@ verir. Yeni bir formül kurulurken değişken adayları bu ölçülerden ve arac
 </table>
 <p>Biçimbilimsel öznitelikler iki çözümleyiciden (İng. <em>analyzer</em>) gelir. spaCy'nin
 Evrensel Bağımlılıklar etiketlerinden gelenler öneksizdir (<code>case_loc_ratio</code>), Akana'dan
-gelenler <code>akana_</code> ile başlar (<code>akana_case_loc_ratio</code>). İkisi aynı sayıyı vermez:
-<code>case_loc_ratio</code> durum etiketi taşıyan sözcükler içinde bulunma durumunun
-payıdır, <code>akana_case_loc_ratio</code> ise çözümlenen bütün sözcükler içindeki payı. Akana
-evrensel etiketlerin ayırmadığı ayrımları da verir: -DI ve -mIş geçmişi ayrıdır
-(<code>akana_tense_past_def_ratio</code>, <code>akana_tense_past_nar_ratio</code>); spaCy'de ikisi tek
-<code>tense_past_ratio</code>'dur.</p>
+gelenler <code>akana_</code> ile başlar (<code>akana_case_loc_ratio</code>). İkisi aynı sayıyı vermez. <code>case_loc_ratio</code>
+durum etiketi taşıyan sözcükler içinde bulunma durumunun payıdır. <code>akana_case_loc_ratio</code> ise
+çözümlenen bütün sözcükler içindeki payıdır. Akana evrensel etiketlerin ayırmadığı ayrımları da
+verir. -DI ve -mIş geçmişi ayrıdır (<code>akana_tense_past_def_ratio</code>, <code>akana_tense_past_nar_ratio</code>).
+spaCy'de ikisi tek <code>tense_past_ratio</code> anahtarındadır.</p>
 <p>On <code>punct_…_ratio</code> anahtarı (<code>punct_comma_ratio</code>, <code>punct_dash_ratio</code> …) her işaret
 türünün bütün noktalama işaretleri içindeki payıdır; toplamları 1 eder. Metinde kaç
 noktalama işareti olduğunu <code>punct_count</code>, metnin uzunluğuna göre ne kadar noktalama
@@ -2461,13 +2460,13 @@ anahtarlarıyla 13). Grup hem düzenlemeye hem seçmeye yarar: Yalnız gereken g
 hesaplatılabilir.</p>
 <div class="highlight"><pre><span></span><code><span class="n">oz</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">analyze</span><span class="p">(</span><span class="n">metin</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"tr"</span><span class="p">,</span> <span class="n">groups</span><span class="o">=</span><span class="p">[</span><span class="s2">"readability"</span><span class="p">,</span> <span class="s2">"lexical"</span><span class="p">])</span>
 </code></pre></div>
-<p>Gruplar, içerikleri ve büyüklükleri <a href="../../nasil/tek-metin/">Tek metni analiz etmek</a>
+<p>Gruplar, içerikleri ve büyüklükleri <a href="../../nasil/tek-metin/">Tek metni çözümlemek</a>
 sayfasındadır.</p>
 <h2 id="kalptan-uretilen-anahtarlar">Kalıptan üretilen anahtarlar<a class="headerlink" href="#kalptan-uretilen-anahtarlar" title="Permanent link">&para;</a></h2>
 <p>Bazı anahtarlar tek tek yazılmamıştır, kalıptan üretilir:</p>
 <ul>
-<li><code>char_*</code>: harf sıklık vektörü; iki dilde aynı 32 harfin her biri için bir anahtar
-  (Türkçe ve İngilizce alfabelerin birleşimi: <code>char_a_ratio</code>, <code>char_ç_ratio</code> … <code>char_z_ratio</code>)</li>
+<li><code>char_*</code>: harf sıklık vektörü. İki dilde aynı 32 harfin (Türkçe ve İngilizce alfabelerin
+  birleşimi) her biri için bir anahtar üretilir (<code>char_a_ratio</code>, <code>char_ç_ratio</code> … <code>char_z_ratio</code>).</li>
 <li><code>ngram_*</code>: <code>custom_ngrams</code> ile verilen sözcük dizilerinin (İng. <em>n-grams</em>) sayaçları
   (<a href="../../nasil/tek-metin/#kendi-sozcuk-dizilerini-saymak">nasıl</a>)</li>
 </ul>
@@ -2554,7 +2553,7 @@ içeriyorsa sözcüktür</strong> (İng. <em>word</em>); içermiyorsa sayılmaz.
 </tr>
 <tr>
 <td><code>geldi.Sonra</code></td>
-<td>Tümce kuralı bir tümceyi sözcüğün içinde bitiriyorsa sözcük de orada biter: <code>geldi</code>, <code>Sonra</code> iki tümcenin sözcükleridir. Kuralın tümce bitirmediği bitişik yazımlar (<code>musun?Sakın</code>, <code>Node.js</code>) tek sözcük kalır; yazım hatası düzeltilmez</td>
+<td>Tümce kuralı bir tümceyi sözcüğün içinde bitiriyorsa sözcük de orada biter. <code>geldi</code> ve <code>Sonra</code> iki tümcenin sözcükleridir. Kuralın tümce bitirmediği bitişik yazımlar (<code>musun?Sakın</code>, <code>Node.js</code>) tek sözcük kalır; yazım hatası düzeltilmez</td>
 </tr>
 </tbody>
 </table>
@@ -2579,38 +2578,8 @@ formülleri kendi kaynaklarının kuralını (aşağıda), <code>morphological_a
   başlıyorsa da tümce sürer.</li>
 <li><strong>metnin sonu</strong>: işaret olmasa da.</li>
 </ul>
-<p>Tümce büyük harfle başlar. Bu yüzden <code>?</code>, <code>!</code> ya da <code>…</code>'dan sonra küçük harfle başlayan bir
-sözcük gelirse tümce bitmez (<code>Geliyor musun? diye sordu.</code>). Araya kapanış tırnağı ya da kapanan
-ayraç girebilir (<code>"Gel!" dedi.</code>, <code>Bu önemli(!) adamları zapt eder.</code>). Çizgi atlanmaz, çünkü yeni
-bir konuşma sırası da açabilir. Boşluklu üç nokta (<code>. . .</code>) da üç noktadır. Noktadan sonra küçük
-harfli sözcük, ancak araya kapanış tırnağı girmişse tümceyi sürdürür (<code>"Yarın gelirim." dedi.</code>).
-Kapanış tırnağından sonra virgül gelirse tümce sürer, ardından büyük harf gelse de (<code>"Gel!", Ali
-dedi.</code>). Kapanış tırnağından sonra büyük harf gelirse tümce biter. Araya boş satır girmişse de
-biter.</p>
-<p>Kapanış tırnağı önceki tümcede kalır, açılış tırnağı sonraki tümceye geçer. Düz tırnak (<code>"</code>,
-<code>'</code>) hem açar hem kapar. Önünde boşluk olup arkasında olmayan düz tırnak açılış sayılır.</p>
-<p>Virgülden önceki nokta tümce bitirmez, çünkü bir kısaltmanın, sıra sayısının ya da üç noktanın
-noktasıdır (<code>Ford Motor Co., Detroit</code>, <code>İş Bankası Yay., 2008</code>).</p>
-<p>Türkçede kısaltmadan sonraki nokta için beş kural var:</p>
-<ul>
-<li><strong>Büyük harfle yazılan kısaltmalar</strong> (<code>Dr.</code>, <code>Cad.</code>, <code>Ltd.</code>) tümce bitirmez. Bu kısaltmalar
-  ardındaki ada bağlanır.</li>
-<li><strong>Küçük harfle yazılan kısaltmalar</strong> (<code>vb.</code>, <code>dk.</code>, <code>km.</code>) ardından büyük harf gelirse tümce
-  bitirir, küçük harf gelirse bitirmez.</li>
-<li><strong><code>bkz.</code></strong> (bakınız) ardından büyük harf gelse de tümce bitirmez, çünkü onu gösterilen yer
-  izler (<code>bkz. Ek 2</code>).</li>
-<li><strong>Kısaltma listesindekiler</strong> (<code>No.</code>, <code>sf.</code>, <code>Fr.</code>) ardından küçük harf ya da rakam gelirse
-  tümce bitirmez (<code>Kapı No. 5</code>). Çok parçalı bir kısaltmanın iç noktası hiç bitirmez
-  (<code>Arş. Gör.</code>). Liste TDK'nın Kısaltmalar Dizini'ne ve Akana'nın kısaltma listesine dayanır.
-  Çeviri haber metinlerinde sık geçen İngilizce şirket türleri (<code>Co.</code>, <code>Corp.</code>, <code>Inc.</code>) de
-  listededir. Yazıldığı gibi tanınır: <code>Org.</code> kısaltmadır, <code>org.</code> değildir. Gerçek bir sözcükle
-  aynı yazılanlar (<code>top.</code>, <code>tel.</code>) ve tek harfliler listede yoktur.</li>
-<li><strong><code>St.</code></strong> ardından büyük harf gelse de tümce bitirmez, çünkü bir özel addan önce gelir
-  (<code>St. Petersburg</code>, <code>St. Joseph Lisesi</code>).</li>
-</ul>
-<p>Kısaltmanın noktasından sonra boş satır geliyorsa tümce biter.</p>
-<p>İngilizcede spaCy'nin noktasıyla birlikte tek parça tuttuğu kısaltmalar (<code>Dr.</code>, <code>Jan.</code>)
-tümce bitirmez.</p>
+<p>Tümce büyük harfle başlar. Bu yüzden <code>?</code>, <code>!</code> ya da <code>…</code>'dan sonra küçük harfle başlayan bir sözcük
+gelirse tümce bitmez (<code>Geliyor musun? diye sordu.</code>).</p>
 <table>
 <thead>
 <tr>
@@ -2693,24 +2662,66 @@ tümce bitirmez.</p>
 </tr>
 </tbody>
 </table>
-<p>Tümce uzunluğu tümcedeki sözcük sayısıdır. Yalnız sayıdan oluşan tümce de tümcedir:
-<code>Bu bir tümce. 1999! Bitti.</code> 3 tümcedir. Bütün öznitelikler ve <code>text_units</code> tümceyi aynı
-biçimde sayar.</p>
+<details class="note">
+<summary>Ayrıntılı tümce kuralları (tırnak, kısaltma, sıra sayısı, liste)</summary>
+<p><strong>Tırnaklar ve ayraçlar</strong></p>
+<p><code>?</code>, <code>!</code> ya da <code>…</code> ile küçük harf arasına kapanış tırnağı ya da kapanan ayraç girebilir
+(<code>"Gel!" dedi.</code>, <code>Bu önemli(!) adamları zapt
+eder.</code>). Çizgi atlanmaz, çünkü yeni bir konuşma sırası da açabilir. Boşluklu üç nokta (<code>. . .</code>) da
+üç noktadır. Noktadan sonra küçük harfli sözcük, ancak araya kapanış tırnağı girmişse tümceyi
+sürdürür (<code>"Yarın gelirim." dedi.</code>). Kapanış tırnağından sonra virgül gelirse tümce sürer, ardından
+büyük harf gelse de (<code>"Gel!", Ali dedi.</code>). Kapanış tırnağından sonra büyük harf gelirse tümce biter.
+Araya boş satır girmişse de biter.</p>
+<p>Kapanış tırnağı önceki tümcede kalır, açılış tırnağı sonraki tümceye geçer. Düz tırnak (<code>"</code>,
+<code>'</code>) hem açar hem kapar. Önünde boşluk olup arkasında olmayan düz tırnak açılış sayılır.</p>
+<p><strong>Kısaltmalar</strong></p>
+<p>Virgülden önceki nokta tümce bitirmez, çünkü bir kısaltmanın, sıra sayısının ya da üç noktanın
+noktasıdır (<code>Ford Motor Co., Detroit</code>, <code>İş Bankası Yay., 2008</code>).</p>
+<p>Türkçede kısaltmadan sonraki nokta için beş kural var:</p>
+<ul>
+<li><strong>Büyük harfle yazılan kısaltmalar</strong> (<code>Dr.</code>, <code>Cad.</code>, <code>Ltd.</code>) tümce bitirmez. Bu kısaltmalar
+  ardındaki ada bağlanır.</li>
+<li><strong>Küçük harfle yazılan kısaltmalar</strong> (<code>vb.</code>, <code>dk.</code>, <code>km.</code>) ardından büyük harf gelirse tümce
+  bitirir, küçük harf gelirse bitirmez.</li>
+<li><strong><code>bkz.</code></strong> (bakınız) ardından büyük harf gelse de tümce bitirmez, çünkü onu gösterilen yer
+  izler (<code>bkz. Ek 2</code>).</li>
+<li><strong>Kısaltma listesindekiler</strong> (<code>No.</code>, <code>sf.</code>, <code>Fr.</code>) ardından küçük harf ya da rakam gelirse
+  tümce bitirmez (<code>Kapı No. 5</code>). Çok parçalı bir kısaltmanın iç noktası hiç bitirmez
+  (<code>Arş. Gör.</code>). Liste TDK'nın Kısaltmalar Dizini'ne ve Akana'nın kısaltma listesine dayanır.
+  Çeviri haber metinlerinde sık geçen İngilizce şirket türleri (<code>Co.</code>, <code>Corp.</code>, <code>Inc.</code>) de
+  listededir. Yazıldığı gibi tanınır: <code>Org.</code> kısaltmadır, <code>org.</code> değildir. Gerçek bir sözcükle
+  aynı yazılanlar (<code>top.</code>, <code>tel.</code>) ve tek harfliler listede yoktur.</li>
+<li><strong><code>St.</code></strong> ardından büyük harf gelse de tümce bitirmez, çünkü bir özel addan önce gelir
+  (<code>St. Petersburg</code>, <code>St. Joseph Lisesi</code>).</li>
+</ul>
+<p>Kısaltmanın noktasından sonra boş satır geliyorsa tümce biter.</p>
+<p>İngilizcede spaCy'nin noktasıyla birlikte tek parça tuttuğu kısaltmalar (<code>Dr.</code>, <code>Jan.</code>)
+tümce bitirmez.</p>
+<p><strong>Sıra sayıları</strong></p>
 <p>Türkçede rakamdan sonraki nokta, ardından bir sözcük geliyorsa sıra sayısının noktası sayılır
 ve tümce bitirmez (<code>3. kat</code>). Dört basamaklı sayı (<code>Yıl 1999. Bitti.</code>) ya da önünde
 <code>yüzde</code>, <code>bin</code>, <code>milyon</code>, <code>milyar</code>, <code>sayısı</code>, <code>ortalaması</code> olan sayı (<code>yüzde 26. Genç</code>) büyük harften önce tümce
-bitirir. Bunların dışında <code>Toplam 3. Sonra geldi.</code> tek tümcedir: Yazıda
-<code>3. Sonra</code> ile <code>2. Dünya Savaşı</code> aynı biçimdedir ve kural ikisini ayırt edemez.</p>
-<p>Tümce sonundan ya da <code>:</code> işaretinden sonra gelen liste numarası tümce bitirmez: İngilizcede
-<code>Why? 2. So.</code> iki tümcedir (Türkçe <code>2.</code>'yi zaten tek birim tutar). Harf ve Roma rakamı liste
+bitirir. Bunların dışında <code>Toplam 3. Sonra geldi.</code> tek tümcedir. Yazıda <code>3. Sonra</code> ile <code>2. Dünya
+Savaşı</code> aynı biçimdedir ve kural ikisini ayırt edemez.</p>
+<p><strong>Liste numaraları</strong></p>
+<p>Tümce sonundan ya da <code>:</code> işaretinden sonra gelen liste numarası tümce bitirmez. İngilizcede <code>Why? 2.
+So.</code> iki tümcedir (Türkçe <code>2.</code>'yi zaten tek birim tutar). Harf ve Roma rakamı liste
 işareti sayılmaz (<code>Cevap tek: o. Başka yok.</code> iki tümcedir).</p>
+</details>
+<p>Tümce uzunluğu tümcedeki sözcük sayısıdır. Yalnız sayıdan oluşan tümce de tümcedir:
+<code>Bu bir tümce. 1999! Bitti.</code> 3 tümcedir. Bütün öznitelikler ve <code>text_units</code> tümceyi aynı
+biçimde sayar.</p>
 <p>İki tür öznitelik bu kuralı kullanmaz:</p>
 <ul>
 <li>bazı <strong>okunabilirlik formülleri</strong> kendi kaynaklarının sayım kuralını izler
   (aşağıdaki tablo);</li>
-<li><strong>sözdizimsel öznitelikler</strong> (<code>syntactic</code>) spaCy'nin türcelerini ve ayrıştırıcısının
-  (İng. <em>parser</em>) bulduğu tümceleri kullanır. Sözcük kuralı aynıdır: noktalama ve içinde
-  harf ya da rakam olmayan türceler (emoji) sözcük sayılmaz.</li>
+<li><strong>sözdizimsel öznitelikler</strong> (<code>syntactic</code>) spaCy'nin türcelerini ve ayrıştırıcısının (İng.
+  <em>parser</em>) bulduğu tümceleri kullanır. Bu gruptaki bağımlılık ölçüleri (<code>arc_len_mean</code>,
+  <code>parse_depth_mean</code>, <code>head_final_ratio</code>) bağımlılık ağacı üzerinden hesaplanır. Bağımlılık
+  ağacında her tümcenin yalnız bir bağımsız birimi (kök) vardır (Robinson 1970 s.260). Aracın
+  tümcesi bazen iki ağaç içerir. <code>Kalabalık dağıldı... ama kimse eve gitmedi.</code> araçta tek tümce,
+  ayrıştırıcıda iki ağaçtır. Sözcük kuralı aynıdır: noktalama ve içinde harf ya da rakam olmayan
+  türceler (emoji) sözcük sayılmaz.</li>
 </ul>
 <h3 id="okunabilirlik-formullerinde-saym">Okunabilirlik formüllerinde sayım<a class="headerlink" href="#okunabilirlik-formullerinde-saym" title="Permanent link">&para;</a></h3>
 <p>Bazı okunabilirlik formüllerinin kaynağı sözcüğün ya da tümcenin nasıl sayılacağını kendisi
@@ -2772,16 +2783,17 @@ ve kısaltmadan sonraki boş satır bu formüllerde de geçerlidir.</p>
 (Mendenhall 1887, s.239). Karakterle ölçülen sözcük uzunluğu (<code>word_len_mean</code>) ise
 bütün sözcükleri ve bütün karakterleri sayar.</p>
 <p>Tabloda olmayan formüller (Ateşman, Bezirci-Yılmaz, SMOG, LIX) genel kuralı
-kullanır. Seslemler (İng. <em>syllables</em>) bütün formüllerde okunuşa göre sayılır: <code>1918</code>
-"bin dokuz yüz on sekiz" olarak 7 seslemdir, <code>%50</code> ve <code>TBMM</code> 4'er seslemdir. Ayrıntı:
+kullanır. Seslemler (İng. <em>syllables</em>) bütün formüllerde okunuşa göre sayılır. <code>1918</code> "bin dokuz yüz
+on sekiz" olarak 7 seslemdir. <code>%50</code> ve <code>TBMM</code> 4'er seslemdir. Ayrıntı:
 <a href="../sinirliliklar/">Sınırlılıklar</a>.</p>
 <h3 id="sozcugun-etiketi">Sözcüğün etiketi<a class="headerlink" href="#sozcugun-etiketi" title="Permanent link">&para;</a></h3>
-<p>spaCy metni kendi kurallarıyla böldüğü için bir sözcük birden çok türceye denk gelebilir:
+<p>spaCy metni kendi kurallarıyla böldüğü için bir sözcük birden çok türceye denk gelebilir. Örneğin
 <code>Ankara-İstanbul</code> sözcüğü <code>Ankara</code>, <code>-</code> ve <code>İstanbul</code> türcelerine ayrılır. Bu durumda sözcük
 bir kez sayılır; sözcük türü etiketi (İng. <em>POS tag</em>), biçimbilimsel etiketleri ve
 sözlükbirimi (İng. <em>lemma</em>) içindeki noktalama olmayan ilk türceden alınır.
-Türkçe sözlükbirim gövdedir: Akana'nın sözlük maddesine yapım ekleri eklenir, çekim ekleri
-atılır (<code>gazetecilerin</code> → <code>gazeteci</code>, <code>önemli</code> → <code>önemli</code>); fiil -mak/-mek'siz yazılır (<code>gel</code>).
+Türkçe sözlükbirim gövdedir. Akana'nın sözlük maddesine yapım ekleri eklenir, çekim ekleri atılır
+(<code>gazetecilerin</code> → <code>gazeteci</code>, <code>önemli</code> → <code>önemli</code>). Gövde çatı, eylemsi, birleşik eylem ve ek eylem
+eklerinde durur. Eylem -mak/-mek eki olmadan yazılır (<code>gel</code>).
 İngilizce sözlükbirim spaCy'ninkidir.</p>
 <p>Türkçede özel adları Akana'nın ad tanıyıcısı (İng. <em>named entity recognizer</em>) bulur. Ad
 tanıyıcının kişi, yer ya da kurum adı dediği her sözcük, spaCy hangi etiketi vermiş olursa
@@ -2802,7 +2814,7 @@ tek türdür.</p>
 <li><strong>h-noktasına dayanan ölçüler.</strong> <code>frequency_structure</code> grubundaki <code>h_point</code>, <code>gini_coef</code>,
   <code>thematic_concentration</code> gibi ölçüler sözlükbirim sayar. Yüzey biçimle sayılsa metnin
   konusu olan sözcük çekimli biçimlerine bölünürdü. Her biçimin sıklığı düşük kalır, ölçü de
-  konuyu göremezdi. Kaynak da bu amaçla sözcük biçimlerini saymayı uygun bulmaz
+  konuyu göremezdi. Kaynak da bu amaçla yüzey biçimleri saymayı uygun bulmaz
   (Čech, Garabík &amp; Altmann 2015, s.218). Aynı gruptaki Zipf ve kısalık yasası ölçüleri yüzey
   biçim sayar.</li>
 <li><strong><code>*_variation</code> ölçüleri.</strong> Kaynakları bu ölçüleri sözlükbirimle tanımlar (Lu 2012).</li>
@@ -2813,12 +2825,12 @@ tek türdür.</p>
 <p>Sözlükbirimi Türkçede Akana, İngilizcede spaCy verir. Bir özniteliğin neyi tür saydığı
 <code>describe_feature(key)["definitions"]</code> ile görülür.</p>
 <h3 id="iceriksel-sozcuk">İçeriksel sözcük<a class="headerlink" href="#iceriksel-sozcuk" title="Permanent link">&para;</a></h3>
-<p>İçeriksel sözcük (İng. <em>content word</em>), sözcük türü etiketi <code>NOUN</code>, <code>PROPN</code>, <code>VERB</code>, <code>ADJ</code>
-ya da <code>ADV</code> olan sözcüktür: ad, özel ad, eylem, sıfat ve belirteç. Yardımcı sözcükler
+<p>İçeriksel sözcük (İng. <em>content word</em>), sözcük türü etiketi <code>NOUN</code>, <code>PROPN</code>, <code>VERB</code>, <code>ADJ</code> ya da
+<code>ADV</code> olan sözcüktür. Bu etiketler ad, özel ad, eylem, sıfat ve belirteçtir. Yardımcı sözcükler
 (<code>AUX</code>) eylem sayılmaz. Bu tanımı sözcüksel yoğunluk (<code>lexical_density</code>), sözcük türü
 çeşitliliği, tematik yoğunlaşma ve sıklık ölçüleri kullanır.</p>
-<p>Tanım Lu'nun (2012) tanımıdır, bir farkla: Lu (2012, s.192) belirteçlerden yalnız sıfattan
-türeyenleri sayar, araç bütün belirteçleri sayar.</p>
+<p>Tanım Lu'nun (2012) tanımıdır, ancak bir fark vardır. Lu (2012, s.192) belirteçlerden yalnız
+sıfattan türeyenleri sayar; araç bütün belirteçleri sayar.</p>
 <p>Bir özniteliğin hangi kuralı kullandığını
 <code>describe_feature(anahtar)["definitions"]</code> söyler.</p>
 <h2 id="cozumleme-hatt">Çözümleme hattı<a class="headerlink" href="#cozumleme-hatt" title="Permanent link">&para;</a></h2>
@@ -2832,15 +2844,15 @@ biçimbirim çözümlemesi · Türkçe sözlükbirim · özel adlar
    ↓  3. aracın kuralları
 sözcük ve tümce sınırları; her sözcük etiketini kendi türcesinden alır
    ↓  4. öznitelik hesaplayıcıları
-230 sayı (İngilizcede 201)
+236 sayı (İngilizcede 202)
 </code></pre></div>
 <p>Akana, Türkçe biçimbirim çözümleyicisidir: Zemberek'in kurallarını taşıyan, Rust ile yazılmış ve
 Python'dan çağrılan bir pakettir. Java gibi ek bir ortam gerektirmez. Bir sözcüğün birden çok
-çözümlemesi varsa Akana'nın belirsizlik gidericisi (İng. <em>disambiguator</em>) birini seçer:
-Çözümlemeleri ağaç bankalarından çıkarılmış sıklıklarına göre sıralar ve tümcedeki yakın
-sözcüklere bakan birkaç kuralla düzeltir.</p>
+çözümlemesi varsa Akana'nın belirsizlik gidericisi (İng. <em>disambiguator</em>) birini seçer.
+Çözümlemeleri ağaç bankalarından çıkarılmış sıklıklarına göre sıralar ve tümcedeki yakın sözcüklere
+bakan birkaç kuralla düzeltir.</p>
 <p><strong>spaCy modeli ve Akana sonuçların parçasıdır.</strong> Biri değişirse ona dayanan öznitelikler de
-değişir. Türkçedeki 230 öznitelikten 104'ü bu iki çözümleyiciden en az birine dayanır; kalan
+değişir. Türkçedeki 236 öznitelikten 110'u bu iki çözümleyiciden en az birine dayanır; kalan
 126'sı yalnız aracın kendi kurallarıyla hesaplanır. Bu yüzden bir sonucu yeniden
 üretebilmek için aracın sürümüyle birlikte spaCy modelinin ve Akana'nın sürümü de verilmelidir.
 Araç Python 3.10 ve sonrasıyla, spaCy 3.8 ve sonraki 3.x sürümleriyle ve Akana 0.12.0 ile

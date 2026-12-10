@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Türkçe metinden 230, İngilizce metinden 201 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 230 quantitative linguistic features from Turkish text and 201 from English text">
+        <meta name="description" content="Türkçe metinden 236, İngilizce metinden 202 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 236 quantitative linguistic features from Turkish text and 202 from English text">
       
       
       
@@ -317,7 +317,7 @@
   
     
   
-  Reference
+  Başvuru · Reference
 
         </a>
       </li>
@@ -339,7 +339,7 @@
   
     
   
-  Verification
+  Doğrulama · Verification
 
         </a>
       </li>
@@ -625,7 +625,7 @@
   <span class="md-ellipsis">
     
   
-    Tek metni analiz etmek
+    Tek metni çözümlemek
   
 
     
@@ -1776,7 +1776,7 @@
   <span class="md-ellipsis">
     
   
-    Reference
+    Başvuru · Reference
   
 
     
@@ -1798,7 +1798,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Reference
+    Başvuru · Reference
   
 
           </label>
@@ -1881,7 +1881,7 @@
   <span class="md-ellipsis">
     
   
-    Verification
+    Doğrulama · Verification
   
 
     
@@ -1897,7 +1897,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Verification
+    Doğrulama · Verification
   
 
           </label>
@@ -2135,8 +2135,8 @@ daha az etkilenir
 <div class="highlight"><pre><span></span><code><span class="n">parcalar</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">segment_text</span><span class="p">(</span><span class="n">metin</span><span class="p">,</span> <span class="n">segment_size</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"tr"</span><span class="p">)</span>
 </code></pre></div>
 <h2 id="parca-boyu-sozcukle-olculur">Parça boyu sözcükle ölçülür<a class="headerlink" href="#parca-boyu-sozcukle-olculur" title="Permanent link">&para;</a></h2>
-<p><code>segment_size</code>, <code>analyze</code>'ın saydığı sözcüğü (İng. <em>word</em>) sayar: boşlukla ayrılan, kenar
-noktalaması atılan, harf ya da rakam içeren birim. Noktalama sözcük değildir
+<p><code>segment_size</code>, <code>analyze</code>'ın saydığı sözcüğü (İng. <em>word</em>) sayar. Bu birim boşlukla ayrılır, kenar
+noktalaması atılır ve en az bir harf ya da rakam içerir. Noktalama sözcük değildir
 (<a href="../../aciklama/kavramlar/#sozcuk">tam tanım</a>).
 <a href="../../baslangic/">Öğreticideki</a> 25 sözcüklük <code>metin</code> ile:</p>
 <div class="highlight"><pre><span></span><code><span class="n">uzun</span> <span class="o">=</span> <span class="s2">" "</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="n">metin</span><span class="p">]</span> <span class="o">*</span> <span class="mi">15</span><span class="p">)</span>                  <span class="c1"># 375 sözcük</span>
@@ -2168,11 +2168,11 @@ parça atılır.</p>
 </tr>
 <tr>
 <td><code>0.5</code></td>
-<td>En az yarısı dolu son parçayı da tut.</td>
+<td>En az yarısı dolu son parça da tutulur.</td>
 </tr>
 <tr>
 <td><code>0.0</code></td>
-<td>Ne kalırsa tut. <strong>Uzunluk karşılaştırmasını bozar.</strong></td>
+<td>Kalan son parça ne olursa olsun tutulur. <strong>Uzunluk karşılaştırmasını bozar.</strong></td>
 </tr>
 </tbody>
 </table>
@@ -2185,7 +2185,7 @@ sözcük gider. Derlemdeki kısa dosyalar hiç parça
 </div>
 <h2 id="derlemde-dogrudan-kullanmak">Derlemde doğrudan kullanmak<a class="headerlink" href="#derlemde-dogrudan-kullanmak" title="Permanent link">&para;</a></h2>
 <p>Bir derlemi parçalamak için <code>analyze_corpus</code>'a <code>segment_size</code> vermek yeter:
-<a href="../korpus/#dosyalar-parcalara-bolerek-analiz-etmek">Derlemi CSV'ye çıkarmak</a>.</p>
+<a href="../korpus/#dosyalar-parcalara-bolerek-cozumlemek">Derlemi CSV'ye çıkarmak</a>.</p>
 <h2 id="tam-imza">Tam imza<a class="headerlink" href="#tam-imza" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="n">segment_text</span><span class="p">(</span>
     <span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
@@ -2195,8 +2195,8 @@ sözcük gider. Derlemdeki kısa dosyalar hiç parça
     <span class="n">lang</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"tr"</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
 </code></pre></div>
-<p><code>lang</code> metnin diliyle aynı olmalıdır. Varsayılan <code>"tr"</code>'dir. Sözcük kuralı iki dilde aynıdır,
-tek fark Türkçedeki sıra sayısıdır: <code>3. kat</code>'taki <code>3.</code> tek sözcüktür. İngilizce sıra
+<p><code>lang</code> metnin diliyle aynı olmalıdır. Varsayılan <code>"tr"</code>'dir. Sözcük kuralı iki dilde aynıdır; tek
+fark Türkçedeki sıra sayısıdır. <code>3. kat</code>'taki <code>3.</code> tek sözcüktür. İngilizce sıra
 sayısını <code>3rd</code> diye yazdığı için bu kurala gerek duymaz.</p>
 <p>Parça içeriği <strong>ham metin dilimidir</strong>, yeniden birleştirilmiş sözcük listesi
 değildir. Yani noktalama, boşluk ve satır sonları olduğu gibi kalır.</p>

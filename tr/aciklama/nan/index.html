@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Türkçe metinden 230, İngilizce metinden 201 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 230 quantitative linguistic features from Turkish text and 201 from English text">
+        <meta name="description" content="Türkçe metinden 236, İngilizce metinden 202 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 236 quantitative linguistic features from Turkish text and 202 from English text">
       
       
       
@@ -317,7 +317,7 @@
   
     
   
-  Reference
+  Başvuru · Reference
 
         </a>
       </li>
@@ -339,7 +339,7 @@
   
     
   
-  Verification
+  Doğrulama · Verification
 
         </a>
       </li>
@@ -623,7 +623,7 @@
   <span class="md-ellipsis">
     
   
-    Tek metni analiz etmek
+    Tek metni çözümlemek
   
 
     
@@ -1826,7 +1826,7 @@
   <span class="md-ellipsis">
     
   
-    Reference
+    Başvuru · Reference
   
 
     
@@ -1848,7 +1848,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Reference
+    Başvuru · Reference
   
 
           </label>
@@ -1931,7 +1931,7 @@
   <span class="md-ellipsis">
     
   
-    Verification
+    Doğrulama · Verification
   
 
     
@@ -1947,7 +1947,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Verification
+    Doğrulama · Verification
   
 
           </label>
@@ -2238,9 +2238,9 @@ olmazdı.</p>
 <span class="n">nan_olan</span> <span class="o">=</span> <span class="p">[</span><span class="n">k</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">kisa</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">math</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">v</span><span class="p">)]</span>
 <span class="nb">len</span><span class="p">(</span><span class="n">kisa</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">nan_olan</span><span class="p">)</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code>(230, 44)
+<div class="highlight"><pre><span></span><code>(236, 48)
 </code></pre></div>
-<p>230 öznitelikten <strong>44'ü</strong> <code>nan</code>'dır. Örnekler:</p>
+<p>236 öznitelikten <strong>48'i</strong> <code>nan</code>'dır. Örnekler:</p>
 <div class="highlight"><pre><span></span><code>['aspect_imp_ratio', 'aspect_perf_ratio', 'aspect_prog_ratio', 'dugast_u',
  'hdd', 'heaps_beta', 'honore_r', 'mattr']
 </code></pre></div>
@@ -2251,14 +2251,14 @@ ttr    = 1.0   (her uzunlukta hesaplanır)
 <h2 id="neden-nan-donuyor">Neden <code>nan</code> dönüyor<a class="headerlink" href="#neden-nan-donuyor" title="Permanent link">&para;</a></h2>
 <p>Üç sebep var.</p>
 <h3 id="1-metin-cok-ksa">1. Metin çok kısa<a class="headerlink" href="#1-metin-cok-ksa" title="Permanent link">&para;</a></h3>
-<p>Her özniteliğin bir alt sınırı var ve künyede yazılı:</p>
+<p>Her özniteliğin bir alt sınırı vardır. Bu sınır öznitelik dizininde yazılıdır:</p>
 <div class="highlight"><pre><span></span><code><span class="n">tlf</span><span class="o">.</span><span class="n">describe_feature</span><span class="p">(</span><span class="s2">"mattr"</span><span class="p">)[</span><span class="s2">"requires"</span><span class="p">]</span>
 </code></pre></div>
 <div class="highlight"><pre><span></span><code>'at least 100 words (2 x mattr_window)'
 </code></pre></div>
 <p>Buradaki <strong>sözcük</strong> aracın varsayılan sözcüğüdür
-(<a href="../kavramlar/#sozcuk-ve-tumce">Kavramlar</a>). <code>segment_text</code>'in <code>segment_size</code> değeri de
-aynı sözcüğü sayar: 100 sözcüklük parça 100 sözcük isteyen bir ölçüye yeter.</p>
+(<a href="../kavramlar/#sozcuk-ve-tumce">Kavramlar</a>). <code>segment_text</code>'in <code>segment_size</code> değeri de aynı sözcüğü
+sayar. 100 sözcüklük parça 100 sözcük isteyen bir ölçüye yeter.</p>
 <p>Metin sınırın altındaysa <code>nan</code> döner.</p>
 <h3 id="2-gereken-yap-yok">2. Gereken yapı yok<a class="headerlink" href="#2-gereken-yap-yok" title="Permanent link">&para;</a></h3>
 <p><code>akana_derivational_suffix_ratio</code> metinde hiç ek bulamazsa paydası sıfır
@@ -2274,15 +2274,15 @@ döner ve araç bir <code>MissingDependencyWarning</code> uyarısı verir.</p>
 <p><code>warn=False</code> yalnız uyarıyı susturur; öznitelik yine <code>nan</code> kalır. Aynı ayar
 <code>ParagraphStructureWarning</code>'ı da susturur.</p>
 <h2 id="neden-sfr-degil">Neden sıfır değil<a class="headerlink" href="#neden-sfr-degil" title="Permanent link">&para;</a></h2>
-<p>Hesaplanamayan değer sıfırla doldurulmaz, çünkü sıfır gerçek bir değerdir: Hiç adıl
-içermeyen bir metnin adıl oranı 0'dır ve bu, metin hakkında bir bilgidir. Hesaplanamayan
+<p>Hesaplanamayan değer sıfırla doldurulmaz, çünkü sıfır gerçek bir değerdir. Hiç adıl içermeyen bir
+metnin adıl oranı 0'dır ve bu, metin hakkında bir bilgidir. Hesaplanamayan
 değeri sıfırla göstermek bu iki durumu birbirine karıştırırdı.</p>
 <p>Boş metinde (hiç karakter yoksa ya da yalnız boşluk varsa) bütün öznitelikler <code>nan</code>'dır.
 Yalnız noktalamadan oluşan bir metin boş değildir: sözcük sayısı gerçek bir 0'dır.</p>
 <h2 id="nan-donmeyen-ama-yanltan-durum-paragraf"><code>nan</code> dönmeyen ama yanıltan durum: paragraf<a class="headerlink" href="#nan-donmeyen-ama-yanltan-durum-paragraf" title="Permanent link">&para;</a></h2>
-<p>Paragraf sınırı boş satırla bulunur. Metinde boş satır yoksa metnin tamamı tek
-paragraf sayılır ve <code>para_len_mean</code> bütün metnin sözcük sayısına eşitlenir: değer
-<code>nan</code> olmaz ama paragraf hakkında bir şey söylemez. Ayrıntı:
+<p>Paragraf sınırı boş satırla bulunur. Metinde boş satır yoksa metnin tamamı tek paragraf sayılır ve
+<code>para_len_mean</code> bütün metnin sözcük sayısına eşitlenir. Değer <code>nan</code> olmaz ama paragraf hakkında bir
+şey söylemez. Ayrıntı:
 <a href="../sinirliliklar/">Sınırlılıklar, paragraf öznitelikleri</a>.</p>
 <h2 id="neden-none-degil-de-nan">Neden <code>None</code> değil de <code>nan</code><a class="headerlink" href="#neden-none-degil-de-nan" title="Permanent link">&para;</a></h2>
 <p><code>nan</code> da bir sayıdır (<code>float</code>). Bu yüzden dönen sözlüğün bütün değerleri sayıdır ve tablo

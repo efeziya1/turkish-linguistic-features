@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Türkçe metinden 230, İngilizce metinden 201 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 230 quantitative linguistic features from Turkish text and 201 from English text">
+        <meta name="description" content="Türkçe metinden 236, İngilizce metinden 202 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 236 quantitative linguistic features from Turkish text and 202 from English text">
       
       
       
@@ -317,7 +317,7 @@
   
     
   
-  Reference
+  Başvuru · Reference
 
         </a>
       </li>
@@ -339,7 +339,7 @@
   
     
   
-  Verification
+  Doğrulama · Verification
 
         </a>
       </li>
@@ -623,7 +623,7 @@
   <span class="md-ellipsis">
     
   
-    Tek metni analiz etmek
+    Tek metni çözümlemek
   
 
     
@@ -1672,7 +1672,7 @@
   <span class="md-ellipsis">
     
   
-    Reference
+    Başvuru · Reference
   
 
     
@@ -1694,7 +1694,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Reference
+    Başvuru · Reference
   
 
           </label>
@@ -1777,7 +1777,7 @@
   <span class="md-ellipsis">
     
   
-    Verification
+    Doğrulama · Verification
   
 
     
@@ -1793,7 +1793,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Verification
+    Doğrulama · Verification
   
 
           </label>
@@ -2018,12 +2018,12 @@
 </tr>
 </tbody>
 </table>
-<p>Araca yeni başlayanlar için en uygun başlangıç öğreticidir: Kurulumdan ilk tabloya kadar götürür.</p>
+<p>Araca yeni başlayanlar için en uygun başlangıç öğreticidir. Kurulumdan ilk tabloya kadar götürür.</p>
 <h2 id="hzl-baks">Hızlı bakış<a class="headerlink" href="#hzl-baks" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">turkish_linguistic_features</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">tlf</span>
 
 <span class="n">oz</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">analyze</span><span class="p">(</span><span class="s2">"Renksiz yeşil fikirler öfkeyle uyur."</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"tr"</span><span class="p">)</span>
-<span class="nb">len</span><span class="p">(</span><span class="n">oz</span><span class="p">)</span>               <span class="c1"># 230</span>
+<span class="nb">len</span><span class="p">(</span><span class="n">oz</span><span class="p">)</span>               <span class="c1"># 236</span>
 <span class="n">oz</span><span class="p">[</span><span class="s2">"word_len_mean"</span><span class="p">]</span>   <span class="c1"># 6.2</span>
 </code></pre></div>
 <p>Aracın Python'dan çağrılan <strong>on iki</strong> adı var, hepsi bu kadar:</p>
@@ -2045,7 +2045,7 @@
 </tr>
 <tr>
 <td><code>ngram_matches</code></td>
-<td>Verilen bir sözcük dizisinin (İng. <em>n-gram</em>) metinde neyle eşleştiğini, sıklıklarıyla gösterir; dizi sözcüklerden, sözlükbirimlerden ya da sözcük türü etiketlerinden (<code>["EV", "VERB"]</code>, <code>["ADJ", "NOUN"]</code> gibi) oluşabilir; dizi yerine bir sayı verilirse (<code>2</code>) o uzunluktaki bütün sözcük dizilerini en sık olandan başlayarak listeler</td>
+<td>Bir sözcük dizisinin (İng. <em>n-gram</em>; sözcük, sözlükbirim ya da etiket) eşleşmelerini ya da belli uzunluktaki en sık dizileri sıklıklarıyla listeler (<a href="nasil/tek-metin/#kendi-sozcuk-dizilerini-saymak">ayrıntı</a>)</td>
 </tr>
 <tr>
 <td><code>text_units</code></td>

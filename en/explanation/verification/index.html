@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Türkçe metinden 230, İngilizce metinden 201 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 230 quantitative linguistic features from Turkish text and 201 from English text">
+        <meta name="description" content="Türkçe metinden 236, İngilizce metinden 202 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 236 quantitative linguistic features from Turkish text and 202 from English text">
       
       
       
@@ -317,7 +317,7 @@
   
     
   
-  Reference
+  Başvuru · Reference
 
         </a>
       </li>
@@ -339,7 +339,7 @@
   
     
   
-  Verification
+  Doğrulama · Verification
 
         </a>
       </li>
@@ -615,7 +615,7 @@
   <span class="md-ellipsis">
     
   
-    Tek metni analiz etmek
+    Tek metni çözümlemek
   
 
     
@@ -1659,10 +1659,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#why-118-features-are-still-open" class="md-nav__link">
+  <a href="#why-102-features-are-still-open" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Why 118 features are still 🔍 open
+        Why 102 features are still 🔍 open
       
     </span>
   </a>
@@ -1848,7 +1848,7 @@
   <span class="md-ellipsis">
     
   
-    Reference
+    Başvuru · Reference
   
 
     
@@ -1870,7 +1870,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Reference
+    Başvuru · Reference
   
 
           </label>
@@ -1953,7 +1953,7 @@
   <span class="md-ellipsis">
     
   
-    Verification
+    Doğrulama · Verification
   
 
     
@@ -1969,7 +1969,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Verification
+    Doğrulama · Verification
   
 
           </label>
@@ -2204,10 +2204,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#why-118-features-are-still-open" class="md-nav__link">
+  <a href="#why-102-features-are-still-open" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Why 118 features are still 🔍 open
+        Why 102 features are still 🔍 open
       
     </span>
   </a>
@@ -2270,26 +2270,26 @@
 <h1 id="the-verification-system">The verification system<a class="headerlink" href="#the-verification-system" title="Permanent link">&para;</a></h1>
 <h2 id="the-problem">The problem<a class="headerlink" href="#the-problem" title="Permanent link">&para;</a></h2>
 <p>The tool takes <strong>the number the source published</strong>, gives the same input to its own code,
-and prints the two side by side.</p>
+and prints the two side by side. Each such pairing is called a comparison.</p>
 <p>The result: <a href="../../../verification-report/">verification report</a>
 (<a href="../../../dogrulama-raporu/">Turkish</a>).</p>
 <h2 id="the-two-layers-of-verification">The two layers of verification<a class="headerlink" href="#the-two-layers-of-verification" title="Permanent link">&para;</a></h2>
 <h3 id="1-formula-equivalence">1. Formula equivalence<a class="headerlink" href="#1-formula-equivalence" title="Permanent link">&para;</a></h3>
 <p>The formula of every feature with a citation was checked against its
-source; the source is mostly primary, secondary in 11 Turkish citations (<code>as cited in</code>). Each
+source; the source is mostly primary, secondary in 5 Turkish citations (<code>as cited in</code>). Each
 citation shows the page and number of the formula in the source (e.g.
 <code>p.327, eq. (5)</code>). Tests exercise the formula and its edge cases. The 17 features without a citation are plain definitions; there is no
 source to check them against.</p>
 <h3 id="2-source-number-verification">2. Source-number verification<a class="headerlink" href="#2-source-number-verification" title="Permanent link">&para;</a></h3>
 <p>An extra check on top of the first layer: the result a source published for a text or an
-input is found and compared with the tool's result. 23 of the 141 candidate features are
+input is found and compared with the tool's result. 40 of the 142 candidate features are
 verified in this layer.
 The rest of this page is about this layer.</p>
 <p>The second layer is not a precondition for the first. A feature marked 🔍 open does
 not have a questionable formula; it only means that no published example was found to compare
 it against.</p>
 <h2 id="first-not-every-feature-can-be-verified">First: not every feature can be verified<a class="headerlink" href="#first-not-every-feature-can-be-verified" title="Permanent link">&para;</a></h2>
-<p>By definition, some of the 230 features are <strong>not even candidates</strong> for verification:</p>
+<p>By definition, some of the 236 features are <strong>not even candidates</strong> for verification:</p>
 <table>
 <thead>
 <tr>
@@ -2316,7 +2316,7 @@ it against.</p>
 </tr>
 </tbody>
 </table>
-<p>In Turkish, <strong>89 features</strong> are one of these four; the remaining <strong>141 features</strong> are
+<p>In Turkish, <strong>94 features</strong> are one of these four; the remaining <strong>142 features</strong> are
 verification candidates. Where possible, a feature was tested against more than one
 published example.</p>
 <h2 id="the-four-statuses-a-candidate-can-have">The four statuses a candidate can have<a class="headerlink" href="#the-four-statuses-a-candidate-can-have" title="Permanent link">&para;</a></h2>
@@ -2346,13 +2346,27 @@ published example.</p>
 </tr>
 </tbody>
 </table>
-<p>Where things stand today: <strong>23 of the 141 candidate features are verified</strong> (✅),
-118 are 🔍 open. Turkish has no 🟡; in English two features are 🟡: <code>ari</code> deviates from the
+<p>Where things stand today: <strong>40 of the 142 candidate features are verified</strong> (✅),
+102 are 🔍 open. Turkish has no 🟡; in English two features are 🟡: <code>ari</code> deviates from the
 source by 4.0% (0.49 points), <code>flesch_kincaid_grade</code> by 3.1% (0.33 points). For both, the
-reason is that the source counted characters by hand in 1975; the passage-by-passage numbers
-are in the appendix of the <a href="../../../verification-report/">verification report</a>.</p>
-<p>The tolerance is <strong>1% of the published value</strong> (relative). Sources print
-rounded intermediate values, so exact equality is not expected.</p>
+source counted by hand in 1975. The <code>flesch_kincaid_grade</code> difference has one more cause. The
+source appears not to have counted semicolons that separate list items as sentence ends, while
+the tool counts every semicolon (<a href="../limitations/">Limitations</a>). The passage-by-passage
+numbers are in the appendix of the <a href="../../../verification-report/">verification report</a>.</p>
+<p>A comparison is ✅ when one of three conditions holds:</p>
+<ul>
+<li><strong>1% tolerance.</strong> The difference is within <strong>1% of the published value</strong> (relative).
+  Sources print rounded intermediate values, so exact equality is not expected.</li>
+<li><strong>Equal at the printed decimals.</strong> When a source prints a value with few decimals, 1% can be
+  smaller than the rounding of that last decimal. The source prints 0.14 and the tool's value
+  is 0.1414. If the tool's value, rounded to the decimals the source printed, equals the
+  published value, the comparison is ✅. Halves are rounded up. This condition applies only to
+  comparisons where the number of decimals is written down.</li>
+<li><strong>The source's own arithmetic.</strong> Sometimes a source also prints the inputs of a calculation,
+  and the result it prints contradicts them. For example, it dropped a factor in one term. If
+  the tool's value equals the result of the source's own inputs, the comparison is ✅. The
+  contradiction is noted under the row.</li>
+</ul>
 <p>A difference beyond the tolerance counts as 🟡 when its cause has been measured and written
 down.</p>
 <h2 id="two-kinds-of-evidence">Two kinds of evidence<a class="headerlink" href="#two-kinds-of-evidence" title="Permanent link">&para;</a></h2>
@@ -2363,9 +2377,9 @@ the strongest evidence: if a number matches, not just the formula but every
 step leading to it is correct.</p>
 <p><strong>Formula</strong> feeds the inputs to the function directly — for example
 "syllables per word 2.2 and words per sentence 4". It verifies the formula
-and its coefficients, not the pipeline. Of the 23 verified Turkish features, 20 were tested
+and its coefficients, not the pipeline. Of the 40 verified Turkish features, 37 were tested
 this way; the end-to-end ones are the Ateşman, Çetinkaya-Uzun and Bezirci-Yılmaz formulas.</p>
-<h2 id="why-118-features-are-still-open">Why 118 features are still 🔍 open<a class="headerlink" href="#why-118-features-are-still-open" title="Permanent link">&para;</a></h2>
+<h2 id="why-102-features-are-still-open">Why 102 features are still 🔍 open<a class="headerlink" href="#why-102-features-are-still-open" title="Permanent link">&para;</a></h2>
 <p>The source published the formula or the feature but never applied it to a text and
 printed the result. In quantitative linguistics this is <strong>common</strong>. With no such
 number there is nothing to compare against.</p>
@@ -2384,22 +2398,22 @@ comparison <em>against the source's number</em>.</p>
 <tbody>
 <tr>
 <td><code>frequency_structure</code></td>
-<td style="text-align: right;">11</td>
-<td style="text-align: right;">7</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">4</td>
 </tr>
 <tr>
 <td><code>lexical</code></td>
-<td style="text-align: right;">5</td>
-<td style="text-align: right;">32</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">25</td>
 </tr>
 <tr>
 <td><code>readability</code></td>
-<td style="text-align: right;">3</td>
-<td style="text-align: right;">10</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">6</td>
 </tr>
 <tr>
 <td><code>syntactic</code></td>
-<td style="text-align: right;">2</td>
+<td style="text-align: right;">3</td>
 <td style="text-align: right;">0</td>
 </tr>
 <tr>
@@ -2429,8 +2443,8 @@ comparison <em>against the source's number</em>.</p>
 </tr>
 <tr>
 <td><code>sentence</code></td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">6</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">4</td>
 </tr>
 <tr>
 <td><code>paragraph</code></td>
@@ -2488,7 +2502,7 @@ calculations. QUITA gives entropy in bits; the tool uses natural logarithms, so 
 converted to nats for the comparison.</p>
 <p>All fourteen features match the source on both texts.</p>
 <h2 id="in-short-how-much-could-be-checked">In short: how much could be checked<a class="headerlink" href="#in-short-how-much-could-be-checked" title="Permanent link">&para;</a></h2>
-<p>Only 23 of the 141 Turkish literature measures could be compared with a worked example
+<p>Only 40 of the 142 Turkish literature measures could be compared with a worked example
 their source published, and all of them match the source. Only three of these features could be tested end to end, that is, together with
 word, syllable and sentence counting. Most sources define a measure by its formula but do
 not apply it to a text and publish the result.</p>

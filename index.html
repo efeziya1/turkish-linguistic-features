@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Türkçe metinden 230, İngilizce metinden 201 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 230 quantitative linguistic features from Turkish text and 201 from English text">
+        <meta name="description" content="Türkçe metinden 236, İngilizce metinden 202 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 236 quantitative linguistic features from Turkish text and 202 from English text">
       
       
       
@@ -315,7 +315,7 @@
   
     
   
-  Reference
+  Başvuru · Reference
 
         </a>
       </li>
@@ -337,7 +337,7 @@
   
     
   
-  Verification
+  Doğrulama · Verification
 
         </a>
       </li>
@@ -693,7 +693,7 @@
   <span class="md-ellipsis">
     
   
-    Tek metni analiz etmek
+    Tek metni çözümlemek
   
 
     
@@ -1739,7 +1739,7 @@
   <span class="md-ellipsis">
     
   
-    Reference
+    Başvuru · Reference
   
 
     
@@ -1761,7 +1761,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Reference
+    Başvuru · Reference
   
 
           </label>
@@ -1844,7 +1844,7 @@
   <span class="md-ellipsis">
     
   
-    Verification
+    Doğrulama · Verification
   
 
     
@@ -1860,7 +1860,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Verification
+    Doğrulama · Verification
   
 
           </label>
@@ -2065,15 +2065,15 @@
 
 
 <h1 id="turkish-linguistic-features">turkish-linguistic-features<a class="headerlink" href="#turkish-linguistic-features" title="Permanent link">&para;</a></h1>
-<p>Türkçe metinden <strong>230</strong>, İngilizce metinden <strong>201 nicel dilbilimsel öznitelik</strong>
-çıkarır. Her özniteliğin formülü yazılıdır; Türkçedeki 230 özniteliğin 213'ü,
-İngilizcedeki 201 özniteliğin 184'ü alanyazında bir kaynağa dayanır, geri
+<p>Türkçe metinden <strong>236</strong>, İngilizce metinden <strong>202 nicel dilbilimsel öznitelik</strong>
+çıkarır. Her özniteliğin formülü yazılıdır; Türkçedeki 236 özniteliğin 219'u,
+İngilizcedeki 202 özniteliğin 185'i alanyazında bir kaynağa dayanır, geri
 kalanı yalın tanımdır (örneğin tirenin noktalama işaretleri içindeki payı).
 <a href="dogrulama-raporu/">Doğrulama raporu</a>, hangilerinin kaynağın yayımladığı bir
 sayıyla karşılaştırıldığını gösterir.</p>
-<p>Extracts 230 quantitative linguistic features from Turkish text and 201 from
-English. Every feature has its formula written out; 213 of the Turkish features
-and 184 of the English ones cite a source in the literature, and the rest are
+<p>Extracts 236 quantitative linguistic features from Turkish text and 202 from
+English. Every feature has its formula written out; 219 of the Turkish features
+and 185 of the English ones cite a source in the literature, and the rest are
 plain definitions (such as the dash's share of punctuation marks). The
 <a href="verification-report/">verification report</a> shows which ones have been
 checked against a number their source published.</p>
@@ -2111,22 +2111,28 @@ and citation.</p>
 </div>
 <hr />
 <h2 id="bu-arac-ne-yapmaz-what-this-tool-does-not-do">Bu araç ne yapmaz · What this tool does not do<a class="headerlink" href="#bu-arac-ne-yapmaz-what-this-tool-does-not-do" title="Permanent link">&para;</a></h2>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Türkçe</label><label for="__tabbed_1_2">English</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
 <ul>
 <li><strong>Anlam çıkarmaz.</strong> Duygu, konu, niyet ölçmez. Ölçtüğü şey biçimdir:
   uzunluk, çeşitlilik, dağılım, yapı.</li>
 <li><strong>Yazar tanıma yapmaz.</strong> Yazar tanımaya <em>girdi</em> üretir, kararı vermez.</li>
-<li>
-<p><strong>Türkçe ve İngilizce dışında çalışmaz.</strong> <code>lang</code> yalnız <code>"tr"</code> ve <code>"en"</code>
-  alır.</p>
-</li>
-<li>
-<p><strong>It does not extract meaning.</strong> It does not measure sentiment, topic or intent. What it
-  measures is form, such as length, variety, distribution and structure.</p>
-</li>
+<li><strong>Türkçe ve İngilizce dışında çalışmaz.</strong> <code>lang</code> yalnız <code>"tr"</code> ve <code>"en"</code>
+  alır.</li>
+</ul>
+</div>
+<div class="tabbed-block">
+<ul>
+<li><strong>It does not extract meaning.</strong> It does not measure sentiment, topic or intent. What it
+  measures is form, such as length, variety, distribution and structure.</li>
 <li><strong>It does not identify authors.</strong> It produces <em>input</em> for authorship attribution and does
   not make the decision.</li>
 <li><strong>It works only for Turkish and English.</strong> <code>lang</code> takes only <code>"tr"</code> and <code>"en"</code>.</li>
 </ul>
+</div>
+</div>
+</div>
 <h2 id="saylar-numbers">Sayılar · Numbers<a class="headerlink" href="#saylar-numbers" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -2139,13 +2145,13 @@ and citation.</p>
 <tbody>
 <tr>
 <td>Öznitelik · Features</td>
-<td style="text-align: right;">230</td>
-<td style="text-align: right;">201</td>
+<td style="text-align: right;">236</td>
+<td style="text-align: right;">202</td>
 </tr>
 <tr>
 <td>Künyesi olan öznitelik · With a citation</td>
-<td style="text-align: right;">213</td>
-<td style="text-align: right;">184</td>
+<td style="text-align: right;">219</td>
+<td style="text-align: right;">185</td>
 </tr>
 <tr>
 <td>Künyesi olmayan, yalın tanım · Plain definition, no citation</td>
@@ -2154,13 +2160,13 @@ and citation.</p>
 </tr>
 <tr>
 <td>Yayımlanmış bir örnekle sınanan öznitelik · Tested against a published example</td>
-<td style="text-align: right;">23</td>
-<td style="text-align: right;">23</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">37</td>
 </tr>
 <tr>
 <td>— örtüşen (✅) · matching</td>
-<td style="text-align: right;">23</td>
-<td style="text-align: right;">21</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">35</td>
 </tr>
 <tr>
 <td>— tolerans dışında, nedeni açıklanmış (🟡) · outside the tolerance, reason documented</td>
@@ -2169,28 +2175,26 @@ and citation.</p>
 </tr>
 <tr>
 <td>Yayımlanmış örnek bulunamadığı için sınanamayan öznitelik (🔍) · Not tested, no published example found</td>
-<td style="text-align: right;">118</td>
-<td style="text-align: right;">111</td>
+<td style="text-align: right;">102</td>
+<td style="text-align: right;">98</td>
 </tr>
 <tr>
 <td>Künyesi olan ama doğrulama adayı olmayan öznitelik (⚫ 🔧 📐) · Cited, not a verification candidate</td>
-<td style="text-align: right;">72</td>
+<td style="text-align: right;">77</td>
 <td style="text-align: right;">50</td>
 </tr>
 </tbody>
 </table>
-<p>Bir öznitelik, mümkün olduğunda birden çok yayımlanmış örnekle sınanmıştır.</p>
-<p>Kaynakçada 64 eser var (iki dil için tek kaynakça).</p>
+<p>Bir öznitelik, mümkün olduğunda birden çok yayımlanmış örnekle sınanmıştır. Kaynakçada 66 eser
+var (iki dil için tek kaynakça). Künye, formülün kaynağını sayfa ve formül numarasıyla verir.
+Doğrulama raporu ise aracın sonucunu, kaynağın aynı girdi için yayımladığı sonuçla karşılaştırır.
+İkisinin farkı ve raporun nasıl okunacağı <a href="tr/aciklama/dogrulama/">Doğrulama sistemi</a>
+sayfasındadır.</p>
 <p>Where possible, a feature was tested against more than one published example. The
-bibliography has 64 works (one bibliography for both languages).</p>
-<p>Künye, formülün kaynağını sayfa ve formül numarasıyla verir. Doğrulama
-raporu ise aracın sonucunu, kaynağın aynı girdi için yayımladığı sonuçla karşılaştırır. İkisinin farkı ve raporun nasıl okunacağı:
-<a href="tr/aciklama/dogrulama/">Doğrulama sistemi</a> ·
-<a href="en/explanation/verification/">The verification system</a>.</p>
-<p>A citation gives the source of a formula, with page and equation number. The verification
-report compares the tool's result with the result the source published for the same input.
-How the two differ and how to read the report is explained in
-<a href="en/explanation/verification/">The verification system</a>.</p>
+bibliography has 66 works (one bibliography for both languages). A citation gives the source
+of a formula, with page and equation number. The verification report compares the tool's
+result with the result the source published for the same input. How the two differ and how
+to read the report is explained in <a href="en/explanation/verification/">The verification system</a>.</p>
 
 
 

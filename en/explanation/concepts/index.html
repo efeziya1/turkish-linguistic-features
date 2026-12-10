@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Türkçe metinden 230, İngilizce metinden 201 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 230 quantitative linguistic features from Turkish text and 201 from English text">
+        <meta name="description" content="Türkçe metinden 236, İngilizce metinden 202 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 236 quantitative linguistic features from Turkish text and 202 from English text">
       
       
       
@@ -317,7 +317,7 @@
   
     
   
-  Reference
+  Başvuru · Reference
 
         </a>
       </li>
@@ -339,7 +339,7 @@
   
     
   
-  Verification
+  Doğrulama · Verification
 
         </a>
       </li>
@@ -615,7 +615,7 @@
   <span class="md-ellipsis">
     
   
-    Tek metni analiz etmek
+    Tek metni çözümlemek
   
 
     
@@ -1892,7 +1892,7 @@
   <span class="md-ellipsis">
     
   
-    Reference
+    Başvuru · Reference
   
 
     
@@ -1914,7 +1914,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Reference
+    Başvuru · Reference
   
 
           </label>
@@ -1997,7 +1997,7 @@
   <span class="md-ellipsis">
     
   
-    Verification
+    Doğrulama · Verification
   
 
     
@@ -2013,7 +2013,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Verification
+    Doğrulama · Verification
   
 
           </label>
@@ -2360,7 +2360,7 @@
 <p>A <strong>feature</strong> is a single number extracted from a text. <code>ttr</code>,
 <code>word_len_mean</code>, <code>atesman</code>: each is one feature. Names are lowercase, with words joined
 by underscores.</p>
-<p>By the kind of source they rest on, the 230 Turkish features fall into five types:</p>
+<p>By the kind of source they rest on, the 236 Turkish features fall into five types:</p>
 <table>
 <thead>
 <tr>
@@ -2373,13 +2373,13 @@ by underscores.</p>
 <tbody>
 <tr>
 <td><strong>Literature measure</strong></td>
-<td style="text-align: right;">141</td>
+<td style="text-align: right;">142</td>
 <td>A measure proposed in the literature; it has a citation</td>
 <td><code>mattr</code>, <code>mtld</code>, <code>atesman</code></td>
 </tr>
 <tr>
 <td><strong>Tag ratio</strong></td>
-<td style="text-align: right;">65</td>
+<td style="text-align: right;">70</td>
 <td>The share of a tag that spaCy or Akana gives to words; the citation points at the scheme that defines the tag, not at a measure</td>
 <td><code>pos_noun_ratio</code> (Universal Dependencies), <code>akana_case_loc_ratio</code> (Akana)</td>
 </tr>
@@ -2403,7 +2403,7 @@ by underscores.</p>
 </tr>
 </tbody>
 </table>
-<p>Of 230 keys, 213 have a citation and 17 do not. The type also decides whether a feature
+<p>Of 236 keys, 219 have a citation and 17 do not. The type also decides whether a feature
 can be checked against a worked example its source published
 (<a href="../verification/">The verification system</a>).</p>
 <p>The tool does not give only the result of a readability formula; it also gives the measures
@@ -2581,40 +2581,8 @@ words Akana can analyze.</p>
   it ends with a letter and the next paragraph begins in lowercase, the sentence goes on too.</li>
 <li><strong>the end of the text</strong>, even without a mark.</li>
 </ul>
-<p>A sentence begins with a capital. So after <code>?</code>, <code>!</code> or <code>…</code> a word starting with a lowercase
-letter does not begin a new sentence (<code>Are you coming? he asked.</code>). A closing quote or a
-closing bracket may come between (<code>"Go!" he said.</code>, <code>The collapse (or is it indifference?) is
-such that…</code>). A dash is not skipped, because it can also open a new turn in a dialogue. A
-spaced ellipsis (<code>. . .</code>) is an ellipsis too. After a dot, a lowercase word continues the
-sentence only when a closing quote comes between (<code>"I'll come tomorrow." he said.</code>). A comma
-after a closing quote continues the sentence, even before a capital (<code>"Go!", Tom said.</code>). A
-capital after a closing quote ends the sentence. So does a blank line.</p>
-<p>A closing quote stays in the sentence before it, an opening quote moves to the sentence
-after it. A straight quote (<code>"</code>, <code>'</code>) can open or close. A straight quote with a space before
-it and none after it counts as opening.</p>
-<p>A dot before a comma does not end a sentence, because it is the dot of an abbreviation, an
-ordinal or an ellipsis (<code>Ford Motor Co., Detroit</code>, <code>name, address, etc., are required</code>).</p>
-<p>In Turkish, five rules apply to the dot after an abbreviation:</p>
-<ul>
-<li><strong>Abbreviations written with a capital</strong> (<code>Dr.</code>, <code>Cad.</code>, <code>Ltd.</code>) do not end a sentence.
-  These abbreviations lead into the name after them.</li>
-<li><strong>Abbreviations written in lowercase</strong> (<code>vb.</code>, <code>dk.</code>, <code>km.</code>) end a sentence when a capital
-  follows, and do not when a lowercase letter follows.</li>
-<li><strong><code>bkz.</code></strong> (<em>bakınız</em>, "see") does not end a sentence even before a capital, because the
-  place referred to follows it (<code>bkz. Ek 2</code>).</li>
-<li><strong>Abbreviations in the abbreviation list</strong> (<code>No.</code>, <code>sf.</code>, <code>Fr.</code>) do not end a sentence when a
-  lowercase letter or a digit follows (<code>Kapı No. 5</code>). The inner dot of a multi-part
-  abbreviation never ends one (<code>Arş. Gör.</code>). The list rests on the Turkish Language
-  Association's abbreviation index (TDK, Kısaltmalar Dizini) and Akana's abbreviation list.
-  English company types, frequent in translated news (<code>Co.</code>, <code>Corp.</code>, <code>Inc.</code>), are in the list
-  too. An entry is recognized as written: <code>Org.</code> is an abbreviation, <code>org.</code> is not. Entries
-  spelled like a real word (<code>top.</code>, <code>tel.</code>) and single letters are not in the list.</li>
-<li><strong><code>St.</code></strong> does not end a sentence even before a capital, because a proper name follows it
-  (<code>St. Petersburg</code>, <code>St. Joseph Lisesi</code>).</li>
-</ul>
-<p>A blank line after the dot of an abbreviation ends the sentence.</p>
-<p>In English, abbreviations that spaCy keeps together with their dot (<code>Dr.</code>, <code>Jan.</code>) do not end
-a sentence.</p>
+<p>A sentence begins with a capital. So after <code>?</code>, <code>!</code> or <code>…</code> a word starting with a lowercase letter
+does not begin a new sentence (<code>Are you coming? he asked.</code>).</p>
 <table>
 <thead>
 <tr>
@@ -2681,24 +2649,68 @@ a sentence.</p>
 </tr>
 </tbody>
 </table>
-<p>A sentence's length is the number of words in it. A sentence made only of a number is a
-sentence too: <code>This is one. 1999! Done.</code> has 3 sentences. All features and <code>text_units</code>
-count sentences the same way.</p>
+<details class="note">
+<summary>Detailed sentence rules (quotes, abbreviations, ordinals, lists)</summary>
+<p><strong>Quotes and brackets</strong></p>
+<p>A closing quote or a closing bracket may come between <code>?</code>, <code>!</code> or <code>…</code> and the lowercase word
+(<code>"Go!" he said.</code>, <code>The collapse (or is it
+indifference?) is such that…</code>). A dash is not skipped, because it can also open a new turn in a
+dialogue. A spaced ellipsis (<code>. . .</code>) is an ellipsis too. After a dot, a lowercase word continues
+the sentence only when a closing quote comes between (<code>"I'll come tomorrow." he said.</code>). A comma
+after a closing quote continues the sentence, even before a capital (<code>"Go!", Tom said.</code>). A capital
+after a closing quote ends the sentence. So does a blank line.</p>
+<p>A closing quote stays in the sentence before it, an opening quote moves to the sentence
+after it. A straight quote (<code>"</code>, <code>'</code>) can open or close. A straight quote with a space before
+it and none after it counts as opening.</p>
+<p><strong>Abbreviations</strong></p>
+<p>A dot before a comma does not end a sentence, because it is the dot of an abbreviation, an
+ordinal or an ellipsis (<code>Ford Motor Co., Detroit</code>, <code>name, address, etc., are required</code>).</p>
+<p>In Turkish, five rules apply to the dot after an abbreviation:</p>
+<ul>
+<li><strong>Abbreviations written with a capital</strong> (<code>Dr.</code>, <code>Cad.</code>, <code>Ltd.</code>) do not end a sentence.
+  These abbreviations lead into the name after them.</li>
+<li><strong>Abbreviations written in lowercase</strong> (<code>vb.</code>, <code>dk.</code>, <code>km.</code>) end a sentence when a capital
+  follows, and do not when a lowercase letter follows.</li>
+<li><strong><code>bkz.</code></strong> (<em>bakınız</em>, "see") does not end a sentence even before a capital, because the
+  place referred to follows it (<code>bkz. Ek 2</code>).</li>
+<li><strong>Abbreviations in the abbreviation list</strong> (<code>No.</code>, <code>sf.</code>, <code>Fr.</code>) do not end a sentence when a
+  lowercase letter or a digit follows (<code>Kapı No. 5</code>). The inner dot of a multi-part
+  abbreviation never ends one (<code>Arş. Gör.</code>). The list rests on the Turkish Language
+  Association's abbreviation index (TDK, Kısaltmalar Dizini) and Akana's abbreviation list.
+  English company types, frequent in translated news (<code>Co.</code>, <code>Corp.</code>, <code>Inc.</code>), are in the list
+  too. An entry is recognized as written: <code>Org.</code> is an abbreviation, <code>org.</code> is not. Entries
+  spelled like a real word (<code>top.</code>, <code>tel.</code>) and single letters are not in the list.</li>
+<li><strong><code>St.</code></strong> does not end a sentence even before a capital, because a proper name follows it
+  (<code>St. Petersburg</code>, <code>St. Joseph Lisesi</code>).</li>
+</ul>
+<p>A blank line after the dot of an abbreviation ends the sentence.</p>
+<p>In English, abbreviations that spaCy keeps together with their dot (<code>Dr.</code>, <code>Jan.</code>) do not end
+a sentence.</p>
+<p><strong>Ordinals</strong></p>
 <p>In Turkish, a dot after digits is the dot of an ordinal when a word follows it, and does not
 end a sentence (<code>3. kat</code>). A four-digit number (<code>Yıl 1999. Bitti.</code>) or a number after
 <code>yüzde</code>, <code>bin</code>, <code>milyon</code>, <code>milyar</code>, <code>sayısı</code> or <code>ortalaması</code> (<code>yüzde 26. Genç</code>) ends the sentence before a
 capitalized word. Otherwise <code>Toplam 3. Sonra geldi.</code> is one sentence: in writing, <code>3. Sonra</code> and
 <code>2. Dünya Savaşı</code> have the same form, and the rule cannot tell them apart.</p>
+<p><strong>List numbers</strong></p>
 <p>A list number after a sentence end or a <code>:</code> does not end a sentence: in English <code>Why? 2. So.</code>
 is two sentences (Turkish keeps <code>2.</code> as one unit anyway). Letters and Roman numerals are not
 list markers (<code>Cevap tek: o. Başka yok.</code> is two sentences).</p>
+</details>
+<p>A sentence's length is the number of words in it. A sentence made only of a number is a
+sentence too: <code>This is one. 1999! Done.</code> has 3 sentences. All features and <code>text_units</code>
+count sentences the same way.</p>
 <p>Two kinds of feature do not use this rule:</p>
 <ul>
 <li>some <strong>readability formulas</strong> follow the counting their own source prescribes
   (table below);</li>
-<li>the <strong>syntactic features</strong> (<code>syntactic</code>) use spaCy's tokens and the sentences its
-  parser finds. The word rule is the same: punctuation and tokens with no letter or digit
-  (emoji) are not words.</li>
+<li>the <strong>syntactic features</strong> (<code>syntactic</code>) use spaCy's tokens and the sentences its parser
+  finds. The dependency measures in this group (<code>arc_len_mean</code>, <code>parse_depth_mean</code>,
+  <code>head_final_ratio</code>) are computed on the dependency tree. In a dependency tree each sentence
+  has only one independent unit, the root (Robinson 1970 p.260). The tool's sentence sometimes
+  holds two trees. <code>Kalabalık dağıldı... ama kimse eve gitmedi.</code> is one sentence for the tool
+  and two trees for the parser. The word rule is the same: punctuation and tokens with no letter
+  or digit (emoji) are not words.</li>
 </ul>
 <h3 id="counting-in-the-readability-formulas">Counting in the readability formulas<a class="headerlink" href="#counting-in-the-readability-formulas" title="Permanent link">&para;</a></h3>
 <p>For some readability formulas, the source itself says how words or sentences are counted.
@@ -2768,8 +2780,9 @@ yüz on sekiz", is 7 syllables; <code>%50</code> and <code>TBMM</code> are 4 eac
 becomes the tokens <code>Ankara</code>, <code>-</code> and <code>İstanbul</code>. The word is then counted once; its part of
 speech, morphological tags and lemma come from the first token inside it that is not
 punctuation. The Turkish lemma is the stem: Akana's dictionary entry plus derivational
-suffixes, with inflection dropped (<code>gazetecilerin</code> → <code>gazeteci</code>, <code>önemli</code> → <code>önemli</code>); verbs
-are written without -mak/-mek (<code>gel</code>). English lemmas are spaCy's.</p>
+suffixes, with inflection dropped (<code>gazetecilerin</code> → <code>gazeteci</code>, <code>önemli</code> → <code>önemli</code>). The stem
+stops before voice, verbal, compound-verb and copula suffixes. Verbs are written without
+-mak/-mek (<code>gel</code>). English lemmas are spaCy's.</p>
 <p>In Turkish, proper nouns are found by Akana's named entity recognizer. Every word the
 recognizer calls part of a person, place or organization name counts as a proper noun
 (<code>PROPN</code>), whatever tag spaCy gave it; so does every word of a multi-word name such as
@@ -2816,7 +2829,7 @@ morpheme analysis · Turkish lemmas · proper nouns
    ↓  3. the tool's own rules
 word and sentence boundaries; each word takes its tags from its own token
    ↓  4. feature calculators
-230 numbers (201 in English)
+236 numbers (202 in English)
 </code></pre></div>
 <p>Akana is a Turkish morphological analyzer: a port of Zemberek's rules, written in Rust and
 called from Python. It needs no other environment such as Java. When a word has several
@@ -2824,7 +2837,7 @@ analyses, Akana's disambiguator picks one: it ranks the analyses by their freque
 treebanks and corrects the ranking with a few rules that look at nearby words in the
 sentence.</p>
 <p><strong>The spaCy model and Akana are part of the result.</strong> If either changes, the features that
-depend on it change too. Of the 230 Turkish features, 104 depend on at least one of the two
+depend on it change too. Of the 236 Turkish features, 110 depend on at least one of the two
 analyzers; the other 126 are computed with the tool's own rules alone. To reproduce a
 result, report the versions of the spaCy model and Akana along with the tool's version.
 The tool works with Python 3.10 and later, spaCy 3.8 and later 3.x versions, and Akana

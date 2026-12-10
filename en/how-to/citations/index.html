@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Türkçe metinden 230, İngilizce metinden 201 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 230 quantitative linguistic features from Turkish text and 201 from English text">
+        <meta name="description" content="Türkçe metinden 236, İngilizce metinden 202 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 236 quantitative linguistic features from Turkish text and 202 from English text">
       
       
       
@@ -317,7 +317,7 @@
   
     
   
-  Reference
+  Başvuru · Reference
 
         </a>
       </li>
@@ -339,7 +339,7 @@
   
     
   
-  Verification
+  Doğrulama · Verification
 
         </a>
       </li>
@@ -615,7 +615,7 @@
   <span class="md-ellipsis">
     
   
-    Tek metni analiz etmek
+    Tek metni çözümlemek
   
 
     
@@ -1787,7 +1787,7 @@
   <span class="md-ellipsis">
     
   
-    Reference
+    Başvuru · Reference
   
 
     
@@ -1809,7 +1809,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Reference
+    Başvuru · Reference
   
 
           </label>
@@ -1892,7 +1892,7 @@
   <span class="md-ellipsis">
     
   
-    Verification
+    Doğrulama · Verification
   
 
     
@@ -1908,7 +1908,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Verification
+    Doğrulama · Verification
   
 
           </label>
@@ -2146,7 +2146,9 @@
 
 
 <h1 id="find-a-features-source">Find a feature's source<a class="headerlink" href="#find-a-features-source" title="Permanent link">&para;</a></h1>
-<p>If you use a number in your own work, you have to say where it came from. The library gives you that.</p>
+<p>If you use a number in your own work, you have to say where it came from. The library gives you that.
+Every feature's definition, formula and citation live in the registry, and <code>describe_feature</code>
+reads them.</p>
 <h2 id="describe_feature"><code>describe_feature</code><a class="headerlink" href="#describe_feature" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="n">tlf</span><span class="o">.</span><span class="n">describe_feature</span><span class="p">(</span><span class="s2">"mattr"</span><span class="p">)</span>
 </code></pre></div>
@@ -2257,10 +2259,10 @@ deliberate.</p>
 you can find the formula in its source and compare it with the tool's implementation.</p>
 <p>Other forms of the same pattern:</p>
 <ul>
-<li><code>"Herdan (1960/1964), as cited in Tweedie &amp; Baayen (1998) p.327, eq. (5)"</code>
+<li><code>"Maas (1972), as cited in Tweedie &amp; Baayen (1998) p.327, eq. (7)"</code>
   — <strong>the primary source could not be obtained</strong>; the formula was taken
-  from the citing work. <strong>12</strong> citations are like this across both languages (11 in
-  Turkish; the twelfth is LIX, computed for English only), and all of them carry
+  from the citing work. <strong>6</strong> citations are like this across both languages (5 in
+  Turkish; the sixth is LIX, computed for English only), and all of them carry
   <code>as cited in</code>.</li>
 <li><code>"McLaughlin (1969) p.641; polysyllabic = 3+ syllables — the ratio form
   of SMOG's input, not the source's own measure"</code> — derived from the
@@ -2278,7 +2280,7 @@ measure</strong>; it is a plain definition: <code>punct_dash_ratio</code> ("dash
 <code>lemma_count</code> ("number of distinct lemmas"). Keys that count the categories of an external tag scheme do
 have a citation, pointing at the scheme (<code>case_loc_ratio</code> → UD;
 <code>akana_case_loc_ratio</code> → Akana).</p>
-<p><strong>17 of the 230</strong> Turkish keys have no citation.</p>
+<p><strong>17 of the 236</strong> Turkish keys have no citation.</p>
 <h2 id="building-a-bibliography-for-your-methods-section">Building a bibliography for your methods section<a class="headerlink" href="#building-a-bibliography-for-your-methods-section" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="n">used</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"mattr"</span><span class="p">,</span> <span class="s2">"flesch_reading_ease"</span><span class="p">,</span> <span class="s2">"sent_len_mean"</span><span class="p">]</span>
 
@@ -2289,7 +2291,7 @@ have a citation, pointing at the scheme (<code>case_loc_ratio</code> → UD;
 <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">refs</span><span class="p">):</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">r</span><span class="p">)</span>
 </code></pre></div>
-<p>This gives you the bibliography for the features <strong>you actually used</strong>, not all 64 works.</p>
+<p>This gives you the bibliography for the features <strong>you actually used</strong>, not all 66 works.</p>
 <h2 id="does-the-number-actually-match">Does the number actually match?<a class="headerlink" href="#does-the-number-actually-match" title="Permanent link">&para;</a></h2>
 <p>The citation tells you the measure's source; it does not tell you that the tool's result
 <strong>agrees</strong> with the source. There is a separate document for that:</p>
