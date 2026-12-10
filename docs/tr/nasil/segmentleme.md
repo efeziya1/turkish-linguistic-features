@@ -19,27 +19,17 @@ parcalar = tlf.segment_text(metin, segment_size=1000, lang="tr")
 
 `segment_size`, `analyze`'ın saydığı sözcüğü (İng. *word*) sayar. Bu birim boşlukla ayrılır, kenar
 noktalaması atılır ve en az bir harf ya da rakam içerir. Noktalama sözcük değildir
-([tam tanım](../aciklama/kavramlar.md#sozcuk)).
-[Öğreticideki](../baslangic.md) 25 sözcüklük `metin` ile:
-
-```python
-uzun = " ".join([metin] * 15)                  # 375 sözcük
-parcalar = tlf.segment_text(uzun, segment_size=100, lang="tr")
-len(parcalar)                                  # 3
-```
-
-375 sözcük ÷ 100 = 3 tam parça (İng. *segment*), artan 75 sözcük atılır. Her parça
-`analyze`'da tam 100 sözcük eder; `mattr` gibi "en az 100 sözcük" isteyen bir
-ölçüye yeter.
+([tam tanım](../aciklama/kavramlar.md#sozcuk)). Bu yüzden her parça (İng. *segment*)
+`analyze`'da tam `segment_size` sözcük eder.
 
 ## Son parça: `min_fill`
 
 Varsayılan `min_fill=1.0` yalnız **tam** parçaları tutar. Eksik kalan son
-parça atılır.
+parça atılır. Örneğin 375 sözcüklük bir `metin` 100'lük parçalara bölünürse:
 
 ```python
-tlf.segment_text(uzun, segment_size=100, lang="tr")                # 3 parça
-tlf.segment_text(uzun, segment_size=100, min_fill=0.5, lang="tr")  # 4 parça
+tlf.segment_text(metin, segment_size=100, lang="tr")                # 3 parça
+tlf.segment_text(metin, segment_size=100, min_fill=0.5, lang="tr")  # 4 parça
 ```
 
 Artık 75 sözcük, yani parçanın %75'i: `1.0` eşiğinin altında, `0.5`'in

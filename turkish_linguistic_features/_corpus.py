@@ -137,7 +137,7 @@ def analyze_corpus(path: str | Path, lang: str = "tr",
                                    show_progress=False, warn=warn)
         except ValueError as hata:
             raise ValueError(
-                f"while analysing label={kayit['label']!r}, source={kayit['source']!r}, "
+                f"while analyzing label={kayit['label']!r}, source={kayit['source']!r}, "
                 f"segment {kayit['segment_id']}: {hata}"
             ) from hata
         satirlar.append({"label": kayit["label"], "source": kayit["source"],

@@ -18,7 +18,7 @@ def _check_text(text: object, name: str = "text") -> None:
     if not isinstance(text, str):
         raise TypeError(
             f"{name} must be a str, not {type(text).__name__}. "
-            "To analyse a file, read it first: Path('file.txt').read_text(encoding='utf-8')"
+            "To analyze a file, read it first: Path('file.txt').read_text(encoding='utf-8')"
         )
 
 

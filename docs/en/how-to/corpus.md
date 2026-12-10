@@ -1,5 +1,7 @@
 # Export a corpus to CSV
 
+This page shows how to turn the texts of a corpus into a feature table in one go.
+
 ## Directory layout
 
 `analyze_corpus` recognizes three layouts on its own. Every row carries a
@@ -71,7 +73,7 @@ tlf.save_csv(rows, "features.csv")
 the folder you run Python from. This is the folder where you typed `python script.py` in the
 terminal, or the notebook's folder in Jupyter. A folder name such as `"corpus/"` is looked up in
 this folder too. To save it elsewhere, give the full path:
-`"C:/Users/yourname/Desktop/features.csv"`. A file with the same name is overwritten.
+`"D:/work/features.csv"`. A file with the same name is overwritten.
 
 ## What comes out
 

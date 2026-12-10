@@ -73,7 +73,7 @@ tlf.save_csv(satirlar, "oznitelikler.csv")
 çalıştırıldığı klasöre kaydedilir. Bu klasör terminalde `python betik.py` komutunun verildiği
 klasör, Jupyter'de defterin bulunduğu klasördür. `"derlem/"` gibi bir
 klasör adı da bu klasörde aranır. Başka bir yere kaydetmek için tam yol yazılır:
-`"C:/Users/kullanici/Desktop/oznitelikler.csv"`. Aynı adda bir dosya varsa üzerine yazılır.
+`"D:/calisma/oznitelikler.csv"`. Aynı adda bir dosya varsa üzerine yazılır.
 
 ## Ne çıkıyor
 

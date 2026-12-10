@@ -109,8 +109,9 @@ Each item in a phrase is read in this order:
 | The same with a `+` at the end (`GAZETE+`) | Any word whose lemma it is or, in Turkish, is derived from | uppercase (`GAZETE+`) |
 | Anything else (`house`, `izmir`, `I`) | The lowercased written form | lowercase (`house`) |
 
-The part-of-speech tags come from spaCy. Lemmas come from spaCy for English and from the
-analysis Akana chooses for Turkish.
+The part-of-speech tags come from spaCy. In Turkish, names of people, places and organizations
+are found by Akana's named entity recognizer and tagged `PROPN`. Lemmas come from spaCy for
+English and from the analysis Akana chooses for Turkish.
 
 **Written form.** A lowercase item matches the written form: `old houses` does not
 match `old house`. It also catches capitalized spellings (`izmir` finds "Izmir" and
