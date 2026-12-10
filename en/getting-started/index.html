@@ -2213,13 +2213,10 @@ pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"word
 </code></pre></div>
 <p>Akana (the Turkish morphological analyzer) is installed automatically with the tool.</p>
 <div class="admonition note">
-<p class="admonition-title">The Turkish model</p>
-<p>Loading the model shows a <code>W094</code> warning; it is harmless. The version in the package file's
-name (<code>1.0</code>) differs from the one inside it (<code>3.4.2</code>); <code>pip</code> does not mind.</p>
+<p class="admonition-title">The Turkish spaCy model</p>
+<p>Loading <code>tr_core_news_md</code> makes spaCy show a <code>W094</code> warning; it is harmless. The version in
+the package file's name (<code>1.0</code>) differs from the one inside it (<code>3.4.2</code>); <code>pip</code> does not mind.</p>
 </div>
-<p>Check the install:</p>
-<div class="highlight"><pre><span></span><code>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import spacy; spacy.load('en_core_web_sm'); print('ok')"</span>
-</code></pre></div>
 <h2 id="3-your-first-measurement">3. Your first measurement<a class="headerlink" href="#3-your-first-measurement" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">turkish_linguistic_features</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">tlf</span>
 
@@ -2235,10 +2232,8 @@ name (<code>1.0</code>) differs from the one inside it (<code>3.4.2</code>); <co
 <div class="highlight"><pre><span></span><code>202
 </code></pre></div>
 <p>The first sentence is from Chomsky's <em>Syntactic Structures</em> (1957).</p>
-<p><code>lang</code> defaults to <code>"tr"</code>. Leave it out and English text is analyzed with the
-Turkish model and the Turkish feature set, so always pass <code>lang="en"</code>.</p>
-<p><code>analyze</code> returns a <strong>flat dictionary</strong>: keys are feature names, values are
-numbers. No nesting, no classes, no <code>pandas</code> requirement.</p>
+<p><code>lang</code> defaults to <code>"tr"</code>. Always pass <code>lang="en"</code> for English text.</p>
+<p><code>analyze</code> returns a <strong>flat dictionary</strong>. Keys are feature names, values are numbers.</p>
 <h2 id="4-read-the-output">4. Read the output<a class="headerlink" href="#4-read-the-output" title="Permanent link">&para;</a></h2>
 <p>You get a feature's value by its name:</p>
 <div class="highlight"><pre><span></span><code><span class="nb">print</span><span class="p">(</span><span class="n">oz</span><span class="p">[</span><span class="s2">"ttr"</span><span class="p">])</span>
@@ -2260,7 +2255,7 @@ numbers. No nesting, no classes, no <code>pandas</code> requirement.</p>
 <tr>
 <td><code>ttr</code></td>
 <td>0.923</td>
-<td>Type-token ratio. 24 of the 26 words are distinct; only <code>this</code> and <code>sentence</code> occur twice. A short text stays close to 1; the ratio falls as a text grows.</td>
+<td>Type-token ratio. The number of distinct words is divided by the number of all words. It depends on text length and falls as the text grows.</td>
 </tr>
 <tr>
 <td><code>word_len_mean</code></td>
@@ -2289,6 +2284,8 @@ numbers. No nesting, no classes, no <code>pandas</code> requirement.</p>
 </tr>
 </tbody>
 </table>
+<p>Where the source gives a reading of the value, it is in the <code>interpretation</code> field of <code>describe_feature</code>.
+For example <code>tlf.describe_feature("flesch_reading_ease")["interpretation"]</code>.</p>
 <div class="admonition note">
 <p class="admonition-title">Three grade levels, three different numbers</p>
 <p>8.21, 10.08 and 13.35 all claim to be a grade level for the same text.
@@ -2331,19 +2328,8 @@ source</a>.</p>
 <div class="highlight"><pre><span></span><code><span class="n">rows</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">analyze_corpus</span><span class="p">(</span><span class="s2">"corpus/"</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"en"</span><span class="p">)</span>
 <span class="n">tlf</span><span class="o">.</span><span class="n">save_csv</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="s2">"features.csv"</span><span class="p">)</span>
 </code></pre></div>
-<p><strong>Where is the file saved?</strong> If you give only a file name (<code>"features.csv"</code>), the file is saved in
-the folder you run Python from: the folder where you typed <code>python script.py</code> in the terminal,
-or the notebook's folder in Jupyter. A folder name such as <code>"corpus/"</code> is looked up in
-this folder too. To save it elsewhere, give the full path:
-<code>"C:/Users/yourname/Desktop/features.csv"</code>. A file with the same name is overwritten.</p>
-<p>Each file becomes one row: 3 rows, 205 columns (202 features plus three identity
-columns):</p>
-<div class="highlight"><pre><span></span><code>label=author_a  source=text1     segment_id=0
-label=author_a  source=text2     segment_id=0
-label=author_b  source=text3     segment_id=0
-</code></pre></div>
-<p><code>label</code> is the folder name (in most studies the author or the class),
-<code>source</code> is the file name. The CSV opens directly in <code>pandas</code>, R or SPSS.</p>
+<p>Each text becomes one row of the table. Directory layouts, the columns and where the file is
+saved: <a href="../how-to/corpus/">Export a corpus to CSV</a>.</p>
 <h2 id="done-what-next">Done — what next<a class="headerlink" href="#done-what-next" title="Permanent link">&para;</a></h2>
 <p>You now have a working install and a feature table. From here:</p>
 <ul>

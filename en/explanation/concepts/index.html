@@ -2434,7 +2434,7 @@ from these measures and the tool's other features.</p>
 <tr>
 <td><code>…_count</code></td>
 <td>A count</td>
-<td><code>word_count</code>, <code>sent_count</code>, <code>lemma_count</code></td>
+<td><code>word_count</code>, <code>sent_count</code>, <code>lemma_type_count</code></td>
 </tr>
 <tr>
 <td>The name in the literature</td>
@@ -2510,7 +2510,7 @@ letter.</p>
 <tr>
 <td><code>count</code></td>
 <td>A count</td>
-<td><code>lemma_count</code></td>
+<td><code>lemma_type_count</code></td>
 </tr>
 </tbody>
 </table>
@@ -2807,7 +2807,7 @@ another unit (<code>brunet_w</code>, <code>herdan_c</code>, <code>yule_k</code>)
 <li><strong>The <code>*_variation</code> measures.</strong> Their source defines them on lemmas (Lu 2012).</li>
 <li><strong><code>wordfreq_mean</code> and <code>wordfreq_rare_ratio</code>.</strong> The frequency list has no Turkish inflected
   forms.</li>
-<li><strong><code>lemma_count</code> and <code>surface_per_lemma</code>.</strong> By their names.</li>
+<li><strong><code>lemma_type_count</code> and <code>surface_per_lemma</code>.</strong> By their names.</li>
 </ul>
 <p>Lemmas come from Akana for Turkish and from spaCy for English. What a feature counts as a
 type is given by <code>describe_feature(key)["definitions"]</code>.</p>

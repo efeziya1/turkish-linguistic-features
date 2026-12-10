@@ -2301,7 +2301,7 @@ matching is the same as in <code>analyze</code> (words, lemmas and UD tags; see 
 </code></pre></div>
 <p>Given a whole number <code>n</code> instead of a phrase, every run of <code>n</code> words in the
 text is listed with its count, by lowercased written form, counted the same way
-(within a sentence, overlaps included). <code>top</code> keeps only the <code>top</code> most frequent
+(within a sentence, overlaps included). <code>top=N</code> keeps only the N most frequent
 entries, with a phrase or a number; ties keep the order of first occurrence.</p>
 <div class="highlight"><pre><span></span><code><span class="n">tlf</span><span class="o">.</span><span class="n">ngram_matches</span><span class="p">(</span><span class="s2">"Bir gün geldi. Bir gün gitti. Bir gün döndü."</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">top</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
 <span class="c1"># {'bir gün': 3, 'gün geldi': 1}</span>

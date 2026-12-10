@@ -2434,7 +2434,7 @@ verir. Yeni bir formül kurulurken değişken adayları bu ölçülerden ve arac
 <tr>
 <td><code>…_count</code></td>
 <td>Sayım</td>
-<td><code>word_count</code>, <code>sent_count</code>, <code>lemma_count</code></td>
+<td><code>word_count</code>, <code>sent_count</code>, <code>lemma_type_count</code></td>
 </tr>
 <tr>
 <td>Alanyazındaki adı</td>
@@ -2506,7 +2506,7 @@ sayfasındadır.</p>
 <tr>
 <td><code>count</code></td>
 <td>Sayım</td>
-<td><code>lemma_count</code></td>
+<td><code>lemma_type_count</code></td>
 </tr>
 </tbody>
 </table>
@@ -2514,7 +2514,7 @@ sayfasındadır.</p>
 <p>Bir özniteliğin değeri sözcüğün, tümcenin ve seslemin nasıl sayıldığına bağlıdır.
 Öznitelikler sözcüğü ve tümceyi aracın kendi kuralıyla sayar, modelin türcesiyle
 (İng. <em>token</em>) değildir. Bunlar <strong>varsayılan sözcük</strong> ve <strong>varsayılan tümcedir</strong>; bu adları
-kullanan öbür sayfalar buraya gönderir.</p>
+kullanan diğer sayfalar buraya gönderir.</p>
 <h3 id="sozcuk">Sözcük<a class="headerlink" href="#sozcuk" title="Permanent link">&para;</a></h3>
 <p>Metin boşluklardan bölünür. Her parçanın kenarındaki noktalama atılır (<code>. , ; : ! ? …</code>,
 tırnaklar, ayraçlar, çizgiler, <code>/</code>, <code>*</code>). Kalan birim <strong>en az bir harf ya da rakam
@@ -2820,7 +2820,7 @@ tek türdür.</p>
 <li><strong><code>*_variation</code> ölçüleri.</strong> Kaynakları bu ölçüleri sözlükbirimle tanımlar (Lu 2012).</li>
 <li><strong><code>wordfreq_mean</code> ve <code>wordfreq_rare_ratio</code>.</strong> Sıklık listesinde Türkçe çekimli biçimler
   yoktur.</li>
-<li><strong><code>lemma_count</code> ve <code>surface_per_lemma</code>.</strong> Adları gereği.</li>
+<li><strong><code>lemma_type_count</code> ve <code>surface_per_lemma</code>.</strong> Adları gereği.</li>
 </ul>
 <p>Sözlükbirimi Türkçede Akana, İngilizcede spaCy verir. Bir özniteliğin neyi tür saydığı
 <code>describe_feature(key)["definitions"]</code> ile görülür.</p>

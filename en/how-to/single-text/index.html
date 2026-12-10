@@ -2308,11 +2308,10 @@ values are numbers.</p>
 </code></pre></div>
 <p>The 34 extra Turkish features come from:</p>
 <ul>
-<li><strong>+28</strong> Akana suffix analysis: the <code>morphological_akana</code> group (suffix
-  chain, case markers, mood and tense; every key starts with <code>akana_</code>) —
-  Turkish only.</li>
-<li><strong>+2</strong> vowel harmony (<code>harmony_fronting_ratio</code>, <code>harmony_rounding_ratio</code>) —
-  a property of Turkish; not produced for English.</li>
+<li><strong>+28</strong> Akana morphological analysis: the <code>morphological_akana</code> group (morpheme
+  chain, case, mood and tense) — Turkish only.</li>
+<li><strong>+2</strong> front/back harmony (<code>harmony_fronting_ratio</code>) and rounding harmony
+  (<code>harmony_rounding_ratio</code>) — a property of Turkish; not produced for English.</li>
 <li><strong>+4</strong> readability: 12 Turkish-only features (the Ateşman, Çetinkaya-Uzun and
   Bezirci-Yılmaz formulas; Kalyoncu's four formulas and five
   components), 8 English-only features (the Flesch, Flesch-Kincaid,
@@ -2335,14 +2334,15 @@ only those groups' keys:</p>
 preprocessing, which runs once in any case (on a 1000-word text all groups take about 0.6
 seconds, <code>readability</code> alone about 0.5 seconds). Picking groups is for narrowing the output
 to the features you need.</p>
-<p>The groups, with their Turkish feature counts:</p>
+<p>The groups and their feature counts in each language:</p>
 <table>
 <thead>
 <tr>
 <th>Group</th>
 <th>Name</th>
 <th>Contents</th>
-<th>Features</th>
+<th>Turkish</th>
+<th>English</th>
 </tr>
 </thead>
 <tbody>
@@ -2351,11 +2351,13 @@ to the features you need.</p>
 <td>Lexical richness &amp; frequency</td>
 <td>lexical diversity, word frequency and lexical density</td>
 <td>38</td>
+<td>38</td>
 </tr>
 <tr>
 <td><code>chars</code></td>
 <td>Character frequencies</td>
 <td>the share of each letter</td>
+<td>32</td>
 <td>32</td>
 </tr>
 <tr>
@@ -2363,11 +2365,13 @@ to the features you need.</p>
 <td>Morphological features (Akana)</td>
 <td>ratios from morpheme analysis</td>
 <td>28</td>
+<td>—</td>
 </tr>
 <tr>
 <td><code>punctuation</code></td>
 <td>Punctuation &amp; orthography</td>
 <td>punctuation, capitals, digits, emoji</td>
+<td>23</td>
 <td>23</td>
 </tr>
 <tr>
@@ -2375,11 +2379,13 @@ to the features you need.</p>
 <td>Morphological features (spaCy)</td>
 <td>case, tense, person, aspect, voice</td>
 <td>19</td>
+<td>19</td>
 </tr>
 <tr>
 <td><code>frequency_structure</code></td>
 <td>Frequency structure</td>
 <td>frequency-structure measures based on the h-point, Zipf's law and the law of abbreviation</td>
+<td>19</td>
 <td>19</td>
 </tr>
 <tr>
@@ -2387,11 +2393,13 @@ to the features you need.</p>
 <td>Parts of speech</td>
 <td>part-of-speech shares and variation</td>
 <td>17</td>
+<td>17</td>
 </tr>
 <tr>
 <td><code>syntactic</code></td>
 <td>Syntactic features</td>
 <td>dependency distance, hierarchical distance, share of head-final dependencies, part of speech of the sentence-final word</td>
+<td>17</td>
 <td>17</td>
 </tr>
 <tr>
@@ -2399,23 +2407,27 @@ to the features you need.</p>
 <td>Phonological features</td>
 <td>vowel and consonant distribution, vowel harmony, syllable count</td>
 <td>17</td>
+<td>15</td>
 </tr>
 <tr>
 <td><code>readability</code></td>
 <td>Readability</td>
 <td>readability formulas and their components</td>
 <td>13</td>
+<td>9</td>
 </tr>
 <tr>
 <td><code>sentence</code></td>
 <td>Sentence features</td>
 <td>sentence count, length and question share</td>
 <td>10</td>
+<td>10</td>
 </tr>
 <tr>
 <td><code>paragraph</code></td>
 <td>Paragraph structure</td>
 <td>paragraph count and length</td>
+<td>3</td>
 <td>3</td>
 </tr>
 </tbody>
@@ -2425,16 +2437,15 @@ Turkish and English alphabets together). A <code>w</code> in a Turkish text or a
 is counted too. <code>morphological_akana</code> is produced for Turkish only.</p>
 <p><code>describe_feature(key)["group"]</code> returns the group a feature belongs to.</p>
 <h2 id="count-your-own-phrases">Count your own phrases<a class="headerlink" href="#count-your-own-phrases" title="Permanent link">&para;</a></h2>
-<p>If you are after a pattern the built-in features do not cover, pass it as a word sequence
-(<em>n-gram</em>) in <code>custom_ngrams</code>:</p>
+<p><code>analyze</code> can also count word sequences of your choice (<em>n-grams</em>). Pass them in <code>custom_ngrams</code>.
+The match count of each sequence is added to the result as a key:</p>
 <div class="highlight"><pre><span></span><code><span class="n">text</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"The old house was torn down. A new building went up, but the big garden "</span>
         <span class="s2">"stayed. Yet nobody forgot the old house."</span><span class="p">)</span>
 <span class="n">oz</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">analyze</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"en"</span><span class="p">,</span> <span class="n">custom_ngrams</span><span class="o">=</span><span class="p">[[</span><span class="s2">"yet"</span><span class="p">,</span> <span class="s2">"nobody"</span><span class="p">],</span> <span class="p">[</span><span class="s2">"ADJ"</span><span class="p">,</span> <span class="s2">"NOUN"</span><span class="p">]])</span>
 <span class="n">oz</span><span class="p">[</span><span class="s2">"ngram_yet_nobody_count"</span><span class="p">]</span>   <span class="c1"># 1.0</span>
 <span class="n">oz</span><span class="p">[</span><span class="s2">"ngram_ADJ_NOUN_count"</span><span class="p">]</span>     <span class="c1"># 4.0</span>
 </code></pre></div>
-<p>Each phrase becomes one key; its value is the number of matches in the text.
-A phrase may also be a single item; it then returns how many times that item occurs in the text.</p>
+<p>A phrase may also be a single item; it then returns how many times that item occurs in the text.</p>
 <h3 id="what-an-item-matches">What an item matches<a class="headerlink" href="#what-an-item-matches" title="Permanent link">&para;</a></h3>
 <p>Each item in a phrase is read in this order:</p>
 <table>
@@ -2468,6 +2479,8 @@ A phrase may also be a single item; it then returns how many times that item occ
 </tr>
 </tbody>
 </table>
+<p>The part-of-speech tags come from spaCy. Lemmas come from spaCy for English and from the
+analysis Akana chooses for Turkish.</p>
 <p><strong>Written form.</strong> A lowercase item matches the written form: <code>old houses</code> does not
 match <code>old house</code>. It also catches capitalized spellings (<code>izmir</code> finds "Izmir" and
 "IZMIR"), but not inflected forms.</p>
@@ -2476,16 +2489,15 @@ matches every word carrying that lemma:</p>
 <div class="highlight"><pre><span></span><code><span class="n">tlf</span><span class="o">.</span><span class="n">ngram_matches</span><span class="p">(</span><span class="s2">"He went home. She goes home."</span><span class="p">,</span> <span class="p">[</span><span class="s2">"GO"</span><span class="p">,</span> <span class="s2">"home"</span><span class="p">],</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"en"</span><span class="p">)</span>
 <span class="c1"># {'went home': 1, 'goes home': 1}</span>
 </code></pre></div>
-<p><strong>Tag.</strong> <code>["ADJ", "NOUN"]</code> means an adjective followed directly by a noun.</p>
-<p>Details:</p>
 <ul>
-<li>Words, lemmas and tags can be used together in one phrase: <code>["old", "HOUSE"]</code>, <code>["ADJ", "HOUSE"]</code>.</li>
-<li>The lemma comes from the same place as in the rest of the library: spaCy for English,
-  the analysis Akana chooses for Turkish.</li>
 <li>In Turkish, a <code>+</code> at the end of the item adds derived words: <code>GAZETE</code> finds "gazete" and
   "gazeteler", <code>GAZETE+</code> also finds "gazeteci" and "gazetecilik". <code>GAZETECİ+</code> does not find
   "gazete". English lemmas carry no derivation, so <code>+</code> changes nothing there.</li>
 <li>Verbs are written without an infinitive marker: <code>GO</code>, Turkish <code>GİT</code>.</li>
+</ul>
+<details class="note">
+<summary>Special cases for all-capitals items</summary>
+<ul>
 <li>In Turkish, an uppercase item is lowercased by the Turkish rule: <code>İZMİR</code> → izmir,
   <code>IRMAK</code> → ırmak; dotless <code>IZMIR</code> becomes ızmır.</li>
 <li>A one-letter item is searched by its written form even in capitals: the <code>I</code> in
@@ -2493,11 +2505,14 @@ matches every word carrying that lemma:</p>
 <li>An all-capitals item that is also a tag name is searched as the tag: <code>PART</code> is the particle
   tag, not the English lemma <em>part</em>. To search for such a word, use its lowercase written form
   (<code>part</code>).</li>
-<li>A match never crosses a sentence boundary: <code>down. A</code> is not adjacent.</li>
-<li>The value is a plain count. To compare texts of different lengths, divide by
-  <code>word_count</code> (<code>oz["ngram_ADJ_NOUN_count"] / oz["word_count"]</code>) or bring the texts to the
-  same size first (<code>segment_size</code>).</li>
 </ul>
+</details>
+<p><strong>Tag.</strong> <code>["ADJ", "NOUN"]</code> means an adjective followed directly by a noun. Words, lemmas and
+tags can be used together in one phrase: <code>["old", "HOUSE"]</code>, <code>["ADJ", "HOUSE"]</code>.</p>
+<p><strong>Counting.</strong> A match never crosses a sentence boundary: <code>down. A</code> is not adjacent. The value
+is a plain count. To compare texts of different lengths, divide by <code>word_count</code>
+(<code>oz["ngram_ADJ_NOUN_count"] / oz["word_count"]</code>) or bring the texts to the same size first
+(<code>segment_size</code>).</p>
 <p>The count answers "how often". To see <strong>what</strong> the phrase matched:</p>
 <div class="highlight"><pre><span></span><code><span class="n">tlf</span><span class="o">.</span><span class="n">ngram_matches</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="p">[</span><span class="s2">"ADJ"</span><span class="p">,</span> <span class="s2">"NOUN"</span><span class="p">],</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"en"</span><span class="p">)</span>
 </code></pre></div>
@@ -2508,20 +2523,18 @@ matches every word carrying that lemma:</p>
 <a href="https://github.com/efeziya1/turkish-linguistic-features/blob/main/examples/10_kelime_oruntuleri.py"><code>examples/10_kelime_oruntuleri.py</code></a>.</p>
 <h3 id="most-frequent-word-sequences">Most frequent word sequences<a class="headerlink" href="#most-frequent-word-sequences" title="Permanent link">&para;</a></h3>
 <p>Given a number instead of a phrase, <code>ngram_matches</code> lists every word sequence of that length
-in the text with its count: <code>2</code> gives all two-word sequences, <code>1</code> every word form. <code>top</code> keeps
+in the text with its count: <code>2</code> gives all two-word sequences, <code>1</code> every word form. <code>top=N</code> keeps
 only the N most frequent:</p>
 <div class="highlight"><pre><span></span><code><span class="n">text</span> <span class="o">=</span> <span class="s2">"He went home. She went home. They went out."</span>
 <span class="n">tlf</span><span class="o">.</span><span class="n">ngram_matches</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"en"</span><span class="p">,</span> <span class="n">top</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
 <span class="c1"># {'went home': 2, 'he went': 1}</span>
 </code></pre></div>
 <ul>
-<li>The counting follows the same rules as phrase search: words are lowercased, punctuation is
-  not counted, a sequence never crosses a sentence boundary, and overlapping sequences all
-  count.</li>
-<li>Words are counted by written form: <code>house</code> and <code>houses</code> are separate rows.</li>
-<li>Equal counts keep the order of first occurrence; at the <code>top</code> cut-off the one that occurs
-  first is kept.</li>
-<li><code>top</code> also works with a phrase: <code>tlf.ngram_matches(text, ["ADJ", "NOUN"], top=5)</code>.</li>
+<li>The counting follows the same rules as phrase search. Words are counted by written form and
+  lowercased, and punctuation is not counted. A sequence never crosses a sentence boundary, and
+  overlapping sequences all count.</li>
+<li>Equal counts keep the order of first occurrence.</li>
+<li><code>top=N</code> also works with a phrase: <code>tlf.ngram_matches(text, ["ADJ", "NOUN"], top=5)</code>.</li>
 </ul>
 <h3 id="part-of-speech-tags">Part-of-speech tags<a class="headerlink" href="#part-of-speech-tags" title="Permanent link">&para;</a></h3>
 <p>The tags come from the Universal Dependencies scheme and are the same in both languages:</p>
@@ -2615,11 +2628,9 @@ only the N most frequent:</p>
 </table>
 </details>
 <p>Punctuation (<code>PUNCT</code>) and symbols (<code>SYM</code>) are not words, so they never match in a phrase.
-The tag comes from the spaCy model; the same word can get different tags in different
-sentences.</p>
+The same word can get different tags in different sentences.</p>
 <h2 id="see-the-units-that-are-counted">See the units that are counted<a class="headerlink" href="#see-the-units-that-are-counted" title="Permanent link">&para;</a></h2>
-<p>If you want to check which words a number came from, or make your own counts, you can see
-the counted units directly. <code>text_units</code> returns the words the features count
+<p><code>text_units</code> returns the words the features count
 (<a href="../../explanation/concepts/#word">the word definition</a>), the lemmas, POS tags, syllable
 counts and sentences, as separate lists:</p>
 <div class="highlight"><pre><span></span><code><span class="n">u</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">text_units</span><span class="p">(</span><span class="s2">"Ali read the books. He will go home."</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"en"</span><span class="p">)</span>
@@ -2635,7 +2646,7 @@ counts and sentences, as separate lists:</p>
 number came from. A word whose reading cannot be determined from the text (an e-mail or web
 address) has <code>nan</code> syllables and is excluded from the total
 (<a href="../../explanation/limitations/#what-the-syllable-count-reads-aloud-and-what-it-skips">Limitations</a>).</p>
-<p><code>lemma_count</code> in <code>analyze</code> only tells you how many <em>different</em> lemmas there are. To see how
+<p><code>lemma_type_count</code> in <code>analyze</code> only tells you how many <em>different</em> lemmas there are. To see how
 often each lemma occurs (a frequency list), you can use Python's own <code>Counter</code> (it
 does not come with the tool; it is part of Python):</p>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">Counter</span>
@@ -2653,8 +2664,7 @@ does not come with the tool; it is part of Python):</p>
 </code></pre></div>
 <p><code>warn=False</code> <strong>does not change the computation</strong> — it only silences the
 warning. The feature is still <code>nan</code>. The same setting also silences
-<code>ParagraphStructureWarning</code>, issued when a text of many sentences comes out as one
-paragraph.</p>
+<code>ParagraphStructureWarning</code>, issued when a text over 1000 words has no paragraph boundary.</p>
 <h2 id="use-a-different-spacy-model">Use a different spaCy model<a class="headerlink" href="#use-a-different-spacy-model" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="n">oz</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">analyze</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"en"</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="s2">"en_core_web_trf"</span><span class="p">)</span>
 </code></pre></div>
@@ -2664,8 +2674,8 @@ the name is not one of them.</p>
 <div class="admonition warning">
 <p class="admonition-title">Changing the model changes the numbers</p>
 <p>Tokenization, part-of-speech tags, morphological tags and the
-dependency parse all come from the model. Do not compare a table produced with one
-model against a table produced with another in the same study.</p>
+dependency parse all come from the model. Outputs computed with different models should
+not be compared.</p>
 </div>
 <h2 id="full-signature">Full signature<a class="headerlink" href="#full-signature" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="n">analyze</span><span class="p">(</span>
