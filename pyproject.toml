@@ -65,8 +65,11 @@ path = "turkish_linguistic_features/__init__.py"
 
 # Kaynak paketi (sdist) .gitignore'a uyar ama yerel dışlamaları (.git/info/exclude)
 # görmez: yerelde derlenince .claude/ gibi klasörler pakete girerdi (2026-10-13).
+# Kincaid pasajları depoda kalır (rapor ve testler okur), dağıtılan pakete girmez
+# (2026-12-10, Efe).
 [tool.hatch.build.targets.sdist]
-exclude = [".claude", "plan", "_referans", "site", "site-offline", "dist", ".venv"]
+exclude = [".claude", "plan", "_referans", "site", "site-offline", "dist", ".venv",
+           "tests/veri/kincaid"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
