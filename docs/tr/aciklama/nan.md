@@ -45,7 +45,7 @@ ttr    = 1.0   (her uzunlukta hesaplanır)
 
 ### 1. Metin çok kısa
 
-Her özniteliğin bir alt sınırı var ve künyede yazılı:
+Her özniteliğin bir alt sınırı vardır. Bu sınır öznitelik dizininde yazılıdır:
 
 ```python
 tlf.describe_feature("mattr")["requires"]
@@ -56,8 +56,8 @@ tlf.describe_feature("mattr")["requires"]
 ```
 
 Buradaki **sözcük** aracın varsayılan sözcüğüdür
-([Kavramlar](kavramlar.md#sozcuk-ve-tumce)). `segment_text`'in `segment_size` değeri de
-aynı sözcüğü sayar: 100 sözcüklük parça 100 sözcük isteyen bir ölçüye yeter.
+([Kavramlar](kavramlar.md#sozcuk-ve-tumce)). `segment_text`'in `segment_size` değeri de aynı sözcüğü
+sayar. 100 sözcüklük parça 100 sözcük isteyen bir ölçüye yeter.
 
 Metin sınırın altındaysa `nan` döner.
 
@@ -83,8 +83,8 @@ oz = tlf.analyze(metin, lang="tr", warn=False)
 
 ## Neden sıfır değil
 
-Hesaplanamayan değer sıfırla doldurulmaz, çünkü sıfır gerçek bir değerdir: Hiç adıl
-içermeyen bir metnin adıl oranı 0'dır ve bu, metin hakkında bir bilgidir. Hesaplanamayan
+Hesaplanamayan değer sıfırla doldurulmaz, çünkü sıfır gerçek bir değerdir. Hiç adıl içermeyen bir
+metnin adıl oranı 0'dır ve bu, metin hakkında bir bilgidir. Hesaplanamayan
 değeri sıfırla göstermek bu iki durumu birbirine karıştırırdı.
 
 Boş metinde (hiç karakter yoksa ya da yalnız boşluk varsa) bütün öznitelikler `nan`'dır.
@@ -92,9 +92,9 @@ Yalnız noktalamadan oluşan bir metin boş değildir: sözcük sayısı gerçek
 
 ## `nan` dönmeyen ama yanıltan durum: paragraf
 
-Paragraf sınırı boş satırla bulunur. Metinde boş satır yoksa metnin tamamı tek
-paragraf sayılır ve `para_len_mean` bütün metnin sözcük sayısına eşitlenir: değer
-`nan` olmaz ama paragraf hakkında bir şey söylemez. Ayrıntı:
+Paragraf sınırı boş satırla bulunur. Metinde boş satır yoksa metnin tamamı tek paragraf sayılır ve
+`para_len_mean` bütün metnin sözcük sayısına eşitlenir. Değer `nan` olmaz ama paragraf hakkında bir
+şey söylemez. Ayrıntı:
 [Sınırlılıklar, paragraf öznitelikleri](sinirliliklar.md).
 
 ## Neden `None` değil de `nan`

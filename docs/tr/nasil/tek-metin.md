@@ -22,16 +22,15 @@ len(en)   # 202
 
 Türkçedeki 34 fazla öznitelik şunlardan gelir:
 
-- **+28** Akana biçimbirim (İng. *morpheme*) çözümlemesi: `morphological_akana` grubu (ek
-  zinciri, durum ekleri, kip ve zaman; anahtarların hepsi `akana_` ile başlar); yalnız
-  Türkçe.
+- **+28** Akana biçimbirim (İng. *morpheme*) çözümlemesi (`morphological_akana` grubu). Ek zinciri,
+  durum ekleri, kip ve zamanı ölçer. Anahtarların hepsi `akana_` ile başlar ve yalnız Türkçede
+  üretilir.
 - **+2** büyük ve küçük ünlü uyumu (`harmony_fronting_ratio`, `harmony_rounding_ratio`);
   Türkçenin özelliği, İngilizcede üretilmez.
-- **+4** okunabilirlik: Türkçeye özgü 12 öznitelik (Ateşman, Çetinkaya-Uzun ve
-  Bezirci-Yılmaz formülleri; Kalyoncu'nun dört formülü ve beş
-  bileşeni), İngilizceye özgü 8 öznitelik (Flesch, Flesch-Kincaid,
-  SMOG, ARI, Coleman-Liau, LIX ve RIX formülleri ile çok seslemli sözcük oranı); ortak olan
-  `long_word_ratio` iki dilde de var.
+- **+4** okunabilirlik. Türkçeye özgü 12 öznitelik vardır (Ateşman, Çetinkaya-Uzun ve Bezirci-Yılmaz
+  formülleri; Kalyoncu'nun dört formülü ve beş bileşeni). İngilizceye özgü 8 öznitelik vardır
+  (Flesch, Flesch-Kincaid, SMOG, ARI, Coleman-Liau, LIX ve RIX formülleri ile çok seslemli sözcük
+  oranı). Ortak olan `long_word_ratio` iki dilde de üretilir.
 
 Okunabilirlik formülü yalnız kurulduğu dilde hesaplanır. Bir formülün katsayıları kurulduğu
 dilin metinlerinden belirlenir; Ateşman (1997) da Flesch formülünü Türkçeye uygularken
@@ -52,9 +51,9 @@ oz = tlf.analyze(metin, lang="tr", groups=["readability", "lexical"])
 len(oz)     # 51
 ```
 
-Grup seçmek hızı pek değiştirmez: Sürenin çoğu spaCy ve Akana ön işlemesinde geçer ve
-bu her durumda bir kez yapılır (1000 sözcüklük bir metinde bütün gruplar yaklaşık 0,6
-saniye, yalnız `readability` yaklaşık 0,5 saniye). Grup seçimi, çıktıyı gereken
+Grup seçmek hızı pek değiştirmez. Sürenin çoğu spaCy ve Akana ön işlemesinde geçer ve bu her durumda
+bir kez yapılır. 1000 sözcüklük bir metinde bütün gruplar yaklaşık 0,6 saniye, yalnız `readability`
+yaklaşık 0,5 saniye sürer. Grup seçimi, çıktıyı gereken
 özniteliklere indirmek içindir.
 
 Gruplar ve Türkçede kaç öznitelik içerdikleri:
@@ -74,8 +73,8 @@ Gruplar ve Türkçede kaç öznitelik içerdikleri:
 | `sentence` | Tümce öznitelikleri | tümce sayısı, uzunluğu ve soru tümcesi oranı | 10 |
 | `paragraph` | Paragraf yapısı | paragraf sayısı ve uzunluğu | 3 |
 
-`chars` yalnız harfleri sayar: İki dilde aynı 32 harfin her biri için bir anahtar (Türkçe ve
-İngilizce alfabelerin birleşimi). Türkçe bir metinde geçen `w` ya da İngilizce bir metinde geçen
+`chars` yalnız harfleri sayar. İki dilde aynı 32 harfin (Türkçe ve İngilizce alfabelerin birleşimi)
+her biri için bir anahtar üretilir. Türkçe bir metinde geçen `w` ya da İngilizce bir metinde geçen
 `ş` da sayılır. `morphological_akana` yalnız Türkçede üretilir.
 
 Bir özniteliğin hangi grupta olduğunu `describe_feature(anahtar)["group"]`
@@ -105,12 +104,12 @@ Dizideki her öge şu sırayla yorumlanır:
 |---|---|---|
 | Sözcük türü etiketi (İng. *POS tag*; `NOUN`, `VERB`, `ADJ`…; [liste](#sozcuk-turu-etiketleri)) | O etiketi taşıyan her sözcük | büyük harf (`NOUN`) |
 | Tamamı büyük harf, en az 2 harf (`EV`, `GİT`, `İZMİR`) | Sözlükbirimi (İng. *lemma*) o olan her sözcük | büyük harf (`EV`) |
-| Aynısı, sonunda `+` (`GAZETE+`) | Sözlükbirimi o olan ya da ondan türemiş her sözcük | büyük harf (`GAZETE+`) |
+| Aynısı, sonunda `+` (`GAZETE+`) | Sözlükbirimi o olan ya da Türkçede ondan türemiş her sözcük | büyük harf (`GAZETE+`) |
 | Geri kalan her şey (`ev`, `izmir`, `I`) | Küçük harfe indirilmiş yazılı biçim | küçük harf (`ev`) |
 
-**Yazılı biçim araması.** Küçük harfle yazılan öge sözcüğün yazılı biçimiyle eşleşir:
-`eski ev` ile `eski evi` ayrı eşleşmelerdir. Büyük harfli yazımları da yakalar: `izmir`,
-"İzmir" ve "İZMİR"i bulur, ama çekimli biçimleri ("İzmir'e") bulmaz.
+**Yazılı biçim araması.** Küçük harfle yazılan öge sözcüğün yazılı biçimiyle eşleşir. `eski ev` ile
+`eski evi` ayrı eşleşmelerdir. Büyük harfli yazımları da yakalar. `izmir`, "İzmir" ve "İZMİR"i
+bulur, ama çekimli biçimleri ("İzmir'e") bulmaz.
 
 **Sözlükbirim araması.** Çekimli biçimleri de yakalamak için öge tamamen büyük harfle
 yazılır; o sözlükbirimi taşıyan her sözcükle eşleşir:
@@ -127,21 +126,21 @@ tlf.analyze(ornek, lang="tr", custom_ngrams=[["EV", "VERB"]])["ngram_EV_VERB_cou
 
 Ayrıntılar:
 
-- Sözcük, sözlükbirim ve etiket aynı dizide birlikte kullanılabilir: `["eski", "EV", "GİT"]` →
-  `ngram_eski_EV_GİT_count`; `["ADJ", "EV"]`; `["çok", "ADJ"]` (`çok` sözcüğünden hemen
+- Sözcük, sözlükbirim ve etiket aynı dizide birlikte kullanılabilir. Örnekler: `["eski", "EV",
+  "GİT"]` (`ngram_eski_EV_GİT_count`), `["ADJ", "EV"]` ve `["çok", "ADJ"]` (`çok` sözcüğünden hemen
   sonra bir sıfat).
 - Sözlükbirimin kaynağı aracın geri kalanıyla aynıdır: Türkçede Akana'nın seçtiği çözümleme,
   İngilizcede spaCy.
-- Türemiş sözcükler için ögenin sonuna `+` konur: `GAZETE` "gazete" ve "gazeteler"i,
-  `GAZETE+` bunlara ek olarak "gazeteci" ve "gazetecilik"i de bulur. `GAZETECİ+` "gazete"yi
+- Türemiş sözcükler için ögenin sonuna `+` konur. `GAZETE` "gazete" ve "gazeteler"i bulur. `GAZETE+`
+  bunlara ek olarak "gazeteci" ve "gazetecilik"i de bulur. `GAZETECİ+` "gazete"yi
   bulmaz. İngilizcede türev ayrımı yapılmaz, `+` sonucu değiştirmez.
 - Eylemler mastar eki olmadan yazılır: `GİT`, `GO` (`["GO", "home"]` → "went home",
   "goes home").
-- Büyük harfli öge Türkçenin kuralıyla küçültülür: `İZMİR` → izmir, `IRMAK` → ırmak.
-  Noktasız `IZMIR` ise ızmır olur.
-- Tek harfli öge, büyük harfle yazılsa da yazılı biçimiyle aranır: `["O", "VERB"]`'deki `O`
+- Türkçede büyük harfli öge Türkçenin kuralıyla küçük harfe indirilir. `İZMİR` `izmir`, `IRMAK`
+  `ırmak` olur. Noktasız `IZMIR` ise `ızmır` olur.
+- Tek harfli öge, büyük harfle yazılsa da yazılı biçimiyle aranır. `["O", "VERB"]`'deki `O`
   sözlükbirim değil, "o" sözcüğüdür.
-- Büyük harfle yazılan öge bir etiket adıyla aynıysa etiket olarak aranır: `PART` parçacık
+- Büyük harfle yazılan öge bir etiket adıyla aynıysa etiket olarak aranır. `PART` parçacık
   etiketidir, İngilizce *part* sözlükbirimi değildir. Böyle bir sözcük küçük harfle, yazılı
   biçimiyle aranır (`part`).
 - Eşleşme tümce sınırını aşmaz: `kaldı. Ne` yan yana sayılmaz.
@@ -166,7 +165,7 @@ aynıdır. Tümce ve konum bilgisi verilmez. Çalışan örnek:
 ### En sık sözcük dizileri
 
 Dizi yerine bir sayı verilirse metindeki o uzunluktaki bütün sözcük dizileri sıklıklarıyla
-listelenir: `2` bütün ikilileri, `1` her sözcük biçimini verir. `top` yalnız en sık ilk
+listelenir. `2` bütün ikilileri, `1` her yazılı biçimi verir. `top` yalnız en sık ilk
 N diziyi bırakır:
 
 ```python
@@ -175,8 +174,8 @@ tlf.ngram_matches(metin, 2, lang="tr", top=2)
 # {'bir gün': 3, 'gün geldi': 1}
 ```
 
-- Sayım dizi aramasıyla aynı kurallara uyar: sözcükler küçük harfe indirilir, noktalama
-  sayılmaz, dizi tümce sınırını aşmaz, üst üste binen diziler de sayılır.
+- Sayım dizi aramasıyla aynı kurallara uyar. Sözcükler küçük harfe indirilir ve noktalama sayılmaz.
+  Dizi tümce sınırını aşmaz; üst üste binen diziler de sayılır.
 - Sözcükler yazılı biçimiyle sayılır: `ev` ile `eve` ayrı satırlardır.
 - Eşit sayıda olanlar metindeki ilk geçiş sırasıyla gelir; `top` kesiminde eşit olanlardan
   önce geçen alınır.
@@ -252,13 +251,13 @@ oz = tlf.analyze(metin, lang="tr", show_progress=True)
 
 İsteğe bağlı `wordfreq` paketi kurulu değilse araç
 `MissingDependencyWarning` uyarısı verir ve ona bağlı iki özniteliği (`wordfreq_*`)
-`nan` bırakır. Bu bilerek kabul ediliyorsa uyarı kapatılabilir:
+`nan` bırakır. Bu bilerek kabul ediliyorsa uyarı susturulabilir:
 
 ```python
 oz = tlf.analyze(metin, lang="tr", warn=False)
 ```
 
-`warn=False` **hesaplamayı değiştirmez**, yalnız uyarıyı bastırır. Eksik
+`warn=False` **hesaplamayı değiştirmez**, yalnız uyarıyı susturur. Eksik
 öznitelik yine `nan` döner. Aynı ayar, çok tümceli bir metin tek paragraf çıktığında
 verilen `ParagraphStructureWarning`'ı da susturur.
 

@@ -34,8 +34,8 @@ için: [Eşikleri değiştirmek](../nasil/parametreler.md).
 
 ### Altı künye ikincil kaynaktan
 
-**6** künye (Türkçede 5) `as cited in` ile işaretlidir: Birincil kaynağa (İng. *primary
-source*) ulaşılamadı, formül aktaran kaynaktan alındı. Örnek:
+**6** künye (Türkçede 5) `as cited in` ile işaretlidir. Birincil kaynağa (İng. *primary source*)
+ulaşılamadığı için formül aktaran kaynaktan alınmıştır. Örnek:
 
 ```text
 Maas (1972), as cited in Tweedie & Baayen (1998) p.327, eq. (7)
@@ -72,10 +72,10 @@ sayımlarına ve okunabilirlik formüllerine dokunmaz. Köşe yazılarında söz
 ### Türkçe biçimbilim Akana'ya bağlı
 
 `morphological_akana` grubundaki 28 öznitelik, Türkçe sözlükbirimler ve özel adlar Akana'dan
-gelir. Bir sözcüğün birden çok çözümlemesi varsa Akana tümceye bakarak birini seçer; seçim bazen
-yanlıştır: *Bakan dün geldi* tümcesinde `bakan` fiilimsi (bak-an) sayılır. Özel adları bulan ad
-tanıyıcı da aynı zamanda sözcük olan bazı adları kaçırır: *Kitabı Sevgi bana verdi* tümcesinde
-`Sevgi` ad (`NOUN`) sayılır.
+gelir. Bir sözcüğün birden çok çözümlemesi varsa Akana tümceye bakarak birini seçer. Bu seçim bazen
+yanlıştır. Örneğin *Bakan dün geldi* tümcesinde `bakan` fiilimsi (bak-an) sayılır. Özel adları bulan
+ad tanıyıcı da aynı zamanda sözcük olan bazı adları kaçırır. Örneğin *Kitabı Sevgi bana verdi*
+tümcesinde `Sevgi` ad (`NOUN`) sayılır.
 
 Biçimbilimsel çözümleyicilerin (spaCy ve Akana) ürettiği öznitelikler dikkatle yorumlanmalıdır.
 Bu çözümleyicilerin doğruluğu sınırlıdır. Hatalar bütün ulamlara eşit dağılmaz. Bazı ulamlar
@@ -84,9 +84,9 @@ daha doğru çözümleyiciler gerekir.
 
 ### Özniteliklerin çoğu için yayımlanmış örnek yok
 
-**142 aday özniteliğin 40'ı** yayımlanmış bir örnekle karşılaştırıldı ve hepsi örtüştü (✅). **102'si** için
-kaynaklarda yayımlanmış bir örnek bulunamadı (🔍 açık): Kaynakların çoğu formülü yayımlar,
-ama formülü bir metne uyguladığı bir örnek vermez. Ayrıntı:
+**142 aday özniteliğin 40'ı** yayımlanmış bir örnekle karşılaştırıldı ve hepsi örtüştü (✅). **102'si**
+için kaynaklarda yayımlanmış bir örnek bulunamadı (🔍 açık). Kaynakların çoğu formülü yayımlar, ama
+formülü bir metne uyguladığı bir örnek vermez. Ayrıntı:
 [doğrulama sistemi](dogrulama.md).
 
 ### Erken geliştirme aşaması (0.x)
@@ -256,7 +256,7 @@ Hecelenemeyen sözcükler (e-posta adresi gibi) bu sayıma girmez. Değer pencer
 
 ### İnsan yargısı gerektiren ölçüler yaklaşık hesaplanır
 
-Bazı ölçülerin kaynakları sayımı elle, uzman yargısıyla yapmıştır: Bir sözcüğün listede sayılıp
+Bazı ölçülerin kaynakları sayımı elle, uzman yargısıyla yapmıştır. Bir sözcüğün listede sayılıp
 sayılmayacağına ya da bir tümcenin anlamca nerede bittiğine uzman karar verir. Araç bu kararları
 kurallarla verdiği için sonuç uzman sayımına yakındır ama onunla aynı değildir. Bu durumdaki
 öznitelikler Kalyoncu'nun (2025) formülleri ve bileşenleridir (`kalyoncu_*`).

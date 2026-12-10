@@ -21,8 +21,8 @@ Künyesi olmayan 17 öznitelik yalın tanımdır; karşılaştırılacak bir kay
 
 ### 2. Kaynak sayısı doğrulaması
 
-Birinci katmanın üstüne eklenen ek bir kontroldür: Kaynağın bir metin ya da girdi için
-yayımladığı sonuç bulunur ve aracın sonucuyla karşılaştırılır. Doğrulama adayı olan 142
+Birinci katmanın üstüne eklenen ek bir kontroldür. Kaynağın bir metin ya da girdi için yayımladığı
+sonuç bulunur ve aracın sonucuyla karşılaştırılır. Doğrulama adayı olan 142
 özniteliğin 40'ı bu katmanda doğrulanmıştır. Bu sayfanın geri kalanı bu katmanı anlatır.
 
 İkinci katman birincinin koşulu değildir. 🔍 açık işaretli bir özniteliğin formülü
@@ -48,13 +48,13 @@ Bir öznitelik, mümkün olduğunda birden çok yayımlanmış örnekle sınanm�
 | | Anlamı |
 |---|---|
 | ✅ **örtüşen** (İng. *match*) | Kaynağın yayımladığı sayıyla tolerans içinde aynıdır. Küçük bir farkın nedeni biliniyorsa karşılaştırmanın altında not olarak yazılır. |
-| 🟡 **belgelenmiş sapma** (İng. *documented deviation*) | Fark **toleransın dışındadır** ve **nedeni yazılıdır**: kaynağın ara değeri yuvarlaması, kaynağın sayılarının elle üretilmiş olması gibi. |
+| 🟡 **belgelenmiş sapma** (İng. *documented deviation*) | Fark **toleransın dışındadır** ve **nedeni yazılıdır**. Örneğin kaynak ara değeri yuvarlamıştır ya da sayılarını elle üretmiştir. |
 | 🔍 **açık** (İng. *open*) | Kaynak formülü verir ama formülü bir metne uyguladığı bir örnek vermez; yayımlanmış bir örnek bulunursa doğrulanabilir. |
 | ❌ **uyuşmazlık** (İng. *mismatch*) | **Açıklanmamış** fark. **Yayın kapısı (İng. *release gate*): bir tane bile varsa sürüm çıkmaz.** |
 
-Bugünkü durum: **142 aday özniteliğin 40'ı doğrulanmış** (✅), 102'si 🔍 açıktır. Türkçede 🟡 yoktur;
-İngilizcede iki öznitelik 🟡: `ari` kaynaktan %4,0 (0,49 puan), `flesch_kincaid_grade` %3,1
-(0,33 puan) sapar. İkisinde de kaynak sayımı 1975'te elle yapmıştır. `flesch_kincaid_grade`
+Bugünkü durum: **142 aday özniteliğin 40'ı doğrulanmış** (✅), 102'si 🔍 açıktır. Türkçede 🟡 yoktur.
+İngilizcede iki öznitelik 🟡 durumundadır. `ari` kaynaktan %4,0 (0,49 puan), `flesch_kincaid_grade`
+%3,1 (0,33 puan) sapar. İkisinde de kaynak sayımı 1975'te elle yapmıştır. `flesch_kincaid_grade`
 farkının bir nedeni daha vardır. Kaynak sıralamayı ayıran noktalı virgülleri tümce sonu saymamış
 görünür, araç her noktalı virgülü sayar ([Sınırlılıklar](sinirliliklar.md)). Parça parça
 sayılar [doğrulama raporunun](../../dogrulama-raporu.md) ekindedir.
@@ -93,7 +93,7 @@ Kaynak formülü ya da özniteliği yayımlamış, ama onu bir metne uygulayıp 
 Bu, nicel dilbilim alanyazınında **olağandır**. Böyle bir sayı olmayınca
 karşılaştıracak bir şey de olmaz.
 
-**Bu öznitelikler test edilmiyor demek değildir.** Formül ve sınır durumları
+**Bu öznitelikler sınanmıyor demek değildir.** Formül ve sınır durumları
 kendi test dosyalarında sınanır. Rapor yalnız *kaynağın sayısıyla*
 karşılaştırmayı takip eder.
 
@@ -118,10 +118,9 @@ Gruplara göre (öznitelik sayıları):
 
 Kaynağın yayımladığı bir sayı bulunması gerekir. Örnek:
 
-**QUITA kılavuzu — tek seferde on dört öznitelik.** Kılavuz on dört göstergeyi iki
-örnek metin üzerinde baştan sona hesaplayıp sonucu veriyor, üstelik o
-metinlerin **sıklık dağılımını da yayımlıyor** (§15.3). Dağılım bu
-göstergelerin tek girdisi olduğu için karşılaştırma doğrudan yapılabiliyor:
+**QUITA kılavuzu — tek seferde on dört öznitelik.** Kılavuz on dört özniteliği iki örnek metin
+üzerinde baştan sona hesaplayıp sonucu verir. Üstelik o metinlerin **sıklık dağılımını da yayımlar**
+(§15.3). Dağılım bu özniteliklerin tek girdisi olduğu için karşılaştırma doğrudan yapılabilir:
 
 | | QUITA | araç |
 |---|---|---|
@@ -130,8 +129,8 @@ göstergelerin tek girdisi olduğu için karşılaştırma doğrudan yapılabili
 | `curve_length` Text 2 | 134,2787 | 134,27870 |
 | `entropy` Text 1 | 6,438043 bit = 4,462511 nat | 4,462512 |
 
-QUITA bir yazılımın kılavuzudur: Formüller için ikincil kaynaktır (her formülün özgün
-kaynağı künyede yazılı), karşılaştırılan sayılar ise kılavuzun kendi hesaplarıdır. QUITA
+QUITA bir yazılımın kılavuzudur. Formüller için ikincil kaynaktır (her formülün özgün kaynağı
+künyede yazılıdır). Karşılaştırılan sayılar ise kılavuzun kendi hesaplarıdır. QUITA
 entropiyi bit cinsinden verir; araç doğal logaritma kullandığı için değer nata çevrilerek
 karşılaştırılır.
 

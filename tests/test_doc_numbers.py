@@ -211,7 +211,7 @@ CLAIMS = [
     ("docs/en/how-to/single-text.md", r"The (?P<tr_extra_keys>\d+) extra Turkish features"),
     ("docs/tr/nasil/tek-metin.md", r"\*\*\+(?P<tr_group_morphological_akana>\d+)\*\* Akana"),
     ("docs/en/how-to/single-text.md", r"\*\*\+(?P<tr_group_morphological_akana>\d+)\*\* Akana"),
-    ("docs/tr/nasil/tek-metin.md", r"\*\*\+(?P<tr_extra_readability>\d+)\*\* okunabilirlik: "
+    ("docs/tr/nasil/tek-metin.md", r"\*\*\+(?P<tr_extra_readability>\d+)\*\* okunabilirlik\.\s+"
                                    r"Türkçeye özgü (?P<tr_only_readability>\d+) öznitelik"),
     ("docs/tr/nasil/tek-metin.md", r"İngilizceye özgü (?P<en_only_readability>\d+) öznitelik"),
     ("docs/en/how-to/single-text.md", r"\*\*\+(?P<tr_extra_readability>\d+)\*\* readability: "
@@ -304,7 +304,7 @@ CLAIMS = [
                                             r"(?P<tr_open>\d+) are 🔍"),
     ("docs/tr/aciklama/dogrulama.md", r"`ari` kaynaktan %(?P<en_ari_dev_pct>[\d,]+) "
                                       r"\((?P<en_ari_dev_points>[\d,]+) puan\), "
-                                      r"`flesch_kincaid_grade` %(?P<en_flesch_kincaid_grade_dev_pct>"
+                                      r"`flesch_kincaid_grade`\s+%(?P<en_flesch_kincaid_grade_dev_pct>"
                                       r"[\d,]+)\s+\((?P<en_flesch_kincaid_grade_dev_points>"
                                       r"[\d,]+) puan\)"),
     ("docs/en/explanation/verification.md", r"`ari` deviates from the\s+source by "

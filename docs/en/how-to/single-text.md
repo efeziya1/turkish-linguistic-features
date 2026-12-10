@@ -95,7 +95,7 @@ oz["ngram_ADJ_NOUN_count"]     # 4.0
 ```
 
 Each phrase becomes one key; its value is the number of matches in the text.
-A phrase may also be a single item.
+A phrase may also be a single item; it then returns how many times that item occurs in the text.
 
 ### What an item matches
 
@@ -194,8 +194,8 @@ The tags come from the Universal Dependencies scheme and are the same in both la
 | `ADP` | adposition | `in`, `at` |
 | `AUX` | auxiliary | `will`, `is` |
 | `CCONJ` | coordinating conjunction | `and`, `but` |
-| `SCONJ` | subordinating conjunction | `because`, `if` |
-| `PART` | particle | `not`, `to` |
+| `SCONJ` | subordinating conjunction | rare in Turkish; English `because`, `if` |
+| `PART` | particle | rare in Turkish; English `not`, `to` |
 | `INTJ` | interjection | `oh`, `wow` |
 | `X` | other | foreign word, typo |
 
@@ -223,7 +223,8 @@ The lemma, tag and syllable lists line up with the words: `u["lemmas"][3]` is th
 `u["words"][3]`. The number of words equals `word_count`, the number of sentences
 `sent_count` and the syllables add up to `syllable_count`, so you can see which units a
 number came from. A word whose reading cannot be determined from the text (an e-mail or web
-address) has `nan` syllables and is excluded from the total.
+address) has `nan` syllables and is excluded from the total
+([Limitations](../explanation/limitations.md#what-the-syllable-count-reads-aloud-and-what-it-skips)).
 
 `lemma_count` in `analyze` only tells you how many *different* lemmas there are. To see how
 often each lemma occurs (a frequency list), you can use Python's own `Counter` (it

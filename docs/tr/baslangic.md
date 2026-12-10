@@ -68,11 +68,11 @@ print(len(oz))
 
 Metnin ilk tümcesi Chomsky'nin *Syntactic Structures* (1957) kitabındandır.
 
-`lang` verilmezse varsayılan `"tr"`'dir; İngilizce metin için `lang="en"`
-yazılmalıdır.
+`lang` verilmezse varsayılan `"tr"` olur. Bu parametre atlanırsa İngilizce metin Türkçe model ve
+Türkçe öznitelik kümesiyle çözümlenir. İngilizce metin için her zaman `lang="en"` yazılmalıdır.
 
-`analyze` **düz bir sözlük** döndürür: anahtarlar öznitelik (İng. *feature*) adları,
-değerler sayılar. İç içe yapı yoktur; sonucu kullanmak için `pandas` gerekmez.
+`analyze` **düz bir sözlük** döndürür. Anahtarlar öznitelik (İng. *feature*) adları, değerler
+sayılardır. İç içe yapı ve özel sınıf yoktur. Sonucu kullanmak için `pandas` gerekmez.
 
 ## 4. Çıktıyı okumak
 
@@ -97,7 +97,7 @@ Birkaç özniteliğin anlattığı:
 | `sent_len_mean` | 8.3333 | Tümce başına 8,33 sözcük. |
 | `syllable_mean` | 2.48 | Sözcük başına 2,48 seslem (İng. *syllable*). |
 | `atesman` | 77.441 | Ateşman (1997) okunabilirlik puanı. Olağan düzyazının puanı 0 ile 100 arasındadır, ama formül bu aralığın dışına da çıkabilir. 70–89 arası "kolay" sayılır. |
-| `entropy` | 3.163424 | Sözcük dağılımının Shannon entropisi: Sözcüklerin metne ne kadar çeşitli ve dengeli dağıldığını gösterir. Doğal logaritmayla (nat birimiyle) hesaplanır. |
+| `entropy` | 3.163424 | Sözcük dağılımının Shannon entropisi. Sözcüklerin metne ne kadar çeşitli ve dengeli dağıldığını gösterir. Doğal logaritmayla (nat birimiyle) hesaplanır. |
 
 ## 5. Neden bazı değerler `nan`?
 
@@ -112,8 +112,8 @@ nan
 Metin 25 sözcük; `mattr` en az 100 sözcük ister. Araç eksik veriyle
 sayı **uydurmaz**, `nan` (İng. *not a number*, "sayı değil") döndürür.
 
-Metin kısaldıkça `nan` artar: Üç sözcüklük bir metinde (`Kısa bir tümce.`) 236
-öznitelikten **48'i** `nan` döner. Bu bir hata değildir. Ayrıntı: **[NaN ne demek](aciklama/nan.md)**.
+Metin kısaldıkça `nan` artar. Üç sözcüklük bir metinde (`Kısa bir tümce.`) 236 öznitelikten **48'i**
+`nan` döner. Bu bir hata değildir. Ayrıntı: **[NaN ne demek](aciklama/nan.md)**.
 
 ## 6. Bir özniteliğin kaynağını görmek
 
@@ -131,8 +131,8 @@ Covington, M. A., & McFall, J. D. (2010). Cutting the Gordian knot: The moving-a
 ```
 
 `references` (kaynakça kaydı, İng. *reference*) kaynakçaya kopyalanacak kayıttır.
-`citation` (künye, İng. *citation*) kısa gösterimdir ve **neyin bilinmediğini de söyler**:
-yukarıdaki örnekte varsayılan pencere boyunun kaynaktan gelmediğini açıkça yazıyor.
+`citation` (künye, İng. *citation*) kısa gösterimdir ve **neyin bilinmediğini de söyler**.
+Yukarıdaki örnekte varsayılan pencere boyunun kaynaktan gelmediği açıkça yazılıdır.
 `describe_feature`'ın verdiği öbür alanlar (formül, ölçek, gereken en az veri…): [Bir özniteliğin kaynağını
 bulmak](nasil/kunye.md).
 
@@ -154,11 +154,11 @@ satirlar = tlf.analyze_corpus("derlem/", lang="tr")
 tlf.save_csv(satirlar, "oznitelikler.csv")
 ```
 
-**Dosya nereye kaydedilir?** Yalnız dosya adı yazılırsa (`"oznitelikler.csv"`),
-dosya Python'un çalıştırıldığı klasöre kaydedilir: Terminalde `python betik.py`
-komutunun verildiği klasör, Jupyter'de defterin bulunduğu klasör. `"derlem/"` gibi bir
+**Dosya nereye kaydedilir?** Yalnız dosya adı yazılırsa (`"oznitelikler.csv"`), dosya Python'un
+çalıştırıldığı klasöre kaydedilir. Bu klasör terminalde `python betik.py` komutunun verildiği
+klasör, Jupyter'de defterin bulunduğu klasördür. `"derlem/"` gibi bir
 klasör adı da bu klasörde aranır. Başka bir yere kaydetmek için tam yol yazılır:
-`"C:/Users/adiniz/Desktop/oznitelikler.csv"`. Aynı adda bir dosya varsa üzerine yazılır.
+`"C:/Users/kullanici/Desktop/oznitelikler.csv"`. Aynı adda bir dosya varsa üzerine yazılır.
 
 Tabloda her dosya bir satır olur: 3 satır, 239 sütun. 239 sütun = 236 öznitelik + üç
 kimlik sütunu:

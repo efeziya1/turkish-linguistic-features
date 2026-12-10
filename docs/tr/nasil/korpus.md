@@ -50,7 +50,8 @@ sayılmaz. `.tsv` dosyası sekmeyle ayrılmış okunur.
 
 Etiket yazar olmak zorunda değildir: dönem, tür, sınıf düzeyi, deney kolu, ne ölçülüyorsa o.
 
-Dosyalar **UTF-8** olmalı; olmayan dosya varsa analiz başlamadan hepsi adıyla listelenir.
+Dosyalar **UTF-8** olmalıdır. UTF-8 olmayan dosya varsa çözümleme başlamadan hepsi adıyla
+listelenir.
 Bir metin çözümlenirken hata çıkarsa çalışma durur ve ileti hangi dosyada durduğunu söyler.
 
 ## İki çağrı
@@ -101,7 +102,7 @@ satirlar = tlf.analyze_corpus("derlem/", lang="tr", show_progress=True)
   [3/3] metin3 #0
 ```
 
-## Dosyaları parçalara bölerek analiz etmek
+## Dosyaları parçalara bölerek çözümlemek
 
 ```python
 satirlar = tlf.analyze_corpus("derlem/", lang="tr", segment_size=1000)

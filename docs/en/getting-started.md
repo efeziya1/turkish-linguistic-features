@@ -20,7 +20,8 @@ Requires Python 3.10 or later.
 Install the data for each language you use, once:
 
 ```bash
-# Turkish — 156 MB, not in spaCy's registry, install the wheel directly
+# Turkish — 156 MB. The model is from turkish-nlp-suite and is not in spaCy's
+# registry, so install the wheel directly:
 pip install https://huggingface.co/turkish-nlp-suite/tr_core_news_md/resolve/main/tr_core_news_md-1.0-py3-none-any.whl
 
 # English — two pieces: the spaCy model (12 MB) and the CMU pronouncing

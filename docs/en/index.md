@@ -8,7 +8,7 @@ This section has four parts. Which one you want depends on what you are trying t
 | Doing a specific job | **[How-to](how-to/index.md)** |
 | Seeing all features, or finding out what one is | **[Feature reference](../reference/features.md)** |
 | Understanding why the tool works this way | **[Explanation](explanation/index.md)** |
-| Starting from a working script | **[Example scripts](https://github.com/efeziya1/turkish-linguistic-features/tree/main/examples)** (ten scripts, each answering one question; comments in Turkish) |
+| Starting from a working script | **[Example scripts](https://github.com/efeziya1/turkish-linguistic-features/blob/main/examples/README.md)** (ten scripts, each answering one question; comments in Turkish) |
 
 If you are not sure, start with the tutorial: it takes you from installation to your first
 table.

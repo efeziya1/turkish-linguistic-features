@@ -1,6 +1,8 @@
 # Find a feature's source
 
 If you use a number in your own work, you have to say where it came from. The library gives you that.
+Every feature's definition, formula and citation live in the registry, and `describe_feature`
+reads them.
 
 ## `describe_feature`
 

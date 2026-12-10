@@ -17,8 +17,8 @@ parcalar = tlf.segment_text(metin, segment_size=1000, lang="tr")
 
 ## Parça boyu sözcükle ölçülür
 
-`segment_size`, `analyze`'ın saydığı sözcüğü (İng. *word*) sayar: boşlukla ayrılan, kenar
-noktalaması atılan, harf ya da rakam içeren birim. Noktalama sözcük değildir
+`segment_size`, `analyze`'ın saydığı sözcüğü (İng. *word*) sayar. Bu birim boşlukla ayrılır, kenar
+noktalaması atılır ve en az bir harf ya da rakam içerir. Noktalama sözcük değildir
 ([tam tanım](../aciklama/kavramlar.md#sozcuk)).
 [Öğreticideki](../baslangic.md) 25 sözcüklük `metin` ile:
 
@@ -48,8 +48,8 @@ Artık 75 sözcük, yani parçanın %75'i: `1.0` eşiğinin altında, `0.5`'in
 | `min_fill` | Anlamı |
 |---|---|
 | `1.0` (varsayılan) | Yalnız tam parçalar. En temiz karşılaştırma. |
-| `0.5` | En az yarısı dolu son parçayı da tut. |
-| `0.0` | Ne kalırsa tut. **Uzunluk karşılaştırmasını bozar.** |
+| `0.5` | En az yarısı dolu son parça da tutulur. |
+| `0.0` | Kalan son parça ne olursa olsun tutulur. **Uzunluk karşılaştırmasını bozar.** |
 
 !!! warning "Atılan veri sessizce atılır"
 
@@ -61,7 +61,7 @@ Artık 75 sözcük, yani parçanın %75'i: `1.0` eşiğinin altında, `0.5`'in
 ## Derlemde doğrudan kullanmak
 
 Bir derlemi parçalamak için `analyze_corpus`'a `segment_size` vermek yeter:
-[Derlemi CSV'ye çıkarmak](korpus.md#dosyalar-parcalara-bolerek-analiz-etmek).
+[Derlemi CSV'ye çıkarmak](korpus.md#dosyalar-parcalara-bolerek-cozumlemek).
 
 ## Tam imza
 
@@ -75,8 +75,8 @@ segment_text(
 ) -> list[str]
 ```
 
-`lang` metnin diliyle aynı olmalıdır. Varsayılan `"tr"`'dir. Sözcük kuralı iki dilde aynıdır,
-tek fark Türkçedeki sıra sayısıdır: `3. kat`'taki `3.` tek sözcüktür. İngilizce sıra
+`lang` metnin diliyle aynı olmalıdır. Varsayılan `"tr"`'dir. Sözcük kuralı iki dilde aynıdır; tek
+fark Türkçedeki sıra sayısıdır. `3. kat`'taki `3.` tek sözcüktür. İngilizce sıra
 sayısını `3rd` diye yazdığı için bu kurala gerek duymaz.
 
 Parça içeriği **ham metin dilimidir**, yeniden birleştirilmiş sözcük listesi

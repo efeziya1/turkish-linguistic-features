@@ -10,7 +10,7 @@ Bu bölüm dört parçaya ayrılır; hangi parçaya bakılacağı yapılacak iş
 | Aracın neden böyle çalıştığını anlamak | **[Açıklama](aciklama/index.md)** |
 | Çalışan bir betikten başlamak | **[Örnek betikler](https://github.com/efeziya1/turkish-linguistic-features/blob/main/examples/README.tr.md)** (on betik, her biri bir soruya cevap) |
 
-Araca yeni başlayanlar için en uygun başlangıç öğreticidir: Kurulumdan ilk tabloya kadar götürür.
+Araca yeni başlayanlar için en uygun başlangıç öğreticidir. Kurulumdan ilk tabloya kadar götürür.
 
 ## Hızlı bakış
 

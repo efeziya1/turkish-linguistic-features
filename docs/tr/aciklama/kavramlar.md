@@ -38,12 +38,11 @@ Ad, özniteliğin ne ölçtüğünü söyler:
 
 Biçimbilimsel öznitelikler iki çözümleyiciden (İng. *analyzer*) gelir. spaCy'nin
 Evrensel Bağımlılıklar etiketlerinden gelenler öneksizdir (`case_loc_ratio`), Akana'dan
-gelenler `akana_` ile başlar (`akana_case_loc_ratio`). İkisi aynı sayıyı vermez:
-`case_loc_ratio` durum etiketi taşıyan sözcükler içinde bulunma durumunun
-payıdır, `akana_case_loc_ratio` ise çözümlenen bütün sözcükler içindeki payı. Akana
-evrensel etiketlerin ayırmadığı ayrımları da verir: -DI ve -mIş geçmişi ayrıdır
-(`akana_tense_past_def_ratio`, `akana_tense_past_nar_ratio`); spaCy'de ikisi tek
-`tense_past_ratio`'dur.
+gelenler `akana_` ile başlar (`akana_case_loc_ratio`). İkisi aynı sayıyı vermez. `case_loc_ratio`
+durum etiketi taşıyan sözcükler içinde bulunma durumunun payıdır. `akana_case_loc_ratio` ise
+çözümlenen bütün sözcükler içindeki payıdır. Akana evrensel etiketlerin ayırmadığı ayrımları da
+verir. -DI ve -mIş geçmişi ayrıdır (`akana_tense_past_def_ratio`, `akana_tense_past_nar_ratio`).
+spaCy'de ikisi tek `tense_past_ratio` anahtarındadır.
 
 On `punct_…_ratio` anahtarı (`punct_comma_ratio`, `punct_dash_ratio` …) her işaret
 türünün bütün noktalama işaretleri içindeki payıdır; toplamları 1 eder. Metinde kaç
@@ -67,8 +66,8 @@ sayfasındadır.
 
 Bazı anahtarlar tek tek yazılmamıştır, kalıptan üretilir:
 
-- `char_*`: harf sıklık vektörü; iki dilde aynı 32 harfin her biri için bir anahtar
-  (Türkçe ve İngilizce alfabelerin birleşimi: `char_a_ratio`, `char_ç_ratio` … `char_z_ratio`)
+- `char_*`: harf sıklık vektörü. İki dilde aynı 32 harfin (Türkçe ve İngilizce alfabelerin
+  birleşimi) her biri için bir anahtar üretilir (`char_a_ratio`, `char_ç_ratio` … `char_z_ratio`).
 - `ngram_*`: `custom_ngrams` ile verilen sözcük dizilerinin (İng. *n-grams*) sayaçları
   ([nasıl](../nasil/tek-metin.md#kendi-sozcuk-dizilerini-saymak))
 
@@ -108,7 +107,7 @@ içeriyorsa sözcüktür** (İng. *word*); içermiyorsa sayılmaz.
 | `Bu — bir deneme ...` | `Bu`, `bir`, `deneme`: tek başına duran `—` ve `...` sözcük değil |
 | `Çok güzel😀`, `1️⃣ madde` | `Çok`, `güzel`; `madde`: sözcüğün kenarındaki emoji noktalama gibi atılır, yalnız emojiden oluşan birim (rakam emojisi de) sözcük değil. Neyin emoji olduğunu Unicode'un tanımı belirler, bu yüzden ©, ® ve ™ de emojidir. `emoji_count` ise yalnız resim olarak gösterilen emojiyi sayar, düz yazılan ©, ® ve ™ orada sayılmaz. Okunan `°` ve `₺` sözcükte kalır |
 | `3. kat` · `Sonuç 3.` | Yalnız Türkçede: ardından sözcük ya da virgül gelen `3.` tek sözcüktür (sıra sayısı); tümce sonunda `3` olur |
-| `geldi.Sonra` | Tümce kuralı bir tümceyi sözcüğün içinde bitiriyorsa sözcük de orada biter: `geldi`, `Sonra` iki tümcenin sözcükleridir. Kuralın tümce bitirmediği bitişik yazımlar (`musun?Sakın`, `Node.js`) tek sözcük kalır; yazım hatası düzeltilmez |
+| `geldi.Sonra` | Tümce kuralı bir tümceyi sözcüğün içinde bitiriyorsa sözcük de orada biter. `geldi` ve `Sonra` iki tümcenin sözcükleridir. Kuralın tümce bitirmediği bitişik yazımlar (`musun?Sakın`, `Node.js`) tek sözcük kalır; yazım hatası düzeltilmez |
 
 Sıra sayısı kuralı Türkçeye özgüdür, çünkü Türkçede sıra sayısı rakamdan sonra nokta konarak
 yazılır; İngilizcede `3rd` yazıldığı için bu kurala gerek yoktur.
@@ -199,11 +198,11 @@ biçimde sayar.
 Türkçede rakamdan sonraki nokta, ardından bir sözcük geliyorsa sıra sayısının noktası sayılır
 ve tümce bitirmez (`3. kat`). Dört basamaklı sayı (`Yıl 1999. Bitti.`) ya da önünde
 `yüzde`, `bin`, `milyon`, `milyar`, `sayısı`, `ortalaması` olan sayı (`yüzde 26. Genç`) büyük harften önce tümce
-bitirir. Bunların dışında `Toplam 3. Sonra geldi.` tek tümcedir: Yazıda
-`3. Sonra` ile `2. Dünya Savaşı` aynı biçimdedir ve kural ikisini ayırt edemez.
+bitirir. Bunların dışında `Toplam 3. Sonra geldi.` tek tümcedir. Yazıda `3. Sonra` ile `2. Dünya
+Savaşı` aynı biçimdedir ve kural ikisini ayırt edemez.
 
-Tümce sonundan ya da `:` işaretinden sonra gelen liste numarası tümce bitirmez: İngilizcede
-`Why? 2. So.` iki tümcedir (Türkçe `2.`'yi zaten tek birim tutar). Harf ve Roma rakamı liste
+Tümce sonundan ya da `:` işaretinden sonra gelen liste numarası tümce bitirmez. İngilizcede `Why? 2.
+So.` iki tümcedir (Türkçe `2.`'yi zaten tek birim tutar). Harf ve Roma rakamı liste
 işareti sayılmaz (`Cevap tek: o. Başka yok.` iki tümcedir).
 
 İki tür öznitelik bu kuralı kullanmaz:
@@ -243,18 +242,18 @@ Harfle ölçülen sözcük uzunluğu (`word_letter_mean`) da aynı biçimde hesa
 bütün sözcükleri ve bütün karakterleri sayar.
 
 Tabloda olmayan formüller (Ateşman, Bezirci-Yılmaz, SMOG, LIX) genel kuralı
-kullanır. Seslemler (İng. *syllables*) bütün formüllerde okunuşa göre sayılır: `1918`
-"bin dokuz yüz on sekiz" olarak 7 seslemdir, `%50` ve `TBMM` 4'er seslemdir. Ayrıntı:
+kullanır. Seslemler (İng. *syllables*) bütün formüllerde okunuşa göre sayılır. `1918` "bin dokuz yüz
+on sekiz" olarak 7 seslemdir. `%50` ve `TBMM` 4'er seslemdir. Ayrıntı:
 [Sınırlılıklar](sinirliliklar.md).
 
 ### Sözcüğün etiketi
 
-spaCy metni kendi kurallarıyla böldüğü için bir sözcük birden çok türceye denk gelebilir:
+spaCy metni kendi kurallarıyla böldüğü için bir sözcük birden çok türceye denk gelebilir. Örneğin
 `Ankara-İstanbul` sözcüğü `Ankara`, `-` ve `İstanbul` türcelerine ayrılır. Bu durumda sözcük
 bir kez sayılır; sözcük türü etiketi (İng. *POS tag*), biçimbilimsel etiketleri ve
 sözlükbirimi (İng. *lemma*) içindeki noktalama olmayan ilk türceden alınır.
-Türkçe sözlükbirim gövdedir: Akana'nın sözlük maddesine yapım ekleri eklenir, çekim ekleri
-atılır (`gazetecilerin` → `gazeteci`, `önemli` → `önemli`); fiil -mak/-mek'siz yazılır (`gel`).
+Türkçe sözlükbirim gövdedir. Akana'nın sözlük maddesine yapım ekleri eklenir, çekim ekleri atılır
+(`gazetecilerin` → `gazeteci`, `önemli` → `önemli`). Eylem -mak/-mek eki olmadan yazılır (`gel`).
 İngilizce sözlükbirim spaCy'ninkidir.
 
 Türkçede özel adları Akana'nın ad tanıyıcısı (İng. *named entity recognizer*) bulur. Ad
@@ -280,7 +279,7 @@ tek türdür.
 - **h-noktasına dayanan ölçüler.** `frequency_structure` grubundaki `h_point`, `gini_coef`,
   `thematic_concentration` gibi ölçüler sözlükbirim sayar. Yüzey biçimle sayılsa metnin
   konusu olan sözcük çekimli biçimlerine bölünürdü. Her biçimin sıklığı düşük kalır, ölçü de
-  konuyu göremezdi. Kaynak da bu amaçla sözcük biçimlerini saymayı uygun bulmaz
+  konuyu göremezdi. Kaynak da bu amaçla yüzey biçimleri saymayı uygun bulmaz
   (Čech, Garabík & Altmann 2015, s.218). Aynı gruptaki Zipf ve kısalık yasası ölçüleri yüzey
   biçim sayar.
 - **`*_variation` ölçüleri.** Kaynakları bu ölçüleri sözlükbirimle tanımlar (Lu 2012).
@@ -293,13 +292,13 @@ Sözlükbirimi Türkçede Akana, İngilizcede spaCy verir. Bir özniteliğin ney
 
 ### İçeriksel sözcük
 
-İçeriksel sözcük (İng. *content word*), sözcük türü etiketi `NOUN`, `PROPN`, `VERB`, `ADJ`
-ya da `ADV` olan sözcüktür: ad, özel ad, eylem, sıfat ve belirteç. Yardımcı sözcükler
+İçeriksel sözcük (İng. *content word*), sözcük türü etiketi `NOUN`, `PROPN`, `VERB`, `ADJ` ya da
+`ADV` olan sözcüktür. Bu etiketler ad, özel ad, eylem, sıfat ve belirteçtir. Yardımcı sözcükler
 (`AUX`) eylem sayılmaz. Bu tanımı sözcüksel yoğunluk (`lexical_density`), sözcük türü
 çeşitliliği, tematik yoğunlaşma ve sıklık ölçüleri kullanır.
 
-Tanım Lu'nun (2012) tanımıdır, bir farkla: Lu (2012, s.192) belirteçlerden yalnız sıfattan
-türeyenleri sayar, araç bütün belirteçleri sayar.
+Tanım Lu'nun (2012) tanımıdır, ancak bir fark vardır. Lu (2012, s.192) belirteçlerden yalnız
+sıfattan türeyenleri sayar; araç bütün belirteçleri sayar.
 
 Bir özniteliğin hangi kuralı kullandığını
 `describe_feature(anahtar)["definitions"]` söyler.
@@ -323,9 +322,9 @@ sözcük ve tümce sınırları; her sözcük etiketini kendi türcesinden alır
 
 Akana, Türkçe biçimbirim çözümleyicisidir: Zemberek'in kurallarını taşıyan, Rust ile yazılmış ve
 Python'dan çağrılan bir pakettir. Java gibi ek bir ortam gerektirmez. Bir sözcüğün birden çok
-çözümlemesi varsa Akana'nın belirsizlik gidericisi (İng. *disambiguator*) birini seçer:
-Çözümlemeleri ağaç bankalarından çıkarılmış sıklıklarına göre sıralar ve tümcedeki yakın
-sözcüklere bakan birkaç kuralla düzeltir.
+çözümlemesi varsa Akana'nın belirsizlik gidericisi (İng. *disambiguator*) birini seçer.
+Çözümlemeleri ağaç bankalarından çıkarılmış sıklıklarına göre sıralar ve tümcedeki yakın sözcüklere
+bakan birkaç kuralla düzeltir.
 
 **spaCy modeli ve Akana sonuçların parçasıdır.** Biri değişirse ona dayanan öznitelikler de
 değişir. Türkçedeki 236 öznitelikten 110'u bu iki çözümleyiciden en az birine dayanır; kalan

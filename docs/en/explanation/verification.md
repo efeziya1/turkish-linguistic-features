@@ -3,7 +3,7 @@
 ## The problem
 
 The tool takes **the number the source published**, gives the same input to its own code,
-and prints the two side by side.
+and prints the two side by side. Each such pairing is called a comparison.
 
 The result: [verification report](../../verification-report.md)
 ([Turkish](../../dogrulama-raporu.md)).

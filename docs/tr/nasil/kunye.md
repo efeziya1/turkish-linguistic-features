@@ -1,8 +1,8 @@
 # Bir özniteliğin kaynağını bulmak
 
 Bir çalışmada kullanılan sayının nereden geldiği yazılmalıdır.
-Araç bunu hazır verir: Her özniteliğin tanımı, formülü ve künyesi (İng. *citation*)
-öznitelik dizininde (İng. *registry*) durur, `describe_feature` onu okur.
+Araç bunu hazır verir. Her özniteliğin tanımı, formülü ve künyesi (İng. *citation*) öznitelik
+dizininde (İng. *registry*) durur. `describe_feature` onu okur.
 
 ## `describe_feature`
 
@@ -95,10 +95,10 @@ d["citation"], d["references"]
 (None, ())
 ```
 
-`citation` `None` ise o anahtar **bir alanyazın ölçüsü (İng. *literature measure*)
-değildir,** yalın bir tanımdır (İng. *plain definition*): `punct_dash_ratio` ("tire / bütün noktalama işaretleri"),
-`uppercase_ratio` ("büyük harfle başlayan sözcüklerin payı"), `lemma_count`
-("farklı sözlükbirim sayısı").
+`citation` `None` ise o anahtar **bir alanyazın ölçüsü (İng. *literature measure*) değildir,** yalın
+bir tanımdır (İng. *plain definition*). Örneğin `punct_dash_ratio` "tire / bütün noktalama
+işaretleri", `uppercase_ratio` "büyük harfle başlayan sözcüklerin payı", `lemma_count` "farklı
+sözlükbirim sayısı" demektir.
 Bir dış etiket şemasının kategorisini sayan anahtarların künyesi ise `None`
 değildir, şemayı gösterir (`case_loc_ratio` → UD; `akana_case_loc_ratio` →
 Akana).

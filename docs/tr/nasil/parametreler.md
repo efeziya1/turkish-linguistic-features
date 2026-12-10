@@ -22,8 +22,8 @@ print(oz["short_sent_ratio"], oz["long_sent_ratio"])
 0.666667 0.0
 ```
 
-Metnin üç tümcesi 2, 8 ve 21 sözcüktür. Varsayılan eşiklerle (4 ve 17) sonuç
-`0.333333 0.333333`: birer kısa ve uzun tümce vardır. Eşikler 10 ve 25 olunca iki tümce kısa
+Metnin üç tümcesi 2, 8 ve 21 sözcüktür. Varsayılan eşiklerle (4 ve 17) sonuç `0.333333 0.333333`
+olur. Birer kısa ve uzun tümce vardır. Eşikler 10 ve 25 olunca iki tümce kısa
 sayılır, uzun tümce kalmaz.
 
 Verilmeyen alanlar varsayılan değerinde kalır. Tümce eşiklerinin varsayılanı her dil için
