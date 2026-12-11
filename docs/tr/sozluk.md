@@ -7,7 +7,7 @@ Belgeler boyunca bu karşılıklar kullanılır. Her sayfada bir terim ilk geçt
 
 | Türkçe | İngilizce | Ne |
 |---|---|---|
-| **öznitelik** | feature | Metinden çıkarılan tek bir sayı (`ttr`, `atesman`) |
+| **öznitelik** | feature | Metnin ölçülebilir bir özelliği (`ttr`, `atesman`) |
 | **anahtar** | key | Özniteliğin adı; `analyze`'ın döndürdüğü sözlükteki anahtar |
 | **grup** | group | Özniteliklerin 12 kümesinden biri (`lexical`, `readability`…; `custom_ngrams` ile 13) |
 | **künye** | citation | Kısa kaynak gösterimi; yöntem bölümünde ayraç içinde verilen |

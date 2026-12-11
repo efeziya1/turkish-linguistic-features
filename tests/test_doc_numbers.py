@@ -260,10 +260,6 @@ CLAIMS = [
     ("docs/tr/aciklama/kavramlar.md", r"\*\*Kalibre edilmiş\*\* \(İng\. \*calibrated\*\) "
                                       r"\| (?P<tr_calibrated>\d+) \|"),
     ("docs/en/explanation/concepts.md", r"\*\*Calibrated\*\* \| (?P<tr_calibrated>\d+) \|"),
-    ("docs/tr/aciklama/kavramlar.md", r"(?P<tr_keys>\d+) anahtarın (?P<tr_cited>\d+)'\w+ "
-                                      r"künyesi vardır, (?P<tr_uncited>\d+)'\w+ yoktur"),
-    ("docs/en/explanation/concepts.md", r"Of (?P<tr_keys>\d+) keys, (?P<tr_cited>\d+) have a "
-                                        r"citation and (?P<tr_uncited>\d+) do not"),
     ("docs/tr/aciklama/kavramlar.md", r"Öznitelikler (?P<groups>\d+) gruba ayrılır"),
     ("docs/en/explanation/concepts.md", r"organized into (?P<groups>\d+) groups"),
     ("docs/tr/aciklama/kavramlar.md", r"(?P<tr_keys>\d+) sayı \(İngilizcede (?P<en_keys>\d+)\)"),

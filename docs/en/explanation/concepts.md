@@ -2,9 +2,8 @@
 
 ## Feature
 
-A **feature** is a single number extracted from a text. `ttr`,
-`word_len_mean`, `atesman`: each is one feature. Names are lowercase, with words joined
-by underscores.
+A **feature** is a measurable property of a text. Mean sentence length (`sent_len_mean`), the
+type-token ratio (`ttr`) and the Ateşman readability score (`atesman`) are features.
 
 By the kind of source they rest on, the 236 Turkish features fall into five types:
 
@@ -15,10 +14,6 @@ By the kind of source they rest on, the 236 Turkish features fall into five type
 | **Plain definition** | 17 | Not based on a named measure in the literature; no citation | `question_sent_ratio`: the share of sentences ending in a question mark |
 | **Tool-specific** | 5 | The formula or the concept comes from the literature; the measure and what it is applied to are this tool's decision | `sent_len_entropy`: Shannon entropy applied to sentence lengths; `harmony_rounding_ratio`: the share of words that follow the rounding harmony rule |
 | **Calibrated** | 2 | The threshold comes from this tool's corpus measurement | `short_sent_ratio`, `long_sent_ratio` |
-
-Of 236 keys, 219 have a citation and 17 do not. The type also decides whether a feature
-can be checked against a worked example its source published
-([The verification system](verification.md)).
 
 The tool does not give only the result of a readability formula; it also gives the measures
 that go into the formula, such as mean sentence length and syllables per word, as separate

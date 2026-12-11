@@ -9,25 +9,23 @@ değiştirilebilir.
 ```python
 import turkish_linguistic_features as tlf
 
-metin = ("Kapı açıldı. Yaşlı adam yavaşça içeri girdi ve masaya oturdu. Herkes susmuş, "
-         "onun ne söyleyeceğini merakla beklerken dışarıda yağmur bütün gece boyunca "
-         "durmadan yağmaya devam etti ve sokaklar sular altında kaldı.")
+metin = "Kapı açıldı. Adam girdi. Yaşlı adam yavaşça içeri girip masaya oturdu."
 
-p = tlf.FeatureParams(short_sent_threshold=10, long_sent_threshold=25)
-oz = tlf.analyze(metin, lang="tr", params=p)
-print(oz["short_sent_ratio"], oz["long_sent_ratio"])
+oz = tlf.analyze(metin, lang="tr", params=tlf.FeatureParams(short_sent_threshold=10))
+print(oz["short_sent_ratio"])
 ```
 
 ```text
-0.666667 0.0
+1.0
 ```
 
-Metnin üç tümcesi 2, 8 ve 21 sözcüktür. Varsayılan eşiklerle (4 ve 17) sonuç `0.333333 0.333333`
-olur. Birer kısa ve uzun tümce vardır. Eşikler 10 ve 25 olunca iki tümce kısa
-sayılır, uzun tümce kalmaz.
+Metnin tümceleri 2, 2 ve 7 sözcüktür. Kısa tümce, eşikten az sözcüklü tümcedir. Varsayılan eşik
+4 olduğu için iki tümce kısa sayılır ve `short_sent_ratio` 0.666667 çıkar. Eşik 10 yapılınca 7
+sözcüklük tümce de kısa sayılır. Üç tümcenin üçü de kısadır, değer 1.0 olur.
 
-Verilmeyen alanlar varsayılan değerinde kalır. Tümce eşiklerinin varsayılanı her dil için
-ayrı ölçülmüştür — [aşağıda](#tumce-esikleri-dile-gore-uygulanr).
+Verilmeyen alanlar varsayılan değerinde kalır. Yalnızca tümce eşiklerinin varsayılanı dile göre
+değişir. Bu iki eşik, köşe yazılarındaki tümce uzunluklarına göre belirlenmiştir
+([Eşik kalibrasyonu](../../esik-kalibrasyonu.md)).
 
 ## Bütün alanlar
 
@@ -57,39 +55,25 @@ ayrı ölçülmüştür — [aşağıda](#tumce-esikleri-dile-gore-uygulanr).
 | `max_parse_depth` | 20 | `parse_depth_mean` |
 
 `akana_verb_suffix_diversity`, metnin eylemlerinden rastgele 10'ar eylem seçip her seçimde
-kaç farklı ek görüldüğünü sayar ve bunun ortalamasını verir. Üç `verb_suffix_*` alanı bu
+kaç farklı biçimbirim görüldüğünü sayar ve bunun ortalamasını verir. Üç `verb_suffix_*` alanı bu
 seçimin boyunu, sayısını ve rastgeleliğin tohumunu belirler.
 
-Değerler `FeatureParams(...)` oluşturulduğu anda denetlenir. Kurallar şunlardır:
+??? warning "Değerlerin uyması gereken kurallar"
 
-- Pencere ve örneklem boyları ile `max_parse_depth` en az 1 olmalı.
-- `heaps_points` en az 2 olmalı.
-- `brunet_w_a` 0'dan büyük, `brunet_w_b` 0 ya da daha büyük bir tam sayı olmalı.
-- `mtld_threshold` 0 ile 1 arasında olmalı.
-- `vocd_sample_min`, `vocd_sample_max`'tan büyük olmamalı.
-- Kısa tümce eşiği uzun tümce eşiğinden büyük olmamalı.
+    Değerler `FeatureParams(...)` oluşturulduğu anda denetlenir. Kurallar şunlardır:
 
-Bir kural tutmazsa hata verilir. İleti alanın adını ve varsayılan değerini söyler:
+    - Pencere ve örneklem boyları ile `max_parse_depth` en az 1 olmalı.
+    - `heaps_points` en az 2 olmalı.
+    - `brunet_w_a` 0'dan büyük, `brunet_w_b` 0 ya da daha büyük bir tam sayı olmalı.
+    - `mtld_threshold` 0 ile 1 arasında olmalı.
+    - `vocd_sample_min`, `vocd_sample_max`'tan büyük olmamalı.
+    - Kısa tümce eşiği uzun tümce eşiğinden büyük olmamalı.
 
-```text
-ValueError: mattr_window must be a whole number of at least 1 (default 50), not 0
-```
+    Bir kural tutmazsa hata verilir. İleti alanın adını ve varsayılan değerini söyler:
 
-## Tümce eşikleri dile göre uygulanır
-
-Tablodaki iki alanın varsayılanı tek bir sayı değil, dile göre değişir. Nedeni şu: Türkçe
-tümceler İngilizce tümcelerden kısadır, aynı eşik iki dile uymaz. Türkçenin 17 sözcüklük uzun tümce
-eşiği İngilizce köşe yazılarında tümcelerin %54'ünü "uzun" sayar; kendi dilinde bu pay
-%15'tir.
-
-| Dil | short | long |
-|---|---|---|
-| Türkçe | **4** | **17** |
-| İngilizce | **8** | **32** |
-
-Değerler gazete köşe yazılarında, varsayılan tümce kuralı ve varsayılan
-sözcükle ölçülen tümce uzunluğu dağılımının 15. ve 85. yüzdeliğinden (İng. *percentile*)
-türetildi (TR: 197.942 tümce; EN: 52.668 tümce). Yöntem: [Eşik kalibrasyonu](../../esik-kalibrasyonu.md).
+    ```text
+    ValueError: mattr_window must be a whole number of at least 1 (default 50), not 0
+    ```
 
 ## Hangi öznitelik hangi parametreden etkilenir
 

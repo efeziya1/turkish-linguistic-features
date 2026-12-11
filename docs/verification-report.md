@@ -536,11 +536,11 @@ Source: TDK, "Hece Yapısı ve Satır Sonunda Kelimelerin Bölünmesi" (tdk.gov.
 
 The 18 comparisons behind the two 🟡 rows in the main table (`ari`, `flesch_kincaid_grade`). The intermediate counts (strokes, words) are here so that when a number differs you can see which input it came from.
 
-The **FRE band** column is a separate check: Table 1's Flesch column prints not a 0-100 score but Flesch's own grade band (`8-9` = FRE 60-70, and so on). It asks whether the tool's FRE falls inside that band.
+The **FRE level** column is a separate check: Table 1's Flesch column prints not a 0-100 score but Flesch's own grade level (`8-9` = FRE 60-70, and so on). It asks whether the tool's FRE falls inside the range of that level.
 
 Passage texts: `tests/veri/kincaid/`. Measurement: `scripts/kincaid_olcum.py`.
 
-| # | Strokes | Words | ARI source | ARI tool | Diff | FKGL source | FKGL tool | Diff | FRE band |
+| # | Strokes | Words | ARI source | ARI tool | Diff | FKGL source | FKGL tool | Diff | FRE level |
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | 663 | 148 | 10.6 | 10.24 | -0.36 | 9.7 | 9.64 | -0.06 | 8-9 ✅ |
 | 2 | 668 | 122 | 20.3 | 16.56 | -3.74 | 16.7 | 15.79 | -0.91 | 16+ ✅ |
@@ -561,4 +561,4 @@ Passage texts: `tests/veri/kincaid/`. Measurement: `scripts/kincaid_olcum.py`.
 | 17 | 1240 | 240 | 10.4 | 9.96 | -0.44 | 9.3 | 8.83 | -0.47 | 10-12 ✅ |
 | 18 | 782 | 144 | 10.9 | 10.69 | -0.21 | 6.6 | 6.81 | +0.21 | — |
 
-ARI mean absolute difference **0.49**, largest **3.74** (passage 2). FKGL mean absolute difference **0.53**, largest **4.28** (passage 12). Inside the FRE band: **14/17**.
+ARI mean absolute difference **0.49**, largest **3.74** (passage 2). FKGL mean absolute difference **0.53**, largest **4.28** (passage 12). Inside the range of the FRE level: **14/17**.

@@ -1,8 +1,8 @@
 # İki sürümü karşılaştırmak
 
-Aynı metnin iki hâlini ölçmek — düzenleme öncesi/sonrası, çeviri/asıl,
-taslak/son — aracın en doğrudan kullanımıdır. Karşılaştırma adildir, çünkü iki hâl de
-aynı çözümleme hattından (İng. *pipeline*) aynı ayarlarla geçer.
+Bu sayfa aynı metnin iki hâlini karşılaştırmayı anlatır. Bu iki hâl düzenleme öncesi ve sonrası,
+taslak ve son hâl ya da aynı eserin aynı dildeki iki çevirisi olabilir. İki hâl aynı dilde ve aynı
+ayarlarla çözümlenirse karşılaştırma adildir.
 
 ## Yöntem
 
@@ -55,32 +55,10 @@ Okunuşu:
 
 - **Ortalama tümce uzunluğu 18 → 6,7 sözcük.** Asıl değişiklik bu; iki uzun tümce
   üç kısa tümceye bölündü.
-- **Ateşman 16,8 → 58,9.** Ateşman'ın bantlarına göre 16,8 "çok zor", 58,9 "orta".
-  42 puanlık sıçramanın çoğu tümce uzunluğundan geliyor, çünkü formülde
-  sözcük/tümce terimi var.
+- **Ateşman 16,8 → 58,9.** Ateşman'ın düzeylerine göre metin "çok zor"dan "orta güçlükte"ye
+  geçti. 42 puanlık artışın yaklaşık 30 puanı tümcelerin, 12 puanı sözcüklerin kısalmasından
+  geliyor.
 - **Seslem (İng. *syllable*) ortalaması 3,36 → 3,05.** "değerlendirilmesi" gibi uzun türetmeler
   gitti.
 - **`ttr` (tür/türce oranı, İng. *type-token ratio*) 0,89 → 1,00 ama bu anlamlı değildir.** İkinci metin kısaldığı için
   TTR yükseldi; üslup değişikliğinin değil uzunluğun sonucudur.
-
-## Birden çok çifti karşılaştırmak
-
-Çok sayıda çift varsa iki hâl iki klasöre konur; bir çiftin iki dosyası aynı adı taşır:
-
-```text
-ciftler/
-  once/
-    metin1.txt
-    metin2.txt
-  sonra/
-    metin1.txt
-    metin2.txt
-```
-
-```python
-satirlar = tlf.analyze_corpus("ciftler/", lang="tr")
-tlf.save_csv(satirlar, "oncesi-sonrasi.csv")
-```
-
-Tabloda `label` sütunu `once` ya da `sonra`, `source` sütunu dosya adıdır; aynı `source`
-taşıyan iki satır bir çifttir. Klasör düzeni: [Derlemi CSV'ye çıkarmak](korpus.md).

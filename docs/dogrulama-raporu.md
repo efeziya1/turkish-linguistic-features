@@ -535,11 +535,11 @@ Kaynak: TDK, "Hece Yapısı ve Satır Sonunda Kelimelerin Bölünmesi" (tdk.gov.
 
 Ana tablodaki iki 🟡 karşılaştırmanın (`ari`, `flesch_kincaid_grade`) dayandığı 18 karşılaştırma. Ara değerler (vuruş, sözcük) burada duruyor ki fark çıktığında hangi girdiden geldiği görülebilsin.
 
-**FRE bandı** sütunu ayrı bir kontrol: Tablo 1'in Flesch sütunu 0-100 puanı değil, Flesch'in kendi sınıf bandını basıyor (`8-9` = FRE 60-70 gibi). Aracın FRE'si bandın içine düşüyor mu, ona bakıyor.
+**FRE düzeyi** sütunu ayrı bir kontrol: Tablo 1'in Flesch sütunu 0-100 puanı değil, Flesch'in kendi sınıf düzeyini basıyor (`8-9` = FRE 60-70 gibi). Aracın FRE'si bu düzeyin aralığına düşüyor mu, ona bakıyor.
 
 Pasaj metinleri `tests/veri/kincaid/`, ölçüm `scripts/kincaid_olcum.py`.
 
-| # | Vuruş | Sözcük | ARI kaynak | ARI araç | Fark | FKGL kaynak | FKGL araç | Fark | FRE bandı |
+| # | Vuruş | Sözcük | ARI kaynak | ARI araç | Fark | FKGL kaynak | FKGL araç | Fark | FRE düzeyi |
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | 663 | 148 | 10.6 | 10.24 | -0.36 | 9.7 | 9.64 | -0.06 | 8-9 ✅ |
 | 2 | 668 | 122 | 20.3 | 16.56 | -3.74 | 16.7 | 15.79 | -0.91 | 16+ ✅ |
@@ -560,4 +560,4 @@ Pasaj metinleri `tests/veri/kincaid/`, ölçüm `scripts/kincaid_olcum.py`.
 | 17 | 1240 | 240 | 10.4 | 9.96 | -0.44 | 9.3 | 8.83 | -0.47 | 10-12 ✅ |
 | 18 | 782 | 144 | 10.9 | 10.69 | -0.21 | 6.6 | 6.81 | +0.21 | — |
 
-ARI ortalama mutlak fark **0,49**, en büyük **3,74** (pasaj 2). FKGL ortalama mutlak fark **0,53**, en büyük **4,28** (pasaj 12). FRE bandının içinde: **14/17**.
+ARI ortalama mutlak fark **0,49**, en büyük **3,74** (pasaj 2). FKGL ortalama mutlak fark **0,53**, en büyük **4,28** (pasaj 12). FRE düzeyinin aralığında: **14/17**.

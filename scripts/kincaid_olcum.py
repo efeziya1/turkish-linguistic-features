@@ -20,7 +20,7 @@ import turkish_linguistic_features as tlf
 
 VERI = Path(__file__).resolve().parents[1] / "tests" / "veri" / "kincaid"
 
-# Tablo 1 (basılı s.8-9) — ESKİ formüller: ARI, Fog Count, Flesch bandı.
+# Tablo 1 (basılı s.8-9) — ESKİ formüller: ARI, Fog Count, Flesch düzeyi.
 TABLO1: dict[int, tuple[float, float, str | None]] = {
     1: (10.6, 12.4, "8-9"), 2: (20.3, 15.9, "16+"), 3: (13.3, 12.9, "13-16"),
     4: (8.8, 7.8, "8-9"), 5: (9.5, 8.0, "8-9"), 6: (12.4, 12.8, "13-16"),
@@ -41,7 +41,7 @@ TABLO2_FKGL: dict[int, float] = {
 }
 TABLO2_ORT_FKGL = 10.7
 
-# Flesch (1948) kendi sınıf tablosu: sınıf bandı → FRE aralığı.
+# Flesch (1948) kendi sınıf tablosu: sınıf düzeyi → FRE aralığı.
 FRE_BANDI = {"5": (90, 100), "6": (80, 90), "7": (70, 80), "8-9": (60, 70),
              "10-12": (50, 60), "13-16": (30, 50), "16+": (0, 30)}
 
@@ -95,7 +95,7 @@ def main(baslikla: bool = False) -> int:
           f"en büyük {max(fark_ari):.2f}")
     print(f"FKGL ortalama mutlak fark {sum(fark_fkgl) / 18:.2f}  "
           f"en büyük {max(fark_fkgl):.2f}")
-    print(f"FRE bandının içinde: {bant_ici}/{bant_top}")
+    print(f"FRE düzeyinin aralığında: {bant_ici}/{bant_top}")
     return 0
 
 

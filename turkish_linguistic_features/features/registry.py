@@ -485,7 +485,7 @@ def describe_feature(key: str, lang: str | None = None) -> FeatureDescription:
         ``key``, ``group``, ``group_label``, ``description``, ``formula``,
         ``interpretation``, ``scale``, ``inputs``, ``params``, ``requires``, ``citation``,
         ``references``, ``definitions``.
-        ``interpretation`` says what a value means for the text (higher = …, score bands,
+        ``interpretation`` says what a value means for the text (higher = …, score levels,
         grade levels), from the cited source; ``None`` where the description already says it
         or the source gives no reading (2026-12-03, Efe).
         ``definitions`` = ``{terim: {"name", "source", "description"}}``: formülün

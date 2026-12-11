@@ -8,25 +8,24 @@ parameters; the tool has 22, and you can change all of them.
 ```python
 import turkish_linguistic_features as tlf
 
-metin = ("Kapı açıldı. Yaşlı adam yavaşça içeri girdi ve masaya oturdu. Herkes susmuş, "
-         "onun ne söyleyeceğini merakla beklerken dışarıda yağmur bütün gece boyunca "
-         "durmadan yağmaya devam etti ve sokaklar sular altında kaldı.")
+metin = "Kapı açıldı. Adam girdi. Yaşlı adam yavaşça içeri girip masaya oturdu."
 
-p = tlf.FeatureParams(short_sent_threshold=10, long_sent_threshold=25)
-oz = tlf.analyze(metin, lang="tr", params=p)
-print(oz["short_sent_ratio"], oz["long_sent_ratio"])
+oz = tlf.analyze(metin, lang="tr", params=tlf.FeatureParams(short_sent_threshold=10))
+print(oz["short_sent_ratio"])
 ```
 
 ```text
-0.666667 0.0
+1.0
 ```
 
-The text's three sentences have 2, 8 and 21 words. With the default thresholds (4 and 17)
-the result is `0.333333 0.333333`: one short and one long sentence. With thresholds of 10
-and 25, two sentences are short and none is long.
+The sentences of the text have 2, 2 and 7 words. A short sentence has fewer words than the
+threshold. The default threshold is 4, so two sentences are short and `short_sent_ratio` is
+0.666667. With a threshold of 10 the 7-word sentence is short too. All three sentences are
+short, and the value is 1.0.
 
-Fields you leave out keep their default values. The default sentence thresholds were
-measured separately for each language — [below](#the-sentence-thresholds-resolve-per-language).
+Fields you leave out keep their default values. Only the sentence thresholds have a default that
+depends on the language. These two thresholds were set from sentence lengths in newspaper
+columns ([Threshold calibration](../../threshold-calibration.md)).
 
 ## Every field
 
@@ -56,39 +55,25 @@ measured separately for each language — [below](#the-sentence-thresholds-resol
 | `max_parse_depth` | 20 | `parse_depth_mean` |
 
 `akana_verb_suffix_diversity` draws 10 verbs at random from the text, counts the different
-suffixes among them, and averages this count over many draws. The three `verb_suffix_*`
+morphemes among them, and averages this count over many draws. The three `verb_suffix_*`
 fields set the size of a draw, the number of draws and the random seed.
 
-The values are checked when `FeatureParams(...)` is created. The rules are:
+??? warning "Rules the values must follow"
 
-- Window and sample sizes and `max_parse_depth` must be at least 1.
-- `heaps_points` must be at least 2.
-- `brunet_w_a` must be above 0, and `brunet_w_b` a whole number of at least 0.
-- `mtld_threshold` must be between 0 and 1.
-- `vocd_sample_min` must not exceed `vocd_sample_max`.
-- The short sentence threshold must not exceed the long one.
+    The values are checked when `FeatureParams(...)` is created. The rules are:
 
-If a rule fails, an error is raised. The message names the field and its default:
+    - Window and sample sizes and `max_parse_depth` must be at least 1.
+    - `heaps_points` must be at least 2.
+    - `brunet_w_a` must be above 0, and `brunet_w_b` a whole number of at least 0.
+    - `mtld_threshold` must be between 0 and 1.
+    - `vocd_sample_min` must not exceed `vocd_sample_max`.
+    - The short sentence threshold must not exceed the long one.
 
-```text
-ValueError: mattr_window must be a whole number of at least 1 (default 50), not 0
-```
+    If a rule fails, an error is raised. The message names the field and its default:
 
-## The sentence thresholds resolve per language
-
-These two fields have no single default; it depends on the language. The reason:
-Turkish sentences are shorter than English ones, so one threshold cannot serve both. The Turkish long-sentence threshold of 17 words counts 54% of
-sentences in English columns as long; in its own language the share is 15%.
-
-| Language | short | long |
-|---|---|---|
-| Turkish | **4** | **17** |
-| English | **8** | **32** |
-
-They were derived from the 15th and 85th percentiles of the sentence-length
-distribution in newspaper columns, measured with the default sentence rule and
-the default word (Turkish: 197,942 sentences; English: 52,668 sentences). Method:
-[Threshold calibration](../../threshold-calibration.md).
+    ```text
+    ValueError: mattr_window must be a whole number of at least 1 (default 50), not 0
+    ```
 
 ## Which feature depends on which parameter
 

@@ -2,9 +2,9 @@
 
 ## Öznitelik
 
-**Öznitelik** (İng. *feature*), bir metinden çıkarılan tek bir sayıdır. `ttr`,
-`word_len_mean`, `atesman`: her biri bir özniteliktir. Adları küçük harfle, sözcükler alt çizgiyle
-ayrılarak yazılır.
+**Öznitelik** (İng. *feature*), metnin ölçülebilir bir özelliğidir. Ortalama tümce uzunluğu
+(`sent_len_mean`), tür/türce oranı (`ttr`) ya da Ateşman okunabilirlik puanı (`atesman`) birer
+özniteliktir.
 
 Türkçedeki 236 öznitelik, dayandıkları kaynak bakımından beş türe ayrılır:
 
@@ -15,10 +15,6 @@ Türkçedeki 236 öznitelik, dayandıkları kaynak bakımından beş türe ayrı
 | **Yalın tanım** (İng. *plain definition*) | 17 | Alanyazında adı olan bir ölçüye dayanmaz; künyesi yoktur | `question_sent_ratio`: soru işaretiyle biten tümcelerin payı |
 | **Araca özgü** (İng. *tool-specific*) | 5 | Formülü ya da kavramı alanyazından alınmıştır; ölçüyü ve hangi veriye uygulanacağını araç belirler | `sent_len_entropy`: Shannon entropisinin tümce uzunluklarına uygulanması; `harmony_rounding_ratio`: küçük ünlü uyumu kuralına uyan sözcüklerin payı |
 | **Kalibre edilmiş** (İng. *calibrated*) | 2 | Eşiği bu aracın derlemlerde yaptığı ölçümden gelir | `short_sent_ratio`, `long_sent_ratio` |
-
-236 anahtarın 219'unun künyesi vardır, 17'sinin yoktur. Bu ayrım, hangi özniteliğin
-kaynağında yayımlanmış bir örnekle sınanabileceğini de belirler
-([Doğrulama sistemi](dogrulama.md)).
 
 Araç bir okunabilirlik formülünün yalnız sonucunu vermez; formüle giren ölçüleri, sözgelimi
 ortalama tümce uzunluğunu ve sözcük başına seslem sayısını, ayrı öznitelikler olarak da

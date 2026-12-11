@@ -1,10 +1,26 @@
 # Bir özniteliğin kaynağını bulmak
 
-Bir çalışmada kullanılan sayının nereden geldiği yazılmalıdır.
-Araç bunu hazır verir. Her özniteliğin tanımı, formülü ve künyesi (İng. *citation*) öznitelik
-dizininde (İng. *registry*) durur. `describe_feature` onu okur.
+`describe_feature` bir öznitelik için şu alanları verir:
 
-## `describe_feature`
+| Alan | Ne için |
+|---|---|
+| `key` | Özniteliğin anahtarı |
+| `group` | Ait olduğu grup |
+| `group_label` | Grubun okunur adı |
+| `description` | Bir tümcelik tanım |
+| `formula` | Hesabın kendisi, simgelerle; simgeler [öznitelik listesinin](../../reference/features.md) başında açıklanır |
+| `interpretation` | Değerin metin hakkında ne söylediği (yüksek değer ne demek, puan aralıkları, sınıf düzeyleri), kaynağına dayanarak. Tanım bunu zaten söylüyorsa ya da kaynak bir yorum vermiyorsa `None` |
+| `scale` | Ölçek: `ratio_0_1`, `score`, `count`… |
+| `inputs` | Hesap için hangi ön işleme çıktısına ihtiyaç duyduğu |
+| `params` | Hangi `FeatureParams` alanının onu etkilediği |
+| `requires` | Sayı üretmesi için gereken en az veri; sağlanmazsa `nan` |
+| `citation` | **Künye**: kısa kaynak gösterimi, yöntem bölümünde ayraç içinde verilen |
+| `references` | **Kaynakça kaydı** (İng. *reference*): eserin tam kaydı, kaynakçaya kopyalanacak olan |
+| `definitions` | `formula`daki terimlerin (sözcük, tür, seslem…) nasıl tanımlandığı ve tanımın kimden geldiği (`tlf`, `spacy`, `akana`, `textstat`, `wordfreq`). Tanımı dile göre değişen terimlerde dil `describe_feature(key, lang="tr")` ile seçilir |
+
+Bir değer yayında kullanılacaksa künye ve kaynakça kaydı buradan alınabilir.
+
+## Örnek: `mattr`
 
 ```python
 tlf.describe_feature("mattr")
@@ -42,24 +58,6 @@ tlf.describe_feature("mattr")
                                          'separate types.'}}}
 ```
 
-## Alanlar ne işe yarar
-
-| Alan | Ne için |
-|---|---|
-| `key` | Özniteliğin anahtarı |
-| `group` | Ait olduğu grup |
-| `group_label` | Grubun okunur adı |
-| `description` | Bir tümcelik tanım |
-| `formula` | Hesabın kendisi, simgelerle; simgeler [öznitelik listesinin](../../reference/features.md) başında açıklanır |
-| `interpretation` | Değerin metin hakkında ne söylediği (yüksek değer ne demek, puan aralıkları, sınıf düzeyleri), kaynağına dayanarak. Tanım bunu zaten söylüyorsa ya da kaynak bir yorum vermiyorsa `None` |
-| `scale` | Ölçek: `ratio_0_1`, `score`, `count`… |
-| `inputs` | Hesap için hangi ön işleme çıktısına ihtiyaç duyduğu |
-| `params` | Hangi `FeatureParams` alanının onu etkilediği |
-| `requires` | Sayı üretmesi için gereken en az veri; sağlanmazsa `nan` |
-| `citation` | **Künye**: kısa kaynak gösterimi, yöntem bölümünde ayraç içinde verilen |
-| `references` | **Kaynakça kaydı** (İng. *reference*): eserin tam kaydı, kaynakçaya kopyalanacak olan |
-| `definitions` | `formula`daki terimlerin (sözcük, tür, seslem…) nasıl tanımlandığı ve tanımın kimden geldiği (`tlf`, `spacy`, `akana`, `textstat`, `wordfreq`). Tanımı dile göre değişen terimlerde dil `describe_feature(key, lang="tr")` ile seçilir |
-
 ## Künye neyin bilinmediğini de söyler
 
 Yukarıdaki örnekte künye şunu yazıyor:
@@ -95,13 +93,11 @@ d["citation"], d["references"]
 (None, ())
 ```
 
-`citation` `None` ise o anahtar **bir alanyazın ölçüsü (İng. *literature measure*) değildir,** yalın
-bir tanımdır (İng. *plain definition*). Örneğin `punct_dash_ratio` "tire / bütün noktalama
+`citation` `None` ise öznitelik bir kaynağa dayanmaz, **yalın bir tanımdır** (İng. *plain definition*). Örneğin `punct_dash_ratio` "tire / bütün noktalama
 işaretleri", `uppercase_ratio` "büyük harfle başlayan sözcüklerin payı", `lemma_type_count` "farklı
 sözlükbirim sayısı" demektir.
-Bir dış etiket şemasının kategorisini sayan anahtarların künyesi ise `None`
-değildir, şemayı gösterir (`case_loc_ratio` → UD; `akana_case_loc_ratio` →
-Akana).
+Bir dış etiket şemasının kategorisini sayan anahtarların künyesi ise `None` değildir.
+Örneğin `case_loc_ratio`'nun künyesi UD'dir, etiketi spaCy verir.
 
 Türkçedeki 236 anahtarın **17'sinin** künyesi yoktur.
 

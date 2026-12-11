@@ -8,7 +8,7 @@ documentation.
 
 | Term | Turkish | Meaning |
 |---|---|---|
-| **feature** | öznitelik | A single number extracted from a text (`ttr`, `atesman`) |
+| **feature** | öznitelik | A measurable property of a text (`ttr`, `atesman`) |
 | **key** | anahtar | A feature's name; a key in the dictionary `analyze` returns |
 | **group** | grup | One of the 12 sets features belong to (`lexical`, `readability`…; 13 with `custom_ngrams`) |
 | **citation** | künye | The short source pointer; the parenthetical in a methods section |

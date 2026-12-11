@@ -118,7 +118,7 @@ The shorter the text, the more `nan`: in a three-word text (`A short sentence.`)
 
 ## 6. See where a feature comes from
 
-If you use a number in your own work, you need to know where it comes from:
+`describe_feature` gives a feature's source:
 
 ```python
 d = tlf.describe_feature("mattr")

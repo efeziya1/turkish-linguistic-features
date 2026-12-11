@@ -1279,7 +1279,7 @@ FEATURE_CITATIONS: dict[str, str] = {
 # ── interpretation ───────────────────────────────────────────────────
 # What a value says about the text, for measures whose reading is not plain from the
 # description (2026-12-03, Efe). Every statement rests on the cited source; where the source
-# gives no reading, the key has none and ``describe_feature`` returns ``None``. Score bands and
+# gives no reading, the key has none and ``describe_feature`` returns ``None``. Score levels and
 # grade levels are copied from the source tables.
 FEATURE_INTERPRETATIONS: dict[str, str] = {
     # lexical — Covington & McFall (2010) abstract; McCarthy & Jarvis (2010) pp.381-382, 383

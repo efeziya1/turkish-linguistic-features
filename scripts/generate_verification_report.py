@@ -431,7 +431,7 @@ def _cl_bizim() -> float:
 
 _KINCAID_VERI = Path(__file__).resolve().parents[1] / "tests" / "veri" / "kincaid"
 
-# Tablo 1, basılı s.8-9 — ESKİ formüller. (ARI, Flesch sınıf bandı)
+# Tablo 1, basılı s.8-9 — ESKİ formüller. (ARI, Flesch sınıf düzeyi)
 _KINCAID_T1_ARI = {
     1: 10.6, 2: 20.3, 3: 13.3, 4: 8.8, 5: 9.5, 6: 12.4, 7: 12.7, 8: 16.4,
     9: 9.7, 10: 13.1, 11: 7.8, 12: 16.7, 13: 13.4, 14: 12.0, 15: 9.7,
@@ -1342,19 +1342,19 @@ _METIN = {
                    "dayandığı 18 karşılaştırma. Ara değerler (vuruş, sözcük) "
                    "burada duruyor ki fark çıktığında hangi girdiden geldiği "
                    "görülebilsin.\n\n"
-                   "**FRE bandı** sütunu ayrı bir kontrol: Tablo 1'in Flesch "
-                   "sütunu 0-100 puanı değil, Flesch'in kendi sınıf bandını "
-                   "basıyor (`8-9` = FRE 60-70 gibi). Aracın FRE'si bandın "
-                   "içine düşüyor mu, ona bakıyor.\n\n"
+                   "**FRE düzeyi** sütunu ayrı bir kontrol: Tablo 1'in Flesch "
+                   "sütunu 0-100 puanı değil, Flesch'in kendi sınıf düzeyini "
+                   "basıyor (`8-9` = FRE 60-70 gibi). Aracın FRE'si bu düzeyin "
+                   "aralığına düşüyor mu, ona bakıyor.\n\n"
                    "Pasaj metinleri `tests/veri/kincaid/`, ölçüm "
                    "`scripts/kincaid_olcum.py`.\n\n"
                    "| # | Vuruş | Sözcük | ARI kaynak | ARI araç | Fark "
-                   "| FKGL kaynak | FKGL araç | Fark | FRE bandı |\n"
+                   "| FKGL kaynak | FKGL araç | Fark | FRE düzeyi |\n"
                    "|---|---|---|---|---|---|---|---|---|---|\n",
         "kincaid_ozet": "\nARI ortalama mutlak fark **{ari_ort}**, en büyük "
                         "**{ari_max}** (pasaj {ari_n}). FKGL ortalama mutlak "
                         "fark **{fkgl_ort}**, en büyük **{fkgl_max}** "
-                        "(pasaj {fkgl_n}). FRE bandının içinde: "
+                        "(pasaj {fkgl_n}). FRE düzeyinin aralığında: "
                         "**{bant_ici}/{bant_top}**.\n",
     },
     "en": {
@@ -1397,20 +1397,20 @@ _METIN = {
                    "table (`ari`, `flesch_kincaid_grade`). The intermediate "
                    "counts (strokes, words) are here so that when a number "
                    "differs you can see which input it came from.\n\n"
-                   "The **FRE band** column is a separate check: Table 1's "
+                   "The **FRE level** column is a separate check: Table 1's "
                    "Flesch column prints not a 0-100 score but Flesch's own "
-                   "grade band (`8-9` = FRE 60-70, and so on). It asks whether "
-                   "the tool's FRE falls inside that band.\n\n"
+                   "grade level (`8-9` = FRE 60-70, and so on). It asks whether "
+                   "the tool's FRE falls inside the range of that level.\n\n"
                    "Passage texts: `tests/veri/kincaid/`. Measurement: "
                    "`scripts/kincaid_olcum.py`.\n\n"
                    "| # | Strokes | Words | ARI source | ARI tool | Diff "
-                   "| FKGL source | FKGL tool | Diff | FRE band |\n"
+                   "| FKGL source | FKGL tool | Diff | FRE level |\n"
                    "|---|---|---|---|---|---|---|---|---|---|\n",
         "kincaid_ozet": "\nARI mean absolute difference **{ari_ort}**, "
                         "largest **{ari_max}** (passage {ari_n}). FKGL mean "
                         "absolute difference **{fkgl_ort}**, largest "
-                        "**{fkgl_max}** (passage {fkgl_n}). Inside the FRE "
-                        "band: **{bant_ici}/{bant_top}**.\n",
+                        "**{fkgl_max}** (passage {fkgl_n}). Inside the range of "
+                        "the FRE level: **{bant_ici}/{bant_top}**.\n",
     },
 }
 

@@ -1,9 +1,9 @@
 # Compare two versions
 
-Measuring two states of the same text — before and after an edit, a
-translation against its original, a draft against the final — is the most
-direct use of this library. The comparison is fair because both states go
-through the same pipeline with the same settings.
+This page shows how to compare two states of the same text. They can be a text before and after
+an edit, a draft and its final version, or two translations of the same work into the same
+language. The comparison is fair when both states are analyzed in the same language with the same
+settings.
 
 ## Method
 
@@ -57,7 +57,7 @@ How to read it:
 
 - **Mean sentence length 26.5 → 8 words.** This is the real change; two long
   sentences became three short ones.
-- **Flesch Reading Ease 10.7 → 68.3.** On Flesch's bands, 10.7 is
+- **Flesch Reading Ease 10.7 → 68.3.** On Flesch's levels, 10.7 is
   "very difficult" (postgraduate) and 68.3 is "standard". A 58-point jump.
 - **All three grade-level formulas agree on the direction** and roughly on
   the size: FKGL −12.6, ARI −15.0, Coleman-Liau −10.1. Agreement in direction
@@ -66,27 +66,3 @@ How to read it:
   "determination" are gone.
 - **`ttr` 0.68 → 0.96, but this is not meaningful.** The second text is shorter,
   so TTR rose. That is length, not style.
-
-## Many pairs at once
-
-If you have many pairs, put the two states into two folders and give the two files of a pair
-the same name:
-
-```text
-pairs/
-  before/
-    text1.txt
-    text2.txt
-  after/
-    text1.txt
-    text2.txt
-```
-
-```python
-rows = tlf.analyze_corpus("pairs/", lang="en")
-tlf.save_csv(rows, "before-after.csv")
-```
-
-In the table the `label` column is `before` or `after` and the `source` column is the file
-name; two rows with the same `source` are a pair. Folder layout:
-[Export a corpus to CSV](corpus.md).

@@ -113,7 +113,7 @@ Metin kısaldıkça `nan` artar. Üç sözcüklük bir metinde (`Kısa bir tümc
 
 ## 6. Bir özniteliğin kaynağını görmek
 
-Bir çalışmada kullanılacak sayının nereden geldiği bilinmelidir:
+`describe_feature` bir özniteliğin kaynağını verir:
 
 ```python
 d = tlf.describe_feature("mattr")

@@ -241,7 +241,7 @@ scale · inputs · params · requires · citation · references · definitions
 ```
 
 `interpretation` says what a value means for the text (what a higher value means,
-score bands, grade levels), from the cited source; it is `None` where the
+score levels, grade levels), from the cited source; it is `None` where the
 description already says it or the source gives no reading.
 
 `citation` is the short pointer; `references` holds the full bibliographic

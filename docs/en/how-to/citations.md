@@ -1,10 +1,26 @@
 # Find a feature's source
 
-If you use a number in your own work, you have to say where it came from. The library gives you that.
-Every feature's definition, formula and citation live in the registry, and `describe_feature`
-reads them.
+`describe_feature` gives the following fields for a feature:
 
-## `describe_feature`
+| Field | Use |
+|---|---|
+| `key` | The feature's key |
+| `group` | The group it belongs to |
+| `group_label` | The group's readable name |
+| `description` | One-sentence definition |
+| `formula` | The computation itself, in symbols explained at the top of the [feature reference](../../reference/features.md) |
+| `interpretation` | What a value says about the text (what a higher value means, score levels, grade levels), from the source. `None` where the description already says it or the source gives no reading |
+| `scale` | `ratio_0_1`, `score`, `count`… |
+| `inputs` | Which preprocessing output the calculation needs |
+| `params` | Which `FeatureParams` field affects it |
+| `requires` | The minimum data needed to produce a number; below it, `nan` |
+| `citation` | **Short pointer** — the parenthetical in your methods section |
+| `references` | **Full bibliographic record** — what goes in your bibliography |
+| `definitions` | How the terms in `formula` (word, type, syllable…) are defined and who defines them (`tlf`, `spacy`, `akana`, `textstat`, `wordfreq`). For terms defined differently by language, choose the language with `describe_feature(key, lang="tr")` |
+
+If a value is used in a publication, its citation and bibliography entry can be taken from here.
+
+## Example: `mattr`
 
 ```python
 tlf.describe_feature("mattr")
@@ -41,24 +57,6 @@ tlf.describe_feature("mattr")
                                          '(Turkish I→ı, İ→i); inflected forms are '
                                          'separate types.'}}}
 ```
-
-## What each field is for
-
-| Field | Use |
-|---|---|
-| `key` | The feature's key |
-| `group` | The group it belongs to |
-| `group_label` | The group's readable name |
-| `description` | One-sentence definition |
-| `formula` | The computation itself, in symbols explained at the top of the [feature reference](../../reference/features.md) |
-| `interpretation` | What a value says about the text (what a higher value means, score bands, grade levels), from the source. `None` where the description already says it or the source gives no reading |
-| `scale` | `ratio_0_1`, `score`, `count`… |
-| `inputs` | Which preprocessing output the calculation needs |
-| `params` | Which `FeatureParams` field affects it |
-| `requires` | The minimum data needed to produce a number; below it, `nan` |
-| `citation` | **Short pointer** — the parenthetical in your methods section |
-| `references` | **Full bibliographic record** — what goes in your bibliography |
-| `definitions` | How the terms in `formula` (word, type, syllable…) are defined and who defines them (`tlf`, `spacy`, `akana`, `textstat`, `wordfreq`). For terms defined differently by language, choose the language with `describe_feature(key, lang="tr")` |
 
 ## The citation also says what is not known
 
@@ -97,12 +95,11 @@ d["citation"], d["references"]
 (None, ())
 ```
 
-A `citation` of `None` means the key is **not a literature
-measure**; it is a plain definition: `punct_dash_ratio` ("dashes / all punctuation marks"),
+A `citation` of `None` means the feature rests on no source; it is **a plain definition**: `punct_dash_ratio` ("dashes / all punctuation marks"),
 `uppercase_ratio` ("share of words that start with a capital"),
 `lemma_type_count` ("number of distinct lemmas"). Keys that count the categories of an external tag scheme do
-have a citation, pointing at the scheme (`case_loc_ratio` → UD;
-`akana_case_loc_ratio` → Akana).
+have a citation. For example, the citation of `case_loc_ratio` is UD, and its tags come from
+spaCy.
 
 **17 of the 236** Turkish keys have no citation.
 
