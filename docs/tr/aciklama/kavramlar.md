@@ -27,18 +27,16 @@ Ad, özniteliğin ne ölçtüğünü söyler:
 
 | Ad | Anlamı | Örnek |
 |---|---|---|
-| `…_ratio` | 0 ile 1 arası pay | `hapax_ratio`, `pos_noun_ratio` |
+| `…_ratio` | Pay ya da oran | `hapax_ratio`, `pos_noun_ratio` |
 | `…_mean`, `…_median` | Ortalama, ortanca (İng. *median*) | `sent_len_mean`, `sent_len_median` |
 | `…_count` | Sayım | `word_count`, `sent_count`, `lemma_type_count` |
 | Alanyazındaki adı | Adı yerleşik ölçü; `_ratio` almaz | `ttr`, `mattr`, `yule_k`, `posddev` |
 
-Biçimbilimsel öznitelikler iki çözümleyiciden (İng. *analyzer*) gelir. spaCy'nin
-Evrensel Bağımlılıklar etiketlerinden gelenler öneksizdir (`case_loc_ratio`), Akana'dan
-gelenler `akana_` ile başlar (`akana_case_loc_ratio`). İkisi aynı sayıyı vermez. `case_loc_ratio`
-durum etiketi taşıyan sözcükler içinde bulunma durumunun payıdır. `akana_case_loc_ratio` ise
-çözümlenen bütün sözcükler içindeki payıdır. Akana evrensel etiketlerin ayırmadığı ayrımları da
-verir. -DI ve -mIş geçmişi ayrıdır (`akana_tense_past_def_ratio`, `akana_tense_past_nar_ratio`).
-spaCy'de ikisi tek `tense_past_ratio` anahtarındadır.
+Biçimbilimsel öznitelikler iki çözümleyiciden (İng. *analyzer*) gelir. spaCy'den gelenlerin adı
+öneksizdir (`case_loc_ratio`), Akana'dan gelenlerin adı `akana_` ile başlar
+(`akana_case_loc_ratio`). Adları benzese de ikisi aynı sayıyı vermez, çünkü paydaları farklıdır.
+`case_loc_ratio` durum etiketi taşıyan sözcüklere, `akana_case_loc_ratio` Akana'nın çözümlediği
+bütün sözcüklere bölünür.
 
 On `punct_…_ratio` anahtarı (`punct_comma_ratio`, `punct_dash_ratio` …) her işaret
 türünün bütün noktalama işaretleri içindeki payıdır; toplamları 1 eder. Metinde kaç
@@ -66,9 +64,6 @@ Bazı anahtarlar tek tek yazılmamıştır, kalıptan üretilir:
   birleşimi) her biri için bir anahtar üretilir (`char_a_ratio`, `char_ç_ratio` … `char_z_ratio`).
 - `ngram_*`: `custom_ngrams` ile verilen sözcük dizilerinin (İng. *n-grams*) sayaçları
   ([nasıl](../nasil/tek-metin.md#kendi-sozcuk-dizilerini-saymak))
-
-`describe_feature("char_a_ratio")` çağrısında `formula` ve `requires` alanları
-**grup düzeyinde** genel ifadedir, tek harfe özel değildir.
 
 ## Ölçek (`scale`)
 
@@ -348,7 +343,7 @@ Pencere boyları, eşikler ve örneklem sayıları burada durur. Ayrıntı:
 [Eşikleri değiştirmek](../nasil/parametreler.md).
 
 Tümce eşikleri (`short_sent_threshold`, `long_sent_threshold`) **her dil için ayrı
-ölçülmüştür** (TR 4/17, EN 8/32).
+belirlenmiştir** (TR 4/17, EN 8/32).
 
 ## Öznitelik dizini
 

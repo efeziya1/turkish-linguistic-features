@@ -309,6 +309,7 @@ FEATURE_SCALES: dict[str, str] = {
     # sentence
     "short_sent_ratio": "ratio_0_1",
     "long_sent_ratio": "ratio_0_1",
+    "question_sent_ratio": "ratio_0_1",   # bir pay; grup varsayılanı length değil (2026-12-11, Efe)
     "sent_len_entropy": "nats",
     # paragraph
     # pos

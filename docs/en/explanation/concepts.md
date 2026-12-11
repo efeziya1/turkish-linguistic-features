@@ -26,19 +26,16 @@ A name is built so that it says what the feature measures:
 
 | Name | Meaning | Example |
 |---|---|---|
-| `…_ratio` | A share between 0 and 1 | `hapax_ratio`, `pos_noun_ratio` |
+| `…_ratio` | A share or a ratio | `hapax_ratio`, `pos_noun_ratio` |
 | `…_mean`, `…_median` | Mean, median | `sent_len_mean`, `sent_len_median` |
 | `…_count` | A count | `word_count`, `sent_count`, `lemma_type_count` |
 | The name in the literature | An established measure; no `_ratio` | `ttr`, `mattr`, `yule_k`, `posddev` |
 
-The morphological features come from two analyzers. Those from spaCy's Universal
-Dependencies tags have no prefix (`case_loc_ratio`); those from Akana start with `akana_`
-(`akana_case_loc_ratio`). The two do not give the same number:
-`case_loc_ratio` is the locative's share among words that carry a case tag,
-`akana_case_loc_ratio` its share among all analyzed words. Akana also draws distinctions
-the universal tags do not: the -DI past and the -mIş past are separate
-(`akana_tense_past_def_ratio`, `akana_tense_past_nar_ratio`); in spaCy both are
-`tense_past_ratio`.
+The morphological features come from two analyzers. Those from spaCy have no prefix
+(`case_loc_ratio`), and those from Akana start with `akana_` (`akana_case_loc_ratio`). Although
+the names are alike, the two do not give the same number, because their denominators differ.
+`case_loc_ratio` is divided by the words that carry a case tag, `akana_case_loc_ratio` by all
+words Akana analyzed.
 
 The ten `punct_…_ratio` keys (`punct_comma_ratio`, `punct_dash_ratio` …) are each
 mark type's share of all punctuation marks, so together they add up to 1. How many
@@ -68,10 +65,6 @@ pattern:
   `char_z_ratio`)
 - `ngram_*`: counters for the word sequences (n-grams) you pass with `custom_ngrams`
   ([how](../how-to/single-text.md#count-your-own-phrases))
-
-If you call `describe_feature("char_a_ratio")`, the `formula` and `requires`
-fields are the **group-level** statement, not something specific to that
-letter.
 
 ## Scale
 
@@ -344,7 +337,7 @@ Window sizes, thresholds and sample counts live here. Details:
 [Change the thresholds](../how-to/parameters.md).
 
 The sentence thresholds (`short_sent_threshold`, `long_sent_threshold`) are
-**measured separately for each language** (TR 4/17, EN 8/32).
+**set separately for each language** (TR 4/17, EN 8/32).
 
 ## The registry
 

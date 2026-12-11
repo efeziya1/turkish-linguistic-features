@@ -192,6 +192,7 @@ lemma-based values change.
   library's decision. They are no longer counted as verification candidates.
 - **`analyze_corpus(show_progress=True)`** prints the segment number (`#0`) only when
   `segment_size` is given.
+- **`question_sent_ratio`** has the scale `ratio_0_1` in `describe_feature` (was `length`).
 
 ### Removed
 
