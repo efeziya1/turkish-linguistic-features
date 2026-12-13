@@ -14,8 +14,8 @@ date-released: 2026-12-13
 doi: 10.5281/zenodo.23009540
 identifiers:
   - type: doi
-    value: 10.5281/zenodo.24008291
-    description: "Version 0.3.0"
+    value: 10.5281/zenodo.25151908
+    description: "Version 0.4.0"
 license: MIT
 repository-code: "https://github.com/efeziya1/turkish-linguistic-features"
 keywords:
