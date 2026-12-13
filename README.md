@@ -81,12 +81,12 @@ tlf.analyze_corpus("corpus/")                    # one row per file
 tlf.analyze_corpus("corpus/", segment_size=1000) # or split into chunks
 tlf.save_csv(rows, "features.csv")               # write them out
 tlf.segment_text(text, segment_size=1000, lang="tr")  # split a single text
-tlf.analyze(text, custom_ngrams=[["ADJ", "NOUN"], ["EV", "VERB"]])  # count your own phrases (UPPERCASE = lemma)
+tlf.analyze(text, custom_ngrams=[["ADJ", "NOUN"], ["EV", "VERB"]])  # count your own phrases (all caps = POS tag or lemma)
 tlf.ngram_matches(text, ["ADJ", "NOUN"])         # ...and see what they matched
 tlf.ngram_matches(text, 2, top=20)               # the 20 most frequent two-word sequences
 tlf.text_units(text)                             # the words, lemmas, tags, syllables and sentences counted
 tlf.describe_feature("mtld")                     # what a key measures, and its source
-tlf.FeatureParams(mattr_window=100)              # metric constants
+tlf.FeatureParams(mattr_window=100)              # window sizes and thresholds
 
 # tlf.LinguisticFeaturesError  tlf.ModelNotFoundError
 # tlf.MissingDependencyWarning  tlf.ParagraphStructureWarning
