@@ -1669,17 +1669,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#featureparams" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        FeatureParams
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#the-registry" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2314,17 +2303,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#featureparams" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        FeatureParams
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#the-registry" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2357,9 +2335,8 @@
 
 <h1 id="concepts">Concepts<a class="headerlink" href="#concepts" title="Permanent link">&para;</a></h1>
 <h2 id="feature">Feature<a class="headerlink" href="#feature" title="Permanent link">&para;</a></h2>
-<p>A <strong>feature</strong> is a single number extracted from a text. <code>ttr</code>,
-<code>word_len_mean</code>, <code>atesman</code>: each is one feature. Names are lowercase, with words joined
-by underscores.</p>
+<p>A <strong>feature</strong> is a measurable property of a text. Mean sentence length (<code>sent_len_mean</code>), the
+type-token ratio (<code>ttr</code>) and the Ateşman readability score (<code>atesman</code>) are features.</p>
 <p>By the kind of source they rest on, the 236 Turkish features fall into five types:</p>
 <table>
 <thead>
@@ -2403,9 +2380,6 @@ by underscores.</p>
 </tr>
 </tbody>
 </table>
-<p>Of 236 keys, 219 have a citation and 17 do not. The type also decides whether a feature
-can be checked against a worked example its source published
-(<a href="../verification/">The verification system</a>).</p>
 <p>The tool does not give only the result of a readability formula; it also gives the measures
 that go into the formula, such as mean sentence length and syllables per word, as separate
 features. If you want to build a new formula, you can choose and test candidate variables
@@ -2423,7 +2397,7 @@ from these measures and the tool's other features.</p>
 <tbody>
 <tr>
 <td><code>…_ratio</code></td>
-<td>A share between 0 and 1</td>
+<td>A share or a ratio</td>
 <td><code>hapax_ratio</code>, <code>pos_noun_ratio</code></td>
 </tr>
 <tr>
@@ -2443,14 +2417,11 @@ from these measures and the tool's other features.</p>
 </tr>
 </tbody>
 </table>
-<p>The morphological features come from two analyzers. Those from spaCy's Universal
-Dependencies tags have no prefix (<code>case_loc_ratio</code>); those from Akana start with <code>akana_</code>
-(<code>akana_case_loc_ratio</code>). The two do not give the same number:
-<code>case_loc_ratio</code> is the locative's share among words that carry a case tag,
-<code>akana_case_loc_ratio</code> its share among all analyzed words. Akana also draws distinctions
-the universal tags do not: the -DI past and the -mIş past are separate
-(<code>akana_tense_past_def_ratio</code>, <code>akana_tense_past_nar_ratio</code>); in spaCy both are
-<code>tense_past_ratio</code>.</p>
+<p>The morphological features come from two analyzers. Those from spaCy have no prefix
+(<code>case_loc_ratio</code>), and those from Akana start with <code>akana_</code> (<code>akana_case_loc_ratio</code>). Although
+the names are alike, the two do not give the same number, because their denominators differ.
+<code>case_loc_ratio</code> is divided by the words that carry a case tag, <code>akana_case_loc_ratio</code> by all
+words Akana analyzed.</p>
 <p>The ten <code>punct_…_ratio</code> keys (<code>punct_comma_ratio</code>, <code>punct_dash_ratio</code> …) are each
 mark type's share of all punctuation marks, so together they add up to 1. How many
 punctuation marks a text has is <code>punct_count</code>; how much punctuation it has for its
@@ -2473,9 +2444,6 @@ pattern:</p>
 <li><code>ngram_*</code>: counters for the word sequences (n-grams) you pass with <code>custom_ngrams</code>
   (<a href="../../how-to/single-text/#count-your-own-phrases">how</a>)</li>
 </ul>
-<p>If you call <code>describe_feature("char_a_ratio")</code>, the <code>formula</code> and <code>requires</code>
-fields are the <strong>group-level</strong> statement, not something specific to that
-letter.</p>
 <h2 id="scale">Scale<a class="headerlink" href="#scale" title="Permanent link">&para;</a></h2>
 <p>Every feature has a scale:</p>
 <table>
@@ -2521,7 +2489,7 @@ words and sentences with the tool's own rules, not with the model's tokens. Thes
 <h3 id="word">Word<a class="headerlink" href="#word" title="Permanent link">&para;</a></h3>
 <p>The text is split at whitespace. Punctuation at the edges of each piece is removed
 (<code>. , ; : ! ? …</code>, quotes, brackets, dashes, <code>/</code>, <code>*</code>). What is left is a <strong>word if it
-contains at least one letter or digit</strong>; otherwise it is not counted.</p>
+contains at least one letter or digit</strong>.</p>
 <table>
 <thead>
 <tr>
@@ -2540,7 +2508,7 @@ contains at least one letter or digit</strong>; otherwise it is not counted.</p>
 </tr>
 <tr>
 <td><code>in 1999</code></td>
-<td><code>in</code>, <code>1999</code>: a number is a word</td>
+<td><code>in</code>, <code>1999</code>: a number is also treated as a word</td>
 </tr>
 <tr>
 <td><code>This — is a test ...</code></td>
@@ -2548,11 +2516,11 @@ contains at least one letter or digit</strong>; otherwise it is not counted.</p>
 </tr>
 <tr>
 <td><code>So nice😀</code>, <code>1️⃣ item</code></td>
-<td><code>So</code>, <code>nice</code>; <code>item</code>: emoji at a word's edge is removed like punctuation, and a unit of only emoji (a keycap too) is not a word. What counts as an emoji follows Unicode's definition, so ©, ® and ™ are emoji too. <code>emoji_count</code>, by contrast, counts only emoji shown as pictures, so plain ©, ® and ™ are not counted there. <code>°</code> and <code>₺</code>, which are read aloud, stay in the word</td>
+<td><code>So</code>, <code>nice</code>; <code>item</code>: emoji at a word's edge is removed. A unit of only emoji (a keycap too) is not counted as a word.</td>
 </tr>
 <tr>
-<td><code>3. kat</code> · <code>Sonuç 3.</code></td>
-<td>Turkish only: <code>3.</code> is one word (an ordinal) when a word or a comma follows it; at the end of a sentence it is <code>3</code></td>
+<td><code>3. kat</code></td>
+<td><code>3.</code>, <code>kat</code>: in Turkish, the dot of an ordinal stays in the word.</td>
 </tr>
 <tr>
 <td><code>came.Then</code></td>
@@ -2705,12 +2673,10 @@ count sentences the same way.</p>
 <li>some <strong>readability formulas</strong> follow the counting their own source prescribes
   (table below);</li>
 <li>the <strong>syntactic features</strong> (<code>syntactic</code>) use spaCy's tokens and the sentences its parser
-  finds. The dependency measures in this group (<code>arc_len_mean</code>, <code>parse_depth_mean</code>,
-  <code>head_final_ratio</code>) are computed on the dependency tree. In a dependency tree each sentence
-  has only one independent unit, the root (Robinson 1970 p.260). The tool's sentence sometimes
-  holds two trees. <code>Kalabalık dağıldı... ama kimse eve gitmedi.</code> is one sentence for the tool
-  and two trees for the parser. The word rule is the same: punctuation and tokens with no letter
-  or digit (emoji) are not words.</li>
+  finds. The dependency measures (<code>arc_len_mean</code>, <code>parse_depth_mean</code>, <code>head_final_ratio</code>) are
+  computed on the dependency tree. Each tree has only one root (Robinson 1970 p.260). So one
+  sentence of the tool can be two trees for the parser
+  (<code>Kalabalık dağıldı... ama kimse eve gitmedi.</code>).</li>
 </ul>
 <h3 id="counting-in-the-readability-formulas">Counting in the readability formulas<a class="headerlink" href="#counting-in-the-readability-formulas" title="Permanent link">&para;</a></h3>
 <p>For some readability formulas, the source itself says how words or sentences are counted.
@@ -2776,18 +2742,22 @@ general rule. Syllables are counted by pronunciation in every formula: <code>191
 yüz on sekiz", is 7 syllables; <code>%50</code> and <code>TBMM</code> are 4 each. Details:
 <a href="../limitations/">Limitations</a>.</p>
 <h3 id="a-words-tags">A word's tags<a class="headerlink" href="#a-words-tags" title="Permanent link">&para;</a></h3>
-<p>spaCy splits text by its own rules, so one word can span several tokens: <code>Ankara-İstanbul</code>
-becomes the tokens <code>Ankara</code>, <code>-</code> and <code>İstanbul</code>. The word is then counted once; its part of
-speech, morphological tags and lemma come from the first token inside it that is not
-punctuation. The Turkish lemma is the stem: Akana's dictionary entry plus derivational
-suffixes, with inflection dropped (<code>gazetecilerin</code> → <code>gazeteci</code>, <code>önemli</code> → <code>önemli</code>). The stem
-stops before voice, verbal, compound-verb and copula suffixes. Verbs are written without
--mak/-mek (<code>gel</code>). English lemmas are spaCy's.</p>
-<p>In Turkish, proper nouns are found by Akana's named entity recognizer. Every word the
-recognizer calls part of a person, place or organization name counts as a proper noun
-(<code>PROPN</code>), whatever tag spaCy gave it; so does every word of a multi-word name such as
-<code>Mustafa Kemal</code>. The
-<code>syntactic</code> group reads spaCy's tokens for the dependency parse and is not affected.</p>
+<p>Each word has a part of speech (POS tag), morphological tags and a lemma. These are set by
+three rules.</p>
+<ul>
+<li><strong>A word split into several tokens.</strong> spaCy splits text by its own rules. So
+  <code>Ankara-İstanbul</code> becomes the tokens <code>Ankara</code>, <code>-</code> and <code>İstanbul</code>. The word is still counted
+  once. Its tags and lemma come from the first token inside it that is not punctuation.</li>
+<li><strong>Lemma.</strong> The Turkish lemma is the stem. Derivational suffixes are added to Akana's
+  dictionary entry, and inflection is dropped (<code>gazetecilerin</code> → <code>gazeteci</code>, <code>önemli</code> →
+  <code>önemli</code>). The stem stops before voice, verbal, compound-verb and copula suffixes. Verbs are
+  written without -mak/-mek (<code>gel</code>). English lemmas are spaCy's.</li>
+<li><strong>Proper noun.</strong> In Turkish, proper nouns are found by Akana's named entity recognizer. Every
+  word the recognizer calls part of a person, place or organization name counts as a proper
+  noun (<code>PROPN</code>). The tag spaCy gave does not change this. Every word of a multi-word name such
+  as <code>Mustafa Kemal</code> counts as a proper noun. The <code>syntactic</code> group reads spaCy's tokens and is
+  not affected.</li>
+</ul>
 <h3 id="counting-unit-of-the-diversity-measures">Counting unit of the diversity measures<a class="headerlink" href="#counting-unit-of-the-diversity-measures" title="Permanent link">&para;</a></h3>
 <p>In the lexical diversity measures, a type is the word's lowercased surface form, so a word
 capitalized at the start of a sentence is not a separate type. Turkish is lowercased by the
@@ -2805,8 +2775,9 @@ another unit (<code>brunet_w</code>, <code>herdan_c</code>, <code>yule_k</code>)
   this purpose (Čech, Garabík &amp; Altmann 2015, p.218). The Zipf and brevity law measures in the
   same group count surface forms.</li>
 <li><strong>The <code>*_variation</code> measures.</strong> Their source defines them on lemmas (Lu 2012).</li>
-<li><strong><code>wordfreq_mean</code> and <code>wordfreq_rare_ratio</code>.</strong> The frequency list has no Turkish inflected
-  forms.</li>
+<li><strong><code>wordfreq_mean</code> and <code>wordfreq_rare_ratio</code>.</strong> The frequency list has only some Turkish
+  inflected forms (<code>kitaplar</code> is in it, <code>kitaplarımızdan</code> is not). Words are looked up by lemma
+  so that every word is matched the same way.</li>
 <li><strong><code>lemma_type_count</code> and <code>surface_per_lemma</code>.</strong> By their names.</li>
 </ul>
 <p>Lemmas come from Akana for Turkish and from spaCy for English. What a feature counts as a
@@ -2837,24 +2808,14 @@ analyses, Akana's disambiguator picks one: it ranks the analyses by their freque
 treebanks and corrects the ranking with a few rules that look at nearby words in the
 sentence.</p>
 <p><strong>The spaCy model and Akana are part of the result.</strong> If either changes, the features that
-depend on it change too. Of the 236 Turkish features, 110 depend on at least one of the two
-analyzers; the other 126 are computed with the tool's own rules alone. To reproduce a
-result, report the versions of the spaCy model and Akana along with the tool's version.
-The tool works with Python 3.10 and later, spaCy 3.8 and later 3.x versions, and Akana
-0.12.0.</p>
-<h2 id="featureparams"><code>FeatureParams</code><a class="headerlink" href="#featureparams" title="Permanent link">&para;</a></h2>
-<p>Window sizes, thresholds and sample counts live here. Details:
-<a href="../../how-to/parameters/">Change the thresholds</a>.</p>
-<p>The sentence thresholds (<code>short_sent_threshold</code>, <code>long_sent_threshold</code>) are
-<strong>measured separately for each language</strong> (TR 4/17, EN 8/32).</p>
+depend on it change too. To reproduce a result, give the versions of the tool, the spaCy
+model and Akana together.</p>
 <h2 id="the-registry">The registry<a class="headerlink" href="#the-registry" title="Permanent link">&para;</a></h2>
-<p>The registry holds, in one place, each feature's name, what it measures, its formula,
-what its value means, scale, parameters, the minimum data it needs, its citation and the tool's definitions of
-the terms in the formula. <code>describe_feature</code>, the <a href="../../../reference/">reference section</a>
-and the <a href="../../../verification-report/">verification report</a> read from it, so the
-three always agree.</p>
-<p>The registry is kept <strong>in English</strong>, so that no translation layer sits between the
-definitions and formulas and the sources, most of which are in English.</p>
+<p>The registry is the single place each feature's definition, formula and citation live.
+<code>describe_feature</code>, the <a href="../../../reference/">reference section</a> and the
+<a href="../../../verification-report/">verification report</a> read from it. The registry is
+<strong>in English</strong>. Most sources are in English, so no translation sits between the registry and
+the source when comparing them.</p>
 
 
 

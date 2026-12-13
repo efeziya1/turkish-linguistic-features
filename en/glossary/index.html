@@ -2116,7 +2116,7 @@ documentation.</p>
 <tr>
 <td><strong>feature</strong></td>
 <td>öznitelik</td>
-<td>A single number extracted from a text (<code>ttr</code>, <code>atesman</code>)</td>
+<td>A measurable property of a text (<code>ttr</code>, <code>atesman</code>)</td>
 </tr>
 <tr>
 <td><strong>key</strong></td>
@@ -2161,7 +2161,7 @@ documentation.</p>
 <tr>
 <td><strong>label</strong></td>
 <td>etiket</td>
-<td>The folder name in a corpus; author, class or experimental arm</td>
+<td>The name a text gets in a corpus, from its folder or from its file name up to the first underscore, or from the label column of a CSV; author, class or experimental arm</td>
 </tr>
 <tr>
 <td><strong>parameter</strong></td>
@@ -2171,7 +2171,7 @@ documentation.</p>
 <tr>
 <td><strong>constant</strong></td>
 <td>sabit</td>
-<td>A number fixed in a formula: MTLD's 0.72, Brunet's 0.172, the coefficients of a readability formula</td>
+<td>A number the source fixes in a formula (readability coefficients, MTLD's 0.72). Some can be changed with <code>FeatureParams</code></td>
 </tr>
 <tr>
 <td><strong>n-gram</strong></td>
@@ -2238,17 +2238,7 @@ documentation.</p>
 <tr>
 <td><strong>analyzer</strong></td>
 <td>çözümleyici</td>
-<td>The component that splits a word into morphemes; Akana in this tool</td>
-</tr>
-<tr>
-<td><strong>tagger</strong></td>
-<td>etiketleyici</td>
-<td>The component that gives words their part-of-speech tags (spaCy)</td>
-</tr>
-<tr>
-<td><strong>tokenizer</strong></td>
-<td>türceleyici</td>
-<td>The component that splits text into tokens</td>
+<td>A component that gives a text tags, lemmas or morphemes; in this tool spaCy and Akana</td>
 </tr>
 <tr>
 <td><strong>disambiguation</strong></td>
@@ -2305,7 +2295,7 @@ documentation.</p>
 <tr>
 <td><strong>sentence</strong></td>
 <td>tümce</td>
-<td>A unit ending in <code>. ? ! …</code>; <code>:</code> only when a new sentence follows</td>
+<td>A unit ending in <code>. ? ! …</code> or at a paragraph end; <code>:</code> when a capital follows</td>
 </tr>
 <tr>
 <td><strong>corpus</strong></td>
@@ -2390,7 +2380,7 @@ documentation.</p>
 <tr>
 <td><strong>threshold</strong></td>
 <td>eşik</td>
-<td>The boundary value that triggers a classification</td>
+<td>The boundary value that triggers a rule or a classification</td>
 </tr>
 <tr>
 <td><strong>percentile</strong></td>
@@ -2437,22 +2427,22 @@ documentation.</p>
 <tr>
 <td><strong>tag ratio</strong></td>
 <td>etiket oranı</td>
-<td>The share of one category of an external tag scheme</td>
+<td>The share of one category of an external tag scheme (⚫)</td>
 </tr>
 <tr>
 <td><strong>plain definition</strong></td>
 <td>yalın tanım</td>
-<td>A definition without a source</td>
+<td>A definition without a source (⚪)</td>
 </tr>
 <tr>
 <td><strong>tool-specific</strong></td>
 <td>araca özgü</td>
-<td>Formula or concept from a source; the measure and what it is applied to, from this tool</td>
+<td>Formula or concept from a source; the measure and what it is applied to, from this tool (🔧)</td>
 </tr>
 <tr>
 <td><strong>calibrated</strong></td>
 <td>kalibre edilmiş</td>
-<td>Threshold from this tool's own corpus measurement</td>
+<td>Threshold from this tool's own corpus measurement (📐)</td>
 </tr>
 <tr>
 <td><strong>primary source</strong></td>
@@ -2482,7 +2472,7 @@ documentation.</p>
 <tr>
 <td><strong>documented deviation</strong></td>
 <td>belgelenmiş sapma</td>
-<td>A difference whose reason is written down (🟡)</td>
+<td>A difference beyond the tolerance, with its reason written down (🟡)</td>
 </tr>
 <tr>
 <td><strong>open</strong></td>
@@ -2492,7 +2482,7 @@ documentation.</p>
 <tr>
 <td><strong>mismatch</strong></td>
 <td>uyuşmazlık</td>
-<td>An unexplained difference (❌)</td>
+<td>A difference beyond the tolerance with no explanation (❌)</td>
 </tr>
 <tr>
 <td><strong>relative tolerance</strong></td>
@@ -2508,11 +2498,6 @@ documentation.</p>
 <td><strong>formula comparison</strong></td>
 <td>formül karşılaştırması</td>
 <td>Tested by feeding inputs directly to the formula</td>
-</tr>
-<tr>
-<td><strong>test dataset</strong></td>
-<td>sınama veri seti</td>
-<td>Texts with known values, prepared to test software (the TOMA dataset)</td>
 </tr>
 <tr>
 <td><strong>release gate</strong></td>

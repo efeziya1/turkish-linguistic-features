@@ -840,17 +840,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#tumce-esikleri-dile-gore-uygulanr" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Tümce eşikleri dile göre uygulanır
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#hangi-oznitelik-hangi-parametreden-etkilenir" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2060,17 +2049,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#tumce-esikleri-dile-gore-uygulanr" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Tümce eşikleri dile göre uygulanır
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#hangi-oznitelik-hangi-parametreden-etkilenir" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2108,21 +2086,19 @@ değiştirilebilir.</p>
 <h2 id="kullanm">Kullanım<a class="headerlink" href="#kullanm" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">turkish_linguistic_features</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">tlf</span>
 
-<span class="n">metin</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"Kapı açıldı. Yaşlı adam yavaşça içeri girdi ve masaya oturdu. Herkes susmuş, "</span>
-         <span class="s2">"onun ne söyleyeceğini merakla beklerken dışarıda yağmur bütün gece boyunca "</span>
-         <span class="s2">"durmadan yağmaya devam etti ve sokaklar sular altında kaldı."</span><span class="p">)</span>
+<span class="n">metin</span> <span class="o">=</span> <span class="s2">"Kapı açıldı. Adam girdi. Yaşlı adam yavaşça içeri girip masaya oturdu."</span>
 
-<span class="n">p</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">FeatureParams</span><span class="p">(</span><span class="n">short_sent_threshold</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">long_sent_threshold</span><span class="o">=</span><span class="mi">25</span><span class="p">)</span>
-<span class="n">oz</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">analyze</span><span class="p">(</span><span class="n">metin</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"tr"</span><span class="p">,</span> <span class="n">params</span><span class="o">=</span><span class="n">p</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">oz</span><span class="p">[</span><span class="s2">"short_sent_ratio"</span><span class="p">],</span> <span class="n">oz</span><span class="p">[</span><span class="s2">"long_sent_ratio"</span><span class="p">])</span>
+<span class="n">oz</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">analyze</span><span class="p">(</span><span class="n">metin</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"tr"</span><span class="p">,</span> <span class="n">params</span><span class="o">=</span><span class="n">tlf</span><span class="o">.</span><span class="n">FeatureParams</span><span class="p">(</span><span class="n">short_sent_threshold</span><span class="o">=</span><span class="mi">10</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">oz</span><span class="p">[</span><span class="s2">"short_sent_ratio"</span><span class="p">])</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code>0.666667 0.0
+<div class="highlight"><pre><span></span><code>1.0
 </code></pre></div>
-<p>Metnin üç tümcesi 2, 8 ve 21 sözcüktür. Varsayılan eşiklerle (4 ve 17) sonuç <code>0.333333 0.333333</code>
-olur. Birer kısa ve uzun tümce vardır. Eşikler 10 ve 25 olunca iki tümce kısa
-sayılır, uzun tümce kalmaz.</p>
-<p>Verilmeyen alanlar varsayılan değerinde kalır. Tümce eşiklerinin varsayılanı her dil için
-ayrı ölçülmüştür — <a href="#tumce-esikleri-dile-gore-uygulanr">aşağıda</a>.</p>
+<p>Metnin tümceleri 2, 2 ve 7 sözcüktür. Kısa tümce, eşikten az sözcüklü tümcedir. Varsayılan eşik
+4 olduğu için iki tümce kısa sayılır ve <code>short_sent_ratio</code> 0.666667 çıkar. Eşik 10 yapılınca 7
+sözcüklük tümce de kısa sayılır. Üç tümcenin üçü de kısadır, değer 1.0 olur.</p>
+<p>Verilmeyen alanlar varsayılan değerinde kalır. Yalnızca tümce eşiklerinin varsayılanı dile göre
+değişir. Bu iki eşik, köşe yazılarındaki tümce uzunluklarına göre belirlenmiştir
+(<a href="../../../esik-kalibrasyonu/">Eşik kalibrasyonu</a>).</p>
 <h2 id="butun-alanlar">Bütün alanlar<a class="headerlink" href="#butun-alanlar" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -2246,8 +2222,10 @@ ayrı ölçülmüştür — <a href="#tumce-esikleri-dile-gore-uygulanr">aşağ�
 </tbody>
 </table>
 <p><code>akana_verb_suffix_diversity</code>, metnin eylemlerinden rastgele 10'ar eylem seçip her seçimde
-kaç farklı ek görüldüğünü sayar ve bunun ortalamasını verir. Üç <code>verb_suffix_*</code> alanı bu
+kaç farklı biçimbirim görüldüğünü sayar ve bunun ortalamasını verir. Üç <code>verb_suffix_*</code> alanı bu
 seçimin boyunu, sayısını ve rastgeleliğin tohumunu belirler.</p>
+<details class="warning">
+<summary>Değerlerin uyması gereken kurallar</summary>
 <p>Değerler <code>FeatureParams(...)</code> oluşturulduğu anda denetlenir. Kurallar şunlardır:</p>
 <ul>
 <li>Pencere ve örneklem boyları ile <code>max_parse_depth</code> en az 1 olmalı.</li>
@@ -2260,35 +2238,7 @@ seçimin boyunu, sayısını ve rastgeleliğin tohumunu belirler.</p>
 <p>Bir kural tutmazsa hata verilir. İleti alanın adını ve varsayılan değerini söyler:</p>
 <div class="highlight"><pre><span></span><code>ValueError: mattr_window must be a whole number of at least 1 (default 50), not 0
 </code></pre></div>
-<h2 id="tumce-esikleri-dile-gore-uygulanr">Tümce eşikleri dile göre uygulanır<a class="headerlink" href="#tumce-esikleri-dile-gore-uygulanr" title="Permanent link">&para;</a></h2>
-<p>Tablodaki iki alanın varsayılanı tek bir sayı değil, dile göre değişir. Nedeni şu: Türkçe
-tümceler İngilizce tümcelerden kısadır, aynı eşik iki dile uymaz. Türkçenin 17 sözcüklük uzun tümce
-eşiği İngilizce köşe yazılarında tümcelerin %54'ünü "uzun" sayar; kendi dilinde bu pay
-%15'tir.</p>
-<table>
-<thead>
-<tr>
-<th>Dil</th>
-<th>short</th>
-<th>long</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Türkçe</td>
-<td><strong>4</strong></td>
-<td><strong>17</strong></td>
-</tr>
-<tr>
-<td>İngilizce</td>
-<td><strong>8</strong></td>
-<td><strong>32</strong></td>
-</tr>
-</tbody>
-</table>
-<p>Değerler gazete köşe yazılarında, varsayılan tümce kuralı ve varsayılan
-sözcükle ölçülen tümce uzunluğu dağılımının 15. ve 85. yüzdeliğinden (İng. <em>percentile</em>)
-türetildi (TR: 197.942 tümce; EN: 52.668 tümce). Yöntem: <a href="../../../esik-kalibrasyonu/">Eşik kalibrasyonu</a>.</p>
+</details>
 <h2 id="hangi-oznitelik-hangi-parametreden-etkilenir">Hangi öznitelik hangi parametreden etkilenir<a class="headerlink" href="#hangi-oznitelik-hangi-parametreden-etkilenir" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="n">tlf</span><span class="o">.</span><span class="n">describe_feature</span><span class="p">(</span><span class="s2">"mattr"</span><span class="p">)[</span><span class="s2">"params"</span><span class="p">]</span>
 </code></pre></div>

@@ -1371,17 +1371,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#many-pairs-at-once" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Many pairs at once
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -2048,17 +2037,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#many-pairs-at-once" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Many pairs at once
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -2080,10 +2058,10 @@
 
 
 <h1 id="compare-two-versions">Compare two versions<a class="headerlink" href="#compare-two-versions" title="Permanent link">&para;</a></h1>
-<p>Measuring two states of the same text — before and after an edit, a
-translation against its original, a draft against the final — is the most
-direct use of this library. The comparison is fair because both states go
-through the same pipeline with the same settings.</p>
+<p>This page shows how to compare two states of the same text. They can be a text before and after
+an edit, a draft and its final version, or two translations of the same work into the same
+language. The comparison is fair when both states are analyzed in the same language with the same
+settings.</p>
 <h2 id="method">Method<a class="headerlink" href="#method" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">turkish_linguistic_features</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">tlf</span>
 
@@ -2173,7 +2151,7 @@ how far they agree. We looked at three formulas that are widely used.</p>
 <ul>
 <li><strong>Mean sentence length 26.5 → 8 words.</strong> This is the real change; two long
   sentences became three short ones.</li>
-<li><strong>Flesch Reading Ease 10.7 → 68.3.</strong> On Flesch's bands, 10.7 is
+<li><strong>Flesch Reading Ease 10.7 → 68.3.</strong> On Flesch's levels, 10.7 is
   "very difficult" (postgraduate) and 68.3 is "standard". A 58-point jump.</li>
 <li><strong>All three grade-level formulas agree on the direction</strong> and roughly on
   the size: FKGL −12.6, ARI −15.0, Coleman-Liau −10.1. Agreement in direction
@@ -2183,23 +2161,6 @@ how far they agree. We looked at three formulas that are widely used.</p>
 <li><strong><code>ttr</code> 0.68 → 0.96, but this is not meaningful.</strong> The second text is shorter,
   so TTR rose. That is length, not style.</li>
 </ul>
-<h2 id="many-pairs-at-once">Many pairs at once<a class="headerlink" href="#many-pairs-at-once" title="Permanent link">&para;</a></h2>
-<p>If you have many pairs, put the two states into two folders and give the two files of a pair
-the same name:</p>
-<div class="highlight"><pre><span></span><code>pairs/
-  before/
-    text1.txt
-    text2.txt
-  after/
-    text1.txt
-    text2.txt
-</code></pre></div>
-<div class="highlight"><pre><span></span><code><span class="n">rows</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">analyze_corpus</span><span class="p">(</span><span class="s2">"pairs/"</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"en"</span><span class="p">)</span>
-<span class="n">tlf</span><span class="o">.</span><span class="n">save_csv</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="s2">"before-after.csv"</span><span class="p">)</span>
-</code></pre></div>
-<p>In the table the <code>label</code> column is <code>before</code> or <code>after</code> and the <code>source</code> column is the file
-name; two rows with the same <code>source</code> are a pair. Folder layout:
-<a href="../corpus/">Export a corpus to CSV</a>.</p>
 
 
 

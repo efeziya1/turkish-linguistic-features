@@ -1081,17 +1081,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#featureparams" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        FeatureParams
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#oznitelik-dizini" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2314,17 +2303,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#featureparams" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        FeatureParams
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#oznitelik-dizini" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2357,9 +2335,9 @@
 
 <h1 id="kavramlar">Kavramlar<a class="headerlink" href="#kavramlar" title="Permanent link">&para;</a></h1>
 <h2 id="oznitelik">Öznitelik<a class="headerlink" href="#oznitelik" title="Permanent link">&para;</a></h2>
-<p><strong>Öznitelik</strong> (İng. <em>feature</em>), bir metinden çıkarılan tek bir sayıdır. <code>ttr</code>,
-<code>word_len_mean</code>, <code>atesman</code>: her biri bir özniteliktir. Adları küçük harfle, sözcükler alt çizgiyle
-ayrılarak yazılır.</p>
+<p><strong>Öznitelik</strong> (İng. <em>feature</em>), metnin ölçülebilir bir özelliğidir. Ortalama tümce uzunluğu
+(<code>sent_len_mean</code>), tür/türce oranı (<code>ttr</code>) ya da Ateşman okunabilirlik puanı (<code>atesman</code>) birer
+özniteliktir.</p>
 <p>Türkçedeki 236 öznitelik, dayandıkları kaynak bakımından beş türe ayrılır:</p>
 <table>
 <thead>
@@ -2403,9 +2381,6 @@ ayrılarak yazılır.</p>
 </tr>
 </tbody>
 </table>
-<p>236 anahtarın 219'unun künyesi vardır, 17'sinin yoktur. Bu ayrım, hangi özniteliğin
-kaynağında yayımlanmış bir örnekle sınanabileceğini de belirler
-(<a href="../dogrulama/">Doğrulama sistemi</a>).</p>
 <p>Araç bir okunabilirlik formülünün yalnız sonucunu vermez; formüle giren ölçüleri, sözgelimi
 ortalama tümce uzunluğunu ve sözcük başına seslem sayısını, ayrı öznitelikler olarak da
 verir. Yeni bir formül kurulurken değişken adayları bu ölçülerden ve aracın öteki
@@ -2423,7 +2398,7 @@ verir. Yeni bir formül kurulurken değişken adayları bu ölçülerden ve arac
 <tbody>
 <tr>
 <td><code>…_ratio</code></td>
-<td>0 ile 1 arası pay</td>
+<td>Pay ya da oran</td>
 <td><code>hapax_ratio</code>, <code>pos_noun_ratio</code></td>
 </tr>
 <tr>
@@ -2443,13 +2418,11 @@ verir. Yeni bir formül kurulurken değişken adayları bu ölçülerden ve arac
 </tr>
 </tbody>
 </table>
-<p>Biçimbilimsel öznitelikler iki çözümleyiciden (İng. <em>analyzer</em>) gelir. spaCy'nin
-Evrensel Bağımlılıklar etiketlerinden gelenler öneksizdir (<code>case_loc_ratio</code>), Akana'dan
-gelenler <code>akana_</code> ile başlar (<code>akana_case_loc_ratio</code>). İkisi aynı sayıyı vermez. <code>case_loc_ratio</code>
-durum etiketi taşıyan sözcükler içinde bulunma durumunun payıdır. <code>akana_case_loc_ratio</code> ise
-çözümlenen bütün sözcükler içindeki payıdır. Akana evrensel etiketlerin ayırmadığı ayrımları da
-verir. -DI ve -mIş geçmişi ayrıdır (<code>akana_tense_past_def_ratio</code>, <code>akana_tense_past_nar_ratio</code>).
-spaCy'de ikisi tek <code>tense_past_ratio</code> anahtarındadır.</p>
+<p>Biçimbilimsel öznitelikler iki çözümleyiciden (İng. <em>analyzer</em>) gelir. spaCy'den gelenlerin adı
+öneksizdir (<code>case_loc_ratio</code>), Akana'dan gelenlerin adı <code>akana_</code> ile başlar
+(<code>akana_case_loc_ratio</code>). Adları benzese de ikisi aynı sayıyı vermez, çünkü paydaları farklıdır.
+<code>case_loc_ratio</code> durum etiketi taşıyan sözcüklere, <code>akana_case_loc_ratio</code> Akana'nın çözümlediği
+bütün sözcüklere bölünür.</p>
 <p>On <code>punct_…_ratio</code> anahtarı (<code>punct_comma_ratio</code>, <code>punct_dash_ratio</code> …) her işaret
 türünün bütün noktalama işaretleri içindeki payıdır; toplamları 1 eder. Metinde kaç
 noktalama işareti olduğunu <code>punct_count</code>, metnin uzunluğuna göre ne kadar noktalama
@@ -2470,8 +2443,6 @@ sayfasındadır.</p>
 <li><code>ngram_*</code>: <code>custom_ngrams</code> ile verilen sözcük dizilerinin (İng. <em>n-grams</em>) sayaçları
   (<a href="../../nasil/tek-metin/#kendi-sozcuk-dizilerini-saymak">nasıl</a>)</li>
 </ul>
-<p><code>describe_feature("char_a_ratio")</code> çağrısında <code>formula</code> ve <code>requires</code> alanları
-<strong>grup düzeyinde</strong> genel ifadedir, tek harfe özel değildir.</p>
 <h2 id="olcek-scale">Ölçek (<code>scale</code>)<a class="headerlink" href="#olcek-scale" title="Permanent link">&para;</a></h2>
 <p>Her özniteliğin bir ölçeği (İng. <em>scale</em>) vardır:</p>
 <table>
@@ -2518,7 +2489,7 @@ kullanan diğer sayfalar buraya gönderir.</p>
 <h3 id="sozcuk">Sözcük<a class="headerlink" href="#sozcuk" title="Permanent link">&para;</a></h3>
 <p>Metin boşluklardan bölünür. Her parçanın kenarındaki noktalama atılır (<code>. , ; : ! ? …</code>,
 tırnaklar, ayraçlar, çizgiler, <code>/</code>, <code>*</code>). Kalan birim <strong>en az bir harf ya da rakam
-içeriyorsa sözcüktür</strong> (İng. <em>word</em>); içermiyorsa sayılmaz.</p>
+içeriyorsa sözcüktür</strong> (İng. <em>word</em>).</p>
 <table>
 <thead>
 <tr>
@@ -2537,7 +2508,7 @@ içeriyorsa sözcüktür</strong> (İng. <em>word</em>); içermiyorsa sayılmaz.
 </tr>
 <tr>
 <td><code>1999 yılında</code></td>
-<td><code>1999</code>, <code>yılında</code>: sayı da sözcüktür</td>
+<td><code>1999</code>, <code>yılında</code>: sayı da sözcük olarak kabul edilir</td>
 </tr>
 <tr>
 <td><code>Bu — bir deneme ...</code></td>
@@ -2545,11 +2516,11 @@ içeriyorsa sözcüktür</strong> (İng. <em>word</em>); içermiyorsa sayılmaz.
 </tr>
 <tr>
 <td><code>Çok güzel😀</code>, <code>1️⃣ madde</code></td>
-<td><code>Çok</code>, <code>güzel</code>; <code>madde</code>: sözcüğün kenarındaki emoji noktalama gibi atılır, yalnız emojiden oluşan birim (rakam emojisi de) sözcük değil. Neyin emoji olduğunu Unicode'un tanımı belirler, bu yüzden ©, ® ve ™ de emojidir. <code>emoji_count</code> ise yalnız resim olarak gösterilen emojiyi sayar, düz yazılan ©, ® ve ™ orada sayılmaz. Okunan <code>°</code> ve <code>₺</code> sözcükte kalır</td>
+<td><code>Çok</code>, <code>güzel</code>; <code>madde</code>: sözcüğün kenarındaki emoji atılır. Yalnız emojiden oluşan birim (rakam emojisi de) sözcük olarak sayılmaz.</td>
 </tr>
 <tr>
-<td><code>3. kat</code> · <code>Sonuç 3.</code></td>
-<td>Yalnız Türkçede: ardından sözcük ya da virgül gelen <code>3.</code> tek sözcüktür (sıra sayısı); tümce sonunda <code>3</code> olur</td>
+<td><code>3. kat</code></td>
+<td><code>3.</code>, <code>kat</code>: Türkçede sıra sayısının noktası sözcükte kalır.</td>
 </tr>
 <tr>
 <td><code>geldi.Sonra</code></td>
@@ -2716,12 +2687,10 @@ biçimde sayar.</p>
 <li>bazı <strong>okunabilirlik formülleri</strong> kendi kaynaklarının sayım kuralını izler
   (aşağıdaki tablo);</li>
 <li><strong>sözdizimsel öznitelikler</strong> (<code>syntactic</code>) spaCy'nin türcelerini ve ayrıştırıcısının (İng.
-  <em>parser</em>) bulduğu tümceleri kullanır. Bu gruptaki bağımlılık ölçüleri (<code>arc_len_mean</code>,
-  <code>parse_depth_mean</code>, <code>head_final_ratio</code>) bağımlılık ağacı üzerinden hesaplanır. Bağımlılık
-  ağacında her tümcenin yalnız bir bağımsız birimi (kök) vardır (Robinson 1970 s.260). Aracın
-  tümcesi bazen iki ağaç içerir. <code>Kalabalık dağıldı... ama kimse eve gitmedi.</code> araçta tek tümce,
-  ayrıştırıcıda iki ağaçtır. Sözcük kuralı aynıdır: noktalama ve içinde harf ya da rakam olmayan
-  türceler (emoji) sözcük sayılmaz.</li>
+  <em>parser</em>) bulduğu tümceleri kullanır. Bağımlılık ölçüleri (<code>arc_len_mean</code>, <code>parse_depth_mean</code>,
+  <code>head_final_ratio</code>) bağımlılık ağacından hesaplanır. Her ağacın yalnız bir kökü vardır
+  (Robinson 1970 s.260). Bu yüzden aracın bir tümcesi ayrıştırıcıda iki ağaç olabilir
+  (<code>Kalabalık dağıldı... ama kimse eve gitmedi.</code>).</li>
 </ul>
 <h3 id="okunabilirlik-formullerinde-saym">Okunabilirlik formüllerinde sayım<a class="headerlink" href="#okunabilirlik-formullerinde-saym" title="Permanent link">&para;</a></h3>
 <p>Bazı okunabilirlik formüllerinin kaynağı sözcüğün ya da tümcenin nasıl sayılacağını kendisi
@@ -2787,19 +2756,22 @@ kullanır. Seslemler (İng. <em>syllables</em>) bütün formüllerde okunuşa g�
 on sekiz" olarak 7 seslemdir. <code>%50</code> ve <code>TBMM</code> 4'er seslemdir. Ayrıntı:
 <a href="../sinirliliklar/">Sınırlılıklar</a>.</p>
 <h3 id="sozcugun-etiketi">Sözcüğün etiketi<a class="headerlink" href="#sozcugun-etiketi" title="Permanent link">&para;</a></h3>
-<p>spaCy metni kendi kurallarıyla böldüğü için bir sözcük birden çok türceye denk gelebilir. Örneğin
-<code>Ankara-İstanbul</code> sözcüğü <code>Ankara</code>, <code>-</code> ve <code>İstanbul</code> türcelerine ayrılır. Bu durumda sözcük
-bir kez sayılır; sözcük türü etiketi (İng. <em>POS tag</em>), biçimbilimsel etiketleri ve
-sözlükbirimi (İng. <em>lemma</em>) içindeki noktalama olmayan ilk türceden alınır.
-Türkçe sözlükbirim gövdedir. Akana'nın sözlük maddesine yapım ekleri eklenir, çekim ekleri atılır
-(<code>gazetecilerin</code> → <code>gazeteci</code>, <code>önemli</code> → <code>önemli</code>). Gövde çatı, eylemsi, birleşik eylem ve ek eylem
-eklerinde durur. Eylem -mak/-mek eki olmadan yazılır (<code>gel</code>).
-İngilizce sözlükbirim spaCy'ninkidir.</p>
-<p>Türkçede özel adları Akana'nın ad tanıyıcısı (İng. <em>named entity recognizer</em>) bulur. Ad
-tanıyıcının kişi, yer ya da kurum adı dediği her sözcük, spaCy hangi etiketi vermiş olursa
-olsun özel ad (<code>PROPN</code>) sayılır; <code>Mustafa Kemal</code> gibi birden çok sözcüklü bir adın her sözcüğü
-de öyle sayılır. Bağımlılık çözümlemesine dayanan <code>syntactic</code> grubu spaCy'nin türcelerini okuduğu
-için bundan etkilenmez.</p>
+<p>Her sözcüğün bir sözcük türü (İng. <em>POS tag</em>), biçimbilimsel etiketleri ve bir sözlükbirimi
+(İng. <em>lemma</em>) vardır. Bunlar üç kurala göre belirlenir.</p>
+<ul>
+<li><strong>Birden çok türceye bölünen sözcük.</strong> spaCy metni kendi kurallarıyla böler. Bu yüzden
+  <code>Ankara-İstanbul</code> sözcüğü <code>Ankara</code>, <code>-</code> ve <code>İstanbul</code> türcelerine ayrılır. Sözcük yine bir
+  kez sayılır. Etiketleri ve sözlükbirimi içindeki noktalama olmayan ilk türceden alınır.</li>
+<li><strong>Sözlükbirim.</strong> Türkçede sözlükbirim gövdedir. Akana'nın sözlük maddesine yapım ekleri
+  eklenir, çekim ekleri atılır (<code>gazetecilerin</code> → <code>gazeteci</code>, <code>önemli</code> → <code>önemli</code>). Gövde çatı,
+  eylemsi, birleşik eylem ve ek eylem eklerinde durur. Eylem -mak/-mek eki olmadan yazılır
+  (<code>gel</code>). İngilizcede sözlükbirim spaCy'ninkidir.</li>
+<li><strong>Özel ad.</strong> Türkçede özel adları Akana'nın ad tanıyıcısı (İng. <em>named entity recognizer</em>)
+  bulur. Ad tanıyıcının kişi, yer ya da kurum adı dediği her sözcük özel ad (<code>PROPN</code>) sayılır.
+  spaCy başka bir etiket vermiş olsa da sonuç değişmez. <code>Mustafa Kemal</code> gibi çok sözcüklü bir
+  adın her sözcüğü özel ad sayılır. <code>syntactic</code> grubu spaCy'nin türcelerini okuduğu için bundan
+  etkilenmez.</li>
+</ul>
 <h3 id="cesitlilik-olculerinin-saym-birimi">Çeşitlilik ölçülerinin sayım birimi<a class="headerlink" href="#cesitlilik-olculerinin-saym-birimi" title="Permanent link">&para;</a></h3>
 <p>Sözcüksel çeşitlilik (İng. <em>lexical diversity</em>) ölçülerinde tür (İng. <em>type</em>), sözcüğün
 küçük harfe çevrilmiş yüzey biçimidir. Böylece tümce başında büyük harfle yazılan sözcük ayrı
@@ -2818,8 +2790,9 @@ tek türdür.</p>
   (Čech, Garabík &amp; Altmann 2015, s.218). Aynı gruptaki Zipf ve kısalık yasası ölçüleri yüzey
   biçim sayar.</li>
 <li><strong><code>*_variation</code> ölçüleri.</strong> Kaynakları bu ölçüleri sözlükbirimle tanımlar (Lu 2012).</li>
-<li><strong><code>wordfreq_mean</code> ve <code>wordfreq_rare_ratio</code>.</strong> Sıklık listesinde Türkçe çekimli biçimler
-  yoktur.</li>
+<li><strong><code>wordfreq_mean</code> ve <code>wordfreq_rare_ratio</code>.</strong> Sıklık listesinde Türkçe çekimli biçimlerin
+  yalnız bir kısmı vardır (<code>kitaplar</code> var, <code>kitaplarımızdan</code> yok). Her sözcük listede aynı
+  yolla aransın diye sözlükbirimle aranır.</li>
 <li><strong><code>lemma_type_count</code> ve <code>surface_per_lemma</code>.</strong> Adları gereği.</li>
 </ul>
 <p>Sözlükbirimi Türkçede Akana, İngilizcede spaCy verir. Bir özniteliğin neyi tür saydığı
@@ -2852,24 +2825,13 @@ Python'dan çağrılan bir pakettir. Java gibi ek bir ortam gerektirmez. Bir sö
 Çözümlemeleri ağaç bankalarından çıkarılmış sıklıklarına göre sıralar ve tümcedeki yakın sözcüklere
 bakan birkaç kuralla düzeltir.</p>
 <p><strong>spaCy modeli ve Akana sonuçların parçasıdır.</strong> Biri değişirse ona dayanan öznitelikler de
-değişir. Türkçedeki 236 öznitelikten 110'u bu iki çözümleyiciden en az birine dayanır; kalan
-126'sı yalnız aracın kendi kurallarıyla hesaplanır. Bu yüzden bir sonucu yeniden
-üretebilmek için aracın sürümüyle birlikte spaCy modelinin ve Akana'nın sürümü de verilmelidir.
-Araç Python 3.10 ve sonrasıyla, spaCy 3.8 ve sonraki 3.x sürümleriyle ve Akana 0.12.0 ile
-çalışır.</p>
-<h2 id="featureparams"><code>FeatureParams</code><a class="headerlink" href="#featureparams" title="Permanent link">&para;</a></h2>
-<p>Pencere boyları, eşikler ve örneklem sayıları burada durur. Ayrıntı:
-<a href="../../nasil/parametreler/">Eşikleri değiştirmek</a>.</p>
-<p>Tümce eşikleri (<code>short_sent_threshold</code>, <code>long_sent_threshold</code>) <strong>her dil için ayrı
-ölçülmüştür</strong> (TR 4/17, EN 8/32).</p>
+değişir. Bir sonucu yeniden üretmek için aracın, spaCy modelinin ve Akana'nın sürümü birlikte
+verilmelidir.</p>
 <h2 id="oznitelik-dizini">Öznitelik dizini<a class="headerlink" href="#oznitelik-dizini" title="Permanent link">&para;</a></h2>
-<p>Öznitelik dizini (İng. <em>registry</em>), her özniteliğin adını, ne ölçtüğünü, formülünü,
-değerinin ne anlama geldiğini, ölçeğini, parametrelerini, hesaplanması için gereken en az veriyi, künyesini ve formüldeki
-terimlerin araçtaki tanımlarını tek bir yerde tutar. <code>describe_feature</code>,
-<a href="../../../reference/">başvuru bölümü</a> ve <a href="../../../dogrulama-raporu/">doğrulama raporu</a>
-aynı kaynaktan okur; bu yüzden üçündeki bilgi hep aynıdır.</p>
-<p>Öznitelik dizini <strong>İngilizcedir</strong>. Tanımlar, formüller ve künyeler tek dilde
-tutulur ki çoğu İngilizce olan kaynaklarla karşılaştırırken araya çeviri katmanı girmesin.</p>
+<p>Öznitelik dizini (İng. <em>registry</em>), her özniteliğin tanımının, formülünün ve künyesinin durduğu
+tek yerdir. <code>describe_feature</code>, <a href="../../../reference/">başvuru bölümü</a> ve
+<a href="../../../dogrulama-raporu/">doğrulama raporu</a> bilgiyi buradan okur. Dizin <strong>İngilizcedir</strong>.
+Kaynakların çoğu İngilizce olduğundan karşılaştırırken araya çeviri girmez.</p>
 
 
 

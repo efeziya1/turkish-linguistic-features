@@ -1641,17 +1641,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#why-nan-and-not-none" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Why nan and not None
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -2192,17 +2181,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#why-nan-and-not-none" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Why nan and not None
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -2284,10 +2262,6 @@ only punctuation is not empty: its word count is a real 0.</p>
 the whole text counts as one paragraph and <code>para_len_mean</code> becomes the word count
 of the entire text: the value is not <code>nan</code>, but it says nothing about paragraphs.
 Details: <a href="../limitations/">Limitations, paragraph features</a>.</p>
-<h2 id="why-nan-and-not-none">Why <code>nan</code> and not <code>None</code><a class="headerlink" href="#why-nan-and-not-none" title="Permanent link">&para;</a></h2>
-<p><code>nan</code> is itself a number (<code>float</code>). So every value in the returned dictionary is a number,
-and the table goes straight into <code>pandas</code>, <code>numpy</code>, R or CSV. With <code>None</code>, the column would
-stop being a numeric column and calculations on it would become harder.</p>
 
 
 

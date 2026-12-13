@@ -1428,17 +1428,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#the-sentence-thresholds-resolve-per-language" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        The sentence thresholds resolve per language
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#which-feature-depends-on-which-parameter" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2060,17 +2049,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#the-sentence-thresholds-resolve-per-language" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        The sentence thresholds resolve per language
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#which-feature-depends-on-which-parameter" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2107,21 +2085,20 @@ parameters; the tool has 22, and you can change all of them.</p>
 <h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">turkish_linguistic_features</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">tlf</span>
 
-<span class="n">metin</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"Kapı açıldı. Yaşlı adam yavaşça içeri girdi ve masaya oturdu. Herkes susmuş, "</span>
-         <span class="s2">"onun ne söyleyeceğini merakla beklerken dışarıda yağmur bütün gece boyunca "</span>
-         <span class="s2">"durmadan yağmaya devam etti ve sokaklar sular altında kaldı."</span><span class="p">)</span>
+<span class="n">metin</span> <span class="o">=</span> <span class="s2">"Kapı açıldı. Adam girdi. Yaşlı adam yavaşça içeri girip masaya oturdu."</span>
 
-<span class="n">p</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">FeatureParams</span><span class="p">(</span><span class="n">short_sent_threshold</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">long_sent_threshold</span><span class="o">=</span><span class="mi">25</span><span class="p">)</span>
-<span class="n">oz</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">analyze</span><span class="p">(</span><span class="n">metin</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"tr"</span><span class="p">,</span> <span class="n">params</span><span class="o">=</span><span class="n">p</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">oz</span><span class="p">[</span><span class="s2">"short_sent_ratio"</span><span class="p">],</span> <span class="n">oz</span><span class="p">[</span><span class="s2">"long_sent_ratio"</span><span class="p">])</span>
+<span class="n">oz</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">analyze</span><span class="p">(</span><span class="n">metin</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"tr"</span><span class="p">,</span> <span class="n">params</span><span class="o">=</span><span class="n">tlf</span><span class="o">.</span><span class="n">FeatureParams</span><span class="p">(</span><span class="n">short_sent_threshold</span><span class="o">=</span><span class="mi">10</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">oz</span><span class="p">[</span><span class="s2">"short_sent_ratio"</span><span class="p">])</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code>0.666667 0.0
+<div class="highlight"><pre><span></span><code>1.0
 </code></pre></div>
-<p>The text's three sentences have 2, 8 and 21 words. With the default thresholds (4 and 17)
-the result is <code>0.333333 0.333333</code>: one short and one long sentence. With thresholds of 10
-and 25, two sentences are short and none is long.</p>
-<p>Fields you leave out keep their default values. The default sentence thresholds were
-measured separately for each language — <a href="#the-sentence-thresholds-resolve-per-language">below</a>.</p>
+<p>The sentences of the text have 2, 2 and 7 words. A short sentence has fewer words than the
+threshold. The default threshold is 4, so two sentences are short and <code>short_sent_ratio</code> is
+0.666667. With a threshold of 10 the 7-word sentence is short too. All three sentences are
+short, and the value is 1.0.</p>
+<p>Fields you leave out keep their default values. Only the sentence thresholds have a default that
+depends on the language. These two thresholds were set from sentence lengths in newspaper
+columns (<a href="../../../threshold-calibration/">Threshold calibration</a>).</p>
 <h2 id="every-field">Every field<a class="headerlink" href="#every-field" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -2245,8 +2222,10 @@ measured separately for each language — <a href="#the-sentence-thresholds-reso
 </tbody>
 </table>
 <p><code>akana_verb_suffix_diversity</code> draws 10 verbs at random from the text, counts the different
-suffixes among them, and averages this count over many draws. The three <code>verb_suffix_*</code>
+morphemes among them, and averages this count over many draws. The three <code>verb_suffix_*</code>
 fields set the size of a draw, the number of draws and the random seed.</p>
+<details class="warning">
+<summary>Rules the values must follow</summary>
 <p>The values are checked when <code>FeatureParams(...)</code> is created. The rules are:</p>
 <ul>
 <li>Window and sample sizes and <code>max_parse_depth</code> must be at least 1.</li>
@@ -2259,35 +2238,7 @@ fields set the size of a draw, the number of draws and the random seed.</p>
 <p>If a rule fails, an error is raised. The message names the field and its default:</p>
 <div class="highlight"><pre><span></span><code>ValueError: mattr_window must be a whole number of at least 1 (default 50), not 0
 </code></pre></div>
-<h2 id="the-sentence-thresholds-resolve-per-language">The sentence thresholds resolve per language<a class="headerlink" href="#the-sentence-thresholds-resolve-per-language" title="Permanent link">&para;</a></h2>
-<p>These two fields have no single default; it depends on the language. The reason:
-Turkish sentences are shorter than English ones, so one threshold cannot serve both. The Turkish long-sentence threshold of 17 words counts 54% of
-sentences in English columns as long; in its own language the share is 15%.</p>
-<table>
-<thead>
-<tr>
-<th>Language</th>
-<th>short</th>
-<th>long</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Turkish</td>
-<td><strong>4</strong></td>
-<td><strong>17</strong></td>
-</tr>
-<tr>
-<td>English</td>
-<td><strong>8</strong></td>
-<td><strong>32</strong></td>
-</tr>
-</tbody>
-</table>
-<p>They were derived from the 15th and 85th percentiles of the sentence-length
-distribution in newspaper columns, measured with the default sentence rule and
-the default word (Turkish: 197,942 sentences; English: 52,668 sentences). Method:
-<a href="../../../threshold-calibration/">Threshold calibration</a>.</p>
+</details>
 <h2 id="which-feature-depends-on-which-parameter">Which feature depends on which parameter<a class="headerlink" href="#which-feature-depends-on-which-parameter" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="n">tlf</span><span class="o">.</span><span class="n">describe_feature</span><span class="p">(</span><span class="s2">"mattr"</span><span class="p">)[</span><span class="s2">"params"</span><span class="p">]</span>
 </code></pre></div>

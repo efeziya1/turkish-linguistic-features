@@ -2347,10 +2347,12 @@ Bir öznitelik, mümkün olduğunda birden çok yayımlanmış örnekle sınanm�
 </table>
 <p>Bugünkü durum: <strong>142 aday özniteliğin 40'ı doğrulanmış</strong> (✅), 102'si 🔍 açıktır. Türkçede 🟡 yoktur.
 İngilizcede iki öznitelik 🟡 durumundadır. <code>ari</code> kaynaktan %4,0 (0,49 puan), <code>flesch_kincaid_grade</code>
-%3,1 (0,33 puan) sapar. İkisinde de kaynak sayımı 1975'te elle yapmıştır. <code>flesch_kincaid_grade</code>
-farkının bir nedeni daha vardır. Kaynak sıralamayı ayıran noktalı virgülleri tümce sonu saymamış
-görünür, araç her noktalı virgülü sayar (<a href="../sinirliliklar/">Sınırlılıklar</a>). Parça parça
-sayılar <a href="../../../dogrulama-raporu/">doğrulama raporunun</a> ekindedir.</p>
+%3,1 (0,33 puan) sapar. Bu iki öznitelik Kincaid vd. (1975) kaynağındaki 18 pasajla karşılaştırılır. Kaynak bu pasajları
+1975'te elle saymıştır, farkın bir bölümü buradan gelir. <code>flesch_kincaid_grade</code> farkının bir
+nedeni daha vardır. Kincaid vd. noktalı virgülün genellikle bağımsız bir tümceciği ayırdığını
+yazar (s.38). Araç ise sıralamayı ayıranlar da dahil her noktalı virgülü tümce sonu sayar
+(<a href="../kavramlar/">Kavramlar</a>). En büyük farklar noktalı virgülle sıralama içeren
+pasajlardadır. Pasaj başına sayılar <a href="../../../dogrulama-raporu/">doğrulama raporunun</a> ekindedir.</p>
 <p>Bir karşılaştırma şu üç koşuldan biri tutarsa ✅ sayılır:</p>
 <ul>
 <li><strong>%1 tolerans.</strong> Fark yayımlanan değerin <strong>%1'i</strong> içindedir (göreli tolerans, İng. <em>relative
@@ -2496,20 +2498,14 @@ entropiyi bit cinsinden verir; araç doğal logaritma kullandığı için değer
 karşılaştırılır.</p>
 <p>On dört özniteliğin hepsi iki metinde de kaynakla örtüşür.</p>
 <h2 id="ksaca-ne-kadar-snanabildi">Kısaca: ne kadarı sınanabildi<a class="headerlink" href="#ksaca-ne-kadar-snanabildi" title="Permanent link">&para;</a></h2>
-<p>Türkçedeki 142 alanyazın ölçüsünün yalnız 40'ı kaynağın yayımladığı bir hesaplama örneğiyle
-karşılaştırılabildi ve hepsi kaynakla örtüşür. Bu
-özniteliklerden yalnız üçü uçtan uca, yani sözcük, seslem ve tümce sayımıyla birlikte
-sınanabildi. Kaynakların çoğu ölçüyü formülüyle tanımlar, ama formülü bir metne uygulayıp
-sonucunu yayımlamaz.</p>
-<p>Raporun dışında, uzman değerlerini içeren bir sınama veri seti (İng. <em>test dataset</em>) de
-kullanıldı: TOMA programı için yayımlanan 57 metin (Kalyoncu vd. 2026). Bu veri setinde
-aracın sözcük ve seslem sayıları uzman değerleriyle neredeyse tamamen, tümce sayıları ve
-Türkçe okunabilirlik formülleri metinlerin çoğunda örtüşür. İnsan yargısına dayanan
-değişkenlerde (Kalyoncu'nun KL ve KCO'su) araç uzman değerlerini üretmez.</p>
+<p>Türkçedeki 142 alanyazın ölçüsünün 40'ı için kaynağın yayımladığı bir hesaplama örneği vardır.
+Bu 40 özniteliğin hepsi o örnekle örtüşür. Kalanların kaynağı ölçüyü formülüyle tanımlar, ama
+formülü bir metne uygulayıp sonucunu yayımlamaz. Örtüşen 40 öznitelikten üçü uçtan uca, yani
+sözcük, seslem ve tümce sayımıyla birlikte sınanır.</p>
 <h2 id="ve-icin-tanm-arac-verir">⚪, 🔧 ve 📐 için tanımı araç verir<a class="headerlink" href="#ve-icin-tanm-arac-verir" title="Permanent link">&para;</a></h2>
-<p>Bu özniteliklerin alanyazında bir kaynağı yoktur; bir çalışmada kullanıldıklarında tanımlarının
-yazılması gerekir. Araç her özniteliğin tanımını hazır verir, yöntem bölümüne buradan
-alınabilir:</p>
+<p>Bu özniteliklerin alanyazında bir kaynağı yoktur. Tanımları araca aittir. Bir çalışmada
+kullanıldıklarında tanım yöntem bölümüne yazılır ve araca, kullanılan sürümüyle birlikte
+<a href="https://github.com/efeziya1/turkish-linguistic-features#citation">atıf verilir</a>. Tanım <code>describe_feature</code>'dan alınabilir:</p>
 <div class="highlight"><pre><span></span><code><span class="n">tlf</span><span class="o">.</span><span class="n">describe_feature</span><span class="p">(</span><span class="s2">"sent_len_entropy"</span><span class="p">)[</span><span class="s2">"formula"</span><span class="p">]</span>
 </code></pre></div>
 <div class="highlight"><pre><span></span><code>'Shannon entropy (nats) of the distribution of words per sentence'
@@ -2551,7 +2547,8 @@ alınabilir:</p>
 </tr>
 </tbody>
 </table>
-<p>Formülün kaynağı verilmeli, ama ölçü o kaynağın ölçüsü gibi gösterilmemelidir.</p>
+<p>Tablonun son sütunundaki parça (entropi formülü, eşik değeri) kendi kaynağıyla anılır. Ölçünün
+bütünü ise o kaynağa ait gibi gösterilmez.</p>
 
 
 

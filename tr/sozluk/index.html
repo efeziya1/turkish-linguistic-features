@@ -2115,7 +2115,7 @@
 <tr>
 <td><strong>öznitelik</strong></td>
 <td>feature</td>
-<td>Metinden çıkarılan tek bir sayı (<code>ttr</code>, <code>atesman</code>)</td>
+<td>Metnin ölçülebilir bir özelliği (<code>ttr</code>, <code>atesman</code>)</td>
 </tr>
 <tr>
 <td><strong>anahtar</strong></td>
@@ -2160,7 +2160,7 @@
 <tr>
 <td><strong>etiket</strong></td>
 <td>label</td>
-<td>Derlemde klasör adı; yazar, sınıf ya da deney kolu</td>
+<td>Derlemde metnin klasör adından ya da dosya adının ilk alt çizgiye kadarki kısmından ya da CSV'deki etiket sütunundan gelen ad; yazar, sınıf ya da deney kolu</td>
 </tr>
 <tr>
 <td><strong>parametre</strong></td>
@@ -2170,7 +2170,7 @@
 <tr>
 <td><strong>sabit</strong></td>
 <td>constant</td>
-<td>Formülde sabit duran sayı: MTLD'nin 0,72'si, Brunet'in 0,172'si, okunabilirlik formüllerinin katsayıları</td>
+<td>Formülde kaynağın verdiği sayı (okunabilirlik katsayıları, MTLD'nin 0,72'si). Bazıları <code>FeatureParams</code> ile değiştirilebilir</td>
 </tr>
 <tr>
 <td><strong>sözcük dizisi</strong></td>
@@ -2237,17 +2237,7 @@
 <tr>
 <td><strong>çözümleyici</strong></td>
 <td>analyzer</td>
-<td>Sözcüğü biçimbirimlerine ayıran bileşen; bu araçta Akana</td>
-</tr>
-<tr>
-<td><strong>etiketleyici</strong></td>
-<td>tagger</td>
-<td>Sözcüklere sözcük türü etiketi veren bileşen (spaCy)</td>
-</tr>
-<tr>
-<td><strong>türceleyici</strong></td>
-<td>tokenizer</td>
-<td>Metni türcelere bölen bileşen</td>
+<td>Metne etiket, sözlükbirim ya da biçimbirim veren bileşen; bu araçta spaCy ve Akana</td>
 </tr>
 <tr>
 <td><strong>belirsizlik giderme</strong></td>
@@ -2304,7 +2294,7 @@
 <tr>
 <td><strong>tümce</strong></td>
 <td>sentence</td>
-<td><code>. ? ! …</code> ile biten birim; <code>:</code> yalnız ardından yeni tümce geliyorsa</td>
+<td><code>. ? ! …</code> ile ya da paragraf sonunda biten birim; <code>:</code> ardından büyük harf gelirse</td>
 </tr>
 <tr>
 <td><strong>derlem</strong></td>
@@ -2374,7 +2364,7 @@
 <tr>
 <td><strong>hapax</strong></td>
 <td>hapax legomenon</td>
-<td>Metinde bir kez geçen sözcük</td>
+<td>Metinde yalnız bir kez geçen sözcük</td>
 </tr>
 <tr>
 <td><strong>vuruş</strong></td>
@@ -2389,7 +2379,7 @@
 <tr>
 <td><strong>eşik</strong></td>
 <td>threshold</td>
-<td>Bir sınıflamayı başlatan sınır değer</td>
+<td>Bir kuralı ya da sınıflamayı başlatan sınır değer</td>
 </tr>
 <tr>
 <td><strong>yüzdelik</strong></td>
@@ -2436,22 +2426,22 @@
 <tr>
 <td><strong>etiket oranı</strong></td>
 <td>tag ratio</td>
-<td>Dış bir etiket şemasının bir kategorisinin payı</td>
+<td>Dış bir etiket şemasının bir kategorisinin payı (⚫)</td>
 </tr>
 <tr>
 <td><strong>yalın tanım</strong></td>
 <td>plain definition</td>
-<td>Kaynağı olmayan tanım</td>
+<td>Kaynağı olmayan tanım (⚪)</td>
 </tr>
 <tr>
 <td><strong>araca özgü</strong></td>
 <td>tool-specific</td>
-<td>Formülü ya da kavramı kaynaktan, ölçünün kendisi ve hangi veriye uygulanacağı bu araçtan</td>
+<td>Formülü ya da kavramı kaynaktan, ölçünün kendisi ve hangi veriye uygulanacağı bu araçtan (🔧)</td>
 </tr>
 <tr>
 <td><strong>kalibre edilmiş</strong></td>
 <td>calibrated</td>
-<td>Eşiği bu aracın derlemlerde yaptığı ölçümden gelir</td>
+<td>Eşiği bu aracın derlemlerde yaptığı ölçümden gelir (📐)</td>
 </tr>
 <tr>
 <td><strong>birincil kaynak</strong></td>
@@ -2481,7 +2471,7 @@
 <tr>
 <td><strong>belgelenmiş sapma</strong></td>
 <td>documented deviation</td>
-<td>Fark var, nedeni yazılı (🟡)</td>
+<td>Toleransın dışında fark, nedeni yazılı (🟡)</td>
 </tr>
 <tr>
 <td><strong>açık</strong></td>
@@ -2491,7 +2481,7 @@
 <tr>
 <td><strong>uyuşmazlık</strong></td>
 <td>mismatch</td>
-<td>Nedeni açıklanmamış fark (❌)</td>
+<td>Toleransın dışında, nedeni açıklanmamış fark (❌)</td>
 </tr>
 <tr>
 <td><strong>göreli tolerans</strong></td>
@@ -2507,11 +2497,6 @@
 <td><strong>formül karşılaştırması</strong></td>
 <td>formula comparison</td>
 <td>Formüle girdiler doğrudan verilerek sınandı</td>
-</tr>
-<tr>
-<td><strong>sınama veri seti</strong></td>
-<td>test dataset</td>
-<td>Bir yazılımı sınamak için hazırlanmış, değerleri bilinen metinler (TOMA veri seti)</td>
 </tr>
 <tr>
 <td><strong>yayın kapısı</strong></td>

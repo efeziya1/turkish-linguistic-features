@@ -790,21 +790,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#describe_feature" class="md-nav__link">
+  <a href="#ornek-mattr" class="md-nav__link">
     <span class="md-ellipsis">
       
-        describe_feature
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#alanlar-ne-ise-yarar" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Alanlar ne işe yarar
+        Örnek: mattr
       
     </span>
   </a>
@@ -2060,21 +2049,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#describe_feature" class="md-nav__link">
+  <a href="#ornek-mattr" class="md-nav__link">
     <span class="md-ellipsis">
       
-        describe_feature
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#alanlar-ne-ise-yarar" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Alanlar ne işe yarar
+        Örnek: mattr
       
     </span>
   </a>
@@ -2146,43 +2124,7 @@
 
 
 <h1 id="bir-ozniteligin-kaynagn-bulmak">Bir özniteliğin kaynağını bulmak<a class="headerlink" href="#bir-ozniteligin-kaynagn-bulmak" title="Permanent link">&para;</a></h1>
-<p>Bir çalışmada kullanılan sayının nereden geldiği yazılmalıdır.
-Araç bunu hazır verir. Her özniteliğin tanımı, formülü ve künyesi (İng. <em>citation</em>) öznitelik
-dizininde (İng. <em>registry</em>) durur. <code>describe_feature</code> onu okur.</p>
-<h2 id="describe_feature"><code>describe_feature</code><a class="headerlink" href="#describe_feature" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><span class="n">tlf</span><span class="o">.</span><span class="n">describe_feature</span><span class="p">(</span><span class="s2">"mattr"</span><span class="p">)</span>
-</code></pre></div>
-<div class="highlight"><pre><span></span><code>{'key': 'mattr',
- 'group': 'lexical',
- 'group_label': 'Lexical richness &amp; frequency',
- 'description': 'moving-average TTR',
- 'formula': 'mean(ttr(w)), w = each run of mattr_window consecutive words',
- 'interpretation': 'TTR in a moving window, so it is much less affected by text '
-                   'length than ttr; higher = fewer repeated words. The window here '
-                   'is 50 words.',
- 'scale': 'ratio_0_1',
- 'inputs': ('raw_text',),
- 'params': ('mattr_window',),
- 'requires': 'at least 100 words (2 x mattr_window)',
- 'citation': 'Covington &amp; McFall (2010); default window 50 — C&amp;M recommend a window of '
-             '500 (p.97); 50 is used here so that texts of 100+ words can be measured '
-             '(mattr needs 2 × window)',
- 'references': ('Covington, M. A., &amp; McFall, J. D. (2010). Cutting the Gordian knot: '
-                'The moving-average type–token ratio (MATTR). Journal of Quantitative '
-                'Linguistics, 17(2), 94–100. DOI 10.1080/09296171003643098',),
- 'definitions': {'word': {'name': 'space_unit',
-                          'source': 'tlf',
-                          'description': 'Whitespace-separated piece of the raw text '
-                                         'with edge punctuation stripped, containing a '
-                                         "letter or digit; the library's default "
-                                         'word.'},
-                 'type': {'name': 'lowercase_surface',
-                          'source': 'tlf',
-                          'description': 'The word string lowercased by language '
-                                         '(Turkish I→ı, İ→i); inflected forms are '
-                                         'separate types.'}}}
-</code></pre></div>
-<h2 id="alanlar-ne-ise-yarar">Alanlar ne işe yarar<a class="headerlink" href="#alanlar-ne-ise-yarar" title="Permanent link">&para;</a></h2>
+<p><code>describe_feature</code> bir öznitelik için şu alanları verir:</p>
 <table>
 <thead>
 <tr>
@@ -2245,6 +2187,39 @@ dizininde (İng. <em>registry</em>) durur. <code>describe_feature</code> onu oku
 </tr>
 </tbody>
 </table>
+<p>Bir değer yayında kullanılacaksa künye ve kaynakça kaydı buradan alınabilir.</p>
+<h2 id="ornek-mattr">Örnek: <code>mattr</code><a class="headerlink" href="#ornek-mattr" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span class="n">tlf</span><span class="o">.</span><span class="n">describe_feature</span><span class="p">(</span><span class="s2">"mattr"</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>{'key': 'mattr',
+ 'group': 'lexical',
+ 'group_label': 'Lexical richness &amp; frequency',
+ 'description': 'moving-average TTR',
+ 'formula': 'mean(ttr(w)), w = each run of mattr_window consecutive words',
+ 'interpretation': 'Higher = fewer repeated words. TTR in a moving 50-word window (by '
+                   'default), so it is much less affected by text length than ttr.',
+ 'scale': 'ratio_0_1',
+ 'inputs': ('raw_text',),
+ 'params': ('mattr_window',),
+ 'requires': 'at least 100 words (2 x mattr_window)',
+ 'citation': 'Covington &amp; McFall (2010); default window 50 — C&amp;M recommend a window of '
+             '500 (p.97); 50 is used here so that texts of 100+ words can be measured '
+             '(mattr needs 2 × window)',
+ 'references': ('Covington, M. A., &amp; McFall, J. D. (2010). Cutting the Gordian knot: '
+                'The moving-average type–token ratio (MATTR). Journal of Quantitative '
+                'Linguistics, 17(2), 94–100. DOI 10.1080/09296171003643098',),
+ 'definitions': {'word': {'name': 'space_unit',
+                          'source': 'tlf',
+                          'description': 'Whitespace-separated piece of the raw text '
+                                         'with edge punctuation stripped, containing a '
+                                         "letter or digit; the library's default "
+                                         'word.'},
+                 'type': {'name': 'lowercase_surface',
+                          'source': 'tlf',
+                          'description': 'The word string lowercased by language '
+                                         '(Turkish I→ı, İ→i); inflected forms are '
+                                         'separate types.'}}}
+</code></pre></div>
 <h2 id="kunye-neyin-bilinmedigini-de-soyler">Künye neyin bilinmediğini de söyler<a class="headerlink" href="#kunye-neyin-bilinmedigini-de-soyler" title="Permanent link">&para;</a></h2>
 <p>Yukarıdaki örnekte künye şunu yazıyor:</p>
 <blockquote>
@@ -2272,13 +2247,11 @@ karşılaştırılabilir.</p>
 </code></pre></div>
 <div class="highlight"><pre><span></span><code>(None, ())
 </code></pre></div>
-<p><code>citation</code> <code>None</code> ise o anahtar <strong>bir alanyazın ölçüsü (İng. <em>literature measure</em>) değildir,</strong> yalın
-bir tanımdır (İng. <em>plain definition</em>). Örneğin <code>punct_dash_ratio</code> "tire / bütün noktalama
+<p><code>citation</code> <code>None</code> ise öznitelik bir kaynağa dayanmaz, <strong>yalın bir tanımdır</strong> (İng. <em>plain definition</em>). Örneğin <code>punct_dash_ratio</code> "tire / bütün noktalama
 işaretleri", <code>uppercase_ratio</code> "büyük harfle başlayan sözcüklerin payı", <code>lemma_type_count</code> "farklı
 sözlükbirim sayısı" demektir.
-Bir dış etiket şemasının kategorisini sayan anahtarların künyesi ise <code>None</code>
-değildir, şemayı gösterir (<code>case_loc_ratio</code> → UD; <code>akana_case_loc_ratio</code> →
-Akana).</p>
+Bir dış etiket şemasının kategorisini sayan anahtarların künyesi ise <code>None</code> değildir.
+Örneğin <code>case_loc_ratio</code>'nun künyesi UD'dir, etiketi spaCy verir.</p>
 <p>Türkçedeki 236 anahtarın <strong>17'sinin</strong> künyesi yoktur.</p>
 <h2 id="kaynakcay-olusturmak">Kaynakçayı oluşturmak<a class="headerlink" href="#kaynakcay-olusturmak" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="n">kullandiklarim</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"mattr"</span><span class="p">,</span> <span class="s2">"atesman"</span><span class="p">,</span> <span class="s2">"sent_len_mean"</span><span class="p">]</span>
@@ -2290,7 +2263,7 @@ Akana).</p>
 <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">kaynaklar</span><span class="p">):</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">r</span><span class="p">)</span>
 </code></pre></div>
-<p>Bu yalnız <strong>kullanılan</strong> özniteliklerin kaynakçasını verir — 66
+<p>Bu yalnız <strong>kullanılan</strong> özniteliklerin kaynakçasını verir — 67
 eserin tamamını değil.</p>
 <h2 id="say-gercekten-tutuyor-mu">Sayı gerçekten tutuyor mu<a class="headerlink" href="#say-gercekten-tutuyor-mu" title="Permanent link">&para;</a></h2>
 <p>Künye ölçünün kaynağını söyler; aracın sonucunun kaynakla <strong>örtüştüğünü</strong> söylemez. Onun

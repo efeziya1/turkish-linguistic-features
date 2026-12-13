@@ -2303,7 +2303,7 @@ invent a number from insufficient data — it returns <code>nan</code>.</p>
 <p>The shorter the text, the more <code>nan</code>: in a three-word text (<code>A short sentence.</code>) <strong>41 of
 202</strong> features return <code>nan</code>. That is not an error. See <strong><a href="../explanation/nan/">What NaN means</a></strong>.</p>
 <h2 id="6-see-where-a-feature-comes-from">6. See where a feature comes from<a class="headerlink" href="#6-see-where-a-feature-comes-from" title="Permanent link">&para;</a></h2>
-<p>If you use a number in your own work, you need to know where it comes from:</p>
+<p><code>describe_feature</code> gives a feature's source:</p>
 <div class="highlight"><pre><span></span><code><span class="n">d</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">describe_feature</span><span class="p">(</span><span class="s2">"mattr"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="s2">"citation"</span><span class="p">])</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="s2">"references"</span><span class="p">][</span><span class="mi">0</span><span class="p">])</span>

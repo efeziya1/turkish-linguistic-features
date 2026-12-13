@@ -2348,11 +2348,14 @@ published example.</p>
 </table>
 <p>Where things stand today: <strong>40 of the 142 candidate features are verified</strong> (✅),
 102 are 🔍 open. Turkish has no 🟡; in English two features are 🟡: <code>ari</code> deviates from the
-source by 4.0% (0.49 points), <code>flesch_kincaid_grade</code> by 3.1% (0.33 points). For both, the
-source counted by hand in 1975. The <code>flesch_kincaid_grade</code> difference has one more cause. The
-source appears not to have counted semicolons that separate list items as sentence ends, while
-the tool counts every semicolon (<a href="../limitations/">Limitations</a>). The passage-by-passage
-numbers are in the appendix of the <a href="../../../verification-report/">verification report</a>.</p>
+source by 4.0% (0.49 points), <code>flesch_kincaid_grade</code> by 3.1% (0.33 points). Both are
+compared with the 18 passages in Kincaid et al. (1975). The source counted these passages by
+hand in 1975, and part of the difference comes from that. The <code>flesch_kincaid_grade</code>
+difference has one more cause. Kincaid et al. write that a semicolon usually separates an
+independent clause (p.38). The tool counts every semicolon as a sentence end, including those
+that separate list items (<a href="../concepts/">Concepts</a>). The largest differences are in
+passages with semicolon lists. The passage-by-passage numbers are in the appendix of the
+<a href="../../../verification-report/">verification report</a>.</p>
 <p>A comparison is ✅ when one of three conditions holds:</p>
 <ul>
 <li><strong>1% tolerance.</strong> The difference is within <strong>1% of the published value</strong> (relative).
@@ -2502,19 +2505,14 @@ calculations. QUITA gives entropy in bits; the tool uses natural logarithms, so 
 converted to nats for the comparison.</p>
 <p>All fourteen features match the source on both texts.</p>
 <h2 id="in-short-how-much-could-be-checked">In short: how much could be checked<a class="headerlink" href="#in-short-how-much-could-be-checked" title="Permanent link">&para;</a></h2>
-<p>Only 40 of the 142 Turkish literature measures could be compared with a worked example
-their source published, and all of them match the source. Only three of these features could be tested end to end, that is, together with
-word, syllable and sentence counting. Most sources define a measure by its formula but do
-not apply it to a text and publish the result.</p>
-<p>Outside the report, a test dataset with expert values was also used: the 57 texts
-published for the TOMA program (Kalyoncu et al. 2026). On this dataset the tool's word and
-syllable counts agree with the expert values almost completely, and its sentence counts and
-Turkish readability formulas agree on most texts. For variables that rest on human
-judgment (Kalyoncu's KL and KCO) the tool does not reproduce the expert values.</p>
+<p>40 of the 142 Turkish literature measures have a worked example published by their source.
+All 40 match that example. For the rest, the source defines the measure by its formula but
+does not apply it to a text and publish the result. Three of the 40 are tested end to end,
+that is, together with word, syllable and sentence counting.</p>
 <h2 id="for-and-the-tool-gives-the-definition">For ⚪, 🔧 and 📐 the tool gives the definition<a class="headerlink" href="#for-and-the-tool-gives-the-definition" title="Permanent link">&para;</a></h2>
-<p>These features have no source in the literature, so if you use them in a study you have to
-define them yourself. The tool gives a ready-made definition for every feature, which you
-can take for your methods section:</p>
+<p>These features have no source in the literature. Their definitions belong to the tool. When
+one is used in a study, write its definition in the methods section and
+<a href="https://github.com/efeziya1/turkish-linguistic-features#citation">cite the tool</a> with the version used. The definition is available from <code>describe_feature</code>:</p>
 <div class="highlight"><pre><span></span><code><span class="n">tlf</span><span class="o">.</span><span class="n">describe_feature</span><span class="p">(</span><span class="s2">"sent_len_entropy"</span><span class="p">)[</span><span class="s2">"formula"</span><span class="p">]</span>
 </code></pre></div>
 <div class="highlight"><pre><span></span><code>'Shannon entropy (nats) of the distribution of words per sentence'
@@ -2556,7 +2554,8 @@ can take for your methods section:</p>
 </tr>
 </tbody>
 </table>
-<p>Cite the source of the formula, but do not present the measure as that source's own.</p>
+<p>The part in the last column (the entropy formula, the threshold value) is cited with its own
+source. The measure as a whole is not presented as that source's own.</p>
 
 
 
