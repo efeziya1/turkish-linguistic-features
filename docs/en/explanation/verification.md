@@ -55,11 +55,14 @@ published example.
 
 Where things stand today: **40 of the 142 candidate features are verified** (✅),
 102 are 🔍 open. Turkish has no 🟡; in English two features are 🟡: `ari` deviates from the
-source by 4.0% (0.49 points), `flesch_kincaid_grade` by 3.1% (0.33 points). For both, the
-source counted by hand in 1975. The `flesch_kincaid_grade` difference has one more cause. The
-source appears not to have counted semicolons that separate list items as sentence ends, while
-the tool counts every semicolon ([Limitations](limitations.md)). The passage-by-passage
-numbers are in the appendix of the [verification report](../../verification-report.md).
+source by 4.0% (0.49 points), `flesch_kincaid_grade` by 3.1% (0.33 points). Both are
+compared with the 18 passages in Kincaid et al. (1975). The source counted these passages by
+hand in 1975, and part of the difference comes from that. The `flesch_kincaid_grade`
+difference has one more cause. Kincaid et al. write that a semicolon usually separates an
+independent clause (p.38). The tool counts every semicolon as a sentence end, including those
+that separate list items ([Concepts](concepts.md)). The largest differences are in
+passages with semicolon lists. The passage-by-passage numbers are in the appendix of the
+[verification report](../../verification-report.md).
 
 A comparison is ✅ when one of three conditions holds:
 
@@ -145,22 +148,16 @@ All fourteen features match the source on both texts.
 
 ## In short: how much could be checked
 
-Only 40 of the 142 Turkish literature measures could be compared with a worked example
-their source published, and all of them match the source. Only three of these features could be tested end to end, that is, together with
-word, syllable and sentence counting. Most sources define a measure by its formula but do
-not apply it to a text and publish the result.
-
-Outside the report, a test dataset with expert values was also used: the 57 texts
-published for the TOMA program (Kalyoncu et al. 2026). On this dataset the tool's word and
-syllable counts agree with the expert values almost completely, and its sentence counts and
-Turkish readability formulas agree on most texts. For variables that rest on human
-judgment (Kalyoncu's KL and KCO) the tool does not reproduce the expert values.
+40 of the 142 Turkish literature measures have a worked example published by their source.
+All 40 match that example. For the rest, the source defines the measure by its formula but
+does not apply it to a text and publish the result. Three of the 40 are tested end to end,
+that is, together with word, syllable and sentence counting.
 
 ## For ⚪, 🔧 and 📐 the tool gives the definition
 
-These features have no source in the literature, so if you use them in a study you have to
-define them yourself. The tool gives a ready-made definition for every feature, which you
-can take for your methods section:
+These features have no source in the literature. Their definitions belong to the tool. When
+one is used in a study, write its definition in the methods section and
+[cite the tool](https://github.com/efeziya1/turkish-linguistic-features#citation) with the version used. The definition is available from `describe_feature`:
 
 ```python
 tlf.describe_feature("sent_len_entropy")["formula"]
@@ -180,4 +177,5 @@ Five examples:
 | 📐 `short_sent_ratio` | sentences shorter than 4 words / sentences (8 in English) | the threshold value — [threshold calibration](../../threshold-calibration.md) |
 | 📐 `long_sent_ratio` | sentences longer than 17 words / sentences (32 in English) | the threshold value — [threshold calibration](../../threshold-calibration.md) |
 
-Cite the source of the formula, but do not present the measure as that source's own.
+The part in the last column (the entropy formula, the threshold value) is cited with its own
+source. The measure as a whole is not presented as that source's own.

@@ -295,8 +295,9 @@ FEATURE_FORMULAS: dict[str, str] = {
     'herdan_c': 'ln(V) / ln(N)',
     'sichel_s': 'V2 / V',
     'mtld':
-        'mean(N / k_fwd, N / k_bwd), k = full factors + (1 - ttr of the remainder) / (1 - '
-        'mtld_threshold); a factor ends where the running ttr falls to mtld_threshold',
+        ('mean of N / k over a forward and a backward pass; k = factors: a factor ends '
+         'where the running ttr falls to mtld_threshold, the remainder adds (1 - its ttr) '
+         '/ (1 - mtld_threshold)'),
     'dugast_u': '(ln N)^2 / (ln N - ln V)',
     'guiraud_r': 'V / sqrt(N)',
     'cttr': 'V / sqrt(2 * N)',
@@ -305,8 +306,8 @@ FEATURE_FORMULAS: dict[str, str] = {
     'herdan_vm': 'sqrt(sum(f^2) / N^2 - 1 / V)',
     'honore_r': '100 * ln N / (1 - V1 / V)',
     'heaps_beta':
-        'slope of the least-squares fit ln V ~ ln N over the first floor(i * N / heaps_points) words, '
-        'i = 1 … heaps_points; not clipped',
+        ('slope of ln V against ln N, fitted by least squares at heaps_points equal steps '
+         'through the text'),
     'heaps_k': 'exp(intercept) of the heaps_beta fit, so that V ≈ heaps_k * N^heaps_beta',
     'heaps_r2': 'R^2 of the heaps_beta fit',
     'entropy': '-sum(p * ln p)',
@@ -316,9 +317,9 @@ FEATURE_FORMULAS: dict[str, str] = {
     'hapax_ratio': 'V1 / V',
     'hapax_token_ratio': 'V1 / N',
     'vocd_d':
-        'D of ttr = (D / n) * (sqrt(1 + 2 * n / D) - 1), least-squares fit to the mean ttr of '
-        'vocd_num_samples random samples of n words without replacement, n = vocd_sample_min … '
-        'vocd_sample_max; mean of vocd_num_runs runs',
+        ('D fitted by least squares to ttr = (D / n) * (sqrt(1 + 2 * n / D) - 1), on the '
+         'mean ttr of random samples of n = vocd_sample_min … vocd_sample_max words; mean '
+         'of vocd_num_runs runs'),
     'hdd': 'sum(1 - C(N - f, n) / C(N, n)) / n, n = hdd_sample_size, C = binomial coefficient',
     'msttr': 'mean(ttr(s)), s = each full, non-overlapping run of msttr_segment_size words',
     'noun_variation': 'distinct noun lemmas / lexical words',
@@ -356,8 +357,8 @@ FEATURE_FORMULAS: dict[str, str] = {
         'q minimizing the residual of the least-squares fit ln f(r) ~ ln(r + q), q = 0, 0.1 … 10',
     'zipf_mandelbrot_s': 'abs(slope) of the fit ln f(r) ~ ln(r + zipf_mandelbrot_q)',
     'brevity_b':
-        'b of the least-squares fit s(f) = a·f^(-b) on the syllable scale, s(f) = mean syllables of '
-        'the word forms with frequency f; classes of 5 or fewer forms are merged upwards',
+        ('b in s(f) = a·f^(-b), fitted by least squares; s(f) = mean syllables of the word '
+         'forms with frequency f; classes of 5 or fewer forms merged upwards'),
     'brevity_b_window':
         'mean(brevity_b(w)) over the windows where it is defined, w = each run of brevity_window '
         'consecutive syllabifiable words',
@@ -402,8 +403,8 @@ FEATURE_FORMULAS: dict[str, str] = {
         'mean over sentences of mean steps to the root, capped at max_parse_depth, non-word tokens '
         'removed, root excluded',
     'head_final_ratio':
-        'dependencies whose dependent comes before its head / dependencies, all sentences '
-        'pooled, non-word tokens removed, root excluded',
+        ('dependencies whose dependent comes before its head / all dependencies; root and '
+         'non-word tokens left out'),
     'sentfinal_noun_ratio': 'sentences ending in X / sentences',
     'sentfinal_propn_ratio': 'sentences ending in X / sentences',
     'sentfinal_verb_ratio': 'sentences ending in X / sentences',
@@ -479,9 +480,9 @@ FEATURE_FORMULAS: dict[str, str] = {
     'harmony_fronting_ratio':
         'words whose vowels are all front or all back / words with 2+ vowels',
     'harmony_rounding_ratio':
-        'words where every vowel after an unrounded one is unrounded and every '
-        'vowel after a rounded one is close-rounded or open-unrounded / words '
-        'with 2+ vowels',
+        ('words that follow rounding harmony / words with 2+ vowels; after an unrounded '
+         'vowel comes an unrounded one, after a rounded vowel a close rounded or an open '
+         'unrounded one'),
     'syllable_count': 'sum of syllables over syllabifiable words',
     'syllable_mean': 'mean syllables per syllabifiable word',
     'syllable_1_ratio': 'words with 1 syllable / syllabifiable words',
@@ -510,9 +511,9 @@ FEATURE_FORMULAS: dict[str, str] = {
     'polysyllabic_word_ratio': '3+ syllable words / syllabifiable words',
     'long_word_ratio': 'long words / words',
     'kalyoncu_kl':
-        '100 * words not in the list / words; a word is in the list if its form, stem or '
-        'stem + -mak/-mek is, circumflexes ignored; for a frozen form (içinde) the root of its '
-        'inflected reading (iç) is tried too; proper nouns and numbers count as in the list',
+        ("100 * words not in Kalyoncu's list / words; a word is in the list if its form, "
+         'stem or infinitive is (circumflexes ignored); proper nouns and numbers count as '
+         'in the list'),
     'kalyoncu_ttr':
         '100 * stems occurring once / words; texts longer than kalyoncu_ttr_window: mean over '
         'moving windows (step 1)',
@@ -553,9 +554,9 @@ FEATURE_FORMULAS: dict[str, str] = {
     'chars': 'letter count / the 32 letters',
     # ── custom_ngrams (dinamik grup) ───────────────────────────────
     'custom_ngrams':
-        'matches inside sentences; overlapping matches counted; UPPERCASE UD tags match any word '
-        'with that tag; other all-caps items (EV) match any word with that lemma; a trailing + '
-        '(GAZETE+) also matches words derived from that lemma (gazeteci, gazetecilik)',
+        ('count of each given n-gram within sentences, overlaps included; an all-caps item '
+         'matches a POS tag (NOUN) or a lemma (EV), and GAZETE+ also matches derived words '
+         '(gazeteci)'),
 }
 
 # Anahtar → ölçüm şartı. Sağlanmazsa değer NaN (K4).
@@ -582,7 +583,7 @@ FEATURE_REQUIRES: dict[str, str] = {
     'honore_r': 'at least 1 word occurring more than once',
     'heaps_beta': 'at least 20 words (heaps_points)',
     'heaps_k': 'at least 20 words (heaps_points)',
-    'heaps_r2': 'at least 20 words (heaps_points), and new words must appear after the first point',
+    'heaps_r2': 'at least 20 words (heaps_points), with new words after the first point',
     'entropy': 'at least 1 word',
     'yule_k': 'at least 1 word',
     'simpson_d': 'at least 2 words',
@@ -807,11 +808,9 @@ FEATURE_CITATIONS: dict[str, str] = {
         'Tweedie & Baayen (1998) p.329, eq. (12); they cite Sichel (1975), but the ratio does not '
         'appear in that article',
     'mtld':
-        'McCarthy (2005) is the dissertation that introduced the measure — its '
-        'abstract (p.vii) reads "we introduce and test a new measure of lexical '
-        'diversity: the measure of textual, lexical diversity (MTLD)"; the body of the '
-        'dissertation could not be obtained, so no page is given. The procedure '
-        'implemented follows McCarthy & Jarvis (2010) pp.383–385',
+        ('McCarthy (2005), the dissertation that introduced the measure (abstract, p.vii; '
+         'the body could not be obtained); procedure as in McCarthy & Jarvis (2010) '
+         'pp.383–385'),
     'dugast_u':
         'Dugast (1978) p.32, note 3, U = n² / (n − v) with n = log N, v = log V; the division sign '
         'is missing in print ("U = n²(n − v)"), the next line, v = n − n²/U, gives it',
@@ -851,19 +850,13 @@ FEATURE_CITATIONS: dict[str, str] = {
     # so not cited (K10, 2026-10-07, Efe).
     'sent_len_mean': 'Flesch (1948) p.223, element (1) "Average Sentence Length in Words"',
     'short_sent_ratio':
-        "This library's threshold calibration (docs/threshold-calibration.md); "
-        'TR 4, EN 8 — 15th percentile of newspaper columns under the default sentence and word '
-        'rules. Note: the '
-        'TR value coincides with Ateşman (1997) p.74, where the easiest text has a '
-        'mean sentence length of 4 words; that is a text mean, not a threshold, '
-        'so it is not the source. Calibrated on newspaper columns only',
+        ("This library's threshold calibration (docs/threshold-calibration.md): TR 4, EN "
+         "8, the 15th percentile of sentence length in newspaper columns. Ateşman's 4 "
+         'words is a text mean, not a threshold'),
     'long_sent_ratio':
-        "This library's threshold calibration (docs/threshold-calibration.md); "
-        'TR 17, EN 32 — 85th percentile of newspaper columns under the default sentence and word '
-        "rules. Ateşman's "
-        '30 was not used: that is the mean of the hardest text, not a single-sentence '
-        'threshold (in Turkish newspaper columns 30 words is above the 95th percentile, so as a '
-        'threshold it would almost never fire). Calibrated on newspaper columns only',
+        ("This library's threshold calibration (docs/threshold-calibration.md): TR 17, EN "
+         "32, the 85th percentile of sentence length in newspaper columns. Ateşman's 30 is "
+         'a text mean, not a sentence threshold'),
     'sent_len_entropy':
         'Shannon (1948) Theorem 2 — the entropy formula; applying it to the distribution of '
         "sentence lengths is this library's own decision",
@@ -881,9 +874,9 @@ FEATURE_CITATIONS: dict[str, str] = {
     'vocd_d':
         'Malvern et al. (2004) pp.56–57; procedure from McCarthy & Jarvis (2010) p.383',
     'hdd':
-        'McCarthy & Jarvis (2007) pp.465–466 (ATTR-42, p.472); the name HD-D and the 42-word '
-        'sample from McCarthy & Jarvis (2010) p.383, which reports the sum of probabilities '
-        '(0–42), this library divides it by 42',
+        ('McCarthy & Jarvis (2007) pp.465–466 (ATTR-42, p.472); name and 42-word sample '
+         'from McCarthy & Jarvis (2010) p.383, which reports the sum (0–42); divided by 42 '
+         'here'),
     'msttr':
         'Johnson (1944) p.2, the mean segmental TTR: segments of, say, 100 words, the TTR of each '
         'segment averaged',
@@ -925,16 +918,14 @@ FEATURE_CITATIONS: dict[str, str] = {
         'Piantadosi (2014) eq. (2); the same source criticizes estimating r and f(r) '
         'from the same corpus',
     'brevity_b':
-        'Zipf (1935) p.38 names the law of abbreviation and gives no formula; measured as in '
-        'Popescu et al. (2009) pp.198–200, L = a·F^(−b): length of word forms in syllables, '
-        'mean length per frequency class, classes of 5 or fewer words merged. The source merges '
-        'by hand; the rule here (merge upwards, leftover into the previous group) is consistent '
-        'with its Table 10.1. The source does not name its fitting method; nonlinear least squares '
-        'on L reproduces the computed columns of its Tables 10.1 and 10.2, a fit on ln–ln does not',
+        ('Zipf (1935) p.38 (law of abbreviation, no formula); Popescu et al. (2009) '
+         'pp.198–200, L = a·F^(−b), small classes merged; the merging rule and the '
+         "nonlinear least-squares fit on L are this library's, and reproduce its Tables "
+         '10.1–10.2'),
     'brevity_b_window':
-        'Zipf (1935) p.38; Popescu et al. (2009) pp.198–200, as in brevity_b, averaged over '
-        "sliding windows as mattr does; the windowing and the window of 500 are this library's "
-        'own decision, because the whole-text b falls as texts grow',
+        ('Zipf (1935) p.38; Popescu et al. (2009) pp.198–200, as in brevity_b, averaged '
+         "over sliding windows; the windowing and the 500-word window are this library's "
+         'own decision'),
     # ── pos ─────────────────────────────────────────────────
     'pos_noun_ratio': 'de Marneffe et al. (2021) Table 1 (UPOS tag set)',
     'pos_propn_ratio': 'de Marneffe et al. (2021) Table 1 (UPOS tag set)',
@@ -961,10 +952,9 @@ FEATURE_CITATIONS: dict[str, str] = {
         'Liu (2008) eq. (1); text level from Jing & Liu (2015) p.164, eq. (3) (MDD2)',
     'parse_depth_mean': 'Jing & Liu (2015) p.164, eq. (2) and (4) (MHD2)',
     'head_final_ratio':
-        'Liu (2010) pp.1569–1570, head-final share of all dependencies in the sample, here a '
-        'ratio instead of a percentage; the source does not mention punctuation. The Turkish '
-        '(94.1%) and English (51.2%) values in Table 3 come from other treebank annotation '
-        'schemes and are not comparison rows',
+        ('Liu (2010) pp.1569–1570: head-final share of all dependencies, here a ratio, not '
+         'a percentage; the values in its Table 3 use other annotation schemes and are not '
+         'comparison rows'),
     'sentfinal_noun_ratio': 'de Marneffe et al. (2021) Table 1 (UPOS tag set)',
     'sentfinal_propn_ratio': 'de Marneffe et al. (2021) Table 1 (UPOS tag set)',
     'sentfinal_verb_ratio': 'de Marneffe et al. (2021) Table 1 (UPOS tag set)',
@@ -1029,18 +1019,15 @@ FEATURE_CITATIONS: dict[str, str] = {
         "Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın "
         '(2007)',
     'akana_suffix_bigram_entropy':
-        "Shannon (1948) — the entropy formula; Akana (a Rust port of Zemberek's "
-        'morphotactics); tag set from Akın & Akın (2007); applying the formula to the pairs of '
-        "suffixes within a word is this library's own decision",
+        ('Shannon (1948) entropy; applying it to the suffix pairs within a word is this '
+         "library's own decision; suffixes from Akana, tag set from Akın & Akın (2007)"),
     'akana_derivational_suffix_ratio':
         "Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın "
         '(2007)',
     'akana_verb_suffix_diversity':
-        'Brezina & Pallotti (2019) p.107 (MC10: 10-verb samples; the authors call 10 '
-        'arbitrary and give MC5 for short texts) and p.108 (100 random samples); only the '
-        'within-sample variety is measured (close to MC10a, no between-sample component); '
-        "suffixes from Akana (a Rust port of Zemberek's morphotactics), tag set from "
-        'Akın & Akın (2007)',
+        ('Brezina & Pallotti (2019) pp.107–108: variety in 100 random 10-verb samples '
+         '(MC10), with no between-sample component; suffixes from Akana, tag set from Akın '
+         '& Akın (2007)'),
     'akana_tense_past_def_ratio':
         "Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın "
         '(2007)',
@@ -1120,11 +1107,10 @@ FEATURE_CITATIONS: dict[str, str] = {
         'class; vowel classes as in Göksel & Kerslake (2005) ch. 2',
     # Literature measure: Harrison et al. publish it for Turkic corpora (2026-12-04, Efe).
     'harmony_fronting_ratio':
-        'Harrison, Dras & Kapicioglu (2002) p.220, (2), level of backness harmony (share of '
-        'harmonic words), and p.222, fn. 4, monosyllables excluded; the same measure as the '
-        '"percentage of harmonic words" of their harmony calculator, Mayer et al. (2010) p.10; '
-        'fronting harmony as in Göksel & Kerslake (2005) §3.1, the exceptions of §3.4 count as '
-        'disharmonic',
+        ('Harrison, Dras & Kapicioglu (2002) p.220, (2): share of harmonic words, '
+         'monosyllables excluded (p.222, fn. 4), as in Mayer et al. (2010) p.10; fronting '
+         'harmony as in Göksel & Kerslake (2005) §3.1, the exceptions of §3.4 count as '
+         'disharmonic'),
     'harmony_rounding_ratio':
         'Göksel & Kerslake (2005) §3.1 — rounding harmony, strictly a suffix phenomenon; '
         "measuring the share of words that obey it as a whole-word pattern is this library's "
@@ -1149,9 +1135,8 @@ FEATURE_CITATIONS: dict[str, str] = {
         'Flesch (1948) Formula A; coefficient .846, unit = syllables per 100 words',
     'flesch_kincaid_grade': 'Kincaid et al. (1975) p.14, Table 3, "New"',
     'smog':
-        'McLaughlin (1969) p.643, Table 1, eq. (d). The source counts polysyllabic words in 30 '
-        'sentences taken from three parts of the text; here they are counted in the whole text '
-        'and converted to a count per 30 sentences',
+        ('McLaughlin (1969) p.643, Table 1, eq. (d); the source samples 30 sentences, here '
+         'the whole text is counted and scaled to 30 sentences'),
     'polysyllabic_word_ratio':
         'McLaughlin (1969) p.641; polysyllabic = 3+ syllables — the ratio form of '
         "SMOG's input, not the source's own measure",
@@ -1159,19 +1144,15 @@ FEATURE_CITATIONS: dict[str, str] = {
         'Smith & Senter (1967) p.8, AMRL-TR-66-220; reproduced verbatim in Kincaid et '
         'al. (1975) p.14, Table 3 ("Old")',
     'coleman_liau':
-        'Coleman & Liau (1975) p.284; the formula is a composition of two equations, '
-        'it does not appear in this form in the article. The source counts "letters per 100 '
-        'words" and does not say what counts as a word; letters are averaged over the words '
-        'with a letter and no digit, as in word_letter_mean',
+        ('Coleman & Liau (1975) p.284, its two equations combined into one; letters '
+         'averaged as in word_letter_mean'),
     'lix':
         'Björnsson (1968), as cited in Anderson (1983) p.491; levels p.494; long word = 7+ letters',
     'rix':
-        'Anderson (1983) pp.495–496, Figure; a word is a piece bounded by white space, long = 7+ '
-        'characters once hyphens, punctuation and brackets are left out; a sentence ends at . ? ! '
-        ': ;, and direct speech such as "Where?" he asked. is one sentence; 2 decimals. Not '
-        'applied: headings and captions are not left out, the whole text is counted instead of '
-        'samples, and direct speech going on with a capitalized word ("Where?" Tom asked.) '
-        'still ends the sentence',
+        ('Anderson (1983) pp.495–496, Figure; . ? ! : ; end a sentence, and direct speech '
+         'such as "Where?" he asked. is one sentence. Not applied: samples (the whole text '
+         'is counted), leaving out headings and captions, and direct speech going on with '
+         'a capital ("Where?" Tom asked.)'),
     'long_word_ratio': 'Anderson (1983) p.491; long word = 7+ letters',
     'kalyoncu_kl':
         'Kalyoncu (2025) p.71-72, nine counting rules; word list Appendix 1, pp.129-160; '
@@ -1189,17 +1170,14 @@ FEATURE_CITATIONS: dict[str, str] = {
     # ── 2026-10-07 citation search (Efe): primary sources read in tlf-kaynaklar ──
     # Dynamic group: every char_* key takes this citation (registry._citation).
     'chars':
-        'Zheng et al. (2006) Table 3, p.385, no. 7-32 "Frequency of letters (26 features)", A-Z; '
-        'here each of 32 letters (the Turkish and English alphabets together, the same in both '
-        'languages) as a share of all 32',
+        ('Zheng et al. (2006) p.385, Table 3, no. 7–32 (letter frequencies A–Z); here the '
+         '32 letters of both alphabets, each as a share of all 32'),
     'word_len_mean':
         'Zheng et al. (2006) Table 3, p.385, no. 57 "Average word length"; the table does not '
         'give the unit, characters are used because nos. 55–56 measure words in characters',
     'word_letter_mean':
-        'Mendenhall (1887) p.237 "mean word-length"; letters per word, p.239 ("counting the '
-        'number of letters in every word") and p.241. The source does not say what counts as '
-        "a word; apostrophes and hyphens are not letters, and a word with a digit (1962'de, "
-        '451) is left out',
+        ('Mendenhall (1887) pp.237, 239, 241: mean word length in letters; apostrophes and '
+         'hyphens are not letters, and words with a digit are left out'),
     'sent_len_median': 'Yule (1939) p.369, median sentence length alongside the mean',
     'sent_len_std':
         'Yule (1939) p.371, standard deviation of the sentence-length distributions; '
@@ -1283,8 +1261,8 @@ FEATURE_CITATIONS: dict[str, str] = {
 # grade levels are copied from the source tables.
 FEATURE_INTERPRETATIONS: dict[str, str] = {
     # lexical — Covington & McFall (2010) abstract; McCarthy & Jarvis (2010) pp.381-382, 383
-    'mattr': 'TTR in a moving window, so it is much less affected by text length than ttr; '
-             'higher = fewer repeated words. The window here is 50 words.',
+    'mattr': ('Higher = fewer repeated words. TTR in a moving 50-word window (by default), so '
+              'it is much less affected by text length than ttr.'),
     'mtld': 'Higher = a more varied vocabulary. In McCarthy & Jarvis\'s tests it was the only '
             'diversity index that did not vary with text length.',
     'vocd_d': 'Higher = a more varied vocabulary; D values usually fall between 10 and 100. It '
@@ -1296,8 +1274,8 @@ FEATURE_INTERPRETATIONS: dict[str, str] = {
     'summer_s': 'Higher = a more varied vocabulary.',
     'dugast_u': 'Higher = a more varied vocabulary.',
     'brunet_w': 'Lower = a richer vocabulary.',
-    'msttr': 'Higher = a more varied vocabulary. TTR is averaged over segments of the same size '
-             '(100 words), so it depends less on text length than ttr does.',
+    'msttr': ('Higher = a more varied vocabulary. TTR is averaged over 100-word segments (by '
+              'default), so it depends less on text length than ttr.'),
     'simpson_d': 'Higher = more repetition, a less varied vocabulary.',
     'entropy': 'Higher = word use spread more evenly over more words, a more varied vocabulary.',
     # morphological — Xanthos & Gillis (2010) pp.12-13, 18-19 (preprint)
@@ -1308,9 +1286,8 @@ FEATURE_INTERPRETATIONS: dict[str, str] = {
     'heaps_beta': 'Higher = new words keep appearing as the text goes on; near 1, almost every '
                   'word is new.',
     # frequency_structure — QUITA §6.1.2, §6.1.7, §6.1.8, §6.2.5; Popescu, Čech & Altmann (2011)
-    'h_point': 'A rank: the word at this rank occurs as many times as its rank (h = 12: the 12th '
-               'most frequent word occurs 12 times). The words up to this rank are mostly '
-               'function words, the words after it mostly content words.',
+    'h_point': ("The rank where a word's frequency equals its rank. The words before it are "
+                'mostly function words, the words after it mostly content words.'),
     'gini_coef': '0 when every word occurs once (the richest vocabulary); higher = word use '
                  'concentrated on fewer words.',
     'lambda_pa': 'Higher = a richer vocabulary; it also reflects how neighboring frequencies '
@@ -1318,21 +1295,19 @@ FEATURE_INTERPRETATIONS: dict[str, str] = {
     'thematic_concentration': 'Higher = the text is more focused on its topic: some content words '
                               'are used as often as the most common function words.',
     'zipf_exponent': 'Higher = frequency more concentrated on the few most frequent words.',
-    'brevity_b': 'Higher = frequent words are much shorter than rare ones. In this library\'s '
-                 'measurements it falls as the text grows; compare texts of different length '
-                 'with brevity_b_window.',
+    'brevity_b': ('Higher = frequent words are much shorter than rare ones. It falls as the text '
+                  'grows; for texts of different length use brevity_b_window.'),
     # pos and syntactic — QUITA §6.2.2; Liu (2008) abstract; Jing & Liu (2015) abstract
     'activity_ratio': 'Higher = more verbs than adjectives (an active, eventful style); lower = a '
                       'more descriptive style.',
     'arc_len_mean': 'Higher = words sit farther from the words they depend on, which makes '
                     'sentences harder to process. Liu found averages below 4 words across 20 '
                     'languages.',
-    'parse_depth_mean': 'Higher = deeper sentence trees (syntactic complexity in the hierarchical '
-                        'dimension); like arc_len_mean, it grows with sentence length.',
-    'head_final_ratio': 'Higher = more words come before the words they depend on (head-final '
-                        'order); in Turkish it falls as inverted word order grows. Turkish and '
-                        'English values come from different annotation schemes and are not '
-                        'comparable.',
+    'parse_depth_mean': ('Higher = deeper sentence trees, a more complex hierarchy; like arc_len_mean, it '
+                         'grows with sentence length.'),
+    'head_final_ratio': ('Higher = more words come before the words they depend on (head-final order); in '
+                         'Turkish it falls with inverted word order. Not comparable between Turkish and '
+                         'English (different annotation schemes).'),
     # readability — Ateşman (1997) p.74; Bezirci & Yılmaz (2010) p.371; Çetinkaya (2010) p.88,
     # Table 13; Kalyoncu (2025) pp.102-105, Tables 36-39; Flesch (1948) p.230, Table 5;
     # Kincaid et al. (1975); McLaughlin (1969) p.639; Smith & Senter (1967); Coleman & Liau (1975)
@@ -1610,6 +1585,10 @@ BIBLIOGRAPHY: dict[str, str] = {
     'Yule (1944)':
         'Yule, G. U. (1944). The Statistical Study of Literary Vocabulary. '
         'Cambridge University Press.',
+    'Zhou et al. (2025)':
+        'Zhou, Y., Jiang, J., & Liu, H. (2025). Language universals in sentence length: '
+        'Comparing sentence length distributions of 10 languages. Cognitive Science, 49(9), '
+        'e70115. DOI 10.1111/cogs.70115',
     'Akana':
         'Akana — a Rust port of the Zemberek morphological analyzer, with Python '
         'bindings (Altai Yapay Zeka Teknolojileri A.Ş.). Version 0.12.0. '

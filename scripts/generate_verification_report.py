@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import math
 from pathlib import Path
+from typing import Any
 
 import turkish_linguistic_features as tlf
 from turkish_linguistic_features.features.lexical import brunet_w
@@ -517,19 +518,17 @@ _KINCAID_GEREKCE_ARI = _iki(
     "spaces is correct.",
 )
 _KINCAID_GEREKCE_FKGL = _iki(
-    "İki kaynağı var. Kaynak sayımı 1975'te elle yaptı. Ayrıca sıralamayı "
-    "ayıran noktalı virgülleri tümce sonu saymamış görünüyor. Araç her noktalı "
-    "virgülü tümce sonu sayar. Kincaid vd. (s.38) noktalı virgülün genellikle "
-    "bağımsız tümceciği gösterdiğini yazar, ama bu ayrım insan yargısı "
-    "gerektirir (Sınırlılıklar sayfası). En büyük iki sapma noktalı virgülle "
+    "İki nedeni var. Kaynak sayımı 1975'te elle yaptı. Ayrıca Kincaid vd. (s.38) "
+    "noktalı virgülün genellikle bağımsız bir tümceciği ayırdığını yazar. Araç ise "
+    "sıralamayı ayıranlar da dahil her noktalı virgülü tümce sonu sayar (Kavramlar "
+    "sayfası). En büyük iki sapma noktalı virgülle "
     "sıralama içeren pasajlardadır: 12 (-4,28) ve 5 (-1,05). Pasaj başına sapma "
     "18'in 15'inde 0,6'nın altındadır. Ortalamalar arasındaki fark 0,33 sınıf "
     "düzeyidir. Bu fark okunabilirlik sınıflandırmasını değiştirmeyecek kadar küçüktür.",
-    "Two causes. The source counted by hand in 1975. It also appears not to "
-    "have counted semicolons that separate list items as sentence ends. The "
-    "tool counts every semicolon as a sentence end. Kincaid et al. (p.38) write "
-    "that a semicolon usually marks an independent clause, but that distinction "
-    "needs human judgment (Limitations page). The two largest deviations are in "
+    "Two causes. The source counted by hand in 1975. Also, Kincaid et al. (p.38) "
+    "write that a semicolon usually separates an independent clause. The tool "
+    "counts every semicolon as a sentence end, including those that separate list "
+    "items (Concepts page). The two largest deviations are in "
     "passages with lists separated by semicolons: 12 (-4.28) and 5 (-1.05). The "
     "per-passage deviation is below 0.6 in 15 of the 18 passages. The difference "
     "between the means is 0.33 grade levels, too small to change the readability "
@@ -626,12 +625,12 @@ KARSILASTIRMALAR: dict[str, list[Karsilastirma]] = {
         # Tablo 1'in kendi bastığı ortalama (X = 12,3). Pasaj bazında
         # ayrıntı raporun sonundaki ek tabloda.
         Karsilastirma("Kincaid et al. (1975) p.8, Table 1",
-                      "Appendix A · 18 passages, mean", _KINCAID_ORT_ARI,
+                      _iki("Appendix A · 18 pasaj, ortalama", "Appendix A · 18 passages, mean"), _KINCAID_ORT_ARI,
                       lambda: _kincaid_ort("ari"), _KINCAID_GEREKCE_ARI),
     ],
     "flesch_kincaid_grade": [
         Karsilastirma("Kincaid et al. (1975) p.12, Table 2",
-                      "Appendix A · 18 passages, mean", _KINCAID_ORT_FKGL,
+                      _iki("Appendix A · 18 pasaj, ortalama", "Appendix A · 18 passages, mean"), _KINCAID_ORT_FKGL,
                       lambda: _kincaid_ort("fkgl"), _KINCAID_GEREKCE_FKGL),
     ],
     "activity_ratio": [
@@ -710,8 +709,8 @@ def _tc_hesapla(anahtar: str, N: int, V: int) -> float:
 def _tc_ornek(i: int) -> dict[str, str]:
     N, V = _TC_N[i], _TC_V[i]
     if i == len(_TC_N) - 1:
-        return _iki(f"Tablo 1 · toplam · N={N}, V={V}", f"Table 1 · total · N={N}, V={V}")
-    return _iki(f"Tablo 1 · blok {i + 1} · N={N}, V={V}", f"Table 1 · block {i + 1} · N={N}, V={V}")
+        return _iki(f"Table 1 · toplam · N={N}, V={V}", f"Table 1 · total · N={N}, V={V}")
+    return _iki(f"Table 1 · blok {i + 1} · N={N}, V={V}", f"Table 1 · block {i + 1} · N={N}, V={V}")
 
 
 for _anahtar, (_basamak, _degerler) in _TC_DEGER.items():
@@ -760,11 +759,11 @@ def _yule_hapax_t24() -> float:
 
 
 KARSILASTIRMALAR.setdefault("yule_k", []).append(
-    Karsilastirma("Yule (1944) p.57", _iki("Tablo 2.4 · Macaulay, adlar · S1=8045, S2=183963",
+    Karsilastirma("Yule (1944) p.57", _iki("Table 2.4 · Macaulay, adlar · S1=8045, S2=183963",
                                          "Table 2.4 · Macaulay, nouns · S1=8045, S2=183963"),
                   27.2, _yule_k_t24, _YULE_GEREKCE, tur=FORMUL, basamak=1))
 KARSILASTIRMALAR.setdefault("hapax_ratio", []).append(
-    Karsilastirma("Yule (1944) p.17", _iki("Tablo 2.4 · Macaulay, adlar · V1=990, V=2048",
+    Karsilastirma("Yule (1944) p.17", _iki("Table 2.4 · Macaulay, adlar · V1=990, V=2048",
                                          "Table 2.4 · Macaulay, nouns · V1=990, V=2048"),
                   0.483, _yule_hapax_t24, _YULE_GEREKCE, tur=FORMUL, basamak=3))
 
@@ -843,10 +842,10 @@ def _yule39(anahtar: str) -> float:
 
 
 KARSILASTIRMALAR.setdefault("sent_len_mean", []).append(
-    Karsilastirma("Yule (1939) p.371", _iki("Bacon · Tablo A · 936 tümce", "Bacon · Table A · 936 sentences"),
+    Karsilastirma("Yule (1939) p.371", _iki("Bacon · Table A · 936 tümce", "Bacon · Table A · 936 sentences"),
                   48.45, lambda: _yule39("sent_len_mean"), _YULE39_GEREKCE, tur=FORMUL, basamak=2))
 KARSILASTIRMALAR.setdefault("sent_len_std", []).append(
-    Karsilastirma("Yule (1939) p.371", _iki("Bacon · Tablo A · 936 tümce", "Bacon · Table A · 936 sentences"),
+    Karsilastirma("Yule (1939) p.371", _iki("Bacon · Table A · 936 tümce", "Bacon · Table A · 936 sentences"),
                   32.38, lambda: _yule39("sent_len_std"), _YULE39_GEREKCE, tur=FORMUL, basamak=2))
 
 
@@ -865,7 +864,7 @@ def _liu_japonca() -> float:
 
 
 KARSILASTIRMALAR.setdefault("head_final_ratio", []).append(
-    Karsilastirma("Liu (2010) p.1570", _iki("Tablo 2 · Japonca · 97040 baş-son, 11937 baş-ilk",
+    Karsilastirma("Liu (2010) p.1570", _iki("Table 2 · Japonca · 97040 baş-son, 11937 baş-ilk",
                                           "Table 2 · Japanese · 97040 head-final, 11937 head-initial"),
                   0.89, _liu_japonca, tur=FORMUL, basamak=2))
 
@@ -887,10 +886,10 @@ _QUITA_T4 = [("her", 16, "PRON"), ("the", 16, "DET"), ("wise", 8, "ADJ"), ("thru
              ("on", 4, "ADP"), ("were", 4, "AUX"), ("but", 4, "CCONJ"), ("and", 4, "CCONJ"),
              ("a", 3, "DET"), ("all", 3, "DET"), ("pretty", 3, "ADJ"), ("to", 3, "PART")]
 _QUITA_TC_GEREKCE = _iki(
-    "QUITA tematik sözcükleri elle seçiyor (s.50); satırda sözcüklere gerçek türleri verildi, tlf "
+    "QUITA tematik sözcükleri elle seçiyor (s.50); satırda sözcüklere gerçek türleri verildi, araç "
     "aynı sözcükleri seçiyor.",
     "QUITA picks the thematic words by hand (p.50); the row gives the words their real parts of "
-    "speech, and tlf picks the same words.")
+    "speech, and the tool picks the same words.")
 
 
 def _quita_tematik(liste: list[tuple[str, int, str]], h: float, ikincil: bool) -> float:
@@ -904,26 +903,26 @@ def _quita_tematik(liste: list[tuple[str, int, str]], h: float, ikincil: bool) -
 
 
 _QUITA_TC3_GEREKCE = _iki(
-    _QUITA_TC_GEREKCE["tr"] + " Kaynağın hesabı (s.51) iki terimi topluyor: 2·(3·7)/198 = 42/198 ve "
+    "Kaynağın hesabı (s.51) iki terimi topluyor: 2·(3·7)/198 = 42/198 ve "
     "2·(1·6)/198 = 12/198. Kaynak ikinci terimde 2 çarpanını atlamış ve 48/198 = 0,242424 basmış. "
     "Kendi girdileri 54/198 = 0,272727 verir; aracın değeri bu.",
-    _QUITA_TC_GEREKCE["en"] + " The source's calculation (p.51) adds two terms: 2·(3·7)/198 = "
+    "The source's calculation (p.51) adds two terms: 2·(3·7)/198 = "
     "42/198 and 2·(1·6)/198 = 12/198. The source dropped the factor 2 in the second term and "
     "printed 48/198 = 0.242424. Its own inputs give 54/198 = 0.272727, which is the tool's value.")
 
 KARSILASTIRMALAR.setdefault("thematic_concentration", []).extend([
-    Karsilastirma("QUITA §6.2.5 p.51", _iki("Text 3 · Tablo 6.7 · h=5.5", "Text 3 · Table 6.7 · h=5.5"),
+    Karsilastirma("QUITA §6.2.5 p.51", _iki("Text 3 · Table 6.7 · h=5.5", "Text 3 · Table 6.7 · h=5.5"),
                   0.242424, lambda: _quita_tematik(_QUITA_T3, 5.5, False), _QUITA_TC3_GEREKCE,
                   tur=FORMUL, aritmetik=54 / 198),
-    Karsilastirma("QUITA §6.2.5 p.51", _iki("Text 4 · Tablo 6.8 · h=6", "Text 4 · Table 6.8 · h=6"),
+    Karsilastirma("QUITA §6.2.5 p.51", _iki("Text 4 · Table 6.8 · h=6", "Text 4 · Table 6.8 · h=6"),
                   0.166667, lambda: _quita_tematik(_QUITA_T4, 6.0, False), _QUITA_TC_GEREKCE,
                   tur=FORMUL, basamak=6),
 ])
 KARSILASTIRMALAR.setdefault("secondary_thematic_concentration", []).extend([
-    Karsilastirma("QUITA §6.2.6 p.54", _iki("Text 3 · Tablo 6.9 · h=5.5", "Text 3 · Table 6.9 · h=5.5"),
+    Karsilastirma("QUITA §6.2.6 p.54", _iki("Text 3 · Table 6.9 · h=5.5", "Text 3 · Table 6.9 · h=5.5"),
                   0.223864, lambda: _quita_tematik(_QUITA_T3, 5.5, True), _QUITA_TC_GEREKCE,
                   tur=FORMUL, basamak=6),
-    Karsilastirma("QUITA §6.2.6 p.54", _iki("Text 4 · Tablo 6.10 · h=6", "Text 4 · Table 6.10 · h=6"),
+    Karsilastirma("QUITA §6.2.6 p.54", _iki("Text 4 · Table 6.10 · h=6", "Text 4 · Table 6.10 · h=6"),
                   0.147727, lambda: _quita_tematik(_QUITA_T4, 6.0, True), _QUITA_TC_GEREKCE,
                   tur=FORMUL, basamak=6),
 ])
@@ -951,14 +950,14 @@ def _flesch_tablo4(tumce_uzunlugu: int, hece_yuzde: int) -> float:
 
 
 KARSILASTIRMALAR.setdefault("flesch_reading_ease", []).extend([
-    Karsilastirma("Flesch (1948) p.227", _iki("Tablo 4 · New Yorker · 20 sözcük/tümce, 148 seslem/100",
+    Karsilastirma("Flesch (1948) p.227", _iki("Table 4 · New Yorker · 20 sözcük/tümce, 148 seslem/100",
                                             "Table 4 · New Yorker · 20 words/sentence, 148 syllables/100"),
                   61, lambda: _flesch_tablo4(20, 148), tur=FORMUL, basamak=0),
     Karsilastirma("Flesch (1948) p.227",
-                  _iki("Tablo 4 · Reader's Digest · 16 sözcük/tümce, 145 seslem/100",
+                  _iki("Table 4 · Reader's Digest · 16 sözcük/tümce, 145 seslem/100",
                        "Table 4 · Reader's Digest · 16 words/sentence, 145 syllables/100"),
                   68, lambda: _flesch_tablo4(16, 145), tur=FORMUL, basamak=0),
-    Karsilastirma("Flesch (1948) p.232", _iki("Tablo 7 · New Yorker · 18 sözcük/tümce, 145 seslem/100",
+    Karsilastirma("Flesch (1948) p.232", _iki("Table 7 · New Yorker · 18 sözcük/tümce, 145 seslem/100",
                                             "Table 7 · New Yorker · 18 words/sentence, 145 syllables/100"),
                   66, lambda: _flesch_tablo4(18, 145), tur=FORMUL, basamak=0),
 ])
@@ -1251,7 +1250,7 @@ karşılaştırır. Durumların, toleransın ve kanıt türlerinin anlamı:
 [Doğrulama sistemi](tr/aciklama/dogrulama.md).
 
 ✅ örtüşen · 🟡 belgelenmiş sapma · 🔍 açık · ❌ uyuşmazlık · ⚪ yalın tanım ·
-⚫ etiket oranı · 🔧 araca özgü · 📐 kalibre edilmiş. Tolerans: yayımlanan değerin %1'i ya da kaynağın bastığı ondalıkta eşitlik.
+⚫ etiket oranı · 🔧 araca özgü · 📐 kalibre edilmiş. Tolerans: yayımlanan değerin %1'i, kaynağın bastığı ondalıkta eşitlik ya da kaynağın kendi girdilerinin verdiği sonuç.
 
 Sayılar testlerin denetlediği karşılaştırma tablosundan üretilir; rapor elle düzenlenmez.
 
@@ -1269,7 +1268,7 @@ source it rests on**. What the statuses, the tolerance and the kinds of evidence
 [The verification system](en/explanation/verification.md).
 
 ✅ match · 🟡 documented deviation · 🔍 open · ❌ mismatch · ⚪ plain definition ·
-⚫ tag ratio · 🔧 tool-specific · 📐 calibrated. Tolerance: 1% of the published value, or equality at the decimals the source printed.
+⚫ tag ratio · 🔧 tool-specific · 📐 calibrated. Tolerance: 1% of the published value, equality at the decimals the source printed, or the result of the source's own inputs.
 
 The numbers are generated from the comparison table the tests check; the report is not
 edited by hand.
@@ -1321,8 +1320,8 @@ _METIN = {
         "olculen_basligi": "\n### Sayısal karşılaştırması olanlar\n\n",
         "olculen_sutun": "| Anahtar | Kaynak | Örnek | Kanıt | Beklenen "
                          "| Araç | Fark | Durum |\n",
-        "sapma": "\n**`{anahtar}` sapması:** {gerekce}\n",
-        "not": "\n**`{anahtar}` notu:** {gerekce}\n",
+        "sapma": "\n**{anahtar} sapması:** {gerekce}\n",
+        "not": "\n**{anahtar} notu:** {gerekce}\n",
         "kalan_basligi": "\n### 🔍 Açık — doğrulanabilir, henüz doğrulanmadı\n\n",
         "kalan_ozet": "{n} anahtar. Kaynak formülü ya da özniteliği yayımlamış, ama onu bir "
                       "metne uygulayıp sonucunu vermemiş.\n\n",
@@ -1331,7 +1330,7 @@ _METIN = {
         "disi_ozet": "{n} anahtar. Bunlarda aranacak yayımlanmış bir sayı yoktur.\n\n",
         "hece": "\n## Seslemlere ayırma — {tam}/{top}\n\n"
                 "Türkçe seslem sayısı ünlü sayımından gelir. Aşağıdaki karşılaştırma "
-                "aracın Türkçe heceleyicisini TDK'nın örnekleriyle sınar. Sınanan "
+                "aracın Türkçe seslemlere ayırma kuralını TDK'nın örnekleriyle sınar. Sınanan "
                 "**sayı değil bölütlemedir**. Yanlış yerden bölünmüş bir sözcük doğru "
                 "sayıda seslem verebilir, sayı karşılaştırması onu yakalamaz.\n\n"
                 "Kaynak: TDK, \"Hece Yapısı ve Satır Sonunda Kelimelerin "
@@ -1355,7 +1354,8 @@ _METIN = {
                         "**{ari_max}** (pasaj {ari_n}). FKGL ortalama mutlak "
                         "fark **{fkgl_ort}**, en büyük **{fkgl_max}** "
                         "(pasaj {fkgl_n}). FRE düzeyinin aralığında: "
-                        "**{bant_ici}/{bant_top}**.\n",
+                        "**{bant_ici}/{bant_top}** (pasaj 18'in düzeyi kaynakta yok).\n",
+        "bant_ici": "içinde", "bant_disi": "dışında",
     },
     "en": {
         "dil_adi": {"tr": "Turkish", "en": "English"},
@@ -1375,8 +1375,8 @@ _METIN = {
         "olculen_basligi": "\n### Keys with a numeric comparison\n\n",
         "olculen_sutun": "| Key | Source | Example | Evidence | Expected "
                          "| Tool | Diff | Status |\n",
-        "sapma": "\n**`{anahtar}` deviation:** {gerekce}\n",
-        "not": "\n**`{anahtar}` note:** {gerekce}\n",
+        "sapma": "\n**{anahtar} deviation:** {gerekce}\n",
+        "not": "\n**{anahtar} note:** {gerekce}\n",
         "kalan_basligi": "\n### 🔍 Open — verifiable, not yet verified\n\n",
         "kalan_ozet": "{n} {keys}. The source published the formula or the feature but did not "
                       "apply it to a text and print the result.\n\n",
@@ -1410,7 +1410,9 @@ _METIN = {
                         "largest **{ari_max}** (passage {ari_n}). FKGL mean "
                         "absolute difference **{fkgl_ort}**, largest "
                         "**{fkgl_max}** (passage {fkgl_n}). Inside the range of "
-                        "the FRE level: **{bant_ici}/{bant_top}**.\n",
+                        "the FRE level: **{bant_ici}/{bant_top}** (the source gives no level "
+                        "for passage 18).\n",
+        "bant_ici": "inside", "bant_disi": "outside",
     },
 }
 
@@ -1422,16 +1424,15 @@ def kincaid_satirlari() -> list[dict[str, object]]:
     for n in range(1, 19):
         bant = _KINCAID_T1_BANT[n]
         if bant is None:
-            durum = "—"
+            ici = None
         else:
             lo, hi = _FRE_BANDI[bant]
             ici = lo <= d[n]["fre"] <= hi
-            durum = f"{bant} {'✅' if ici else '❌'}"
         satirlar.append({
             "no": n, "vurus": int(d[n]["vurus"]), "kelime": int(d[n]["kelime"]),
             "ari_k": _KINCAID_T1_ARI[n], "ari_b": d[n]["ari"],
             "fkgl_k": _KINCAID_T2_FKGL[n], "fkgl_b": d[n]["fkgl"],
-            "bant": durum,
+            "bant": bant, "ici": ici,
         })
     return satirlar
 
@@ -1529,20 +1530,28 @@ def uret(dil: str = "tr") -> str:
                 parcalar.append(
                     f"| `{s['anahtar']}` | {s['kaynak']} | {_dilde(s['ornek'], dil)} "
                     f"| {kanit.get(s['tur'], s['tur'])} "
-                    f"| {s['beklenen']:.3f} | {s['bizim']:.3f} | {s['fark']:+.3f} "
+                    f"| {s['beklenen']:.3f} | {s['bizim']:.3f} "
+                    f"| {(s['fark'] if abs(s['fark']) >= 5e-4 else 0.0):+.3f} "
                     f"| {_SIMGE[s['durum']]} |\n")
             # Aynı not birden çok satırda (ya da anahtarda) geçiyorsa bir kez basılır,
             # anahtarlar yan yana yazılır.
-            notlar: dict[tuple[str, str], list[str]] = {}
+            notlar: dict[tuple[str, str], list[dict[str, Any]]] = {}
             for s in olculen:
                 if s["gerekce"]:
                     # Örtüşen karşılaştırmanın gerekçesi sapma değil, nottur.
                     sablon = m["not"] if s["durum"] == BIREBIR else m["sapma"]
-                    anahtarlar = notlar.setdefault((sablon, _dilde(s["gerekce"], dil)), [])
-                    if s["anahtar"] not in anahtarlar:
-                        anahtarlar.append(s["anahtar"])
-            for (sablon, gerekce), anahtarlar in notlar.items():
-                parcalar.append(sablon.format(anahtar="`, `".join(anahtarlar), gerekce=gerekce))
+                    notlar.setdefault((sablon, _dilde(s["gerekce"], dil)), []).append(s)
+            satir_sayisi: dict[str, int] = {}
+            for s in olculen:
+                satir_sayisi[s["anahtar"]] = satir_sayisi.get(s["anahtar"], 0) + 1
+            for (sablon, gerekce), satirlar in notlar.items():
+                anahtarlar = list(dict.fromkeys(s["anahtar"] for s in satirlar))
+                baslik = ", ".join(f"`{a}`" for a in anahtarlar)
+                # Tek satırın notuysa ve anahtarın başka satırları da varsa hangi satır
+                # olduğu yazılır (2026-12-13, Efe).
+                if len(satirlar) == 1 and satir_sayisi[satirlar[0]["anahtar"]] > 1:
+                    baslik += f" ({_dilde(satirlar[0]['ornek'], dil)})"
+                parcalar.append(sablon.format(anahtar=baslik, gerekce=gerekce))
         # 🔍 açık ve "aday olmayan" ayrı bölümler — tek listede toplamak
         # aranacak sayısı olanla olmayanı karıştırıyordu.
         acik = [s for s in kume if s["durum"] == ACIK]
@@ -1570,15 +1579,22 @@ def uret(dil: str = "tr") -> str:
     # Kincaid Ek A — iki 🟡 satırın dayandığı 18 karşılaştırma.
     parcalar.append(m["kincaid"])
     ks = kincaid_satirlari()
+
+    def bant_hucre(s: dict[str, object]) -> str:
+        # ✅/❌ değil: ❌ raporda uyuşmazlık (yayın kapısı) demek (2026-12-13, Efe).
+        if s["ici"] is None:
+            return "—"
+        return f"{s['bant']} {m['bant_ici' if s['ici'] else 'bant_disi']}"
+
     for s in ks:
         parcalar.append(
             f"| {s['no']} | {s['vurus']} | {s['kelime']} | {s['ari_k']:.1f} "
             f"| {s['ari_b']:.2f} | {s['ari_b'] - s['ari_k']:+.2f} "
             f"| {s['fkgl_k']:.1f} | {s['fkgl_b']:.2f} "
-            f"| {s['fkgl_b'] - s['fkgl_k']:+.2f} | {s['bant']} |\n")
+            f"| {s['fkgl_b'] - s['fkgl_k']:+.2f} | {bant_hucre(s)} |\n")
     a_n, a_f = _kincaid_en_buyuk_fark("ari", _KINCAID_T1_ARI)
     f_n, f_f = _kincaid_en_buyuk_fark("fkgl", _KINCAID_T2_FKGL)
-    bant_top = sum(1 for s in ks if s["bant"] != "—")
+    bant_top = sum(1 for s in ks if s["ici"] is not None)
     def sayi(x: float) -> str:   # Türkçe düzyazıda ondalık virgül (2026-12-08, Efe)
         s = f"{x:.2f}"
         return s.replace(".", ",") if dil == "tr" else s
@@ -1588,7 +1604,7 @@ def uret(dil: str = "tr") -> str:
         ari_max=sayi(abs(a_f)), ari_n=a_n,
         fkgl_ort=sayi(sum(abs(s["fkgl_b"] - s["fkgl_k"]) for s in ks) / len(ks)),
         fkgl_max=sayi(abs(f_f)), fkgl_n=f_n,
-        bant_ici=sum(1 for s in ks if str(s["bant"]).endswith("✅")),
+        bant_ici=sum(1 for s in ks if s["ici"]),
         bant_top=bant_top))
     return "".join(parcalar)
 

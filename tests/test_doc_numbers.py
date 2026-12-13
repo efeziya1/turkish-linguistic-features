@@ -31,8 +31,6 @@ pytestmark = [pytest.mark.tr_model, pytest.mark.en_model, pytest.mark.cmudict]
 
 KOK = Path(__file__).resolve().parents[1]
 
-COZUMLEYICI_GIRDILERI = {"pos_data", "lemma_tokens", "morph_tags", "morpheme_lists", "dep_data"}
-
 
 def _durumlar(lang: str) -> tuple[Counter, dict[str, set[str]], dict[str, str], list[dict]]:
     """Per-feature status as the report counts it: the count per status, the comparison kinds
@@ -102,12 +100,9 @@ def facts() -> dict[str, float]:
                 f"{lang}_cited_non_candidates": sayim[G.SEMA] + sayim[G.ARACA_OZGU]
                 + sayim[G.KALIBRE],
                 f"{lang}_matched_by_formula": sum(1 for t in turler.values() if t == {G.FORMUL}),
-                f"{lang}_needs_analyser": sum(
-                    1 for d in tanim.values() if set(d["inputs"]) & COZUMLEYICI_GIRDILERI),
                 f"{lang}_readability": len(okunabilirlik),
                 **{f"{lang}_group_{g}": n for g, n in gruplar.items()},
             })
-            f[f"{lang}_own_rules"] = f[f"{lang}_keys"] - f[f"{lang}_needs_analyser"]
             # ✅ and 🔍 per group, for the table in the verification pages.
             for k, d in durum.items():
                 for ad, aranan in (("matched_in", G.BIREBIR), ("open_in", G.ACIK)):
@@ -264,12 +259,6 @@ CLAIMS = [
     ("docs/en/explanation/concepts.md", r"organized into (?P<groups>\d+) groups"),
     ("docs/tr/aciklama/kavramlar.md", r"(?P<tr_keys>\d+) sayı \(İngilizcede (?P<en_keys>\d+)\)"),
     ("docs/en/explanation/concepts.md", r"(?P<tr_keys>\d+) numbers \((?P<en_keys>\d+) in English\)"),
-    ("docs/tr/aciklama/kavramlar.md", r"Türkçedeki (?P<tr_keys>\d+) öznitelikten "
-                                      r"(?P<tr_needs_analyser>\d+)'\w+ bu iki çözümleyiciden en az "
-                                      r"birine dayanır; kalan\s+(?P<tr_own_rules>\d+)'"),
-    ("docs/en/explanation/concepts.md", r"Of the (?P<tr_keys>\d+) Turkish features, "
-                                        r"(?P<tr_needs_analyser>\d+) depend on at least one of the "
-                                        r"two\s+analyzers; the other (?P<tr_own_rules>\d+) are"),
     ("docs/tr/aciklama/dogrulama.md", r"Türkçede (?P<tr_secondary>\d+) künyede ikincildir"),
     ("docs/en/explanation/verification.md", r"secondary in (?P<tr_secondary>\d+) Turkish "
                                             r"citations"),
@@ -313,9 +302,11 @@ CLAIMS = [
     ("docs/tr/aciklama/dogrulama.md", r"## Neden (?P<tr_open>\d+) öznitelik"),
     ("docs/en/explanation/verification.md", r"## Why (?P<tr_open>\d+) features"),
     ("docs/tr/aciklama/dogrulama.md", r"Türkçedeki (?P<tr_candidates>\d+) alanyazın ölçüsünün "
-                                      r"yalnız (?P<tr_matched>\d+)'"),
-    ("docs/en/explanation/verification.md", r"Only (?P<tr_matched>\d+) of the "
-                                            r"(?P<tr_candidates>\d+) Turkish literature measures"),
+                                      r"(?P<tr_matched>\d+)'ı için"),
+    ("docs/en/explanation/verification.md", r"(?P<tr_matched>\d+) of the (?P<tr_candidates>\d+) "
+                                            r"Turkish literature measures have"),
+    ("docs/tr/aciklama/dogrulama.md", r"Örtüşen (?P<tr_matched>\d+) öznitelikten üçü"),
+    ("docs/en/explanation/verification.md", r"Three of the (?P<tr_matched>\d+) are tested"),
     ("docs/tr/aciklama/sinirliliklar.md", r"`morphological_akana` grubundaki "
                                           r"(?P<tr_group_morphological_akana>\d+) öznitelik"),
     ("docs/en/explanation/limitations.md", r"The (?P<tr_group_morphological_akana>\d+) features "

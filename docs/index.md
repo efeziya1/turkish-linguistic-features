@@ -84,14 +84,14 @@ oz["atesman"]         # 89.355  (Ateşman 1997 okunabilirlik)
 | Yayımlanmış örnek bulunamadığı için sınanamayan öznitelik (🔍) · Not tested, no published example found | 102 | 98 |
 | Künyesi olan ama doğrulama adayı olmayan öznitelik (⚫ 🔧 📐) · Cited, not a verification candidate | 77 | 50 |
 
-Bir öznitelik, mümkün olduğunda birden çok yayımlanmış örnekle sınanmıştır. Kaynakçada 66 eser
+Bir öznitelik, mümkün olduğunda birden çok yayımlanmış örnekle sınanmıştır. Kaynakçada 67 eser
 var (iki dil için tek kaynakça). Künye, formülün kaynağını sayfa ve formül numarasıyla verir.
 Doğrulama raporu ise aracın sonucunu, kaynağın aynı girdi için yayımladığı sonuçla karşılaştırır.
 İkisinin farkı ve raporun nasıl okunacağı [Doğrulama sistemi](tr/aciklama/dogrulama.md)
 sayfasındadır.
 
 Where possible, a feature was tested against more than one published example. The
-bibliography has 66 works (one bibliography for both languages). A citation gives the source
+bibliography has 67 works (one bibliography for both languages). A citation gives the source
 of a formula, with page and equation number. The verification report compares the tool's
 result with the result the source published for the same input. How the two differ and how
 to read the report is explained in [The verification system](en/explanation/verification.md).

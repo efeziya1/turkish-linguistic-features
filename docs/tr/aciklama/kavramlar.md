@@ -88,16 +88,16 @@ kullanan diğer sayfalar buraya gönderir.
 
 Metin boşluklardan bölünür. Her parçanın kenarındaki noktalama atılır (`. , ; : ! ? …`,
 tırnaklar, ayraçlar, çizgiler, `/`, `*`). Kalan birim **en az bir harf ya da rakam
-içeriyorsa sözcüktür** (İng. *word*); içermiyorsa sayılmaz.
+içeriyorsa sözcüktür** (İng. *word*).
 
 | Metin | Sözcükler |
 |---|---|
 | `Kitabı okudu.` | `Kitabı`, `okudu`: nokta sözcüğe dahil değil |
 | `e-posta`, `Ali'nin`, `%50` | her biri bir sözcük: sözcüğün içindeki işaret kalır |
-| `1999 yılında` | `1999`, `yılında`: sayı da sözcüktür |
+| `1999 yılında` | `1999`, `yılında`: sayı da sözcük olarak kabul edilir |
 | `Bu — bir deneme ...` | `Bu`, `bir`, `deneme`: tek başına duran `—` ve `...` sözcük değil |
-| `Çok güzel😀`, `1️⃣ madde` | `Çok`, `güzel`; `madde`: sözcüğün kenarındaki emoji noktalama gibi atılır, yalnız emojiden oluşan birim (rakam emojisi de) sözcük değil. Neyin emoji olduğunu Unicode'un tanımı belirler, bu yüzden ©, ® ve ™ de emojidir. `emoji_count` ise yalnız resim olarak gösterilen emojiyi sayar, düz yazılan ©, ® ve ™ orada sayılmaz. Okunan `°` ve `₺` sözcükte kalır |
-| `3. kat` · `Sonuç 3.` | Yalnız Türkçede: ardından sözcük ya da virgül gelen `3.` tek sözcüktür (sıra sayısı); tümce sonunda `3` olur |
+| `Çok güzel😀`, `1️⃣ madde` | `Çok`, `güzel`; `madde`: sözcüğün kenarındaki emoji atılır. Yalnız emojiden oluşan birim (rakam emojisi de) sözcük olarak sayılmaz. |
+| `3. kat` | `3.`, `kat`: Türkçede sıra sayısının noktası sözcükte kalır. |
 | `geldi.Sonra` | Tümce kuralı bir tümceyi sözcüğün içinde bitiriyorsa sözcük de orada biter. `geldi` ve `Sonra` iki tümcenin sözcükleridir. Kuralın tümce bitirmediği bitişik yazımlar (`musun?Sakın`, `Node.js`) tek sözcük kalır; yazım hatası düzeltilmez |
 
 Sıra sayısı kuralı Türkçeye özgüdür, çünkü Türkçede sıra sayısı rakamdan sonra nokta konarak
@@ -213,12 +213,10 @@ biçimde sayar.
 - bazı **okunabilirlik formülleri** kendi kaynaklarının sayım kuralını izler
   (aşağıdaki tablo);
 - **sözdizimsel öznitelikler** (`syntactic`) spaCy'nin türcelerini ve ayrıştırıcısının (İng.
-  *parser*) bulduğu tümceleri kullanır. Bu gruptaki bağımlılık ölçüleri (`arc_len_mean`,
-  `parse_depth_mean`, `head_final_ratio`) bağımlılık ağacı üzerinden hesaplanır. Bağımlılık
-  ağacında her tümcenin yalnız bir bağımsız birimi (kök) vardır (Robinson 1970 s.260). Aracın
-  tümcesi bazen iki ağaç içerir. `Kalabalık dağıldı... ama kimse eve gitmedi.` araçta tek tümce,
-  ayrıştırıcıda iki ağaçtır. Sözcük kuralı aynıdır: noktalama ve içinde harf ya da rakam olmayan
-  türceler (emoji) sözcük sayılmaz.
+  *parser*) bulduğu tümceleri kullanır. Bağımlılık ölçüleri (`arc_len_mean`, `parse_depth_mean`,
+  `head_final_ratio`) bağımlılık ağacından hesaplanır. Her ağacın yalnız bir kökü vardır
+  (Robinson 1970 s.260). Bu yüzden aracın bir tümcesi ayrıştırıcıda iki ağaç olabilir
+  (`Kalabalık dağıldı... ama kimse eve gitmedi.`).
 
 ### Okunabilirlik formüllerinde sayım
 
@@ -251,20 +249,21 @@ on sekiz" olarak 7 seslemdir. `%50` ve `TBMM` 4'er seslemdir. Ayrıntı:
 
 ### Sözcüğün etiketi
 
-spaCy metni kendi kurallarıyla böldüğü için bir sözcük birden çok türceye denk gelebilir. Örneğin
-`Ankara-İstanbul` sözcüğü `Ankara`, `-` ve `İstanbul` türcelerine ayrılır. Bu durumda sözcük
-bir kez sayılır; sözcük türü etiketi (İng. *POS tag*), biçimbilimsel etiketleri ve
-sözlükbirimi (İng. *lemma*) içindeki noktalama olmayan ilk türceden alınır.
-Türkçe sözlükbirim gövdedir. Akana'nın sözlük maddesine yapım ekleri eklenir, çekim ekleri atılır
-(`gazetecilerin` → `gazeteci`, `önemli` → `önemli`). Gövde çatı, eylemsi, birleşik eylem ve ek eylem
-eklerinde durur. Eylem -mak/-mek eki olmadan yazılır (`gel`).
-İngilizce sözlükbirim spaCy'ninkidir.
+Her sözcüğün bir sözcük türü (İng. *POS tag*), biçimbilimsel etiketleri ve bir sözlükbirimi
+(İng. *lemma*) vardır. Bunlar üç kurala göre belirlenir.
 
-Türkçede özel adları Akana'nın ad tanıyıcısı (İng. *named entity recognizer*) bulur. Ad
-tanıyıcının kişi, yer ya da kurum adı dediği her sözcük, spaCy hangi etiketi vermiş olursa
-olsun özel ad (`PROPN`) sayılır; `Mustafa Kemal` gibi birden çok sözcüklü bir adın her sözcüğü
-de öyle sayılır. Bağımlılık çözümlemesine dayanan `syntactic` grubu spaCy'nin türcelerini okuduğu
-için bundan etkilenmez.
+- **Birden çok türceye bölünen sözcük.** spaCy metni kendi kurallarıyla böler. Bu yüzden
+  `Ankara-İstanbul` sözcüğü `Ankara`, `-` ve `İstanbul` türcelerine ayrılır. Sözcük yine bir
+  kez sayılır. Etiketleri ve sözlükbirimi içindeki noktalama olmayan ilk türceden alınır.
+- **Sözlükbirim.** Türkçede sözlükbirim gövdedir. Akana'nın sözlük maddesine yapım ekleri
+  eklenir, çekim ekleri atılır (`gazetecilerin` → `gazeteci`, `önemli` → `önemli`). Gövde çatı,
+  eylemsi, birleşik eylem ve ek eylem eklerinde durur. Eylem -mak/-mek eki olmadan yazılır
+  (`gel`). İngilizcede sözlükbirim spaCy'ninkidir.
+- **Özel ad.** Türkçede özel adları Akana'nın ad tanıyıcısı (İng. *named entity recognizer*)
+  bulur. Ad tanıyıcının kişi, yer ya da kurum adı dediği her sözcük özel ad (`PROPN`) sayılır.
+  spaCy başka bir etiket vermiş olsa da sonuç değişmez. `Mustafa Kemal` gibi çok sözcüklü bir
+  adın her sözcüğü özel ad sayılır. `syntactic` grubu spaCy'nin türcelerini okuduğu için bundan
+  etkilenmez.
 
 ### Çeşitlilik ölçülerinin sayım birimi
 
@@ -287,8 +286,9 @@ tek türdür.
   (Čech, Garabík & Altmann 2015, s.218). Aynı gruptaki Zipf ve kısalık yasası ölçüleri yüzey
   biçim sayar.
 - **`*_variation` ölçüleri.** Kaynakları bu ölçüleri sözlükbirimle tanımlar (Lu 2012).
-- **`wordfreq_mean` ve `wordfreq_rare_ratio`.** Sıklık listesinde Türkçe çekimli biçimler
-  yoktur.
+- **`wordfreq_mean` ve `wordfreq_rare_ratio`.** Sıklık listesinde Türkçe çekimli biçimlerin
+  yalnız bir kısmı vardır (`kitaplar` var, `kitaplarımızdan` yok). Her sözcük listede aynı
+  yolla aransın diye sözlükbirimle aranır.
 - **`lemma_type_count` ve `surface_per_lemma`.** Adları gereği.
 
 Sözlükbirimi Türkçede Akana, İngilizcede spaCy verir. Bir özniteliğin neyi tür saydığı
@@ -331,27 +331,12 @@ Python'dan çağrılan bir pakettir. Java gibi ek bir ortam gerektirmez. Bir sö
 bakan birkaç kuralla düzeltir.
 
 **spaCy modeli ve Akana sonuçların parçasıdır.** Biri değişirse ona dayanan öznitelikler de
-değişir. Türkçedeki 236 öznitelikten 110'u bu iki çözümleyiciden en az birine dayanır; kalan
-126'sı yalnız aracın kendi kurallarıyla hesaplanır. Bu yüzden bir sonucu yeniden
-üretebilmek için aracın sürümüyle birlikte spaCy modelinin ve Akana'nın sürümü de verilmelidir.
-Araç Python 3.10 ve sonrasıyla, spaCy 3.8 ve sonraki 3.x sürümleriyle ve Akana 0.12.0 ile
-çalışır.
-
-## `FeatureParams`
-
-Pencere boyları, eşikler ve örneklem sayıları burada durur. Ayrıntı:
-[Eşikleri değiştirmek](../nasil/parametreler.md).
-
-Tümce eşikleri (`short_sent_threshold`, `long_sent_threshold`) **her dil için ayrı
-belirlenmiştir** (TR 4/17, EN 8/32).
+değişir. Bir sonucu yeniden üretmek için aracın, spaCy modelinin ve Akana'nın sürümü birlikte
+verilmelidir.
 
 ## Öznitelik dizini
 
-Öznitelik dizini (İng. *registry*), her özniteliğin adını, ne ölçtüğünü, formülünü,
-değerinin ne anlama geldiğini, ölçeğini, parametrelerini, hesaplanması için gereken en az veriyi, künyesini ve formüldeki
-terimlerin araçtaki tanımlarını tek bir yerde tutar. `describe_feature`,
-[başvuru bölümü](../../reference/index.md) ve [doğrulama raporu](../../dogrulama-raporu.md)
-aynı kaynaktan okur; bu yüzden üçündeki bilgi hep aynıdır.
-
-Öznitelik dizini **İngilizcedir**. Tanımlar, formüller ve künyeler tek dilde
-tutulur ki çoğu İngilizce olan kaynaklarla karşılaştırırken araya çeviri katmanı girmesin.
+Öznitelik dizini (İng. *registry*), her özniteliğin tanımının, formülünün ve künyesinin durduğu
+tek yerdir. `describe_feature`, [başvuru bölümü](../../reference/index.md) ve
+[doğrulama raporu](../../dogrulama-raporu.md) bilgiyi buradan okur. Dizin **İngilizcedir**.
+Kaynakların çoğu İngilizce olduğundan karşılaştırırken araya çeviri girmez.

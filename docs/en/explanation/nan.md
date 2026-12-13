@@ -96,9 +96,3 @@ Paragraph boundaries are found from blank lines. If your text has no blank lines
 the whole text counts as one paragraph and `para_len_mean` becomes the word count
 of the entire text: the value is not `nan`, but it says nothing about paragraphs.
 Details: [Limitations, paragraph features](limitations.md).
-
-## Why `nan` and not `None`
-
-`nan` is itself a number (`float`). So every value in the returned dictionary is a number,
-and the table goes straight into `pandas`, `numpy`, R or CSV. With `None`, the column would
-stop being a numeric column and calculations on it would become harder.

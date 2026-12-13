@@ -193,6 +193,7 @@ lemma-based values change.
 - **`analyze_corpus(show_progress=True)`** prints the segment number (`#0`) only when
   `segment_size` is given.
 - **`question_sent_ratio`** has the scale `ratio_0_1` in `describe_feature` (was `length`).
+- Shorter citations, formulas and interpretations for some features in `describe_feature`.
 
 ### Removed
 
@@ -250,7 +251,7 @@ lemma-based values change.
   and this library counts all words.
 - Seven citations name the primary source instead of a secondary one: `cttr`, `dugast_u`,
   `entropy`, `heaps_beta`, `herdan_c`, `msttr` and `simpson_d`. Secondary citations go from 13
-  to 6 (Turkish 12 → 5). The bibliography has 66 works (58 in 0.3.0).
+  to 6 (Turkish 12 → 5). The bibliography has 67 works (58 in 0.3.0).
 - Stale counts in the docs corrected (features without a citation, secondary citations,
   verified features, the group example); a test now checks every count against the code.
 - More stale numbers in the docs corrected: the feature counts in the site description and
@@ -345,10 +346,12 @@ lemma-based values change.
 - `describe_feature(key)["inputs"]` lists the morphemes `wordfreq_*` and `custom_ngrams`
   read, and the inflected roots `kalyoncu_kl` and `kalyoncu_k1`–`kalyoncu_k4` read.
 - `describe_feature`: `thematic_concentration`, `rr_mcintosh` and `curve_length_r` state
-  the minimum in types; the `custom_ngrams` formula mentions `GAZETE+`; `kalyoncu_kl` and
-  its list definition mention the root of frozen forms (`içinde` → `iç`);
+  the minimum in types; the `custom_ngrams` formula mentions `GAZETE+`; the list definition
+  of `kalyoncu_kl` mentions the root of frozen forms (`içinde` → `iç`);
   `lexical_density` no longer lists a type definition. The letter definition of the vowel
   features is `shared_letter`, as in `chars` (was `latin_letter`, the same letters).
+- `describe_feature("short_sent_ratio")["references"]` no longer lists Ateşman (1997), which
+  the citation names as not its source.
 
 ### Internal
 

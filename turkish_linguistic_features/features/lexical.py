@@ -742,8 +742,9 @@ def reference_frequency_sophistication(lemma_tokens: list[str],
     Kararlar (2026-09-16, Efe):
 
     - Yalnız **anlamlı kelimeler** (``LEXICAL_POS``) ve **lemma** ile sorgulanır
-      — Lu (2012) gibi. Türkçede çekimli biçimler wordfreq listesinde yok;
-      yüzey biçimle "kitaplarımızdan" nadir görünürdü. Türkçe lemma gövdedir
+      — Lu (2012) gibi. Türkçede çekimli biçimlerin yalnız bir kısmı wordfreq
+      listesinde var (``kitaplar`` var, ``kitaplarımızdan`` yok); tutarlı eşleşme
+      için lemma. Yüzey biçimle "kitaplarımızdan" nadir görünürdü. Türkçe lemma gövdedir
       (``gazetecilerin`` → ``gazeteci``); ``verbs`` gövdesi fiil olan sözcükleri işaretler,
       bunlar mastarla sorgulanır (``yönetmek``; çıplak ``yönet`` emir kipinin sıklığıdır,
       2026-11-29, Efe).

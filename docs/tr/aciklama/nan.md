@@ -96,9 +96,3 @@ Paragraf sınırı boş satırla bulunur. Metinde boş satır yoksa metnin tamam
 `para_len_mean` bütün metnin sözcük sayısına eşitlenir. Değer `nan` olmaz ama paragraf hakkında bir
 şey söylemez. Ayrıntı:
 [Sınırlılıklar, paragraf öznitelikleri](sinirliliklar.md).
-
-## Neden `None` değil de `nan`
-
-`nan` da bir sayıdır (`float`). Bu yüzden dönen sözlüğün bütün değerleri sayıdır ve tablo
-doğrudan `pandas`, `numpy`, R ya da CSV'ye aktarılabilir. `None` kullanılsaydı sütun sayı
-sütunu olmaktan çıkar ve üzerinde hesap yapmak zorlaşırdı.

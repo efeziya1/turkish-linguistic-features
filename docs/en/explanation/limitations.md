@@ -18,21 +18,18 @@ and the default word:
 | Turkish | 137 | 197,942 |
 | English | 30 | 52,668 |
 
-A column is a **single genre**. Sentence length also varies with genre, so the thresholds
-may come out differently for novels, technical writing, transcripts, poetry or children's
-books. Both corpora come from a limited number of writers; in the English corpus of only 30
-columnists in particular, the thresholds may reflect those writers' style. The thresholds
-show where a sentence falls in the distribution; they do not show whether readers actually
-find such sentences short or long. Method:
+A column is a **single genre**. Sentence length also varies with genre. Zhou et al. (2025,
+p.14) found that in English and Chinese texts, genre explains more of the variance in mean
+sentence length than language does. The authors present this as a preliminary study of two
+languages and three genres (p.5). So the thresholds may come out differently for novels,
+technical writing, transcripts, poetry or children's books.
+
+Both corpora come from a limited number of writers. In the English corpus of only 30
+columnists in particular, the thresholds may reflect those writers' style.
+
+The thresholds show where a sentence falls in the corpus. They do not show whether readers
+actually find such sentences short or long. Method:
 [Threshold calibration](../../threshold-calibration.md).
-
-### Constants taken from sources were not tested on Turkish
-
-MTLD's 0.72 threshold (McCarthy & Jarvis 2010, p.385), HD-D's 42-word sample (p.383) and the
-0.172 of Brunet's measure (Brunet 1978, p.49) were set on English or French texts and have not
-been tested on Turkish texts. They may hold for Turkish too, but this has not been shown.
-To try a constant on your own corpus:
-[Change the thresholds](../how-to/parameters.md).
 
 ### Six citations are secondary
 
@@ -118,8 +115,6 @@ this tool made. Their citations say so plainly:
 - `brevity_b_window`: the brevity slope of Popescu et al. (2009), averaged over sliding
   windows. The windowing and the window of 500 words are the tool's decision.
 
-Turkish produces five of them, English four.
-
 ### Paragraph features depend on how the input is formatted
 
 The three `paragraph` features find paragraph boundaries from blank lines; a
@@ -130,30 +125,20 @@ EPUB. If a text longer than 1000 words has no paragraph boundary at all, a
 
 ### Sentence boundaries follow the writing
 
-The sentence rule assumes that a sentence begins with a capital. A lowercase word after `?`,
-`!` or `…` continues the sentence (`Are you coming? he asked.` is one sentence). When the author
-began a new sentence in lowercase, two sentences become one. `Biliyor musunuz? kavramlar
-değişti mi, her şey değişiyor.` counts as one sentence. A sentence that ends with an
-abbreviation from the list joins the next one when that one begins with a number
-(`Elma, armut vb. 1999'da fiyatlar arttı.`).
+The sentence rule looks only at the writing. When the writing does not follow the rule, the
+sentence count can differ from the text:
 
-A capital after a colon ends the sentence. The rule rests on the sentence definitions of the
-readability sources (Kincaid et al. 1975, Çetinkaya 2010, Anderson 1983). When a name or a
-phrase follows the colon instead of a sentence, it counts as a sentence too. `…attention
-turned to a young officer: Napoleon Bonaparte.` is two sentences. Telling a sentence from a
-noun phrase needs the predicate, and the sentence rule looks only at the writing.
-
-In Flesch and Flesch-Kincaid (`flesch_reading_ease`, `flesch_kincaid_grade`) every semicolon
-ends the sentence. Kincaid et al. (1975, p.38) write that a semicolon usually marks an
-independent clause. Deciding which semicolon separates an independent clause needs human
-judgment. So this distinction is not applied. A semicolon that separates list items ends the
-sentence too. `You must always be in a correct, clean, and neat uniform; have your hair neatly
-trimmed; be freshly shaven; and have shoe shined and hat squared.` counts as four sentences.
-The source appears to have counted such lists as one sentence. The large FKGL difference in
-Kincaid's passage 12 (4.28) comes from this.
-
-A blank line ends the sentence, even when the paragraph ends without a mark. Lines of verse
-separated by blank lines count as separate sentences.
+- **A sentence starting in lowercase.** A lowercase letter after `?`, `!` or `…` continues
+  the sentence. When the author began a new sentence in lowercase, two sentences count as one
+  (`Biliyor musunuz? kavramlar değişti mi, her şey değişiyor.`).
+- **A number after an abbreviation.** A sentence that ends with an abbreviation from the list
+  joins the next one when that one begins with a number
+  (`Elma, armut vb. 1999'da fiyatlar arttı.`).
+- **A name after a colon.** A capital after a colon ends the sentence (Kincaid et al. 1975,
+  Çetinkaya 2010, Anderson 1983). The result is the same when a name follows instead of a
+  sentence (`…attention turned to a young officer: Napoleon Bonaparte.` is two sentences).
+- **Blank lines.** A blank line ends the sentence, even when the paragraph ends without a
+  mark. Lines of verse separated by blank lines count as separate sentences.
 
 ### What the syllable count reads aloud, and what it skips
 
@@ -255,24 +240,10 @@ the letters of the written text, not from phonemes; classes such as front and ba
 are letter lists. They do not work with IPA transcription; that is left for later
 versions.
 
-### Heaps β is affected by text length
+### Constants taken from sources were not tested on Turkish
 
-`heaps_beta` is measured at 20 equally spaced points through the text (Tweedie & Baayen
-1998, p.333), so every text is measured with the same number of points. The value is
-computed for every text of 20 words or more; a shorter text gives `nan`. Its value is affected by text length.
-
-### The brevity slope depends on text length
-
-`brevity_b` is smaller in longer texts. Do not compare texts of different length with
-`brevity_b`; use `brevity_b_window`, the mean over sliding windows of 500 words. Both give
-`nan` when a text has fewer than 500 syllabifiable words. Words that cannot be syllabified (an
-e-mail address) do not count. Its value depends on the window size, so compare only values
-computed with the same `brevity_window`.
-
-### Measures that need human judgment are computed approximately
-
-The sources of some measures did the counting by hand, with expert judgment: an expert
-decides whether a word counts as being in a list, or where a sentence ends in meaning. The
-tool makes these decisions with rules, so the result is close to the expert count but not
-the same. The features in this situation are Kalyoncu's (2025) formulas and their components
-(`kalyoncu_*`).
+MTLD's 0.72 threshold (McCarthy & Jarvis 2010, p.385), HD-D's 42-word sample (p.383) and the
+0.172 of Brunet's measure (Brunet 1978, p.49) were set on English or French texts and have not
+been tested on Turkish texts. They may hold for Turkish too, but this has not been shown.
+To try a constant on your own corpus:
+[Change the thresholds](../how-to/parameters.md).

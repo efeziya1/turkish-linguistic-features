@@ -17,20 +17,17 @@ tümce uzunluğu dağılımının 15. ve 85. yüzdeliğinden türetildi:
 | Türkçe | 137 | 197.942 |
 | İngilizce | 30 | 52.668 |
 
-Köşe yazısı **tek bir tür**. Tümce uzunluğu metin türüne göre de değiştiği için roman,
-teknik metin, konuşma dökümü, şiir ya da çocuk kitabında eşikler farklı çıkabilir. İki
-derlem de sınırlı sayıda yazarın yazılarından oluşur; özellikle 30 yazarlık İngilizce
-derlemde eşikler bu yazarların üslubundan etkilenmiş olabilir. Eşikler tümcelerin
-dağılımdaki yerini gösterir; okurların bu tümceleri gerçekten kısa ya da uzun bulup
-bulmadığını göstermez. Yöntem: [Eşik kalibrasyonu](../../esik-kalibrasyonu.md).
+Köşe yazısı **tek bir tür**. Tümce uzunluğu metin türüne göre de değişir. Zhou vd. (2025,
+s.14) İngilizce ve Çince metinlerde ortalama tümce uzunluğunu türün dilden daha çok
+belirlediğini bulmuştur. Yazarlar bunu iki dil ve üç türle yapılmış bir ön inceleme olarak
+sunar (s.5). Bu yüzden roman, teknik metin, konuşma dökümü, şiir ya da çocuk kitabında eşikler
+farklı çıkabilir.
 
-### Kaynaktan alınan sabitler Türkçede sınanmadı
+İki derlem de sınırlı sayıda yazarın yazılarından oluşur. Özellikle 30 yazarlık İngilizce
+derlemde eşikler bu yazarların üslubundan etkilenmiş olabilir.
 
-MTLD'nin 0,72 eşiği (McCarthy ve Jarvis 2010, s.385), HD-D'nin 42 sözcüklük örneklemi
-(s.383) ve Brunet ölçüsünün 0,172 değeri (Brunet 1978, s.49) İngilizce ya da Fransızca
-metinlerle belirlendi ve Türkçe metinlerle sınanmadı. Türkçede de geçerli olabilirler, ama
-bu gösterilmedi. Bir sabitin bir derlemde denenmesi
-için: [Eşikleri değiştirmek](../nasil/parametreler.md).
+Eşikler bir tümcenin derlemdeki yerini gösterir. Okurların o tümceyi gerçekten kısa ya da uzun
+bulup bulmadığını göstermez. Yöntem: [Eşik kalibrasyonu](../../esik-kalibrasyonu.md).
 
 ### Altı künye ikincil kaynaktan
 
@@ -76,7 +73,7 @@ tümcesinde `Sevgi` ad (`NOUN`) sayılır.
 Biçimbilimsel çözümleyicilerin (spaCy ve Akana) ürettiği öznitelikler dikkatle yorumlanmalıdır.
 Bu çözümleyicilerin doğruluğu sınırlıdır. Hatalar bütün ulamlara eşit dağılmaz. Bazı ulamlar
 olduğundan az, bazıları olduğundan çok sayılabilir. Daha doğru sonuçlar için daha kapsamlı ve
-daha doğru çözümleyiciler gerekir.
+daha doğru çözümleyiciler gereklidir.
 
 ### Özniteliklerin çoğu için yayımlanmış örnek yok
 
@@ -112,8 +109,6 @@ yazar:
   kararıdır.
 - `brevity_b_window`: Popescu vd. (2009) kısalık eğimi kayan pencerelerde ortalanır. Pencereleme ve 500 sözcüklük pencere aracın kararıdır.
 
-Bunlardan Türkçede beşi, İngilizcede dördü üretilir.
-
 ### Paragraf öznitelikleri girdinin biçimlendirmesine bağlı
 
 `paragraph` grubunun üç özniteliği paragraf sınırını boş satırdan bulur; tek
@@ -123,29 +118,19 @@ bir metinde hiç paragraf sınırı yoksa `ParagraphStructureWarning` uyarısı 
 
 ### Tümce sınırı yazıma göre belirlenir
 
-Tümce kuralı tümcenin büyük harfle başladığını varsayar. `?`, `!` ya da `…`'dan sonra küçük
-harfle başlayan sözcük tümceyi sürdürür sayılır (`Geliyor musun? diye sordu.` tek tümcedir).
-Yazar yeni bir tümceyi küçük harfle başlatmışsa iki tümce bire iner. `Biliyor musunuz? kavramlar
-değişti mi, her şey değişiyor.` tek tümce sayılır. Listedeki bir kısaltmayla biten tümcenin
-ardından sayıyla başlayan tümce de öncekiyle birleşir (`Elma, armut vb. 1999'da fiyatlar arttı.`).
+Tümce kuralı yalnız yazıma bakar. Yazım bu kurala uymadığında tümce sayısı metindekinden
+farklı çıkabilir:
 
-İki noktadan sonra büyük harf gelirse tümce biter. Bu kural okunabilirlik kaynaklarının tümce
-tanımına dayanır (Kincaid vd. 1975, Çetinkaya 2010, Anderson 1983). İki noktadan sonra tümce
-değil de bir ad ya da öbek gelirse o da ayrı tümce sayılır. `…bir subaya yoğunlaşmaya başladı:
-Napolyon Bonapart.` iki tümcedir. Tümceyle ad öbeğini ayırmak için yüklemi bulmak gerekir, tümce
-kuralı ise yalnız yazıma bakar.
-
-Flesch ve Flesch-Kincaid'de (`flesch_reading_ease`, `flesch_kincaid_grade`) her noktalı virgül
-tümceyi bitirir. Kincaid vd. (1975, s.38) noktalı virgülün genellikle bağımsız tümceciği
-gösterdiğini yazar. Hangi noktalı virgülün bağımsız tümceciği ayırdığına karar vermek insan
-yargısı gerektirir. Bu yüzden bu ayrım uygulanmaz. Sıralamayı ayıran noktalı virgül de tümce
-bitirir. `You must always be in a correct, clean, and neat uniform; have your hair neatly
-trimmed; be freshly shaven; and have shoe shined and hat squared.` dört tümce sayılır. Kaynak
-böyle sıralamaları tek tümce saymış görünür. Kincaid'in 12. pasajındaki büyük FKGL farkı (4,28)
-buradan gelir.
-
-Boş satır tümceyi bitirir, paragraf işaretsiz bitse de. Boş satırla ayrılmış dizeler (şiir)
-ayrı tümce sayılır.
+- **Küçük harfle başlayan tümce.** `?`, `!` ya da `…`'dan sonra küçük harf tümceyi sürdürür.
+  Yazar yeni tümceyi küçük harfle başlatmışsa iki tümce bir sayılır
+  (`Biliyor musunuz? kavramlar değişti mi, her şey değişiyor.`).
+- **Kısaltmadan sonra sayı.** Listedeki bir kısaltmayla biten tümce, sayıyla başlayan sonraki
+  tümceyle birleşir (`Elma, armut vb. 1999'da fiyatlar arttı.`).
+- **İki noktadan sonra ad.** İki noktadan sonra büyük harf tümceyi bitirir (Kincaid vd. 1975,
+  Çetinkaya 2010, Anderson 1983). Ardından tümce değil de bir ad gelse de sonuç aynıdır
+  (`…bir subaya yoğunlaşmaya başladı: Napolyon Bonapart.` iki tümcedir).
+- **Boş satır.** Paragraf işaretsiz bitse de tümceyi bitirir. Boş satırla ayrılmış şiir
+  dizeleri ayrı tümce sayılır.
 
 ### Seslem sayımında okunuşla sayılanlar ve atlananlar
 
@@ -243,22 +228,10 @@ ondalıklar (`4.50` lira) saat okunur ve iki seslem eksik sayılır.
 birer harf listesidir. IPA çevriyazısıyla (İng. *transcription*) çalışılmaz; bu, ileriki
 sürümlere bırakıldı.
 
-### Heaps β metin uzunluğundan etkilenir
+### Kaynaktan alınan sabitler Türkçede sınanmadı
 
-`heaps_beta` metin boyunca 20 eşit noktada ölçülür (Tweedie ve Baayen 1998, s.333); her
-metin aynı sayıda noktayla ölçülür. Değer en az 20 sözcüklük her metinde hesaplanır, daha
-kısa metinde `nan` döner. Değeri metin uzunluğundan etkilenir.
-
-### Kısalık yasası eğimi metin uzunluğuna bağlı
-
-`brevity_b` uzun metinde daha küçük çıkar. Uzunluğu farklı metinler `brevity_b` ile
-karşılaştırılmaz; bunun için `brevity_b_window` vardır. Bu ölçü, 500 sözcüklük kayan
-pencerelerin ortalamasıdır. İki ölçü de okunuşu belirlenebilen sözcüğü 500'den az olan metinde `nan` döner.
-Okunuşu belirlenemeyen sözcükler (e-posta adresi gibi) bu sayıma girmez. Değer pencere boyuna bağlıdır; yalnız aynı `brevity_window` ile hesaplanan değerler karşılaştırılır.
-
-### İnsan yargısı gerektiren ölçüler yaklaşık hesaplanır
-
-Bazı ölçülerin kaynakları sayımı elle, uzman yargısıyla yapmıştır. Bir sözcüğün listede sayılıp
-sayılmayacağına ya da bir tümcenin anlamca nerede bittiğine uzman karar verir. Araç bu kararları
-kurallarla verdiği için sonuç uzman sayımına yakındır ama onunla aynı değildir. Bu durumdaki
-öznitelikler Kalyoncu'nun (2025) formülleri ve bileşenleridir (`kalyoncu_*`).
+MTLD'nin 0,72 eşiği (McCarthy ve Jarvis 2010, s.385), HD-D'nin 42 sözcüklük örneklemi
+(s.383) ve Brunet ölçüsünün 0,172 değeri (Brunet 1978, s.49) İngilizce ya da Fransızca
+metinlerle belirlendi ve Türkçe metinlerle sınanmadı. Türkçede de geçerli olabilirler, ama
+bu gösterilmedi. Bir sabitin bir derlemde denenmesi
+için: [Eşikleri değiştirmek](../nasil/parametreler.md).

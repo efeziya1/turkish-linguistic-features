@@ -88,16 +88,16 @@ words and sentences with the tool's own rules, not with the model's tokens. Thes
 
 The text is split at whitespace. Punctuation at the edges of each piece is removed
 (`. , ; : ! ? …`, quotes, brackets, dashes, `/`, `*`). What is left is a **word if it
-contains at least one letter or digit**; otherwise it is not counted.
+contains at least one letter or digit**.
 
 | Text | Words |
 |---|---|
 | `He read it.` | `He`, `read`, `it`: the full stop is not part of the word |
 | `e-mail`, `it's`, `50%` | one word each: marks inside a word stay |
-| `in 1999` | `in`, `1999`: a number is a word |
+| `in 1999` | `in`, `1999`: a number is also treated as a word |
 | `This — is a test ...` | `This`, `is`, `a`, `test`: `—` and `...` on their own are not words |
-| `So nice😀`, `1️⃣ item` | `So`, `nice`; `item`: emoji at a word's edge is removed like punctuation, and a unit of only emoji (a keycap too) is not a word. What counts as an emoji follows Unicode's definition, so ©, ® and ™ are emoji too. `emoji_count`, by contrast, counts only emoji shown as pictures, so plain ©, ® and ™ are not counted there. `°` and `₺`, which are read aloud, stay in the word |
-| `3. kat` · `Sonuç 3.` | Turkish only: `3.` is one word (an ordinal) when a word or a comma follows it; at the end of a sentence it is `3` |
+| `So nice😀`, `1️⃣ item` | `So`, `nice`; `item`: emoji at a word's edge is removed. A unit of only emoji (a keycap too) is not counted as a word. |
+| `3. kat` | `3.`, `kat`: in Turkish, the dot of an ordinal stays in the word. |
 | `came.Then` | When the sentence rule ends a sentence inside a unit, the word ends there too: `came` and `Then` are words of two sentences. Glued forms the rule does not end a sentence in (`you?Never`, `Node.js`) stay one word; misspellings are not corrected |
 
 The ordinal rule is Turkish only because Turkish writes ordinals as a digit followed by a dot;
@@ -211,12 +211,10 @@ Two kinds of feature do not use this rule:
 - some **readability formulas** follow the counting their own source prescribes
   (table below);
 - the **syntactic features** (`syntactic`) use spaCy's tokens and the sentences its parser
-  finds. The dependency measures in this group (`arc_len_mean`, `parse_depth_mean`,
-  `head_final_ratio`) are computed on the dependency tree. In a dependency tree each sentence
-  has only one independent unit, the root (Robinson 1970 p.260). The tool's sentence sometimes
-  holds two trees. `Kalabalık dağıldı... ama kimse eve gitmedi.` is one sentence for the tool
-  and two trees for the parser. The word rule is the same: punctuation and tokens with no letter
-  or digit (emoji) are not words.
+  finds. The dependency measures (`arc_len_mean`, `parse_depth_mean`, `head_final_ratio`) are
+  computed on the dependency tree. Each tree has only one root (Robinson 1970 p.260). So one
+  sentence of the tool can be two trees for the parser
+  (`Kalabalık dağıldı... ama kimse eve gitmedi.`).
 
 ### Counting in the readability formulas
 
@@ -249,19 +247,21 @@ yüz on sekiz", is 7 syllables; `%50` and `TBMM` are 4 each. Details:
 
 ### A word's tags
 
-spaCy splits text by its own rules, so one word can span several tokens: `Ankara-İstanbul`
-becomes the tokens `Ankara`, `-` and `İstanbul`. The word is then counted once; its part of
-speech, morphological tags and lemma come from the first token inside it that is not
-punctuation. The Turkish lemma is the stem: Akana's dictionary entry plus derivational
-suffixes, with inflection dropped (`gazetecilerin` → `gazeteci`, `önemli` → `önemli`). The stem
-stops before voice, verbal, compound-verb and copula suffixes. Verbs are written without
--mak/-mek (`gel`). English lemmas are spaCy's.
+Each word has a part of speech (POS tag), morphological tags and a lemma. These are set by
+three rules.
 
-In Turkish, proper nouns are found by Akana's named entity recognizer. Every word the
-recognizer calls part of a person, place or organization name counts as a proper noun
-(`PROPN`), whatever tag spaCy gave it; so does every word of a multi-word name such as
-`Mustafa Kemal`. The
-`syntactic` group reads spaCy's tokens for the dependency parse and is not affected.
+- **A word split into several tokens.** spaCy splits text by its own rules. So
+  `Ankara-İstanbul` becomes the tokens `Ankara`, `-` and `İstanbul`. The word is still counted
+  once. Its tags and lemma come from the first token inside it that is not punctuation.
+- **Lemma.** The Turkish lemma is the stem. Derivational suffixes are added to Akana's
+  dictionary entry, and inflection is dropped (`gazetecilerin` → `gazeteci`, `önemli` →
+  `önemli`). The stem stops before voice, verbal, compound-verb and copula suffixes. Verbs are
+  written without -mak/-mek (`gel`). English lemmas are spaCy's.
+- **Proper noun.** In Turkish, proper nouns are found by Akana's named entity recognizer. Every
+  word the recognizer calls part of a person, place or organization name counts as a proper
+  noun (`PROPN`). The tag spaCy gave does not change this. Every word of a multi-word name such
+  as `Mustafa Kemal` counts as a proper noun. The `syntactic` group reads spaCy's tokens and is
+  not affected.
 
 ### Counting unit of the diversity measures
 
@@ -283,8 +283,9 @@ Some features count types as lemmas. For them, `book` and `books` are one type.
   this purpose (Čech, Garabík & Altmann 2015, p.218). The Zipf and brevity law measures in the
   same group count surface forms.
 - **The `*_variation` measures.** Their source defines them on lemmas (Lu 2012).
-- **`wordfreq_mean` and `wordfreq_rare_ratio`.** The frequency list has no Turkish inflected
-  forms.
+- **`wordfreq_mean` and `wordfreq_rare_ratio`.** The frequency list has only some Turkish
+  inflected forms (`kitaplar` is in it, `kitaplarımızdan` is not). Words are looked up by lemma
+  so that every word is matched the same way.
 - **`lemma_type_count` and `surface_per_lemma`.** By their names.
 
 Lemmas come from Akana for Turkish and from spaCy for English. What a feature counts as a
@@ -325,27 +326,13 @@ treebanks and corrects the ranking with a few rules that look at nearby words in
 sentence.
 
 **The spaCy model and Akana are part of the result.** If either changes, the features that
-depend on it change too. Of the 236 Turkish features, 110 depend on at least one of the two
-analyzers; the other 126 are computed with the tool's own rules alone. To reproduce a
-result, report the versions of the spaCy model and Akana along with the tool's version.
-The tool works with Python 3.10 and later, spaCy 3.8 and later 3.x versions, and Akana
-0.12.0.
-
-## `FeatureParams`
-
-Window sizes, thresholds and sample counts live here. Details:
-[Change the thresholds](../how-to/parameters.md).
-
-The sentence thresholds (`short_sent_threshold`, `long_sent_threshold`) are
-**set separately for each language** (TR 4/17, EN 8/32).
+depend on it change too. To reproduce a result, give the versions of the tool, the spaCy
+model and Akana together.
 
 ## The registry
 
-The registry holds, in one place, each feature's name, what it measures, its formula,
-what its value means, scale, parameters, the minimum data it needs, its citation and the tool's definitions of
-the terms in the formula. `describe_feature`, the [reference section](../../reference/index.md)
-and the [verification report](../../verification-report.md) read from it, so the
-three always agree.
-
-The registry is kept **in English**, so that no translation layer sits between the
-definitions and formulas and the sources, most of which are in English.
+The registry is the single place each feature's definition, formula and citation live.
+`describe_feature`, the [reference section](../../reference/index.md) and the
+[verification report](../../verification-report.md) read from it. The registry is
+**in English**. Most sources are in English, so no translation sits between the registry and
+the source when comparing them.

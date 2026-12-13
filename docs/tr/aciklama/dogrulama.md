@@ -54,10 +54,12 @@ Bir öznitelik, mümkün olduğunda birden çok yayımlanmış örnekle sınanm�
 
 Bugünkü durum: **142 aday özniteliğin 40'ı doğrulanmış** (✅), 102'si 🔍 açıktır. Türkçede 🟡 yoktur.
 İngilizcede iki öznitelik 🟡 durumundadır. `ari` kaynaktan %4,0 (0,49 puan), `flesch_kincaid_grade`
-%3,1 (0,33 puan) sapar. İkisinde de kaynak sayımı 1975'te elle yapmıştır. `flesch_kincaid_grade`
-farkının bir nedeni daha vardır. Kaynak sıralamayı ayıran noktalı virgülleri tümce sonu saymamış
-görünür, araç her noktalı virgülü sayar ([Sınırlılıklar](sinirliliklar.md)). Parça parça
-sayılar [doğrulama raporunun](../../dogrulama-raporu.md) ekindedir.
+%3,1 (0,33 puan) sapar. Bu iki öznitelik Kincaid vd. (1975) kaynağındaki 18 pasajla karşılaştırılır. Kaynak bu pasajları
+1975'te elle saymıştır, farkın bir bölümü buradan gelir. `flesch_kincaid_grade` farkının bir
+nedeni daha vardır. Kincaid vd. noktalı virgülün genellikle bağımsız bir tümceciği ayırdığını
+yazar (s.38). Araç ise sıralamayı ayıranlar da dahil her noktalı virgülü tümce sonu sayar
+([Kavramlar](kavramlar.md)). En büyük farklar noktalı virgülle sıralama içeren
+pasajlardadır. Pasaj başına sayılar [doğrulama raporunun](../../dogrulama-raporu.md) ekindedir.
 
 Bir karşılaştırma şu üç koşuldan biri tutarsa ✅ sayılır:
 
@@ -139,23 +141,16 @@ On dört özniteliğin hepsi iki metinde de kaynakla örtüşür.
 
 ## Kısaca: ne kadarı sınanabildi
 
-Türkçedeki 142 alanyazın ölçüsünün yalnız 40'ı kaynağın yayımladığı bir hesaplama örneğiyle
-karşılaştırılabildi ve hepsi kaynakla örtüşür. Bu
-özniteliklerden yalnız üçü uçtan uca, yani sözcük, seslem ve tümce sayımıyla birlikte
-sınanabildi. Kaynakların çoğu ölçüyü formülüyle tanımlar, ama formülü bir metne uygulayıp
-sonucunu yayımlamaz.
-
-Raporun dışında, uzman değerlerini içeren bir sınama veri seti (İng. *test dataset*) de
-kullanıldı: TOMA programı için yayımlanan 57 metin (Kalyoncu vd. 2026). Bu veri setinde
-aracın sözcük ve seslem sayıları uzman değerleriyle neredeyse tamamen, tümce sayıları ve
-Türkçe okunabilirlik formülleri metinlerin çoğunda örtüşür. İnsan yargısına dayanan
-değişkenlerde (Kalyoncu'nun KL ve KCO'su) araç uzman değerlerini üretmez.
+Türkçedeki 142 alanyazın ölçüsünün 40'ı için kaynağın yayımladığı bir hesaplama örneği vardır.
+Bu 40 özniteliğin hepsi o örnekle örtüşür. Kalanların kaynağı ölçüyü formülüyle tanımlar, ama
+formülü bir metne uygulayıp sonucunu yayımlamaz. Örtüşen 40 öznitelikten üçü uçtan uca, yani
+sözcük, seslem ve tümce sayımıyla birlikte sınanır.
 
 ## ⚪, 🔧 ve 📐 için tanımı araç verir
 
-Bu özniteliklerin alanyazında bir kaynağı yoktur; bir çalışmada kullanıldıklarında tanımlarının
-yazılması gerekir. Araç her özniteliğin tanımını hazır verir, yöntem bölümüne buradan
-alınabilir:
+Bu özniteliklerin alanyazında bir kaynağı yoktur. Tanımları araca aittir. Bir çalışmada
+kullanıldıklarında tanım yöntem bölümüne yazılır ve araca, kullanılan sürümüyle birlikte
+[atıf verilir](https://github.com/efeziya1/turkish-linguistic-features#citation). Tanım `describe_feature`'dan alınabilir:
 
 ```python
 tlf.describe_feature("sent_len_entropy")["formula"]
@@ -175,4 +170,5 @@ tlf.describe_feature("sent_len_entropy")["formula"]
 | 📐 `short_sent_ratio` | 4 sözcükten kısa tümce / tümce (İngilizcede 8) | eşik değeri — [eşik kalibrasyonu](../../esik-kalibrasyonu.md) |
 | 📐 `long_sent_ratio` | 17 sözcükten uzun tümce / tümce (İngilizcede 32) | eşik değeri — [eşik kalibrasyonu](../../esik-kalibrasyonu.md) |
 
-Formülün kaynağı verilmeli, ama ölçü o kaynağın ölçüsü gibi gösterilmemelidir.
+Tablonun son sütunundaki parça (entropi formülü, eşik değeri) kendi kaynağıyla anılır. Ölçünün
+bütünü ise o kaynağa ait gibi gösterilmez.

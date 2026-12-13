@@ -10,7 +10,7 @@ karşılaştırır. Durumların, toleransın ve kanıt türlerinin anlamı:
 [Doğrulama sistemi](tr/aciklama/dogrulama.md).
 
 ✅ örtüşen · 🟡 belgelenmiş sapma · 🔍 açık · ❌ uyuşmazlık · ⚪ yalın tanım ·
-⚫ etiket oranı · 🔧 araca özgü · 📐 kalibre edilmiş. Tolerans: yayımlanan değerin %1'i ya da kaynağın bastığı ondalıkta eşitlik.
+⚫ etiket oranı · 🔧 araca özgü · 📐 kalibre edilmiş. Tolerans: yayımlanan değerin %1'i, kaynağın bastığı ondalıkta eşitlik ya da kaynağın kendi girdilerinin verdiği sonuç.
 
 Sayılar testlerin denetlediği karşılaştırma tablosundan üretilir; rapor elle düzenlenmez.
 
@@ -69,29 +69,29 @@ Bu satırlar dile bağlı değildir, iki dilde aynı sonucu verir. Bir anahtarı
 | `word_letter_mean` | Mendenhall (1887) p.241 | Dickens · 2. grup · 1000 sözcük, 4508 harf | formül | 4.508 | 4.508 | +0.000 | ✅ |
 | `word_letter_mean` | Mendenhall (1887) p.243 | Eski Ahit · 592493 sözcük, 2728100 harf | formül | 4.604 | 4.604 | +0.000 | ✅ |
 | `word_letter_mean` | Mendenhall (1887) p.243 | Yeni Ahit · 181253 sözcük, 838380 harf | formül | 4.625 | 4.625 | +0.000 | ✅ |
-| `entropy` | Shannon (1948) p.408 | p = .99, .01; kaynak bit ile .081 → × ln 2 | formül | 0.056 | 0.056 | -0.000 | ✅ |
+| `entropy` | Shannon (1948) p.408 | p = .99, .01; kaynak bit ile .081 → × ln 2 | formül | 0.056 | 0.056 | +0.000 | ✅ |
 | `entropy` | QUITA §6.1.12 | Text 1 · eq. (6.26); kaynak bit ile 6,438043 → × ln 2 | formül | 4.463 | 4.463 | +0.000 | ✅ |
 | `entropy` | QUITA §6.1.12 | Text 2 · eq. (6.26); kaynak bit ile 6,395099 → × ln 2 | formül | 4.433 | 4.433 | +0.000 | ✅ |
-| `yule_k` | Yule (1944) p.57 | Tablo 2.4 · Macaulay, adlar · S1=8045, S2=183963 | formül | 27.200 | 27.180 | -0.020 | ✅ |
-| `ttr` | Torruella & Capsada (2013) p.449 | Tablo 1 · blok 1 · N=24606, V=3480 | formül | 0.140 | 0.141 | +0.001 | ✅ |
-| `ttr` | Torruella & Capsada (2013) p.449 | Tablo 1 · blok 2 · N=24606, V=3402 | formül | 0.140 | 0.138 | -0.002 | ✅ |
-| `ttr` | Torruella & Capsada (2013) p.449 | Tablo 1 · blok 3 · N=24606, V=3317 | formül | 0.130 | 0.135 | +0.005 | ✅ |
-| `ttr` | Torruella & Capsada (2013) p.449 | Tablo 1 · blok 4 · N=24605, V=3232 | formül | 0.130 | 0.131 | +0.001 | ✅ |
-| `ttr` | Torruella & Capsada (2013) p.449 | Tablo 1 · blok 5 · N=24606, V=3408 | formül | 0.140 | 0.139 | -0.001 | ✅ |
-| `ttr` | Torruella & Capsada (2013) p.449 | Tablo 1 · blok 6 · N=24606, V=3591 | formül | 0.150 | 0.146 | -0.004 | ✅ |
-| `ttr` | Torruella & Capsada (2013) p.449 | Tablo 1 · blok 7 · N=24606, V=3455 | formül | 0.140 | 0.140 | +0.000 | ✅ |
-| `ttr` | Torruella & Capsada (2013) p.449 | Tablo 1 · blok 8 · N=24606, V=3509 | formül | 0.140 | 0.143 | +0.003 | ✅ |
-| `ttr` | Torruella & Capsada (2013) p.449 | Tablo 1 · blok 9 · N=24606, V=3518 | formül | 0.140 | 0.143 | +0.003 | ✅ |
-| `ttr` | Torruella & Capsada (2013) p.449 | Tablo 1 · blok 10 · N=24606, V=3329 | formül | 0.140 | 0.135 | -0.005 | ✅ |
-| `ttr` | Torruella & Capsada (2013) p.449 | Tablo 1 · blok 11 · N=24606, V=3430 | formül | 0.140 | 0.139 | -0.001 | ✅ |
-| `ttr` | Torruella & Capsada (2013) p.449 | Tablo 1 · blok 12 · N=24606, V=3471 | formül | 0.140 | 0.141 | +0.001 | ✅ |
-| `ttr` | Torruella & Capsada (2013) p.449 | Tablo 1 · blok 13 · N=24606, V=3504 | formül | 0.140 | 0.142 | +0.002 | ✅ |
-| `ttr` | Torruella & Capsada (2013) p.449 | Tablo 1 · blok 14 · N=24606, V=3716 | formül | 0.150 | 0.151 | +0.001 | ✅ |
-| `ttr` | Torruella & Capsada (2013) p.449 | Tablo 1 · blok 15 · N=24606, V=3572 | formül | 0.150 | 0.145 | -0.005 | ✅ |
-| `ttr` | Torruella & Capsada (2013) p.449 | Tablo 1 · blok 16 · N=24606, V=3215 | formül | 0.130 | 0.131 | +0.001 | ✅ |
-| `ttr` | Torruella & Capsada (2013) p.449 | Tablo 1 · blok 17 · N=24606, V=3536 | formül | 0.140 | 0.144 | +0.004 | ✅ |
-| `ttr` | Torruella & Capsada (2013) p.449 | Tablo 1 · toplam · N=418301, V=16960 | formül | 0.040 | 0.041 | +0.001 | ✅ |
-| `ttr` | QUITA §6.1.1 | Text 1 · V/N = 119/179 | formül | 0.665 | 0.665 | -0.000 | ✅ |
+| `yule_k` | Yule (1944) p.57 | Table 2.4 · Macaulay, adlar · S1=8045, S2=183963 | formül | 27.200 | 27.180 | -0.020 | ✅ |
+| `ttr` | Torruella & Capsada (2013) p.449 | Table 1 · blok 1 · N=24606, V=3480 | formül | 0.140 | 0.141 | +0.001 | ✅ |
+| `ttr` | Torruella & Capsada (2013) p.449 | Table 1 · blok 2 · N=24606, V=3402 | formül | 0.140 | 0.138 | -0.002 | ✅ |
+| `ttr` | Torruella & Capsada (2013) p.449 | Table 1 · blok 3 · N=24606, V=3317 | formül | 0.130 | 0.135 | +0.005 | ✅ |
+| `ttr` | Torruella & Capsada (2013) p.449 | Table 1 · blok 4 · N=24605, V=3232 | formül | 0.130 | 0.131 | +0.001 | ✅ |
+| `ttr` | Torruella & Capsada (2013) p.449 | Table 1 · blok 5 · N=24606, V=3408 | formül | 0.140 | 0.139 | -0.001 | ✅ |
+| `ttr` | Torruella & Capsada (2013) p.449 | Table 1 · blok 6 · N=24606, V=3591 | formül | 0.150 | 0.146 | -0.004 | ✅ |
+| `ttr` | Torruella & Capsada (2013) p.449 | Table 1 · blok 7 · N=24606, V=3455 | formül | 0.140 | 0.140 | +0.000 | ✅ |
+| `ttr` | Torruella & Capsada (2013) p.449 | Table 1 · blok 8 · N=24606, V=3509 | formül | 0.140 | 0.143 | +0.003 | ✅ |
+| `ttr` | Torruella & Capsada (2013) p.449 | Table 1 · blok 9 · N=24606, V=3518 | formül | 0.140 | 0.143 | +0.003 | ✅ |
+| `ttr` | Torruella & Capsada (2013) p.449 | Table 1 · blok 10 · N=24606, V=3329 | formül | 0.140 | 0.135 | -0.005 | ✅ |
+| `ttr` | Torruella & Capsada (2013) p.449 | Table 1 · blok 11 · N=24606, V=3430 | formül | 0.140 | 0.139 | -0.001 | ✅ |
+| `ttr` | Torruella & Capsada (2013) p.449 | Table 1 · blok 12 · N=24606, V=3471 | formül | 0.140 | 0.141 | +0.001 | ✅ |
+| `ttr` | Torruella & Capsada (2013) p.449 | Table 1 · blok 13 · N=24606, V=3504 | formül | 0.140 | 0.142 | +0.002 | ✅ |
+| `ttr` | Torruella & Capsada (2013) p.449 | Table 1 · blok 14 · N=24606, V=3716 | formül | 0.150 | 0.151 | +0.001 | ✅ |
+| `ttr` | Torruella & Capsada (2013) p.449 | Table 1 · blok 15 · N=24606, V=3572 | formül | 0.150 | 0.145 | -0.005 | ✅ |
+| `ttr` | Torruella & Capsada (2013) p.449 | Table 1 · blok 16 · N=24606, V=3215 | formül | 0.130 | 0.131 | +0.001 | ✅ |
+| `ttr` | Torruella & Capsada (2013) p.449 | Table 1 · blok 17 · N=24606, V=3536 | formül | 0.140 | 0.144 | +0.004 | ✅ |
+| `ttr` | Torruella & Capsada (2013) p.449 | Table 1 · toplam · N=418301, V=16960 | formül | 0.040 | 0.041 | +0.001 | ✅ |
+| `ttr` | QUITA §6.1.1 | Text 1 · V/N = 119/179 | formül | 0.665 | 0.665 | +0.000 | ✅ |
 | `ttr` | QUITA §6.1.1 | Text 2 · V/N = 121/202 | formül | 0.590 | 0.599 | +0.009 | ✅ |
 | `brunet_w` | Brunet (1978) p.65 | phrase longue · N=30, V=28 | formül | 10.790 | 10.789 | -0.001 | ✅ |
 | `brunet_w` | Brunet (1978) p.65 | phrase longue · N=42, V=35 | formül | 10.440 | 10.443 | +0.003 | ✅ |
@@ -99,122 +99,122 @@ Bu satırlar dile bağlı değildir, iki dilde aynı sonucu verir. Bir anahtarı
 | `brunet_w` | Brunet (1978) p.65 | phrase longue · N=132, V=90 | formül | 10.500 | 10.499 | -0.001 | ✅ |
 | `brunet_w` | Brunet (1978) p.65 | phrase longue · N=161, V=108 | formül | 10.510 | 10.512 | +0.002 | ✅ |
 | `brunet_w` | Brunet (1978) p.65 | chapitre · N=1096, V=500 | formül | 11.250 | 11.251 | +0.001 | ✅ |
-| `brunet_w` | Brunet (1978) p.65 | chapitre · N=2734, V=1000 | formül | 11.250 | 11.250 | -0.000 | ✅ |
+| `brunet_w` | Brunet (1978) p.65 | chapitre · N=2734, V=1000 | formül | 11.250 | 11.250 | +0.000 | ✅ |
 | `brunet_w` | Brunet (1978) p.65 | chapitre · N=7564, V=2000 | formül | 11.250 | 11.250 | +0.000 | ✅ |
 | `brunet_w` | Brunet (1978) p.65 | texte · N=58325, V=5000 | formül | 12.650 | 12.650 | +0.000 | ✅ |
 | `brunet_w` | Brunet (1978) p.65 | corpus · N=311215, V=10000 | formül | 13.400 | 13.400 | +0.000 | ✅ |
-| `hapax_ratio` | Yule (1944) p.17 | Tablo 2.4 · Macaulay, adlar · V1=990, V=2048 | formül | 0.483 | 0.483 | +0.000 | ✅ |
+| `hapax_ratio` | Yule (1944) p.17 | Table 2.4 · Macaulay, adlar · V1=990, V=2048 | formül | 0.483 | 0.483 | +0.000 | ✅ |
 | `hapax_token_ratio` | QUITA §6.1.6 | Text 1 · 98/179 | formül | 0.547 | 0.547 | +0.000 | ✅ |
 | `hapax_token_ratio` | QUITA §6.1.6 | Text 2 · 92/202 | formül | 0.455 | 0.455 | +0.000 | ✅ |
-| `mattr` | Bestgen (2023) Table S2.2 | satır 1 · ABBBBBBBBB · pencere 4 | formül | 0.286 | 0.286 | -0.000 | ✅ |
+| `mattr` | Bestgen (2023) Table S2.2 | satır 1 · ABBBBBBBBB · pencere 4 | formül | 0.286 | 0.286 | +0.000 | ✅ |
 | `mattr` | Bestgen (2023) Table S2.2 | satır 2 · BABBBBBBBB · pencere 4 | formül | 0.321 | 0.321 | +0.000 | ✅ |
 | `mattr` | Bestgen (2023) Table S2.2 | satır 3 · BBABBBBBBB · pencere 4 | formül | 0.357 | 0.357 | +0.000 | ✅ |
-| `mattr` | Bestgen (2023) Table S2.2 | satır 4 · BBBABBBBBB · pencere 4 | formül | 0.393 | 0.393 | -0.000 | ✅ |
-| `mattr` | Bestgen (2023) Table S2.2 | satır 5 · BBBBABBBBB · pencere 4 | formül | 0.393 | 0.393 | -0.000 | ✅ |
-| `mattr` | Bestgen (2023) Table S2.2 | satır 6 · BBBBBABBBB · pencere 4 | formül | 0.393 | 0.393 | -0.000 | ✅ |
-| `mattr` | Bestgen (2023) Table S2.2 | satır 7 · BBBBBBABBB · pencere 4 | formül | 0.393 | 0.393 | -0.000 | ✅ |
+| `mattr` | Bestgen (2023) Table S2.2 | satır 4 · BBBABBBBBB · pencere 4 | formül | 0.393 | 0.393 | +0.000 | ✅ |
+| `mattr` | Bestgen (2023) Table S2.2 | satır 5 · BBBBABBBBB · pencere 4 | formül | 0.393 | 0.393 | +0.000 | ✅ |
+| `mattr` | Bestgen (2023) Table S2.2 | satır 6 · BBBBBABBBB · pencere 4 | formül | 0.393 | 0.393 | +0.000 | ✅ |
+| `mattr` | Bestgen (2023) Table S2.2 | satır 7 · BBBBBBABBB · pencere 4 | formül | 0.393 | 0.393 | +0.000 | ✅ |
 | `mattr` | Bestgen (2023) Table S2.2 | satır 8 · BBBBBBBABB · pencere 4 | formül | 0.357 | 0.357 | +0.000 | ✅ |
 | `mattr` | Bestgen (2023) Table S2.2 | satır 9 · BBBBBBBBAB · pencere 4 | formül | 0.321 | 0.321 | +0.000 | ✅ |
-| `mattr` | Bestgen (2023) Table S2.2 | satır 10 · BBBBBBBBBA · pencere 4 | formül | 0.286 | 0.286 | -0.000 | ✅ |
+| `mattr` | Bestgen (2023) Table S2.2 | satır 10 · BBBBBBBBBA · pencere 4 | formül | 0.286 | 0.286 | +0.000 | ✅ |
 | `mtld` | McCarthy & Jarvis (2010) p.385 | kısmi faktör · TTR .887 → 40.4% | formül | 0.404 | 0.404 | +0.000 | ✅ |
-| `guiraud_r` | Torruella & Capsada (2013) p.449 | Tablo 1 · blok 1 · N=24606, V=3480 | formül | 22.180 | 22.185 | +0.005 | ✅ |
-| `guiraud_r` | Torruella & Capsada (2013) p.449 | Tablo 1 · blok 2 · N=24606, V=3402 | formül | 21.690 | 21.688 | -0.002 | ✅ |
-| `guiraud_r` | Torruella & Capsada (2013) p.449 | Tablo 1 · blok 3 · N=24606, V=3317 | formül | 21.150 | 21.146 | -0.004 | ✅ |
-| `guiraud_r` | Torruella & Capsada (2013) p.449 | Tablo 1 · blok 4 · N=24605, V=3232 | formül | 20.600 | 20.604 | +0.004 | ✅ |
-| `guiraud_r` | Torruella & Capsada (2013) p.449 | Tablo 1 · blok 5 · N=24606, V=3408 | formül | 21.730 | 21.726 | -0.004 | ✅ |
-| `guiraud_r` | Torruella & Capsada (2013) p.449 | Tablo 1 · blok 6 · N=24606, V=3591 | formül | 22.890 | 22.893 | +0.003 | ✅ |
-| `guiraud_r` | Torruella & Capsada (2013) p.449 | Tablo 1 · blok 7 · N=24606, V=3455 | formül | 22.030 | 22.026 | -0.004 | ✅ |
-| `guiraud_r` | Torruella & Capsada (2013) p.449 | Tablo 1 · blok 8 · N=24606, V=3509 | formül | 22.370 | 22.370 | -0.000 | ✅ |
-| `guiraud_r` | Torruella & Capsada (2013) p.449 | Tablo 1 · blok 9 · N=24606, V=3518 | formül | 22.430 | 22.427 | -0.003 | ✅ |
-| `guiraud_r` | Torruella & Capsada (2013) p.449 | Tablo 1 · blok 10 · N=24606, V=3329 | formül | 21.220 | 21.222 | +0.002 | ✅ |
-| `guiraud_r` | Torruella & Capsada (2013) p.449 | Tablo 1 · blok 11 · N=24606, V=3430 | formül | 21.870 | 21.866 | -0.004 | ✅ |
-| `guiraud_r` | Torruella & Capsada (2013) p.449 | Tablo 1 · blok 12 · N=24606, V=3471 | formül | 22.130 | 22.128 | -0.002 | ✅ |
-| `guiraud_r` | Torruella & Capsada (2013) p.449 | Tablo 1 · blok 13 · N=24606, V=3504 | formül | 22.340 | 22.338 | -0.002 | ✅ |
-| `guiraud_r` | Torruella & Capsada (2013) p.449 | Tablo 1 · blok 14 · N=24606, V=3716 | formül | 23.690 | 23.689 | -0.001 | ✅ |
-| `guiraud_r` | Torruella & Capsada (2013) p.449 | Tablo 1 · blok 15 · N=24606, V=3572 | formül | 22.770 | 22.771 | +0.001 | ✅ |
-| `guiraud_r` | Torruella & Capsada (2013) p.449 | Tablo 1 · blok 16 · N=24606, V=3215 | formül | 20.500 | 20.496 | -0.004 | ✅ |
-| `guiraud_r` | Torruella & Capsada (2013) p.449 | Tablo 1 · blok 17 · N=24606, V=3536 | formül | 22.540 | 22.542 | +0.002 | ✅ |
-| `guiraud_r` | Torruella & Capsada (2013) p.449 | Tablo 1 · toplam · N=418301, V=16960 | formül | 26.220 | 26.223 | +0.003 | ✅ |
-| `cttr` | Torruella & Capsada (2013) p.449 | Tablo 1 · blok 1 · N=24606, V=3480 | formül | 15.690 | 15.687 | -0.003 | ✅ |
-| `cttr` | Torruella & Capsada (2013) p.449 | Tablo 1 · blok 2 · N=24606, V=3402 | formül | 15.340 | 15.336 | -0.004 | ✅ |
-| `cttr` | Torruella & Capsada (2013) p.449 | Tablo 1 · blok 3 · N=24606, V=3317 | formül | 14.950 | 14.952 | +0.002 | ✅ |
-| `cttr` | Torruella & Capsada (2013) p.449 | Tablo 1 · blok 4 · N=24605, V=3232 | formül | 14.570 | 14.569 | -0.001 | ✅ |
-| `cttr` | Torruella & Capsada (2013) p.449 | Tablo 1 · blok 5 · N=24606, V=3408 | formül | 15.360 | 15.363 | +0.003 | ✅ |
-| `cttr` | Torruella & Capsada (2013) p.449 | Tablo 1 · blok 6 · N=24606, V=3591 | formül | 16.190 | 16.188 | -0.003 | ✅ |
-| `cttr` | Torruella & Capsada (2013) p.449 | Tablo 1 · blok 7 · N=24606, V=3455 | formül | 15.570 | 15.574 | +0.004 | ✅ |
-| `cttr` | Torruella & Capsada (2013) p.449 | Tablo 1 · blok 8 · N=24606, V=3509 | formül | 15.820 | 15.818 | -0.002 | ✅ |
-| `cttr` | Torruella & Capsada (2013) p.449 | Tablo 1 · blok 9 · N=24606, V=3518 | formül | 15.860 | 15.858 | -0.002 | ✅ |
-| `cttr` | Torruella & Capsada (2013) p.449 | Tablo 1 · blok 10 · N=24606, V=3329 | formül | 15.010 | 15.006 | -0.004 | ✅ |
-| `cttr` | Torruella & Capsada (2013) p.449 | Tablo 1 · blok 11 · N=24606, V=3430 | formül | 15.460 | 15.462 | +0.002 | ✅ |
-| `cttr` | Torruella & Capsada (2013) p.449 | Tablo 1 · blok 12 · N=24606, V=3471 | formül | 15.650 | 15.647 | -0.003 | ✅ |
-| `cttr` | Torruella & Capsada (2013) p.449 | Tablo 1 · blok 13 · N=24606, V=3504 | formül | 15.800 | 15.795 | -0.005 | ✅ |
-| `cttr` | Torruella & Capsada (2013) p.449 | Tablo 1 · blok 14 · N=24606, V=3716 | formül | 16.750 | 16.751 | +0.001 | ✅ |
-| `cttr` | Torruella & Capsada (2013) p.449 | Tablo 1 · blok 15 · N=24606, V=3572 | formül | 16.100 | 16.102 | +0.002 | ✅ |
-| `cttr` | Torruella & Capsada (2013) p.449 | Tablo 1 · blok 16 · N=24606, V=3215 | formül | 14.490 | 14.493 | +0.003 | ✅ |
-| `cttr` | Torruella & Capsada (2013) p.449 | Tablo 1 · blok 17 · N=24606, V=3536 | formül | 15.940 | 15.940 | -0.000 | ✅ |
-| `cttr` | Torruella & Capsada (2013) p.449 | Tablo 1 · toplam · N=418301, V=16960 | formül | 18.540 | 18.542 | +0.002 | ✅ |
-| `maas_a2` | Torruella & Capsada (2013) p.449 | Tablo 1 · blok 1 · N=24606, V=3480 | formül | 0.019 | 0.019 | +0.000 | ✅ |
-| `maas_a2` | Torruella & Capsada (2013) p.449 | Tablo 1 · blok 2 · N=24606, V=3402 | formül | 0.019 | 0.019 | +0.000 | ✅ |
-| `maas_a2` | Torruella & Capsada (2013) p.449 | Tablo 1 · blok 3 · N=24606, V=3317 | formül | 0.020 | 0.020 | -0.000 | ✅ |
-| `maas_a2` | Torruella & Capsada (2013) p.449 | Tablo 1 · blok 4 · N=24605, V=3232 | formül | 0.020 | 0.020 | -0.000 | ✅ |
-| `maas_a2` | Torruella & Capsada (2013) p.449 | Tablo 1 · blok 5 · N=24606, V=3408 | formül | 0.019 | 0.019 | +0.000 | ✅ |
-| `maas_a2` | Torruella & Capsada (2013) p.449 | Tablo 1 · blok 6 · N=24606, V=3591 | formül | 0.019 | 0.019 | -0.000 | ✅ |
-| `maas_a2` | Torruella & Capsada (2013) p.449 | Tablo 1 · blok 7 · N=24606, V=3455 | formül | 0.019 | 0.019 | +0.000 | ✅ |
-| `maas_a2` | Torruella & Capsada (2013) p.449 | Tablo 1 · blok 8 · N=24606, V=3509 | formül | 0.019 | 0.019 | +0.000 | ✅ |
-| `maas_a2` | Torruella & Capsada (2013) p.449 | Tablo 1 · blok 9 · N=24606, V=3518 | formül | 0.019 | 0.019 | +0.000 | ✅ |
-| `maas_a2` | Torruella & Capsada (2013) p.449 | Tablo 1 · blok 10 · N=24606, V=3329 | formül | 0.020 | 0.020 | -0.000 | ✅ |
-| `maas_a2` | Torruella & Capsada (2013) p.449 | Tablo 1 · blok 11 · N=24606, V=3430 | formül | 0.019 | 0.019 | +0.000 | ✅ |
-| `maas_a2` | Torruella & Capsada (2013) p.449 | Tablo 1 · blok 12 · N=24606, V=3471 | formül | 0.019 | 0.019 | +0.000 | ✅ |
-| `maas_a2` | Torruella & Capsada (2013) p.449 | Tablo 1 · blok 13 · N=24606, V=3504 | formül | 0.019 | 0.019 | +0.000 | ✅ |
-| `maas_a2` | Torruella & Capsada (2013) p.449 | Tablo 1 · blok 14 · N=24606, V=3716 | formül | 0.018 | 0.018 | +0.000 | ✅ |
-| `maas_a2` | Torruella & Capsada (2013) p.449 | Tablo 1 · blok 15 · N=24606, V=3572 | formül | 0.019 | 0.019 | -0.000 | ✅ |
-| `maas_a2` | Torruella & Capsada (2013) p.449 | Tablo 1 · blok 16 · N=24606, V=3215 | formül | 0.020 | 0.020 | -0.000 | ✅ |
-| `maas_a2` | Torruella & Capsada (2013) p.449 | Tablo 1 · blok 17 · N=24606, V=3536 | formül | 0.019 | 0.019 | -0.000 | ✅ |
-| `maas_a2` | Torruella & Capsada (2013) p.449 | Tablo 1 · toplam · N=418301, V=16960 | formül | 0.019 | 0.019 | +0.000 | ✅ |
+| `guiraud_r` | Torruella & Capsada (2013) p.449 | Table 1 · blok 1 · N=24606, V=3480 | formül | 22.180 | 22.185 | +0.005 | ✅ |
+| `guiraud_r` | Torruella & Capsada (2013) p.449 | Table 1 · blok 2 · N=24606, V=3402 | formül | 21.690 | 21.688 | -0.002 | ✅ |
+| `guiraud_r` | Torruella & Capsada (2013) p.449 | Table 1 · blok 3 · N=24606, V=3317 | formül | 21.150 | 21.146 | -0.004 | ✅ |
+| `guiraud_r` | Torruella & Capsada (2013) p.449 | Table 1 · blok 4 · N=24605, V=3232 | formül | 20.600 | 20.604 | +0.004 | ✅ |
+| `guiraud_r` | Torruella & Capsada (2013) p.449 | Table 1 · blok 5 · N=24606, V=3408 | formül | 21.730 | 21.726 | -0.004 | ✅ |
+| `guiraud_r` | Torruella & Capsada (2013) p.449 | Table 1 · blok 6 · N=24606, V=3591 | formül | 22.890 | 22.893 | +0.003 | ✅ |
+| `guiraud_r` | Torruella & Capsada (2013) p.449 | Table 1 · blok 7 · N=24606, V=3455 | formül | 22.030 | 22.026 | -0.004 | ✅ |
+| `guiraud_r` | Torruella & Capsada (2013) p.449 | Table 1 · blok 8 · N=24606, V=3509 | formül | 22.370 | 22.370 | +0.000 | ✅ |
+| `guiraud_r` | Torruella & Capsada (2013) p.449 | Table 1 · blok 9 · N=24606, V=3518 | formül | 22.430 | 22.427 | -0.003 | ✅ |
+| `guiraud_r` | Torruella & Capsada (2013) p.449 | Table 1 · blok 10 · N=24606, V=3329 | formül | 21.220 | 21.222 | +0.002 | ✅ |
+| `guiraud_r` | Torruella & Capsada (2013) p.449 | Table 1 · blok 11 · N=24606, V=3430 | formül | 21.870 | 21.866 | -0.004 | ✅ |
+| `guiraud_r` | Torruella & Capsada (2013) p.449 | Table 1 · blok 12 · N=24606, V=3471 | formül | 22.130 | 22.128 | -0.002 | ✅ |
+| `guiraud_r` | Torruella & Capsada (2013) p.449 | Table 1 · blok 13 · N=24606, V=3504 | formül | 22.340 | 22.338 | -0.002 | ✅ |
+| `guiraud_r` | Torruella & Capsada (2013) p.449 | Table 1 · blok 14 · N=24606, V=3716 | formül | 23.690 | 23.689 | -0.001 | ✅ |
+| `guiraud_r` | Torruella & Capsada (2013) p.449 | Table 1 · blok 15 · N=24606, V=3572 | formül | 22.770 | 22.771 | +0.001 | ✅ |
+| `guiraud_r` | Torruella & Capsada (2013) p.449 | Table 1 · blok 16 · N=24606, V=3215 | formül | 20.500 | 20.496 | -0.004 | ✅ |
+| `guiraud_r` | Torruella & Capsada (2013) p.449 | Table 1 · blok 17 · N=24606, V=3536 | formül | 22.540 | 22.542 | +0.002 | ✅ |
+| `guiraud_r` | Torruella & Capsada (2013) p.449 | Table 1 · toplam · N=418301, V=16960 | formül | 26.220 | 26.223 | +0.003 | ✅ |
+| `cttr` | Torruella & Capsada (2013) p.449 | Table 1 · blok 1 · N=24606, V=3480 | formül | 15.690 | 15.687 | -0.003 | ✅ |
+| `cttr` | Torruella & Capsada (2013) p.449 | Table 1 · blok 2 · N=24606, V=3402 | formül | 15.340 | 15.336 | -0.004 | ✅ |
+| `cttr` | Torruella & Capsada (2013) p.449 | Table 1 · blok 3 · N=24606, V=3317 | formül | 14.950 | 14.952 | +0.002 | ✅ |
+| `cttr` | Torruella & Capsada (2013) p.449 | Table 1 · blok 4 · N=24605, V=3232 | formül | 14.570 | 14.569 | -0.001 | ✅ |
+| `cttr` | Torruella & Capsada (2013) p.449 | Table 1 · blok 5 · N=24606, V=3408 | formül | 15.360 | 15.363 | +0.003 | ✅ |
+| `cttr` | Torruella & Capsada (2013) p.449 | Table 1 · blok 6 · N=24606, V=3591 | formül | 16.190 | 16.188 | -0.003 | ✅ |
+| `cttr` | Torruella & Capsada (2013) p.449 | Table 1 · blok 7 · N=24606, V=3455 | formül | 15.570 | 15.574 | +0.004 | ✅ |
+| `cttr` | Torruella & Capsada (2013) p.449 | Table 1 · blok 8 · N=24606, V=3509 | formül | 15.820 | 15.818 | -0.002 | ✅ |
+| `cttr` | Torruella & Capsada (2013) p.449 | Table 1 · blok 9 · N=24606, V=3518 | formül | 15.860 | 15.858 | -0.002 | ✅ |
+| `cttr` | Torruella & Capsada (2013) p.449 | Table 1 · blok 10 · N=24606, V=3329 | formül | 15.010 | 15.006 | -0.004 | ✅ |
+| `cttr` | Torruella & Capsada (2013) p.449 | Table 1 · blok 11 · N=24606, V=3430 | formül | 15.460 | 15.462 | +0.002 | ✅ |
+| `cttr` | Torruella & Capsada (2013) p.449 | Table 1 · blok 12 · N=24606, V=3471 | formül | 15.650 | 15.647 | -0.003 | ✅ |
+| `cttr` | Torruella & Capsada (2013) p.449 | Table 1 · blok 13 · N=24606, V=3504 | formül | 15.800 | 15.795 | -0.005 | ✅ |
+| `cttr` | Torruella & Capsada (2013) p.449 | Table 1 · blok 14 · N=24606, V=3716 | formül | 16.750 | 16.751 | +0.001 | ✅ |
+| `cttr` | Torruella & Capsada (2013) p.449 | Table 1 · blok 15 · N=24606, V=3572 | formül | 16.100 | 16.102 | +0.002 | ✅ |
+| `cttr` | Torruella & Capsada (2013) p.449 | Table 1 · blok 16 · N=24606, V=3215 | formül | 14.490 | 14.493 | +0.003 | ✅ |
+| `cttr` | Torruella & Capsada (2013) p.449 | Table 1 · blok 17 · N=24606, V=3536 | formül | 15.940 | 15.940 | +0.000 | ✅ |
+| `cttr` | Torruella & Capsada (2013) p.449 | Table 1 · toplam · N=418301, V=16960 | formül | 18.540 | 18.542 | +0.002 | ✅ |
+| `maas_a2` | Torruella & Capsada (2013) p.449 | Table 1 · blok 1 · N=24606, V=3480 | formül | 0.019 | 0.019 | +0.000 | ✅ |
+| `maas_a2` | Torruella & Capsada (2013) p.449 | Table 1 · blok 2 · N=24606, V=3402 | formül | 0.019 | 0.019 | +0.000 | ✅ |
+| `maas_a2` | Torruella & Capsada (2013) p.449 | Table 1 · blok 3 · N=24606, V=3317 | formül | 0.020 | 0.020 | +0.000 | ✅ |
+| `maas_a2` | Torruella & Capsada (2013) p.449 | Table 1 · blok 4 · N=24605, V=3232 | formül | 0.020 | 0.020 | +0.000 | ✅ |
+| `maas_a2` | Torruella & Capsada (2013) p.449 | Table 1 · blok 5 · N=24606, V=3408 | formül | 0.019 | 0.019 | +0.000 | ✅ |
+| `maas_a2` | Torruella & Capsada (2013) p.449 | Table 1 · blok 6 · N=24606, V=3591 | formül | 0.019 | 0.019 | +0.000 | ✅ |
+| `maas_a2` | Torruella & Capsada (2013) p.449 | Table 1 · blok 7 · N=24606, V=3455 | formül | 0.019 | 0.019 | +0.000 | ✅ |
+| `maas_a2` | Torruella & Capsada (2013) p.449 | Table 1 · blok 8 · N=24606, V=3509 | formül | 0.019 | 0.019 | +0.000 | ✅ |
+| `maas_a2` | Torruella & Capsada (2013) p.449 | Table 1 · blok 9 · N=24606, V=3518 | formül | 0.019 | 0.019 | +0.000 | ✅ |
+| `maas_a2` | Torruella & Capsada (2013) p.449 | Table 1 · blok 10 · N=24606, V=3329 | formül | 0.020 | 0.020 | +0.000 | ✅ |
+| `maas_a2` | Torruella & Capsada (2013) p.449 | Table 1 · blok 11 · N=24606, V=3430 | formül | 0.019 | 0.019 | +0.000 | ✅ |
+| `maas_a2` | Torruella & Capsada (2013) p.449 | Table 1 · blok 12 · N=24606, V=3471 | formül | 0.019 | 0.019 | +0.000 | ✅ |
+| `maas_a2` | Torruella & Capsada (2013) p.449 | Table 1 · blok 13 · N=24606, V=3504 | formül | 0.019 | 0.019 | +0.000 | ✅ |
+| `maas_a2` | Torruella & Capsada (2013) p.449 | Table 1 · blok 14 · N=24606, V=3716 | formül | 0.018 | 0.018 | +0.000 | ✅ |
+| `maas_a2` | Torruella & Capsada (2013) p.449 | Table 1 · blok 15 · N=24606, V=3572 | formül | 0.019 | 0.019 | +0.000 | ✅ |
+| `maas_a2` | Torruella & Capsada (2013) p.449 | Table 1 · blok 16 · N=24606, V=3215 | formül | 0.020 | 0.020 | +0.000 | ✅ |
+| `maas_a2` | Torruella & Capsada (2013) p.449 | Table 1 · blok 17 · N=24606, V=3536 | formül | 0.019 | 0.019 | +0.000 | ✅ |
+| `maas_a2` | Torruella & Capsada (2013) p.449 | Table 1 · toplam · N=418301, V=16960 | formül | 0.019 | 0.019 | +0.000 | ✅ |
 | `brevity_b` | Popescu et al. (2009) p.199, Table 10.1 | H-04 · 6 sıklık sınıfı · F 1–27,28 | formül | 0.443 | 0.443 | +0.000 | ✅ |
 | `h_point` | QUITA §6.1.2 | Text 1 · sıra 5 = sıklık 5 | formül | 5.000 | 5.000 | +0.000 | ✅ |
 | `h_point` | QUITA §6.1.2 | Text 2 · ara değerleme, eq. (6.2) | formül | 4.750 | 4.750 | +0.000 | ✅ |
-| `vocab_richness_r1` | QUITA §6.1.3 | Text 1 · N=179, h=5 | formül | 0.835 | 0.835 | -0.000 | ✅ |
+| `vocab_richness_r1` | QUITA §6.1.3 | Text 1 · N=179, h=5 | formül | 0.835 | 0.835 | +0.000 | ✅ |
 | `vocab_richness_r1` | QUITA §6.1.3 | Text 2 · N=202, h=4.75 → ⌊h⌋=4 | formül | 0.838 | 0.838 | +0.000 | ✅ |
 | `vocab_richness_r4` | QUITA §6.1.9 | Text 1 · 1−G | formül | 0.696 | 0.696 | +0.000 | ✅ |
-| `vocab_richness_r4` | QUITA §6.1.9 | Text 2 · 1−G | formül | 0.649 | 0.649 | -0.000 | ✅ |
-| `repeat_rate` | QUITA §6.1.4 | Text 1 · N=179 | formül | 0.020 | 0.020 | -0.000 | ✅ |
-| `repeat_rate` | QUITA §6.1.4 | Text 2 · N=202 | formül | 0.021 | 0.021 | -0.000 | ✅ |
+| `vocab_richness_r4` | QUITA §6.1.9 | Text 2 · 1−G | formül | 0.649 | 0.649 | +0.000 | ✅ |
+| `repeat_rate` | QUITA §6.1.4 | Text 1 · N=179 | formül | 0.020 | 0.020 | +0.000 | ✅ |
+| `repeat_rate` | QUITA §6.1.4 | Text 2 · N=202 | formül | 0.021 | 0.021 | +0.000 | ✅ |
 | `rr_mcintosh` | QUITA §6.1.5 | Text 1 · V=119 | formül | 0.946 | 0.946 | +0.000 | ✅ |
-| `rr_mcintosh` | QUITA §6.1.5 | Text 2 · V=121 | formül | 0.939 | 0.939 | -0.000 | ✅ |
-| `gini_coef` | QUITA §6.1.8 | Text 1 · m₁=41.88268156 | formül | 0.304 | 0.304 | -0.000 | ✅ |
+| `rr_mcintosh` | QUITA §6.1.5 | Text 2 · V=121 | formül | 0.939 | 0.939 | +0.000 | ✅ |
+| `gini_coef` | QUITA §6.1.8 | Text 1 · m₁=41.88268156 | formül | 0.304 | 0.304 | +0.000 | ✅ |
 | `gini_coef` | QUITA §6.1.8 | Text 2 · m₁=39.75742574 | formül | 0.351 | 0.351 | +0.000 | ✅ |
 | `curve_length` | QUITA §6.1.10 | Text 1 · eq. (6.21) | formül | 129.356 | 129.356 | +0.000 | ✅ |
 | `curve_length` | QUITA §6.1.10 | Text 2 · eq. (6.21) | formül | 134.279 | 134.279 | +0.000 | ✅ |
 | `curve_length_r` | QUITA §6.1.11 | Text 1 · Lh=14.29145 | formül | 0.889 | 0.890 | +0.000 | ✅ |
-| `curve_length_r` | QUITA §6.1.11 | Text 2 · Lh=18.03607 | formül | 0.866 | 0.866 | -0.000 | ✅ |
+| `curve_length_r` | QUITA §6.1.11 | Text 2 · Lh=18.03607 | formül | 0.866 | 0.866 | +0.000 | ✅ |
 | `lambda_pa` | QUITA §6.1.7 | Text 1 · L·ln N/N, L=129.3559482; kaynak log₁₀ ile 1,628 → × ln 10 | formül | 3.749 | 3.749 | +0.000 | ✅ |
-| `lambda_pa` | QUITA §6.1.7 | Text 2 · L·ln N/N, L=134.2787065; kaynak log₁₀ ile 1,5325 → × ln 10 | formül | 3.529 | 3.529 | -0.000 | ✅ |
-| `adjusted_modulus` | QUITA §6.1.13 | Text 1 · M=24.01416249; kaynak log₁₀ ile 10,6594 → / ln 10 | formül | 4.629 | 4.629 | -0.000 | ✅ |
+| `lambda_pa` | QUITA §6.1.7 | Text 2 · L·ln N/N, L=134.2787065; kaynak log₁₀ ile 1,5325 → × ln 10 | formül | 3.529 | 3.529 | +0.000 | ✅ |
+| `adjusted_modulus` | QUITA §6.1.13 | Text 1 · M=24.01416249; kaynak log₁₀ ile 10,6594 → / ln 10 | formül | 4.629 | 4.629 | +0.000 | ✅ |
 | `adjusted_modulus` | QUITA §6.1.13 | Text 2 · M=25.81931678; kaynak log₁₀ ile 11,19973 → / ln 10 | formül | 4.864 | 4.864 | +0.000 | ✅ |
-| `writers_view_alpha` | QUITA §6.2.3 | Text 1 · arccos(−0.374487816) | formül | 1.955 | 1.955 | -0.000 | ✅ |
+| `writers_view_alpha` | QUITA §6.2.3 | Text 1 · arccos(−0.374487816) | formül | 1.955 | 1.955 | +0.000 | ✅ |
 | `writers_view_alpha` | QUITA §6.2.3 | Text 2 · arccos(−0.269972586) | formül | 1.844 | 1.844 | +0.000 | ✅ |
-| `thematic_concentration` | QUITA §6.2.5 p.51 | Text 3 · Tablo 6.7 · h=5.5 | formül | 0.242 | 0.273 | +0.030 | ✅ |
-| `thematic_concentration` | QUITA §6.2.5 p.51 | Text 4 · Tablo 6.8 · h=6 | formül | 0.167 | 0.167 | +0.000 | ✅ |
-| `secondary_thematic_concentration` | QUITA §6.2.6 p.54 | Text 3 · Tablo 6.9 · h=5.5 | formül | 0.224 | 0.224 | +0.000 | ✅ |
-| `secondary_thematic_concentration` | QUITA §6.2.6 p.54 | Text 4 · Tablo 6.10 · h=6 | formül | 0.148 | 0.148 | +0.000 | ✅ |
-| `sent_len_mean` | Yule (1939) p.371 | Bacon · Tablo A · 936 tümce | formül | 48.450 | 48.454 | +0.004 | ✅ |
-| `sent_len_std` | Yule (1939) p.371 | Bacon · Tablo A · 936 tümce | formül | 32.380 | 32.376 | -0.004 | ✅ |
+| `thematic_concentration` | QUITA §6.2.5 p.51 | Text 3 · Table 6.7 · h=5.5 | formül | 0.242 | 0.273 | +0.030 | ✅ |
+| `thematic_concentration` | QUITA §6.2.5 p.51 | Text 4 · Table 6.8 · h=6 | formül | 0.167 | 0.167 | +0.000 | ✅ |
+| `secondary_thematic_concentration` | QUITA §6.2.6 p.54 | Text 3 · Table 6.9 · h=5.5 | formül | 0.224 | 0.224 | +0.000 | ✅ |
+| `secondary_thematic_concentration` | QUITA §6.2.6 p.54 | Text 4 · Table 6.10 · h=6 | formül | 0.148 | 0.148 | +0.000 | ✅ |
+| `sent_len_mean` | Yule (1939) p.371 | Bacon · Table A · 936 tümce | formül | 48.450 | 48.454 | +0.004 | ✅ |
+| `sent_len_std` | Yule (1939) p.371 | Bacon · Table A · 936 tümce | formül | 32.380 | 32.376 | -0.004 | ✅ |
 | `activity_ratio` | QUITA §6.2.2 | Text 1 · 26 eylem / 14 sıfat | formül | 0.650 | 0.650 | +0.000 | ✅ |
-| `activity_ratio` | QUITA §6.2.2 | Text 2 · 35 eylem / 8 sıfat | formül | 0.814 | 0.814 | -0.000 | ✅ |
+| `activity_ratio` | QUITA §6.2.2 | Text 2 · 35 eylem / 8 sıfat | formül | 0.814 | 0.814 | +0.000 | ✅ |
 | `arc_len_mean` | Jing & Liu (2015) p.164 | Figure 3 · 'Mr. Nixon was to…' | formül | 1.167 | 1.167 | +0.000 | ✅ |
 | `arc_len_mean` | Liu (2008) eq. (1) | 'I actually live in Beijing' · 5/4 | formül | 1.250 | 1.250 | +0.000 | ✅ |
 | `parse_depth_mean` | Jing & Liu (2015) p.164 | Figure 3 · MHD = 12/6 | formül | 2.000 | 2.000 | +0.000 | ✅ |
-| `head_final_ratio` | Liu (2010) p.1570 | Tablo 2 · Japonca · 97040 baş-son, 11937 baş-ilk | formül | 0.890 | 0.890 | +0.000 | ✅ |
+| `head_final_ratio` | Liu (2010) p.1570 | Table 2 · Japonca · 97040 baş-son, 11937 baş-ilk | formül | 0.890 | 0.890 | +0.000 | ✅ |
 | `surface_per_lemma` | Xanthos & Gillis (2010) p.12 | have, are, have, am, are (HAVE, BE) | formül | 1.500 | 1.500 | +0.000 | ✅ |
 
 **`yule_k`, `hapax_ratio` notu:** Yule yalnız adları sayıyor (s.17); satır formülü Yule'ün kendi sıklık dağılımıyla sınar.
 
-**`ttr` notu:** Kaynağın kendi sayıları (V=121, N=202) 121/202 = 0,599 verir; kaynak bu sonucu yuvarlamak yerine kesmiş ve 0,59 basmış (iki ondalığa yuvarlanmışı 0,60). Aracın değeri aritmetiğe uyuyor; fark yayımlanan değerin %1,5'i ve toleransı yalnız bu nedenle aşıyor. Aracın değeri kaynağın kendi sayılarıyla yapılan hesaba uyduğu için örtüşen sayılır.
+**`ttr` (Text 2 · V/N = 121/202) notu:** Kaynağın kendi sayıları (V=121, N=202) 121/202 = 0,599 verir; kaynak bu sonucu yuvarlamak yerine kesmiş ve 0,59 basmış (iki ondalığa yuvarlanmışı 0,60). Aracın değeri aritmetiğe uyuyor; fark yayımlanan değerin %1,5'i ve toleransı yalnız bu nedenle aşıyor. Aracın değeri kaynağın kendi sayılarıyla yapılan hesaba uyduğu için örtüşen sayılır.
 
-**`thematic_concentration` notu:** QUITA tematik sözcükleri elle seçiyor (s.50); satırda sözcüklere gerçek türleri verildi, tlf aynı sözcükleri seçiyor. Kaynağın hesabı (s.51) iki terimi topluyor: 2·(3·7)/198 = 42/198 ve 2·(1·6)/198 = 12/198. Kaynak ikinci terimde 2 çarpanını atlamış ve 48/198 = 0,242424 basmış. Kendi girdileri 54/198 = 0,272727 verir; aracın değeri bu.
+**`thematic_concentration` (Text 3 · Table 6.7 · h=5.5) notu:** Kaynağın hesabı (s.51) iki terimi topluyor: 2·(3·7)/198 = 42/198 ve 2·(1·6)/198 = 12/198. Kaynak ikinci terimde 2 çarpanını atlamış ve 48/198 = 0,242424 basmış. Kendi girdileri 54/198 = 0,272727 verir; aracın değeri bu.
 
-**`thematic_concentration`, `secondary_thematic_concentration` notu:** QUITA tematik sözcükleri elle seçiyor (s.50); satırda sözcüklere gerçek türleri verildi, tlf aynı sözcükleri seçiyor.
+**`thematic_concentration`, `secondary_thematic_concentration` notu:** QUITA tematik sözcükleri elle seçiyor (s.50); satırda sözcüklere gerçek türleri verildi, araç aynı sözcükleri seçiyor.
 
 **`sent_len_mean`, `sent_len_std` notu:** Yule tümceyi dilbilgisel bütünlükle belirliyor (s.363–364); satır formülü Yule'ün 5 sözcüklük sınıflarının orta değerleriyle sınar.
 
@@ -246,7 +246,7 @@ Bu satırlar dile bağlı değildir, iki dilde aynı sonucu verir. Bir anahtarı
 | `wordfreq_mean` | van Heuven et al. (2014) p.1179 (Zipf scale) | 🔍 |
 | `wordfreq_rare_ratio` | van Heuven et al. (2014) Table 1 (Zipf ≤ 3 = low frequency) | 🔍 |
 | `vocd_d` | Malvern et al. (2004) pp.56–57; procedure from McCarthy & Jarvis (2010) p.383 | 🔍 |
-| `hdd` | McCarthy & Jarvis (2007) pp.465–466 (ATTR-42, p.472); the name HD-D and the 42-word sample from McCarthy & Jarvis (2010) p.383, which reports the sum of probabilities (0–42), this library divides it by 42 | 🔍 |
+| `hdd` | McCarthy & Jarvis (2007) pp.465–466 (ATTR-42, p.472); name and 42-word sample from McCarthy & Jarvis (2010) p.383, which reports the sum (0–42); divided by 42 here | 🔍 |
 | `msttr` | Johnson (1944) p.2, the mean segmental TTR: segments of, say, 100 words, the TTR of each segment averaged | 🔍 |
 | `lexical_density` | Lu (2012) p.192; definition in the broad Hallidayan sense — all open-class words; Lu counts only adverbs derived from adjectives, the tool counts all adverbs | 🔍 |
 | `zipf_exponent` | Piantadosi (2014) eq. (1); the same source criticizes estimating r and f(r) from the same corpus | 🔍 |
@@ -287,38 +287,38 @@ Bu satırlar dile bağlı değildir, iki dilde aynı sonucu verir. Bir anahtarı
 | `punct_question_ratio` | Zheng et al. (2006) Table 3, p.385, no. 88-95 (frequencies of eight marks, this one among them); here the share among all marks | 🔍 |
 | `punct_char_ratio` | de Vel et al. (2001) Table 2, p.60 "Total number of punctuations/C" | 🔍 |
 | `whitespace_ratio` | de Vel et al. (2001) Table 2, p.60 "Total number of white-space characters/C" | 🔍 |
-| `char_a_ratio` | Zheng et al. (2006) Table 3, p.385, no. 7-32 "Frequency of letters (26 features)", A-Z; here each of 32 letters (the Turkish and English alphabets together, the same in both languages) as a share of all 32 | 🔍 |
-| `char_b_ratio` | Zheng et al. (2006) Table 3, p.385, no. 7-32 "Frequency of letters (26 features)", A-Z; here each of 32 letters (the Turkish and English alphabets together, the same in both languages) as a share of all 32 | 🔍 |
-| `char_c_ratio` | Zheng et al. (2006) Table 3, p.385, no. 7-32 "Frequency of letters (26 features)", A-Z; here each of 32 letters (the Turkish and English alphabets together, the same in both languages) as a share of all 32 | 🔍 |
-| `char_ç_ratio` | Zheng et al. (2006) Table 3, p.385, no. 7-32 "Frequency of letters (26 features)", A-Z; here each of 32 letters (the Turkish and English alphabets together, the same in both languages) as a share of all 32 | 🔍 |
-| `char_d_ratio` | Zheng et al. (2006) Table 3, p.385, no. 7-32 "Frequency of letters (26 features)", A-Z; here each of 32 letters (the Turkish and English alphabets together, the same in both languages) as a share of all 32 | 🔍 |
-| `char_e_ratio` | Zheng et al. (2006) Table 3, p.385, no. 7-32 "Frequency of letters (26 features)", A-Z; here each of 32 letters (the Turkish and English alphabets together, the same in both languages) as a share of all 32 | 🔍 |
-| `char_f_ratio` | Zheng et al. (2006) Table 3, p.385, no. 7-32 "Frequency of letters (26 features)", A-Z; here each of 32 letters (the Turkish and English alphabets together, the same in both languages) as a share of all 32 | 🔍 |
-| `char_g_ratio` | Zheng et al. (2006) Table 3, p.385, no. 7-32 "Frequency of letters (26 features)", A-Z; here each of 32 letters (the Turkish and English alphabets together, the same in both languages) as a share of all 32 | 🔍 |
-| `char_ğ_ratio` | Zheng et al. (2006) Table 3, p.385, no. 7-32 "Frequency of letters (26 features)", A-Z; here each of 32 letters (the Turkish and English alphabets together, the same in both languages) as a share of all 32 | 🔍 |
-| `char_h_ratio` | Zheng et al. (2006) Table 3, p.385, no. 7-32 "Frequency of letters (26 features)", A-Z; here each of 32 letters (the Turkish and English alphabets together, the same in both languages) as a share of all 32 | 🔍 |
-| `char_ı_ratio` | Zheng et al. (2006) Table 3, p.385, no. 7-32 "Frequency of letters (26 features)", A-Z; here each of 32 letters (the Turkish and English alphabets together, the same in both languages) as a share of all 32 | 🔍 |
-| `char_i_ratio` | Zheng et al. (2006) Table 3, p.385, no. 7-32 "Frequency of letters (26 features)", A-Z; here each of 32 letters (the Turkish and English alphabets together, the same in both languages) as a share of all 32 | 🔍 |
-| `char_j_ratio` | Zheng et al. (2006) Table 3, p.385, no. 7-32 "Frequency of letters (26 features)", A-Z; here each of 32 letters (the Turkish and English alphabets together, the same in both languages) as a share of all 32 | 🔍 |
-| `char_k_ratio` | Zheng et al. (2006) Table 3, p.385, no. 7-32 "Frequency of letters (26 features)", A-Z; here each of 32 letters (the Turkish and English alphabets together, the same in both languages) as a share of all 32 | 🔍 |
-| `char_l_ratio` | Zheng et al. (2006) Table 3, p.385, no. 7-32 "Frequency of letters (26 features)", A-Z; here each of 32 letters (the Turkish and English alphabets together, the same in both languages) as a share of all 32 | 🔍 |
-| `char_m_ratio` | Zheng et al. (2006) Table 3, p.385, no. 7-32 "Frequency of letters (26 features)", A-Z; here each of 32 letters (the Turkish and English alphabets together, the same in both languages) as a share of all 32 | 🔍 |
-| `char_n_ratio` | Zheng et al. (2006) Table 3, p.385, no. 7-32 "Frequency of letters (26 features)", A-Z; here each of 32 letters (the Turkish and English alphabets together, the same in both languages) as a share of all 32 | 🔍 |
-| `char_o_ratio` | Zheng et al. (2006) Table 3, p.385, no. 7-32 "Frequency of letters (26 features)", A-Z; here each of 32 letters (the Turkish and English alphabets together, the same in both languages) as a share of all 32 | 🔍 |
-| `char_ö_ratio` | Zheng et al. (2006) Table 3, p.385, no. 7-32 "Frequency of letters (26 features)", A-Z; here each of 32 letters (the Turkish and English alphabets together, the same in both languages) as a share of all 32 | 🔍 |
-| `char_p_ratio` | Zheng et al. (2006) Table 3, p.385, no. 7-32 "Frequency of letters (26 features)", A-Z; here each of 32 letters (the Turkish and English alphabets together, the same in both languages) as a share of all 32 | 🔍 |
-| `char_q_ratio` | Zheng et al. (2006) Table 3, p.385, no. 7-32 "Frequency of letters (26 features)", A-Z; here each of 32 letters (the Turkish and English alphabets together, the same in both languages) as a share of all 32 | 🔍 |
-| `char_r_ratio` | Zheng et al. (2006) Table 3, p.385, no. 7-32 "Frequency of letters (26 features)", A-Z; here each of 32 letters (the Turkish and English alphabets together, the same in both languages) as a share of all 32 | 🔍 |
-| `char_s_ratio` | Zheng et al. (2006) Table 3, p.385, no. 7-32 "Frequency of letters (26 features)", A-Z; here each of 32 letters (the Turkish and English alphabets together, the same in both languages) as a share of all 32 | 🔍 |
-| `char_ş_ratio` | Zheng et al. (2006) Table 3, p.385, no. 7-32 "Frequency of letters (26 features)", A-Z; here each of 32 letters (the Turkish and English alphabets together, the same in both languages) as a share of all 32 | 🔍 |
-| `char_t_ratio` | Zheng et al. (2006) Table 3, p.385, no. 7-32 "Frequency of letters (26 features)", A-Z; here each of 32 letters (the Turkish and English alphabets together, the same in both languages) as a share of all 32 | 🔍 |
-| `char_u_ratio` | Zheng et al. (2006) Table 3, p.385, no. 7-32 "Frequency of letters (26 features)", A-Z; here each of 32 letters (the Turkish and English alphabets together, the same in both languages) as a share of all 32 | 🔍 |
-| `char_ü_ratio` | Zheng et al. (2006) Table 3, p.385, no. 7-32 "Frequency of letters (26 features)", A-Z; here each of 32 letters (the Turkish and English alphabets together, the same in both languages) as a share of all 32 | 🔍 |
-| `char_v_ratio` | Zheng et al. (2006) Table 3, p.385, no. 7-32 "Frequency of letters (26 features)", A-Z; here each of 32 letters (the Turkish and English alphabets together, the same in both languages) as a share of all 32 | 🔍 |
-| `char_w_ratio` | Zheng et al. (2006) Table 3, p.385, no. 7-32 "Frequency of letters (26 features)", A-Z; here each of 32 letters (the Turkish and English alphabets together, the same in both languages) as a share of all 32 | 🔍 |
-| `char_x_ratio` | Zheng et al. (2006) Table 3, p.385, no. 7-32 "Frequency of letters (26 features)", A-Z; here each of 32 letters (the Turkish and English alphabets together, the same in both languages) as a share of all 32 | 🔍 |
-| `char_y_ratio` | Zheng et al. (2006) Table 3, p.385, no. 7-32 "Frequency of letters (26 features)", A-Z; here each of 32 letters (the Turkish and English alphabets together, the same in both languages) as a share of all 32 | 🔍 |
-| `char_z_ratio` | Zheng et al. (2006) Table 3, p.385, no. 7-32 "Frequency of letters (26 features)", A-Z; here each of 32 letters (the Turkish and English alphabets together, the same in both languages) as a share of all 32 | 🔍 |
+| `char_a_ratio` | Zheng et al. (2006) p.385, Table 3, no. 7–32 (letter frequencies A–Z); here the 32 letters of both alphabets, each as a share of all 32 | 🔍 |
+| `char_b_ratio` | Zheng et al. (2006) p.385, Table 3, no. 7–32 (letter frequencies A–Z); here the 32 letters of both alphabets, each as a share of all 32 | 🔍 |
+| `char_c_ratio` | Zheng et al. (2006) p.385, Table 3, no. 7–32 (letter frequencies A–Z); here the 32 letters of both alphabets, each as a share of all 32 | 🔍 |
+| `char_ç_ratio` | Zheng et al. (2006) p.385, Table 3, no. 7–32 (letter frequencies A–Z); here the 32 letters of both alphabets, each as a share of all 32 | 🔍 |
+| `char_d_ratio` | Zheng et al. (2006) p.385, Table 3, no. 7–32 (letter frequencies A–Z); here the 32 letters of both alphabets, each as a share of all 32 | 🔍 |
+| `char_e_ratio` | Zheng et al. (2006) p.385, Table 3, no. 7–32 (letter frequencies A–Z); here the 32 letters of both alphabets, each as a share of all 32 | 🔍 |
+| `char_f_ratio` | Zheng et al. (2006) p.385, Table 3, no. 7–32 (letter frequencies A–Z); here the 32 letters of both alphabets, each as a share of all 32 | 🔍 |
+| `char_g_ratio` | Zheng et al. (2006) p.385, Table 3, no. 7–32 (letter frequencies A–Z); here the 32 letters of both alphabets, each as a share of all 32 | 🔍 |
+| `char_ğ_ratio` | Zheng et al. (2006) p.385, Table 3, no. 7–32 (letter frequencies A–Z); here the 32 letters of both alphabets, each as a share of all 32 | 🔍 |
+| `char_h_ratio` | Zheng et al. (2006) p.385, Table 3, no. 7–32 (letter frequencies A–Z); here the 32 letters of both alphabets, each as a share of all 32 | 🔍 |
+| `char_ı_ratio` | Zheng et al. (2006) p.385, Table 3, no. 7–32 (letter frequencies A–Z); here the 32 letters of both alphabets, each as a share of all 32 | 🔍 |
+| `char_i_ratio` | Zheng et al. (2006) p.385, Table 3, no. 7–32 (letter frequencies A–Z); here the 32 letters of both alphabets, each as a share of all 32 | 🔍 |
+| `char_j_ratio` | Zheng et al. (2006) p.385, Table 3, no. 7–32 (letter frequencies A–Z); here the 32 letters of both alphabets, each as a share of all 32 | 🔍 |
+| `char_k_ratio` | Zheng et al. (2006) p.385, Table 3, no. 7–32 (letter frequencies A–Z); here the 32 letters of both alphabets, each as a share of all 32 | 🔍 |
+| `char_l_ratio` | Zheng et al. (2006) p.385, Table 3, no. 7–32 (letter frequencies A–Z); here the 32 letters of both alphabets, each as a share of all 32 | 🔍 |
+| `char_m_ratio` | Zheng et al. (2006) p.385, Table 3, no. 7–32 (letter frequencies A–Z); here the 32 letters of both alphabets, each as a share of all 32 | 🔍 |
+| `char_n_ratio` | Zheng et al. (2006) p.385, Table 3, no. 7–32 (letter frequencies A–Z); here the 32 letters of both alphabets, each as a share of all 32 | 🔍 |
+| `char_o_ratio` | Zheng et al. (2006) p.385, Table 3, no. 7–32 (letter frequencies A–Z); here the 32 letters of both alphabets, each as a share of all 32 | 🔍 |
+| `char_ö_ratio` | Zheng et al. (2006) p.385, Table 3, no. 7–32 (letter frequencies A–Z); here the 32 letters of both alphabets, each as a share of all 32 | 🔍 |
+| `char_p_ratio` | Zheng et al. (2006) p.385, Table 3, no. 7–32 (letter frequencies A–Z); here the 32 letters of both alphabets, each as a share of all 32 | 🔍 |
+| `char_q_ratio` | Zheng et al. (2006) p.385, Table 3, no. 7–32 (letter frequencies A–Z); here the 32 letters of both alphabets, each as a share of all 32 | 🔍 |
+| `char_r_ratio` | Zheng et al. (2006) p.385, Table 3, no. 7–32 (letter frequencies A–Z); here the 32 letters of both alphabets, each as a share of all 32 | 🔍 |
+| `char_s_ratio` | Zheng et al. (2006) p.385, Table 3, no. 7–32 (letter frequencies A–Z); here the 32 letters of both alphabets, each as a share of all 32 | 🔍 |
+| `char_ş_ratio` | Zheng et al. (2006) p.385, Table 3, no. 7–32 (letter frequencies A–Z); here the 32 letters of both alphabets, each as a share of all 32 | 🔍 |
+| `char_t_ratio` | Zheng et al. (2006) p.385, Table 3, no. 7–32 (letter frequencies A–Z); here the 32 letters of both alphabets, each as a share of all 32 | 🔍 |
+| `char_u_ratio` | Zheng et al. (2006) p.385, Table 3, no. 7–32 (letter frequencies A–Z); here the 32 letters of both alphabets, each as a share of all 32 | 🔍 |
+| `char_ü_ratio` | Zheng et al. (2006) p.385, Table 3, no. 7–32 (letter frequencies A–Z); here the 32 letters of both alphabets, each as a share of all 32 | 🔍 |
+| `char_v_ratio` | Zheng et al. (2006) p.385, Table 3, no. 7–32 (letter frequencies A–Z); here the 32 letters of both alphabets, each as a share of all 32 | 🔍 |
+| `char_w_ratio` | Zheng et al. (2006) p.385, Table 3, no. 7–32 (letter frequencies A–Z); here the 32 letters of both alphabets, each as a share of all 32 | 🔍 |
+| `char_x_ratio` | Zheng et al. (2006) p.385, Table 3, no. 7–32 (letter frequencies A–Z); here the 32 letters of both alphabets, each as a share of all 32 | 🔍 |
+| `char_y_ratio` | Zheng et al. (2006) p.385, Table 3, no. 7–32 (letter frequencies A–Z); here the 32 letters of both alphabets, each as a share of all 32 | 🔍 |
+| `char_z_ratio` | Zheng et al. (2006) p.385, Table 3, no. 7–32 (letter frequencies A–Z); here the 32 letters of both alphabets, each as a share of all 32 | 🔍 |
 
 ### Doğrulama adayı olmayanlar
 
@@ -327,9 +327,9 @@ Bu satırlar dile bağlı değildir, iki dilde aynı sonucu verir. Bir anahtarı
 | Anahtar | Kaynak | Durum |
 |---|---|---|
 | `lemma_type_count` | — | ⚪ |
-| `brevity_b_window` | Zipf (1935) p.38; Popescu et al. (2009) pp.198–200, as in brevity_b, averaged over sliding windows as mattr does; the windowing and the window of 500 are this library's own decision, because the whole-text b falls as texts grow | 🔧 |
-| `short_sent_ratio` | This library's threshold calibration (docs/threshold-calibration.md); TR 4, EN 8 — 15th percentile of newspaper columns under the default sentence and word rules. Note: the TR value coincides with Ateşman (1997) p.74, where the easiest text has a mean sentence length of 4 words; that is a text mean, not a threshold, so it is not the source. Calibrated on newspaper columns only | 📐 |
-| `long_sent_ratio` | This library's threshold calibration (docs/threshold-calibration.md); TR 17, EN 32 — 85th percentile of newspaper columns under the default sentence and word rules. Ateşman's 30 was not used: that is the mean of the hardest text, not a single-sentence threshold (in Turkish newspaper columns 30 words is above the 95th percentile, so as a threshold it would almost never fire). Calibrated on newspaper columns only | 📐 |
+| `brevity_b_window` | Zipf (1935) p.38; Popescu et al. (2009) pp.198–200, as in brevity_b, averaged over sliding windows; the windowing and the 500-word window are this library's own decision | 🔧 |
+| `short_sent_ratio` | This library's threshold calibration (docs/threshold-calibration.md): TR 4, EN 8, the 15th percentile of sentence length in newspaper columns. Ateşman's 4 words is a text mean, not a threshold | 📐 |
+| `long_sent_ratio` | This library's threshold calibration (docs/threshold-calibration.md): TR 17, EN 32, the 85th percentile of sentence length in newspaper columns. Ateşman's 30 is a text mean, not a sentence threshold | 📐 |
 | `sent_len_entropy` | Shannon (1948) Theorem 2 — the entropy formula; applying it to the distribution of sentence lengths is this library's own decision | 🔧 |
 | `question_sent_ratio` | — | ⚪ |
 | `pos_noun_ratio` | de Marneffe et al. (2021) Table 1 (UPOS tag set) | ⚫ |
@@ -401,12 +401,12 @@ Bu satırlar dile bağlı değildir, iki dilde aynı sonucu verir. Bir anahtarı
 | Anahtar | Kaynak | Örnek | Kanıt | Beklenen | Araç | Fark | Durum |
 |---|---|---|---|---|---|---|---|
 | `atesman` | Ateşman (1997) | Kalyoncu & Memiş (2024) Table 9 · Text 1 | uçtan uca | 35.946 | 35.920 | -0.026 | ✅ |
-| `atesman` | Ateşman (1997) | Kalyoncu & Memiş (2024) Table 9 · Text 2 | uçtan uca | 23.094 | 23.094 | -0.000 | ✅ |
+| `atesman` | Ateşman (1997) | Kalyoncu & Memiş (2024) Table 9 · Text 2 | uçtan uca | 23.094 | 23.094 | +0.000 | ✅ |
 | `atesman` | Ateşman (1997) | Kalyoncu & Memiş (2024) Table 9 · Text 3 | uçtan uca | 41.393 | 41.365 | -0.028 | ✅ |
-| `atesman` | Ateşman (1997) p.74 | Ateşman'ın formülü hesapladığı en kolay metin | formül | 100.000 | 100.000 | -0.000 | ✅ |
+| `atesman` | Ateşman (1997) p.74 | Ateşman'ın formülü hesapladığı en kolay metin | formül | 100.000 | 100.000 | +0.000 | ✅ |
 | `atesman` | Ateşman (1997) p.74 | Ateşman'ın formülü hesapladığı en zor metin | formül | 0.000 | 0.000 | +0.000 | ✅ |
 | `cetinkaya_uzun` | Çetinkaya (2010) | Kalyoncu & Memiş (2024) Table 9 · Text 1 | uçtan uca | 27.953 | 27.938 | -0.015 | ✅ |
-| `cetinkaya_uzun` | Çetinkaya (2010) | Kalyoncu & Memiş (2024) Table 9 · Text 2 | uçtan uca | 23.084 | 23.084 | -0.000 | ✅ |
+| `cetinkaya_uzun` | Çetinkaya (2010) | Kalyoncu & Memiş (2024) Table 9 · Text 2 | uçtan uca | 23.084 | 23.084 | +0.000 | ✅ |
 | `cetinkaya_uzun` | Çetinkaya (2010) | Kalyoncu & Memiş (2024) Table 9 · Text 3 | uçtan uca | 26.403 | 26.385 | -0.018 | ✅ |
 | `bezirci_yilmaz` | Bezirci & Yılmaz (2010) | Kalyoncu & Memiş (2024) Table 9 · Text 1 | uçtan uca | 24.621 | 24.596 | -0.025 | ✅ |
 | `bezirci_yilmaz` | Bezirci & Yılmaz (2010) | Kalyoncu & Memiş (2024) Table 9 · Text 2 | uçtan uca | 30.423 | 30.392 | -0.031 | ✅ |
@@ -422,9 +422,9 @@ Bu satırlar dile bağlı değildir, iki dilde aynı sonucu verir. Bir anahtarı
 | `kalyoncu_k3` | Kalyoncu et al. (2026) p.304, Figure 2 | TOMA çıktısı · KL 8,04 · TTR 41,32 · KCO 84,21 · YCO 18,9474 · OCU 12,74 | formül | 64.480 | 64.486 | +0.006 | ✅ |
 | `kalyoncu_k4` | Kalyoncu et al. (2026) p.304, Figure 2 | TOMA çıktısı · KL 8,04 · TTR 41,32 · KCO 84,21 · YCO 18,9474 · OCU 12,74 | formül | 59.420 | 59.422 | +0.002 | ✅ |
 
-**`bezirci_yilmaz` notu:** Makale H6 ara değerini yuvarlamış; fark 0,031 ve iki değer de aynı okunabilirlik sınıfına düşüyor (akademik, 16+).
+**`bezirci_yilmaz` (Kalyoncu & Memiş (2024) Table 9 · Text 2) notu:** Makale H6 ara değerini yuvarlamış; fark 0,031 ve iki değer de aynı okunabilirlik sınıfına düşüyor (akademik, 16+).
 
-**`bezirci_yilmaz` notu:** Makale H6 ortalamasını 0,07 basmış, ama 8,30'u veren değer ~0,0684. 26,25 katsayısı bu yuvarlamayı 0,041'e büyütüyor; katsayıların kendisi doğru.
+**`bezirci_yilmaz` (ortalama H değerleri) notu:** Makale H6 ortalamasını 0,07 basmış, ama 8,30'u veren değer ~0,0684. 26,25 katsayısı bu yuvarlamayı 0,041'e büyütüyor; katsayıların kendisi doğru.
 
 ### 🔍 Açık — doğrulanabilir, henüz doğrulanmadı
 
@@ -432,8 +432,8 @@ Bu satırlar dile bağlı değildir, iki dilde aynı sonucu verir. Bir anahtarı
 
 | Anahtar | Kaynak | Durum |
 |---|---|---|
-| `akana_verb_suffix_diversity` | Brezina & Pallotti (2019) p.107 (MC10: 10-verb samples; the authors call 10 arbitrary and give MC5 for short texts) and p.108 (100 random samples); only the within-sample variety is measured (close to MC10a, no between-sample component); suffixes from Akana (a Rust port of Zemberek's morphotactics), tag set from Akın & Akın (2007) | 🔍 |
-| `harmony_fronting_ratio` | Harrison, Dras & Kapicioglu (2002) p.220, (2), level of backness harmony (share of harmonic words), and p.222, fn. 4, monosyllables excluded; the same measure as the "percentage of harmonic words" of their harmony calculator, Mayer et al. (2010) p.10; fronting harmony as in Göksel & Kerslake (2005) §3.1, the exceptions of §3.4 count as disharmonic | 🔍 |
+| `akana_verb_suffix_diversity` | Brezina & Pallotti (2019) pp.107–108: variety in 100 random 10-verb samples (MC10), with no between-sample component; suffixes from Akana, tag set from Akın & Akın (2007) | 🔍 |
+| `harmony_fronting_ratio` | Harrison, Dras & Kapicioglu (2002) p.220, (2): share of harmonic words, monosyllables excluded (p.222, fn. 4), as in Mayer et al. (2010) p.10; fronting harmony as in Göksel & Kerslake (2005) §3.1, the exceptions of §3.4 count as disharmonic | 🔍 |
 | `kalyoncu_kl` | Kalyoncu (2025) p.71-72, nine counting rules; word list Appendix 1, pp.129-160; rules 3, 5, 6 and 8 are not applied | 🔍 |
 | `kalyoncu_ttr` | Kalyoncu (2025) p.73; not the type-token ratio but the share of stems occurring once | 🔍 |
 | `kalyoncu_kco` | Kalyoncu (2025) p.73; "judgment" counted as verb or verbal, as in his CYargi (p.73) | 🔍 |
@@ -448,7 +448,7 @@ Bu satırlar dile bağlı değildir, iki dilde aynı sonucu verir. Bir anahtarı
 |---|---|---|
 | `akana_agglutination_depth` | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) | ⚫ |
 | `akana_suffix_char_length_ratio` | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) | ⚫ |
-| `akana_suffix_bigram_entropy` | Shannon (1948) — the entropy formula; Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007); applying the formula to the pairs of suffixes within a word is this library's own decision | 🔧 |
+| `akana_suffix_bigram_entropy` | Shannon (1948) entropy; applying it to the suffix pairs within a word is this library's own decision; suffixes from Akana, tag set from Akın & Akın (2007) | 🔧 |
 | `akana_derivational_suffix_ratio` | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) | ⚫ |
 | `akana_tense_past_def_ratio` | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) | ⚫ |
 | `akana_tense_past_nar_ratio` | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) | ⚫ |
@@ -482,17 +482,17 @@ Bu satırlar dile bağlı değildir, iki dilde aynı sonucu verir. Bir anahtarı
 
 | Anahtar | Kaynak | Örnek | Kanıt | Beklenen | Araç | Fark | Durum |
 |---|---|---|---|---|---|---|---|
-| `ari` | Kincaid et al. (1975) p.8, Table 1 | Appendix A · 18 passages, mean | uçtan uca | 12.300 | 11.811 | -0.489 | 🟡 |
+| `ari` | Kincaid et al. (1975) p.8, Table 1 | Appendix A · 18 pasaj, ortalama | uçtan uca | 12.300 | 11.811 | -0.489 | 🟡 |
 | `coleman_liau` | Coleman & Liau (1975) p.284 | iki denklemin bileşimi · 13 sözcük, 2 tümce | formül | 7.704 | 7.705 | +0.000 | ✅ |
 | `coleman_liau` | Coleman & Liau (1975) p.284, Table 1 | cloze 40.4% → 12. sınıf | formül | 12.000 | 11.994 | -0.006 | ✅ |
-| `flesch_reading_ease` | Flesch (1948) p.227 | Tablo 4 · New Yorker · 20 sözcük/tümce, 148 seslem/100 | formül | 61.000 | 61.327 | +0.327 | ✅ |
-| `flesch_reading_ease` | Flesch (1948) p.227 | Tablo 4 · Reader's Digest · 16 sözcük/tümce, 145 seslem/100 | formül | 68.000 | 67.925 | -0.075 | ✅ |
-| `flesch_reading_ease` | Flesch (1948) p.232 | Tablo 7 · New Yorker · 18 sözcük/tümce, 145 seslem/100 | formül | 66.000 | 65.895 | -0.105 | ✅ |
-| `flesch_kincaid_grade` | Kincaid et al. (1975) p.12, Table 2 | Appendix A · 18 passages, mean | uçtan uca | 10.700 | 10.371 | -0.329 | 🟡 |
+| `flesch_reading_ease` | Flesch (1948) p.227 | Table 4 · New Yorker · 20 sözcük/tümce, 148 seslem/100 | formül | 61.000 | 61.327 | +0.327 | ✅ |
+| `flesch_reading_ease` | Flesch (1948) p.227 | Table 4 · Reader's Digest · 16 sözcük/tümce, 145 seslem/100 | formül | 68.000 | 67.925 | -0.075 | ✅ |
+| `flesch_reading_ease` | Flesch (1948) p.232 | Table 7 · New Yorker · 18 sözcük/tümce, 145 seslem/100 | formül | 66.000 | 65.895 | -0.105 | ✅ |
+| `flesch_kincaid_grade` | Kincaid et al. (1975) p.12, Table 2 | Appendix A · 18 pasaj, ortalama | uçtan uca | 10.700 | 10.371 | -0.329 | 🟡 |
 
 **`ari` sapması:** Kaynağın sayıları 1975'te daktiloya takılı mekanik bir sayaçla **elle** üretildi (Ek B, ARI talimatı). 18 pasajın 17'sinde, kaynağın ARI'sını verecek vuruş sayısı aracın saydığının 0,996-1,041 katı — yani birkaç karakterlik fark. Pasaj 2 aykırı (oran 1,145) ve kaynağın kendi iki sayısı orada çelişiyor: Tablo 1'in ARI 20,3'ü vuruş/sözcük 6,270 gerektiriyor, metnin gerçek değeri 5,475; üstelik o ARI'nın ima ettiği sözcük/tümce FKGL'yi 18,70 yapıyor, oysa Tablo 2 16,7 basmış. Aracın vuruş tanımı ayrıca sınandı: boşluğu sayıma katmak farkı 0,49'dan 4,20'ye çıkarıyor, yani boşluksuz sayım doğru.
 
-**`flesch_kincaid_grade` sapması:** İki kaynağı var. Kaynak sayımı 1975'te elle yaptı. Ayrıca sıralamayı ayıran noktalı virgülleri tümce sonu saymamış görünüyor. Araç her noktalı virgülü tümce sonu sayar. Kincaid vd. (s.38) noktalı virgülün genellikle bağımsız tümceciği gösterdiğini yazar, ama bu ayrım insan yargısı gerektirir (Sınırlılıklar sayfası). En büyük iki sapma noktalı virgülle sıralama içeren pasajlardadır: 12 (-4,28) ve 5 (-1,05). Pasaj başına sapma 18'in 15'inde 0,6'nın altındadır. Ortalamalar arasındaki fark 0,33 sınıf düzeyidir. Bu fark okunabilirlik sınıflandırmasını değiştirmeyecek kadar küçüktür.
+**`flesch_kincaid_grade` sapması:** İki nedeni var. Kaynak sayımı 1975'te elle yaptı. Ayrıca Kincaid vd. (s.38) noktalı virgülün genellikle bağımsız bir tümceciği ayırdığını yazar. Araç ise sıralamayı ayıranlar da dahil her noktalı virgülü tümce sonu sayar (Kavramlar sayfası). En büyük iki sapma noktalı virgülle sıralama içeren pasajlardadır: 12 (-4,28) ve 5 (-1,05). Pasaj başına sapma 18'in 15'inde 0,6'nın altındadır. Ortalamalar arasındaki fark 0,33 sınıf düzeyidir. Bu fark okunabilirlik sınıflandırmasını değiştirmeyecek kadar küçüktür.
 
 ### 🔍 Açık — doğrulanabilir, henüz doğrulanmadı
 
@@ -501,8 +501,8 @@ Bu satırlar dile bağlı değildir, iki dilde aynı sonucu verir. Bir anahtarı
 | Anahtar | Kaynak | Durum |
 |---|---|---|
 | `lix` | Björnsson (1968), as cited in Anderson (1983) p.491; levels p.494; long word = 7+ letters | 🔍 |
-| `rix` | Anderson (1983) pp.495–496, Figure; a word is a piece bounded by white space, long = 7+ characters once hyphens, punctuation and brackets are left out; a sentence ends at . ? ! : ;, and direct speech such as "Where?" he asked. is one sentence; 2 decimals. Not applied: headings and captions are not left out, the whole text is counted instead of samples, and direct speech going on with a capitalized word ("Where?" Tom asked.) still ends the sentence | 🔍 |
-| `smog` | McLaughlin (1969) p.643, Table 1, eq. (d). The source counts polysyllabic words in 30 sentences taken from three parts of the text; here they are counted in the whole text and converted to a count per 30 sentences | 🔍 |
+| `rix` | Anderson (1983) pp.495–496, Figure; . ? ! : ; end a sentence, and direct speech such as "Where?" he asked. is one sentence. Not applied: samples (the whole text is counted), leaving out headings and captions, and direct speech going on with a capital ("Where?" Tom asked.) | 🔍 |
+| `smog` | McLaughlin (1969) p.643, Table 1, eq. (d); the source samples 30 sentences, here the whole text is counted and scaled to 30 sentences | 🔍 |
 
 ### Doğrulama adayı olmayanlar
 
@@ -514,7 +514,7 @@ Bu satırlar dile bağlı değildir, iki dilde aynı sonucu verir. Bir anahtarı
 
 ## Seslemlere ayırma — 10/10
 
-Türkçe seslem sayısı ünlü sayımından gelir. Aşağıdaki karşılaştırma aracın Türkçe heceleyicisini TDK'nın örnekleriyle sınar. Sınanan **sayı değil bölütlemedir**. Yanlış yerden bölünmüş bir sözcük doğru sayıda seslem verebilir, sayı karşılaştırması onu yakalamaz.
+Türkçe seslem sayısı ünlü sayımından gelir. Aşağıdaki karşılaştırma aracın Türkçe seslemlere ayırma kuralını TDK'nın örnekleriyle sınar. Sınanan **sayı değil bölütlemedir**. Yanlış yerden bölünmüş bir sözcük doğru sayıda seslem verebilir, sayı karşılaştırması onu yakalamaz.
 
 Kaynak: TDK, "Hece Yapısı ve Satır Sonunda Kelimelerin Bölünmesi" (tdk.gov.tr, 2019).
 
@@ -541,23 +541,23 @@ Pasaj metinleri `tests/veri/kincaid/`, ölçüm `scripts/kincaid_olcum.py`.
 
 | # | Vuruş | Sözcük | ARI kaynak | ARI araç | Fark | FKGL kaynak | FKGL araç | Fark | FRE düzeyi |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | 663 | 148 | 10.6 | 10.24 | -0.36 | 9.7 | 9.64 | -0.06 | 8-9 ✅ |
-| 2 | 668 | 122 | 20.3 | 16.56 | -3.74 | 16.7 | 15.79 | -0.91 | 16+ ✅ |
-| 3 | 684 | 127 | 13.3 | 13.01 | -0.29 | 12.7 | 12.67 | -0.03 | 13-16 ✅ |
-| 4 | 749 | 155 | 8.8 | 8.38 | -0.42 | 8.2 | 8.18 | -0.02 | 8-9 ✅ |
-| 5 | 517 | 104 | 9.5 | 9.41 | -0.09 | 7.1 | 6.05 | -1.05 | 8-9 ❌ |
-| 6 | 685 | 133 | 12.4 | 12.33 | -0.07 | 12.3 | 12.05 | -0.25 | 13-16 ✅ |
-| 7 | 1017 | 197 | 12.7 | 12.74 | +0.04 | 11.7 | 11.98 | +0.28 | 13-16 ✅ |
-| 8 | 1061 | 197 | 16.4 | 16.25 | -0.15 | 14.7 | 14.98 | +0.28 | 13-16 ✅ |
-| 9 | 837 | 181 | 9.7 | 9.40 | -0.30 | 8.0 | 8.16 | +0.16 | 7 ❌ |
-| 10 | 1177 | 231 | 13.1 | 13.07 | -0.03 | 11.7 | 11.86 | +0.16 | 13-16 ✅ |
-| 11 | 822 | 170 | 7.8 | 7.88 | +0.08 | 8.1 | 7.77 | -0.33 | 8-9 ✅ |
-| 12 | 997 | 214 | 16.7 | 15.80 | -0.90 | 11.8 | 7.52 | -4.28 | 10-12 ❌ |
-| 13 | 894 | 183 | 13.4 | 13.02 | -0.38 | 10.0 | 10.01 | +0.01 | 10-12 ✅ |
-| 14 | 681 | 137 | 12.0 | 11.77 | -0.23 | 12.5 | 12.11 | -0.39 | 13-16 ✅ |
-| 15 | 985 | 217 | 9.7 | 8.99 | -0.71 | 8.4 | 8.16 | -0.24 | 8-9 ✅ |
-| 16 | 882 | 163 | 13.5 | 13.11 | -0.39 | 13.8 | 14.13 | +0.33 | 16+ ✅ |
-| 17 | 1240 | 240 | 10.4 | 9.96 | -0.44 | 9.3 | 8.83 | -0.47 | 10-12 ✅ |
+| 1 | 663 | 148 | 10.6 | 10.24 | -0.36 | 9.7 | 9.64 | -0.06 | 8-9 içinde |
+| 2 | 668 | 122 | 20.3 | 16.56 | -3.74 | 16.7 | 15.79 | -0.91 | 16+ içinde |
+| 3 | 684 | 127 | 13.3 | 13.01 | -0.29 | 12.7 | 12.67 | -0.03 | 13-16 içinde |
+| 4 | 749 | 155 | 8.8 | 8.38 | -0.42 | 8.2 | 8.18 | -0.02 | 8-9 içinde |
+| 5 | 517 | 104 | 9.5 | 9.41 | -0.09 | 7.1 | 6.05 | -1.05 | 8-9 dışında |
+| 6 | 685 | 133 | 12.4 | 12.33 | -0.07 | 12.3 | 12.05 | -0.25 | 13-16 içinde |
+| 7 | 1017 | 197 | 12.7 | 12.74 | +0.04 | 11.7 | 11.98 | +0.28 | 13-16 içinde |
+| 8 | 1061 | 197 | 16.4 | 16.25 | -0.15 | 14.7 | 14.98 | +0.28 | 13-16 içinde |
+| 9 | 837 | 181 | 9.7 | 9.40 | -0.30 | 8.0 | 8.16 | +0.16 | 7 dışında |
+| 10 | 1177 | 231 | 13.1 | 13.07 | -0.03 | 11.7 | 11.86 | +0.16 | 13-16 içinde |
+| 11 | 822 | 170 | 7.8 | 7.88 | +0.08 | 8.1 | 7.77 | -0.33 | 8-9 içinde |
+| 12 | 997 | 214 | 16.7 | 15.80 | -0.90 | 11.8 | 7.52 | -4.28 | 10-12 dışında |
+| 13 | 894 | 183 | 13.4 | 13.02 | -0.38 | 10.0 | 10.01 | +0.01 | 10-12 içinde |
+| 14 | 681 | 137 | 12.0 | 11.77 | -0.23 | 12.5 | 12.11 | -0.39 | 13-16 içinde |
+| 15 | 985 | 217 | 9.7 | 8.99 | -0.71 | 8.4 | 8.16 | -0.24 | 8-9 içinde |
+| 16 | 882 | 163 | 13.5 | 13.11 | -0.39 | 13.8 | 14.13 | +0.33 | 16+ içinde |
+| 17 | 1240 | 240 | 10.4 | 9.96 | -0.44 | 9.3 | 8.83 | -0.47 | 10-12 içinde |
 | 18 | 782 | 144 | 10.9 | 10.69 | -0.21 | 6.6 | 6.81 | +0.21 | — |
 
-ARI ortalama mutlak fark **0,49**, en büyük **3,74** (pasaj 2). FKGL ortalama mutlak fark **0,53**, en büyük **4,28** (pasaj 12). FRE düzeyinin aralığında: **14/17**.
+ARI ortalama mutlak fark **0,49**, en büyük **3,74** (pasaj 2). FKGL ortalama mutlak fark **0,53**, en büyük **4,28** (pasaj 12). FRE düzeyinin aralığında: **14/17** (pasaj 18'in düzeyi kaynakta yok).

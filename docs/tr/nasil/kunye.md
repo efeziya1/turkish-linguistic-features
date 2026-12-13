@@ -32,9 +32,8 @@ tlf.describe_feature("mattr")
  'group_label': 'Lexical richness & frequency',
  'description': 'moving-average TTR',
  'formula': 'mean(ttr(w)), w = each run of mattr_window consecutive words',
- 'interpretation': 'TTR in a moving window, so it is much less affected by text '
-                   'length than ttr; higher = fewer repeated words. The window here '
-                   'is 50 words.',
+ 'interpretation': 'Higher = fewer repeated words. TTR in a moving 50-word window (by '
+                   'default), so it is much less affected by text length than ttr.',
  'scale': 'ratio_0_1',
  'inputs': ('raw_text',),
  'params': ('mattr_window',),
@@ -114,7 +113,7 @@ for r in sorted(kaynaklar):
     print(r)
 ```
 
-Bu yalnız **kullanılan** özniteliklerin kaynakçasını verir — 66
+Bu yalnız **kullanılan** özniteliklerin kaynakçasını verir — 67
 eserin tamamını değil.
 
 ## Sayı gerçekten tutuyor mu

@@ -17,9 +17,9 @@ documentation.
 | **pipeline** | çözümleme hattı | The steps from raw text to numbers: spaCy, Akana and the tool's own rules |
 | **scale** | ölçek | The kind of value: `ratio_0_1`, `score`, `count`… |
 | **segment** | parça | A slice of text produced by `segment_text` |
-| **label** | etiket | The folder name in a corpus; author, class or experimental arm |
+| **label** | etiket | The name a text gets in a corpus, from its folder or from its file name up to the first underscore, or from the label column of a CSV; author, class or experimental arm |
 | **parameter** | parametre | A window size, threshold or sample count you can change (`FeatureParams`) |
-| **constant** | sabit | A number fixed in a formula: MTLD's 0.72, Brunet's 0.172, the coefficients of a readability formula |
+| **constant** | sabit | A number the source fixes in a formula (readability coefficients, MTLD's 0.72). Some can be changed with `FeatureParams` |
 | **n-gram** | sözcük dizisi | A sequence of adjacent words, lemmas or part-of-speech tags you give; counted with `custom_ngrams` |
 
 ## Language processing
@@ -35,9 +35,7 @@ documentation.
 | **POS tag** | sözcük türü etiketi | One of the 17 Universal Dependencies part-of-speech tags (`NOUN`, `VERB`, `ADJ`…) |
 | **dependency** | bağımlılık | The link the parser draws between two words of a sentence |
 | **parser** | ayrıştırıcı | The component that derives a sentence's dependency structure (spaCy) |
-| **analyzer** | çözümleyici | The component that splits a word into morphemes; Akana in this tool |
-| **tagger** | etiketleyici | The component that gives words their part-of-speech tags (spaCy) |
-| **tokenizer** | türceleyici | The component that splits text into tokens |
+| **analyzer** | çözümleyici | A component that gives a text tags, lemmas or morphemes; in this tool spaCy and Akana |
 | **disambiguation** | belirsizlik giderme | Choosing, from several analyses of a word, the one that fits the sentence; Akana's disambiguator in this tool |
 | **named entity recognizer** | ad tanıyıcı | The component that finds person, place and organization names in a text; Akana's in this tool |
 | **sentence boundary** | tümce sınırı | Where a sentence ends; found with the tool's own rule |
@@ -51,7 +49,7 @@ documentation.
 | Term | Turkish | Meaning |
 |---|---|---|
 | **word** | sözcük | A whitespace-separated piece with edge punctuation stripped, containing a letter or digit; the word the tool counts |
-| **sentence** | tümce | A unit ending in `. ? ! …`; `:` only when a new sentence follows |
+| **sentence** | tümce | A unit ending in `. ? ! …` or at a paragraph end; `:` when a capital follows |
 | **corpus** | derlem | Texts selected and brought together for a purpose |
 | **measure** | ölçü | A calculation proposed in the literature (MTLD, the Ateşman formula) |
 | **lexical diversity** | sözcüksel çeşitlilik | How many different words a text uses (TTR, MATTR, MTLD) |
@@ -68,7 +66,7 @@ documentation.
 | **hapax legomenon** | hapax | A word occurring exactly once in the text |
 | **stroke** | vuruş | Every non-space character (the input to ARI) |
 | **window** | pencere | A run of consecutive words measured at a time |
-| **threshold** | eşik | The boundary value that triggers a classification |
+| **threshold** | eşik | The boundary value that triggers a rule or a classification |
 | **percentile** | yüzdelik | nth percentile: n% of the values are equal to it or smaller |
 | **median** | ortanca | The middle value of ordered values (the 50th percentile) |
 | **calibration** | kalibrasyon | Setting a threshold by measuring it in a corpus |
@@ -80,20 +78,19 @@ documentation.
 |---|---|---|
 | **literature** | alanyazın | The body of publications on a subject |
 | **literature measure** | alanyazın ölçüsü | A measure with a name in the literature; it has a citation |
-| **tag ratio** | etiket oranı | The share of one category of an external tag scheme |
-| **plain definition** | yalın tanım | A definition without a source |
-| **tool-specific** | araca özgü | Formula or concept from a source; the measure and what it is applied to, from this tool |
-| **calibrated** | kalibre edilmiş | Threshold from this tool's own corpus measurement |
+| **tag ratio** | etiket oranı | The share of one category of an external tag scheme (⚫) |
+| **plain definition** | yalın tanım | A definition without a source (⚪) |
+| **tool-specific** | araca özgü | Formula or concept from a source; the measure and what it is applied to, from this tool (🔧) |
+| **calibrated** | kalibre edilmiş | Threshold from this tool's own corpus measurement (📐) |
 | **primary source** | birincil kaynak | The publication that proposed the measure |
 | **secondary source** | ikincil kaynak | A source that reports the measure from another publication |
 | **as cited in** | aktaran (akt.) | The primary source could not be obtained; taken from a secondary one |
 | **comparison** | karşılaştırma | Comparing the tool's result for a feature with the result its source published for the same input |
 | **match** | örtüşen | Within tolerance of the source's number (✅) |
-| **documented deviation** | belgelenmiş sapma | A difference whose reason is written down (🟡) |
+| **documented deviation** | belgelenmiş sapma | A difference beyond the tolerance, with its reason written down (🟡) |
 | **open** | açık | No published example applying the formula to a text was found in the source (🔍) |
-| **mismatch** | uyuşmazlık | An unexplained difference (❌) |
+| **mismatch** | uyuşmazlık | A difference beyond the tolerance with no explanation (❌) |
 | **relative tolerance** | göreli tolerans | The allowed difference as a share of the published value (1%) |
 | **end-to-end comparison** | uçtan uca karşılaştırma | Tested by pushing the source's own text through the pipeline |
 | **formula comparison** | formül karşılaştırması | Tested by feeding inputs directly to the formula |
-| **test dataset** | sınama veri seti | Texts with known values, prepared to test software (the TOMA dataset) |
 | **release gate** | yayın kapısı | A condition that blocks a release if unmet |
