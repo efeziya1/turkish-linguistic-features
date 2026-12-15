@@ -27,7 +27,7 @@ from typing import Any, TypedDict
 
 from ..alphabet import _kucuk_harf
 from ..params import DEFAULT_PARAMS, FeatureParams, resolve_sent_thresholds
-from ..units.sentences import SENTENCE_RULES, kural_cumleleri
+from ..units.sentences import SENTENCE_RULES, VARSAYILAN_KURAL, kural_cumleleri
 from ..units.stems import govde_fiil_mi, govde_gecmisi
 from ..units.words import cumle_metinleri, sentence_groups, tumce_kesimleri, word_units
 from .dependency import dependency_features
@@ -170,7 +170,7 @@ def _sentences_and_words(
     raw_text: str, surface_tokens: list[str], lemma_tokens: list[str],
     pos_data: list[tuple[str, str]], lang: str,
     morph_tags: list[tuple[str, str]] | None, morpheme_lists: list[Any] | None,
-    kume: str = "varsayilan",
+    kume: str = VARSAYILAN_KURAL,
 ) -> tuple[list[list[str]], list[int], list[str], list[str],
            list[tuple[str, bool, int, int]], WordView]:
     """The units every entry point starts from: sentences, in-word sentence cuts, words,
@@ -199,7 +199,7 @@ def _sentences_and_words(
 
 def _ngram_cumleleri(raw_text: str, surface_tokens: list[str], lemma_tokens: list[str],
                      pos_data: list[tuple[str, str]], lang: str = "tr",
-                     morpheme_lists: list[Any] | None = None, kume: str = "varsayilan",
+                     morpheme_lists: list[Any] | None = None, kume: str = VARSAYILAN_KURAL,
                      **_: Any) -> list[list[tuple[str, str, tuple[str, ...]]]]:
     """``ngram_matches`` için: ``_extract_features``'la aynı kelime ve cümleler, etiketli."""
     wv = _sentences_and_words(raw_text, surface_tokens, lemma_tokens, pos_data, lang,
@@ -219,7 +219,7 @@ class TextUnits(TypedDict):
 
 def _metin_birimleri(raw_text: str, surface_tokens: list[str], lemma_tokens: list[str],
                      pos_data: list[tuple[str, str]], lang: str = "tr",
-                     kume: str = "varsayilan", **_: Any) -> TextUnits:
+                     kume: str = VARSAYILAN_KURAL, **_: Any) -> TextUnits:
     """``text_units`` için: ``_extract_features``'ın saydığı sözcükler ve tümceler."""
     wv = _sentences_and_words(raw_text, surface_tokens, lemma_tokens, pos_data, lang,
                               None, None, kume)[5]

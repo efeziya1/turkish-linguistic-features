@@ -168,7 +168,7 @@ def test_noktali_birim_bolunmez(metin):
 def test_tumce_kesiminde_sozcuk_bolunur():
     """Tümce kuralının sözcük içine düşen sınırında sözcük bölünür (2026-11-30, Efe)."""
     metin = "Ali geldi.Sonra uyudu."
-    kesimler = tumce_kesimleri(metin, kural_cumleleri(_tok(metin, "tr"), "tr"))
+    kesimler = tumce_kesimleri(metin, kural_cumleleri(_tok(metin, "tr"), "tr", kume="complex"))
     assert kesimler == [metin.index(".Sonra")]          # nokta sonraki parçanın kenarı
     assert kelime_birimleri(metin, "tr", kesimler)[0] == ["Ali", "geldi", "Sonra", "uyudu"]
     assert kelime_birimleri(metin, "tr")[0] == ["Ali", "geldi.Sonra", "uyudu"]
@@ -207,7 +207,7 @@ def test_noktali_virgul_ve_iki_nokta_formule_gore():
 
 
 @pytest.mark.parametrize("lang", ["tr", "en"])
-@pytest.mark.parametrize("kume", ["varsayilan", "kincaid", "cetinkaya"])
+@pytest.mark.parametrize("kume", ["complex", "kincaid", "cetinkaya"])
 def test_uc_nokta_iki_yazimda_ayni_sayilir(lang, kume):
     """2026-10-06 (Efe): "..." ve "…" aynı işaret; ikisi de her kuralda cümle bitirir."""
     from turkish_linguistic_features.units.sentences import _CUMLE_SONU
@@ -232,7 +232,7 @@ def test_varsayilan_kosullu_iki_nokta(lang, metin, beklenen):
     """2026-10-06 (Efe): ":" yalnız sonrası yeni cümle gibi başlıyorsa cümle bitirir."""
     from turkish_linguistic_features.features.readability import _sayim
 
-    assert _sayim(_tok(metin, lang), "varsayilan", lang) == beklenen
+    assert _sayim(_tok(metin, lang), "complex", lang) == beklenen
 
 
 def test_cetinkaya_iki_noktayi_kosulsuz_bitirir():
@@ -547,40 +547,40 @@ def test_kural_cumleleri_tokenlari_kaybetmez_ve_sayiyla_uyusur(metin, lang):
     from turkish_linguistic_features.units.sentences import _CUMLE_SONU, kural_cumleleri
 
     tok = _tok(metin, lang)
-    cumleler = kural_cumleleri(tok, lang)
+    cumleler = kural_cumleleri(tok, lang, kume="complex")
     assert [t for c in cumleler for t in c] == tok
     if any(any(ch.isalnum() for ch in t) for t in tok):
-        assert len(cumleler) == cumle_sayisi(tok, _CUMLE_SONU["varsayilan"], lang, ":")
+        assert len(cumleler) == cumle_sayisi(tok, _CUMLE_SONU["complex"], lang, ":")
 
 
 def test_ust_simge_liste_numarasi_sayilmaz():
     """Üst simge (²) rakam değil: ardındaki nokta tümceyi bitirir (2026-12-08)."""
-    assert len(kural_cumleleri(["²", ".", "Sonra", "geldi", "."], "tr")) == 2
-    assert len(kural_cumleleri(["2", ".", "Sonra", "geldi", "."], "tr")) == 1
+    assert len(kural_cumleleri(["²", ".", "Sonra", "geldi", "."], "tr", kume="complex")) == 2
+    assert len(kural_cumleleri(["2", ".", "Sonra", "geldi", "."], "tr", kume="complex")) == 1
 
 
 def test_kural_cumleleri_bos_girdi_bos_liste():
     from turkish_linguistic_features.units.sentences import kural_cumleleri
 
-    assert kural_cumleleri([], "tr") == []
+    assert kural_cumleleri([], "tr", kume="complex") == []
 
 
 def test_kural_cumleleri_kapanis_tirnagi_onceki_cumlede_kalir():
     from turkish_linguistic_features.units.sentences import kural_cumleleri
 
-    cumleler = kural_cumleleri(["Dedi", "“", "Gel", ".", "”", "Gitti", "."], "tr")
+    cumleler = kural_cumleleri(["Dedi", "“", "Gel", ".", "”", "Gitti", "."], "tr", kume="complex")
     assert cumleler == [["Dedi", "“", "Gel", ".", "”"], ["Gitti", "."]]
 
 
 def test_kural_cumleleri_acilis_tirnagi_sonraki_cumleye_gecer():
     from turkish_linguistic_features.units.sentences import kural_cumleleri
 
-    cumleler = kural_cumleleri(["Geldi", ".", "“", "Gel", "!", "”"], "tr")
+    cumleler = kural_cumleleri(["Geldi", ".", "“", "Gel", "!", "”"], "tr", kume="complex")
     assert cumleler == [["Geldi", "."], ["“", "Gel", "!", "”"]]
 
 
 def _tumce_sayisi(metin: str, lang: str = "tr") -> int:
-    return len(kural_cumleleri(_tok(metin, lang), lang, metin=metin))
+    return len(kural_cumleleri(_tok(metin, lang), lang, metin=metin, kume="complex"))
 
 
 @pytest.mark.parametrize("metin, lang, beklenen", [
@@ -709,8 +709,8 @@ def test_cumle_sayisi_metinden_yon_ve_paragraf_alir():
     from turkish_linguistic_features.units.sentences import _CUMLE_KOSULLU, _CUMLE_SONU
 
     def say(metin: str, verilsin: bool) -> int:
-        return cumle_sayisi(_tok(metin, "tr"), _CUMLE_SONU["varsayilan"], "tr",
-                            _CUMLE_KOSULLU["varsayilan"], False, True,
+        return cumle_sayisi(_tok(metin, "tr"), _CUMLE_SONU["complex"], "tr",
+                            _CUMLE_KOSULLU["complex"], False, True,
                             metin=metin if verilsin else None)
 
     metin = 'Konu hassastır. "taş atan çocuklar" için kanun çıktı.'
@@ -726,8 +726,8 @@ def test_kucuk_harf_kurali_formul_kurallarina_girmez():
     tok = _tok("Geliyor musun? diye sordu.", "tr")
     assert cumle_sayisi(tok, _CUMLE_SONU["kincaid"], "tr", ":", False,
                         _KUCUK_HARF_SURER["kincaid"]) == 2
-    assert cumle_sayisi(tok, _CUMLE_SONU["varsayilan"], "tr", ":", False,
-                        _KUCUK_HARF_SURER["varsayilan"]) == 1
+    assert cumle_sayisi(tok, _CUMLE_SONU["complex"], "tr", ":", False,
+                        _KUCUK_HARF_SURER["complex"]) == 1
 
 
 def test_duz_tirnagin_yonu_bosluktan_anlasilir():
@@ -737,10 +737,10 @@ def test_duz_tirnagin_yonu_bosluktan_anlasilir():
 
     metin = 'Konu hassastır. "taş atan çocuklar" için kanun çıktı.'
     tok = _tok(metin, "tr")
-    cumleler = kural_cumleleri(tok, "tr", metin=metin)
+    cumleler = kural_cumleleri(tok, "tr", metin=metin, kume="complex")
     assert len(cumleler) == 2 and cumleler[1][0] == '"'
     # metin yoksa tırnak kapanış sayılır ve "nokta + kapanış tırnağı + küçük harf" birleştirir
-    assert len(kural_cumleleri(tok, "tr")) == 1
+    assert len(kural_cumleleri(tok, "tr", kume="complex")) == 1
     assert duz_tirnak_acilislari('dedi. "Gel," dedi.', ["dedi", ".", '"', "Gel", ",", '"',
                                                          "dedi", "."]) == frozenset({2})
     # tokenlar metinde bulunamazsa yön çıkarılmaz
@@ -800,7 +800,7 @@ def test_cumle_birimleri_cumleye_gore_boler():
 
     metin = "E-posta geldi. %50 indirim var mı?"
     tok = _tok(metin, "tr")
-    birimler = cumle_birimleri(metin, kural_cumleleri(tok, "tr"), "tr")
+    birimler = cumle_birimleri(metin, kural_cumleleri(tok, "tr", kume="complex"), "tr")
     assert birimler == [["E-posta", "geldi"], ["%50", "indirim", "var", "mı"]]
     assert [b for c in birimler for b in c] == kelime_birimleri(metin, "tr")[0]
 

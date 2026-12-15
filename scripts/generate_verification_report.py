@@ -348,7 +348,7 @@ def _cl_iki_denklem() -> float:
     from turkish_linguistic_features.units.sentences import _CUMLE_SONU, cumle_sayisi
     from turkish_linguistic_features.units.words import kelime_birimleri
     kelimeler, _ = kelime_birimleri(_CL_METIN, "en")
-    cumle = cumle_sayisi(_CL_METIN.split(), _CUMLE_SONU["varsayilan"], "en")
+    cumle = cumle_sayisi(_CL_METIN.split(), _CUMLE_SONU["complex"], "en")
     from turkish_linguistic_features.features.lexical import _harf_sayilabilir
     harfler = [_harf_sayisi(k) for k in kelimeler if _harf_sayilabilir(k)]
     L = 100 * sum(harfler) / len(harfler)

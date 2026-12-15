@@ -22,7 +22,7 @@ import spacy
 
 from ..alphabet import _gorunmezleri_sil, _kucuk_harf
 from ..exceptions import ModelNotFoundError
-from ..units.sentences import kural_cumleleri
+from ..units.sentences import VARSAYILAN_KURAL, kural_cumleleri
 from ..vocab import NON_WORD_POS
 from .preprocess import Morpheme, ProcessedText
 
@@ -197,7 +197,7 @@ class Preprocessor:
                 lemma_tokens, dep_data)
 
     def _akana(self, surface: list[str], pos: list[tuple[str, str]], metin: str | None = None,
-               kume: str = "varsayilan"
+               kume: str = VARSAYILAN_KURAL
                ) -> tuple[tuple[tuple[Morpheme, ...], ...], list[str], tuple[tuple[str, ...], ...]]:
         """Turkish ``morpheme_lists`` and ``lemma_tokens`` from Akana, sentence by sentence.
 
@@ -260,7 +260,7 @@ class Preprocessor:
         return out
 
     def _birlestir(self, raw_text: str, dokumanlar: list,
-                   kume: str = "varsayilan") -> ProcessedText:
+                   kume: str = VARSAYILAN_KURAL) -> ProcessedText:
         """Parça ``Doc``'larını tek ``ProcessedText``te toplar."""
         surface: list[str] = []
         pos: list[tuple[str, str]] = []
@@ -311,7 +311,7 @@ class Preprocessor:
         return [tok.text for tok in self._nlp.tokenizer(text) if not tok.is_space]
 
     def process(self, text: str, show_progress: bool = False,
-                kume: str = "varsayilan") -> ProcessedText:
+                kume: str = VARSAYILAN_KURAL) -> ProcessedText:
         """Tek metni işler. ``kume``: Akana'ya giden tümcelerin kuralı
         (``units.sentences.SENTENCE_RULES``; ``FeatureParams.sentence_rule``).
 

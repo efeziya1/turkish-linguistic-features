@@ -48,6 +48,7 @@ from ..units.sentences import (
     _DOGRUDAN_KONUSMA,
     _KUCUK_HARF_SURER,
     _PARAGRAF_BITIRIR,
+    VARSAYILAN_KURAL,
     cumle_sayisi,
     kural_cumleleri,
 )
@@ -79,7 +80,7 @@ def _sayim(surface_tokens: list[str], kume: str, lang: str, metin: str | None = 
 
 
 def _birimler(raw_text: str, surface_tokens: list[str], lang: str,
-              kume: str = "varsayilan") -> tuple[list[str], list[str]]:
+              kume: str = VARSAYILAN_KURAL) -> tuple[list[str], list[str]]:
     """Varsayılan sözcükler ve tek başına semboller; genel tümce kuralının (``kume``) sözcük
     içine düşen sınırında sözcük bölünür, öteki özniteliklerdeki gibi (2026-11-30, Efe)."""
     kesimler = tumce_kesimleri(raw_text, kural_cumleleri(surface_tokens, lang, metin=raw_text,
@@ -113,7 +114,7 @@ def _harf_sayisi(kelime: str) -> int:
 
 
 def turkish_readability_formulas(raw_text: str, surface_tokens: list[str],
-                                 kume: str = "varsayilan") -> dict[str, float]:
+                                 kume: str = VARSAYILAN_KURAL) -> dict[str, float]:
     """Ateşman (1997), Çetinkaya-Uzun (2010), Bezirci-Yılmaz (2010).
 
     - atesman        = 198.825 − 40.175·(hece/kelime) − 2.610·(kelime/cümle)
@@ -134,7 +135,7 @@ def turkish_readability_formulas(raw_text: str, surface_tokens: list[str],
 def _turkish_formulas(kelimeler: list[str], semboller: list[str],
                       heceler_sirayla: list[int | None],
                       surface_tokens: list[str], metin: str | None = None,
-                      kume: str = "varsayilan") -> dict[str, float]:
+                      kume: str = VARSAYILAN_KURAL) -> dict[str, float]:
     """``turkish_readability_formulas`` on units already counted; ``heceler_sirayla`` is
     ``birim_heceleri_sirayla(kelimeler, "tr")``."""
     sonuc = {"atesman": math.nan, "cetinkaya_uzun": math.nan, "bezirci_yilmaz": math.nan}
@@ -159,7 +160,7 @@ def _turkish_formulas(kelimeler: list[str], semboller: list[str],
 
 
 def english_readability_formulas(raw_text: str, surface_tokens: list[str],
-                                 kume: str = "varsayilan") -> dict[str, float]:
+                                 kume: str = VARSAYILAN_KURAL) -> dict[str, float]:
     """Flesch (1948), Flesch-Kincaid (Kincaid ve ark. 1975), SMOG (McLaughlin 1969).
 
     - FRE  = 206.835 − 1.015·(kelime/cümle) − 84.6·(hece/kelime)
@@ -183,7 +184,7 @@ def english_readability_formulas(raw_text: str, surface_tokens: list[str],
 def _english_formulas(kelimeler: list[str], semboller: list[str],
                       heceler_sirayla: list[int | None],
                       surface_tokens: list[str], metin: str | None = None,
-                      kume: str = "varsayilan") -> dict[str, float]:
+                      kume: str = VARSAYILAN_KURAL) -> dict[str, float]:
     """``english_readability_formulas`` on units already counted; ``heceler_sirayla`` is
     ``birim_heceleri_sirayla(kelimeler, "en")``."""
     sonuc = {"flesch_reading_ease": math.nan, "flesch_kincaid_grade": math.nan,
@@ -209,7 +210,7 @@ def _english_formulas(kelimeler: list[str], semboller: list[str],
 
 
 def general_readability_formulas(
-    raw_text: str, surface_tokens: list[str], lang: str, kume: str = "varsayilan",
+    raw_text: str, surface_tokens: list[str], lang: str, kume: str = VARSAYILAN_KURAL,
 ) -> dict[str, float]:
     """ARI (Smith & Senter 1967), Coleman-Liau (1975), LIX (Björnsson 1968), RIX (Anderson 1983);
     yalnız İngilizce.
@@ -240,7 +241,7 @@ def general_readability_formulas(
 
 def _general_formulas(raw_text: str, kelimeler: list[str], semboller: list[str],
                       surface_tokens: list[str], lang: str,
-                      kume: str = "varsayilan") -> dict[str, float]:
+                      kume: str = VARSAYILAN_KURAL) -> dict[str, float]:
     """``general_readability_formulas`` on words and symbols already counted."""
     cumle = _sayim(surface_tokens, kume, lang, raw_text)
     sonuc = {"long_word_ratio": math.nan}

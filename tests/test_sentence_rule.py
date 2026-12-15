@@ -30,7 +30,7 @@ def test_gecersiz_kural(deger, hata):
 
 def test_basic_kucuk_harfte_tumce_bitirir():
     toks = ["Geliyor", "musun", "?", "diye", "sordu", "."]
-    assert len(kural_cumleleri(toks, "tr")) == 1
+    assert len(kural_cumleleri(toks, "tr", kume="complex")) == 1
     assert len(kural_cumleleri(toks, "tr", kume=SENTENCE_RULES["basic"])) == 2
 
 
@@ -65,15 +65,16 @@ def test_params_turu_denetlenir():
 def test_satir_sonu_tumceyi_bitirir():
     """Araya satır sonu girerse küçük harf tümceyi sürdürmez (söyleşi, TOMA metin 24)."""
     toks = ["Anlatır", "mısınız", "?", "bin", "dokuz", "yüz", "yılında", "."]
-    assert len(kural_cumleleri(toks, "tr", metin="Anlatır mısınız ?\nbin dokuz yüz yılında .")) == 2
-    assert len(kural_cumleleri(toks, "tr", metin="Anlatır mısınız ? bin dokuz yüz yılında .")) == 1
+    satir = "Anlatır mısınız ?\nbin dokuz yüz yılında ."
+    assert len(kural_cumleleri(toks, "tr", metin=satir, kume="complex")) == 2
+    assert len(kural_cumleleri(toks, "tr", metin=satir.replace("\n", " "), kume="complex")) == 1
 
 
 def test_tirnaktan_onceki_satir_sonu_tumceyi_bitirmez():
     """Satır sonu işaretle kapanış tırnağı arasındaysa tümce sürer (tırnak içinde kırılmış satır)."""
     toks = ['"', "Bu", "ne", "demek", "?", '"', "şeklinde", "sordu", "."]
-    assert len(kural_cumleleri(toks, "tr", metin='" Bu ne demek ?\n" şeklinde sordu .')) == 1
-    assert len(kural_cumleleri(toks, "tr", metin='" Bu ne demek ? "\nşeklinde sordu .')) == 2
+    assert len(kural_cumleleri(toks, "tr", metin='" Bu ne demek ?\n" şeklinde sordu .', kume="complex")) == 1
+    assert len(kural_cumleleri(toks, "tr", metin='" Bu ne demek ? "\nşeklinde sordu .', kume="complex")) == 2
 
 
 @pytest.mark.parametrize("toks, beklenen", [
@@ -94,7 +95,7 @@ def test_tirnaktan_onceki_satir_sonu_tumceyi_bitirmez():
 ])
 def test_ayrac_icindeki_isaret_tumce_bitirmez(toks, beklenen):
     """``complex``te ayraç içindeki ``? ! …`` tümce bitirmez (2026-12-15, Efe)."""
-    assert len(kural_cumleleri(toks, "tr")) == beklenen
+    assert len(kural_cumleleri(toks, "tr", kume="complex")) == beklenen
 
 
 @pytest.mark.parametrize("metin, beklenen", [
@@ -120,7 +121,7 @@ def test_ayrac_icindeki_isaret_tumce_bitirmez(toks, beklenen):
 def test_ayrac_sonrasi_tirnak_ve_satir_sonu(metin, beklenen):
     """Ayraçtan sonraki tırnaklar atlanır; satır sonu tümceyi bitirir (2026-12-15, Efe)."""
     toks = re.findall(r"\.\.\.|\w+|[^\w\s]", metin)
-    assert len(kural_cumleleri(toks, "tr", metin=metin)) == beklenen
+    assert len(kural_cumleleri(toks, "tr", metin=metin, kume="complex")) == beklenen
 
 
 @pytest.mark.parametrize("toks, metin, complex_, basic", [
@@ -132,7 +133,7 @@ def test_ayrac_sonrasi_tirnak_ve_satir_sonu(metin, beklenen):
 ])
 def test_basic_baglamsal_kurallari_kullanmaz(toks, metin, complex_, basic):
     """``basic`` yalnız noktalamaya bakar: küçük harf, boş satır ve ayraç kuralları kapalı."""
-    assert len(kural_cumleleri(toks, "tr", metin=metin)) == complex_
+    assert len(kural_cumleleri(toks, "tr", metin=metin, kume="complex")) == complex_
     assert len(kural_cumleleri(toks, "tr", metin=metin, kume=SENTENCE_RULES["basic"])) == basic
 
 
@@ -218,7 +219,7 @@ def test_sira_sayisi_tumce_ve_sozcuk_ayni_karari_verir(metin, tumce, sayi):
         assert sayi in birimler["words"]
 
 
-@pytest.mark.parametrize("kume", ["varsayilan", "basic"])
+@pytest.mark.parametrize("kume", ["complex", "basic"])
 @pytest.mark.parametrize("metin, beklenen", [
     ("Smith et al . found that it works .", 1),
     ("Smith et al . ( 2020 ) found that it works .", 1),
@@ -243,12 +244,13 @@ def test_ingilizce_kisaltmalar(kume, metin, beklenen):
 def test_uc_nokta_ve_nokta_kucuk_harfle_surer():
     """``… .`` üç noktadır: ardından küçük harf gelirse complex'te tümce sürer (2026-12-15, Efe)."""
     toks = ["Jim", "…", ".", "you", "know", "."]
-    assert len(kural_cumleleri(toks, "en")) == 1
-    assert len(kural_cumleleri(["topunun", "birden", "…", "…", "…", ".", "yeni", "yıllar", "."], "tr")) == 1
+    assert len(kural_cumleleri(toks, "en", kume="complex")) == 1
+    toks = ["topunun", "birden", "…", "…", "…", ".", "yeni", "yıllar", "."]
+    assert len(kural_cumleleri(toks, "tr", kume="complex")) == 1
 
 
 def test_opr_tumce_bitirmez():
-    assert len(kural_cumleleri(["Opr", ".", "Dr.", "Ali", "geldi", "."], "tr")) == 1
+    assert len(kural_cumleleri(["Opr", ".", "Dr.", "Ali", "geldi", "."], "tr", kume="complex")) == 1
 
 
 def _alinti_toklari(metin):
@@ -279,7 +281,7 @@ def _alinti_toklari(metin):
 def test_cok_tumceli_alinti_tek_tumce(metin, complex_, basic):
     """Çok tümceli alıntı complex'te tek tümcedir (``_ALINTI_TEK_TUMCE``, 2026-12-15, Efe)."""
     toks = _alinti_toklari(metin)
-    assert len(kural_cumleleri(toks, "tr", metin=metin)) == complex_
+    assert len(kural_cumleleri(toks, "tr", metin=metin, kume="complex")) == complex_
     assert len(kural_cumleleri(toks, "tr", metin=metin, kume=SENTENCE_RULES["basic"])) == basic
 
 
@@ -289,7 +291,7 @@ def test_cok_tumceli_alinti_tek_tumce(metin, complex_, basic):
 ])
 def test_cok_tumceli_alinti_ingilizce(metin, complex_, basic):
     toks = _alinti_toklari(metin)
-    assert len(kural_cumleleri(toks, "en", metin=metin)) == complex_
+    assert len(kural_cumleleri(toks, "en", metin=metin, kume="complex")) == complex_
     assert len(kural_cumleleri(toks, "en", metin=metin, kume=SENTENCE_RULES["basic"])) == basic
 
 

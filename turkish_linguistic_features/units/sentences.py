@@ -14,11 +14,12 @@ import re
 from bisect import bisect_left, bisect_right
 
 from ..alphabet import _kucuk_harf
+from ..params import DEFAULT_PARAMS
 from .abbreviations import BITIRMEZ, COK_PARCALI, EN_BITIRMEZ, EN_KUCUK_HARF, EN_RAKAM, TEK_PARCALI
 from .spoken_forms import kisaltma_oku, roma_sayi
 from .words import _MADDE_ONCESI, _sayi_tumce_sonu
 
-__all__ = ["SENTENCE_RULES", "cumle_sayisi", "kural_cumleleri"]
+__all__ = ["SENTENCE_RULES", "VARSAYILAN_KURAL", "cumle_sayisi", "kural_cumleleri"]
 
 # Formüle göre cümle bitiren işaretler.
 #
@@ -31,7 +32,7 @@ __all__ = ["SENTENCE_RULES", "cumle_sayisi", "kural_cumleleri"]
 # bitirir; küçük harf ya da rakamla sürüyorsa (liste, açıklama, 10:30) bitirmez. Gerekçe ve veri:
 # tez klasörü acik-konular.md §1.
 _CUMLE_SONU = {
-    "varsayilan": ".?!…",       # McLaughlin 1969; Kincaid ARI; Coleman & Liau; kaynağı kural vermeyenler
+    "complex": ".?!…",       # McLaughlin 1969; Kincaid ARI; Coleman & Liau; kaynağı kural vermeyenler
     "basic": ".?!…",            # varsayılanın işaretleri; ayrım bağlamsal üç kuralda
     # Kincaid ve ark. 1975 Flesch talimatı ; ve : sayıyor ama iki noktadan sonra tam cümle gelmiyorsa
     # saymıyor. "Tam cümle" yargısının yaklaşığı koşullu ":" (büyük harf/tırnak/tire/parantez).
@@ -45,11 +46,11 @@ _CUMLE_SONU = {
     "anderson": ".?!:;…",
 }
 # Koşullu cümle bitiren işaretler (kümenin kendi işaretlerine ek).
-_CUMLE_KOSULLU = {"varsayilan": ":", "basic": ":", "kincaid": ":", "cetinkaya": "",
+_CUMLE_KOSULLU = {"complex": ":", "basic": ":", "kincaid": ":", "cetinkaya": "",
                   "anderson": ""}
 # Doğrudan konuşma istisnasını uygulayan kurallar: Anderson (1983) s.495 ``"Where?" he asked.``
 # ve ``"Go!" he ordered.`` dizilerini tek tümce sayar (2026-12-05, Efe).
-_DOGRUDAN_KONUSMA = {"varsayilan": False, "basic": False, "kincaid": False, "cetinkaya": False,
+_DOGRUDAN_KONUSMA = {"complex": False, "basic": False, "kincaid": False, "cetinkaya": False,
                      "anderson": True}
 # Küçük harf tümceyi sürdürür (2026-12-09, Efe): tümce büyük harfle başlar, bu yüzden ``? ! …``tan
 # sonra küçük harfli sözcük gelirse tümce bitmez, tırnak olsun olmasın (``Geliyor musun? diye
@@ -58,13 +59,13 @@ _DOGRUDAN_KONUSMA = {"varsayilan": False, "basic": False, "kincaid": False, "cet
 # Yalnız varsayılan kuralda: formül kuralları kaynaklarının tanımında kalır (Anderson'ın kendi
 # doğrudan konuşma kuralı var). Köşe yazılarında ve UD ağaç bankalarında ölçüldü (denetim
 # sistemi, depo dışında).
-_KUCUK_HARF_SURER = {"varsayilan": True, "basic": False, "kincaid": False, "cetinkaya": False,
+_KUCUK_HARF_SURER = {"complex": True, "basic": False, "kincaid": False, "cetinkaya": False,
                      "anderson": False}
 # Paragraf sonu tümce sonudur (2026-12-09, Efe): boş satırdan önceki paragraf işaretsiz bitse de
 # (ara başlık, imza) tümce orada biter. İstisnaları ``_paragraf_suruyor``da (iki nokta, virgül,
 # harf + küçük harf). Yalnız varsayılan kuralda (``complex``); ``basic`` ve formül kuralları
 # yalnız işarete bakar.
-_PARAGRAF_BITIRIR = {"varsayilan": True, "basic": False, "kincaid": False, "cetinkaya": False,
+_PARAGRAF_BITIRIR = {"complex": True, "basic": False, "kincaid": False, "cetinkaya": False,
                      "anderson": False}
 # Ayraç içindeki ünlem ve soru işareti tümce bitirmez (2026-12-15, Efe): ``önemli(!) adamları``,
 # ``Postmodern(!?) bir yorum``, ``bu iş (?) bitti``; yazarın şaşkınlığını ya da kuşkusunu gösterir.
@@ -74,7 +75,7 @@ _PARAGRAF_BITIRIR = {"varsayilan": True, "basic": False, "kincaid": False, "ceti
 # Ayraçtan sonraki tırnaklar atlanır; satır sonu tümceyi bitirir. Yalnız varsayılan kuralda
 # (``complex``); ``basic`` ve formül kuralları işareti işaret olarak sayar (Çetinkaya'da ayraç zaten
 # tümce bitirir).
-_AYRAC_ISARETI = {"varsayilan": True, "basic": False, "kincaid": False, "cetinkaya": False,
+_AYRAC_ISARETI = {"complex": True, "basic": False, "kincaid": False, "cetinkaya": False,
                   "anderson": False}
 # Çok tümceli alıntı tek tümcedir (2026-12-15, Efe): çift tırnak içindeki iç sınırlar kalkar, iki
 # durumda. Kapanış tırnağından sonra tümce küçük harfle (ya da virgülle) sürüyorsa alıntı o tümcenin
@@ -85,11 +86,11 @@ _AYRAC_ISARETI = {"varsayilan": True, "basic": False, "kincaid": False, "cetinka
 # EN 155 yerin hepsi doğru. Yanlışlar kaynaktaki tırnak hatası ya da eke yapışan tırnaktı (ikincisi
 # ``_cift_kapanis``ta düzeltildi). Uzun blok alıntılar tek tümce olur. Yalnız varsayılan kuralda
 # (``complex``).
-_ALINTI_TEK_TUMCE = {"varsayilan": True, "basic": False, "kincaid": False, "cetinkaya": False,
+_ALINTI_TEK_TUMCE = {"complex": True, "basic": False, "kincaid": False, "cetinkaya": False,
                      "anderson": False}
-# Kullanıcının seçtiği genel tümce kuralı (``FeatureParams.sentence_rule``; 2026-12-15, Efe): adı →
-# yukarıdaki sözlüklerin anahtarı. İkisi temel noktalama ve yazım kurallarını paylaşır: ``. ? ! …``,
-# koşullu ``:``, kısaltma ve sayı korumaları. ``complex`` (varsayılan) bunların üstüne derlemde
+# Kullanıcının seçebildiği genel tümce kuralları (``FeatureParams.sentence_rule``; 2026-12-15, Efe): adı
+# yukarıdaki sözlüklerin anahtarıyla aynı. İkisi temel noktalama ve yazım kurallarını paylaşır: ``. ? ! …``,
+# koşullu ``:``, kısaltma ve sayı korumaları. ``complex`` bunların üstüne derlemde
 # çoğunlukla doğru, bilinen küçük bedeli olan dört bağlamsal kural ekler: küçük harf tümceyi sürdürür
 # (``_KUCUK_HARF_SURER``), boş satır tümceyi bitirir (``_PARAGRAF_BITIRIR``), ayraç içindeki işaret
 # bitirmez (``_AYRAC_ISARETI``), çok tümceli alıntı tek tümcedir (``_ALINTI_TEK_TUMCE``). ``basic``te
@@ -97,7 +98,10 @@ _ALINTI_TEK_TUMCE = {"varsayilan": True, "basic": False, "kincaid": False, "ceti
 # TOMA'nın 57 metninde uzman tümce sayısıyla ``complex`` 32, ``basic`` 38 metinde birebir; farkın
 # tamamı küçük harf kuralından (aktarma tümceleri, ``"…" demiş.``) (2026-12-15, Efe).
 # Formüllerin kendi kuralları (``kincaid``, ``cetinkaya``, ``anderson``) seçimden etkilenmez.
-SENTENCE_RULES = {"complex": "varsayilan", "basic": "basic"}
+SENTENCE_RULES = {"complex": "complex", "basic": "basic"}
+# İç işlevlerin varsayılan kuralı: ``FeatureParams``'ın varsayılanı (``basic``). Varsayılan tek yerde,
+# ``params.py``'de durur (2026-12-15, Efe).
+VARSAYILAN_KURAL = SENTENCE_RULES[DEFAULT_PARAMS.sentence_rule]
 _KAPANAN_TIRNAK = "\"”’'»"
 # Bütün tırnaklar, açılış ve kapanış (ayraçtan sonra atlananlar).
 _TIRNAKLAR = "\"'“”‘’«»‹›"
@@ -707,10 +711,10 @@ def cumle_sayisi(surface_tokens: list[str], isaretler: str, lang: str, kosullu: 
 
 
 def kural_cumleleri(surface_tokens: list[str], lang: str,
-                    metin: str | None = None, kume: str = "varsayilan") -> list[list[str]]:
+                    metin: str | None = None, kume: str = VARSAYILAN_KURAL) -> list[list[str]]:
     """Genel kuralla cümle listesi; birleştirilince ``surface_tokens``'i verir.
 
-    ``kume``: ``"varsayilan"`` (``complex``) ya da ``"basic"`` (``SENTENCE_RULES``). Sınırlar
+    ``kume``: ``"complex"`` ya da ``"basic"`` (``SENTENCE_RULES``; varsayılan ``VARSAYILAN_KURAL``). Sınırlar
     ``cumle_sayisi`` ile aynı koddan gelir. Sınırdan sonra gelen
     işaret tokenları (kapanış tırnağı ``."``) önceki cümlede kalır; yalnız açılış karakterleri
     (``“ ‘ « ( [`` ve tireler) sonraki cümleyi başlatır. Düz ``"`` ve ``'`` açılışsa (önünde boşluk

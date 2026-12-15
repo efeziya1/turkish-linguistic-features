@@ -24,7 +24,7 @@ from ._checks import _check_params, _check_segmenting, _check_text, _is_list_lik
 from .alphabet import _dil_denetle, _gorunmezleri_sil, _kucuk_harf
 from .exceptions import LinguisticFeaturesError
 from .params import DEFAULT_PARAMS, FeatureParams
-from .units.sentences import SENTENCE_RULES, kural_cumleleri
+from .units.sentences import SENTENCE_RULES, VARSAYILAN_KURAL, kural_cumleleri
 from .units.words import tumce_kesimleri, word_units
 
 __all__ = ["segment_text", "save_csv"]
@@ -93,7 +93,7 @@ def segment_text(text: str, segment_size: int = 1000, min_fill: float = 1.0,
 
 
 def _sentence_cuts(text: str, lang: str, model: str | None,
-                   kume: str = "varsayilan") -> list[int]:
+                   kume: str = VARSAYILAN_KURAL) -> list[int]:
     """Where the sentence rule ends a sentence inside a whitespace unit, as ``analyze`` finds
     them (``units.words.tumce_kesimleri``). ``model`` is the spaCy model ``analyze`` will use.
 
@@ -114,7 +114,7 @@ def _sentence_cuts(text: str, lang: str, model: str | None,
 
 
 def _segment(text: str, segment_size: int, min_fill: float, unit: str, lang: str,
-             model: str | None, kume: str = "varsayilan") -> list[str]:
+             model: str | None, kume: str = VARSAYILAN_KURAL) -> list[str]:
     """``segment_text`` with the spaCy ``model`` to read sentence ends with; ``analyze_corpus``
     passes the model it analyses with."""
     _check_segmenting(segment_size, min_fill, unit)
@@ -244,7 +244,7 @@ def _klasor_kayitlari(kok: Path) -> list[tuple[str, str, str]]:
 def _load_corpus(path: str | Path, segment_size: int | None = None,
                  min_fill: float = 1.0, unit: str = "word",
                  lang: str = "tr", model: str | None = None,
-                 kume: str = "varsayilan") -> list[dict[str, object]]:
+                 kume: str = VARSAYILAN_KURAL) -> list[dict[str, object]]:
     """Klasördeki ya da CSV'deki metinleri okur, istenirse parçalara böler.
 
     ``segment_size=None`` (varsayılan) **bölmez**: her kaynak dosya tek kayıt
