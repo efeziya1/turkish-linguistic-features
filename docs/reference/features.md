@@ -129,7 +129,7 @@ published is a separate question — see the
 | Key | Description | Interpretation | Formula | Requires | Source |
 |---|---|---|---|---|---|
 | `h_point` | rank where frequency equals rank | The rank where a word's frequency equals its rank. The words before it are mostly function words, the words after it mostly content words. | `r where f(r) = r; otherwise (f(r1) * r2 - f(r2) * r1) / (r2 - r1 + f(r1) - f(r2)), r1 = last r with f(r) > r, r2 = r1 + 1; V if f(r) > r at every rank` | at least 1 word | QUITA §6.1.2; Popescu & Altmann (2006) |
-| `vocab_richness_r1` | share of the text below the h-point |  | `1 - (F(h) - h^2 / (2 * N))` | at least 1 word | Popescu et al. (2009) eq. 3.8 |
+| `vocab_richness_r1` | share of the text below the h-point |  | `1 - (F(h) - h^2 / (2 * N))` | at least 1 word | Popescu et al. (2009) p.33, eq. 3.9 |
 | `vocab_richness_r4` | inverted Gini |  | `1 - gini_coef` | at least 1 word | Popescu et al. (2009) eq. 3.24 |
 | `repeat_rate` | chance that two words drawn with replacement are the same type |  | `sum(p^2)` | at least 1 word | QUITA §6.1.4 |
 | `rr_mcintosh` | McIntosh relative repeat rate |  | `(1 - sqrt(repeat_rate)) / (1 - 1 / sqrt(V))` | at least 2 types | QUITA §6.1.5 |
@@ -197,7 +197,7 @@ published is a separate question — see the
 | `verb_dist_mean` | mean word gap between consecutive verbs |  | `mean difference of VERB positions` | at least 2 verbs | QUITA §6.2.1 |
 | `activity_ratio` | activity Q | Higher = more verbs than adjectives (an active, eventful style); lower = a more descriptive style. | `VERB / (VERB + ADJ)` | at least 1 verb or adjective | QUITA §6.2.2 |
 | `posddev` | how uneven the POS distribution is |  | `sqrt(sum((x - mean(x))^2) / 12), x = each of the 12 pos_*_ratio values` | at least 1 word | Deutsch, Jasbi & Shieber (2020) Definition 3.3 (POSDdev); computed over ratios, 12 UD tags |
-| `posdiv` | how much sentences differ from the document in POS make-up |  | `mean(D_KL(P_s ‖ P_d)), P_s = POS shares of a sentence, P_d = POS shares of the text` | at least 1 word | Deutsch, Jasbi & Shieber (2020) Definition 3.4 (POSdiv); natural logarithm (nats), the source uses bits |
+| `posdiv` | how much sentences differ from the document in POS make-up |  | `mean(D_KL(P_s ‖ P_d)), P_s = POS shares of a sentence, P_d = POS shares of the text` | at least 1 word | Deutsch, Jasbi & Shieber (2020) Definition 3.4 (POSdiv); natural logarithm (nats), the source does not state the base |
 
 ## `syntactic` — Syntactic features {data-toc-label="Syntactic features"}
 
@@ -205,8 +205,8 @@ published is a separate question — see the
 
 | Key | Description | Interpretation | Formula | Requires | Source |
 |---|---|---|---|---|---|
-| `arc_len_mean` | mean dependency distance (MDD2) | Higher = words sit farther from the words they depend on, which makes sentences harder to process. Liu found averages below 4 words across 20 languages. | `mean over sentences of mean abs(word position - head position), non-word tokens removed, root excluded` | at least 1 sentence with 2 words | Liu (2008) eq. (1); text level from Jing & Liu (2015) p.164, eq. (3) (MDD2) |
-| `parse_depth_mean` | mean hierarchical distance (MHD2) | Higher = deeper sentence trees, a more complex hierarchy; like arc_len_mean, it grows with sentence length. | `mean over sentences of mean steps to the root, capped at max_parse_depth, non-word tokens removed, root excluded` | at least 1 sentence with 2 words | Jing & Liu (2015) p.164, eq. (2) and (4) (MHD2) |
+| `arc_len_mean` | mean dependency distance (MDD2) | Higher = words sit farther from the words they depend on, which makes sentences harder to process. Liu found averages below 4 words across 20 languages. | `mean over sentences of mean abs(word position - head position), non-word tokens removed, root excluded` | at least 1 sentence with 2 words | Liu (2008) eq. (1); text level from Jing & Liu (2015) p.165, eq. (3) (MDD2) |
+| `parse_depth_mean` | mean hierarchical distance (MHD2) | Higher = deeper sentence trees, a more complex hierarchy; like arc_len_mean, it grows with sentence length. | `mean over sentences of mean steps to the root, capped at max_parse_depth, non-word tokens removed, root excluded` | at least 1 sentence with 2 words | Jing & Liu (2015) pp.164–165, eq. (2) and (4) (MHD2) |
 | `head_final_ratio` | share of head-final dependencies (dependent before its head) | Higher = more words come before the words they depend on (head-final order); in Turkish it falls with inverted word order. Not comparable between Turkish and English (different annotation schemes). | `dependencies whose dependent comes before its head / all dependencies; root and non-word tokens left out` | at least 1 sentence with 2 words | Liu (2010) pp.1569–1570: head-final share of all dependencies, here a ratio, not a percentage; the values in its Table 3 use other annotation schemes and are not comparison rows |
 | `sentfinal_noun_ratio` | share of sentences ending in a NOUN |  | `sentences ending in X / sentences` | at least 1 sentence with a word | de Marneffe et al. (2021) Table 1 (UPOS tag set) |
 | `sentfinal_propn_ratio` | share of sentences ending in a PROPN |  | `sentences ending in X / sentences` | at least 1 sentence with a word | de Marneffe et al. (2021) Table 1 (UPOS tag set) |
@@ -291,8 +291,8 @@ published is a separate question — see the
 | Key | Description | Interpretation | Formula | Requires | Source |
 |---|---|---|---|---|---|
 | `vowel_ratio` | share of vowels |  | `vowels / alphabet letters` | at least 1 alphabet letter | — |
-| `front_vowel_ratio` | share of front vowels among vowels |  | `front vowels / vowels (front + back = 1)` | at least 1 vowel | Harrison, Dras & Kapicioglu (2002) p.222, (6), vowel frequencies by front and back class; vowel classes as in Göksel & Kerslake (2005) ch. 2 |
-| `back_vowel_ratio` | share of back vowels among vowels |  | `back vowels / vowels (front + back = 1)` | at least 1 vowel | Harrison, Dras & Kapicioglu (2002) p.222, (6), vowel frequencies by front and back class; vowel classes as in Göksel & Kerslake (2005) ch. 2 |
+| `front_vowel_ratio` | share of front vowels among vowels |  | `front vowels / vowels (front + back = 1)` | at least 1 vowel | Harrison, Dras & Kapicioglu (2002) p.222, (6), vowel frequencies by front and back class; vowel classes as in Göksel & Kerslake (2005) §1.1.2, p.9 |
+| `back_vowel_ratio` | share of back vowels among vowels |  | `back vowels / vowels (front + back = 1)` | at least 1 vowel | Harrison, Dras & Kapicioglu (2002) p.222, (6), vowel frequencies by front and back class; vowel classes as in Göksel & Kerslake (2005) §1.1.2, p.9 |
 | `vowel_count` | number of vowel letters |  | `vowels among the alphabet letters` | non-empty text (0 when it has no alphabet letters) | — |
 | `consonant_count` | number of consonant letters |  | `alphabet letters that are not vowels` | non-empty text (0 when it has no alphabet letters) | — |
 | `consonant_ratio` | share of consonants |  | `consonants / alphabet letters (vowel_ratio + consonant_ratio = 1)` | at least 1 alphabet letter | — |
@@ -333,7 +333,7 @@ published is a separate question — see the
 | `kalyoncu_ocu` | words per sentence, numbers counted as read aloud |  | `words / sentences; a number counts as the words it is read as` | at least 1 sentence | Kalyoncu (2025) p.77; numbers read aloud, p.xiii |
 | `kalyoncu_k1` | Kalyoncu text difficulty, formula 1; higher = harder | <30 below grade 3, 30-40 grades 3-4, 40-50 grades 5-6, 50-60 grades 7-8, 60-70 grades 9-10, 70-76 grades 11-12, 76-85 undergraduate, >85 graduate. | `-29.829 + 0.508 * kalyoncu_kl + 1.191 * kalyoncu_ttr + 0.733 * kalyoncu_kco - 0.66 * kalyoncu_ocu` | all four components | Kalyoncu (2025) p.97, Table 31; grade levels p.102 |
 | `kalyoncu_k2` | Kalyoncu text difficulty, formula 2; higher = harder | <35 below grade 3, 35-45 grades 3-4, 45-55 grades 5-6, 55-60 grades 7-8, 60-64 grades 9-10, 64-70 grades 11-12, 70-85 undergraduate, >85 graduate. | `25.457 + 0.877 * kalyoncu_kl + 0.668 * kalyoncu_ttr + 0.333 * kalyoncu_ocu` | all three components | Kalyoncu (2025) p.98, Table 32; grade levels p.103 |
-| `kalyoncu_k3` | Kalyoncu text difficulty, formula 3; higher = harder | <35 below grade 3, 35-45 grades 3-4, 45-55 grades 5-6, 55-60 grades 7-8, 60-65 grades 9-10, 65-70 grades 11-12, 70-85 undergraduate, >85 graduate. | `25.153 + 0.834 * kalyoncu_kl + 0.686 * kalyoncu_ttr + 0.226 * kalyoncu_yco` | all three components | Kalyoncu (2025) p.99, Table 33; grade levels p.104 |
+| `kalyoncu_k3` | Kalyoncu text difficulty, formula 3; higher = harder | <35 below grade 3, 35-45 grades 3-4, 45-55 grades 5-6, 55-60 grades 7-8, 60-65 grades 9-10, 65-70 grades 11-12, 70-85 undergraduate, >85 graduate. | `25.153 + 0.834 * kalyoncu_kl + 0.686 * kalyoncu_ttr + 0.226 * kalyoncu_yco` | all three components | Kalyoncu (2025) p.98, Table 33; grade levels p.104 |
 | `kalyoncu_k4` | Kalyoncu text difficulty, formula 4; higher = harder | <40 below grade 3, 40-50 grades 3-4, 50-55 grades 5-6, 55-59 grades 7-8, 59-65 grades 9-10, 65-72 grades 11-12, 72-85 undergraduate, >85 graduate. | `43.368 + 1.008 * kalyoncu_kl + 0.624 * kalyoncu_ocu` | both components | Kalyoncu (2025) p.99, Table 34; grade levels p.105 |
 
 ## `punctuation` — Punctuation & orthography {data-toc-label="Punctuation & orthography"}

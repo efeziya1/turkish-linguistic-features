@@ -892,7 +892,7 @@ FEATURE_CITATIONS: dict[str, str] = {
         'Lu counts only adverbs derived from adjectives, the tool counts all adverbs',
     # ── frequency_structure ─────────────────────────────────
     'h_point': 'QUITA §6.1.2; Popescu & Altmann (2006)',
-    'vocab_richness_r1': 'Popescu et al. (2009) eq. 3.8',
+    'vocab_richness_r1': 'Popescu et al. (2009) p.33, eq. 3.9',
     'vocab_richness_r4': 'Popescu et al. (2009) eq. 3.24',
     'repeat_rate': 'QUITA §6.1.4',
     'rr_mcintosh': 'QUITA §6.1.5',
@@ -946,11 +946,11 @@ FEATURE_CITATIONS: dict[str, str] = {
         'ratios, 12 UD tags',
     'posdiv':
         'Deutsch, Jasbi & Shieber (2020) Definition 3.4 (POSdiv); natural logarithm (nats), the '
-        'source uses bits',
+        'source does not state the base',
     # ── syntactic ───────────────────────────────────────
     'arc_len_mean':
-        'Liu (2008) eq. (1); text level from Jing & Liu (2015) p.164, eq. (3) (MDD2)',
-    'parse_depth_mean': 'Jing & Liu (2015) p.164, eq. (2) and (4) (MHD2)',
+        'Liu (2008) eq. (1); text level from Jing & Liu (2015) p.165, eq. (3) (MDD2)',
+    'parse_depth_mean': 'Jing & Liu (2015) pp.164–165, eq. (2) and (4) (MHD2)',
     'head_final_ratio':
         ('Liu (2010) pp.1569–1570: head-final share of all dependencies, here a ratio, not '
          'a percentage; the values in its Table 3 use other annotation schemes and are not '
@@ -1101,10 +1101,10 @@ FEATURE_CITATIONS: dict[str, str] = {
     # Literature measure, share among vowels as in the source (2026-12-04, Efe).
     'front_vowel_ratio':
         'Harrison, Dras & Kapicioglu (2002) p.222, (6), vowel frequencies by front and back '
-        'class; vowel classes as in Göksel & Kerslake (2005) ch. 2',
+        'class; vowel classes as in Göksel & Kerslake (2005) §1.1.2, p.9',
     'back_vowel_ratio':
         'Harrison, Dras & Kapicioglu (2002) p.222, (6), vowel frequencies by front and back '
-        'class; vowel classes as in Göksel & Kerslake (2005) ch. 2',
+        'class; vowel classes as in Göksel & Kerslake (2005) §1.1.2, p.9',
     # Literature measure: Harrison et al. publish it for Turkic corpora (2026-12-04, Efe).
     'harmony_fronting_ratio':
         ('Harrison, Dras & Kapicioglu (2002) p.220, (2): share of harmonic words, '
@@ -1165,7 +1165,7 @@ FEATURE_CITATIONS: dict[str, str] = {
     'kalyoncu_ocu': 'Kalyoncu (2025) p.77; numbers read aloud, p.xiii',
     'kalyoncu_k1': 'Kalyoncu (2025) p.97, Table 31; grade levels p.102',
     'kalyoncu_k2': 'Kalyoncu (2025) p.98, Table 32; grade levels p.103',
-    'kalyoncu_k3': 'Kalyoncu (2025) p.99, Table 33; grade levels p.104',
+    'kalyoncu_k3': 'Kalyoncu (2025) p.98, Table 33; grade levels p.104',
     'kalyoncu_k4': 'Kalyoncu (2025) p.99, Table 34; grade levels p.105',
     # ── 2026-10-07 citation search (Efe): primary sources read in tlf-kaynaklar ──
     # Dynamic group: every char_* key takes this citation (registry._citation).
