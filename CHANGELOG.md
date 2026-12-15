@@ -32,8 +32,8 @@ against 0.4.0. `FeatureParams(sentence_rule="complex")` is the closest to the ru
   `(...)`, `(. . .)`) are one sentence each; the mark shows the writer's surprise or doubt. Quotes
   after the bracket are skipped and the last of them decides: after an opening quote, a capital
   ends the sentence (`ses çıkmadı (!) "Benim de."`), while after a closing quote the sentence
-  goes on (`"Çözüm adamı (!)" Mehmet Ali…`). A capital directly after the bracket (`ses çıkmadı (!) Benim
-  de…`, where the dot was left out) or a line break before the next word ends the sentence;
+  goes on (`"Çözüm adamı (!)" Mehmet Ali…`). A capital directly after the bracket
+  (`ses çıkmadı (!) Benim de…`, where the dot was left out) or a line break before the next word ends the sentence;
   punctuation after the bracket decides by itself. Formulas with a sentence rule of their own
   (Çetinkaya-Uzun ends a sentence at brackets) are not affected.
 - **A line break ends the sentence before a lowercase word** (`complex` rule): after `?`, `!`
@@ -50,7 +50,8 @@ against 0.4.0. `FeatureParams(sentence_rule="complex")` is the closest to the ru
   word or a digit (`etc. while`); `No.`, `Nos.`, `Fig.`, `Vol.`, `pp.`, `Eq.` before a digit
   (`No. 97`); titles and ranks (`Col.`, `Capt.`, `Lt.`, `Sgt.`, `Maj.`, `Adm.`, `Cpl.`, `Pvt.`,
   `Hon.`) never end it. Matching is case-sensitive. A number after such a dot is not taken for a
-  list number (`See Fig. 3. Next.` is two sentences). Both rules and the formula rules.
+  list number (`See Fig. 3. Next.` is two sentences). This applies to both rules and to the
+  formula rules.
 - **`… .` is an ellipsis** (`complex` rule): an ellipsis followed by a dot and a lowercase word
   continues the sentence, as `...` does (`Jim … . you know` used to be two sentences).
 - **Titles do not end a sentence:** `Prof.`, `Doç.`, `Arş. Gör.`, `Öğr. Gör.`, `Yrd. Doç.` and `Opr.`,

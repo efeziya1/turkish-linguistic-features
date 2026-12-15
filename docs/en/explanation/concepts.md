@@ -165,12 +165,12 @@ the corpus and have a few known errors. The table below gives the result of both
     the sentence only when a closing quote comes between (`"I'll come tomorrow." he said.`). A comma
     after a closing quote continues the sentence, even before a capital (`"Go!", Tom said.`). A capital
     after a closing quote ends the sentence. So does a lowercase word at the start of a new
-    line: in an interview the question may end a line and the answer begin the next one in
-    lowercase. A line break between the mark and a closing quote does not end the sentence. These rules
-    hold in `complex` only.
+    line. In an interview the question may end a line and the answer begin the next one in
+    lowercase. A line break between the mark and a closing quote does not end the sentence. These
+    lowercase rules hold in `complex` only.
 
     A quotation of several sentences counts as one sentence. When a lowercase word or a comma
-    follows the closing quote, the sentence ends inside the quotation are not counted
+    follows the closing quote, the sentences inside the quotation are not split
     (`"I came. I saw. I conquered." he said.` is one sentence). A quotation opened right after a
     colon is one sentence too. `He said: "I came. I saw."` counts as two sentences, the
     introduction and the quotation. When a line break comes between the quotation and the next
@@ -179,14 +179,14 @@ the corpus and have a few known errors. The table below gives the result of both
     separately, choose `basic`.
 
     A `?`, `!` or `…` standing alone in brackets (`önemli(!)`, `Postmodern(!?)`, `bu iş (?)`) does
-    not end a sentence: it shows the writer's surprise or doubt. The three spellings of the ellipsis
+    not end a sentence. It shows the writer's surprise or doubt. The three spellings of the ellipsis
     (`(…)`, `(...)`, `(. . .)`) behave alike; a single dot `(.)` is not covered. Quotes after the
     bracket are skipped. When no quote comes after the bracket or the last quote is an opening one, the
-    first letter decides: a capital ends the sentence (`ses çıkmadı (!) Benim de…`,
+    first letter decides. A capital ends the sentence (`ses çıkmadı (!) Benim de…`,
     `ses çıkmadı (!) "Benim de."`), lowercase continues it (`Sözde (!) "barış" planı.`). When the
     last quote is a closing one, the sentence goes on, because the quotation has closed
     (`"Önemli (!)" dedi.`, `"Çözüm adamı (!)" Mehmet Ali…`). Punctuation after the bracket decides
-    by itself: a dot ends the sentence, a comma continues it. When the word after the quotes begins
+    by itself. A dot ends the sentence, a comma continues it. When the word after the quotes begins
     a new line, the sentence ends (`"Önemli (!)"` ↵ `dedi.`); a line break between the bracket and a
     closing quote does not end it. This rule holds in `complex` only.
 
@@ -232,7 +232,7 @@ the corpus and have a few known errors. The table below gives the result of both
     - **Titles and ranks** (`Col.`, `Capt.`, `Lt.`, `Sgt.`, `Maj.`, `Adm.`, `Cpl.`, `Pvt.`, `Hon.`)
       do not end a sentence (`Col. Robert McCormick`).
 
-    A number after the dot of an abbreviation is not a list number: `See Fig. 3. Next.` is two
+    A number after the dot of an abbreviation is not a list number. `See Fig. 3. Next.` is two
     sentences.
 
     **Ordinals**
@@ -240,14 +240,14 @@ the corpus and have a few known errors. The table below gives the result of both
     In Turkish, a dot after digits is the dot of an ordinal when a word follows it, and does not
     end a sentence (`3. kat`). A four-digit number (`Yıl 1999. Bitti.`) or a number after
     `yüzde`, `bin`, `milyon`, `milyar`, `sayısı` or `ortalaması` (`yüzde 26. Genç`) ends the sentence before a
-    capitalized word. So does a number followed by a word that cannot come after an ordinal: a
+    capitalized word. So does a number followed by a word that cannot come after an ordinal, such as a
     conjunction, a sentence adverb or a pronoun (a closed list such as `ama`, `ancak`, `sonra`,
     `şimdi`, `belki`, `biz`, `buna`). `Toplam 3. Sonra geldi.` is two sentences, `2. Dünya Savaşı`
-    one. This last rule does not apply when the number is a list item: when the word before it ends
+    one. This last rule does not apply when the number is a list item. A number is a list item when the word before it ends
     with `.`, `?`, `!`, `…`, `:`, `;`, a closing bracket or a quote, or the number begins a line or the
     text (`Bekledim. 9. Zaten…`). Nor does it apply when the next word is all capitals
-    (`18. BELKİ`, a table of contents). Words that can begin a name (`Bugün`, `Yarın`, `Ben`,
-    `Hala`) are not in the list. With other capitalized words (`Toplam 3. Ali geldi.`) the writing
+    (`18. BELKİ`, a table of contents). Words that can also be names, such as `Bugün`
+    and `Yarın`, are not in the list. With other capitalized words (`Toplam 3. Ali geldi.`) the writing
     has the same form as `2. Abdülhamid`, and the rule cannot tell them apart.
 
     **List numbers**

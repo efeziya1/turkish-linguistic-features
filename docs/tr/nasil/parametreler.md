@@ -98,8 +98,8 @@ complex 2.0
 basic 4.0
 ```
 
-Seçim tümceye dayanan bütün sonuçları etkiler: tümce sayısı ve uzunlukları, genel kuralı kullanan
-okunabilirlik formülleri, Kalyoncu'nun formülleri ve Türkçede Akana'nın çözümlemesi. Tümceyi
+Seçim tümceye dayanan bütün sonuçları etkiler. Tümce sayısı ve uzunlukları, genel kuralı kullanan
+okunabilirlik formülleri, Kalyoncu'nun formülleri ve Türkçede Akana'nın çözümlemesi bunlardandır. Tümceyi
 kendi kaynağı tanımlayan formüller (Flesch, Flesch-Kincaid, Çetinkaya-Uzun, RIX) bu seçimden
 etkilenmez. `text_units`, `ngram_matches`, `segment_text` ve `analyze_corpus` de `params` alır,
 böylece aynı tümceleri kullanır.
@@ -115,5 +115,5 @@ tlf.describe_feature("mattr")["params"]
 ```
 
 Boş bir değer (`()`) dönerse o öznitelik bu listedeki parametrelerin hiçbirine bağlı değildir.
-`sentence_rule` bu listede yer almaz: tümceye dayanan bütün öznitelikleri etkiler
+`sentence_rule` bu listede yer almaz, çünkü tümceye dayanan bütün öznitelikleri etkiler
 ([Tümce kuralı](#tumce-kurali)).

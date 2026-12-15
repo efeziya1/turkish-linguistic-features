@@ -132,7 +132,7 @@ Aracın iki tümce kuralı var: `basic` (varsayılan) ve `complex`
 `.` `?` `!` `…` işaretlerini, koşullu `:`'yı, kısaltma ve sayı kurallarını paylaşır. `basic`te tümce
 yalnız noktalamaya göre biter. `complex` bunlara dört bağlamsal kural ekler. Küçük harf tümceyi
 sürdürür, boş satır tümceyi bitirir, ayraç içindeki işaret tümce bitirmez ve çok tümceli alıntı tek
-tümce sayılır. Dördü derlemde çoğunlukla doğru sonuç verir, az sayıda bilinen yanlışları var.
+tümce sayılır. Dördü de derlemde çoğunlukla doğru sonuç verir. Az sayıda bilinen yanlışları vardır.
 Aşağıdaki tabloda iki kuralın sonucu yan yana verilmiştir.
 
 | Metin | `complex` | `basic` |
@@ -169,9 +169,9 @@ Aşağıdaki tabloda iki kuralın sonucu yan yana verilmiştir.
     üç noktadır. Noktadan sonra küçük harfli sözcük, ancak araya kapanış tırnağı girmişse tümceyi
     sürdürür (`"Yarın gelirim." dedi.`). Kapanış tırnağından sonra virgül gelirse tümce sürer, ardından
     büyük harf gelse de (`"Gel!", Ali dedi.`). Kapanış tırnağından sonra büyük harf gelirse tümce biter.
-    Küçük harfli sözcük yeni bir satırın başındaysa da biter: söyleşide soru bir satırda, küçük
+    Küçük harfli sözcük yeni bir satırın başındaysa da biter. Söyleşide soru bir satırda, küçük
     harfle başlayan yanıt alt satırda olabilir. Satır sonu işaretle kapanış tırnağı arasındaysa
-    tümce sürer. Bu kurallar yalnız `complex`te geçerlidir.
+    tümce sürer. Bu küçük harf kuralları yalnız `complex`te geçerlidir.
 
     Birden çok tümceli alıntı tek tümce sayılır. Alıntı kapandıktan sonra küçük harfle başlayan
     bir sözcük ya da virgül geliyorsa alıntının içindeki tümce sonları sayılmaz
@@ -182,13 +182,13 @@ Aşağıdaki tabloda iki kuralın sonucu yan yana verilmiştir.
     Alıntının içindeki tümceleri ayrı saymak için `basic` seçilmelidir.
 
     Ayraç içinde tek başına duran `?`, `!` ya da `…` (`önemli(!)`, `Postmodern(!?)`, `bu iş (?)`)
-    tümce bitirmez: yazarın şaşkınlığını ya da kuşkusunu gösterir. Üç noktanın üç yazımı (`(…)`,
+    tümce bitirmez. Bu işaret yazarın şaşkınlığını ya da kuşkusunu gösterir. Üç noktanın üç yazımı (`(…)`,
     `(...)`, `(. . .)`) aynı davranır; tek nokta `(.)` bu kurala girmez. Ayraçtan sonraki tırnaklar
-    atlanır. Araya tırnak girmediyse ya da son atlanan tırnak açılışsa ilk harfe bakılır: büyük
+    atlanır. Araya tırnak girmediyse ya da son atlanan tırnak açılışsa ilk harfe bakılır. Büyük
     harf tümceyi bitirir (`ses çıkmadı (!) Benim de…`, `ses çıkmadı (!) "Benim de."`), küçük harf
     sürdürür (`Sözde (!) "barış" planı.`). Son atlanan tırnak kapanışsa tümce sürer, çünkü alıntı
     kapanmıştır (`"Önemli (!)" dedi.`, `"Çözüm adamı (!)" Mehmet Ali…`). Ayraçtan sonra noktalama
-    gelirse karar o işaretindir: nokta bitirir, virgül sürdürür. Tırnaklardan sonraki sözcük yeni
+    gelirse karar o işaretindir. Nokta bitirir, virgül sürdürür. Tırnaklardan sonraki sözcük yeni
     bir satırın başındaysa tümce biter (`"Önemli (!)"` ↵ `dedi.`); satır sonu ayraçla kapanış
     tırnağı arasındaysa bitmez. Bu kural yalnız `complex`te geçerlidir.
 
@@ -231,7 +231,7 @@ Aşağıdaki tabloda iki kuralın sonucu yan yana verilmiştir.
     - **Unvan ve rütbeler** (`Col.`, `Capt.`, `Lt.`, `Sgt.`, `Maj.`, `Adm.`, `Cpl.`, `Pvt.`, `Hon.`)
       tümce bitirmez (`Col. Robert McCormick`).
 
-    Kısaltmanın noktasından sonra gelen sayı liste numarası sayılmaz: `See Fig. 3. Next.` iki
+    Kısaltmanın noktasından sonra gelen sayı liste numarası sayılmaz. `See Fig. 3. Next.` iki
     tümcedir.
 
     **Sıra sayıları**
@@ -239,13 +239,14 @@ Aşağıdaki tabloda iki kuralın sonucu yan yana verilmiştir.
     Türkçede rakamdan sonraki nokta, ardından bir sözcük geliyorsa sıra sayısının noktası sayılır
     ve tümce bitirmez (`3. kat`). Dört basamaklı sayı (`Yıl 1999. Bitti.`) ya da önünde
     `yüzde`, `bin`, `milyon`, `milyar`, `sayısı`, `ortalaması` olan sayı (`yüzde 26. Genç`) büyük harften önce tümce
-    bitirir. Noktadan sonra sıra sayısının ardından gelemeyecek bir sözcük varsa da tümce biter:
-    bağlaç, tümce başı belirteci ya da adıl (`ama`, `ancak`, `sonra`, `şimdi`, `belki`, `biz`,
+    bitirir. Noktadan sonra sıra sayısının ardından gelemeyecek bir sözcük varsa da tümce biter.
+    Bu sözcükler bağlaç, tümce başı belirteci ya da adıldır (`ama`, `ancak`, `sonra`, `şimdi`, `belki`, `biz`,
     `buna` gibi kapalı bir liste). `Toplam 3. Sonra geldi.` iki tümcedir, `2. Dünya Savaşı` tek.
-    Sayı bir madde başıysa bu son kural çalışmaz: önündeki sözcük `.`, `?`, `!`, `…`, `:`, `;`, kapanan
-    ayraç ya da tırnakla bitiyorsa, sayı satırın ya da metnin başındaysa (`Bekledim. 9. Zaten…`).
-    Sonraki sözcüğün bütün harfleri büyükse de çalışmaz (`18. BELKİ`, içindekiler). Ad başı
-    olabilen sözcükler (`Bugün`, `Yarın`, `Ben`, `Hala`) listede yoktur. Listenin dışındaki büyük
+    Sayı bir madde başıysa bu son kural çalışmaz. Önündeki sözcük `.`, `?`, `!`, `…`, `:`, `;`, kapanan
+    ayraç ya da tırnakla bitiyorsa ya da sayı satırın veya metnin başındaysa sayı madde başıdır
+    (`Bekledim. 9. Zaten…`).
+    Sonraki sözcüğün bütün harfleri büyükse de çalışmaz (`18. BELKİ`, içindekiler). `Bugün`,
+    `Yarın` gibi ad da olabilen sözcükler listede yoktur. Listenin dışındaki büyük
     harfli sözcüklerde (`Toplam 3. Ali geldi.`) yazı `2. Abdülhamid`le aynı biçimdedir ve kural
     ikisini ayırt edemez.
 

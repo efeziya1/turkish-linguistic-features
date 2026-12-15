@@ -60,7 +60,7 @@ requires a threshold, and deriving the threshold from it would be circular.
 | 90th | 20.0 | 36.0 |
 | 95th | 25.0 | 43.0 |
 
-In Turkish the 85th percentile sits on the boundary: at 17, 14.9% of sentences count as long; at 18, 12.9%.
+In Turkish the 85th percentile sits on the boundary. At 17, 14.9% of sentences count as long; at 18, 12.9%.
 
 ### Short and long sentences
 

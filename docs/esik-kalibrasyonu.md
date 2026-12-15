@@ -56,7 +56,7 @@ eşiği oradan türetmek döngüsel olurdu.
 | 90. | 20,0 | 36,0 |
 | 95. | 25,0 | 43,0 |
 
-Türkçede 85. yüzdelik sınırda: 17 eşiğinde tümcelerin %14,9'u, 18'de %12,9'u uzun sayılır.
+Türkçede 85. yüzdelik sınırdadır. 17 eşiğinde tümcelerin %14,9'u, 18'de %12,9'u uzun sayılır.
 
 ### Kısa ve uzun tümce
 

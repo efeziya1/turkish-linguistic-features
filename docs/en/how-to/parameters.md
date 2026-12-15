@@ -98,7 +98,8 @@ complex 2.0
 basic 4.0
 ```
 
-The choice affects every result that rests on sentences: the sentence count and lengths, the
+The choice affects every result that rests on sentences. These include the sentence count and
+lengths, the
 readability formulas that use the general rule, Kalyoncu's formulas and, in Turkish, Akana's
 analysis. Formulas whose source defines the sentence (Flesch, Flesch-Kincaid, Çetinkaya-Uzun,
 RIX) are not affected. `text_units`, `ngram_matches`, `segment_text` and `analyze_corpus` take
@@ -115,5 +116,5 @@ tlf.describe_feature("mattr")["params"]
 ```
 
 An empty value, `()`, means the feature depends on none of the parameters in this list.
-`sentence_rule` is not listed: it affects every feature that rests on sentences
+`sentence_rule` is not listed, because it affects every feature that rests on sentences
 ([Sentence rule](#sentence-rule)).
