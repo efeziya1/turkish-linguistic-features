@@ -70,8 +70,8 @@ Bu satırlar dile bağlı değildir, iki dilde aynı sonucu verir. Bir anahtarı
 | `word_letter_mean` | Mendenhall (1887) p.243 | Eski Ahit · 592493 sözcük, 2728100 harf | formül | 4.604 | 4.604 | +0.000 | ✅ |
 | `word_letter_mean` | Mendenhall (1887) p.243 | Yeni Ahit · 181253 sözcük, 838380 harf | formül | 4.625 | 4.625 | +0.000 | ✅ |
 | `entropy` | Shannon (1948) p.408 | p = .99, .01; kaynak bit ile .081 → × ln 2 | formül | 0.056 | 0.056 | +0.000 | ✅ |
-| `entropy` | QUITA §6.1.12 | Text 1 · eq. (6.26); kaynak bit ile 6,438043 → × ln 2 | formül | 4.463 | 4.463 | +0.000 | ✅ |
-| `entropy` | QUITA §6.1.12 | Text 2 · eq. (6.26); kaynak bit ile 6,395099 → × ln 2 | formül | 4.433 | 4.433 | +0.000 | ✅ |
+| `entropy` | QUITA §6.1.12 | Text 1 · eq. (6.26); kaynak bit ile 6.438043 → × ln 2 | formül | 4.463 | 4.463 | +0.000 | ✅ |
+| `entropy` | QUITA §6.1.12 | Text 2 · eq. (6.26); kaynak bit ile 6.395099 → × ln 2 | formül | 4.433 | 4.433 | +0.000 | ✅ |
 | `yule_k` | Yule (1944) p.57 | Table 2.4 · Macaulay, adlar · S1=8045, S2=183963 | formül | 27.200 | 27.180 | -0.020 | ✅ |
 | `ttr` | Torruella & Capsada (2013) p.449 | Table 1 · blok 1 · N=24606, V=3480 | formül | 0.140 | 0.141 | +0.001 | ✅ |
 | `ttr` | Torruella & Capsada (2013) p.449 | Table 1 · blok 2 · N=24606, V=3402 | formül | 0.140 | 0.138 | -0.002 | ✅ |
@@ -171,7 +171,7 @@ Bu satırlar dile bağlı değildir, iki dilde aynı sonucu verir. Bir anahtarı
 | `maas_a2` | Torruella & Capsada (2013) p.449 | Table 1 · blok 16 · N=24606, V=3215 | formül | 0.020 | 0.020 | +0.000 | ✅ |
 | `maas_a2` | Torruella & Capsada (2013) p.449 | Table 1 · blok 17 · N=24606, V=3536 | formül | 0.019 | 0.019 | +0.000 | ✅ |
 | `maas_a2` | Torruella & Capsada (2013) p.449 | Table 1 · toplam · N=418301, V=16960 | formül | 0.019 | 0.019 | +0.000 | ✅ |
-| `brevity_b` | Popescu et al. (2009) p.199, Table 10.1 | H-04 · 6 sıklık sınıfı · F 1–27,28 | formül | 0.443 | 0.443 | +0.000 | ✅ |
+| `brevity_b` | Popescu et al. (2009) p.199, Table 10.1 | H-04 · 6 sıklık sınıfı · F 1–27.28 | formül | 0.443 | 0.443 | +0.000 | ✅ |
 | `h_point` | QUITA §6.1.2 | Text 1 · sıra 5 = sıklık 5 | formül | 5.000 | 5.000 | +0.000 | ✅ |
 | `h_point` | QUITA §6.1.2 | Text 2 · ara değerleme, eq. (6.2) | formül | 4.750 | 4.750 | +0.000 | ✅ |
 | `vocab_richness_r1` | QUITA §6.1.3 | Text 1 · N=179, h=5 | formül | 0.835 | 0.835 | +0.000 | ✅ |
@@ -188,10 +188,10 @@ Bu satırlar dile bağlı değildir, iki dilde aynı sonucu verir. Bir anahtarı
 | `curve_length` | QUITA §6.1.10 | Text 2 · eq. (6.21) | formül | 134.279 | 134.279 | +0.000 | ✅ |
 | `curve_length_r` | QUITA §6.1.11 | Text 1 · Lh=14.29145 | formül | 0.889 | 0.890 | +0.000 | ✅ |
 | `curve_length_r` | QUITA §6.1.11 | Text 2 · Lh=18.03607 | formül | 0.866 | 0.866 | +0.000 | ✅ |
-| `lambda_pa` | QUITA §6.1.7 | Text 1 · L·ln N/N, L=129.3559482; kaynak log₁₀ ile 1,628 → × ln 10 | formül | 3.749 | 3.749 | +0.000 | ✅ |
-| `lambda_pa` | QUITA §6.1.7 | Text 2 · L·ln N/N, L=134.2787065; kaynak log₁₀ ile 1,5325 → × ln 10 | formül | 3.529 | 3.529 | +0.000 | ✅ |
-| `adjusted_modulus` | QUITA §6.1.13 | Text 1 · M=24.01416249; kaynak log₁₀ ile 10,6594 → / ln 10 | formül | 4.629 | 4.629 | +0.000 | ✅ |
-| `adjusted_modulus` | QUITA §6.1.13 | Text 2 · M=25.81931678; kaynak log₁₀ ile 11,19973 → / ln 10 | formül | 4.864 | 4.864 | +0.000 | ✅ |
+| `lambda_pa` | QUITA §6.1.7 | Text 1 · L·ln N/N, L=129.3559482; kaynak log₁₀ ile 1.628 → × ln 10 | formül | 3.749 | 3.749 | +0.000 | ✅ |
+| `lambda_pa` | QUITA §6.1.7 | Text 2 · L·ln N/N, L=134.2787065; kaynak log₁₀ ile 1.5325 → × ln 10 | formül | 3.529 | 3.529 | +0.000 | ✅ |
+| `adjusted_modulus` | QUITA §6.1.13 | Text 1 · M=24.01416249; kaynak log₁₀ ile 10.6594 → / ln 10 | formül | 4.629 | 4.629 | +0.000 | ✅ |
+| `adjusted_modulus` | QUITA §6.1.13 | Text 2 · M=25.81931678; kaynak log₁₀ ile 11.19973 → / ln 10 | formül | 4.864 | 4.864 | +0.000 | ✅ |
 | `writers_view_alpha` | QUITA §6.2.3 | Text 1 · arccos(−0.374487816) | formül | 1.955 | 1.955 | +0.000 | ✅ |
 | `writers_view_alpha` | QUITA §6.2.3 | Text 2 · arccos(−0.269972586) | formül | 1.844 | 1.844 | +0.000 | ✅ |
 | `thematic_concentration` | QUITA §6.2.5 p.51 | Text 3 · Table 6.7 · h=5.5 | formül | 0.242 | 0.273 | +0.030 | ✅ |
@@ -417,10 +417,10 @@ Bu satırlar dile bağlı değildir, iki dilde aynı sonucu verir. Bir anahtarı
 | `bezirci_yilmaz` | Bezirci & Yılmaz (2010) Table 3 | en kolay metnin H değerleri | formül | 3.030 | 3.025 | -0.005 | ✅ |
 | `bezirci_yilmaz` | Bezirci & Yılmaz (2010) Table 3 | en zor metnin H değerleri | formül | 18.820 | 18.815 | -0.005 | ✅ |
 | `bezirci_yilmaz` | Bezirci & Yılmaz (2010) Table 3 | ortalama H değerleri | formül | 8.300 | 8.341 | +0.041 | ✅ |
-| `kalyoncu_k1` | Kalyoncu et al. (2026) p.304, Figure 2 | TOMA çıktısı · KL 8,04 · TTR 41,32 · KCO 84,21 · YCO 18,9474 · OCU 12,74 | formül | 76.790 | 76.785 | -0.005 | ✅ |
-| `kalyoncu_k2` | Kalyoncu et al. (2026) p.304, Figure 2 | TOMA çıktısı · KL 8,04 · TTR 41,32 · KCO 84,21 · YCO 18,9474 · OCU 12,74 | formül | 64.350 | 64.352 | +0.002 | ✅ |
-| `kalyoncu_k3` | Kalyoncu et al. (2026) p.304, Figure 2 | TOMA çıktısı · KL 8,04 · TTR 41,32 · KCO 84,21 · YCO 18,9474 · OCU 12,74 | formül | 64.480 | 64.486 | +0.006 | ✅ |
-| `kalyoncu_k4` | Kalyoncu et al. (2026) p.304, Figure 2 | TOMA çıktısı · KL 8,04 · TTR 41,32 · KCO 84,21 · YCO 18,9474 · OCU 12,74 | formül | 59.420 | 59.422 | +0.002 | ✅ |
+| `kalyoncu_k1` | Kalyoncu et al. (2026) p.304, Figure 2 | TOMA çıktısı · KL 8.04 · TTR 41.32 · KCO 84.21 · YCO 18.9474 · OCU 12.74 | formül | 76.790 | 76.785 | -0.005 | ✅ |
+| `kalyoncu_k2` | Kalyoncu et al. (2026) p.304, Figure 2 | TOMA çıktısı · KL 8.04 · TTR 41.32 · KCO 84.21 · YCO 18.9474 · OCU 12.74 | formül | 64.350 | 64.352 | +0.002 | ✅ |
+| `kalyoncu_k3` | Kalyoncu et al. (2026) p.304, Figure 2 | TOMA çıktısı · KL 8.04 · TTR 41.32 · KCO 84.21 · YCO 18.9474 · OCU 12.74 | formül | 64.480 | 64.486 | +0.006 | ✅ |
+| `kalyoncu_k4` | Kalyoncu et al. (2026) p.304, Figure 2 | TOMA çıktısı · KL 8.04 · TTR 41.32 · KCO 84.21 · YCO 18.9474 · OCU 12.74 | formül | 59.420 | 59.422 | +0.002 | ✅ |
 
 **`bezirci_yilmaz` (Kalyoncu & Memiş (2024) Table 9 · Text 2) notu:** Makale H6 ara değerini yuvarlamış; fark 0,031 ve iki değer de aynı okunabilirlik sınıfına düşüyor (akademik, 16+).
 

@@ -1020,7 +1020,7 @@ def _popescu_b() -> float:
 
 KARSILASTIRMALAR.setdefault("brevity_b", []).append(
     Karsilastirma("Popescu et al. (2009) p.199, Table 10.1",
-                  _iki("H-04 · 6 sıklık sınıfı · F 1–27,28", "H-04 · 6 frequency classes · F 1–27.28"),
+                  _iki("H-04 · 6 sıklık sınıfı · F 1–27.28", "H-04 · 6 frequency classes · F 1–27.28"),
                   0.4425, _popescu_b, tur=FORMUL))
 
 
@@ -1043,7 +1043,7 @@ def _toma(anahtar: str) -> float:
 for _anahtar, _deger in _TOMA_K.items():
     KARSILASTIRMALAR.setdefault(_anahtar, []).append(
         Karsilastirma("Kalyoncu et al. (2026) p.304, Figure 2",
-                      _iki("TOMA çıktısı · KL 8,04 · TTR 41,32 · KCO 84,21 · YCO 18,9474 · OCU 12,74",
+                      _iki("TOMA çıktısı · KL 8.04 · TTR 41.32 · KCO 84.21 · YCO 18.9474 · OCU 12.74",
                            "TOMA output · KL 8.04 · TTR 41.32 · KCO 84.21 · YCO 18.9474 · OCU 12.74"),
                       _deger, (lambda a=_anahtar: _toma(a)), tur=FORMUL))
 
@@ -1078,9 +1078,9 @@ _QUITA_ORNEKLER: dict[str, tuple[str, float, float, str | dict[str, str],
     # log₂ (bit) ile basıyor; beklenen değer yayımlanan sayının ln karşılığı: Λ × ln 10, A / ln 10,
     # entropi × ln 2. Formül aynı, yalnız birim çevriliyor.
     "lambda_pa": ("§6.1.7", 1.628 * math.log(10), 1.5325 * math.log(10),
-                  _iki("Text 1 · L·ln N/N, L=129.3559482; kaynak log₁₀ ile 1,628 → × ln 10",
+                  _iki("Text 1 · L·ln N/N, L=129.3559482; kaynak log₁₀ ile 1.628 → × ln 10",
                        "Text 1 · L·ln N/N, L=129.3559482; source 1.628 in log₁₀ → × ln 10"),
-                  _iki("Text 2 · L·ln N/N, L=134.2787065; kaynak log₁₀ ile 1,5325 → × ln 10",
+                  _iki("Text 2 · L·ln N/N, L=134.2787065; kaynak log₁₀ ile 1.5325 → × ln 10",
                        "Text 2 · L·ln N/N, L=134.2787065; source 1.5325 in log₁₀ → × ln 10")),
     # Kılavuz kosinüsü basıyor (−0,374487816 / −0,269972586) ve "convert the
     # results of cos a to radians" diyor; beklenen o dönüşümün sonucu.
@@ -1109,14 +1109,14 @@ _QUITA_ORNEKLER: dict[str, tuple[str, float, float, str | dict[str, str],
     "curve_length_r": ("§6.1.11", 0.8895, 0.8657,
                        "Text 1 · Lh=14.29145", "Text 2 · Lh=18.03607"),
     "entropy": ("§6.1.12", 6.438043 * math.log(2), 6.395099 * math.log(2),
-                _iki("Text 1 · eq. (6.26); kaynak bit ile 6,438043 → × ln 2",
+                _iki("Text 1 · eq. (6.26); kaynak bit ile 6.438043 → × ln 2",
                      "Text 1 · eq. (6.26); source 6.438043 in bits → × ln 2"),
-                _iki("Text 2 · eq. (6.26); kaynak bit ile 6,395099 → × ln 2",
+                _iki("Text 2 · eq. (6.26); kaynak bit ile 6.395099 → × ln 2",
                      "Text 2 · eq. (6.26); source 6.395099 in bits → × ln 2")),
     "adjusted_modulus": ("§6.1.13", 10.6594 / math.log(10), 11.19973 / math.log(10),
-                         _iki("Text 1 · M=24.01416249; kaynak log₁₀ ile 10,6594 → / ln 10",
+                         _iki("Text 1 · M=24.01416249; kaynak log₁₀ ile 10.6594 → / ln 10",
                               "Text 1 · M=24.01416249; source 10.6594 in log₁₀ → / ln 10"),
-                         _iki("Text 2 · M=25.81931678; kaynak log₁₀ ile 11,19973 → / ln 10",
+                         _iki("Text 2 · M=25.81931678; kaynak log₁₀ ile 11.19973 → / ln 10",
                               "Text 2 · M=25.81931678; source 11.19973 in log₁₀ → / ln 10")),
 }
 
