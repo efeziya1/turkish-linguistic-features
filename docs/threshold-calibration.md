@@ -5,8 +5,8 @@ published source; they were chosen by measurement on newspaper columns, with the
 and the default word.
 This document records that measurement.
 
-**Measured:** 2026-10-06; re-measured with version 0.4.0 (2026-11-30) and with the new sentence rule
-(2026-12-09). The thresholds did not change.
+**Measured:** 2026-10-06; re-measured with version 0.4.0 (2026-11-30), with the new sentence rule
+(2026-12-09) and with the default `basic` rule of 0.5.0 (2026-12-15). The thresholds did not change.
 
 ## Result
 
@@ -26,15 +26,17 @@ leave out keeps the value above ([details](en/how-to/parameters.md)).
 | Source | KEMİK (YTÜ) column corpora | KEMİK `30Columnists` |
 | Columnists | 137 | 30 |
 | Articles | 4,321 | 1,485 |
-| Words measured | 2,108,420 | 1,078,573 |
-| **Sentences measured** | **197,942** | **52,668** |
+| Words measured | 2,108,444 | 1,078,604 |
+| **Sentences measured** | **198,342** | **52,699** |
 
 The Turkish columnists were counted after merging case, Turkish letters and spacing in the
 corpora's author folder names; the same author can be spelled differently across corpora
 (`canDundar` / `candundar`), and the raw names give 162.
 
 The full corpora were used, with no sampling; repeated articles were removed. The texts are
-not distributed; only the numbers are published.
+not distributed; only the numbers are published. The scripts that build the corpora and
+measure them are in `scripts/esik_kalibrasyonu/`. With the KEMİK corpora downloaded, the
+measurement can be repeated.
 Sentences and words were counted exactly as the `sentence` group counts them, with the
 library's default sentence rule and default word; both are defined, with examples, in
 [Concepts](en/explanation/concepts.md#word-and-sentence). A sentence's length is the number
@@ -46,7 +48,7 @@ requires a threshold, and deriving the threshold from it would be circular.
 
 ### Raw percentile table
 
-| Percentile | TR (n = 197,942) | EN (n = 52,668) |
+| Percentile | TR (n = 198,342) | EN (n = 52,699) |
 |---|---|---|
 | 5th | 2.0 | 5.0 |
 | 10th | 3.0 | 7.0 |
@@ -58,7 +60,7 @@ requires a threshold, and deriving the threshold from it would be circular.
 | 90th | 20.0 | 36.0 |
 | 95th | 25.0 | 43.0 |
 
-In Turkish the 85th percentile sits on the boundary: at 17, 15.0% of sentences count as long; at 18, 12.9%.
+In Turkish the 85th percentile sits on the boundary: at 17, 14.9% of sentences count as long; at 18, 12.9%.
 
 ### Short and long sentences
 
@@ -68,7 +70,7 @@ sentence whose length equals the threshold is in neither count.
 
 Why: sentence lengths are whole numbers, so whether the threshold itself is included changes
 the share noticeably. In Turkish, including it would count 19.2% of sentences as short and
-17.4% as long; excluding it gives 12.2% short and 15.0% long. The second pair is closer to
+17.3% as long; excluding it gives 12.2% short and 14.9% long. The second pair is closer to
 15%.
 
 ## Why a language-specific threshold
@@ -98,7 +100,7 @@ sentences:
 | Threshold | In its own language | In the other language |
 |---|---:|---:|
 | Turkish short (under 4 words) | 12.2% | English 3.0% |
-| Turkish long (over 17 words) | 15.0% | English 54.4% |
+| Turkish long (over 17 words) | 14.9% | English 54.3% |
 | English short (under 8 words) | 12.4% | Turkish 40.9% |
 | English long (over 32 words) | 14.7% | Turkish 1.7% |
 

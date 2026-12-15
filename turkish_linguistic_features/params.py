@@ -136,9 +136,9 @@ DEFAULT_PARAMS = FeatureParams()
 # Türkçe cümleler İngilizce'den kısa — aynı eşik iki dile uymuyor. Değerler
 # gazete köşe yazılarında, varsayılan cümle kuralı ve varsayılan kelime birimiyle ölçülen cümle
 # uzunluğu dağılımının 15. ve 85. yüzdeliğinden türetildi (2026-10-06; 0.4.0 ile 2026-11-30'da,
-# yeni tümce kuralıyla 2026-12-09'da yeniden ölçüldü; TR: 137 yazar / 4.321 yazı / 197.942 cümle,
-# EN: 30 yazar / 1.485 yazı / 52.668 cümle). Yöntem ve ham yüzdelik tablosu:
-# `docs/esik-kalibrasyonu.md`.
+# yeni tümce kuralıyla 2026-12-09'da, 0.5.0'ın basic varsayılanıyla 2026-12-15'te yeniden
+# ölçüldü; TR: 137 yazar / 4.321 yazı / 198.342 cümle, EN: 30 yazar / 1.485 yazı / 52.699 cümle).
+# Yöntem ve ham yüzdelik tablosu: `docs/esik-kalibrasyonu.md`; betikler: `scripts/esik_kalibrasyonu/`.
 SENT_THRESHOLDS_BY_LANG: dict[str, tuple[int, int]] = {
     "tr": (4, 17),
     "en": (8, 32),
