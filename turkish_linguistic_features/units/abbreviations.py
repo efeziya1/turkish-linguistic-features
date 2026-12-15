@@ -21,13 +21,17 @@ Kaynaklar:
 - Sonradan eklenenler (2026-12-09, Efe): TDK'nın noktasız yazdığı ``A.Ş.``, ``M.Ö.``, ``M.S.`` ve
   çok parçalı ``San. Tic.``, ``San. ve Tic.``, ``Öğr. Gör.``, ``K. Kuv.``; İngilizce şirket türleri
   ``Co.``, ``Corp.``, ``Inc.``, ``Cos.`` (çeviri haber metinlerinde sık: ``General Electric Co.
-  yöneticisi``).
+  yöneticisi``). 2026-12-15: ``ve ark.`` (akademik atıf: ``Milgrom ve ark. çalışmalarında``,
+  ``Yılmaz ve ark. (2020)``; ``ark`` tek başına bir sözcük olduğu için yalnız ``ve`` ardından);
+  ``Opr.`` unvanlar gibi ``BITIRMEZ``de (``Opr. Dr. Ali``).
+- İngilizce (2026-12-15, Efe): ``EN_`` listeleri. spaCy'nin ``en_core_web_sm`` modeli ``Mr.``, ``Dr.``,
+  ``e.g.`` gibi kısaltmaları noktasıyla tek token tutar (tümce bitirmezler); aşağıdakileri böler.
 Seçimin gerekçeleri satır satır ``kisaltma_inceleme.md``'de (Efe'nin incelemesi, depo dışında).
 """
 
 from __future__ import annotations
 
-__all__ = ["BITIRMEZ", "COK_PARCALI", "TEK_PARCALI"]
+__all__ = ["BITIRMEZ", "COK_PARCALI", "EN_BITIRMEZ", "EN_KUCUK_HARF", "EN_RAKAM", "TEK_PARCALI"]
 
 # TDK Kısaltmalar Dizini.
 _TDK = frozenset({
@@ -67,12 +71,31 @@ TEK_PARCALI: frozenset[str] = frozenset(
 # Ardından büyük harf gelse de tümce bitirmeyen kısaltmalar (2026-12-09, Efe). ``St.`` özel addan
 # önce gelir (``St. Petersburg``, ``St. Joseph Lisesi``); köşe yazıları, romanlar ve UD'deki 269
 # geçişin hiçbiri tümce sonu değildi.
-BITIRMEZ: frozenset[str] = frozenset({"St."})
+# Unvanlar da (2026-12-15, Efe): addan önce gelir (``Arş. Gör. Ali``, ``Prof. Ayşe``). Çok parçalı
+# unvan bütün olarak yazılır; son parçası ancak bütün parçalar yerindeyse tanınır.
+BITIRMEZ: frozenset[str] = frozenset({"St.", "Prof.", "Doç.", "Arş. Gör.", "Öğr. Gör.",
+                                      "Yrd. Doç.", "Opr."})
 
 # Çok parçalı kısaltmalar: parçaları sırayla eşleşir.
 COK_PARCALI: tuple[tuple[str, ...], ...] = tuple(tuple(k.split(" ")) for k in (
     "Arş. Gör.", "As. İz.", "bit. b.", "Cum. Bşk.", "dil b.", "Dz. Kuv. K.", "Dz. Kuv.",
     "hay. b.", "Hs. Uzm.", "Hv. Kuv. K.", "Hv. Kuv.", "Hz. öz.", "Kur. Bşk.", "Nö. Sb.",
     "Osm. T.", "Y. Mim.", "Y. Müh.", "Yd. Sb.", "Yrd. Doç.", "San. Tic.", "Öğr. Gör.",
-    "K. Kuv.", "San. ve Tic.",
+    "K. Kuv.", "San. ve Tic.", "ve ark.",
 ))
+
+# İngilizce (2026-12-15, Efe). 1.485 İngilizce köşe yazısında 26 yanlış bölmeden: ``No.`` + rakam 14
+# (``wear No. 97``), ``etc.`` + küçük harf 5, ``lb.``/``lbs.`` 3, ``Nos.``, ``Hon.``, ``oz.``, ``Col.``
+# birer. Öbürleri derlemde geçmiyor; başka anlamı olmayan yaygın kısaltmalar (akademik metin,
+# rütbe). Harfe duyarlı: ``Fig.`` tanınır, ``fig.`` (incir) tanınmaz. ``Ft.`` alınmadı: ``FT.``
+# (Financial Times) derlemde iki kez gerçek tümce sonu.
+#
+# Ardından küçük harf ya da rakam gelirse tümce bitmez, büyük harf gelirse biter (``etc. while``
+# bir tümce, ``etc. It can`` iki; ``6 lb. Weight loss`` derlemde gerçek tümce sonu).
+EN_KUCUK_HARF: frozenset[str] = frozenset({"etc.", "et al.", "lb.", "lbs.", "oz.", "approx."})
+# Yalnız ardından rakam gelirse tümce bitmez (``No. 97``); büyük harften önce ``no`` sözcüğüdür
+# (``Surprised, no. MacAskill``: derlemde 19 yerin hepsi).
+EN_RAKAM: frozenset[str] = frozenset({"No.", "Nos.", "Fig.", "Vol.", "pp.", "Eq."})
+# Addan önce gelen unvan ve rütbeler: tümce hiç bitmez (``Col. Robert McCormick``).
+EN_BITIRMEZ: frozenset[str] = frozenset({"Col.", "Capt.", "Lt.", "Sgt.", "Maj.", "Adm.", "Cpl.",
+                                         "Pvt.", "Hon."})

@@ -104,7 +104,9 @@ def word_units(raw_text: str, lang: str,
             continue
         sonrakiler = [p for p, _, _ in parcalar[i + 1:i + 2]]
         sayi_mi = birim.isdecimal() or roma_sayi(birim) is not None       # 3. kat, XVI. yüzyıl
-        if lang == "tr" and sayi_mi and _ordinal_dot(ham, birim, onceki, sonrakiler):
+        madde = (i == 0 or not ham[:1].isalnum() or parcalar[i - 1][0][-1:] in _MADDE_ONCESI
+                 or "\n" in raw_text[parcalar[i - 1][2]:bas])
+        if lang == "tr" and sayi_mi and _ordinal_dot(ham, birim, onceki, sonrakiler, madde):
             birim += "."
         if any(c.isalnum() for c in birim):
             out.append((birim, True, bas, son))
@@ -119,21 +121,45 @@ def word_units(raw_text: str, lang: str,
 # sentence (5 and 1 cases; 2026-12-05, Efe).
 _MIKTAR_ONU = frozenset({"yüzde", "bin", "milyon", "milyar", "sayısı", "ortalaması"})
 
+# Words that cannot follow an ordinal: conjunctions, sentence adverbs and pronouns do not begin a
+# noun phrase, so ``Saat 9. Şimdi`` ends a sentence while ``2. Dünya`` does not (2026-12-15,
+# Efe). Measured in the columns, the novel corpus, TOMA and every Turkish UD treebank: 3 changed
+# places, all right; in UD none of them follows an ordinal inside a sentence. Words that may
+# begin a name are left out (``Bugün``, ``Yarın`` newspapers; ``Ben``; ``Hala``).
+_SIRA_ARDINDA_OLMAZ = frozenset("""
+    ama ancak fakat lakin oysa oysaki halbuki çünkü zira ve veya yoksa hem hatta üstelik ayrıca
+    nitekim böylece dolayısıyla yine meğer zaten sonra önce şimdi artık henüz hâlâ aslında belki
+    örneğin mesela kısacası sonuçta özellikle genellikle sadece yalnızca burada orada dün sen
+    biz siz onlar bunu buna bunda bundan bunun bunlar şunu şuna onu ona onda ondan onun
+""".split())
+# A number right after these, or at the start of a line or text, is a list item or a heading
+# number (``…bekleyebilirdim. 9. Zaten``, ``1. Özür; 2. Bunu``): the rule above does not apply.
+# In the novel corpus 21 such items, in the columns 1, would otherwise have been split.
+_MADDE_ONCESI = ".?!…:;)]\"'”’»"
 
-def _sayi_tumce_sonu(sayi: str, onceki: str, sonraki: str) -> bool:
+
+def _sayi_tumce_sonu(sayi: str, onceki: str, sonraki: str, madde: bool = True) -> bool:
     """A number, a dot, then a capitalised word: the dot ends the sentence, not an ordinal.
 
     It does when the number has four digits (``Yıl 1953. Bunun``) or comes after ``yüzde``,
     ``bin``, ``milyon``, ``milyar``, ``sayısı`` or ``ortalaması`` (``yüzde 26. Genç``). In
-    KEMİK columns and news every sampled case ended a sentence (2026-11-29, Efe). The word rule
-    and the sentence rule both use this.
+    KEMİK columns and news every sampled case ended a sentence (2026-11-29, Efe). It also does
+    when the next word cannot follow an ordinal (``Saat 9. Şimdi``, ``_SIRA_ARDINDA_OLMAZ``),
+    unless the number is a list item or heading number (``madde``) or the next word is all
+    capitals (``18. BELKİ``, a table of contents). The word rule and the sentence rule both use
+    this.
     """
-    if not (sayi.isdecimal() and sonraki.lstrip(_KENAR)[:1].isupper()):
+    govde = sonraki.strip(_KENAR)
+    if not (sayi.isdecimal() and govde[:1].isupper()):
         return False
-    return len(sayi) == 4 or _kucuk_harf(onceki.strip(_KENAR), "tr") in _MIKTAR_ONU
+    if len(sayi) == 4 or _kucuk_harf(onceki.strip(_KENAR), "tr") in _MIKTAR_ONU:
+        return True
+    return (not madde and not (len(govde) > 1 and govde.isupper())
+            and _kucuk_harf(govde, "tr") in _SIRA_ARDINDA_OLMAZ)
 
 
-def _ordinal_dot(ham: str, birim: str, onceki: str, sonrakiler: list[str]) -> bool:
+def _ordinal_dot(ham: str, birim: str, onceki: str, sonrakiler: list[str],
+                 madde: bool = True) -> bool:
     """The dot after the number is ordinal: a comma follows it, or a word (unless the dot
     ends the sentence, ``_sayi_tumce_sonu``)."""
     sonra = ham[ham.find(birim) + len(birim):]
@@ -142,7 +168,7 @@ def _ordinal_dot(ham: str, birim: str, onceki: str, sonrakiler: list[str]) -> bo
     if sonra[1:2] == ",":
         return True
     return (sonra == "." and bool(sonrakiler) and any(c.isalnum() for c in sonrakiler[0])
-            and not _sayi_tumce_sonu(birim, onceki, sonrakiler[0]))
+            and not _sayi_tumce_sonu(birim, onceki, sonrakiler[0], madde))
 
 
 def _kesimden_bol(ham: str, bas: int, kesimler: Sequence[int]) -> list[tuple[str, int]]:
