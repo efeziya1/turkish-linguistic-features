@@ -28,8 +28,11 @@ classifiers = [
     "Programming Language :: Python :: 3.13",
     "Topic :: Text Processing :: Linguistic",
 ]
+# Her çözümleme bağımlılığının üst sınırı var (2026-12-15, Efe): sonuç, sınanmamış bir büyük
+# sürümle sessizce değişmesin. Sınır bir sonraki büyük sürümün altı; regex sürümünü tarihle
+# verdiği için onda yıl.
 dependencies = [
-    "numpy>=1.21",
+    "numpy>=1.21,<3",
     # 3.8: iki dil modeli de (tr_core_news_md, en_core_web_sm 3.8.0) spaCy>=3.8 istiyor;
     # daha eskisinde model W094 uyarısıyla yükleniyor ama uyumu sınanmadı (2026-10-06).
     "spacy>=3.8,<4",
@@ -40,13 +43,13 @@ dependencies = [
     # bkz. README). <0.8: hece sayım yöntemi sürüm içinde sabit kalsın.
     "textstat>=0.7.10,<0.8",
     # Doğrudan import ediliyor (cmudict denetimi).
-    "nltk>=3.8",
+    "nltk>=3.8,<4",
     # Unicode emoji property (\p{Extended_Pictographic}) for the word unit (2026-12-03, Efe);
     # already installed with nltk.
-    "regex>=2022.1",
+    "regex>=2022.1,<2027",
     # CSV korpusu okuma (2026-11-27, Efe): standart `csv` modülünün hücre sınırı (131.072
     # karakter) uzun metni okutmuyordu; pandas'ta bu sınır yok.
-    "pandas>=1.5",
+    "pandas>=1.5,<4",
 ]
 
 [project.urls]
@@ -55,8 +58,8 @@ Documentation = "https://efeziya1.github.io/turkish-linguistic-features/"
 Issues        = "https://github.com/efeziya1/turkish-linguistic-features/issues"
 
 [project.optional-dependencies]
-lexical_freq = ["wordfreq>=3.0"]
-all = ["wordfreq>=3.0"]
+lexical_freq = ["wordfreq>=3.0,<4"]
+all = ["wordfreq>=3.0,<4"]
 # `dev` ekstrası 2026-09-21'de kaldırıldı: geliştirme bağımlılıkları
 # requirements.txt'te, tek yerde. Yayımlanan paket onları duyurmasın.
 
