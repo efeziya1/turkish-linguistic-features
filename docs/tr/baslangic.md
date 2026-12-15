@@ -23,7 +23,7 @@ Kullanılacak dilin verisi bir kez kurulur:
 ```bash
 # Türkçe — 156 MB. Model turkish-nlp-suite'e ait ve spaCy'nin model
 # listesinde yok, bu yüzden paket dosyası (wheel) doğrudan kurulur:
-pip install https://huggingface.co/turkish-nlp-suite/tr_core_news_md/resolve/main/tr_core_news_md-1.0-py3-none-any.whl
+pip install https://huggingface.co/turkish-nlp-suite/tr_core_news_md/resolve/51bc54edc1a83aec3c3dd05218ac46541c44f42c/tr_core_news_md-1.0-py3-none-any.whl
 
 # İngilizce — iki parça: spaCy modeli (12 MB) ve seslem sayımı için CMU
 # telaffuz sözlüğü (1 MB)

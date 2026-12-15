@@ -51,7 +51,7 @@ Install the data for the language(s) you use, once:
 ```bash
 # Turkish — 156 MB. The model is by turkish-nlp-suite and is not in spaCy's
 # registry, so install the wheel directly:
-pip install https://huggingface.co/turkish-nlp-suite/tr_core_news_md/resolve/main/tr_core_news_md-1.0-py3-none-any.whl
+pip install https://huggingface.co/turkish-nlp-suite/tr_core_news_md/resolve/51bc54edc1a83aec3c3dd05218ac46541c44f42c/tr_core_news_md-1.0-py3-none-any.whl
 
 # English — the spaCy model (12 MB) and the CMU Pronouncing Dictionary for
 # syllable counts (1 MB):

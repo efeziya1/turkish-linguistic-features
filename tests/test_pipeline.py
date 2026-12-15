@@ -172,12 +172,13 @@ def test_olmayan_model_bilinen_modelleri_listeler(lang):
     assert "pip install" not in mesaj and "spacy download" not in mesaj
 
 
-@pytest.mark.parametrize("ad", ["tr_core_news_md", "tr_core_news_lg", "tr_core_news_trf"])
-def test_bilinen_turkce_model_kendi_wheel_linkini_alir(ad):
-    """Model indirilmez: yalnız iletinin metni sınanır."""
+@pytest.mark.parametrize("ad, surum", [("tr_core_news_md", "51bc54edc1a83aec3c3dd05218ac46541c44f42c"),
+                                       ("tr_core_news_lg", "main"), ("tr_core_news_trf", "main")])
+def test_bilinen_turkce_model_kendi_wheel_linkini_alir(ad, surum):
+    """Model indirilmez: yalnız iletinin metni sınanır. Varsayılan model commit'e sabit."""
     from turkish_linguistic_features.pipeline.spacy_pipeline import _kurulum_mesaji
     assert _kurulum_mesaji(ad).endswith(
-        f"pip install https://huggingface.co/turkish-nlp-suite/{ad}/resolve/main/"
+        f"pip install https://huggingface.co/turkish-nlp-suite/{ad}/resolve/{surum}/"
         f"{ad}-1.0-py3-none-any.whl")
 
 

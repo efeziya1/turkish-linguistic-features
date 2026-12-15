@@ -25,7 +25,7 @@ _KURULUM = {
     "tr_model": (
         "tr_core_news_md",
         "pip install https://huggingface.co/turkish-nlp-suite/tr_core_news_md/"
-        "resolve/main/tr_core_news_md-1.0-py3-none-any.whl",
+        "resolve/51bc54edc1a83aec3c3dd05218ac46541c44f42c/tr_core_news_md-1.0-py3-none-any.whl",
     ),
     "en_model": ("en_core_web_sm", "python -m spacy download en_core_web_sm"),
     "cmudict": ("NLTK cmudict", "python -m nltk.downloader cmudict"),

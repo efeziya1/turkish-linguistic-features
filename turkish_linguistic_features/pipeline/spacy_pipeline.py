@@ -58,7 +58,11 @@ _DEFAULT_CHUNK_CHARS = 50_000
 # turkish-nlp-suite wheel'leri Hugging Face'te ve üçü de spaCy>=3.8 istiyor (wheel'lerin
 # METADATA'sından okundu, 2026-12-05). Depo sayfalarındaki meta.json ("<3.5.0") ve model
 # kartlarındaki "-any-py3" linkleri eski; dosya adı "-1.0-py3".
-_HF_WHEEL = "https://huggingface.co/turkish-nlp-suite/{ad}/resolve/main/{ad}-1.0-py3-none-any.whl"
+# Varsayılan modelin wheel'i bir commit'e sabit (2026-12-15, Efe): "main" adresi model sahibi yeni
+# dosya yüklerse sessizce başka model kurdururdu. Wheel 2025-11-06'dan beri değişmedi
+# (Hugging Face API). İsteğe bağlı lg ve trf "main"de kalır.
+_HF_SURUM = {"tr_core_news_md": "51bc54edc1a83aec3c3dd05218ac46541c44f42c"}
+_HF_WHEEL = "https://huggingface.co/turkish-nlp-suite/{ad}/resolve/{surum}/{ad}-1.0-py3-none-any.whl"
 _BILINEN_MODELLER = {
     "tr": ("tr_core_news_md", "tr_core_news_lg", "tr_core_news_trf"),
     "en": ("en_core_web_sm", "en_core_web_md", "en_core_web_lg", "en_core_web_trf"),
@@ -73,7 +77,7 @@ def _kurulum_mesaji(ad: str) -> str:
     """
     if ad in _BILINEN_MODELLER["tr"]:
         return ("To install it (this model is not in the spaCy registry; install the wheel directly):\n"
-                f"  pip install {_HF_WHEEL.format(ad=ad)}")
+                f"  pip install {_HF_WHEEL.format(ad=ad, surum=_HF_SURUM.get(ad, 'main'))}")
     if ad in _BILINEN_MODELLER["en"]:
         return f"To install it:\n  python -m spacy download {ad}"
 
