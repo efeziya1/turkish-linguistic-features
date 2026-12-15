@@ -513,7 +513,7 @@ def word_ngram_frequencies(sentences: Sequence[Sequence[NgramOgesi]], n: int,
     first occurrence. Equivalent to a phrase of ``n`` items that each match any word.
     """
     sayim = Counter(
-        " ".join(_ngram_kucuk(t[0], lang) for t in cumle[i:i + n])
+        " ".join(_kucuk_harf(t[0], lang) for t in cumle[i:i + n])
         for cumle in sentences for i in range(len(cumle) - n + 1)
     )
     return dict(sayim.most_common())
@@ -530,16 +530,6 @@ def _lemma_ogesi_mi(oge: str) -> bool:
     return oge not in UPOS_TAGS and oge.isupper() and sum(ch.isalpha() for ch in oge) >= 2
 
 
-def _ngram_kucuk(metin: str, lang: str) -> str:
-    """N-gram karşılaştırması için küçük harf: ``İzmir`` her dilde ``izmir`` olur.
-
-    İngilizce ``str.lower()`` ``İ``yi ``i`` + birleşen nokta (U+0307) yapıyor; ``izmir``
-    ögesi ``İzmir``i yakalamıyordu (2026-11-06, Efe). Nokta yalnız burada atılıyor;
-    ``_kucuk_harf``'ı kullanan öteki öznitelikler değişmez.
-    """
-    return _kucuk_harf(metin, lang).replace("i̇", "i")
-
-
 def _obek_ogesi(oge: str, lang: str) -> tuple[str, int, str]:
     """Öbek ögesi → ``(aranan, alan, anahtardaki_yazım)``.
 
@@ -552,10 +542,10 @@ def _obek_ogesi(oge: str, lang: str) -> tuple[str, int, str]:
     if oge in UPOS_TAGS:
         return oge, _ETIKET, oge
     if oge.endswith(_AILE_ISARETI) and _lemma_ogesi_mi(oge[:-1]):
-        return _ngram_kucuk(oge[:-1], lang), _AILE_ALANI, oge
+        return _kucuk_harf(oge[:-1], lang), _AILE_ALANI, oge
     if _lemma_ogesi_mi(oge):
-        return _ngram_kucuk(oge, lang), _LEMMA_ALANI, oge
-    kelime = _ngram_kucuk(oge, lang)
+        return _kucuk_harf(oge, lang), _LEMMA_ALANI, oge
+    kelime = _kucuk_harf(oge, lang)
     return kelime, _KELIME, kelime
 
 
@@ -575,11 +565,11 @@ def _ngram_eslesmeleri(sentences: Sequence[Sequence[NgramOgesi]], obek: list[str
     for cumle in sentences:
         c = []
         for t in cumle:
-            kelime = _ngram_kucuk(t[0], lang)
+            kelime = _kucuk_harf(t[0], lang)
             alan3 = t[2] if len(t) > 2 else kelime
             govdeler = (alan3,) if isinstance(alan3, str) else alan3
-            aile = {_ngram_kucuk(g, lang) for g in govdeler}
-            c.append((kelime, t[1], _ngram_kucuk(govdeler[-1], lang), aile))
+            aile = {_kucuk_harf(g, lang) for g in govdeler}
+            c.append((kelime, t[1], _kucuk_harf(govdeler[-1], lang), aile))
         for i in range(len(c) - n + 1):
             if all(o in c[i + j][alan] if alan == _AILE_ALANI else c[i + j][alan] == o
                    for j, (o, alan, _) in enumerate(aranan)):

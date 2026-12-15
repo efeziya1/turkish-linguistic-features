@@ -65,3 +65,13 @@ def test_lemma_yolu_turkce_kucuk_harf():
     assert "i̇stanbul" not in lemmalar                  # U+0307'li bozuk biçim yok
     assert all("̇" not in lem for lem in lemmalar)
     assert "istanbul" in lemmalar
+
+
+def test_ingilizcede_buyuk_noktali_i():
+    """İngilizce metindeki ``İ`` de ``i`` olur: ``İzmir`` ile ``izmir`` tek tip, uzunluk aynı
+    (``str.lower()`` U+0307 ekliyordu; 2026-12-15, Efe). ``I`` İngilizcede ``i`` kalır."""
+    from turkish_linguistic_features.alphabet import _kucuk_harf
+    assert _kucuk_harf("İzmir", "en") == "izmir"
+    assert _kucuk_harf("Istanbul", "en") == "istanbul"
+    oz = _extract_features(**_girdi(["İzmir", "izmir"], "en"))
+    assert oz["ttr"] == 0.5

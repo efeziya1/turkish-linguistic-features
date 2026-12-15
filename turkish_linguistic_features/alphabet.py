@@ -58,7 +58,11 @@ def _dil_denetle(lang: str) -> None:
 
 
 def _kucuk_harf(metin: str, lang: str) -> str:
-    """Dile göre küçük harf. TR'de ``I → ı`` ve ``İ → i``; ``str.lower()`` bunu yapmaz."""
+    """Dile göre küçük harf. TR'de ``I → ı`` ve ``İ → i``; ``str.lower()`` bunu yapmaz.
+
+    ``İ → i`` her dilde: ``str.lower()`` ``İ``yi ``i`` + birleşik nokta (U+0307) yapar, İngilizce
+    metindeki ``İzmir`` ``izmir``le aynı sözcük sayılmaz ve bir harf uzun olurdu (2026-12-15, Efe).
+    """
     if lang == "tr":
-        metin = metin.replace("I", "ı").replace("İ", "i")
-    return metin.lower()
+        metin = metin.replace("I", "ı")
+    return metin.replace("İ", "i").lower()

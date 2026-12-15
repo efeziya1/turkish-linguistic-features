@@ -510,7 +510,7 @@ def test_ngram_ingilizcede_i_noktasiz_olmaz():
 
 
 def test_ngram_kucuk_harfli_oge_buyuk_harfli_bicimi_yakalar():
-    """``izmir`` ``İzmir``i yakalar; İngilizcede de (U+0307 atılır, 2026-11-06, Efe)."""
+    """``izmir`` ``İzmir``i yakalar; İngilizcede de (``_kucuk_harf`` ``İ``yi ``i`` yapar)."""
     for lang in ("tr", "en"):
         sonuc = word_ngram_counts([_c("İzmir", "izmir", "İZMİR")], [["izmir"]], lang=lang)
         assert sonuc == {"ngram_izmir_count": 3.0}, lang
