@@ -2389,12 +2389,12 @@ and the default word:</p>
 <tr>
 <td>Turkish</td>
 <td style="text-align: right;">137</td>
-<td style="text-align: right;">197,942</td>
+<td style="text-align: right;">198,342</td>
 </tr>
 <tr>
 <td>English</td>
 <td style="text-align: right;">30</td>
-<td style="text-align: right;">52,668</td>
+<td style="text-align: right;">52,699</td>
 </tr>
 </tbody>
 </table>
@@ -2483,7 +2483,7 @@ EPUB. If a text longer than 1000 words has no paragraph boundary at all, a
 <p>The sentence rule looks only at the writing. When the writing does not follow the rule, the
 sentence count can differ from the text:</p>
 <ul>
-<li><strong>A sentence starting in lowercase.</strong> A lowercase letter after <code>?</code>, <code>!</code> or <code>…</code> continues
+<li><strong>A sentence starting in lowercase.</strong> In <code>complex</code>, a lowercase letter after <code>?</code>, <code>!</code> or <code>…</code> continues
   the sentence. When the author began a new sentence in lowercase, two sentences count as one
   (<code>Biliyor musunuz? kavramlar değişti mi, her şey değişiyor.</code>).</li>
 <li><strong>A number after an abbreviation.</strong> A sentence that ends with an abbreviation from the list
@@ -2492,8 +2492,14 @@ sentence count can differ from the text:</p>
 <li><strong>A name after a colon.</strong> A capital after a colon ends the sentence (Kincaid et al. 1975,
   Çetinkaya 2010, Anderson 1983). The result is the same when a name follows instead of a
   sentence (<code>…attention turned to a young officer: Napoleon Bonaparte.</code> is two sentences).</li>
-<li><strong>Blank lines.</strong> A blank line ends the sentence, even when the paragraph ends without a
-  mark. Lines of verse separated by blank lines count as separate sentences.</li>
+<li><strong>A name after a closing quote.</strong> A capital after a closing quote ends the sentence. When the
+  sentence that reports the speech begins with a name, it counts as two sentences
+  (<code>"Where?" Tom asked.</code>).</li>
+<li><strong>Blank lines.</strong> In <code>complex</code>, a blank line ends the sentence, even when the paragraph ends
+  without a mark. Lines of verse separated by blank lines count as separate sentences.</li>
+<li><strong>Long quotations.</strong> In <code>complex</code>, a quotation of several sentences counts as one sentence, so
+  a long quotation is measured as one long sentence. To count the sentences inside it
+  separately, choose <code>basic</code>.</li>
 </ul>
 <h3 id="what-the-syllable-count-reads-aloud-and-what-it-skips">What the syllable count reads aloud, and what it skips<a class="headerlink" href="#what-the-syllable-count-reads-aloud-and-what-it-skips" title="Permanent link">&para;</a></h3>
 <p>The syllable features and the readability formulas count numbers, abbreviations and
@@ -2608,14 +2614,19 @@ the number of syllables.</p>
 <p><strong>Specific to Turkish</strong></p>
 <p>A word's syllable count is its number of vowels (<code>kitap</code> → 2). A suffix after an apostrophe
 is counted too (<code>Ankara'da</code> → 4). Letter names are read in Turkish (<code>ğ</code> → yumuşak ge,
-<code>w</code> → dabılyu).</p>
+<code>w</code> → dabılyu).
+A capitalized abbreviation with a vowel is read as a word (<code>NATO</code> → 2, <code>YÖK</code> → 1). Frequent
+abbreviations read letter by letter (<code>AKP</code> → 3, <code>İTÜ</code> → 2) are counted from a list. Such an
+abbreviation that is not on the list can come out short.</p>
 <p>A number followed by a dot is usually read as an ordinal. When a word or a comma follows the
 dot, the number is read as an ordinal (<code>3. kat</code> → üçüncü kat, <code>2. Dünya Savaşı</code> → ikinci).
-A number followed by a capitalized word is not read as an ordinal in two cases:</p>
+A number followed by a capitalized word is not read as an ordinal in three cases:</p>
 <ul>
 <li>it has four digits,</li>
 <li>it comes after one of the words <code>yüzde</code>, <code>bin</code>, <code>milyon</code>, <code>milyar</code>, <code>sayısı</code> or
-  <code>ortalaması</code>.</li>
+  <code>ortalaması</code>,</li>
+<li>the word after it cannot come after an ordinal (<code>Saat 9. Şimdi</code> → dokuz; the list and the
+  list-item guard of the sentence rule, <a href="../concepts/">Concepts</a>).</li>
 </ul>
 <p><code>Yıl 1953. Bunun</code> is read bin dokuz yüz elli üç, and <code>yüzde 26. Genç</code> is read yüzde yirmi
 altı. <code>Sonuç 3.</code> at the end of a text is read üç.</p>

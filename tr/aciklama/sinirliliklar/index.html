@@ -2388,12 +2388,12 @@ tümce uzunluğu dağılımının 15. ve 85. yüzdeliğinden türetildi:</p>
 <tr>
 <td>Türkçe</td>
 <td style="text-align: right;">137</td>
-<td style="text-align: right;">197.942</td>
+<td style="text-align: right;">198.342</td>
 </tr>
 <tr>
 <td>İngilizce</td>
 <td style="text-align: right;">30</td>
-<td style="text-align: right;">52.668</td>
+<td style="text-align: right;">52.699</td>
 </tr>
 </tbody>
 </table>
@@ -2476,7 +2476,7 @@ bir metinde hiç paragraf sınırı yoksa <code>ParagraphStructureWarning</code>
 <p>Tümce kuralı yalnız yazıma bakar. Yazım bu kurala uymadığında tümce sayısı metindekinden
 farklı çıkabilir:</p>
 <ul>
-<li><strong>Küçük harfle başlayan tümce.</strong> <code>?</code>, <code>!</code> ya da <code>…</code>'dan sonra küçük harf tümceyi sürdürür.
+<li><strong>Küçük harfle başlayan tümce.</strong> <code>complex</code>te <code>?</code>, <code>!</code> ya da <code>…</code>'dan sonra küçük harf tümceyi sürdürür.
   Yazar yeni tümceyi küçük harfle başlatmışsa iki tümce bir sayılır
   (<code>Biliyor musunuz? kavramlar değişti mi, her şey değişiyor.</code>).</li>
 <li><strong>Kısaltmadan sonra sayı.</strong> Listedeki bir kısaltmayla biten tümce, sayıyla başlayan sonraki
@@ -2484,8 +2484,13 @@ farklı çıkabilir:</p>
 <li><strong>İki noktadan sonra ad.</strong> İki noktadan sonra büyük harf tümceyi bitirir (Kincaid vd. 1975,
   Çetinkaya 2010, Anderson 1983). Ardından tümce değil de bir ad gelse de sonuç aynıdır
   (<code>…bir subaya yoğunlaşmaya başladı: Napolyon Bonapart.</code> iki tümcedir).</li>
-<li><strong>Boş satır.</strong> Paragraf işaretsiz bitse de tümceyi bitirir. Boş satırla ayrılmış şiir
-  dizeleri ayrı tümce sayılır.</li>
+<li><strong>Kapanış tırnağından sonra ad.</strong> Kapanış tırnağından sonra büyük harf tümceyi bitirir. Konuşmayı
+  aktaran tümce bir adla başlıyorsa iki tümce sayılır (<code>"Nereye?" Ali sordu.</code>).</li>
+<li><strong>Boş satır.</strong> <code>complex</code>te boş satır, paragraf işaretsiz bitse de tümceyi bitirir. Boş satırla
+  ayrılmış şiir dizeleri ayrı tümce sayılır.</li>
+<li><strong>Uzun alıntı.</strong> <code>complex</code>te birden çok tümceli alıntı tek tümce sayılır. Uzun bir alıntı bu
+  yüzden tek ve uzun bir tümce olarak ölçülür. Alıntının içindeki tümceleri ayrı saymak için
+  <code>basic</code> seçilmelidir.</li>
 </ul>
 <h3 id="seslem-saymnda-okunusla-saylanlar-ve-atlananlar">Seslem sayımında okunuşla sayılanlar ve atlananlar<a class="headerlink" href="#seslem-saymnda-okunusla-saylanlar-ve-atlananlar" title="Permanent link">&para;</a></h3>
 <p>Seslem öznitelikleri ve okunabilirlik formülleri sayıları, kısaltmaları ve simgeleri
@@ -2597,14 +2602,19 @@ ondalıklar (<code>4.50</code> lira) saat okunur ve iki seslem eksik sayılır.<
 </table>
 <p><strong>Türkçeye özgü</strong></p>
 <p>Bir sözcüğün seslem sayısı ünlü sayısıdır (<code>kitap</code> → 2). Kesme işaretinden sonraki ek de
-sayılır (<code>Ankara'da</code> → 4). Harf adları Türkçe okunur (<code>ğ</code> → yumuşak ge, <code>w</code> → dabılyu).</p>
+sayılır (<code>Ankara'da</code> → 4). Harf adları Türkçe okunur (<code>ğ</code> → yumuşak ge, <code>w</code> → dabılyu).
+Ünlü içeren büyük harfli kısaltma sözcük gibi okunur (<code>NATO</code> → 2, <code>YÖK</code> → 1). Harf harf okunan
+sık kısaltmalar (<code>AKP</code> → 3, <code>İTÜ</code> → 2) bir listeden sayılır. Listede olmayan böyle bir kısaltma
+eksik sayılabilir.</p>
 <p>Ardından nokta gelen sayı çoğu zaman sıra sayısı olarak okunur. Noktadan sonra bir sözcük ya
 da virgül geliyorsa sayı sıra sayısı okunur (<code>3. kat</code> → üçüncü kat, <code>2. Dünya Savaşı</code> →
-ikinci). Ardından büyük harf gelen sayı şu iki durumda sıra sayısı okunmaz:</p>
+ikinci). Ardından büyük harf gelen sayı şu üç durumda sıra sayısı okunmaz:</p>
 <ul>
 <li>dört basamaklıysa,</li>
 <li>önünde <code>yüzde</code>, <code>bin</code>, <code>milyon</code>, <code>milyar</code>, <code>sayısı</code> ya da <code>ortalaması</code> sözcüklerinden biri
-  varsa.</li>
+  varsa,</li>
+<li>ardından sıra sayısından sonra gelemeyecek bir sözcük geliyorsa (<code>Saat 9. Şimdi</code> → dokuz;
+  tümce kuralındaki liste ve madde başı koruması, <a href="../kavramlar/">Kavramlar</a>).</li>
 </ul>
 <p><code>Yıl 1953. Bunun</code> bin dokuz yüz elli üç, <code>yüzde 26. Genç</code> yüzde yirmi altı diye okunur.
 Metnin sonundaki <code>Sonuç 3.</code> de üç diye okunur.</p>

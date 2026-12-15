@@ -2889,7 +2889,7 @@ published is a separate question — see the
 <td></td>
 <td><code>1 - (F(h) - h^2 / (2 * N))</code></td>
 <td>at least 1 word</td>
-<td>Popescu et al. (2009) eq. 3.8</td>
+<td>Popescu et al. (2009) p.33, eq. 3.9</td>
 </tr>
 <tr>
 <td><code>vocab_richness_r4</code></td>
@@ -3313,7 +3313,7 @@ published is a separate question — see the
 <td></td>
 <td><code>mean(D_KL(P_s ‖ P_d)), P_s = POS shares of a sentence, P_d = POS shares of the text</code></td>
 <td>at least 1 word</td>
-<td>Deutsch, Jasbi &amp; Shieber (2020) Definition 3.4 (POSdiv); natural logarithm (nats), the source uses bits</td>
+<td>Deutsch, Jasbi &amp; Shieber (2020) Definition 3.4 (POSdiv); natural logarithm (nats), the source does not state the base</td>
 </tr>
 </tbody>
 </table>
@@ -3337,7 +3337,7 @@ published is a separate question — see the
 <td>Higher = words sit farther from the words they depend on, which makes sentences harder to process. Liu found averages below 4 words across 20 languages.</td>
 <td><code>mean over sentences of mean abs(word position - head position), non-word tokens removed, root excluded</code></td>
 <td>at least 1 sentence with 2 words</td>
-<td>Liu (2008) eq. (1); text level from Jing &amp; Liu (2015) p.164, eq. (3) (MDD2)</td>
+<td>Liu (2008) eq. (1); text level from Jing &amp; Liu (2015) p.165, eq. (3) (MDD2)</td>
 </tr>
 <tr>
 <td><code>parse_depth_mean</code></td>
@@ -3345,7 +3345,7 @@ published is a separate question — see the
 <td>Higher = deeper sentence trees, a more complex hierarchy; like arc_len_mean, it grows with sentence length.</td>
 <td><code>mean over sentences of mean steps to the root, capped at max_parse_depth, non-word tokens removed, root excluded</code></td>
 <td>at least 1 sentence with 2 words</td>
-<td>Jing &amp; Liu (2015) p.164, eq. (2) and (4) (MHD2)</td>
+<td>Jing &amp; Liu (2015) pp.164–165, eq. (2) and (4) (MHD2)</td>
 </tr>
 <tr>
 <td><code>head_final_ratio</code></td>
@@ -3905,7 +3905,7 @@ published is a separate question — see the
 <td></td>
 <td><code>front vowels / vowels (front + back = 1)</code></td>
 <td>at least 1 vowel</td>
-<td>Harrison, Dras &amp; Kapicioglu (2002) p.222, (6), vowel frequencies by front and back class; vowel classes as in Göksel &amp; Kerslake (2005) ch. 2</td>
+<td>Harrison, Dras &amp; Kapicioglu (2002) p.222, (6), vowel frequencies by front and back class; vowel classes as in Göksel &amp; Kerslake (2005) §1.1.2, p.9</td>
 </tr>
 <tr>
 <td><code>back_vowel_ratio</code></td>
@@ -3913,7 +3913,7 @@ published is a separate question — see the
 <td></td>
 <td><code>back vowels / vowels (front + back = 1)</code></td>
 <td>at least 1 vowel</td>
-<td>Harrison, Dras &amp; Kapicioglu (2002) p.222, (6), vowel frequencies by front and back class; vowel classes as in Göksel &amp; Kerslake (2005) ch. 2</td>
+<td>Harrison, Dras &amp; Kapicioglu (2002) p.222, (6), vowel frequencies by front and back class; vowel classes as in Göksel &amp; Kerslake (2005) §1.1.2, p.9</td>
 </tr>
 <tr>
 <td><code>vowel_count</code></td>
@@ -4201,7 +4201,7 @@ published is a separate question — see the
 <td>&lt;35 below grade 3, 35-45 grades 3-4, 45-55 grades 5-6, 55-60 grades 7-8, 60-65 grades 9-10, 65-70 grades 11-12, 70-85 undergraduate, &gt;85 graduate.</td>
 <td><code>25.153 + 0.834 * kalyoncu_kl + 0.686 * kalyoncu_ttr + 0.226 * kalyoncu_yco</code></td>
 <td>all three components</td>
-<td>Kalyoncu (2025) p.99, Table 33; grade levels p.104</td>
+<td>Kalyoncu (2025) p.98, Table 33; grade levels p.104</td>
 </tr>
 <tr>
 <td><code>kalyoncu_k4</code></td>
@@ -4558,7 +4558,7 @@ published is a separate question — see the
 <dt><strong>Somers (1966)</strong></dt>
 <dd>Somers, H. H. (1966). Statistical methods in literary analysis. In J. Leed (Ed.), The Computer and Literary Style: Introductory Essays and Studies (Kent Studies in English 2, pp. 128–140). Kent, OH: Kent State University Press. The pages are from the reference list of Torruella &amp; Capsada (2013), which names the editor Leeds; editor, title and series were verified from library catalogues. The primary source could not be obtained.</dd>
 <dt><strong>This library's threshold calibration</strong></dt>
-<dd>This library's own measurement, not a published source. short_sent_threshold and long_sent_threshold were derived from the 15th and 85th percentiles of the sentence-length distribution of newspaper columns under the default sentence and word rules: TR 137 columnists / 4,321 articles / 197,942 sentences, EN 30 columnists / 1,485 articles / 52,668 sentences. Method and raw percentile table: docs/threshold-calibration.md.</dd>
+<dd>This library's own measurement, not a published source. short_sent_threshold and long_sent_threshold were derived from the 15th and 85th percentiles of the sentence-length distribution of newspaper columns under the default sentence and word rules: TR 137 columnists / 4,321 articles / 198,342 sentences, EN 30 columnists / 1,485 articles / 52,699 sentences. Method and raw percentile table: docs/threshold-calibration.md.</dd>
 <dt><strong>Torruella &amp; Capsada (2013)</strong></dt>
 <dd>Torruella, J., &amp; Capsada, R. (2013). Lexical statistics and tipological structures: A measure of lexical richness. Procedia - Social and Behavioral Sciences, 95, 447–454. DOI 10.1016/j.sbspro.2013.10.668</dd>
 <dt><strong>Tweedie &amp; Baayen (1998)</strong></dt>

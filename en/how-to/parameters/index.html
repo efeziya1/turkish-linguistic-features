@@ -1428,6 +1428,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#sentence-rule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sentence rule
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#which-feature-depends-on-which-parameter" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2049,6 +2060,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#sentence-rule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sentence rule
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#which-feature-depends-on-which-parameter" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2081,7 +2103,7 @@
 
 <h1 id="change-the-thresholds">Change the thresholds<a class="headerlink" href="#change-the-thresholds" title="Permanent link">&para;</a></h1>
 <p>Window sizes, thresholds and sample counts live in <code>FeatureParams</code>. These are the
-parameters; the tool has 22, and you can change all of them.</p>
+parameters; the tool has 23, and you can change all of them.</p>
 <h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">turkish_linguistic_features</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">tlf</span>
 
@@ -2219,6 +2241,11 @@ columns (<a href="../../../threshold-calibration/">Threshold calibration</a>).</
 <td>20</td>
 <td><code>parse_depth_mean</code></td>
 </tr>
+<tr>
+<td><code>sentence_rule</code></td>
+<td><code>basic</code></td>
+<td>every feature that rests on sentences (<a href="#sentence-rule">Sentence rule</a>)</td>
+</tr>
 </tbody>
 </table>
 <p><code>akana_verb_suffix_diversity</code> draws 10 verbs at random from the text, counts the different
@@ -2234,17 +2261,41 @@ fields set the size of a draw, the number of draws and the random seed.</p>
 <li><code>mtld_threshold</code> must be between 0 and 1.</li>
 <li><code>vocd_sample_min</code> must not exceed <code>vocd_sample_max</code>.</li>
 <li>The short sentence threshold must not exceed the long one.</li>
+<li><code>sentence_rule</code> must be <code>basic</code> or <code>complex</code>.</li>
 </ul>
 <p>If a rule fails, an error is raised. The message names the field and its default:</p>
 <div class="highlight"><pre><span></span><code>ValueError: mattr_window must be a whole number of at least 1 (default 50), not 0
 </code></pre></div>
 </details>
+<h2 id="sentence-rule">Sentence rule<a class="headerlink" href="#sentence-rule" title="Permanent link">&para;</a></h2>
+<p><code>sentence_rule</code> sets where a sentence ends. Both rules share <code>.</code> <code>?</code> <code>!</code> <code>…</code>, the conditional <code>:</code>
+and the rules for abbreviations and numbers. <code>basic</code> (the default) ends sentences by punctuation
+alone. <code>complex</code> adds four rules that read the context. A word starting with a lowercase letter
+after <code>?</code>, <code>!</code> or <code>…</code> continues the sentence. A blank line ends it. A mark in brackets (<code>önemli(!)</code>)
+does not end it. A quotation of several sentences (<code>"Geldim. Gördüm." dedi.</code>) counts as one
+sentence (<a href="../../explanation/concepts/#sentence">Sentence</a>).</p>
+<div class="highlight"><pre><span></span><code><span class="n">metin</span> <span class="o">=</span> <span class="s1">'"Gel!" dedi. Geliyor musun? diye sordu.'</span>
+<span class="k">for</span> <span class="n">kural</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"complex"</span><span class="p">,</span> <span class="s2">"basic"</span><span class="p">):</span>
+    <span class="n">oz</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">analyze</span><span class="p">(</span><span class="n">metin</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"tr"</span><span class="p">,</span> <span class="n">params</span><span class="o">=</span><span class="n">tlf</span><span class="o">.</span><span class="n">FeatureParams</span><span class="p">(</span><span class="n">sentence_rule</span><span class="o">=</span><span class="n">kural</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">kural</span><span class="p">,</span> <span class="n">oz</span><span class="p">[</span><span class="s2">"sent_count"</span><span class="p">])</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>complex 2.0
+basic 4.0
+</code></pre></div>
+<p>The choice affects every result that rests on sentences. These include the sentence count and
+lengths, the
+readability formulas that use the general rule, Kalyoncu's formulas and, in Turkish, Akana's
+analysis. Formulas whose source defines the sentence (Flesch, Flesch-Kincaid, Çetinkaya-Uzun,
+RIX) are not affected. <code>text_units</code>, <code>ngram_matches</code>, <code>segment_text</code> and <code>analyze_corpus</code> take
+<code>params</code> too, so they use the same sentences.</p>
 <h2 id="which-feature-depends-on-which-parameter">Which feature depends on which parameter<a class="headerlink" href="#which-feature-depends-on-which-parameter" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="n">tlf</span><span class="o">.</span><span class="n">describe_feature</span><span class="p">(</span><span class="s2">"mattr"</span><span class="p">)[</span><span class="s2">"params"</span><span class="p">]</span>
 </code></pre></div>
 <div class="highlight"><pre><span></span><code>('mattr_window',)
 </code></pre></div>
-<p>An empty value, <code>()</code>, means the feature depends on no parameter.</p>
+<p>An empty value, <code>()</code>, means the feature depends on none of the parameters in this list.
+<code>sentence_rule</code> is not listed, because it affects every feature that rests on sentences
+(<a href="#sentence-rule">Sentence rule</a>).</p>
 
 
 

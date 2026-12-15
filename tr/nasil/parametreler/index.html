@@ -840,6 +840,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#tumce-kural" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tümce kuralı
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#hangi-oznitelik-hangi-parametreden-etkilenir" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2049,6 +2060,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#tumce-kural" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tümce kuralı
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#hangi-oznitelik-hangi-parametreden-etkilenir" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2081,7 +2103,7 @@
 
 <h1 id="esikleri-degistirmek">Eşikleri değiştirmek<a class="headerlink" href="#esikleri-degistirmek" title="Permanent link">&para;</a></h1>
 <p>Pencere boyları, eşikler (İng. <em>thresholds</em>) ve örneklem sayıları <code>FeatureParams</code> içinde
-durur. Bunlara parametre (İng. <em>parameter</em>) denir; araçta 22 parametre var ve hepsi
+durur. Bunlara parametre (İng. <em>parameter</em>) denir; araçta 23 parametre var ve hepsi
 değiştirilebilir.</p>
 <h2 id="kullanm">Kullanım<a class="headerlink" href="#kullanm" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">turkish_linguistic_features</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">tlf</span>
@@ -2219,6 +2241,11 @@ değişir. Bu iki eşik, köşe yazılarındaki tümce uzunluklarına göre beli
 <td>20</td>
 <td><code>parse_depth_mean</code></td>
 </tr>
+<tr>
+<td><code>sentence_rule</code></td>
+<td><code>basic</code></td>
+<td>tümceye dayanan bütün öznitelikler (<a href="#tumce-kurali">Tümce kuralı</a>)</td>
+</tr>
 </tbody>
 </table>
 <p><code>akana_verb_suffix_diversity</code>, metnin eylemlerinden rastgele 10'ar eylem seçip her seçimde
@@ -2234,17 +2261,40 @@ seçimin boyunu, sayısını ve rastgeleliğin tohumunu belirler.</p>
 <li><code>mtld_threshold</code> 0 ile 1 arasında olmalı.</li>
 <li><code>vocd_sample_min</code>, <code>vocd_sample_max</code>'tan büyük olmamalı.</li>
 <li>Kısa tümce eşiği uzun tümce eşiğinden büyük olmamalı.</li>
+<li><code>sentence_rule</code> <code>basic</code> ya da <code>complex</code> olmalı.</li>
 </ul>
 <p>Bir kural tutmazsa hata verilir. İleti alanın adını ve varsayılan değerini söyler:</p>
 <div class="highlight"><pre><span></span><code>ValueError: mattr_window must be a whole number of at least 1 (default 50), not 0
 </code></pre></div>
 </details>
+<h2 id="tumce-kural">Tümce kuralı<a class="headerlink" href="#tumce-kural" title="Permanent link">&para;</a></h2>
+<p><code>sentence_rule</code> tümcenin nerede bittiğini belirler. İki kural <code>.</code> <code>?</code> <code>!</code> <code>…</code> işaretlerini, koşullu
+<code>:</code>'yı, kısaltma ve sayı kurallarını paylaşır. <code>basic</code> (varsayılan) tümceyi yalnız noktalamaya göre
+bitirir. <code>complex</code> bunlara dört bağlamsal kural ekler. <code>?</code>, <code>!</code> ya da <code>…</code>'dan sonra küçük harfle
+başlayan sözcük tümcenin devamıdır. Boş satır tümceyi bitirir. Ayraç içindeki işaret (<code>önemli(!)</code>)
+tümce bitirmez. Çok tümceli alıntı (<code>"Geldim. Gördüm." dedi.</code>) tek tümce sayılır
+(<a href="../../aciklama/kavramlar/#tumce">Tümce</a>).</p>
+<div class="highlight"><pre><span></span><code><span class="n">metin</span> <span class="o">=</span> <span class="s1">'"Gel!" dedi. Geliyor musun? diye sordu.'</span>
+<span class="k">for</span> <span class="n">kural</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"complex"</span><span class="p">,</span> <span class="s2">"basic"</span><span class="p">):</span>
+    <span class="n">oz</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">analyze</span><span class="p">(</span><span class="n">metin</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"tr"</span><span class="p">,</span> <span class="n">params</span><span class="o">=</span><span class="n">tlf</span><span class="o">.</span><span class="n">FeatureParams</span><span class="p">(</span><span class="n">sentence_rule</span><span class="o">=</span><span class="n">kural</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">kural</span><span class="p">,</span> <span class="n">oz</span><span class="p">[</span><span class="s2">"sent_count"</span><span class="p">])</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>complex 2.0
+basic 4.0
+</code></pre></div>
+<p>Seçim tümceye dayanan bütün sonuçları etkiler. Tümce sayısı ve uzunlukları, genel kuralı kullanan
+okunabilirlik formülleri, Kalyoncu'nun formülleri ve Türkçede Akana'nın çözümlemesi bunlardandır. Tümceyi
+kendi kaynağı tanımlayan formüller (Flesch, Flesch-Kincaid, Çetinkaya-Uzun, RIX) bu seçimden
+etkilenmez. <code>text_units</code>, <code>ngram_matches</code>, <code>segment_text</code> ve <code>analyze_corpus</code> de <code>params</code> alır,
+böylece aynı tümceleri kullanır.</p>
 <h2 id="hangi-oznitelik-hangi-parametreden-etkilenir">Hangi öznitelik hangi parametreden etkilenir<a class="headerlink" href="#hangi-oznitelik-hangi-parametreden-etkilenir" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="n">tlf</span><span class="o">.</span><span class="n">describe_feature</span><span class="p">(</span><span class="s2">"mattr"</span><span class="p">)[</span><span class="s2">"params"</span><span class="p">]</span>
 </code></pre></div>
 <div class="highlight"><pre><span></span><code>('mattr_window',)
 </code></pre></div>
-<p>Boş bir değer (<code>()</code>) dönerse o öznitelik hiçbir parametreye bağlı değildir.</p>
+<p>Boş bir değer (<code>()</code>) dönerse o öznitelik bu listedeki parametrelerin hiçbirine bağlı değildir.
+<code>sentence_rule</code> bu listede yer almaz, çünkü tümceye dayanan bütün öznitelikleri etkiler
+(<a href="#tumce-kurali">Tümce kuralı</a>).</p>
 
 
 

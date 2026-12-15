@@ -2538,82 +2538,114 @@ words Akana can analyze.</p>
 <p>A sentence ends at:</p>
 <ul>
 <li><strong><code>.</code> <code>?</code> <code>!</code> <code>…</code></strong>: end a sentence. The ellipsis can also be written <code>...</code>. When a word
-  starting with a lowercase letter follows, they may not (below).</li>
+  starting with a lowercase letter follows, they may not in <code>complex</code> (below).</li>
 <li><strong>Marks in a row</strong> (<code>?!</code>, <code>!!!</code>) count as one sentence end.</li>
 <li><strong><code>:</code></strong>: ends a sentence when a word starting with a capital, a quote, a dash or an
   opening bracket follows. When a lowercase word or a number follows (a list, an
   explanation, <code>10:30</code>), it does not.</li>
-<li><strong>the end of a paragraph</strong>: the sentence ends before a blank line even when the paragraph
-  ends without a mark (a heading, a signature). There are three exceptions. When the paragraph
+<li><strong>the end of a paragraph</strong> (<code>complex</code> only): the sentence ends before a blank line even when
+  the paragraph ends without a mark (a heading, a signature). There are three exceptions. When the paragraph
   ends with <code>:</code>, the colon rule decides. When it ends with a comma, the sentence goes on. When
   it ends with a letter and the next paragraph begins in lowercase, the sentence goes on too.</li>
 <li><strong>the end of the text</strong>, even without a mark.</li>
 </ul>
-<p>A sentence begins with a capital. So after <code>?</code>, <code>!</code> or <code>…</code> a word starting with a lowercase letter
-does not begin a new sentence (<code>Are you coming? he asked.</code>).</p>
+<p>A sentence begins with a capital. So in the <code>complex</code> rule a word starting with a lowercase letter
+after <code>?</code>, <code>!</code> or <code>…</code> does not begin a new sentence (<code>Are you coming? he asked.</code>).</p>
+<p>The tool has two sentence rules: <code>basic</code> (the default) and <code>complex</code>
+(<code>FeatureParams(sentence_rule="complex")</code>, <a href="../../how-to/parameters/">Change the thresholds</a>). Both
+share <code>.</code> <code>?</code> <code>!</code> <code>…</code>, the conditional <code>:</code> and the rules for abbreviations and numbers. In <code>basic</code>,
+sentences end by punctuation alone. <code>complex</code> adds four rules that read the context. A lowercase
+word continues the sentence, a blank line ends it, a mark in brackets does not end it, and a
+quotation of several sentences counts as one sentence. All four give the right result in most of
+the corpus and have a few known errors. The table below gives the result of both rules.</p>
 <table>
 <thead>
 <tr>
 <th>Text</th>
-<th>Sentences</th>
+<th><code>complex</code></th>
+<th><code>basic</code></th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>He came. He left!</code></td>
 <td>2</td>
+<td>2</td>
 </tr>
 <tr>
 <td><code>What?! I don't know.</code></td>
+<td>2</td>
 <td>2</td>
 </tr>
 <tr>
 <td><code>She said: We leave tomorrow.</code></td>
 <td>2: a capital after <code>:</code></td>
+<td>2</td>
 </tr>
 <tr>
 <td><code>He bought three things: bread, milk and cheese.</code></td>
 <td>1: lowercase after <code>:</code></td>
+<td>1</td>
 </tr>
 <tr>
 <td><code>The meeting began at 10:30.</code></td>
+<td>1</td>
 <td>1</td>
 </tr>
 <tr>
 <td><code>Dr. Smith arrived.</code></td>
 <td>1</td>
+<td>1</td>
 </tr>
 <tr>
 <td><code>Elma, armut vb. Sonra eve döndük.</code></td>
 <td>2: a capital after <code>vb.</code></td>
+<td>2</td>
 </tr>
 <tr>
 <td><code>"Where?" he asked.</code></td>
 <td>1: lowercase after <code>?</code></td>
+<td>2</td>
 </tr>
 <tr>
 <td><code>"Where?" Tom asked.</code></td>
 <td>2: a capital after a closing quote</td>
+<td>2</td>
 </tr>
 <tr>
 <td><code>"Go!", Tom said.</code></td>
 <td>1: a comma after a closing quote</td>
+<td>2</td>
+</tr>
+<tr>
+<td><code>"I came. I saw. I conquered." he said.</code></td>
+<td>1: a quotation of several sentences, then lowercase</td>
+<td>4</td>
+</tr>
+<tr>
+<td><code>He said: "I came. I saw."</code></td>
+<td>2: a quotation opened after <code>:</code> is one sentence</td>
+<td>3</td>
 </tr>
 <tr>
 <td><code>It was (sadly!) true.</code></td>
 <td>1: lowercase after a closing bracket</td>
+<td>2</td>
 </tr>
 <tr>
 <td><code>Ford Motor Co., Detroit, grew.</code></td>
 <td>1: a dot before a comma</td>
+<td>1</td>
 </tr>
 <tr>
 <td><code>A heading</code>, a blank line, <code>The text begins.</code></td>
 <td>2: the end of a paragraph</td>
+<td>1</td>
 </tr>
 <tr>
 <td><code>He came and went</code></td>
 <td>1: no mark; the text ends</td>
+<td>1</td>
 </tr>
 </tbody>
 </table>
@@ -2621,12 +2653,34 @@ does not begin a new sentence (<code>Are you coming? he asked.</code>).</p>
 <summary>Detailed sentence rules (quotes, abbreviations, ordinals, lists)</summary>
 <p><strong>Quotes and brackets</strong></p>
 <p>A closing quote or a closing bracket may come between <code>?</code>, <code>!</code> or <code>…</code> and the lowercase word
-(<code>"Go!" he said.</code>, <code>The collapse (or is it
-indifference?) is such that…</code>). A dash is not skipped, because it can also open a new turn in a
+(<code>"Go!" he said.</code>,
+<code>The collapse (or is it indifference?) is such that…</code>). A dash is not skipped, because it can also open a new turn in a
 dialogue. A spaced ellipsis (<code>. . .</code>) is an ellipsis too. After a dot, a lowercase word continues
 the sentence only when a closing quote comes between (<code>"I'll come tomorrow." he said.</code>). A comma
 after a closing quote continues the sentence, even before a capital (<code>"Go!", Tom said.</code>). A capital
-after a closing quote ends the sentence. So does a blank line.</p>
+after a closing quote ends the sentence. So does a lowercase word at the start of a new
+line. In an interview the question may end a line and the answer begin the next one in
+lowercase. A line break between the mark and a closing quote does not end the sentence. In
+<code>basic</code>, the sentence always ends after these marks.</p>
+<p>A quotation of several sentences counts as one sentence. When a lowercase word or a comma
+follows the closing quote, the sentences inside the quotation are not split
+(<code>"I came. I saw. I conquered." he said.</code> is one sentence). A quotation opened right after a
+colon is one sentence too. <code>He said: "I came. I saw."</code> counts as two sentences, the
+introduction and the quotation. When a line break comes between the quotation and the next
+word, the sentences inside stay separate. A quote attached to a word (<code>toplum"la</code>) closes the
+quotation. This rule holds in <code>complex</code> only. To count the sentences inside a quotation
+separately, choose <code>basic</code>.</p>
+<p>A <code>?</code>, <code>!</code> or <code>…</code> standing alone in brackets (<code>önemli(!)</code>, <code>Postmodern(!?)</code>, <code>bu iş (?)</code>) does
+not end a sentence. It shows the writer's surprise or doubt. The three spellings of the ellipsis
+(<code>(…)</code>, <code>(...)</code>, <code>(. . .)</code>) behave alike; a single dot <code>(.)</code> is not covered. Quotes after the
+bracket are skipped. When no quote comes after the bracket or the last quote is an opening one, the
+first letter decides. A capital ends the sentence (<code>ses çıkmadı (!) Benim de…</code>,
+<code>ses çıkmadı (!) "Benim de."</code>), lowercase continues it (<code>Sözde (!) "barış" planı.</code>). When the
+last quote is a closing one, the sentence goes on, because the quotation has closed
+(<code>"Önemli (!)" dedi.</code>, <code>"Çözüm adamı (!)" Mehmet Ali…</code>). Punctuation after the bracket decides
+by itself. A dot ends the sentence, a comma continues it. When the word after the quotes begins
+a new line, the sentence ends (<code>"Önemli (!)"</code> ↵ <code>dedi.</code>); a line break between the bracket and a
+closing quote does not end it. This rule holds in <code>complex</code> only.</p>
 <p>A closing quote stays in the sentence before it, an opening quote moves to the sentence
 after it. A straight quote (<code>"</code>, <code>'</code>) can open or close. A straight quote with a space before
 it and none after it counts as opening.</p>
@@ -2649,17 +2703,37 @@ ordinal or an ellipsis (<code>Ford Motor Co., Detroit</code>, <code>name, addres
   too. An entry is recognized as written: <code>Org.</code> is an abbreviation, <code>org.</code> is not. Entries
   spelled like a real word (<code>top.</code>, <code>tel.</code>) and single letters are not in the list.</li>
 <li><strong><code>St.</code></strong> does not end a sentence even before a capital, because a proper name follows it
-  (<code>St. Petersburg</code>, <code>St. Joseph Lisesi</code>).</li>
+  (<code>St. Petersburg</code>, <code>St. Joseph Lisesi</code>). Neither do titles: <code>Prof.</code>, <code>Doç.</code>,
+  <code>Arş. Gör.</code>, <code>Öğr. Gör.</code>, <code>Yrd. Doç.</code>, <code>Opr.</code> (<code>Arş. Gör. Ali geldi.</code>).</li>
 </ul>
 <p>A blank line after the dot of an abbreviation ends the sentence.</p>
 <p>In English, abbreviations that spaCy keeps together with their dot (<code>Dr.</code>, <code>Jan.</code>) do not end
-a sentence.</p>
+a sentence. Three rules cover the abbreviations spaCy splits from their dot; all are matched
+as written (<code>Fig.</code> is an abbreviation, <code>fig.</code> is not):</p>
+<ul>
+<li><strong><code>etc.</code>, <code>et al.</code>, <code>lb.</code>, <code>lbs.</code>, <code>oz.</code>, <code>approx.</code></strong> do not end a sentence before a
+  lowercase word or a digit, and end it before a capital (<code>etc. while</code> is one sentence,
+  <code>etc. It can</code> two).</li>
+<li><strong><code>No.</code>, <code>Nos.</code>, <code>Fig.</code>, <code>Vol.</code>, <code>pp.</code>, <code>Eq.</code></strong> do not end a sentence only before a digit
+  (<code>No. 97</code>); before a capital <code>no</code> is a word (<code>Surprised, no. He left.</code>).</li>
+<li><strong>Titles and ranks</strong> (<code>Col.</code>, <code>Capt.</code>, <code>Lt.</code>, <code>Sgt.</code>, <code>Maj.</code>, <code>Adm.</code>, <code>Cpl.</code>, <code>Pvt.</code>, <code>Hon.</code>)
+  do not end a sentence (<code>Col. Robert McCormick</code>).</li>
+</ul>
+<p>A number after the dot of an abbreviation is not a list number. <code>See Fig. 3. Next.</code> is two
+sentences.</p>
 <p><strong>Ordinals</strong></p>
 <p>In Turkish, a dot after digits is the dot of an ordinal when a word follows it, and does not
 end a sentence (<code>3. kat</code>). A four-digit number (<code>Yıl 1999. Bitti.</code>) or a number after
 <code>yüzde</code>, <code>bin</code>, <code>milyon</code>, <code>milyar</code>, <code>sayısı</code> or <code>ortalaması</code> (<code>yüzde 26. Genç</code>) ends the sentence before a
-capitalized word. Otherwise <code>Toplam 3. Sonra geldi.</code> is one sentence: in writing, <code>3. Sonra</code> and
-<code>2. Dünya Savaşı</code> have the same form, and the rule cannot tell them apart.</p>
+capitalized word. So does a number followed by a word that cannot come after an ordinal, such as a
+conjunction, a sentence adverb or a pronoun (a closed list such as <code>ama</code>, <code>ancak</code>, <code>sonra</code>,
+<code>şimdi</code>, <code>belki</code>, <code>biz</code>, <code>buna</code>). <code>Toplam 3. Sonra geldi.</code> is two sentences, <code>2. Dünya Savaşı</code>
+one. This last rule does not apply when the number is a list item. A number is a list item when the word before it ends
+with <code>.</code>, <code>?</code>, <code>!</code>, <code>…</code>, <code>:</code>, <code>;</code>, a closing bracket or a quote, or the number begins a line or the
+text (<code>Bekledim. 9. Zaten…</code>). Nor does it apply when the next word is all capitals
+(<code>18. BELKİ</code>, a table of contents). Words that can also be names, such as <code>Bugün</code>
+and <code>Yarın</code>, are not in the list. With other capitalized words (<code>Toplam 3. Ali geldi.</code>) the writing
+has the same form as <code>2. Abdülhamid</code>, and the rule cannot tell them apart.</p>
 <p><strong>List numbers</strong></p>
 <p>A list number after a sentence end or a <code>:</code> does not end a sentence: in English <code>Why? 2. So.</code>
 is two sentences (Turkish keeps <code>2.</code> as one unit anyway). Letters and Roman numerals are not
