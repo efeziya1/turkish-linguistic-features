@@ -214,11 +214,13 @@ def _harf_hecesi(harf: str, lang: str) -> int:
 
 
 def _syllabify_tr(word: str) -> list[str]:
-    """Küçük harfli Türkçe kelimeyi TDK kuralıyla hecelere böler.
+    """Türkçe kelimeyi TDK kuralıyla hecelere böler; parçalar yazıldığı gibi döner.
 
-    Ünlü sayısı hece sayısıdır. Ünlüsüz ya da tek ünlülü kelime tek parça döner.
+    Ünlü sayısı hece sayısıdır. Ünlüsüz ya da tek ünlülü kelime tek parça döner. Ünlüler
+    Türkçe küçültülmüş kelimede aranır, böylece büyük harfle başlayan kelime de doğru bölünür
+    (``Araba`` → ``A-ra-ba``; eskiden ``Ara-ba``). Türkçe küçültme harf sayısını değiştirmez.
     """
-    unluler = [i for i, c in enumerate(word) if c in _TR_HECE_UNLULERI]
+    unluler = [i for i, c in enumerate(_kucuk_harf(word, "tr")) if c in _TR_HECE_UNLULERI]
     if len(unluler) <= 1:
         return [word]
     heceler = []

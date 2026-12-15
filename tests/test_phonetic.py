@@ -202,6 +202,18 @@ def test_heceleme_sapkali_unlu():
     assert _syllabify_tr("millî") == ["mil", "lî"]
 
 
+@pytest.mark.parametrize("kelime,beklenen", [
+    ("Araba",    ["A", "ra", "ba"]),
+    ("Ahmet",    ["Ah", "met"]),
+    ("Elektrik", ["E", "lekt", "rik"]),
+    ("İstanbul", ["İs", "tan", "bul"]),
+    ("IŞIK",     ["I", "ŞIK"]),
+])
+def test_heceleme_buyuk_harf(kelime, beklenen):
+    """Büyük harfli kelime küçük harfliyle aynı yerlerden bölünür; yazımı korunur."""
+    assert _syllabify_tr(kelime) == beklenen
+
+
 # ── T10: hece sayacı ──────────────────────────────────────────────────
 
 
