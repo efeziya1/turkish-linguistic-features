@@ -124,38 +124,40 @@ Tümceyi (İng. *sentence*) bitirenler:
   başlıyorsa da tümce sürer.
 - **metnin sonu**: işaret olmasa da.
 
-Tümce büyük harfle başlar. Bu yüzden `?`, `!` ya da `…`'dan sonra küçük harfle başlayan bir sözcük
-gelirse tümce bitmez (`Geliyor musun? diye sordu.`).
+Tümce büyük harfle başlar. Bu yüzden `complex` kuralında `?`, `!` ya da `…`'dan sonra küçük harfle
+başlayan bir sözcük gelirse tümce bitmez (`Geliyor musun? diye sordu.`).
 
-Aracın iki tümce kuralı var: `complex` (varsayılan) ve `basic`
-(`FeatureParams(sentence_rule="basic")`, [Eşikleri değiştirmek](../nasil/parametreler.md)). İkisi
-`.` `?` `!` `…` işaretlerini, koşullu `:`'yı, kısaltma ve sayı kurallarını paylaşır. `complex`
-bunlara üç bağlamsal kural ekler: küçük harf tümceyi sürdürür, boş satır tümceyi bitirir, ayraç
-içindeki işaret tümce bitirmez. Üçü derlemde çoğunlukla doğru sonuç verir, az sayıda bilinen
-yanlışları var. `basic`te üçü de kapalıdır: tümce yalnız noktalamaya göre biter. Aşağıdaki tablo
-`complex` içindir.
+Aracın iki tümce kuralı var: `basic` (varsayılan) ve `complex`
+(`FeatureParams(sentence_rule="complex")`, [Eşikleri değiştirmek](../nasil/parametreler.md)). İkisi
+`.` `?` `!` `…` işaretlerini, koşullu `:`'yı, kısaltma ve sayı kurallarını paylaşır. `basic`te tümce
+yalnız noktalamaya göre biter. `complex` bunlara dört bağlamsal kural ekler. Küçük harf tümceyi
+sürdürür, boş satır tümceyi bitirir, ayraç içindeki işaret tümce bitirmez ve çok tümceli alıntı tek
+tümce sayılır. Dördü derlemde çoğunlukla doğru sonuç verir, az sayıda bilinen yanlışları var.
+Aşağıdaki tabloda iki kuralın sonucu yan yana verilmiştir.
 
-| Metin | Tümce |
-|---|---|
-| `Geldi. Gitti!` | 2 |
-| `Ne dedin?! Bilmiyorum.` | 2 |
-| `Şunu söyledi: Yarın geliyorum.` | 2: `:` sonrası büyük harf |
-| `Üç şey aldı: ekmek, süt ve peynir.` | 1: `:` sonrası küçük harf |
-| `Toplantı 10:30'da başladı.` | 1 |
-| `Dr. Ayşe geldi.` | 1 |
-| `Elma, armut vb. Sonra eve döndük.` | 2: `vb.` sonrası büyük harf |
-| `Ayrıntı için bkz. Ek 2.` | 1: `bkz.` tümce bitirmez |
-| `"Gel!" dedi ve gitti.` | 1: `!` sonrası küçük harf |
-| `Geliyor musun? diye sordu.` | 1: `?` sonrası küçük harf |
-| `"Nereye?" Ali sordu.` | 2: kapanış tırnağından sonra büyük harf |
-| `Kapı No. 5 açık.` | 1: listedeki kısaltmadan sonra rakam |
-| `Bu önemli(!) adamları zapt eder.` | 1: ayraç içindeki işaret tümce bitirmez |
-| `"Gel!", Ali dedi.` | 1: kapanış tırnağından sonra virgül |
-| `St. Joseph Lisesi'ne girdi.` | 1: `St.` tümce bitirmez |
-| `Arş. Gör. Ali geldi.` | 1: unvan tümce bitirmez |
-| `Ford Motor Co., Detroit'te kuruldu.` | 1: virgülden önceki nokta |
-| `Ara başlık`, boş satır, `Metin başlıyor.` | 2: paragraf sonu |
-| `Geldi ve gitti` | 1: işaret yok, metin bitiyor |
+| Metin | `complex` | `basic` |
+|---|---|---|
+| `Geldi. Gitti!` | 2 | 2 |
+| `Ne dedin?! Bilmiyorum.` | 2 | 2 |
+| `Şunu söyledi: Yarın geliyorum.` | 2: `:` sonrası büyük harf | 2 |
+| `Üç şey aldı: ekmek, süt ve peynir.` | 1: `:` sonrası küçük harf | 1 |
+| `Toplantı 10:30'da başladı.` | 1 | 1 |
+| `Dr. Ayşe geldi.` | 1 | 1 |
+| `Elma, armut vb. Sonra eve döndük.` | 2: `vb.` sonrası büyük harf | 2 |
+| `Ayrıntı için bkz. Ek 2.` | 1: `bkz.` tümce bitirmez | 1 |
+| `"Gel!" dedi ve gitti.` | 1: `!` sonrası küçük harf | 2 |
+| `Geliyor musun? diye sordu.` | 1: `?` sonrası küçük harf | 2 |
+| `"Nereye?" Ali sordu.` | 2: kapanış tırnağından sonra büyük harf | 2 |
+| `Kapı No. 5 açık.` | 1: listedeki kısaltmadan sonra rakam | 1 |
+| `Bu önemli(!) adamları zapt eder.` | 1: ayraç içindeki işaret tümce bitirmez | 2 |
+| `"Gel!", Ali dedi.` | 1: kapanış tırnağından sonra virgül | 2 |
+| `"Geldim. Gördüm. Yendim." dedi.` | 1: çok tümceli alıntı, ardından küçük harf | 4 |
+| `Ali şöyle dedi: "Geldim. Gördüm."` | 2: `:` sonrası açılan alıntı tek tümce | 3 |
+| `St. Joseph Lisesi'ne girdi.` | 1: `St.` tümce bitirmez | 1 |
+| `Arş. Gör. Ali geldi.` | 1: unvan tümce bitirmez | 1 |
+| `Ford Motor Co., Detroit'te kuruldu.` | 1: virgülden önceki nokta | 1 |
+| `Ara başlık`, boş satır, `Metin başlıyor.` | 2: paragraf sonu | 1 |
+| `Geldi ve gitti` | 1: işaret yok, metin bitiyor | 1 |
 
 ??? note "Ayrıntılı tümce kuralları (tırnak, kısaltma, sıra sayısı, liste)"
 
@@ -169,7 +171,15 @@ yanlışları var. `basic`te üçü de kapalıdır: tümce yalnız noktalamaya g
     büyük harf gelse de (`"Gel!", Ali dedi.`). Kapanış tırnağından sonra büyük harf gelirse tümce biter.
     Küçük harfli sözcük yeni bir satırın başındaysa da biter: söyleşide soru bir satırda, küçük
     harfle başlayan yanıt alt satırda olabilir. Satır sonu işaretle kapanış tırnağı arasındaysa
-    tümce sürer.
+    tümce sürer. Bu kurallar yalnız `complex`te geçerlidir.
+
+    Birden çok tümceli alıntı tek tümce sayılır. Alıntı kapandıktan sonra küçük harfle başlayan
+    bir sözcük ya da virgül geliyorsa alıntının içindeki tümce sonları sayılmaz
+    (`"Geldim. Gördüm. Yendim." dedi.` tek tümcedir). İki noktadan hemen sonra açılan alıntı da
+    tek tümcedir. `Ali şöyle dedi: "Geldim. Gördüm."` iki tümce sayılır, biri giriş, biri alıntı.
+    Alıntıyla ardındaki sözcük arasında satır sonu varsa alıntının içi ayrı tümceler olarak kalır.
+    Sözcüğe bitişik tırnak (`toplum"la`) alıntıyı kapatır. Bu kural yalnız `complex`te geçerlidir.
+    Alıntının içindeki tümceleri ayrı saymak için `basic` seçilmelidir.
 
     Ayraç içinde tek başına duran `?`, `!` ya da `…` (`önemli(!)`, `Postmodern(!?)`, `bu iş (?)`)
     tümce bitirmez: yazarın şaşkınlığını ya da kuşkusunu gösterir. Üç noktanın üç yazımı (`(…)`,

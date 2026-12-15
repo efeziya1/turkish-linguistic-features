@@ -128,7 +128,7 @@ EPUB. If a text longer than 1000 words has no paragraph boundary at all, a
 The sentence rule looks only at the writing. When the writing does not follow the rule, the
 sentence count can differ from the text:
 
-- **A sentence starting in lowercase.** A lowercase letter after `?`, `!` or `…` continues
+- **A sentence starting in lowercase.** In `complex`, a lowercase letter after `?`, `!` or `…` continues
   the sentence. When the author began a new sentence in lowercase, two sentences count as one
   (`Biliyor musunuz? kavramlar değişti mi, her şey değişiyor.`).
 - **A number after an abbreviation.** A sentence that ends with an abbreviation from the list
@@ -137,8 +137,14 @@ sentence count can differ from the text:
 - **A name after a colon.** A capital after a colon ends the sentence (Kincaid et al. 1975,
   Çetinkaya 2010, Anderson 1983). The result is the same when a name follows instead of a
   sentence (`…attention turned to a young officer: Napoleon Bonaparte.` is two sentences).
-- **Blank lines.** A blank line ends the sentence, even when the paragraph ends without a
-  mark. Lines of verse separated by blank lines count as separate sentences.
+- **A name after a closing quote.** A capital after a closing quote ends the sentence. When the
+  sentence that reports the speech begins with a name, it counts as two sentences
+  (`"Where?" Tom asked.`).
+- **Blank lines.** In `complex`, a blank line ends the sentence, even when the paragraph ends
+  without a mark. Lines of verse separated by blank lines count as separate sentences.
+- **Long quotations.** In `complex`, a quotation of several sentences counts as one sentence, so
+  a long quotation is measured as one long sentence. To count the sentences inside it
+  separately, choose `basic`.
 
 ### What the syllable count reads aloud, and what it skips
 
@@ -183,6 +189,9 @@ that look like times (`4.50` lira) are read as times and come out two syllables 
     A word's syllable count is its number of vowels (`kitap` → 2). A suffix after an apostrophe
     is counted too (`Ankara'da` → 4). Letter names are read in Turkish (`ğ` → yumuşak ge,
     `w` → dabılyu).
+    A capitalized abbreviation with a vowel is read as a word (`NATO` → 2, `YÖK` → 1). Frequent
+    abbreviations read letter by letter (`AKP` → 3, `İTÜ` → 2) are counted from a list. Such an
+    abbreviation that is not on the list can come out short.
 
     A number followed by a dot is usually read as an ordinal. When a word or a comma follows the
     dot, the number is read as an ordinal (`3. kat` → üçüncü kat, `2. Dünya Savaşı` → ikinci).

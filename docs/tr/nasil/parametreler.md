@@ -53,7 +53,7 @@ değişir. Bu iki eşik, köşe yazılarındaki tümce uzunluklarına göre beli
 | `short_sent_threshold` | TR **4** · EN **8** | `short_sent_ratio` |
 | `long_sent_threshold` | TR **17** · EN **32** | `long_sent_ratio` |
 | `max_parse_depth` | 20 | `parse_depth_mean` |
-| `sentence_rule` | `complex` | tümceye dayanan bütün öznitelikler ([Tümce kuralı](#tumce-kurali)) |
+| `sentence_rule` | `basic` | tümceye dayanan bütün öznitelikler ([Tümce kuralı](#tumce-kurali)) |
 
 `akana_verb_suffix_diversity`, metnin eylemlerinden rastgele 10'ar eylem seçip her seçimde
 kaç farklı biçimbirim görüldüğünü sayar ve bunun ortalamasını verir. Üç `verb_suffix_*` alanı bu
@@ -80,10 +80,11 @@ seçimin boyunu, sayısını ve rastgeleliğin tohumunu belirler.
 ## Tümce kuralı
 
 `sentence_rule` tümcenin nerede bittiğini belirler. İki kural `.` `?` `!` `…` işaretlerini, koşullu
-`:`'yı, kısaltma ve sayı kurallarını paylaşır. `complex` (varsayılan) bunlara üç bağlamsal kural
-ekler: `?`, `!` ya da `…`'dan sonra küçük harfle başlayan sözcük tümcenin devamıdır, boş satır
-tümceyi bitirir, ayraç içindeki işaret (`önemli(!)`) tümce bitirmez. `basic`te üçü de kapalıdır:
-tümce yalnız noktalamaya göre biter ([Tümce](../aciklama/kavramlar.md#tumce)).
+`:`'yı, kısaltma ve sayı kurallarını paylaşır. `basic` (varsayılan) tümceyi yalnız noktalamaya göre
+bitirir. `complex` bunlara dört bağlamsal kural ekler. `?`, `!` ya da `…`'dan sonra küçük harfle
+başlayan sözcük tümcenin devamıdır. Boş satır tümceyi bitirir. Ayraç içindeki işaret (`önemli(!)`)
+tümce bitirmez. Çok tümceli alıntı (`"Geldim. Gördüm." dedi.`) tek tümce sayılır
+([Tümce](../aciklama/kavramlar.md#tumce)).
 
 ```python
 metin = '"Gel!" dedi. Geliyor musun? diye sordu.'

@@ -124,33 +124,35 @@ A sentence ends at:
   it ends with a letter and the next paragraph begins in lowercase, the sentence goes on too.
 - **the end of the text**, even without a mark.
 
-A sentence begins with a capital. So after `?`, `!` or `…` a word starting with a lowercase letter
-does not begin a new sentence (`Are you coming? he asked.`).
+A sentence begins with a capital. So in the `complex` rule a word starting with a lowercase letter
+after `?`, `!` or `…` does not begin a new sentence (`Are you coming? he asked.`).
 
-The tool has two sentence rules: `complex` (the default) and `basic`
-(`FeatureParams(sentence_rule="basic")`, [Change the thresholds](../how-to/parameters.md)). Both
-share `.` `?` `!` `…`, the conditional `:` and the rules for abbreviations and numbers. `complex`
-adds three rules that read the context: a lowercase word continues the sentence, a blank line ends
-it, and a mark in brackets does not end it. All three give the right result in most of the corpus
-and have a few known errors. In `basic` all three are off: sentences end by punctuation alone. The
-table below is for `complex`.
+The tool has two sentence rules: `basic` (the default) and `complex`
+(`FeatureParams(sentence_rule="complex")`, [Change the thresholds](../how-to/parameters.md)). Both
+share `.` `?` `!` `…`, the conditional `:` and the rules for abbreviations and numbers. In `basic`,
+sentences end by punctuation alone. `complex` adds four rules that read the context. A lowercase
+word continues the sentence, a blank line ends it, a mark in brackets does not end it, and a
+quotation of several sentences counts as one sentence. All four give the right result in most of
+the corpus and have a few known errors. The table below gives the result of both rules.
 
-| Text | Sentences |
-|---|---|
-| `He came. He left!` | 2 |
-| `What?! I don't know.` | 2 |
-| `She said: We leave tomorrow.` | 2: a capital after `:` |
-| `He bought three things: bread, milk and cheese.` | 1: lowercase after `:` |
-| `The meeting began at 10:30.` | 1 |
-| `Dr. Smith arrived.` | 1 |
-| `Elma, armut vb. Sonra eve döndük.` | 2: a capital after `vb.` |
-| `"Where?" he asked.` | 1: lowercase after `?` |
-| `"Where?" Tom asked.` | 2: a capital after a closing quote |
-| `"Go!", Tom said.` | 1: a comma after a closing quote |
-| `It was (sadly!) true.` | 1: lowercase after a closing bracket |
-| `Ford Motor Co., Detroit, grew.` | 1: a dot before a comma |
-| `A heading`, a blank line, `The text begins.` | 2: the end of a paragraph |
-| `He came and went` | 1: no mark; the text ends |
+| Text | `complex` | `basic` |
+|---|---|---|
+| `He came. He left!` | 2 | 2 |
+| `What?! I don't know.` | 2 | 2 |
+| `She said: We leave tomorrow.` | 2: a capital after `:` | 2 |
+| `He bought three things: bread, milk and cheese.` | 1: lowercase after `:` | 1 |
+| `The meeting began at 10:30.` | 1 | 1 |
+| `Dr. Smith arrived.` | 1 | 1 |
+| `Elma, armut vb. Sonra eve döndük.` | 2: a capital after `vb.` | 2 |
+| `"Where?" he asked.` | 1: lowercase after `?` | 2 |
+| `"Where?" Tom asked.` | 2: a capital after a closing quote | 2 |
+| `"Go!", Tom said.` | 1: a comma after a closing quote | 2 |
+| `"I came. I saw. I conquered." he said.` | 1: a quotation of several sentences, then lowercase | 4 |
+| `He said: "I came. I saw."` | 2: a quotation opened after `:` is one sentence | 3 |
+| `It was (sadly!) true.` | 1: lowercase after a closing bracket | 2 |
+| `Ford Motor Co., Detroit, grew.` | 1: a dot before a comma | 1 |
+| `A heading`, a blank line, `The text begins.` | 2: the end of a paragraph | 1 |
+| `He came and went` | 1: no mark; the text ends | 1 |
 
 ??? note "Detailed sentence rules (quotes, abbreviations, ordinals, lists)"
 
@@ -164,7 +166,17 @@ table below is for `complex`.
     after a closing quote continues the sentence, even before a capital (`"Go!", Tom said.`). A capital
     after a closing quote ends the sentence. So does a lowercase word at the start of a new
     line: in an interview the question may end a line and the answer begin the next one in
-    lowercase. A line break between the mark and a closing quote does not end the sentence.
+    lowercase. A line break between the mark and a closing quote does not end the sentence. These rules
+    hold in `complex` only.
+
+    A quotation of several sentences counts as one sentence. When a lowercase word or a comma
+    follows the closing quote, the sentence ends inside the quotation are not counted
+    (`"I came. I saw. I conquered." he said.` is one sentence). A quotation opened right after a
+    colon is one sentence too. `He said: "I came. I saw."` counts as two sentences, the
+    introduction and the quotation. When a line break comes between the quotation and the next
+    word, the sentences inside stay separate. A quote attached to a word (`toplum"la`) closes the
+    quotation. This rule holds in `complex` only. To count the sentences inside a quotation
+    separately, choose `basic`.
 
     A `?`, `!` or `…` standing alone in brackets (`önemli(!)`, `Postmodern(!?)`, `bu iş (?)`) does
     not end a sentence: it shows the writer's surprise or doubt. The three spellings of the ellipsis

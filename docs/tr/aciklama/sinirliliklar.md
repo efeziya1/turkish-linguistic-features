@@ -121,7 +121,7 @@ bir metinde hiç paragraf sınırı yoksa `ParagraphStructureWarning` uyarısı 
 Tümce kuralı yalnız yazıma bakar. Yazım bu kurala uymadığında tümce sayısı metindekinden
 farklı çıkabilir:
 
-- **Küçük harfle başlayan tümce.** `?`, `!` ya da `…`'dan sonra küçük harf tümceyi sürdürür.
+- **Küçük harfle başlayan tümce.** `complex`te `?`, `!` ya da `…`'dan sonra küçük harf tümceyi sürdürür.
   Yazar yeni tümceyi küçük harfle başlatmışsa iki tümce bir sayılır
   (`Biliyor musunuz? kavramlar değişti mi, her şey değişiyor.`).
 - **Kısaltmadan sonra sayı.** Listedeki bir kısaltmayla biten tümce, sayıyla başlayan sonraki
@@ -129,8 +129,13 @@ farklı çıkabilir:
 - **İki noktadan sonra ad.** İki noktadan sonra büyük harf tümceyi bitirir (Kincaid vd. 1975,
   Çetinkaya 2010, Anderson 1983). Ardından tümce değil de bir ad gelse de sonuç aynıdır
   (`…bir subaya yoğunlaşmaya başladı: Napolyon Bonapart.` iki tümcedir).
-- **Boş satır.** Paragraf işaretsiz bitse de tümceyi bitirir. Boş satırla ayrılmış şiir
-  dizeleri ayrı tümce sayılır.
+- **Kapanış tırnağından sonra ad.** Kapanış tırnağından sonra büyük harf tümceyi bitirir. Konuşmayı
+  aktaran tümce bir adla başlıyorsa iki tümce sayılır (`"Nereye?" Ali sordu.`).
+- **Boş satır.** `complex`te boş satır, paragraf işaretsiz bitse de tümceyi bitirir. Boş satırla
+  ayrılmış şiir dizeleri ayrı tümce sayılır.
+- **Uzun alıntı.** `complex`te birden çok tümceli alıntı tek tümce sayılır. Uzun bir alıntı bu
+  yüzden tek ve uzun bir tümce olarak ölçülür. Alıntının içindeki tümceleri ayrı saymak için
+  `basic` seçilmelidir.
 
 ### Seslem sayımında okunuşla sayılanlar ve atlananlar
 
@@ -172,6 +177,9 @@ ondalıklar (`4.50` lira) saat okunur ve iki seslem eksik sayılır.
 
     Bir sözcüğün seslem sayısı ünlü sayısıdır (`kitap` → 2). Kesme işaretinden sonraki ek de
     sayılır (`Ankara'da` → 4). Harf adları Türkçe okunur (`ğ` → yumuşak ge, `w` → dabılyu).
+    Ünlü içeren büyük harfli kısaltma sözcük gibi okunur (`NATO` → 2, `YÖK` → 1). Harf harf okunan
+    sık kısaltmalar (`AKP` → 3, `İTÜ` → 2) bir listeden sayılır. Listede olmayan böyle bir kısaltma
+    eksik sayılabilir.
 
     Ardından nokta gelen sayı çoğu zaman sıra sayısı olarak okunur. Noktadan sonra bir sözcük ya
     da virgül geliyorsa sayı sıra sayısı okunur (`3. kat` → üçüncü kat, `2. Dünya Savaşı` →

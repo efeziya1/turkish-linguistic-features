@@ -53,7 +53,7 @@ columns ([Threshold calibration](../../threshold-calibration.md)).
 | `short_sent_threshold` | TR **4** · EN **8** | `short_sent_ratio` |
 | `long_sent_threshold` | TR **17** · EN **32** | `long_sent_ratio` |
 | `max_parse_depth` | 20 | `parse_depth_mean` |
-| `sentence_rule` | `complex` | every feature that rests on sentences ([Sentence rule](#sentence-rule)) |
+| `sentence_rule` | `basic` | every feature that rests on sentences ([Sentence rule](#sentence-rule)) |
 
 `akana_verb_suffix_diversity` draws 10 verbs at random from the text, counts the different
 morphemes among them, and averages this count over many draws. The three `verb_suffix_*`
@@ -80,10 +80,11 @@ fields set the size of a draw, the number of draws and the random seed.
 ## Sentence rule
 
 `sentence_rule` sets where a sentence ends. Both rules share `.` `?` `!` `…`, the conditional `:`
-and the rules for abbreviations and numbers. `complex` (the default) adds three rules that read the
-context: a word starting with a lowercase letter after `?`, `!` or `…` continues the sentence, a
-blank line ends it, and a mark in brackets (`önemli(!)`) does not end it. In `basic` all three are
-off: sentences end by punctuation alone ([Sentence](../explanation/concepts.md#sentence)).
+and the rules for abbreviations and numbers. `basic` (the default) ends sentences by punctuation
+alone. `complex` adds four rules that read the context. A word starting with a lowercase letter
+after `?`, `!` or `…` continues the sentence. A blank line ends it. A mark in brackets (`önemli(!)`)
+does not end it. A quotation of several sentences (`"Geldim. Gördüm." dedi.`) counts as one
+sentence ([Sentence](../explanation/concepts.md#sentence)).
 
 ```python
 metin = '"Gel!" dedi. Geliyor musun? diye sordu.'

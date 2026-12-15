@@ -2,19 +2,28 @@
 
 ## [Unreleased]
 
+This release makes the sentence rule a choice. The default is now `basic`, which ends sentences
+by punctuation alone. Sentence counts, sentence lengths and every value built on them change
+against 0.4.0. `FeatureParams(sentence_rule="complex")` is the closest to the rule of 0.4.0.
+
 ### Added
 
-- **Sentence rule as a parameter:** `FeatureParams(sentence_rule=...)`, `"complex"` (the default,
-  the rule of 0.4.0) or `"basic"`. Both share `.` `?` `!` `…`, the conditional `:` and the rules
-  for abbreviations and numbers. `complex` adds three rules that read the context: a lowercase
-  word after `?`, `!` or `…` continues the sentence (`Geliyor musun? diye sordu.` is one
-  sentence), a blank line ends it, and a mark in brackets (`önemli(!)`) does not end it. In
-  `basic` all three are off: sentences end by punctuation alone. The choice reaches every result
-  that rests on sentences: sentence counts and lengths, the readability formulas that use the
-  general rule, Kalyoncu's formulas and, in Turkish, the sentences Akana's disambiguator reads.
+- **Sentence rule as a parameter:** `FeatureParams(sentence_rule=...)`, `"basic"` (the default)
+  or `"complex"`. Both share `.` `?` `!` `…`, the conditional `:` and the rules for
+  abbreviations and numbers. `complex` adds four rules that read the context. A lowercase word
+  after `?`, `!` or `…` continues the sentence, a blank line ends it, a mark in brackets
+  (`önemli(!)`) does not end it, and a quotation of several sentences counts as one sentence.
   Formulas whose source defines the sentence (Flesch, Flesch-Kincaid, Çetinkaya-Uzun, RIX) are
-  not affected. `text_units`, `ngram_matches` and `segment_text` take `params` too (only
-  `sentence_rule` is read), so they split sentences the way `analyze` does. Parameters: 22 → 23.
+  not affected. `text_units`, `ngram_matches` and `segment_text` take `params` too. Parameters:
+  22 → 23.
+- **A quotation of several sentences is one sentence** (`complex` rule):
+  `"Geldim. Gördüm. Yendim." dedi.` is one sentence when a lowercase word or a comma follows
+  the quotation. A quotation opened right after a colon is one sentence too
+  (`Ali şöyle dedi: "Geldim. Gördüm."` is two sentences). To count the sentences inside a
+  quotation, use `basic`.
+- **Threshold calibration scripts** in `scripts/esik_kalibrasyonu/`: they build the column
+  corpora from the KEMİK download and measure the sentence-length thresholds. The thresholds
+  are unchanged with the new default (TR 4/17, EN 8/32).
 
 ### Changed
 
@@ -49,11 +58,20 @@
   it used to be two). `ve ark.` (academic "et al.") is added as a multi-part abbreviation, so
   `Milgrom ve ark. çalışmalarında…` and `Yılmaz ve ark. (2020)` stay one sentence without
   affecting the word `ark`.
+- **Abbreviations read letter by letter:** frequent capitalized abbreviations with a vowel that
+  are spelled out (`AKP`, `İTÜ`, `RTÜK`) get their syllables from a list (`AKP` → 3). Other
+  capitalized forms with a vowel are still read as words (`NATO` → 2).
+- **The Turkish spaCy model is pinned:** the install command and the automatic download use a
+  fixed commit of `tr_core_news_md` on Hugging Face, so a new upload cannot change results.
 - **Upper bounds on every dependency:** `numpy<3`, `pandas<4`, `nltk<4`, `regex<2027`,
   `wordfreq<4`, so that results do not change with an untested major release.
 
 ### Fixed
 
+- **`İ` in English texts:** a capital `İ` now lowercases to `i` in English too, so `İstanbul`
+  and `istanbul` are the same word in type counts and n-gram matching.
+- **Citations:** page and equation numbers corrected for `vocab_richness_r1`, `kalyoncu_k3`,
+  `arc_len_mean`, `parse_depth_mean`, `posdiv`, `front_vowel_ratio` and `back_vowel_ratio`.
 - The docstrings of `analyze` and `_extract_features` give the key counts of 0.4.0
   (Turkish 236, English 202).
 
