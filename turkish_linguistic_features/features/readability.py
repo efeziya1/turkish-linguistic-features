@@ -41,6 +41,8 @@ import math
 import unicodedata
 
 from ..units.sentences import (
+    _ALINTI_TEK_TUMCE,
+    _AYRAC_ISARETI,
     _CUMLE_KOSULLU,
     _CUMLE_SONU,
     _DOGRUDAN_KONUSMA,
@@ -68,17 +70,20 @@ _BEZIRCI_KATSAYI = {3: 0.84, 4: 1.5, 5: 3.5, 6: 26.25}
 
 def _sayim(surface_tokens: list[str], kume: str, lang: str, metin: str | None = None) -> int:
     """Adlandırılmış kuralla cümle sayısı (``_CUMLE_SONU`` + ``_CUMLE_KOSULLU``,
-    ``_DOGRUDAN_KONUSMA``, ``_KUCUK_HARF_SURER``, ``_PARAGRAF_BITIRIR``). ``metin`` düz tırnakların
-    yönü ve paragraf sınırları için."""
+    ``_DOGRUDAN_KONUSMA``, ``_KUCUK_HARF_SURER``, ``_PARAGRAF_BITIRIR``, ``_AYRAC_ISARETI``,
+    ``_ALINTI_TEK_TUMCE``). ``metin`` düz tırnakların yönü ve paragraf sınırları için."""
     return cumle_sayisi(surface_tokens, _CUMLE_SONU[kume], lang, _CUMLE_KOSULLU[kume],
                         _DOGRUDAN_KONUSMA[kume], _KUCUK_HARF_SURER[kume], metin,
-                        _PARAGRAF_BITIRIR[kume])
+                        _PARAGRAF_BITIRIR[kume], ayrac_isareti=_AYRAC_ISARETI[kume],
+                        alinti_tek_tumce=_ALINTI_TEK_TUMCE[kume])
 
 
-def _birimler(raw_text: str, surface_tokens: list[str], lang: str) -> tuple[list[str], list[str]]:
-    """Varsayılan sözcükler ve tek başına semboller; varsayılan tümce kuralının sözcük içine
-    düşen sınırında sözcük bölünür, öteki özniteliklerdeki gibi (2026-11-30, Efe)."""
-    kesimler = tumce_kesimleri(raw_text, kural_cumleleri(surface_tokens, lang, metin=raw_text))
+def _birimler(raw_text: str, surface_tokens: list[str], lang: str,
+              kume: str = "varsayilan") -> tuple[list[str], list[str]]:
+    """Varsayılan sözcükler ve tek başına semboller; genel tümce kuralının (``kume``) sözcük
+    içine düşen sınırında sözcük bölünür, öteki özniteliklerdeki gibi (2026-11-30, Efe)."""
+    kesimler = tumce_kesimleri(raw_text, kural_cumleleri(surface_tokens, lang, metin=raw_text,
+                                                         kume=kume))
     return kelime_birimleri(raw_text, lang, kesimler)
 
 
@@ -107,7 +112,8 @@ def _harf_sayisi(kelime: str) -> int:
 # ── formüller ─────────────────────────────────────────────────────────
 
 
-def turkish_readability_formulas(raw_text: str, surface_tokens: list[str]) -> dict[str, float]:
+def turkish_readability_formulas(raw_text: str, surface_tokens: list[str],
+                                 kume: str = "varsayilan") -> dict[str, float]:
     """Ateşman (1997), Çetinkaya-Uzun (2010), Bezirci-Yılmaz (2010).
 
     - atesman        = 198.825 − 40.175·(hece/kelime) − 2.610·(kelime/cümle)
@@ -120,20 +126,21 @@ def turkish_readability_formulas(raw_text: str, surface_tokens: list[str]) -> di
     Ateşman ve Bezirci-Yılmaz kaynakları kelime ve cümle tanımı vermiyor;
     varsayılan kural uygulanır.
     """
-    kelimeler, semboller = _birimler(raw_text, surface_tokens, "tr")
+    kelimeler, semboller = _birimler(raw_text, surface_tokens, "tr", kume)
     return _turkish_formulas(kelimeler, semboller, birim_heceleri_sirayla(kelimeler, "tr"),
-                             surface_tokens, raw_text)
+                             surface_tokens, raw_text, kume)
 
 
 def _turkish_formulas(kelimeler: list[str], semboller: list[str],
                       heceler_sirayla: list[int | None],
-                      surface_tokens: list[str], metin: str | None = None) -> dict[str, float]:
+                      surface_tokens: list[str], metin: str | None = None,
+                      kume: str = "varsayilan") -> dict[str, float]:
     """``turkish_readability_formulas`` on units already counted; ``heceler_sirayla`` is
     ``birim_heceleri_sirayla(kelimeler, "tr")``."""
     sonuc = {"atesman": math.nan, "cetinkaya_uzun": math.nan, "bezirci_yilmaz": math.nan}
 
     heceler = _hecelenen(heceler_sirayla)
-    cumle = _sayim(surface_tokens, "varsayilan", "tr", metin)
+    cumle = _sayim(surface_tokens, kume, "tr", metin)
     if heceler and cumle:
         hece_kelime = sum(heceler) / len(heceler)
         kelime_cumle = len(kelimeler) / cumle
@@ -151,7 +158,8 @@ def _turkish_formulas(kelimeler: list[str], semboller: list[str],
     return sonuc
 
 
-def english_readability_formulas(raw_text: str, surface_tokens: list[str]) -> dict[str, float]:
+def english_readability_formulas(raw_text: str, surface_tokens: list[str],
+                                 kume: str = "varsayilan") -> dict[str, float]:
     """Flesch (1948), Flesch-Kincaid (Kincaid ve ark. 1975), SMOG (McLaughlin 1969).
 
     - FRE  = 206.835 − 1.015·(kelime/cümle) − 84.6·(hece/kelime)
@@ -167,14 +175,15 @@ def english_readability_formulas(raw_text: str, surface_tokens: list[str]) -> di
 
     FRE yükseldikçe metin kolaylaşır; FKGL ve SMOG eğitim yılı verir.
     """
-    kelimeler, semboller = _birimler(raw_text, surface_tokens, "en")
+    kelimeler, semboller = _birimler(raw_text, surface_tokens, "en", kume)
     return _english_formulas(kelimeler, semboller, birim_heceleri_sirayla(kelimeler, "en"),
-                             surface_tokens, raw_text)
+                             surface_tokens, raw_text, kume)
 
 
 def _english_formulas(kelimeler: list[str], semboller: list[str],
                       heceler_sirayla: list[int | None],
-                      surface_tokens: list[str], metin: str | None = None) -> dict[str, float]:
+                      surface_tokens: list[str], metin: str | None = None,
+                      kume: str = "varsayilan") -> dict[str, float]:
     """``english_readability_formulas`` on units already counted; ``heceler_sirayla`` is
     ``birim_heceleri_sirayla(kelimeler, "en")``."""
     sonuc = {"flesch_reading_ease": math.nan, "flesch_kincaid_grade": math.nan,
@@ -193,14 +202,14 @@ def _english_formulas(kelimeler: list[str], semboller: list[str],
     if heceler:
         cok_heceli = sum(1 for h in heceler if h >= 3)
         sonuc["polysyllabic_word_ratio"] = round(cok_heceli / len(heceler), 5)
-        cumle = _sayim(surface_tokens, "varsayilan", "en", metin)
+        cumle = _sayim(surface_tokens, kume, "en", metin)
         if cumle >= _SMOG_MIN_CUMLE:
             sonuc["smog"] = round(3.1291 + 1.0430 * math.sqrt(cok_heceli * 30 / cumle), 4)
     return sonuc
 
 
 def general_readability_formulas(
-    raw_text: str, surface_tokens: list[str], lang: str,
+    raw_text: str, surface_tokens: list[str], lang: str, kume: str = "varsayilan",
 ) -> dict[str, float]:
     """ARI (Smith & Senter 1967), Coleman-Liau (1975), LIX (Björnsson 1968), RIX (Anderson 1983);
     yalnız İngilizce.
@@ -225,14 +234,15 @@ def general_readability_formulas(
     Türkçede (``lang="tr"``) yalnız ``long_word_ratio`` döner: dört formül yalnız kurulduğu
     dilde hesaplanır (ilke D, modül başı).
     """
-    kelimeler, semboller = _birimler(raw_text, surface_tokens, lang)
-    return _general_formulas(raw_text, kelimeler, semboller, surface_tokens, lang)
+    kelimeler, semboller = _birimler(raw_text, surface_tokens, lang, kume)
+    return _general_formulas(raw_text, kelimeler, semboller, surface_tokens, lang, kume)
 
 
 def _general_formulas(raw_text: str, kelimeler: list[str], semboller: list[str],
-                      surface_tokens: list[str], lang: str) -> dict[str, float]:
+                      surface_tokens: list[str], lang: str,
+                      kume: str = "varsayilan") -> dict[str, float]:
     """``general_readability_formulas`` on words and symbols already counted."""
-    cumle = _sayim(surface_tokens, "varsayilan", lang, raw_text)
+    cumle = _sayim(surface_tokens, kume, lang, raw_text)
     sonuc = {"long_word_ratio": math.nan}
     if lang == "en":
         sonuc.update({"ari": math.nan, "coleman_liau": math.nan, "lix": math.nan,

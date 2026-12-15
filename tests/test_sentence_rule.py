@@ -1,0 +1,302 @@
+"""Tümce kuralı seçeneği (``FeatureParams.sentence_rule``) ve unvan kısaltmaları (2026-12-15, Efe)."""
+
+import re
+
+import pytest
+
+import turkish_linguistic_features as tlf
+from turkish_linguistic_features import FeatureParams
+from turkish_linguistic_features.units.sentences import SENTENCE_RULES, kural_cumleleri
+
+tr_model = pytest.mark.tr_model
+
+METIN = '"Gel!" dedi. Geliyor musun? diye sordu.'
+BASIC = FeatureParams(sentence_rule="basic")
+COMPLEX = FeatureParams(sentence_rule="complex")
+
+
+def test_varsayilan_basic():
+    assert FeatureParams().sentence_rule == "basic"
+    assert set(SENTENCE_RULES) == {"basic", "complex"}
+
+
+@pytest.mark.parametrize("deger, hata", [("Basic", ValueError), ("", ValueError),
+                                         ("simple", ValueError), (None, TypeError), (1, TypeError)])
+def test_gecersiz_kural(deger, hata):
+    """Öbür alanlar gibi: yanlış tür TypeError, yanlış değer ValueError; ileti varsayılanı söyler."""
+    with pytest.raises(hata, match=r"sentence_rule .*\(default 'basic'\)"):
+        FeatureParams(sentence_rule=deger)
+
+
+def test_basic_kucuk_harfte_tumce_bitirir():
+    toks = ["Geliyor", "musun", "?", "diye", "sordu", "."]
+    assert len(kural_cumleleri(toks, "tr")) == 1
+    assert len(kural_cumleleri(toks, "tr", kume=SENTENCE_RULES["basic"])) == 2
+
+
+@tr_model
+def test_analyze_iki_kural():
+    assert tlf.analyze(METIN, params=COMPLEX, warn=False)["sent_count"] == 2
+    assert tlf.analyze(METIN, warn=False)["sent_count"] == 4         # varsayılan basic
+    assert tlf.analyze(METIN, params=BASIC, warn=False)["sent_count"] == 4
+
+
+@tr_model
+def test_birimler_analyze_ile_ayni_tumceleri_kullanir():
+    for p in (BASIC, COMPLEX):
+        sayi = tlf.analyze(METIN, params=p, warn=False)["sent_count"]
+        assert len(tlf.text_units(METIN, params=p)["sentences"]) == sayi
+
+
+@tr_model
+def test_kendi_kurali_olan_formul_etkilenmez():
+    """Çetinkaya-Uzun kaynağın tümce kuralını izler; seçim onu değiştirmez."""
+    a = tlf.analyze(METIN, params=COMPLEX, warn=False)
+    b = tlf.analyze(METIN, params=BASIC, warn=False)
+    assert a["cetinkaya_uzun"] == b["cetinkaya_uzun"]
+
+
+@tr_model
+def test_params_turu_denetlenir():
+    with pytest.raises(TypeError):
+        tlf.text_units(METIN, params={"sentence_rule": "basic"})
+
+
+def test_satir_sonu_tumceyi_bitirir():
+    """Araya satır sonu girerse küçük harf tümceyi sürdürmez (söyleşi, TOMA metin 24)."""
+    toks = ["Anlatır", "mısınız", "?", "bin", "dokuz", "yüz", "yılında", "."]
+    assert len(kural_cumleleri(toks, "tr", metin="Anlatır mısınız ?\nbin dokuz yüz yılında .")) == 2
+    assert len(kural_cumleleri(toks, "tr", metin="Anlatır mısınız ? bin dokuz yüz yılında .")) == 1
+
+
+def test_tirnaktan_onceki_satir_sonu_tumceyi_bitirmez():
+    """Satır sonu işaretle kapanış tırnağı arasındaysa tümce sürer (tırnak içinde kırılmış satır)."""
+    toks = ['"', "Bu", "ne", "demek", "?", '"', "şeklinde", "sordu", "."]
+    assert len(kural_cumleleri(toks, "tr", metin='" Bu ne demek ?\n" şeklinde sordu .')) == 1
+    assert len(kural_cumleleri(toks, "tr", metin='" Bu ne demek ? "\nşeklinde sordu .')) == 2
+
+
+@pytest.mark.parametrize("toks, beklenen", [
+    (["Bu", "önemli", "(", "!", ")", "adamları", "zapt", "eder", "."], 1),
+    (["Postmodern", "(", "!", "?", ")", "bir", "yorum", "."], 1),
+    # Ayraçtan sonra büyük harf: tümce biter (noktası unutulmuş tümce sonu; 2026-12-15, Efe).
+    (["Ses", "çıkmadı", "(", "!", ")", "Benim", "de", "dikkatimi", "çekmemişti", "."], 2),
+    (["Yakınsa", "(", "!", ")", ",", "örgüt", "de", "yakındır", "."], 1),   # virgül sürdürür
+    # Üç noktanın üç yazımı aynı davranır; tek nokta ayraçta işaret sayılmaz.
+    (["Metinde", "(", "…", ")", "devam", "etti", "."], 1),
+    (["Metinde", "(", "...", ")", "devam", "etti", "."], 1),
+    (["Metinde", "(", ".", ".", ".", ")", "devam", "etti", "."], 1),
+    (["Metinde", "(", "…", ")", ",", "devam", "etti", "."], 1),
+    (["Metinde", "(", "...", ")", ",", "devam", "etti", "."], 1),
+    (["Metinde", "(", ".", ")", "Devam", "etti", "."], 2),
+    (["Bitti", "(", "!", ")", ".", "Sonra", "gitti", "."], 2),       # ayraçtan sonraki nokta bitirir
+    (["Gel", "!", "(", "Bağırdı", ".", ")", "Sonra", "gitti", "."], 3),
+])
+def test_ayrac_icindeki_isaret_tumce_bitirmez(toks, beklenen):
+    """``complex``te ayraç içindeki ``? ! …`` tümce bitirmez (2026-12-15, Efe)."""
+    assert len(kural_cumleleri(toks, "tr")) == beklenen
+
+
+@pytest.mark.parametrize("metin, beklenen", [
+    # açılış tırnağı atlanır: büyük harf biter, küçük harf sürer
+    ('Ses çıkmadı (!) "Benim de."', 2),
+    ("Ses çıkmadı (!) “Benim de.”", 2),
+    ('Sözde (!) "barış" planı.', 1),
+    # kapanış tırnağı atlanır, tümce sürer; ardından gelen işaret kendi kararını verir
+    ('"Önemli (!)" dedi.', 1),
+    ('"Çözüm adamı (!)" Mehmet Ali geldi.', 1),
+    ('"Önemli (!)", Ali dedi.', 1),
+    ('"Önemli (!)". Sonra.', 2),
+    # son atlanan tırnak açılışsa yeni alıntı başlar: büyük harf biter
+    ('Gidemeyiz. (...)" "Mehmet Çandır: Türkiye.', 3),
+    ("Caniyi yakaladılar (!). Suçu yıkacak biri.", 2),
+    ("Yakınsa (!), örgüt de yakındır.", 1),
+    # tırnaklardan sonraki tokenın önünde satır sonu: tümce biter
+    ("Ses çıkmadı (!)\nyeni satır geldi.", 2),
+    ('"Önemli (!)"\ndedi.', 2),
+    ('"Önemli (!)\n" dedi.', 1),        # satır sonu ayraçla kapanış tırnağı arasında
+    ("Yakınsa (!),\nyeni satır.", 1),    # virgül aynı satırda
+])
+def test_ayrac_sonrasi_tirnak_ve_satir_sonu(metin, beklenen):
+    """Ayraçtan sonraki tırnaklar atlanır; satır sonu tümceyi bitirir (2026-12-15, Efe)."""
+    toks = re.findall(r"\.\.\.|\w+|[^\w\s]", metin)
+    assert len(kural_cumleleri(toks, "tr", metin=metin)) == beklenen
+
+
+@pytest.mark.parametrize("toks, metin, complex_, basic", [
+    (["Bu", "önemli", "(", "!", ")", "adamları", "zapt", "eder", "."],
+     "Bu önemli (!) adamları zapt eder.", 1, 2),
+    (["Metinde", "(", "...", ")", "devam", "etti", "."], "Metinde (...) devam etti.", 1, 2),
+    (["Ara", "başlık", "Metin", "başlıyor", "."], "Ara başlık\n\nMetin başlıyor.", 2, 1),
+    (["Geliyor", "musun", "?", "diye", "sordu", "."], "Geliyor musun? diye sordu.", 1, 2),
+])
+def test_basic_baglamsal_kurallari_kullanmaz(toks, metin, complex_, basic):
+    """``basic`` yalnız noktalamaya bakar: küçük harf, boş satır ve ayraç kuralları kapalı."""
+    assert len(kural_cumleleri(toks, "tr", metin=metin)) == complex_
+    assert len(kural_cumleleri(toks, "tr", metin=metin, kume=SENTENCE_RULES["basic"])) == basic
+
+
+@tr_model
+@pytest.mark.parametrize("metin", ["Arş. Gör. Ali geldi.", "Öğr. Gör. Ayşe Yılmaz konuştu.",
+                                   "Yrd. Doç. Ali geldi.", "Prof. Ayşe geldi.", "Doç. Ali geldi."])
+def test_unvan_tumce_bitirmez(metin):
+    assert len(tlf.text_units(metin)["sentences"]) == 1
+
+
+@tr_model
+@pytest.mark.parametrize("kural", [COMPLEX, BASIC])
+@pytest.mark.parametrize("metin, beklenen", [
+    ("Milgrom ve ark. çalışmalarında bunu buldu.", 1),
+    ("Yılmaz ve ark. (2020) bunu gösterdi.", 1),
+    ("Milgrom ve ark. Yeni çalışma bunu doğruladı.", 2),
+    ("Tarladaki ark. dolmuştu.", 2),   # tek başına "ark." kısaltma değil (sözcük)
+])
+def test_ve_ark_kisaltmasi(kural, metin, beklenen):
+    assert len(tlf.text_units(metin, params=kural)["sentences"]) == beklenen
+
+
+EN = '"Go!" he said. Are you coming? he asked. I am not sure! she said. Fine.'
+
+
+@pytest.mark.en_model
+@pytest.mark.cmudict
+def test_genel_kural_formulleri_degisir_kendi_kurali_olanlar_degismez():
+    """ARI genel kuralla sayar, seçimle değişir; Flesch ve RIX kaynağın kuralıyla sayar."""
+    a = tlf.analyze(EN, lang="en", params=COMPLEX, warn=False)
+    b = tlf.analyze(EN, lang="en", params=BASIC, warn=False)
+    assert a["sent_count"] < b["sent_count"]
+    assert a["ari"] != b["ari"]
+    for anahtar in ("flesch_reading_ease", "flesch_kincaid_grade", "rix"):
+        assert a[anahtar] == b[anahtar], anahtar
+
+
+@tr_model
+def test_ngram_matches_analyze_ile_ayni_tumceler():
+    """Diziler tümce sınırını aşmaz; ``basic`` tümceyi ``?`` sonrasında böler."""
+    metin = "Geliyor musun? diye sordu."
+    assert tlf.ngram_matches(metin, ["musun", "diye"], params=COMPLEX) == {"musun diye": 1}
+    assert tlf.ngram_matches(metin, ["musun", "diye"]) == {}
+
+
+@tr_model
+def test_segment_text_ve_analyze_corpus_params_alir(tmp_path):
+    metin = "Geliyor musun? diye sordu. Sonra gitti."
+    assert tlf.segment_text(metin, segment_size=3, params=COMPLEX) == tlf.segment_text(metin, segment_size=3)
+    (tmp_path / "A_metin.txt").write_text(metin, encoding="utf-8")
+    c = tlf.analyze_corpus(tmp_path, params=COMPLEX, warn=False)[0]["sent_count"]
+    b = tlf.analyze_corpus(tmp_path, warn=False)[0]["sent_count"]
+    assert (c, b) == (2, 3)
+
+
+@pytest.mark.parametrize("sonraki, madde, beklenen", [
+    ("Sonra", False, True), ("Şimdi", False, True), ("Ancak", False, True),
+    ("Dünya", False, False),           # sıra sayısı: 2. Dünya Savaşı
+    ("Sonra", True, False),            # madde başı: bekledim. 9. Sonra
+    ("SONRA", False, False),           # büyük harfli başlık: 18. BELKİ
+    ("Bugün", False, False), ("Ben", False, False),   # ad olabilir, listede yok
+])
+def test_sira_sayisi_ardinda_olamayan_sozcuk(sonraki, madde, beklenen):
+    """Sayı + nokta + sıra sayısının ardından gelemeyen sözcük tümce sonudur (2026-12-15, Efe)."""
+    from turkish_linguistic_features.units.words import _sayi_tumce_sonu
+    assert _sayi_tumce_sonu("3", "Toplam", sonraki, madde) is beklenen
+
+
+@tr_model
+@pytest.mark.parametrize("metin, tumce, sayi", [
+    ("Toplam 3. Sonra geldi.", 2, "3"),
+    ("Saat 9. Şimdi Haberler.", 2, "9"),
+    ("2. Dünya Savaşı bitti.", 1, "2."),
+    ("Biraz bekledim. 9. Zaten geç kalmıştı.", 2, "9."),
+    ("17. ARTIK BİTTİ 18. BELKİ YARIN", 1, "18."),
+    ("Üç şart sıraladı: 1. Özür; 2. Bunu yapmazsa gider.", 1, "2."),
+])
+def test_sira_sayisi_tumce_ve_sozcuk_ayni_karari_verir(metin, tumce, sayi):
+    """Tümce kuralı ve sözcük kuralı aynı kararı verir: tümce sonundaki sayı sıra sayısı okunmaz."""
+    for p in (BASIC, COMPLEX):
+        birimler = tlf.text_units(metin, params=p)
+        assert len(birimler["sentences"]) == tumce
+        assert sayi in birimler["words"]
+
+
+@pytest.mark.parametrize("kume", ["varsayilan", "basic"])
+@pytest.mark.parametrize("metin, beklenen", [
+    ("Smith et al . found that it works .", 1),
+    ("Smith et al . ( 2020 ) found that it works .", 1),
+    ("Tools , gloves , etc . while performing .", 1),
+    ("Fruit , nuts , etc . It can help .", 2),        # büyük harf: tümce sonu
+    ("Use 10 lb . weights daily .", 1),
+    ("They lost 6 lb . Weight loss helped .", 2),
+    ("He wore No . 97 every game .", 1),
+    ("Surprised , no . MacAskill spoke .", 2),         # no sözcüğü
+    ("See Fig . 3 for details .", 1),
+    ("See Fig . 3 . Next sentence .", 2),              # kısaltmadan sonraki sayı liste numarası değil
+    ("Why ? 2 . So .", 2),                            # liste numarası
+    ("The late Col . Robert McCormick spoke .", 1),
+    ("It was in the FT . So here goes .", 2),          # Ft. listede yok
+    ("I ate a fig . Then left .", 2),                  # harfe duyarlı
+])
+def test_ingilizce_kisaltmalar(kume, metin, beklenen):
+    """İngilizce kısaltma listeleri iki genel kuralda da (2026-12-15, Efe)."""
+    assert len(kural_cumleleri(metin.split(" "), "en", kume=kume)) == beklenen
+
+
+def test_uc_nokta_ve_nokta_kucuk_harfle_surer():
+    """``… .`` üç noktadır: ardından küçük harf gelirse complex'te tümce sürer (2026-12-15, Efe)."""
+    toks = ["Jim", "…", ".", "you", "know", "."]
+    assert len(kural_cumleleri(toks, "en")) == 1
+    assert len(kural_cumleleri(["topunun", "birden", "…", "…", "…", ".", "yeni", "yıllar", "."], "tr")) == 1
+
+
+def test_opr_tumce_bitirmez():
+    assert len(kural_cumleleri(["Opr", ".", "Dr.", "Ali", "geldi", "."], "tr")) == 1
+
+
+def _alinti_toklari(metin):
+    """Eke ya da sözcüğe yapışan tırnak spaCy'de olduğu gibi tek token kalır (``toplum"la``)."""
+    return re.findall(r'\.\.\.|\w+["”]\w+|\w+|[^\w\s]', metin)
+
+
+@pytest.mark.parametrize("metin, complex_, basic", [
+    # kapanıştan sonra küçük harf ya da virgül: alıntı tümcenin parçası
+    ('"Geldim. Gördüm. Yendim." dedi.', 1, 4),
+    ('Ali "Geldim. Gördüm." dedi.', 1, 3),
+    ("“Yarın gelirim. Bekle beni.” diye yazmış.", 1, 3),
+    ('"Geldim. Gördüm" dedi.', 1, 2),
+    ('"Gel! Otur!", dedi.', 1, 3),
+    # iki noktadan sonra: giriş bir tümce, alıntı bir tümce
+    ('Ali şöyle dedi: "Geldim. Gördüm." Sonra gitti.', 3, 4),
+    ('Ali şöyle dedi:\n\n"Geldim. Gördüm."', 2, 3),
+    ('Ali şöyle dedi: "Geldim. Gördüm." diye ekledi.', 2, 4),
+    # alıntı bütün sayılmaz: büyük harf, satır sonu, kapanış yok, boş satır
+    ('Geldi. "Ne? Bilmem." Ali gitti.', 4, 4),
+    ('"Geldim. Gördüm."\nsonra sustu.', 3, 3),
+    ('Ali "Gel. Otur.', 2, 2),
+    ('"Gel.\n\nOtur." dedi.', 2, 3),
+    # eke ya da sözcüğe yapışan tırnak kapanıştır
+    ('Bu "toplum"la paylaşılır. Ceza ("siyasi") verilir.', 2, 2),
+    ('Arınç "Söz değildir. Karar verirler"diye konuştu.', 1, 2),
+])
+def test_cok_tumceli_alinti_tek_tumce(metin, complex_, basic):
+    """Çok tümceli alıntı complex'te tek tümcedir (``_ALINTI_TEK_TUMCE``, 2026-12-15, Efe)."""
+    toks = _alinti_toklari(metin)
+    assert len(kural_cumleleri(toks, "tr", metin=metin)) == complex_
+    assert len(kural_cumleleri(toks, "tr", metin=metin, kume=SENTENCE_RULES["basic"])) == basic
+
+
+@pytest.mark.parametrize("metin, complex_, basic", [
+    ('"I came. I saw," he said.', 1, 2),
+    ('He said: "I came. I saw." Then he left.', 3, 4),
+])
+def test_cok_tumceli_alinti_ingilizce(metin, complex_, basic):
+    toks = _alinti_toklari(metin)
+    assert len(kural_cumleleri(toks, "en", metin=metin)) == complex_
+    assert len(kural_cumleleri(toks, "en", metin=metin, kume=SENTENCE_RULES["basic"])) == basic
+
+
+def test_alinti_kurali_sayim_ve_tumcelerde_ayni():
+    """Okunabilirlik sayımı (``_sayim``) ``kural_cumleleri`` ile aynı sınırları kullanır."""
+    from turkish_linguistic_features.features.readability import _sayim
+    metin = 'Ali şöyle dedi: "Geldim. Gördüm." Sonra "Gel. Otur." dedi.'
+    toks = _alinti_toklari(metin)
+    for kume in SENTENCE_RULES.values():
+        assert _sayim(toks, kume, "tr", metin) == len(kural_cumleleri(toks, "tr", metin=metin, kume=kume))

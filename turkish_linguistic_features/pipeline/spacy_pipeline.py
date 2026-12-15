@@ -196,7 +196,8 @@ class Preprocessor:
         return (surface_tokens, pos_data, morph_tags, sentences_as_tokens,
                 lemma_tokens, dep_data)
 
-    def _akana(self, surface: list[str], pos: list[tuple[str, str]], metin: str | None = None
+    def _akana(self, surface: list[str], pos: list[tuple[str, str]], metin: str | None = None,
+               kume: str = "varsayilan"
                ) -> tuple[tuple[tuple[Morpheme, ...], ...], list[str], tuple[tuple[str, ...], ...]]:
         """Turkish ``morpheme_lists`` and ``lemma_tokens`` from Akana, sentence by sentence.
 
@@ -211,7 +212,7 @@ class Preprocessor:
         entry plus derivational suffixes, ``units.stems.govde``) replaces it (2026-11-29, Efe).
         ``akana`` is a required dependency (K1).
         """
-        cumleler = kural_cumleleri(surface, "tr", metin=metin)
+        cumleler = kural_cumleleri(surface, "tr", metin=metin, kume=kume)
         morf = self._morph()
         secilen = [a for c in cumleler for a in morf.analyze_sentence(c)]
         morfemler = tuple(m for m, _ in secilen)
@@ -258,7 +259,8 @@ class Preprocessor:
             i += 1
         return out
 
-    def _birlestir(self, raw_text: str, dokumanlar: list) -> ProcessedText:
+    def _birlestir(self, raw_text: str, dokumanlar: list,
+                   kume: str = "varsayilan") -> ProcessedText:
         """Parça ``Doc``'larını tek ``ProcessedText``te toplar."""
         surface: list[str] = []
         pos: list[tuple[str, str]] = []
@@ -282,7 +284,7 @@ class Preprocessor:
         kokler: tuple[tuple[str, ...], ...] = ()
         if self.lang == "tr":
             # İngilizcede morpheme_lists boş (K11), lemma spaCy'nin.
-            morfemler, lemma, kokler = self._akana(surface, pos, raw_text)
+            morfemler, lemma, kokler = self._akana(surface, pos, raw_text, kume)
 
         return ProcessedText(
             raw_text=raw_text,
@@ -308,8 +310,10 @@ class Preprocessor:
         assert self._nlp is not None                   # _ensure_loaded filled it
         return [tok.text for tok in self._nlp.tokenizer(text) if not tok.is_space]
 
-    def process(self, text: str, show_progress: bool = False) -> ProcessedText:
-        """Tek metni işler.
+    def process(self, text: str, show_progress: bool = False,
+                kume: str = "varsayilan") -> ProcessedText:
+        """Tek metni işler. ``kume``: Akana'ya giden tümcelerin kuralı
+        (``units.sentences.SENTENCE_RULES``; ``FeatureParams.sentence_rule``).
 
         Uzun metin ``_DEFAULT_CHUNK_CHARS`` sınırında cümle sınırından
         parçalanır, parçalar ayrı ayrı işlenip tek çıktıda birleştirilir. Önce anlam
@@ -327,4 +331,4 @@ class Preprocessor:
                 print(f"  chunk {i}/{len(parcalar)}", flush=True)
             dokumanlar.append(self._nlp(parca))
 
-        return self._birlestir(text, dokumanlar)
+        return self._birlestir(text, dokumanlar, kume)

@@ -622,7 +622,8 @@ def test_kucuk_harf_paragraf_sinirini_asmaz():
     (2026-12-09, Efe)."""
     assert _tumce_sayisi("Yine en başa dönüyoruz!\n\ni) Koskoca general geldi.") == 2
     assert _tumce_sayisi("Bilmem…\n\nbelki gelir.") == 2
-    assert _tumce_sayisi("Bilmem…\nbelki gelir.") == 1          # tek satır sonu paragraf değil
+    # Küçük harften hemen önce satır sonu da tümceyi bitirir (2026-12-15, Efe; 2026-12-09'da 1'di).
+    assert _tumce_sayisi("Bilmem…\nbelki gelir.") == 2
     assert _tumce_sayisi('"Gel!"\n\ndiye bağırdı.') == 2        # kapanış tırnağından sonra da
 
 

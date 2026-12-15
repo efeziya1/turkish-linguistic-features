@@ -11,13 +11,14 @@ Saf hesap; paket içinden yalnız L0'ı ve ``units``i görür.
 from __future__ import annotations
 
 import re
+from bisect import bisect_left, bisect_right
 
 from ..alphabet import _kucuk_harf
-from .abbreviations import BITIRMEZ, COK_PARCALI, TEK_PARCALI
+from .abbreviations import BITIRMEZ, COK_PARCALI, EN_BITIRMEZ, EN_KUCUK_HARF, EN_RAKAM, TEK_PARCALI
 from .spoken_forms import kisaltma_oku, roma_sayi
-from .words import _sayi_tumce_sonu
+from .words import _MADDE_ONCESI, _sayi_tumce_sonu
 
-__all__ = ["cumle_sayisi", "kural_cumleleri"]
+__all__ = ["SENTENCE_RULES", "cumle_sayisi", "kural_cumleleri"]
 
 # Formüle göre cümle bitiren işaretler.
 #
@@ -31,6 +32,7 @@ __all__ = ["cumle_sayisi", "kural_cumleleri"]
 # tez klasörü acik-konular.md §1.
 _CUMLE_SONU = {
     "varsayilan": ".?!…",       # McLaughlin 1969; Kincaid ARI; Coleman & Liau; kaynağı kural vermeyenler
+    "basic": ".?!…",            # varsayılanın işaretleri; ayrım bağlamsal üç kuralda
     # Kincaid ve ark. 1975 Flesch talimatı ; ve : sayıyor ama iki noktadan sonra tam cümle gelmiyorsa
     # saymıyor. "Tam cümle" yargısının yaklaşığı koşullu ":" (büyük harf/tırnak/tire/parantez).
     "kincaid": ".?!;…",
@@ -43,10 +45,12 @@ _CUMLE_SONU = {
     "anderson": ".?!:;…",
 }
 # Koşullu cümle bitiren işaretler (kümenin kendi işaretlerine ek).
-_CUMLE_KOSULLU = {"varsayilan": ":", "kincaid": ":", "cetinkaya": "", "anderson": ""}
+_CUMLE_KOSULLU = {"varsayilan": ":", "basic": ":", "kincaid": ":", "cetinkaya": "",
+                  "anderson": ""}
 # Doğrudan konuşma istisnasını uygulayan kurallar: Anderson (1983) s.495 ``"Where?" he asked.``
 # ve ``"Go!" he ordered.`` dizilerini tek tümce sayar (2026-12-05, Efe).
-_DOGRUDAN_KONUSMA = {"varsayilan": False, "kincaid": False, "cetinkaya": False, "anderson": True}
+_DOGRUDAN_KONUSMA = {"varsayilan": False, "basic": False, "kincaid": False, "cetinkaya": False,
+                     "anderson": True}
 # Küçük harf tümceyi sürdürür (2026-12-09, Efe): tümce büyük harfle başlar, bu yüzden ``? ! …``tan
 # sonra küçük harfli sözcük gelirse tümce bitmez, tırnak olsun olmasın (``Geliyor musun? diye
 # sordu.``); ``.``tan sonra yalnız araya kapanış tırnağı girmişse bitmez (``"Yarın gelirim."
@@ -54,12 +58,49 @@ _DOGRUDAN_KONUSMA = {"varsayilan": False, "kincaid": False, "cetinkaya": False, 
 # Yalnız varsayılan kuralda: formül kuralları kaynaklarının tanımında kalır (Anderson'ın kendi
 # doğrudan konuşma kuralı var). Köşe yazılarında ve UD ağaç bankalarında ölçüldü (denetim
 # sistemi, depo dışında).
-_KUCUK_HARF_SURER = {"varsayilan": True, "kincaid": False, "cetinkaya": False, "anderson": False}
+_KUCUK_HARF_SURER = {"varsayilan": True, "basic": False, "kincaid": False, "cetinkaya": False,
+                     "anderson": False}
 # Paragraf sonu tümce sonudur (2026-12-09, Efe): boş satırdan önceki paragraf işaretsiz bitse de
 # (ara başlık, imza) tümce orada biter. İstisnaları ``_paragraf_suruyor``da (iki nokta, virgül,
-# harf + küçük harf). Yalnız varsayılan kuralda; formül kuralları kaynaklarının tanımında kalır.
-_PARAGRAF_BITIRIR = {"varsayilan": True, "kincaid": False, "cetinkaya": False, "anderson": False}
+# harf + küçük harf). Yalnız varsayılan kuralda (``complex``); ``basic`` ve formül kuralları
+# yalnız işarete bakar.
+_PARAGRAF_BITIRIR = {"varsayilan": True, "basic": False, "kincaid": False, "cetinkaya": False,
+                     "anderson": False}
+# Ayraç içindeki ünlem ve soru işareti tümce bitirmez (2026-12-15, Efe): ``önemli(!) adamları``,
+# ``Postmodern(!?) bir yorum``, ``bu iş (?) bitti``; yazarın şaşkınlığını ya da kuşkusunu gösterir.
+# Ayraçtan sonra büyük harf gelirse biter: köşe yazılarında büyük harfle süren 40 yerin ~20'si noktası
+# unutulmuş tümce sonu (``ses çıkmadı (!) Benim de``), ~6'sı tümce içi (``öğrendiğimiz (!) Hrant
+# Dink``). Ayraçtan sonra noktalama gelirse karar o işaretindir (nokta bitirir, virgül sürdürür).
+# Ayraçtan sonraki tırnaklar atlanır; satır sonu tümceyi bitirir. Yalnız varsayılan kuralda
+# (``complex``); ``basic`` ve formül kuralları işareti işaret olarak sayar (Çetinkaya'da ayraç zaten
+# tümce bitirir).
+_AYRAC_ISARETI = {"varsayilan": True, "basic": False, "kincaid": False, "cetinkaya": False,
+                  "anderson": False}
+# Çok tümceli alıntı tek tümcedir (2026-12-15, Efe): çift tırnak içindeki iç sınırlar kalkar, iki
+# durumda. Kapanış tırnağından sonra tümce küçük harfle (ya da virgülle) sürüyorsa alıntı o tümcenin
+# parçasıdır (``"Geldim. Gördüm." dedi.`` → 1). Alıntı iki noktadan hemen sonra açılıyorsa giriş bir
+# tümce, alıntının bütünü bir tümcedir (``Ali şöyle dedi: "Geldim. Gördüm."`` → 2). Alıntının
+# kapanışı aynı paragrafta bulunmazsa sınırlar kalır. Köşe yazılarında denetlendi: TR işaretle biten
+# alıntı 266 yerin 265'i, işaretsiz biten (``"…" dedi``) 100 örneğin 99'u, iki noktalı 100 örneğin 99'u;
+# EN 155 yerin hepsi doğru. Yanlışlar kaynaktaki tırnak hatası ya da eke yapışan tırnaktı (ikincisi
+# ``_cift_kapanis``ta düzeltildi). Uzun blok alıntılar tek tümce olur. Yalnız varsayılan kuralda
+# (``complex``).
+_ALINTI_TEK_TUMCE = {"varsayilan": True, "basic": False, "kincaid": False, "cetinkaya": False,
+                     "anderson": False}
+# Kullanıcının seçtiği genel tümce kuralı (``FeatureParams.sentence_rule``; 2026-12-15, Efe): adı →
+# yukarıdaki sözlüklerin anahtarı. İkisi temel noktalama ve yazım kurallarını paylaşır: ``. ? ! …``,
+# koşullu ``:``, kısaltma ve sayı korumaları. ``complex`` (varsayılan) bunların üstüne derlemde
+# çoğunlukla doğru, bilinen küçük bedeli olan dört bağlamsal kural ekler: küçük harf tümceyi sürdürür
+# (``_KUCUK_HARF_SURER``), boş satır tümceyi bitirir (``_PARAGRAF_BITIRIR``), ayraç içindeki işaret
+# bitirmez (``_AYRAC_ISARETI``), çok tümceli alıntı tek tümcedir (``_ALINTI_TEK_TUMCE``). ``basic``te
+# dördü de kapalı: tümce yalnız noktalamaya göre biter.
+# TOMA'nın 57 metninde uzman tümce sayısıyla ``complex`` 32, ``basic`` 38 metinde birebir; farkın
+# tamamı küçük harf kuralından (aktarma tümceleri, ``"…" demiş.``) (2026-12-15, Efe).
+# Formüllerin kendi kuralları (``kincaid``, ``cetinkaya``, ``anderson``) seçimden etkilenmez.
+SENTENCE_RULES = {"complex": "varsayilan", "basic": "basic"}
 _KAPANAN_TIRNAK = "\"”’'»"
+# Bütün tırnaklar, açılış ve kapanış (ayraçtan sonra atlananlar).
+_TIRNAKLAR = "\"'“”‘’«»‹›"
 # Yönü yazımından anlaşılmayan tırnaklar. Yönleri metindeki boşluktan çıkarılır
 # (``duz_tirnak_acilislari``); metin verilmezse kapanış sayılırlar.
 _DUZ_TIRNAK = frozenset({'"', "'", "''"})
@@ -179,33 +220,87 @@ def duz_tirnak_acilislari(metin: str, surface_tokens: list[str]) -> frozenset[in
 _BOS_SATIR = re.compile(r"\r?\n[ \t]*\r?\n")
 
 
-def _metin_bilgisi(metin: str, surface_tokens: list[str]) -> tuple[frozenset[int], frozenset[int]]:
-    """Tokenların metindeki yerinden iki bilgi: açılış tırnağı olan düz tırnakların indeksleri ve
-    ardından boş satır (paragraf sınırı) gelen tokenların indeksleri. Tokenlar metinde sırayla
-    bulunamazsa ikisi de boş küme."""
+def _metin_bilgisi(metin: str, surface_tokens: list[str]
+                   ) -> tuple[frozenset[int], frozenset[int], frozenset[int]]:
+    """Tokenların metindeki yerinden üç bilgi: açılış tırnağı olan düz tırnakların indeksleri,
+    ardından boş satır (paragraf sınırı) gelen tokenların indeksleri ve ardından satır sonu
+    (boş satır da) gelen tokenların indeksleri. Tokenlar metinde sırayla bulunamazsa üçü de boş
+    küme."""
     acilis: list[int] = []
     paragraf: list[int] = []
+    satir: list[int] = []
     konum = 0
     onceki_son = None
     for i, token in enumerate(surface_tokens):
         bas = metin.find(token, konum)
         if bas < 0:
-            return frozenset(), frozenset()
+            return frozenset(), frozenset(), frozenset()
         son = bas + len(token)
         konum = son
         if onceki_son is not None and _BOS_SATIR.search(metin, onceki_son, bas):
             paragraf.append(i - 1)
+        if onceki_son is not None and "\n" in metin[onceki_son:bas]:
+            satir.append(i - 1)
         onceki_son = son
         if token in _DUZ_TIRNAK:
             once = bas == 0 or metin[bas - 1].isspace()
             sonra = son == len(metin) or metin[son].isspace()
             if once and not sonra:
                 acilis.append(i)
-    return frozenset(acilis), frozenset(paragraf)
+    return frozenset(acilis), frozenset(paragraf), frozenset(satir)
+
+
+def _ayrac_ici_isaret(surface_tokens: list[str], i: int,
+                      satirlar: frozenset[int] = frozenset(),
+                      acilislar: frozenset[int] = frozenset()) -> bool:
+    """``i``'deki ``? ! …`` ayraç içinde tek başına mı ve tümce ayraçtan sonra sürüyor mu: hemen
+    önünde ``(``, hemen ardında ``)`` var (aradaki öbür ``? ! …`` atlanır: ``(!?)``) ve ayraçtan
+    sonra büyük harfle başlayan bir tümce gelmiyor (``_AYRAC_ISARETI``, 2026-12-15, Efe)? Üç nokta
+    ``...`` ve boşluklu ``. . .`` diye de yazılabilir; ``(.)`` tek nokta olduğu için sayılmaz.
+
+    Ayraçtan sonraki tırnaklar atlanır, başka işaret atlanmaz: nokta, virgül kendi kararını verir.
+    Atlanan tırnaklardan sonraki tokenın hemen önünde satır sonu (``satirlar``) varsa tümce biter;
+    satır sonu ayraçla kapanış tırnağı arasındaysa bitmez (``_kucuk_harfle_suruyor`` gibi).
+    Son atlanan tırnak açılışsa ilk harfe bakılır: büyük harf tümceyi bitirir
+    (``çıkmadı (!) "Benim de."``, ``(...)"`` ↵ ``"Mehmet Çandır: …``). Son atlanan tırnak
+    kapanışsa tümce sürer: alıntı kapanmıştır, ardındaki büyük harf özel ad olabilir
+    (``"Çözüm adamı (!)" Mehmet Ali Talat``). Köşe yazılarında (TR 4.321, EN 1.485 metin) ayraç,
+    kapanış tırnağı ve büyük harf yalnız bu iki yerde geçer; ikisi de doğru (2026-12-15, Efe).
+    Düz tırnağın açılış olup olmadığı ``acilislar``dan."""
+    def isaret(k: int) -> bool:
+        return bool(surface_tokens[k]) and all(c in "?!…." for c in surface_tokens[k])
+
+    if not isaret(i):
+        return False
+    k = i - 1
+    while k >= 0 and isaret(k):
+        k -= 1
+    j = i + 1
+    while j < len(surface_tokens) and isaret(j):
+        j += 1
+    if not (k >= 0 and surface_tokens[k] == "(" and j < len(surface_tokens)
+            and surface_tokens[j] == ")"):
+        return False
+    grup = "".join(surface_tokens[k + 1:j])
+    if not any(c in "?!…" for c in grup) and grup.count(".") < 2:
+        return False
+    m = j + 1
+    kapanis = False
+    while m < len(surface_tokens) and surface_tokens[m] and all(
+            c in _TIRNAKLAR for c in surface_tokens[m]):
+        kapanis = not (all(c in "“‘«‹" for c in surface_tokens[m]) or m in acilislar)
+        m += 1
+    if m < len(surface_tokens) and m - 1 in satirlar:
+        return False
+    if kapanis:
+        return True
+    sonraki = surface_tokens[m] if m < len(surface_tokens) else ""
+    return not sonraki[:1].isupper()
 
 
 def _kucuk_harfle_suruyor(surface_tokens: list[str], i: int, acilislar: frozenset[int],
-                          paragraflar: frozenset[int] = frozenset()) -> bool:
+                          paragraflar: frozenset[int] = frozenset(),
+                          satirlar: frozenset[int] = frozenset()) -> bool:
     """``i``'deki işaretten sonra tümce küçük harfle sürüyor mu (``_KUCUK_HARF_SURER``)?
 
     ``? ! …`` (ya da iki ve daha çok nokta) ardından, araya giren kapanış tırnakları, kapanan
@@ -214,7 +309,13 @@ def _kucuk_harfle_suruyor(surface_tokens: list[str], i: int, acilislar: frozense
     sırası da açabilir (``— Nasılsınız? — iyiyim.``). Art arda gelen nokta tokenları birlikte sayılır:
     boşluklu ``. . .`` de üç noktadır (2026-12-09, Efe). Tek ``.`` için yalnız araya kapanış
     tırnağı girmişse evet. Açılış tırnağı (``acilislar``) kapanış sayılmaz. Araya boş satır girmişse
-    (``paragraflar``) hayır: yeni paragraf yeni tümcedir (2026-12-09, Efe). Kapanış tırnağından
+    (``paragraflar``) hayır: yeni paragraf yeni tümcedir (2026-12-09, Efe). Küçük harfli sözcüğün
+    hemen önünde satır sonu varsa (``satirlar``) de hayır (2026-12-15, Efe): söyleşide
+    ``Anlatır mısınız?`` ve alt satırda küçük harfle başlayan yanıt (TOMA metin 24). Satır sonu
+    işaretle kapanış tırnağı arasındaysa tümce sürer: tırnağın içinde kırılmış bir satırdır.
+    Türkçe ve İngilizce köşe yazılarında bu durum 7 kez geçer, hepsinde satır sonu sözcüğün hemen
+    önünde: 4'ünde bölmek doğru (şiir dizesi, yeni tümce), 3'ünde yanlış (tırnaklı ya da üç noktalı
+    tümcenin satır sonundan kırılması: ``"…ne demek?"`` ↵ ``şeklinde…``). Kapanış tırnağından
     hemen sonra virgül geliyorsa ardından ne gelirse gelsin evet: virgül tümcenin sürdüğünü
     gösterir (``"Gel!", dedi.``, ``"Gel!", Ali dedi.``; 2026-12-09, Efe).
     """
@@ -229,8 +330,11 @@ def _kucuk_harfle_suruyor(surface_tokens: list[str], i: int, acilislar: frozense
     tirnak = govde != token
     noktalar = govde.count(".")
     k = i - 1
-    while not tirnak and set(govde) == {"."} and k >= 0 and set(surface_tokens[k]) == {"."}:
-        noktalar += len(surface_tokens[k])
+    # Önceki nokta ve üç nokta tokenları birlikte sayılır: ``… .`` ve ``…….`` da üç noktadır
+    # (2026-12-15, Efe; eskiden ``…`` sayılmadığı için ``Jim … . you know`` bölünüyordu).
+    while (not tirnak and set(govde) == {"."} and k >= 0 and surface_tokens[k]
+           and set(surface_tokens[k]) <= {".", "…"}):
+        noktalar += surface_tokens[k].count(".") + 3 * surface_tokens[k].count("…")
         k -= 1
     j = i + 1
     while j < len(surface_tokens) and j not in acilislar and surface_tokens[j] and all(
@@ -241,7 +345,7 @@ def _kucuk_harfle_suruyor(surface_tokens: list[str], i: int, acilislar: frozense
         j += 1
     if tur == "nokta" and noktalar >= 2:
         tur = "soru_unlem_uc"
-    if j >= len(surface_tokens) or any(k in paragraflar for k in range(i, j)):
+    if j >= len(surface_tokens) or any(k in paragraflar for k in range(i, j)) or j - 1 in satirlar:
         return False
     if tirnak and surface_tokens[j].startswith(","):
         return True
@@ -295,6 +399,15 @@ def _dizi_yerinde(surface_tokens: list[str], i: int, parcalar: tuple[str, ...], 
     return True
 
 
+def _cok_parcali_bitirmez(surface_tokens: list[str], i: int) -> bool:
+    """``i``'deki ``.`` ``BITIRMEZ``deki çok parçalı bir kısaltmanın son noktası mı
+    (``Arş. Gör.``; 2026-12-15, Efe)?"""
+    aday = surface_tokens[i - 1].rsplit("-", 1)[-1] + "."
+    return any(parcalar[-1] == aday and " ".join(parcalar) in BITIRMEZ
+               and _dizi_yerinde(surface_tokens, i, parcalar, len(parcalar) - 1)
+               for parcalar in COK_PARCALI)
+
+
 def _kisaltma_turu(surface_tokens: list[str], i: int) -> str | None:
     """``i``'deki ``.`` listedeki bir kısaltmanın noktası mı (``abbreviations``, harfe duyarlı)?
 
@@ -319,6 +432,28 @@ def _kisaltma_turu(surface_tokens: list[str], i: int) -> str | None:
     return "tek" if aday in TEK_PARCALI else None
 
 
+def _ingilizce_kisaltma_suruyor(surface_tokens: list[str], i: int) -> bool:
+    """``i``'deki ``.`` İngilizce listedeki bir kısaltmanın noktası ve tümce sürüyor mu (2026-12-15,
+    Efe)? ``EN_BITIRMEZ``: her zaman; ``EN_RAKAM``: ardından rakam gelirse; ``EN_KUCUK_HARF``:
+    ardından rakam ya da küçük harf gelirse. Araya giren ayraç ve işaret atlanır
+    (``Smith et al. (2020) found``). Harfe duyarlı."""
+    if i == 0 or surface_tokens[i] != ".":
+        return False
+    aday = surface_tokens[i - 1] + "."
+    if aday == "al." and i >= 2 and surface_tokens[i - 2] == "et":
+        aday = "et al."
+    if aday in EN_BITIRMEZ:
+        return True
+    sonraki = _sonraki_sozcuk(surface_tokens, i)
+    if sonraki is None:
+        return False
+    if aday in EN_RAKAM:
+        return sonraki[0].isdigit()
+    if aday in EN_KUCUK_HARF:
+        return sonraki[0].isdigit() or (sonraki[0].isalpha() and sonraki[0].islower())
+    return False
+
+
 def _paragraf_suruyor(son: str, sonraki: str, kosullu: str) -> bool:
     """Paragraf sonunda açık kalan tümce sonraki paragrafta sürüyor mu (2026-12-09, Efe).
 
@@ -334,12 +469,86 @@ def _paragraf_suruyor(son: str, sonraki: str, kosullu: str) -> bool:
     return son[-1].isalpha() and sonraki[0].isalpha() and sonraki[0].islower()
 
 
+def _cift_acilis(surface_tokens: list[str], k: int, acilislar: frozenset[int]) -> bool:
+    """``k``'deki token çift tırnak açılışı mı: ``“``, ``«`` ya da açılış olan düz ``"``."""
+    token = surface_tokens[k]
+    return (token == '"' and k in acilislar) or (bool(token) and all(c in "“«" for c in token))
+
+
+def _cift_kapanis(surface_tokens: list[str], k: int, acilislar: frozenset[int]) -> bool:
+    """``k``'deki token çift tırnak kapanışı mı: harfsiz bir token, içinde ``”``, ``»`` ya da açılış
+    olmayan düz ``"`` var (``"``, ``."``). Sözcüğün içinde harften hemen sonra gelen ``"`` ya da ``”``
+    da kapanıştır: spaCy eke ya da sonraki sözcüğe yapışan tırnağı ayırmaz (``"toplum"la``,
+    ``verirler"diye``). Köşe yazılarında bu, yanlış eşleşen 16 sınırı geri getirdi ve 2 alıntıyı doğru
+    birleştirdi (2026-12-15, Efe)."""
+    token = surface_tokens[k]
+    if not token or k in acilislar:
+        return False
+    if any(c.isalnum() for c in token):
+        return any(ch in "”\"" and i > 0 and token[i - 1].isalnum() for i, ch in enumerate(token))
+    return any(c in "”»\"" for c in token)
+
+
+def _alinti_ici_sinirlar(surface_tokens: list[str], sinirlar: list[int],
+                         acilislar: frozenset[int], paragraflar: frozenset[int],
+                         satirlar: frozenset[int]) -> set[int]:
+    """Çok tümceli alıntının kalkan iç sınırları (``_ALINTI_TEK_TUMCE``; 2026-12-15, Efe).
+
+    Her çift tırnak açılışı için kapanış aynı paragrafta aranır; araya başka bir açılış girerse
+    eşleşme yoktur. Alıntı iki noktadan hemen sonra açılıyorsa ya da kapanıştan sonra (kapanış
+    tırnakları, ayraçlar ve işaretler atlanarak) tümce virgülle ya da küçük harfle sürüyorsa, açılışla
+    kapanış arasındaki sınırlar kalkar. Ardından alıntının içinde sözcük gelmeyen sınır kalır: iki
+    noktalı alıntının son noktası alıntının sonudur. Küçük harfli sözcüğün hemen önünde satır sonu ya
+    da boş satır varsa tümce sürmez (``_kucuk_harfle_suruyor`` gibi). Tek tırnak (``'``) kesme
+    işaretiyle karıştığı için alınmaz."""
+    if not sinirlar:
+        return set()
+    n = len(surface_tokens)
+    sozcuk = [any(c.isalnum() for c in t) for t in surface_tokens]
+    kalkan: set[int] = set()
+    o = 0
+    while o < n:
+        if not _cift_acilis(surface_tokens, o, acilislar):
+            o += 1
+            continue
+        c = None
+        for k in range(o + 1, n):
+            if k - 1 in paragraflar or _cift_acilis(surface_tokens, k, acilislar):
+                break
+            if _cift_kapanis(surface_tokens, k, acilislar):
+                c = k
+                break
+        if c is None:
+            o += 1
+            continue
+        iki_nokta = o > 0 and surface_tokens[o - 1].endswith(":")
+        suruyor = False
+        if not iki_nokta:
+            j = c + 1
+            while j < n and j not in acilislar and surface_tokens[j] and all(
+                    ch in _KAPANAN_TIRNAK or ch in ".?!…)]" for ch in surface_tokens[j]):
+                j += 1
+            if (j < n and not any(k in paragraflar for k in range(c, j))
+                    and j - 1 not in satirlar):
+                ilk = surface_tokens[j][:1]
+                suruyor = surface_tokens[j].startswith(",") or (ilk.isalpha() and ilk.islower())
+        if iki_nokta or suruyor:
+            son_sozcuk = next((x for x in range(c - 1, o, -1) if sozcuk[x]), o)
+            for b in sinirlar[bisect_right(sinirlar, o):bisect_left(sinirlar, son_sozcuk)]:
+                kalkan.add(b)
+        o = c + 1
+    return kalkan
+
+
 def _sinirlar(surface_tokens: list[str], isaretler: str, lang: str,
               kosullu: str = "", dogrudan_konusma: bool = False,
               kucuk_harf_surer: bool = False,
               acilislar: frozenset[int] = frozenset(),
               paragraflar: frozenset[int] = frozenset(),
-              paragraf_biter: bool = False) -> tuple[list[int], bool]:
+              paragraf_biter: bool = False,
+              satirlar: frozenset[int] = frozenset(),
+              ayrac_isareti: bool = False,
+              alinti_tek_tumce: bool = False) -> tuple[list[int], bool]:
     """Cümle bitiren işaret tokenlarının indeksleri ve metnin açık cümleyle bitip bitmediği.
 
     ``dogrudan_konusma``: tırnak içindeki doğrudan konuşma küçük harfle sürüyorsa tümce bitmez
@@ -349,7 +558,11 @@ def _sinirlar(surface_tokens: list[str], isaretler: str, lang: str,
     ``acilislar``: açılış tırnağı olan düz tırnakların indeksleri; ``paragraflar``: ardından boş
     satır gelen tokenların indeksleri (``_metin_bilgisi``). Türkçede kısaltmanın noktası,
     ardından boş satır geliyorsa her kuralda tümce bitirir. ``paragraf_biter``: açık tümce
-    paragraf sonunda biter (``_PARAGRAF_BITIRIR``); istisnalar ``_paragraf_suruyor``da."""
+    paragraf sonunda biter (``_PARAGRAF_BITIRIR``); istisnalar ``_paragraf_suruyor``da.
+    ``satirlar``: ardından satır sonu gelen tokenların indeksleri; küçük harfli sözcüğün hemen
+    önünde satır sonu varsa küçük harf tümceyi sürdürmez (2026-12-15, Efe). ``ayrac_isareti``:
+    ayraç içindeki ``? ! …`` tümce bitirmez (``_AYRAC_ISARETI``). ``alinti_tek_tumce``: çok tümceli
+    alıntı tek tümcedir (``_ALINTI_TEK_TUMCE``, ``_alinti_ici_sinirlar``)."""
     sinirlar: list[int] = []
     acik = False
     onceki = ""
@@ -380,7 +593,10 @@ def _sinirlar(surface_tokens: list[str], isaretler: str, lang: str,
                 # spaCy keeps "1953." as one token, so its dot never reaches the check below.
                 elif lang == "tr" and "." in isaretler and token.endswith("."):
                     sonraki = _sonraki_sozcuk(surface_tokens, i)
-                    if sonraki is not None and _sayi_tumce_sonu(token[:-1], onceki_sozcuk, sonraki):
+                    madde = (i == 0 or surface_tokens[i - 1][-1:] in _MADDE_ONCESI
+                             or i - 1 in satirlar)
+                    if sonraki is not None and _sayi_tumce_sonu(token[:-1], onceki_sozcuk, sonraki,
+                                                                madde):
                         sinirlar.append(i)
                         acik = False
             continue
@@ -389,15 +605,21 @@ def _sinirlar(surface_tokens: list[str], isaretler: str, lang: str,
         if any(c in isaretler for c in token):
             if dogrudan_konusma and _dogrudan_konusma_suruyor(surface_tokens, i):
                 continue
+            if ayrac_isareti and _ayrac_ici_isaret(surface_tokens, i, satirlar, acilislar):
+                continue
             if kucuk_harf_surer and _kucuk_harfle_suruyor(surface_tokens, i, acilislar,
-                                                          paragraflar):
+                                                          paragraflar, satirlar):
                 continue
             # Virgülden önceki nokta tümce bitirmez: kısaltmanın, sıra sayısının ya da üç noktanın
             # noktasıdır (``Ford Motor Co., Detroit``, ``İş Bankası Yay., 2008``; 2026-12-09, Efe).
             if (set(token) == {"."} and i + 1 < len(surface_tokens)
                     and surface_tokens[i + 1].startswith(",")):
                 continue
-            if token == "." and _liste_numarasi(surface_tokens, i, isaretler):
+            # Liste numarasının önündeki işaret tümce bitirmiş olmalı: kısaltmanın noktasından sonra
+            # gelen sayı liste numarası değildir (``See Fig. 3. Next``; 2026-12-15, Efe).
+            if token == "." and _liste_numarasi(surface_tokens, i, isaretler) and (
+                    i < 2 or ":" in surface_tokens[i - 2]
+                    or (bool(sinirlar) and sinirlar[-1] == i - 2)):
                 continue
             if (lang == "tr" and token == "." and i >= 2
                     and surface_tokens[i - 2] in _BEFORE_SPLIT_ORDINAL
@@ -422,13 +644,17 @@ def _sinirlar(surface_tokens: list[str], isaretler: str, lang: str,
             if lang == "tr" and token == "." and not paragraf_sonu:
                 tur = _kisaltma_turu(surface_tokens, i)
                 if tur == "ic" or (tur == "tek" and surface_tokens[i - 1].rsplit("-", 1)[-1] + "."
-                                   in BITIRMEZ):
+                                   in BITIRMEZ) or (tur == "son" and _cok_parcali_bitirmez(
+                                       surface_tokens, i)):
                     continue
                 if tur is not None:
                     sonraki = _sonraki_sozcuk(surface_tokens, i)
                     if sonraki is not None and (sonraki[0].isdigit() or (
                             sonraki[0].isalpha() and sonraki[0].islower())):
                         continue
+            if (lang == "en" and token == "." and not paragraf_sonu
+                    and _ingilizce_kisaltma_suruyor(surface_tokens, i)):
+                continue
         elif kosullu and any(c in kosullu for c in token):
             if not _yeni_cumle_basliyor(surface_tokens[i + 1] if i + 1 < len(surface_tokens) else None):
                 continue
@@ -436,12 +662,16 @@ def _sinirlar(surface_tokens: list[str], isaretler: str, lang: str,
             continue
         sinirlar.append(i)
         acik = False
+    if alinti_tek_tumce:
+        kalkan = _alinti_ici_sinirlar(surface_tokens, sinirlar, acilislar, paragraflar, satirlar)
+        sinirlar = [b for b in sinirlar if b not in kalkan]
     return sinirlar, acik
 
 
 def cumle_sayisi(surface_tokens: list[str], isaretler: str, lang: str, kosullu: str = "",
                  dogrudan_konusma: bool = False, kucuk_harf_surer: bool = False,
-                 metin: str | None = None, paragraf_biter: bool = False) -> int:
+                 metin: str | None = None, paragraf_biter: bool = False,
+                 ayrac_isareti: bool = False, alinti_tek_tumce: bool = False) -> int:
     """``isaretler``den biriyle biten cümle sayısı; işaretsiz biten metin +1.
 
     Ardışık işaret tokenları (``?!``, ``."``) tek sınırdır. spaCy'nin tek token
@@ -464,31 +694,38 @@ def cumle_sayisi(surface_tokens: list[str], isaretler: str, lang: str, kosullu: 
     ``paragraf_biter``: paragraf sonu tümce sonudur (varsayılan kural, ``_PARAGRAF_BITIRIR``);
     ``metin`` gerekir. Paragraf iki noktayla bitiyorsa iki nokta kuralı karar verir; virgülle
     bitiyorsa ya da harfle bitip sonraki paragraf küçük harfle başlıyorsa tümce sürer.
+    ``ayrac_isareti``: ayraç içindeki ``? ! …`` tümce bitirmez (yalnız ``complex``, ``_AYRAC_ISARETI``).
+    ``alinti_tek_tumce``: çok tümceli alıntı tek tümcedir (yalnız ``complex``,
+    ``_ALINTI_TEK_TUMCE``); düz tırnaklar için ``metin`` gerekir.
     """
-    acilislar, paragraflar = (_metin_bilgisi(metin, surface_tokens) if metin is not None
-                              else (frozenset(), frozenset()))
+    acilislar, paragraflar, satirlar = (_metin_bilgisi(metin, surface_tokens) if metin is not None
+                                        else (frozenset(), frozenset(), frozenset()))
     sinirlar, acik = _sinirlar(surface_tokens, isaretler, lang, kosullu, dogrudan_konusma,
-                               kucuk_harf_surer, acilislar, paragraflar, paragraf_biter)
+                               kucuk_harf_surer, acilislar, paragraflar, paragraf_biter, satirlar,
+                               ayrac_isareti, alinti_tek_tumce)
     return len(sinirlar) + (1 if acik else 0)
 
 
 def kural_cumleleri(surface_tokens: list[str], lang: str,
-                    metin: str | None = None) -> list[list[str]]:
-    """Varsayılan kuralla cümle listesi; birleştirilince ``surface_tokens``'i verir.
+                    metin: str | None = None, kume: str = "varsayilan") -> list[list[str]]:
+    """Genel kuralla cümle listesi; birleştirilince ``surface_tokens``'i verir.
 
-    Sınırlar ``cumle_sayisi(..., "varsayilan")`` ile aynı koddan gelir. Sınırdan sonra gelen
+    ``kume``: ``"varsayilan"`` (``complex``) ya da ``"basic"`` (``SENTENCE_RULES``). Sınırlar
+    ``cumle_sayisi`` ile aynı koddan gelir. Sınırdan sonra gelen
     işaret tokenları (kapanış tırnağı ``."``) önceki cümlede kalır; yalnız açılış karakterleri
     (``“ ‘ « ( [`` ve tireler) sonraki cümleyi başlatır. Düz ``"`` ve ``'`` açılışsa (önünde boşluk
     var, arkasında yok; ``metin`` verildiyse) o da sonraki cümleye geçer, yoksa öncekinde kalır.
-    ``metin`` verildiyse araya boş satır giren yerde küçük harf tümceyi sürdürmez.
+    ``metin`` verildiyse küçük harfli sözcüğün önünde satır sonu varsa küçük harf tümceyi
+    sürdürmez.
     Sınır hiç yoksa tek cümledir; boş girdi için ``[]``.
     """
-    acilislar, paragraflar = (_metin_bilgisi(metin, surface_tokens) if metin is not None
-                              else (frozenset(), frozenset()))
-    sinirlar, _ = _sinirlar(surface_tokens, _CUMLE_SONU["varsayilan"], lang,
-                            _CUMLE_KOSULLU["varsayilan"], _DOGRUDAN_KONUSMA["varsayilan"],
-                            _KUCUK_HARF_SURER["varsayilan"], acilislar, paragraflar,
-                            _PARAGRAF_BITIRIR["varsayilan"])
+    acilislar, paragraflar, satirlar = (_metin_bilgisi(metin, surface_tokens) if metin is not None
+                                        else (frozenset(), frozenset(), frozenset()))
+    sinirlar, _ = _sinirlar(surface_tokens, _CUMLE_SONU[kume], lang,
+                            _CUMLE_KOSULLU[kume], _DOGRUDAN_KONUSMA[kume],
+                            _KUCUK_HARF_SURER[kume], acilislar, paragraflar,
+                            _PARAGRAF_BITIRIR[kume], satirlar, _AYRAC_ISARETI[kume],
+                            _ALINTI_TEK_TUMCE[kume])
     n = len(surface_tokens)
     cumleler: list[list[str]] = []
     bas = 0

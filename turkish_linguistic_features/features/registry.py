@@ -1,4 +1,4 @@
-"""Öznitelik registry — 206 statik anahtarın tek doğruluk kaynağı (T19).
+"""Öznitelik registry — 212 statik anahtarın tek doğruluk kaynağı (T19).
 
 ``describe_feature(key)`` bir anahtar hakkında bilinen her şeyi tek çağrıda
 döndürür: ne ölçtüğü, nasıl hesaplandığı, hangi ölçekte olduğu, hangi
@@ -6,7 +6,7 @@ döndürür: ne ölçtüğü, nasıl hesaplandığı, hangi ölçekte olduğu, h
 kadar metin gerektirdiği ve künyesi. Kullanıcı üç ayrı sözlüğe bakmak zorunda
 kalmasın diye tek giriş noktası budur.
 
-Taban şema **TR 230 · EN 201**: 206 statik anahtardan dile özgü olanlar (TR 198, EN 169)
+Taban şema **TR 236 · EN 202**: 212 statik anahtardan dile özgü olanlar (TR 204, EN 170)
 + iki dilde aynı 32 ``char_*``.
 ``custom_ngrams`` istenmedikçe anahtar üretmez, bu yüzden toplama girmez.
 13 grup = 11 statik + 2 önekle eşleşen: ``chars`` (her zaman aynı 32 harf) ve

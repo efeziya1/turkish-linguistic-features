@@ -59,6 +59,12 @@ class FeatureParams:
     long_sent_threshold: int | None = None
     # bağımlılık ayrıştırma
     max_parse_depth: int = 20
+    # Genel tümce kuralı (2026-12-15, Efe): "basic" (varsayılan; yalnız noktalama) ya da "complex"
+    # (küçük harfle devam, boş satır, ayraç içi işaret ve çok tümceli alıntı kuralları açık). Bütün
+    # aracın tümcesi bu kuraldan gelir: Akana'ya giden tümceler, tümce ve sözcük sayıları, genel
+    # kuralı kullanan okunabilirlik formülleri. Kaynağın kendi kuralını izleyen formüller (Flesch,
+    # Çetinkaya-Uzun, Rix) etkilenmez. Ayrıntı ``units.sentences.SENTENCE_RULES``.
+    sentence_rule: str = "basic"
 
     def __post_init__(self) -> None:
         """Every field is checked here, so a wrong value fails at once and names its field
@@ -72,6 +78,12 @@ class FeatureParams:
         for ad in ("short_sent_threshold", "long_sent_threshold"):
             if getattr(self, ad) is not None:
                 _whole_number(self, ad, 1)
+        mesaj = (f"sentence_rule must be 'basic' or 'complex' (default 'basic'), "
+                 f"not {self.sentence_rule!r}")
+        if not isinstance(self.sentence_rule, str):
+            raise TypeError(mesaj)
+        if self.sentence_rule not in ("basic", "complex"):
+            raise ValueError(mesaj)
         _number(self, "mtld_threshold", "between 0 and 1, exclusive",
                 lambda x: 0 < x < 1)
         _number(self, "brunet_w_a", "above 0", lambda x: x > 0)

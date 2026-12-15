@@ -20,10 +20,11 @@ import csv
 import warnings
 from pathlib import Path
 
-from ._checks import _check_segmenting, _check_text, _is_list_like
+from ._checks import _check_params, _check_segmenting, _check_text, _is_list_like
 from .alphabet import _dil_denetle, _gorunmezleri_sil, _kucuk_harf
 from .exceptions import LinguisticFeaturesError
-from .units.sentences import kural_cumleleri
+from .params import DEFAULT_PARAMS, FeatureParams
+from .units.sentences import SENTENCE_RULES, kural_cumleleri
 from .units.words import tumce_kesimleri, word_units
 
 __all__ = ["segment_text", "save_csv"]
@@ -35,7 +36,8 @@ _TITLE_KEYS = ("source", "kaynak", "başlık", "title", "book", "file")
 
 
 def segment_text(text: str, segment_size: int = 1000, min_fill: float = 1.0,
-                 unit: str = "word", lang: str = "tr") -> list[str]:
+                 unit: str = "word", lang: str = "tr",
+                 params: FeatureParams | None = None) -> list[str]:
     """Metni sabit büyüklükte parçalara böler.
 
     ``unit="word"`` kütüphanenin **varsayılan sözcüğünü** sayar: boşlukla ayrılan,
@@ -69,6 +71,9 @@ def segment_text(text: str, segment_size: int = 1000, min_fill: float = 1.0,
     lang
         Metnin dili. Sözcük kuralı dile göre küçük farklar taşır (Türkçede
         ``3.`` sıra sayısı tek sözcüktür).
+    params
+        Yalnız ``sentence_rule`` okunur: sözcüğün içine düşen tümce sonları ``analyze``'daki
+        kuralla bulunur (``FeatureParams(sentence_rule="basic")``).
 
     Returns
     -------
@@ -82,10 +87,13 @@ def segment_text(text: str, segment_size: int = 1000, min_fill: float = 1.0,
         gives the install command.
     """
     _check_text(text)
-    return _segment(text, segment_size, min_fill, unit, lang, None)
+    _check_params(params)
+    return _segment(text, segment_size, min_fill, unit, lang, None,
+                    SENTENCE_RULES[(params or DEFAULT_PARAMS).sentence_rule])
 
 
-def _sentence_cuts(text: str, lang: str, model: str | None) -> list[int]:
+def _sentence_cuts(text: str, lang: str, model: str | None,
+                   kume: str = "varsayilan") -> list[int]:
     """Where the sentence rule ends a sentence inside a whitespace unit, as ``analyze`` finds
     them (``units.words.tumce_kesimleri``). ``model`` is the spaCy model ``analyze`` will use.
 
@@ -98,7 +106,7 @@ def _sentence_cuts(text: str, lang: str, model: str | None) -> list[int]:
 
     temiz = _gorunmezleri_sil(text)
     tokens = _get_preprocessor(lang, model).tokenize(temiz)
-    kesimler = tumce_kesimleri(temiz, kural_cumleleri(tokens, lang, metin=temiz))
+    kesimler = tumce_kesimleri(temiz, kural_cumleleri(tokens, lang, metin=temiz, kume=kume))
     if temiz == text:
         return kesimler
     konum = [i for i, c in enumerate(text) if _gorunmezleri_sil(c)]    # text index of each kept char
@@ -106,7 +114,7 @@ def _sentence_cuts(text: str, lang: str, model: str | None) -> list[int]:
 
 
 def _segment(text: str, segment_size: int, min_fill: float, unit: str, lang: str,
-             model: str | None) -> list[str]:
+             model: str | None, kume: str = "varsayilan") -> list[str]:
     """``segment_text`` with the spaCy ``model`` to read sentence ends with; ``analyze_corpus``
     passes the model it analyses with."""
     _check_segmenting(segment_size, min_fill, unit)
@@ -115,13 +123,13 @@ def _segment(text: str, segment_size: int, min_fill: float, unit: str, lang: str
         parcalar = [(text[i:i + segment_size], len(text[i:i + segment_size]))
                     for i in range(0, len(text), segment_size)]
     else:
-        kesimler = _sentence_cuts(text, lang, model)
+        kesimler = _sentence_cuts(text, lang, model, kume)
         kelimeler = [(bas, son) for _, kelime_mi, bas, son in word_units(text, lang, kesimler)
                      if kelime_mi]
         parcalar = []
         for i in range(0, len(kelimeler), segment_size):
-            kume = kelimeler[i:i + segment_size]
-            parcalar.append((text[kume[0][0]:kume[-1][1]], len(kume)))
+            parca = kelimeler[i:i + segment_size]
+            parcalar.append((text[parca[0][0]:parca[-1][1]], len(parca)))
 
     esik = segment_size * min_fill
     return [metin for metin, n in parcalar if n >= esik and metin.strip()]
@@ -235,7 +243,8 @@ def _klasor_kayitlari(kok: Path) -> list[tuple[str, str, str]]:
 
 def _load_corpus(path: str | Path, segment_size: int | None = None,
                  min_fill: float = 1.0, unit: str = "word",
-                 lang: str = "tr", model: str | None = None) -> list[dict[str, object]]:
+                 lang: str = "tr", model: str | None = None,
+                 kume: str = "varsayilan") -> list[dict[str, object]]:
     """Klasördeki ya da CSV'deki metinleri okur, istenirse parçalara böler.
 
     ``segment_size=None`` (varsayılan) **bölmez**: her kaynak dosya tek kayıt
@@ -303,7 +312,7 @@ def _load_corpus(path: str | Path, segment_size: int | None = None,
             kayitlar.append({"label": etiket, "source": kaynak,
                              "segment_id": 0, "text": metin})
             continue
-        parcalar = _segment(metin, segment_size, min_fill, unit, lang, model)
+        parcalar = _segment(metin, segment_size, min_fill, unit, lang, model, kume)
         for i, parca in enumerate(parcalar):
             kayitlar.append({"label": etiket, "source": kaynak,
                              "segment_id": i, "text": parca})

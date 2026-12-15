@@ -31,6 +31,8 @@ from .features.extractor import (
 )
 from .features.phonetic import _cmudict_denetle
 from .features.syntactic import _obekleri_denetle
+from .params import DEFAULT_PARAMS
+from .units.sentences import SENTENCE_RULES
 
 if TYPE_CHECKING:
     from .params import FeatureParams
@@ -49,6 +51,11 @@ __all__ = ["analyze", "ngram_matches", "text_units"]
 # başlangıç isteyen test bu sözlüğü doğrudan ``clear()`` eder; public bir
 # fonksiyon gerekmiyor.
 _preprocessor_cache: dict[tuple[str, str | None], Preprocessor] = {}
+
+
+def _kume(params: FeatureParams | None) -> str:
+    """The sentence rule's key in ``units.sentences`` for ``params.sentence_rule``."""
+    return SENTENCE_RULES[(params or DEFAULT_PARAMS).sentence_rule]
 
 
 def _get_preprocessor(lang: str, model: str | None) -> Preprocessor:
@@ -124,7 +131,7 @@ def analyze(text: str, lang: str = "tr", model: str | None = None,
     Returns
     -------
     dict[str, float]
-        Öznitelik anahtarı → değer. Taban şema Türkçede 230, İngilizcede 201
+        Öznitelik anahtarı → değer. Taban şema Türkçede 236, İngilizcede 202
         anahtar; ``custom_ngrams`` verilirse üstüne sütun eklenir.
 
     Raises
@@ -149,7 +156,8 @@ def analyze(text: str, lang: str = "tr", model: str | None = None,
         custom_ngrams = _as_phrases(custom_ngrams)
         _obekleri_denetle(custom_ngrams, lang)
 
-    islenmis = _get_preprocessor(lang, model).process(text, show_progress=show_progress)
+    islenmis = _get_preprocessor(lang, model).process(text, show_progress=show_progress,
+                                                      kume=_kume(params))
     with warnings.catch_warnings():
         if not warn:
             warnings.simplefilter("ignore", MissingDependencyWarning)
@@ -161,7 +169,8 @@ def analyze(text: str, lang: str = "tr", model: str | None = None,
 
 
 def ngram_matches(text: str, phrase: list[str] | int, lang: str = "tr",
-                  model: str | None = None, top: int | None = None) -> dict[str, int]:
+                  model: str | None = None, top: int | None = None,
+                  params: FeatureParams | None = None) -> dict[str, int]:
     """Bir ``custom_ngrams`` öbeğinin metinde neyle eşleştiği, sıklıklarıyla.
 
     When ``phrase`` is a whole number ``n`` instead of a list, every run of ``n`` words in
@@ -174,7 +183,8 @@ def ngram_matches(text: str, phrase: list[str] | int, lang: str = "tr",
     herhangi bir sözcükle, tamamı BÜYÜK harfle yazılmış öteki bir öge (``EV``) lemması ``ev``
     olan herhangi bir sözcükle (``eve``, ``evdeki``) eşleşir; sonuna ``+`` konursa (``EV+``)
     ``ev``'den türemiş sözcüklerle de (``evli``). Eşleşme tümce sınırını aşmaz.
-    Değerlerin toplamı o öbeğin ``ngram_{...}_count`` değeridir.
+    Değerlerin toplamı o öbeğin ``ngram_{...}_count`` değeridir. ``params``: yalnız
+    ``sentence_rule`` okunur; eşleşmeler ``analyze``'ınkiyle aynı tümcelerde aranır.
 
     Returns
     -------
@@ -216,8 +226,9 @@ def ngram_matches(text: str, phrase: list[str] | int, lang: str = "tr",
                         f"such as 2 for every two-word sequence, not {phrase!r}")
     if top is not None:
         _check_positive_int(top, "top")
-    islenmis = _get_preprocessor(lang, model).process(text)
-    cumleler = _ngram_cumleleri(**islenmis.to_dict())
+    _check_params(params)
+    islenmis = _get_preprocessor(lang, model).process(text, kume=_kume(params))
+    cumleler = _ngram_cumleleri(**islenmis.to_dict(), kume=_kume(params))
     if uzunluk is not None:
         sonuc = word_ngram_frequencies(cumleler, uzunluk, lang)
     else:
@@ -225,7 +236,8 @@ def ngram_matches(text: str, phrase: list[str] | int, lang: str = "tr",
     return sonuc if top is None else dict(list(sonuc.items())[:int(top)])
 
 
-def text_units(text: str, lang: str = "tr", model: str | None = None) -> TextUnits:
+def text_units(text: str, lang: str = "tr", model: str | None = None,
+               params: FeatureParams | None = None) -> TextUnits:
     """Metnin sözcükleri, sözlükbirimleri, sözcük türleri, seslemleri ve tümceleri, ayrı listeler.
 
     Birimler ``analyze``'ın saydığı birimlerin kendisidir: ``len(units["words"])``
@@ -243,6 +255,9 @@ def text_units(text: str, lang: str = "tr", model: str | None = None) -> TextUni
         her tümcenin sözcükleri; art arda eklenince ``"words"`` olur. Boş metinde beş liste de
         boş.
 
+    ``params``: yalnız ``sentence_rule`` okunur; tümceler ``analyze``'ınkiyle aynı olsun diye
+    (``FeatureParams(sentence_rule="basic")``).
+
     Raises
     ------
     ValueError
@@ -258,5 +273,6 @@ def text_units(text: str, lang: str = "tr", model: str | None = None) -> TextUni
     """
     _check_text(text)
     _dil_denetle(lang)
-    islenmis = _get_preprocessor(lang, model).process(text)
-    return _metin_birimleri(**islenmis.to_dict())
+    _check_params(params)
+    islenmis = _get_preprocessor(lang, model).process(text, kume=_kume(params))
+    return _metin_birimleri(**islenmis.to_dict(), kume=_kume(params))
