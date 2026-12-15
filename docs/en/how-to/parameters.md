@@ -1,7 +1,7 @@
 # Change the thresholds
 
 Window sizes, thresholds and sample counts live in `FeatureParams`. These are the
-parameters; the tool has 22, and you can change all of them.
+parameters; the tool has 23, and you can change all of them.
 
 ## Usage
 
@@ -53,6 +53,7 @@ columns ([Threshold calibration](../../threshold-calibration.md)).
 | `short_sent_threshold` | TR **4** · EN **8** | `short_sent_ratio` |
 | `long_sent_threshold` | TR **17** · EN **32** | `long_sent_ratio` |
 | `max_parse_depth` | 20 | `parse_depth_mean` |
+| `sentence_rule` | `complex` | every feature that rests on sentences ([Sentence rule](#sentence-rule)) |
 
 `akana_verb_suffix_diversity` draws 10 verbs at random from the text, counts the different
 morphemes among them, and averages this count over many draws. The three `verb_suffix_*`
@@ -68,12 +69,39 @@ fields set the size of a draw, the number of draws and the random seed.
     - `mtld_threshold` must be between 0 and 1.
     - `vocd_sample_min` must not exceed `vocd_sample_max`.
     - The short sentence threshold must not exceed the long one.
+    - `sentence_rule` must be `basic` or `complex`.
 
     If a rule fails, an error is raised. The message names the field and its default:
 
     ```text
     ValueError: mattr_window must be a whole number of at least 1 (default 50), not 0
     ```
+
+## Sentence rule
+
+`sentence_rule` sets where a sentence ends. Both rules share `.` `?` `!` `…`, the conditional `:`
+and the rules for abbreviations and numbers. `complex` (the default) adds three rules that read the
+context: a word starting with a lowercase letter after `?`, `!` or `…` continues the sentence, a
+blank line ends it, and a mark in brackets (`önemli(!)`) does not end it. In `basic` all three are
+off: sentences end by punctuation alone ([Sentence](../explanation/concepts.md#sentence)).
+
+```python
+metin = '"Gel!" dedi. Geliyor musun? diye sordu.'
+for kural in ("complex", "basic"):
+    oz = tlf.analyze(metin, lang="tr", params=tlf.FeatureParams(sentence_rule=kural))
+    print(kural, oz["sent_count"])
+```
+
+```text
+complex 2.0
+basic 4.0
+```
+
+The choice affects every result that rests on sentences: the sentence count and lengths, the
+readability formulas that use the general rule, Kalyoncu's formulas and, in Turkish, Akana's
+analysis. Formulas whose source defines the sentence (Flesch, Flesch-Kincaid, Çetinkaya-Uzun,
+RIX) are not affected. `text_units`, `ngram_matches`, `segment_text` and `analyze_corpus` take
+`params` too, so they use the same sentences.
 
 ## Which feature depends on which parameter
 
@@ -85,4 +113,6 @@ tlf.describe_feature("mattr")["params"]
 ('mattr_window',)
 ```
 
-An empty value, `()`, means the feature depends on no parameter.
+An empty value, `()`, means the feature depends on none of the parameters in this list.
+`sentence_rule` is not listed: it affects every feature that rests on sentences
+([Sentence rule](#sentence-rule)).

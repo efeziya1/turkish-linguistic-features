@@ -1,7 +1,7 @@
 # Eşikleri değiştirmek
 
 Pencere boyları, eşikler (İng. *thresholds*) ve örneklem sayıları `FeatureParams` içinde
-durur. Bunlara parametre (İng. *parameter*) denir; araçta 22 parametre var ve hepsi
+durur. Bunlara parametre (İng. *parameter*) denir; araçta 23 parametre var ve hepsi
 değiştirilebilir.
 
 ## Kullanım
@@ -53,6 +53,7 @@ değişir. Bu iki eşik, köşe yazılarındaki tümce uzunluklarına göre beli
 | `short_sent_threshold` | TR **4** · EN **8** | `short_sent_ratio` |
 | `long_sent_threshold` | TR **17** · EN **32** | `long_sent_ratio` |
 | `max_parse_depth` | 20 | `parse_depth_mean` |
+| `sentence_rule` | `complex` | tümceye dayanan bütün öznitelikler ([Tümce kuralı](#tumce-kurali)) |
 
 `akana_verb_suffix_diversity`, metnin eylemlerinden rastgele 10'ar eylem seçip her seçimde
 kaç farklı biçimbirim görüldüğünü sayar ve bunun ortalamasını verir. Üç `verb_suffix_*` alanı bu
@@ -68,12 +69,39 @@ seçimin boyunu, sayısını ve rastgeleliğin tohumunu belirler.
     - `mtld_threshold` 0 ile 1 arasında olmalı.
     - `vocd_sample_min`, `vocd_sample_max`'tan büyük olmamalı.
     - Kısa tümce eşiği uzun tümce eşiğinden büyük olmamalı.
+    - `sentence_rule` `basic` ya da `complex` olmalı.
 
     Bir kural tutmazsa hata verilir. İleti alanın adını ve varsayılan değerini söyler:
 
     ```text
     ValueError: mattr_window must be a whole number of at least 1 (default 50), not 0
     ```
+
+## Tümce kuralı
+
+`sentence_rule` tümcenin nerede bittiğini belirler. İki kural `.` `?` `!` `…` işaretlerini, koşullu
+`:`'yı, kısaltma ve sayı kurallarını paylaşır. `complex` (varsayılan) bunlara üç bağlamsal kural
+ekler: `?`, `!` ya da `…`'dan sonra küçük harfle başlayan sözcük tümcenin devamıdır, boş satır
+tümceyi bitirir, ayraç içindeki işaret (`önemli(!)`) tümce bitirmez. `basic`te üçü de kapalıdır:
+tümce yalnız noktalamaya göre biter ([Tümce](../aciklama/kavramlar.md#tumce)).
+
+```python
+metin = '"Gel!" dedi. Geliyor musun? diye sordu.'
+for kural in ("complex", "basic"):
+    oz = tlf.analyze(metin, lang="tr", params=tlf.FeatureParams(sentence_rule=kural))
+    print(kural, oz["sent_count"])
+```
+
+```text
+complex 2.0
+basic 4.0
+```
+
+Seçim tümceye dayanan bütün sonuçları etkiler: tümce sayısı ve uzunlukları, genel kuralı kullanan
+okunabilirlik formülleri, Kalyoncu'nun formülleri ve Türkçede Akana'nın çözümlemesi. Tümceyi
+kendi kaynağı tanımlayan formüller (Flesch, Flesch-Kincaid, Çetinkaya-Uzun, RIX) bu seçimden
+etkilenmez. `text_units`, `ngram_matches`, `segment_text` ve `analyze_corpus` de `params` alır,
+böylece aynı tümceleri kullanır.
 
 ## Hangi öznitelik hangi parametreden etkilenir
 
@@ -85,4 +113,6 @@ tlf.describe_feature("mattr")["params"]
 ('mattr_window',)
 ```
 
-Boş bir değer (`()`) dönerse o öznitelik hiçbir parametreye bağlı değildir.
+Boş bir değer (`()`) dönerse o öznitelik bu listedeki parametrelerin hiçbirine bağlı değildir.
+`sentence_rule` bu listede yer almaz: tümceye dayanan bütün öznitelikleri etkiler
+([Tümce kuralı](#tumce-kurali)).

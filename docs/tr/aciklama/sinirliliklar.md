@@ -175,11 +175,13 @@ ondalıklar (`4.50` lira) saat okunur ve iki seslem eksik sayılır.
 
     Ardından nokta gelen sayı çoğu zaman sıra sayısı olarak okunur. Noktadan sonra bir sözcük ya
     da virgül geliyorsa sayı sıra sayısı okunur (`3. kat` → üçüncü kat, `2. Dünya Savaşı` →
-    ikinci). Ardından büyük harf gelen sayı şu iki durumda sıra sayısı okunmaz:
+    ikinci). Ardından büyük harf gelen sayı şu üç durumda sıra sayısı okunmaz:
 
     - dört basamaklıysa,
     - önünde `yüzde`, `bin`, `milyon`, `milyar`, `sayısı` ya da `ortalaması` sözcüklerinden biri
-      varsa.
+      varsa,
+    - ardından sıra sayısından sonra gelemeyecek bir sözcük geliyorsa (`Saat 9. Şimdi` → dokuz;
+      tümce kuralındaki liste ve madde başı koruması, [Kavramlar](kavramlar.md)).
 
     `Yıl 1953. Bunun` bin dokuz yüz elli üç, `yüzde 26. Genç` yüzde yirmi altı diye okunur.
     Metnin sonundaki `Sonuç 3.` de üç diye okunur.

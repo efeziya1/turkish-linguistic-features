@@ -118,14 +118,22 @@ Tümceyi (İng. *sentence*) bitirenler:
 - **`:`**: ardından büyük harfle başlayan bir sözcük, tırnak, çizgi ya da açılış ayracı
   geliyorsa tümce bitirir. Küçük harf ya da sayı geliyorsa (liste, açıklama, `10:30`)
   bitirmez.
-- **paragraf sonu**: boş satırdan önceki paragraf işaretsiz bitse de (ara başlık, imza) tümce
-  orada biter. Üç istisnası var. Paragraf `:` ile bitiyorsa iki nokta kuralı karar verir.
+- **paragraf sonu** (yalnız `complex`): boş satırdan önceki paragraf işaretsiz bitse de (ara
+  başlık, imza) tümce orada biter. Üç istisnası var. Paragraf `:` ile bitiyorsa iki nokta kuralı karar verir.
   Paragraf virgülle bitiyorsa tümce sürer. Paragraf harfle bitip sonraki paragraf küçük harfle
   başlıyorsa da tümce sürer.
 - **metnin sonu**: işaret olmasa da.
 
 Tümce büyük harfle başlar. Bu yüzden `?`, `!` ya da `…`'dan sonra küçük harfle başlayan bir sözcük
 gelirse tümce bitmez (`Geliyor musun? diye sordu.`).
+
+Aracın iki tümce kuralı var: `complex` (varsayılan) ve `basic`
+(`FeatureParams(sentence_rule="basic")`, [Eşikleri değiştirmek](../nasil/parametreler.md)). İkisi
+`.` `?` `!` `…` işaretlerini, koşullu `:`'yı, kısaltma ve sayı kurallarını paylaşır. `complex`
+bunlara üç bağlamsal kural ekler: küçük harf tümceyi sürdürür, boş satır tümceyi bitirir, ayraç
+içindeki işaret tümce bitirmez. Üçü derlemde çoğunlukla doğru sonuç verir, az sayıda bilinen
+yanlışları var. `basic`te üçü de kapalıdır: tümce yalnız noktalamaya göre biter. Aşağıdaki tablo
+`complex` içindir.
 
 | Metin | Tümce |
 |---|---|
@@ -141,9 +149,10 @@ gelirse tümce bitmez (`Geliyor musun? diye sordu.`).
 | `Geliyor musun? diye sordu.` | 1: `?` sonrası küçük harf |
 | `"Nereye?" Ali sordu.` | 2: kapanış tırnağından sonra büyük harf |
 | `Kapı No. 5 açık.` | 1: listedeki kısaltmadan sonra rakam |
-| `Bu önemli(!) adamları zapt eder.` | 1: kapanan ayraçtan sonra küçük harf |
+| `Bu önemli(!) adamları zapt eder.` | 1: ayraç içindeki işaret tümce bitirmez |
 | `"Gel!", Ali dedi.` | 1: kapanış tırnağından sonra virgül |
 | `St. Joseph Lisesi'ne girdi.` | 1: `St.` tümce bitirmez |
+| `Arş. Gör. Ali geldi.` | 1: unvan tümce bitirmez |
 | `Ford Motor Co., Detroit'te kuruldu.` | 1: virgülden önceki nokta |
 | `Ara başlık`, boş satır, `Metin başlıyor.` | 2: paragraf sonu |
 | `Geldi ve gitti` | 1: işaret yok, metin bitiyor |
@@ -158,7 +167,20 @@ gelirse tümce bitmez (`Geliyor musun? diye sordu.`).
     üç noktadır. Noktadan sonra küçük harfli sözcük, ancak araya kapanış tırnağı girmişse tümceyi
     sürdürür (`"Yarın gelirim." dedi.`). Kapanış tırnağından sonra virgül gelirse tümce sürer, ardından
     büyük harf gelse de (`"Gel!", Ali dedi.`). Kapanış tırnağından sonra büyük harf gelirse tümce biter.
-    Araya boş satır girmişse de biter.
+    Küçük harfli sözcük yeni bir satırın başındaysa da biter: söyleşide soru bir satırda, küçük
+    harfle başlayan yanıt alt satırda olabilir. Satır sonu işaretle kapanış tırnağı arasındaysa
+    tümce sürer.
+
+    Ayraç içinde tek başına duran `?`, `!` ya da `…` (`önemli(!)`, `Postmodern(!?)`, `bu iş (?)`)
+    tümce bitirmez: yazarın şaşkınlığını ya da kuşkusunu gösterir. Üç noktanın üç yazımı (`(…)`,
+    `(...)`, `(. . .)`) aynı davranır; tek nokta `(.)` bu kurala girmez. Ayraçtan sonraki tırnaklar
+    atlanır. Araya tırnak girmediyse ya da son atlanan tırnak açılışsa ilk harfe bakılır: büyük
+    harf tümceyi bitirir (`ses çıkmadı (!) Benim de…`, `ses çıkmadı (!) "Benim de."`), küçük harf
+    sürdürür (`Sözde (!) "barış" planı.`). Son atlanan tırnak kapanışsa tümce sürer, çünkü alıntı
+    kapanmıştır (`"Önemli (!)" dedi.`, `"Çözüm adamı (!)" Mehmet Ali…`). Ayraçtan sonra noktalama
+    gelirse karar o işaretindir: nokta bitirir, virgül sürdürür. Tırnaklardan sonraki sözcük yeni
+    bir satırın başındaysa tümce biter (`"Önemli (!)"` ↵ `dedi.`); satır sonu ayraçla kapanış
+    tırnağı arasındaysa bitmez. Bu kural yalnız `complex`te geçerlidir.
 
     Kapanış tırnağı önceki tümcede kalır, açılış tırnağı sonraki tümceye geçer. Düz tırnak (`"`,
     `'`) hem açar hem kapar. Önünde boşluk olup arkasında olmayan düz tırnak açılış sayılır.
@@ -183,20 +205,39 @@ gelirse tümce bitmez (`Geliyor musun? diye sordu.`).
       listededir. Yazıldığı gibi tanınır: `Org.` kısaltmadır, `org.` değildir. Gerçek bir sözcükle
       aynı yazılanlar (`top.`, `tel.`) ve tek harfliler listede yoktur.
     - **`St.`** ardından büyük harf gelse de tümce bitirmez, çünkü bir özel addan önce gelir
-      (`St. Petersburg`, `St. Joseph Lisesi`).
+      (`St. Petersburg`, `St. Joseph Lisesi`). Unvanlar da öyledir: `Prof.`, `Doç.`,
+      `Arş. Gör.`, `Öğr. Gör.`, `Yrd. Doç.`, `Opr.` (`Arş. Gör. Ali geldi.`).
 
     Kısaltmanın noktasından sonra boş satır geliyorsa tümce biter.
 
     İngilizcede spaCy'nin noktasıyla birlikte tek parça tuttuğu kısaltmalar (`Dr.`, `Jan.`)
-    tümce bitirmez.
+    tümce bitirmez. spaCy'nin noktasından ayırdığı kısaltmalar için üç kural var; hepsi
+    yazıldığı gibi tanınır (`Fig.` kısaltmadır, `fig.` değildir):
+
+    - **`etc.`, `et al.`, `lb.`, `lbs.`, `oz.`, `approx.`** ardından küçük harf ya da rakam gelirse
+      tümce bitirmez, büyük harf gelirse bitirir (`etc. while` tek tümce, `etc. It can` iki).
+    - **`No.`, `Nos.`, `Fig.`, `Vol.`, `pp.`, `Eq.`** yalnız ardından rakam gelirse tümce bitirmez
+      (`No. 97`); büyük harften önce `no` bir sözcüktür (`Surprised, no. He left.`).
+    - **Unvan ve rütbeler** (`Col.`, `Capt.`, `Lt.`, `Sgt.`, `Maj.`, `Adm.`, `Cpl.`, `Pvt.`, `Hon.`)
+      tümce bitirmez (`Col. Robert McCormick`).
+
+    Kısaltmanın noktasından sonra gelen sayı liste numarası sayılmaz: `See Fig. 3. Next.` iki
+    tümcedir.
 
     **Sıra sayıları**
 
     Türkçede rakamdan sonraki nokta, ardından bir sözcük geliyorsa sıra sayısının noktası sayılır
     ve tümce bitirmez (`3. kat`). Dört basamaklı sayı (`Yıl 1999. Bitti.`) ya da önünde
     `yüzde`, `bin`, `milyon`, `milyar`, `sayısı`, `ortalaması` olan sayı (`yüzde 26. Genç`) büyük harften önce tümce
-    bitirir. Bunların dışında `Toplam 3. Sonra geldi.` tek tümcedir. Yazıda `3. Sonra` ile `2. Dünya
-    Savaşı` aynı biçimdedir ve kural ikisini ayırt edemez.
+    bitirir. Noktadan sonra sıra sayısının ardından gelemeyecek bir sözcük varsa da tümce biter:
+    bağlaç, tümce başı belirteci ya da adıl (`ama`, `ancak`, `sonra`, `şimdi`, `belki`, `biz`,
+    `buna` gibi kapalı bir liste). `Toplam 3. Sonra geldi.` iki tümcedir, `2. Dünya Savaşı` tek.
+    Sayı bir madde başıysa bu son kural çalışmaz: önündeki sözcük `.`, `?`, `!`, `…`, `:`, `;`, kapanan
+    ayraç ya da tırnakla bitiyorsa, sayı satırın ya da metnin başındaysa (`Bekledim. 9. Zaten…`).
+    Sonraki sözcüğün bütün harfleri büyükse de çalışmaz (`18. BELKİ`, içindekiler). Ad başı
+    olabilen sözcükler (`Bugün`, `Yarın`, `Ben`, `Hala`) listede yoktur. Listenin dışındaki büyük
+    harfli sözcüklerde (`Toplam 3. Ali geldi.`) yazı `2. Abdülhamid`le aynı biçimdedir ve kural
+    ikisini ayırt edemez.
 
     **Liste numaraları**
 

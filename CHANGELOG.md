@@ -1,5 +1,62 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+
+- **Sentence rule as a parameter:** `FeatureParams(sentence_rule=...)`, `"complex"` (the default,
+  the rule of 0.4.0) or `"basic"`. Both share `.` `?` `!` `…`, the conditional `:` and the rules
+  for abbreviations and numbers. `complex` adds three rules that read the context: a lowercase
+  word after `?`, `!` or `…` continues the sentence (`Geliyor musun? diye sordu.` is one
+  sentence), a blank line ends it, and a mark in brackets (`önemli(!)`) does not end it. In
+  `basic` all three are off: sentences end by punctuation alone. The choice reaches every result
+  that rests on sentences: sentence counts and lengths, the readability formulas that use the
+  general rule, Kalyoncu's formulas and, in Turkish, the sentences Akana's disambiguator reads.
+  Formulas whose source defines the sentence (Flesch, Flesch-Kincaid, Çetinkaya-Uzun, RIX) are
+  not affected. `text_units`, `ngram_matches` and `segment_text` take `params` too (only
+  `sentence_rule` is read), so they split sentences the way `analyze` does. Parameters: 22 → 23.
+
+### Changed
+
+- **A mark in brackets does not end a sentence** (`complex` rule): `önemli(!) adamları`,
+  `Postmodern(!?) bir yorum`, `bu iş (?) bitti` and the three spellings of the ellipsis (`(…)`,
+  `(...)`, `(. . .)`) are one sentence each; the mark shows the writer's surprise or doubt. Quotes
+  after the bracket are skipped and the last of them decides: after an opening quote, a capital
+  ends the sentence (`ses çıkmadı (!) "Benim de."`), while after a closing quote the sentence
+  goes on (`"Çözüm adamı (!)" Mehmet Ali…`). A capital directly after the bracket (`ses çıkmadı (!) Benim
+  de…`, where the dot was left out) or a line break before the next word ends the sentence;
+  punctuation after the bracket decides by itself. Formulas with a sentence rule of their own
+  (Çetinkaya-Uzun ends a sentence at brackets) are not affected.
+- **A line break ends the sentence before a lowercase word** (`complex` rule): after `?`, `!`
+  or `…` a lowercase word that begins a new line no longer continues the sentence (an interview
+  question and the answer below it are two sentences). A line break before a closing quote does
+  not end it (`ne demek?` ↵ `" şeklinde`). A blank line already ended it.
+- **A number before a word that cannot follow an ordinal ends the sentence** (Turkish, both
+  rules): `Toplam 3. Sonra geldi.` and `Saat 9. Şimdi Haberler.` are two sentences, and the number
+  is read as a cardinal (`üç`, not `üçüncü`). The word is from a closed list of conjunctions,
+  sentence adverbs and pronouns (`ama`, `sonra`, `şimdi`, `belki`, `biz`, `buna` …). A list item
+  (`Bekledim. 9. Zaten…`) and an all-capitals heading (`18. BELKİ`) are not affected.
+- **English abbreviations:** abbreviations that spaCy splits from their dot no longer end a
+  sentence wrongly. `etc.`, `et al.`, `lb.`, `lbs.`, `oz.`, `approx.` continue before a lowercase
+  word or a digit (`etc. while`); `No.`, `Nos.`, `Fig.`, `Vol.`, `pp.`, `Eq.` before a digit
+  (`No. 97`); titles and ranks (`Col.`, `Capt.`, `Lt.`, `Sgt.`, `Maj.`, `Adm.`, `Cpl.`, `Pvt.`,
+  `Hon.`) never end it. Matching is case-sensitive. A number after such a dot is not taken for a
+  list number (`See Fig. 3. Next.` is two sentences). Both rules and the formula rules.
+- **`… .` is an ellipsis** (`complex` rule): an ellipsis followed by a dot and a lowercase word
+  continues the sentence, as `...` does (`Jim … . you know` used to be two sentences).
+- **Titles do not end a sentence:** `Prof.`, `Doç.`, `Arş. Gör.`, `Öğr. Gör.`, `Yrd. Doç.` and `Opr.`,
+  like `St.`, do not end a sentence before a capital (`Arş. Gör. Ali geldi.` is one sentence;
+  it used to be two). `ve ark.` (academic "et al.") is added as a multi-part abbreviation, so
+  `Milgrom ve ark. çalışmalarında…` and `Yılmaz ve ark. (2020)` stay one sentence without
+  affecting the word `ark`.
+- **Upper bounds on every dependency:** `numpy<3`, `pandas<4`, `nltk<4`, `regex<2027`,
+  `wordfreq<4`, so that results do not change with an untested major release.
+
+### Fixed
+
+- The docstrings of `analyze` and `_extract_features` give the key counts of 0.4.0
+  (Turkish 236, English 202).
+
 ## [0.4.0] - 2026-12-13
 
 This release replaces the Turkish morphological analyzer: Akana instead of Zeyrek. Keys that

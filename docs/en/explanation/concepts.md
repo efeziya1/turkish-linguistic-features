@@ -118,14 +118,22 @@ A sentence ends at:
 - **`:`**: ends a sentence when a word starting with a capital, a quote, a dash or an
   opening bracket follows. When a lowercase word or a number follows (a list, an
   explanation, `10:30`), it does not.
-- **the end of a paragraph**: the sentence ends before a blank line even when the paragraph
-  ends without a mark (a heading, a signature). There are three exceptions. When the paragraph
+- **the end of a paragraph** (`complex` only): the sentence ends before a blank line even when
+  the paragraph ends without a mark (a heading, a signature). There are three exceptions. When the paragraph
   ends with `:`, the colon rule decides. When it ends with a comma, the sentence goes on. When
   it ends with a letter and the next paragraph begins in lowercase, the sentence goes on too.
 - **the end of the text**, even without a mark.
 
 A sentence begins with a capital. So after `?`, `!` or `…` a word starting with a lowercase letter
 does not begin a new sentence (`Are you coming? he asked.`).
+
+The tool has two sentence rules: `complex` (the default) and `basic`
+(`FeatureParams(sentence_rule="basic")`, [Change the thresholds](../how-to/parameters.md)). Both
+share `.` `?` `!` `…`, the conditional `:` and the rules for abbreviations and numbers. `complex`
+adds three rules that read the context: a lowercase word continues the sentence, a blank line ends
+it, and a mark in brackets does not end it. All three give the right result in most of the corpus
+and have a few known errors. In `basic` all three are off: sentences end by punctuation alone. The
+table below is for `complex`.
 
 | Text | Sentences |
 |---|---|
@@ -154,7 +162,21 @@ does not begin a new sentence (`Are you coming? he asked.`).
     dialogue. A spaced ellipsis (`. . .`) is an ellipsis too. After a dot, a lowercase word continues
     the sentence only when a closing quote comes between (`"I'll come tomorrow." he said.`). A comma
     after a closing quote continues the sentence, even before a capital (`"Go!", Tom said.`). A capital
-    after a closing quote ends the sentence. So does a blank line.
+    after a closing quote ends the sentence. So does a lowercase word at the start of a new
+    line: in an interview the question may end a line and the answer begin the next one in
+    lowercase. A line break between the mark and a closing quote does not end the sentence.
+
+    A `?`, `!` or `…` standing alone in brackets (`önemli(!)`, `Postmodern(!?)`, `bu iş (?)`) does
+    not end a sentence: it shows the writer's surprise or doubt. The three spellings of the ellipsis
+    (`(…)`, `(...)`, `(. . .)`) behave alike; a single dot `(.)` is not covered. Quotes after the
+    bracket are skipped. When no quote comes after the bracket or the last quote is an opening one, the
+    first letter decides: a capital ends the sentence (`ses çıkmadı (!) Benim de…`,
+    `ses çıkmadı (!) "Benim de."`), lowercase continues it (`Sözde (!) "barış" planı.`). When the
+    last quote is a closing one, the sentence goes on, because the quotation has closed
+    (`"Önemli (!)" dedi.`, `"Çözüm adamı (!)" Mehmet Ali…`). Punctuation after the bracket decides
+    by itself: a dot ends the sentence, a comma continues it. When the word after the quotes begins
+    a new line, the sentence ends (`"Önemli (!)"` ↵ `dedi.`); a line break between the bracket and a
+    closing quote does not end it. This rule holds in `complex` only.
 
     A closing quote stays in the sentence before it, an opening quote moves to the sentence
     after it. A straight quote (`"`, `'`) can open or close. A straight quote with a space before
@@ -181,20 +203,40 @@ does not begin a new sentence (`Are you coming? he asked.`).
       too. An entry is recognized as written: `Org.` is an abbreviation, `org.` is not. Entries
       spelled like a real word (`top.`, `tel.`) and single letters are not in the list.
     - **`St.`** does not end a sentence even before a capital, because a proper name follows it
-      (`St. Petersburg`, `St. Joseph Lisesi`).
+      (`St. Petersburg`, `St. Joseph Lisesi`). Neither do titles: `Prof.`, `Doç.`,
+      `Arş. Gör.`, `Öğr. Gör.`, `Yrd. Doç.`, `Opr.` (`Arş. Gör. Ali geldi.`).
 
     A blank line after the dot of an abbreviation ends the sentence.
 
     In English, abbreviations that spaCy keeps together with their dot (`Dr.`, `Jan.`) do not end
-    a sentence.
+    a sentence. Three rules cover the abbreviations spaCy splits from their dot; all are matched
+    as written (`Fig.` is an abbreviation, `fig.` is not):
+
+    - **`etc.`, `et al.`, `lb.`, `lbs.`, `oz.`, `approx.`** do not end a sentence before a
+      lowercase word or a digit, and end it before a capital (`etc. while` is one sentence,
+      `etc. It can` two).
+    - **`No.`, `Nos.`, `Fig.`, `Vol.`, `pp.`, `Eq.`** do not end a sentence only before a digit
+      (`No. 97`); before a capital `no` is a word (`Surprised, no. He left.`).
+    - **Titles and ranks** (`Col.`, `Capt.`, `Lt.`, `Sgt.`, `Maj.`, `Adm.`, `Cpl.`, `Pvt.`, `Hon.`)
+      do not end a sentence (`Col. Robert McCormick`).
+
+    A number after the dot of an abbreviation is not a list number: `See Fig. 3. Next.` is two
+    sentences.
 
     **Ordinals**
 
     In Turkish, a dot after digits is the dot of an ordinal when a word follows it, and does not
     end a sentence (`3. kat`). A four-digit number (`Yıl 1999. Bitti.`) or a number after
     `yüzde`, `bin`, `milyon`, `milyar`, `sayısı` or `ortalaması` (`yüzde 26. Genç`) ends the sentence before a
-    capitalized word. Otherwise `Toplam 3. Sonra geldi.` is one sentence: in writing, `3. Sonra` and
-    `2. Dünya Savaşı` have the same form, and the rule cannot tell them apart.
+    capitalized word. So does a number followed by a word that cannot come after an ordinal: a
+    conjunction, a sentence adverb or a pronoun (a closed list such as `ama`, `ancak`, `sonra`,
+    `şimdi`, `belki`, `biz`, `buna`). `Toplam 3. Sonra geldi.` is two sentences, `2. Dünya Savaşı`
+    one. This last rule does not apply when the number is a list item: when the word before it ends
+    with `.`, `?`, `!`, `…`, `:`, `;`, a closing bracket or a quote, or the number begins a line or the
+    text (`Bekledim. 9. Zaten…`). Nor does it apply when the next word is all capitals
+    (`18. BELKİ`, a table of contents). Words that can begin a name (`Bugün`, `Yarın`, `Ben`,
+    `Hala`) are not in the list. With other capitalized words (`Toplam 3. Ali geldi.`) the writing
+    has the same form as `2. Abdülhamid`, and the rule cannot tell them apart.
 
     **List numbers**
 
