@@ -113,7 +113,7 @@ formülleri kendi kaynaklarının kuralını (aşağıda), `morphological_akana`
 Tümceyi (İng. *sentence*) bitirenler:
 
 - **`.` `?` `!` `…`**: tümce bitirir. Üç nokta `...` diye de yazılabilir. Ardından küçük
-  harfle başlayan bir sözcük geliyorsa bitirmeyebilir (aşağıda).
+  harfle başlayan bir sözcük geliyorsa `complex`te bitirmeyebilir (aşağıda).
 - **Art arda gelen işaretler** (`?!`, `!!!`) tek bir tümce sonu sayılır.
 - **`:`**: ardından büyük harfle başlayan bir sözcük, tırnak, çizgi ya da açılış ayracı
   geliyorsa tümce bitirir. Küçük harf ya da sayı geliyorsa (liste, açıklama, `10:30`)
@@ -164,14 +164,14 @@ Aşağıdaki tabloda iki kuralın sonucu yan yana verilmiştir.
     **Tırnaklar ve ayraçlar**
 
     `?`, `!` ya da `…` ile küçük harf arasına kapanış tırnağı ya da kapanan ayraç girebilir
-    (`"Gel!" dedi.`, `Bu önemli(!) adamları zapt
-    eder.`). Çizgi atlanmaz, çünkü yeni bir konuşma sırası da açabilir. Boşluklu üç nokta (`. . .`) da
+    (`"Gel!" dedi.`,
+    `Bu önemli(!) adamları zapt eder.`). Çizgi atlanmaz, çünkü yeni bir konuşma sırası da açabilir. Boşluklu üç nokta (`. . .`) da
     üç noktadır. Noktadan sonra küçük harfli sözcük, ancak araya kapanış tırnağı girmişse tümceyi
     sürdürür (`"Yarın gelirim." dedi.`). Kapanış tırnağından sonra virgül gelirse tümce sürer, ardından
     büyük harf gelse de (`"Gel!", Ali dedi.`). Kapanış tırnağından sonra büyük harf gelirse tümce biter.
     Küçük harfli sözcük yeni bir satırın başındaysa da biter. Söyleşide soru bir satırda, küçük
     harfle başlayan yanıt alt satırda olabilir. Satır sonu işaretle kapanış tırnağı arasındaysa
-    tümce sürer. Bu küçük harf kuralları yalnız `complex`te geçerlidir.
+    tümce sürer. `basic`te bu işaretlerden sonra tümce her zaman biter.
 
     Birden çok tümceli alıntı tek tümce sayılır. Alıntı kapandıktan sonra küçük harfle başlayan
     bir sözcük ya da virgül geliyorsa alıntının içindeki tümce sonları sayılmaz

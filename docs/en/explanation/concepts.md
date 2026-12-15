@@ -113,7 +113,7 @@ words Akana can analyze.
 A sentence ends at:
 
 - **`.` `?` `!` `…`**: end a sentence. The ellipsis can also be written `...`. When a word
-  starting with a lowercase letter follows, they may not (below).
+  starting with a lowercase letter follows, they may not in `complex` (below).
 - **Marks in a row** (`?!`, `!!!`) count as one sentence end.
 - **`:`**: ends a sentence when a word starting with a capital, a quote, a dash or an
   opening bracket follows. When a lowercase word or a number follows (a list, an
@@ -159,15 +159,15 @@ the corpus and have a few known errors. The table below gives the result of both
     **Quotes and brackets**
 
     A closing quote or a closing bracket may come between `?`, `!` or `…` and the lowercase word
-    (`"Go!" he said.`, `The collapse (or is it
-    indifference?) is such that…`). A dash is not skipped, because it can also open a new turn in a
+    (`"Go!" he said.`,
+    `The collapse (or is it indifference?) is such that…`). A dash is not skipped, because it can also open a new turn in a
     dialogue. A spaced ellipsis (`. . .`) is an ellipsis too. After a dot, a lowercase word continues
     the sentence only when a closing quote comes between (`"I'll come tomorrow." he said.`). A comma
     after a closing quote continues the sentence, even before a capital (`"Go!", Tom said.`). A capital
     after a closing quote ends the sentence. So does a lowercase word at the start of a new
     line. In an interview the question may end a line and the answer begin the next one in
-    lowercase. A line break between the mark and a closing quote does not end the sentence. These
-    lowercase rules hold in `complex` only.
+    lowercase. A line break between the mark and a closing quote does not end the sentence. In
+    `basic`, the sentence always ends after these marks.
 
     A quotation of several sentences counts as one sentence. When a lowercase word or a comma
     follows the closing quote, the sentences inside the quotation are not split
