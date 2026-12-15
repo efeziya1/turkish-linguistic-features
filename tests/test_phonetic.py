@@ -567,3 +567,14 @@ def test_roma_rakami_turkcede_sayi_gibi(birim, hece):
 def test_sayidan_sonra_ayri_birim_ve_tek_harf(birimler, lang, heceler):
     """Sayıdan sonra ayrı yazılmış birim okunur; tek harf harf adıyla (2026-11-29, Efe)."""
     assert birim_heceleri_sirayla(birimler, lang) == heceler
+
+
+@pytest.mark.parametrize("kelime,beklenen", [
+    ("AKP", 3), ("AB", 2), ("İTÜ", 2), ("RTÜK", 2), ("GSYİH", 5), ("AKP'nin", 4),
+    ("ABD", 3),                       # okunuş listesinden (a be de)
+    ("NATO", 2), ("YÖK", 1), ("AŞK", 1), ("TBMM", 4),   # listede yok: bugünkü kural
+    ("aş", 1), ("ab", 1),             # küçük harfli sözcük etkilenmez
+])
+def test_unlulu_kisaltma_listesi(kelime, beklenen):
+    """Ünlülü ama harf harf okunan kısaltmalar listeden (2026-12-15, Efe)."""
+    assert hece_say(kelime, "tr") == beklenen
