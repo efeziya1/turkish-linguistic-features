@@ -646,7 +646,7 @@ def test_paragraf_sonu_tumce_sonudur(metin, beklenen):
 
 
 def test_paragraf_kurali_formul_kurallarina_girmez():
-    """Paragraf kuralı yalnız varsayılan kuralda."""
+    """Paragraf kuralı yalnız ``complex`` kuralında."""
     from turkish_linguistic_features.units.sentences import _CUMLE_SONU, _PARAGRAF_BITIRIR
 
     metin = "Yazı burada bitiyor\n\nYeni yazı başlıyor."
