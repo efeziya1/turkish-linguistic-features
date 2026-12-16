@@ -2523,8 +2523,8 @@ contains at least one letter or digit</strong>.</p>
 <td><code>3.</code>, <code>kat</code>: in Turkish, the dot of an ordinal stays in the word.</td>
 </tr>
 <tr>
-<td><code>came.Then</code></td>
-<td>When the sentence rule ends a sentence inside a unit, the word ends there too: <code>came</code> and <code>Then</code> are words of two sentences. Glued forms the rule does not end a sentence in (<code>you?Never</code>, <code>Node.js</code>) stay one word; misspellings are not corrected</td>
+<td><code>came.Then</code>, <code>Node.js</code></td>
+<td>one word each: a unit not separated by spaces is not split. No sentence ends inside it either. Misspellings are not corrected.</td>
 </tr>
 </tbody>
 </table>
@@ -2540,6 +2540,8 @@ words Akana can analyze.</p>
 <li><strong><code>.</code> <code>?</code> <code>!</code> <code>…</code></strong>: end a sentence. The ellipsis can also be written <code>...</code>. When a word
   starting with a lowercase letter follows, they may not in <code>complex</code> (below).</li>
 <li><strong>Marks in a row</strong> (<code>?!</code>, <code>!!!</code>) count as one sentence end.</li>
+<li><strong>A mark written without a space</strong> does not end a sentence. When the mark stands between two
+  words with no space (<code>came.Then</code>), the unit is one word and the sentence does not end there.</li>
 <li><strong><code>:</code></strong>: ends a sentence when a word starting with a capital, a quote, a dash or an
   opening bracket follows. When a lowercase word or a number follows (a list, an
   explanation, <code>10:30</code>), it does not.</li>
