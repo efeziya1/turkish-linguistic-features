@@ -220,7 +220,7 @@ def ngram_matches(text: str, phrase: list[str] | int, lang: str = "tr",
         uzunluk = int(phrase)
     elif isinstance(phrase, str) or _is_list_like(phrase):
         phrase = _as_phrase(phrase)
-        _obek_denetle(phrase)  # type: ignore[arg-type]
+        _obek_denetle(phrase)
     else:
         raise TypeError("phrase must be a list of words, e.g. ['diye'], or a whole number "
                         f"such as 2 for every two-word sequence, not {phrase!r}")
@@ -232,7 +232,7 @@ def ngram_matches(text: str, phrase: list[str] | int, lang: str = "tr",
     if uzunluk is not None:
         sonuc = word_ngram_frequencies(cumleler, uzunluk, lang)
     else:
-        sonuc = word_ngram_matches(cumleler, phrase, lang)  # type: ignore[arg-type]
+        sonuc = word_ngram_matches(cumleler, phrase, lang)
     return sonuc if top is None else dict(list(sonuc.items())[:int(top)])
 
 

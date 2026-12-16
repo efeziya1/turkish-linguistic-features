@@ -10,8 +10,9 @@
 pytest>=7.0
 pytest-cov>=4.0
 
-# Tip denetimi
-mypy>=1.10
+# Tip denetimi — ayarı pyproject.toml'de [tool.mypy]. Yeni sürümler
+# warn_unused_ignores yüzünden CI'yi habersiz kırabildiği için küçük sürüme sabit.
+mypy>=2.5,<2.6
 
 # Lint — ayarı pyproject.toml'de [tool.ruff]. Kural setleri küçük sürümler
 # arasında değiştiği için küçük sürüme sabit.
