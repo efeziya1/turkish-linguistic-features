@@ -2268,9 +2268,11 @@ fields set the size of a draw, the number of draws and the random seed.</p>
 </code></pre></div>
 </details>
 <h2 id="sentence-rule">Sentence rule<a class="headerlink" href="#sentence-rule" title="Permanent link">&para;</a></h2>
-<p><code>sentence_rule</code> sets where a sentence ends. Both rules share <code>.</code> <code>?</code> <code>!</code> <code>…</code>, the conditional <code>:</code>
-and the rules for abbreviations and numbers. <code>basic</code> (the default) ends sentences by punctuation
-alone. <code>complex</code> adds four rules that read the context. A word starting with a lowercase letter
+<p><code>sentence_rule</code> sets where a sentence ends. Both rules share <code>.</code> <code>?</code> <code>!</code> <code>…</code> and the rules for
+abbreviations and numbers. <code>basic</code> (the default) follows the sentence of the readability sources
+and ends sentences by punctuation alone. A <code>:</code> followed by a capital, a quote, a dash or an
+opening bracket ends one too. <code>complex</code> follows the grammatical sentence. <code>:</code> does not end a
+sentence. <code>complex</code> also adds four rules that read the context. A word starting with a lowercase letter
 after <code>?</code>, <code>!</code> or <code>…</code> continues the sentence. A blank line ends it. A mark in brackets (<code>önemli(!)</code>)
 does not end it. A quotation of several sentences (<code>"Geldim. Gördüm." dedi.</code>) counts as one
 sentence (<a href="../../explanation/concepts/#sentence">Sentence</a>).</p>

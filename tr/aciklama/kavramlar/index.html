@@ -2542,12 +2542,12 @@ formülleri kendi kaynaklarının kuralını (aşağıda), <code>morphological_a
 <li><strong>Art arda gelen işaretler</strong> (<code>?!</code>, <code>!!!</code>) tek bir tümce sonu sayılır.</li>
 <li><strong>Boşluksuz yazılan işaret</strong> tümce bitirmez. İşaret iki sözcüğün arasına boşluk bırakılmadan
   yazılmışsa (<code>geldi.Sonra</code>) birim tek sözcüktür, tümce de orada bitmez.</li>
-<li><strong><code>:</code></strong>: ardından büyük harfle başlayan bir sözcük, tırnak, çizgi ya da açılış ayracı
-  geliyorsa tümce bitirir. Küçük harf ya da sayı geliyorsa (liste, açıklama, <code>10:30</code>)
-  bitirmez.</li>
+<li><strong><code>:</code></strong> (yalnız <code>basic</code>): ardından büyük harfle başlayan bir sözcük, tırnak, çizgi ya da
+  açılış ayracı geliyorsa tümce bitirir. Küçük harf ya da sayı geliyorsa (liste, açıklama,
+  <code>10:30</code>) bitirmez. <code>complex</code>te <code>:</code> virgül gibidir, tümce bitirmez.</li>
 <li><strong>paragraf sonu</strong> (yalnız <code>complex</code>): boş satırdan önceki paragraf işaretsiz bitse de (ara
-  başlık, imza) tümce orada biter. Üç istisnası var. Paragraf <code>:</code> ile bitiyorsa iki nokta kuralı karar verir.
-  Paragraf virgülle bitiyorsa tümce sürer. Paragraf harfle bitip sonraki paragraf küçük harfle
+  başlık, imza) tümce orada biter. Üç istisnası var. Paragraf <code>:</code> ile bitiyorsa tümce sürer, çünkü
+  iki noktayla biten giriş tümlecini bekler. Paragraf virgülle bitiyorsa tümce sürer. Paragraf harfle bitip sonraki paragraf küçük harfle
   başlıyorsa da tümce sürer.</li>
 <li><strong>metnin sonu</strong>: işaret olmasa da.</li>
 </ul>
@@ -2555,8 +2555,10 @@ formülleri kendi kaynaklarının kuralını (aşağıda), <code>morphological_a
 başlayan bir sözcük gelirse tümce bitmez (<code>Geliyor musun? diye sordu.</code>).</p>
 <p>Aracın iki tümce kuralı var: <code>basic</code> (varsayılan) ve <code>complex</code>
 (<code>FeatureParams(sentence_rule="complex")</code>, <a href="../../nasil/parametreler/">Eşikleri değiştirmek</a>). İkisi
-<code>.</code> <code>?</code> <code>!</code> <code>…</code> işaretlerini, koşullu <code>:</code>'yı, kısaltma ve sayı kurallarını paylaşır. <code>basic</code>te tümce
-yalnız noktalamaya göre biter. <code>complex</code> bunlara dört bağlamsal kural ekler. Küçük harf tümceyi
+<code>.</code> <code>?</code> <code>!</code> <code>…</code> işaretlerini, kısaltma ve sayı kurallarını paylaşır. <code>basic</code> okunabilirlik
+kaynaklarının tümcesini izler. Tümce yalnız noktalamaya göre biter, <code>:</code> de koşullu olarak tümce
+bitirir. <code>complex</code> dilbilgisel tümceyi izler. <code>:</code> tümce bitirmez, çünkü ardından gelen bölüm ana
+tümcenin açıkladığı ya da aktardığı sözdür. <code>complex</code> bunlara dört bağlamsal kural da ekler. Küçük harf tümceyi
 sürdürür, boş satır tümceyi bitirir, ayraç içindeki işaret tümce bitirmez ve çok tümceli alıntı tek
 tümce sayılır. Dördü de derlemde çoğunlukla doğru sonuç verir. Az sayıda bilinen yanlışları vardır.
 Aşağıdaki tabloda iki kuralın sonucu yan yana verilmiştir.</p>
@@ -2581,13 +2583,13 @@ Aşağıdaki tabloda iki kuralın sonucu yan yana verilmiştir.</p>
 </tr>
 <tr>
 <td><code>Şunu söyledi: Yarın geliyorum.</code></td>
+<td>1: <code>:</code> tümce bitirmez</td>
 <td>2: <code>:</code> sonrası büyük harf</td>
-<td>2</td>
 </tr>
 <tr>
 <td><code>Üç şey aldı: ekmek, süt ve peynir.</code></td>
-<td>1: <code>:</code> sonrası küçük harf</td>
 <td>1</td>
+<td>1: <code>:</code> sonrası küçük harf</td>
 </tr>
 <tr>
 <td><code>Toplantı 10:30'da başladı.</code></td>
@@ -2646,7 +2648,7 @@ Aşağıdaki tabloda iki kuralın sonucu yan yana verilmiştir.</p>
 </tr>
 <tr>
 <td><code>Ali şöyle dedi: "Geldim. Gördüm."</code></td>
-<td>2: <code>:</code> sonrası açılan alıntı tek tümce</td>
+<td>1: giriş ve <code>:</code> sonrası açılan alıntı tek tümce</td>
 <td>3</td>
 </tr>
 <tr>
@@ -2691,7 +2693,7 @@ tümce sürer. <code>basic</code>te bu işaretlerden sonra tümce her zaman bite
 <p>Birden çok tümceli alıntı tek tümce sayılır. Alıntı kapandıktan sonra küçük harfle başlayan
 bir sözcük ya da virgül geliyorsa alıntının içindeki tümce sonları sayılmaz
 (<code>"Geldim. Gördüm. Yendim." dedi.</code> tek tümcedir). İki noktadan hemen sonra açılan alıntı da
-tek tümcedir. <code>Ali şöyle dedi: "Geldim. Gördüm."</code> iki tümce sayılır, biri giriş, biri alıntı.
+girişiyle birlikte tek tümcedir. <code>Ali şöyle dedi: "Geldim. Gördüm."</code> tek tümce sayılır.
 Alıntıyla ardındaki sözcük arasında satır sonu varsa alıntının içi ayrı tümceler olarak kalır.
 Sözcüğe bitişik tırnak (<code>toplum"la</code>) alıntıyı kapatır. Bu kural yalnız <code>complex</code>te geçerlidir.
 Alıntının içindeki tümceleri ayrı saymak için <code>basic</code> seçilmelidir.</p>

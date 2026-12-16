@@ -2542,12 +2542,14 @@ words Akana can analyze.</p>
 <li><strong>Marks in a row</strong> (<code>?!</code>, <code>!!!</code>) count as one sentence end.</li>
 <li><strong>A mark written without a space</strong> does not end a sentence. When the mark stands between two
   words with no space (<code>came.Then</code>), the unit is one word and the sentence does not end there.</li>
-<li><strong><code>:</code></strong>: ends a sentence when a word starting with a capital, a quote, a dash or an
-  opening bracket follows. When a lowercase word or a number follows (a list, an
-  explanation, <code>10:30</code>), it does not.</li>
+<li><strong><code>:</code></strong> (<code>basic</code> only): ends a sentence when a word starting with a capital, a quote, a dash
+  or an opening bracket follows. When a lowercase word or a number follows (a list, an
+  explanation, <code>10:30</code>), it does not. In <code>complex</code>, <code>:</code> works like a comma and does not end a
+  sentence.</li>
 <li><strong>the end of a paragraph</strong> (<code>complex</code> only): the sentence ends before a blank line even when
   the paragraph ends without a mark (a heading, a signature). There are three exceptions. When the paragraph
-  ends with <code>:</code>, the colon rule decides. When it ends with a comma, the sentence goes on. When
+  ends with <code>:</code>, the sentence goes on, because an introduction ending in a colon waits for its
+  complement. When it ends with a comma, the sentence goes on. When
   it ends with a letter and the next paragraph begins in lowercase, the sentence goes on too.</li>
 <li><strong>the end of the text</strong>, even without a mark.</li>
 </ul>
@@ -2555,8 +2557,11 @@ words Akana can analyze.</p>
 after <code>?</code>, <code>!</code> or <code>…</code> does not begin a new sentence (<code>Are you coming? he asked.</code>).</p>
 <p>The tool has two sentence rules: <code>basic</code> (the default) and <code>complex</code>
 (<code>FeatureParams(sentence_rule="complex")</code>, <a href="../../how-to/parameters/">Change the thresholds</a>). Both
-share <code>.</code> <code>?</code> <code>!</code> <code>…</code>, the conditional <code>:</code> and the rules for abbreviations and numbers. In <code>basic</code>,
-sentences end by punctuation alone. <code>complex</code> adds four rules that read the context. A lowercase
+share <code>.</code> <code>?</code> <code>!</code> <code>…</code> and the rules for abbreviations and numbers. <code>basic</code> follows the sentence
+of the readability sources. Sentences end by punctuation alone, and <code>:</code> ends one under a
+condition. <code>complex</code> follows the grammatical sentence. <code>:</code> does not end a sentence, because what
+follows it is what the main clause explains or quotes. <code>complex</code> also adds four rules that read
+the context. A lowercase
 word continues the sentence, a blank line ends it, a mark in brackets does not end it, and a
 quotation of several sentences counts as one sentence. All four give the right result in most of
 the corpus and have a few known errors. The table below gives the result of both rules.</p>
@@ -2581,13 +2586,13 @@ the corpus and have a few known errors. The table below gives the result of both
 </tr>
 <tr>
 <td><code>She said: We leave tomorrow.</code></td>
+<td>1: <code>:</code> does not end a sentence</td>
 <td>2: a capital after <code>:</code></td>
-<td>2</td>
 </tr>
 <tr>
 <td><code>He bought three things: bread, milk and cheese.</code></td>
-<td>1: lowercase after <code>:</code></td>
 <td>1</td>
+<td>1: lowercase after <code>:</code></td>
 </tr>
 <tr>
 <td><code>The meeting began at 10:30.</code></td>
@@ -2626,7 +2631,7 @@ the corpus and have a few known errors. The table below gives the result of both
 </tr>
 <tr>
 <td><code>He said: "I came. I saw."</code></td>
-<td>2: a quotation opened after <code>:</code> is one sentence</td>
+<td>1: the introduction and a quotation opened after <code>:</code> are one sentence</td>
 <td>3</td>
 </tr>
 <tr>
@@ -2667,8 +2672,8 @@ lowercase. A line break between the mark and a closing quote does not end the se
 <p>A quotation of several sentences counts as one sentence. When a lowercase word or a comma
 follows the closing quote, the sentences inside the quotation are not split
 (<code>"I came. I saw. I conquered." he said.</code> is one sentence). A quotation opened right after a
-colon is one sentence too. <code>He said: "I came. I saw."</code> counts as two sentences, the
-introduction and the quotation. When a line break comes between the quotation and the next
+colon is one sentence too, together with its introduction. <code>He said: "I came. I saw."</code> counts
+as one sentence. When a line break comes between the quotation and the next
 word, the sentences inside stay separate. A quote attached to a word (<code>toplum"la</code>) closes the
 quotation. This rule holds in <code>complex</code> only. To count the sentences inside a quotation
 separately, choose <code>basic</code>.</p>

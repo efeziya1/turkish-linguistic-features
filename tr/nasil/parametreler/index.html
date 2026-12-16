@@ -2268,9 +2268,11 @@ seçimin boyunu, sayısını ve rastgeleliğin tohumunu belirler.</p>
 </code></pre></div>
 </details>
 <h2 id="tumce-kural">Tümce kuralı<a class="headerlink" href="#tumce-kural" title="Permanent link">&para;</a></h2>
-<p><code>sentence_rule</code> tümcenin nerede bittiğini belirler. İki kural <code>.</code> <code>?</code> <code>!</code> <code>…</code> işaretlerini, koşullu
-<code>:</code>'yı, kısaltma ve sayı kurallarını paylaşır. <code>basic</code> (varsayılan) tümceyi yalnız noktalamaya göre
-bitirir. <code>complex</code> bunlara dört bağlamsal kural ekler. <code>?</code>, <code>!</code> ya da <code>…</code>'dan sonra küçük harfle
+<p><code>sentence_rule</code> tümcenin nerede bittiğini belirler. İki kural <code>.</code> <code>?</code> <code>!</code> <code>…</code> işaretlerini,
+kısaltma ve sayı kurallarını paylaşır. <code>basic</code> (varsayılan) okunabilirlik kaynaklarının tümcesini
+izler ve tümceyi yalnız noktalamaya göre bitirir. Büyük harf, tırnak, çizgi ya da açılış ayracıyla
+süren <code>:</code> da tümce bitirir. <code>complex</code> dilbilgisel tümceyi izler. <code>:</code> tümce bitirmez. <code>complex</code>
+bunlara dört bağlamsal kural da ekler. <code>?</code>, <code>!</code> ya da <code>…</code>'dan sonra küçük harfle
 başlayan sözcük tümcenin devamıdır. Boş satır tümceyi bitirir. Ayraç içindeki işaret (<code>önemli(!)</code>)
 tümce bitirmez. Çok tümceli alıntı (<code>"Geldim. Gördüm." dedi.</code>) tek tümce sayılır
 (<a href="../../aciklama/kavramlar/#tumce">Tümce</a>).</p>
