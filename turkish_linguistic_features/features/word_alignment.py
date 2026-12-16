@@ -20,12 +20,11 @@ text in order mean the inputs are not aligned: preprocessing error → ``ValueEr
 
 from __future__ import annotations
 
-from collections.abc import Sequence
 from dataclasses import dataclass
 from typing import Any
 
 from ..alphabet import _kucuk_harf
-from ..units.words import tumce_kesimleri, word_units
+from ..units.words import word_units
 from ..vocab import NON_WORD_POS
 
 __all__ = ["WordView", "word_token_indices", "word_view"]
@@ -39,20 +38,19 @@ def _is_double_quote(token: str) -> bool:
 
 
 def word_token_indices(raw_text: str, surface_tokens: list[str],
-                       pos_data: list[tuple[str, str]], lang: str,
-                       kesimler: Sequence[int] = ()) -> list[int | None]:
+                       pos_data: list[tuple[str, str]], lang: str) -> list[int | None]:
     """For each default word, the index of its tag-bearing token in ``surface_tokens``.
 
     ``None`` when every token inside the word is punctuation or a symbol (rare: a
     word made of digits the model tagged ``SYM``, for instance).
     """
     return [etiketli for etiketli, _ in _sozcuk_tokenlari(raw_text, surface_tokens, pos_data,
-                                                           lang, kesimler)]
+                                                           lang)]
 
 
 def _sozcuk_tokenlari(raw_text: str, surface_tokens: list[str],
-                      pos_data: list[tuple[str, str]], lang: str,
-                      kesimler: Sequence[int]) -> list[tuple[int | None, int | None]]:
+                      pos_data: list[tuple[str, str]], lang: str
+                      ) -> list[tuple[int | None, int | None]]:
     """Each default word's tag-bearing token (``word_token_indices``) and its first token
     with a letter or digit (``None`` if it has none)."""
     if len(surface_tokens) != len(pos_data):
@@ -71,7 +69,7 @@ def _sozcuk_tokenlari(raw_text: str, surface_tokens: list[str],
 
     out: list[tuple[int | None, int | None]] = []
     t = 0
-    for _, is_word, chunk_start, chunk_end in word_units(raw_text, lang, kesimler):
+    for _, is_word, chunk_start, chunk_end in word_units(raw_text, lang):
         while t < len(starts) and starts[t] < chunk_start:
             t += 1
         if not is_word:
@@ -115,8 +113,7 @@ def word_view(raw_text: str, words: list[str], surface_tokens: list[str],
     tag-bearing token. A word without such a token gets ``X``, its lowercased form as
     lemma and an unanalysed morpheme entry.
     """
-    tokenlar = _sozcuk_tokenlari(raw_text, surface_tokens, pos_data, lang,
-                                 tumce_kesimleri(raw_text, sentences))
+    tokenlar = _sozcuk_tokenlari(raw_text, surface_tokens, pos_data, lang)
     idx = [etiketli for etiketli, _ in tokenlar]
     if len(idx) != len(words):
         raise ValueError(f"default words ({len(words)}) do not match word units ({len(idx)})")

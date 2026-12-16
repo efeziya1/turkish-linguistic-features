@@ -102,7 +102,7 @@ The choice affects every result that rests on sentences. These include the sente
 lengths, the
 readability formulas that use the general rule, Kalyoncu's formulas and, in Turkish, Akana's
 analysis. Formulas whose source defines the sentence (Flesch, Flesch-Kincaid, Çetinkaya-Uzun,
-RIX) are not affected. `text_units`, `ngram_matches`, `segment_text` and `analyze_corpus` take
+RIX) are not affected. `text_units`, `ngram_matches` and `analyze_corpus` take
 `params` too, so they use the same sentences.
 
 ## Which feature depends on which parameter

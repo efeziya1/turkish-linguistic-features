@@ -8,8 +8,6 @@ için 100 token ~83 kelime ediyordu.
 
 import pytest
 
-import turkish_linguistic_features as tlf
-
 # ``_load_corpus`` 2026-09-23'te public yüzeyden çıktı (``analyze_corpus``
 # zinciri kapatıyor) ama kodu duruyor: üç dosya düzeni algılaması ve CSV
 # başlık eşlemesi hâlâ çalışıyor, dolayısıyla testleri de duruyor.
@@ -37,23 +35,11 @@ def test_parca_boyu_TAM_istenen_kelime_sayisi():
     assert all(len(kelime_birimleri(p, "tr")[0]) == 100 for p in parcalar)
 
 
-@pytest.mark.tr_model
-def test_unit_split_at_sentence_end_as_in_analyze():
-    """``geldi.Sonra`` is two words where the sentence rule ends a sentence, as ``analyze``
-    counts it: two full segments of two words, not ``Eve geldi.Sonra`` plus a short rest."""
-    parcalar = segment_text("Eve geldi.Sonra uyudu.", segment_size=2, lang="tr")
-    assert [len(tlf.text_units(p)["words"]) for p in parcalar] == [2, 2]
-
-
-@pytest.mark.tr_model
-def test_unit_split_with_invisible_char_as_in_analyze():
-    """An invisible character at the glued sentence end (``geldi​.Sonra``) is removed
-    before reading, as ``analyze`` does: the unit is still cut where it is without the
-    character, and the segments keep the original text."""
-    metin = "Eve geldi​.Sonra uyudu."
-    parcalar = segment_text(metin, segment_size=2, lang="tr")
-    assert parcalar == ["Eve geldi​", ".Sonra uyudu."]
-    assert [len(tlf.text_units(p)["words"]) for p in parcalar] == [2, 2]
+@pytest.mark.parametrize("metin", ["Eve geldi.Sonra uyudu.", "Eve geldi​.Sonra uyudu."])
+def test_glued_sentence_end_is_one_word(metin):
+    """``geldi.Sonra`` is one word, as ``analyze`` counts it, with or without an invisible
+    character in it (2026-12-16, Efe): one full segment of two words and a short rest."""
+    assert segment_text(metin, segment_size=2, lang="tr") == [metin[:metin.index(" uyudu")]]
 
 
 @pytest.mark.tr_model

@@ -303,17 +303,6 @@ class Preprocessor:
             inflected_roots=kokler,
         )
 
-    def tokenize(self, text: str) -> list[str]:
-        """Surface tokens from spaCy's tokenizer alone, without tagging or parsing.
-
-        No pipeline component changes the tokens, so these are the ``surface_tokens`` of
-        ``process`` for the same text, at a small part of the cost. ``segment_text`` uses them
-        to find sentence ends the way ``analyze`` does.
-        """
-        self._ensure_loaded()
-        assert self._nlp is not None                   # _ensure_loaded filled it
-        return [tok.text for tok in self._nlp.tokenizer(text) if not tok.is_space]
-
     def process(self, text: str, show_progress: bool = False,
                 kume: str = VARSAYILAN_KURAL) -> ProcessedText:
         """Tek metni işler. ``kume``: Akana'ya giden tümcelerin kuralı

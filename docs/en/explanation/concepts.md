@@ -98,7 +98,7 @@ contains at least one letter or digit**.
 | `This — is a test ...` | `This`, `is`, `a`, `test`: `—` and `...` on their own are not words |
 | `So nice😀`, `1️⃣ item` | `So`, `nice`; `item`: emoji at a word's edge is removed. A unit of only emoji (a keycap too) is not counted as a word. |
 | `3. kat` | `3.`, `kat`: in Turkish, the dot of an ordinal stays in the word. |
-| `came.Then` | When the sentence rule ends a sentence inside a unit, the word ends there too: `came` and `Then` are words of two sentences. Glued forms the rule does not end a sentence in (`you?Never`, `Node.js`) stay one word; misspellings are not corrected |
+| `came.Then`, `Node.js` | one word each: a unit not separated by spaces is not split. No sentence ends inside it either. Misspellings are not corrected. |
 
 The ordinal rule is Turkish only because Turkish writes ordinals as a digit followed by a dot;
 English writes `3rd`, so it needs no such rule.
@@ -115,6 +115,8 @@ A sentence ends at:
 - **`.` `?` `!` `…`**: end a sentence. The ellipsis can also be written `...`. When a word
   starting with a lowercase letter follows, they may not in `complex` (below).
 - **Marks in a row** (`?!`, `!!!`) count as one sentence end.
+- **A mark written without a space** does not end a sentence. When the mark stands between two
+  words with no space (`came.Then`), the unit is one word and the sentence does not end there.
 - **`:`**: ends a sentence when a word starting with a capital, a quote, a dash or an
   opening bracket follows. When a lowercase word or a number follows (a list, an
   explanation, `10:30`), it does not.

@@ -88,6 +88,12 @@ _AYRAC_ISARETI = {"complex": True, "basic": False, "kincaid": False, "cetinkaya"
 # kuralında.
 _ALINTI_TEK_TUMCE = {"complex": True, "basic": False, "kincaid": False, "cetinkaya": False,
                      "anderson": False}
+# Tümce boşlukta biter (2026-12-16, Efe): iki sözcüğün arasına boşluksuz düşen işaret tümce
+# bitirmez (``geldi.Sonra``), boşluksuz birim tek sözcüktür. Boşluğu unutulmuş tümce sonunu
+# ayırmak yazım yanlışını düzeltmek olur; araç yazım yanlışı düzeltmez. Genel kuralların ikisinde
+# de açık; formül kuralları kaynaklarının işaret tanımında kalır.
+_BOSLUKTA_BITER = {"complex": True, "basic": True, "kincaid": False, "cetinkaya": False,
+                   "anderson": False}
 # Kullanıcının seçebildiği genel tümce kuralları (``FeatureParams.sentence_rule``; 2026-12-15, Efe): adı
 # yukarıdaki sözlüklerin anahtarıyla aynı. İkisi temel noktalama ve yazım kurallarını paylaşır: ``. ? ! …``,
 # koşullu ``:``, kısaltma ve sayı korumaları. ``complex`` bunların üstüne derlemde
@@ -225,33 +231,53 @@ _BOS_SATIR = re.compile(r"\r?\n[ \t]*\r?\n")
 
 
 def _metin_bilgisi(metin: str, surface_tokens: list[str]
-                   ) -> tuple[frozenset[int], frozenset[int], frozenset[int]]:
-    """Tokenların metindeki yerinden üç bilgi: açılış tırnağı olan düz tırnakların indeksleri,
-    ardından boş satır (paragraf sınırı) gelen tokenların indeksleri ve ardından satır sonu
-    (boş satır da) gelen tokenların indeksleri. Tokenlar metinde sırayla bulunamazsa üçü de boş
-    küme."""
+                   ) -> tuple[frozenset[int], frozenset[int], frozenset[int], frozenset[int]]:
+    """Tokenların metindeki yerinden dört bilgi: açılış tırnağı olan düz tırnakların indeksleri,
+    ardından boş satır (paragraf sınırı) gelen tokenların indeksleri, ardından satır sonu
+    (boş satır da) gelen tokenların indeksleri ve sonraki tokena boşluksuz bitişik tokenların
+    indeksleri. Tokenlar metinde sırayla bulunamazsa dördü de boş küme."""
     acilis: list[int] = []
     paragraf: list[int] = []
     satir: list[int] = []
+    bitisik: list[int] = []
     konum = 0
     onceki_son = None
     for i, token in enumerate(surface_tokens):
         bas = metin.find(token, konum)
         if bas < 0:
-            return frozenset(), frozenset(), frozenset()
+            return frozenset(), frozenset(), frozenset(), frozenset()
         son = bas + len(token)
         konum = son
         if onceki_son is not None and _BOS_SATIR.search(metin, onceki_son, bas):
             paragraf.append(i - 1)
         if onceki_son is not None and "\n" in metin[onceki_son:bas]:
             satir.append(i - 1)
+        if onceki_son is not None and not any(c.isspace() for c in metin[onceki_son:bas]):
+            bitisik.append(i - 1)
         onceki_son = son
         if token in _DUZ_TIRNAK:
             once = bas == 0 or metin[bas - 1].isspace()
             sonra = son == len(metin) or metin[son].isspace()
             if once and not sonra:
                 acilis.append(i)
-    return frozenset(acilis), frozenset(paragraf), frozenset(satir)
+    return frozenset(acilis), frozenset(paragraf), frozenset(satir), frozenset(bitisik)
+
+
+def _bosluksuz_sinirlar(surface_tokens: list[str], sinirlar: list[int],
+                        bitisik: frozenset[int]) -> set[int]:
+    """Bir boşluk biriminin içine düşen sınırlar (``_BOSLUKTA_BITER``; 2026-12-16, Efe).
+
+    Sınırdan önceki son sözcük tokenıyla sonraki ilk sözcük tokenı arasında boşluk yoksa
+    (``bitisik``, ``_metin_bilgisi``) ikisi aynı birimdedir ve sınır kalkar: ``geldi.Sonra``,
+    ``geldi."Sonra``. Sınırın bir yanında sözcük yoksa sınır kalır."""
+    sozcukler = [i for i, t in enumerate(surface_tokens) if any(c.isalnum() for c in t)]
+    kalkan: set[int] = set()
+    for b in sinirlar:
+        k = bisect_right(sozcukler, b)
+        if 0 < k < len(sozcukler) and all(
+                x in bitisik for x in range(sozcukler[k - 1], sozcukler[k])):
+            kalkan.add(b)
+    return kalkan
 
 
 def _ayrac_ici_isaret(surface_tokens: list[str], i: int,
@@ -552,7 +578,9 @@ def _sinirlar(surface_tokens: list[str], isaretler: str, lang: str,
               paragraf_biter: bool = False,
               satirlar: frozenset[int] = frozenset(),
               ayrac_isareti: bool = False,
-              alinti_tek_tumce: bool = False) -> tuple[list[int], bool]:
+              alinti_tek_tumce: bool = False,
+              bitisik: frozenset[int] = frozenset(),
+              boslukta_biter: bool = False) -> tuple[list[int], bool]:
     """Cümle bitiren işaret tokenlarının indeksleri ve metnin açık cümleyle bitip bitmediği.
 
     ``dogrudan_konusma``: tırnak içindeki doğrudan konuşma küçük harfle sürüyorsa tümce bitmez
@@ -566,7 +594,9 @@ def _sinirlar(surface_tokens: list[str], isaretler: str, lang: str,
     ``satirlar``: ardından satır sonu gelen tokenların indeksleri; küçük harfli sözcüğün hemen
     önünde satır sonu varsa küçük harf tümceyi sürdürmez (2026-12-15, Efe). ``ayrac_isareti``:
     ayraç içindeki ``? ! …`` tümce bitirmez (``_AYRAC_ISARETI``). ``alinti_tek_tumce``: çok tümceli
-    alıntı tek tümcedir (``_ALINTI_TEK_TUMCE``, ``_alinti_ici_sinirlar``)."""
+    alıntı tek tümcedir (``_ALINTI_TEK_TUMCE``, ``_alinti_ici_sinirlar``). ``boslukta_biter``:
+    boşluk biriminin içine düşen sınır kalkar (``_BOSLUKTA_BITER``, ``_bosluksuz_sinirlar``);
+    ``bitisik``: sonraki tokena boşluksuz bitişik tokenların indeksleri (``_metin_bilgisi``)."""
     sinirlar: list[int] = []
     acik = False
     onceki = ""
@@ -669,13 +699,17 @@ def _sinirlar(surface_tokens: list[str], isaretler: str, lang: str,
     if alinti_tek_tumce:
         kalkan = _alinti_ici_sinirlar(surface_tokens, sinirlar, acilislar, paragraflar, satirlar)
         sinirlar = [b for b in sinirlar if b not in kalkan]
+    if boslukta_biter and bitisik:
+        kalkan = _bosluksuz_sinirlar(surface_tokens, sinirlar, bitisik)
+        sinirlar = [b for b in sinirlar if b not in kalkan]
     return sinirlar, acik
 
 
 def cumle_sayisi(surface_tokens: list[str], isaretler: str, lang: str, kosullu: str = "",
                  dogrudan_konusma: bool = False, kucuk_harf_surer: bool = False,
                  metin: str | None = None, paragraf_biter: bool = False,
-                 ayrac_isareti: bool = False, alinti_tek_tumce: bool = False) -> int:
+                 ayrac_isareti: bool = False, alinti_tek_tumce: bool = False,
+                 boslukta_biter: bool = False) -> int:
     """``isaretler``den biriyle biten cümle sayısı; işaretsiz biten metin +1.
 
     Ardışık işaret tokenları (``?!``, ``."``) tek sınırdır. spaCy'nin tek token
@@ -701,12 +735,15 @@ def cumle_sayisi(surface_tokens: list[str], isaretler: str, lang: str, kosullu: 
     ``ayrac_isareti``: ayraç içindeki ``? ! …`` tümce bitirmez (yalnız ``complex``, ``_AYRAC_ISARETI``).
     ``alinti_tek_tumce``: çok tümceli alıntı tek tümcedir (yalnız ``complex``,
     ``_ALINTI_TEK_TUMCE``); düz tırnaklar için ``metin`` gerekir.
+    ``boslukta_biter``: boşluk biriminin içinde tümce bitmez (``basic`` ve ``complex``,
+    ``_BOSLUKTA_BITER``); ``metin`` gerekir.
     """
-    acilislar, paragraflar, satirlar = (_metin_bilgisi(metin, surface_tokens) if metin is not None
-                                        else (frozenset(), frozenset(), frozenset()))
+    acilislar, paragraflar, satirlar, bitisik = (
+        _metin_bilgisi(metin, surface_tokens) if metin is not None
+        else (frozenset(), frozenset(), frozenset(), frozenset()))
     sinirlar, acik = _sinirlar(surface_tokens, isaretler, lang, kosullu, dogrudan_konusma,
                                kucuk_harf_surer, acilislar, paragraflar, paragraf_biter, satirlar,
-                               ayrac_isareti, alinti_tek_tumce)
+                               ayrac_isareti, alinti_tek_tumce, bitisik, boslukta_biter)
     return len(sinirlar) + (1 if acik else 0)
 
 
@@ -720,16 +757,18 @@ def kural_cumleleri(surface_tokens: list[str], lang: str,
     (``“ ‘ « ( [`` ve tireler) sonraki cümleyi başlatır. Düz ``"`` ve ``'`` açılışsa (önünde boşluk
     var, arkasında yok; ``metin`` verildiyse) o da sonraki cümleye geçer, yoksa öncekinde kalır.
     ``metin`` verildiyse küçük harfli sözcüğün önünde satır sonu varsa küçük harf tümceyi
-    sürdürmez.
+    sürdürmez. ``metin`` verildiyse tümce boşluk biriminin içinde bitmez (``geldi.Sonra`` tek
+    tümce; ``_BOSLUKTA_BITER``).
     Sınır hiç yoksa tek cümledir; boş girdi için ``[]``.
     """
-    acilislar, paragraflar, satirlar = (_metin_bilgisi(metin, surface_tokens) if metin is not None
-                                        else (frozenset(), frozenset(), frozenset()))
+    acilislar, paragraflar, satirlar, bitisik = (
+        _metin_bilgisi(metin, surface_tokens) if metin is not None
+        else (frozenset(), frozenset(), frozenset(), frozenset()))
     sinirlar, _ = _sinirlar(surface_tokens, _CUMLE_SONU[kume], lang,
                             _CUMLE_KOSULLU[kume], _DOGRUDAN_KONUSMA[kume],
                             _KUCUK_HARF_SURER[kume], acilislar, paragraflar,
                             _PARAGRAF_BITIRIR[kume], satirlar, _AYRAC_ISARETI[kume],
-                            _ALINTI_TEK_TUMCE[kume])
+                            _ALINTI_TEK_TUMCE[kume], bitisik, _BOSLUKTA_BITER[kume])
     n = len(surface_tokens)
     cumleler: list[list[str]] = []
     bas = 0

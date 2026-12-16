@@ -6,7 +6,8 @@ and the default word.
 This document records that measurement.
 
 **Measured:** 2026-10-06; re-measured with version 0.4.0 (2026-11-30), with the new sentence rule
-(2026-12-09) and with the default `basic` rule of 0.5.0 (2026-12-15). The thresholds did not change.
+(2026-12-09), with the default `basic` rule of 0.5.0 (2026-12-15) and with the rule that ends no
+sentence inside a whitespace unit (2026-12-16). The thresholds did not change.
 
 ## Result
 
@@ -26,8 +27,8 @@ leave out keeps the value above ([details](en/how-to/parameters.md)).
 | Source | KEMİK (YTÜ) column corpora | KEMİK `30Columnists` |
 | Columnists | 137 | 30 |
 | Articles | 4,321 | 1,485 |
-| Words measured | 2,108,444 | 1,078,604 |
-| **Sentences measured** | **198,342** | **52,699** |
+| Words measured | 2,108,169 | 1,078,551 |
+| **Sentences measured** | **198,067** | **52,646** |
 
 The Turkish columnists were counted after merging case, Turkish letters and spacing in the
 corpora's author folder names; the same author can be spelled differently across corpora
@@ -48,7 +49,7 @@ requires a threshold, and deriving the threshold from it would be circular.
 
 ### Raw percentile table
 
-| Percentile | TR (n = 198,342) | EN (n = 52,699) |
+| Percentile | TR (n = 198,067) | EN (n = 52,646) |
 |---|---|---|
 | 5th | 2.0 | 5.0 |
 | 10th | 3.0 | 7.0 |
@@ -87,8 +88,8 @@ word count does not measure the same thing in the two languages.
 ## Comparison with Ateşman (1997)
 
 Ateşman (1997, p.73) gives 9–10 words as the mean sentence length of Turkish; the
-corpus median (9.0) agrees with it, and the mean is 10.65 words. In English columns the mean
-is 20.48 words. That is longer than the 14–15 words Ateşman gives for English, following
+corpus median (9.0) agrees with it, and the mean is 10.64 words. In English columns the mean
+is 20.49 words. That is longer than the 14–15 words Ateşman gives for English, following
 Flesch, but inside the 8–29-word range Flesch (1948, p.230) gives across genres; the
 difference most likely comes from genre.
 
@@ -102,7 +103,7 @@ sentences:
 | Turkish short (under 4 words) | 12.2% | English 3.0% |
 | Turkish long (over 17 words) | 14.9% | English 54.3% |
 | English short (under 8 words) | 12.4% | Turkish 40.9% |
-| English long (over 32 words) | 14.7% | Turkish 1.7% |
+| English long (over 32 words) | 14.8% | Turkish 1.7% |
 
 No threshold falls on the same percentile in the other language. So a feature with the
 same name does not measure the same thing in both languages under a shared threshold.

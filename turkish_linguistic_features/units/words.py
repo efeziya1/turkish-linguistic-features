@@ -21,7 +21,7 @@ from ..alphabet import _dil_denetle, _kucuk_harf
 from .spoken_forms import SEMBOLLER, roma_sayi
 
 __all__ = ["cumle_birimleri", "cumle_metinleri", "is_word_token", "kelime_birimleri",
-           "sentence_groups", "strip_word_edges", "tumce_kesimleri", "word_units"]
+           "sentence_groups", "strip_word_edges", "word_units"]
 
 # Kelime biriminin kenarından atılan noktalama.
 _KENAR = ".,;:!?…\"'“”‘’«»()[]{}–—-/*"
@@ -50,8 +50,7 @@ def is_word_token(token: str) -> bool:
     """A token is a word when, edges stripped, a letter or digit is left: not ``😀`` or ``1️⃣``."""
     return any(c.isalnum() for c in strip_word_edges(token))
 
-def kelime_birimleri(raw_text: str, lang: str,
-                     kesimler: Sequence[int] = ()) -> tuple[list[str], list[str]]:
+def kelime_birimleri(raw_text: str, lang: str) -> tuple[list[str], list[str]]:
     """Boşlukla ayrılan birimler → (kelimeler, tek başına listedeki semboller).
 
     Kenar noktalaması atılır (``okudu.`` → ``okudu``). Harf ya da rakam içeren
@@ -61,19 +60,15 @@ def kelime_birimleri(raw_text: str, lang: str,
     Turkish ordinals keep their dot (``3. kat`` → ``3.``) when a word or a
     comma follows; a sentence-final ``3.`` stays the cardinal ``3``
     (2026-10-01, Efe).
-
-    ``kesimler``: tümce kuralının bir birimin içine düşen sınırları (``tumce_kesimleri``);
-    birim orada bölünür (``geldi.Sonra`` → ``geldi``, ``Sonra``).
     """
     kelimeler: list[str] = []
     tek_semboller: list[str] = []
-    for birim, kelime_mi, _, _ in word_units(raw_text, lang, kesimler):
+    for birim, kelime_mi, _, _ in word_units(raw_text, lang):
         (kelimeler if kelime_mi else tek_semboller).append(birim)
     return kelimeler, tek_semboller
 
 
-def word_units(raw_text: str, lang: str,
-               kesimler: Sequence[int] = ()) -> list[tuple[str, bool, int, int]]:
+def word_units(raw_text: str, lang: str) -> list[tuple[str, bool, int, int]]:
     """Whitespace units with their place in ``raw_text``: ``(unit, is_word, start, end)``.
 
     ``start``/``end`` delimit the whole whitespace chunk (edge punctuation included),
@@ -81,16 +76,13 @@ def word_units(raw_text: str, lang: str,
     stand-alone listed symbol; chunks that are neither are left out. Same rules as
     ``kelime_birimleri``, which is built on this.
 
-    A sentence end that the sentence rule puts inside a chunk (``kesimler``, from
-    ``tumce_kesimleri``) splits the chunk there: where the rule ends a sentence, the word
-    ends too (2026-11-30, Efe). ``düşünürdüm.O zamanlar`` is two sentences, so ``O`` is a
-    word of the second one. Glued forms the rule does not end a sentence in
-    (``musun?Sakın``, ``Node.js``) stay one word: misspellings are not corrected.
+    A chunk is one word even where a sentence mark is glued between two words
+    (``geldi.Sonra``, ``Node.js``): the sentence rule does not end a sentence inside a chunk
+    either, and misspellings are not corrected (2026-12-16, Efe).
     """
     _dil_denetle(lang)
     semboller = SEMBOLLER[lang]
-    parcalar = [(p, b, b + len(p)) for m in re.finditer(r"\S+", raw_text)
-                for p, b in _kesimden_bol(m.group(), m.start(), kesimler)]
+    parcalar = [(m.group(), m.start(), m.end()) for m in re.finditer(r"\S+", raw_text)]
     out: list[tuple[str, bool, int, int]] = []
     # The word before a number is the last chunk with a letter or digit, as in the sentence
     # rule: ``yüzde ? 26. Genç`` reads ``yüzde``, not ``?`` (2026-12-05, Efe).
@@ -171,45 +163,18 @@ def _ordinal_dot(ham: str, birim: str, onceki: str, sonrakiler: list[str],
             and not _sayi_tumce_sonu(birim, onceki, sonrakiler[0], madde))
 
 
-def _kesimden_bol(ham: str, bas: int, kesimler: Sequence[int]) -> list[tuple[str, int]]:
-    """Bir boşluk biriminin tümce kesimlerinden bölünmüş parçaları: ``(parça, başlangıç)``."""
-    son = bas + len(ham)
-    icindekiler = [k for k in kesimler if bas < k < son]
-    if not icindekiler:
-        return [(ham, bas)]
-    sinirlar = [bas, *icindekiler, son]
-    return [(ham[a - bas:b - bas], a) for a, b in zip(sinirlar, sinirlar[1:], strict=False)]
-
-
-def tumce_kesimleri(raw_text: str, cumleler: list[list[str]]) -> list[int]:
-    """Tümce kuralının bir sözcüğün içine düşen sınırları (ham metindeki konum).
-
-    ``cumleler`` ``kural_cumleleri``'nin çıktısıdır. Sınır boşluğa denk geliyorsa listede
-    yoktur; yalnız ``geldi.Sonra`` gibi boşluksuz geçişler döner (2026-11-30, Efe).
-    """
-    kesimler, konum = [], 0
-    for metin in cumle_metinleri(raw_text, cumleler)[:-1]:
-        konum += len(metin)
-        if 0 < konum < len(raw_text) and not raw_text[konum - 1].isspace() \
-                and not raw_text[konum].isspace():
-            kesimler.append(konum)
-    return kesimler
-
-
 def cumle_birimleri(raw_text: str, cumleler: list[list[str]], lang: str) -> list[list[str]]:
     """Cümle başına kelime birimleri: the text's words (``kelime_birimleri``) grouped by the
     sentence they stand in, so every group counts the same words (2026-12-05)."""
-    return sentence_groups(raw_text, cumleler,
-                           word_units(raw_text, lang, tumce_kesimleri(raw_text, cumleler)))
+    return sentence_groups(raw_text, cumleler, word_units(raw_text, lang))
 
 
 def sentence_groups(raw_text: str, cumleler: list[list[str]],
                     units: Sequence[tuple[str, bool, int, int]]) -> list[list[str]]:
     """The words of ``units`` (``word_units`` of the whole text) per sentence of ``cumleler``.
 
-    A word belongs to the sentence whose text (``cumle_metinleri``) it starts in. Sentence
-    texts end at whitespace or at an in-word cut, where ``word_units`` splits too, so no word
-    is cut in two. Joined, the groups are the text's words in order.
+    A word belongs to the sentence whose text (``cumle_metinleri``) it starts in. Joined, the
+    groups are the text's words in order.
     """
     baslar, konum = [], 0
     for metin in cumle_metinleri(raw_text, cumleler):
@@ -230,8 +195,9 @@ def cumle_metinleri(raw_text: str, cumleler: list[list[str]]) -> list[str]:
     ``cumleler`` ``kural_cumleleri``'nin çıktısıdır; tokenları ham metinde sırayla aranır. Kesim
     sonraki cümlenin ilk tokenından, önceki cümlenin son harfli/rakamlı tokenına kadar geriye,
     ilk boşluğa çekilir: kural sınırdan sonraki ``%`` gibi işaretleri önceki cümlede bırakır,
-    ``%50`` bölünmesin. Arada boşluk yoksa (``geldi.Sonra``) kesim önceki kelimenin hemen
-    sonrasıdır, birim iki cümleye bölünür. Token ham metinde bulunamazsa girdiler hizalı
+    ``%50`` bölünmesin. Arada boşluk yoksa kesim önceki kelimenin hemen sonrasıdır
+    (``geldi.( Sonra``); tümce kuralı iki sözcük arasında boşluksuz tümce bitirmediği için kesim
+    sözcüğü bölmez. Token ham metinde bulunamazsa girdiler hizalı
     değildir, ön işleme hatasıdır → ``ValueError``.
     """
     baslar: list[int] = []

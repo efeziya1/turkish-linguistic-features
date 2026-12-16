@@ -16,7 +16,7 @@ from turkish_linguistic_features.features.readability import (
     turkish_readability_formulas,
 )
 from turkish_linguistic_features.units.sentences import cumle_sayisi, kural_cumleleri
-from turkish_linguistic_features.units.words import kelime_birimleri, tumce_kesimleri
+from turkish_linguistic_features.units.words import kelime_birimleri
 
 _NLP = {lang: spacy.blank(lang) for lang in ("tr", "en")}
 
@@ -165,13 +165,14 @@ def test_noktali_birim_bolunmez(metin):
     assert kelime_birimleri(metin, "tr")[0] == [metin.rstrip(".")]
 
 
-def test_tumce_kesiminde_sozcuk_bolunur():
-    """Tümce kuralının sözcük içine düşen sınırında sözcük bölünür (2026-11-30, Efe)."""
-    metin = "Ali geldi.Sonra uyudu."
-    kesimler = tumce_kesimleri(metin, kural_cumleleri(_tok(metin, "tr"), "tr", kume="complex"))
-    assert kesimler == [metin.index(".Sonra")]          # nokta sonraki parçanın kenarı
-    assert kelime_birimleri(metin, "tr", kesimler)[0] == ["Ali", "geldi", "Sonra", "uyudu"]
-    assert kelime_birimleri(metin, "tr")[0] == ["Ali", "geldi.Sonra", "uyudu"]
+@pytest.mark.parametrize("kume", ["basic", "complex"])
+@pytest.mark.parametrize("metin", ["Ali geldi.Sonra uyudu.", 'Ali geldi."Sonra" uyudu.'])
+def test_bosluksuz_birimde_tumce_bitmez(kume, metin):
+    """Boşluksuz birim tek sözcüktür, tümce de onun içinde bitmez (2026-12-16, Efe)."""
+    assert len(kural_cumleleri(_tok(metin, "tr"), "tr", metin=metin, kume=kume)) == 1
+    assert len(kelime_birimleri(metin, "tr")[0]) == 3
+    bosluklu = metin.replace(".", ". ")
+    assert len(kural_cumleleri(_tok(bosluklu, "tr"), "tr", metin=bosluklu, kume=kume)) == 2
 
 
 def test_english_number_with_dot_is_not_an_ordinal():
@@ -805,13 +806,13 @@ def test_cumle_birimleri_cumleye_gore_boler():
     assert [b for c in birimler for b in c] == kelime_birimleri(metin, "tr")[0]
 
 
-def test_cumle_birimleri_bosluksuz_sinirda_birimi_boler():
-    """Sınır boşluk biriminin içine düşerse (``geldi.Sonra``) birim iki cümleye bölünür."""
+def test_cumle_birimleri_bosluk_birimini_bolmez():
+    """Boşluk birimi bölünmez, başladığı tümcede sayılır (2026-12-16, Efe)."""
     from turkish_linguistic_features.units.words import cumle_birimleri
 
     cumleler = [["O", "geldi", "."], ["Sonra", "gitti", "."]]
-    assert cumle_birimleri("O geldi.Sonra gitti.", cumleler, "tr") == [["O", "geldi"],
-                                                                        ["Sonra", "gitti"]]
+    assert cumle_birimleri("O geldi.Sonra gitti.", cumleler, "tr") == [["O", "geldi.Sonra"],
+                                                                        ["gitti"]]
 
 
 def test_cumle_birimleri_hizasiz_girdi_hata():

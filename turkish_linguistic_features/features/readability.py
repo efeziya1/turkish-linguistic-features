@@ -43,6 +43,7 @@ import unicodedata
 from ..units.sentences import (
     _ALINTI_TEK_TUMCE,
     _AYRAC_ISARETI,
+    _BOSLUKTA_BITER,
     _CUMLE_KOSULLU,
     _CUMLE_SONU,
     _DOGRUDAN_KONUSMA,
@@ -50,9 +51,8 @@ from ..units.sentences import (
     _PARAGRAF_BITIRIR,
     VARSAYILAN_KURAL,
     cumle_sayisi,
-    kural_cumleleri,
 )
-from ..units.words import kelime_birimleri, tumce_kesimleri
+from ..units.words import kelime_birimleri
 from .lexical import _harf_sayilabilir
 from .phonetic import birim_heceleri, birim_heceleri_sirayla
 
@@ -72,20 +72,13 @@ _BEZIRCI_KATSAYI = {3: 0.84, 4: 1.5, 5: 3.5, 6: 26.25}
 def _sayim(surface_tokens: list[str], kume: str, lang: str, metin: str | None = None) -> int:
     """Adlandırılmış kuralla cümle sayısı (``_CUMLE_SONU`` + ``_CUMLE_KOSULLU``,
     ``_DOGRUDAN_KONUSMA``, ``_KUCUK_HARF_SURER``, ``_PARAGRAF_BITIRIR``, ``_AYRAC_ISARETI``,
-    ``_ALINTI_TEK_TUMCE``). ``metin`` düz tırnakların yönü ve paragraf sınırları için."""
+    ``_ALINTI_TEK_TUMCE``, ``_BOSLUKTA_BITER``). ``metin`` düz tırnakların yönü, paragraf
+    sınırları ve boşluk birimleri için."""
     return cumle_sayisi(surface_tokens, _CUMLE_SONU[kume], lang, _CUMLE_KOSULLU[kume],
                         _DOGRUDAN_KONUSMA[kume], _KUCUK_HARF_SURER[kume], metin,
                         _PARAGRAF_BITIRIR[kume], ayrac_isareti=_AYRAC_ISARETI[kume],
-                        alinti_tek_tumce=_ALINTI_TEK_TUMCE[kume])
-
-
-def _birimler(raw_text: str, surface_tokens: list[str], lang: str,
-              kume: str = VARSAYILAN_KURAL) -> tuple[list[str], list[str]]:
-    """Varsayılan sözcükler ve tek başına semboller; genel tümce kuralının (``kume``) sözcük
-    içine düşen sınırında sözcük bölünür, öteki özniteliklerdeki gibi (2026-11-30, Efe)."""
-    kesimler = tumce_kesimleri(raw_text, kural_cumleleri(surface_tokens, lang, metin=raw_text,
-                                                         kume=kume))
-    return kelime_birimleri(raw_text, lang, kesimler)
+                        alinti_tek_tumce=_ALINTI_TEK_TUMCE[kume],
+                        boslukta_biter=_BOSLUKTA_BITER[kume])
 
 
 def _hecelenen(heceler_sirayla: list[int | None]) -> list[int]:
@@ -127,7 +120,7 @@ def turkish_readability_formulas(raw_text: str, surface_tokens: list[str],
     Ateşman ve Bezirci-Yılmaz kaynakları kelime ve cümle tanımı vermiyor;
     varsayılan kural uygulanır.
     """
-    kelimeler, semboller = _birimler(raw_text, surface_tokens, "tr", kume)
+    kelimeler, semboller = kelime_birimleri(raw_text, "tr")
     return _turkish_formulas(kelimeler, semboller, birim_heceleri_sirayla(kelimeler, "tr"),
                              surface_tokens, raw_text, kume)
 
@@ -176,7 +169,7 @@ def english_readability_formulas(raw_text: str, surface_tokens: list[str],
 
     FRE yükseldikçe metin kolaylaşır; FKGL ve SMOG eğitim yılı verir.
     """
-    kelimeler, semboller = _birimler(raw_text, surface_tokens, "en", kume)
+    kelimeler, semboller = kelime_birimleri(raw_text, "en")
     return _english_formulas(kelimeler, semboller, birim_heceleri_sirayla(kelimeler, "en"),
                              surface_tokens, raw_text, kume)
 
@@ -235,7 +228,7 @@ def general_readability_formulas(
     Türkçede (``lang="tr"``) yalnız ``long_word_ratio`` döner: dört formül yalnız kurulduğu
     dilde hesaplanır (ilke D, modül başı).
     """
-    kelimeler, semboller = _birimler(raw_text, surface_tokens, lang, kume)
+    kelimeler, semboller = kelime_birimleri(raw_text, lang)
     return _general_formulas(raw_text, kelimeler, semboller, surface_tokens, lang, kume)
 
 

@@ -98,7 +98,7 @@ içeriyorsa sözcüktür** (İng. *word*).
 | `Bu — bir deneme ...` | `Bu`, `bir`, `deneme`: tek başına duran `—` ve `...` sözcük değil |
 | `Çok güzel😀`, `1️⃣ madde` | `Çok`, `güzel`; `madde`: sözcüğün kenarındaki emoji atılır. Yalnız emojiden oluşan birim (rakam emojisi de) sözcük olarak sayılmaz. |
 | `3. kat` | `3.`, `kat`: Türkçede sıra sayısının noktası sözcükte kalır. |
-| `geldi.Sonra` | Tümce kuralı bir tümceyi sözcüğün içinde bitiriyorsa sözcük de orada biter. `geldi` ve `Sonra` iki tümcenin sözcükleridir. Kuralın tümce bitirmediği bitişik yazımlar (`musun?Sakın`, `Node.js`) tek sözcük kalır; yazım hatası düzeltilmez |
+| `geldi.Sonra`, `Node.js` | her biri bir sözcük: boşlukla ayrılmayan birim bölünmez. Tümce de bu birimin içinde bitmez. Yazım yanlışı düzeltilmez. |
 
 Sıra sayısı kuralı Türkçeye özgüdür, çünkü Türkçede sıra sayısı rakamdan sonra nokta konarak
 yazılır; İngilizcede `3rd` yazıldığı için bu kurala gerek yoktur.
@@ -115,6 +115,8 @@ Tümceyi (İng. *sentence*) bitirenler:
 - **`.` `?` `!` `…`**: tümce bitirir. Üç nokta `...` diye de yazılabilir. Ardından küçük
   harfle başlayan bir sözcük geliyorsa `complex`te bitirmeyebilir (aşağıda).
 - **Art arda gelen işaretler** (`?!`, `!!!`) tek bir tümce sonu sayılır.
+- **Boşluksuz yazılan işaret** tümce bitirmez. İşaret iki sözcüğün arasına boşluk bırakılmadan
+  yazılmışsa (`geldi.Sonra`) birim tek sözcüktür, tümce de orada bitmez.
 - **`:`**: ardından büyük harfle başlayan bir sözcük, tırnak, çizgi ya da açılış ayracı
   geliyorsa tümce bitirir. Küçük harf ya da sayı geliyorsa (liste, açıklama, `10:30`)
   bitirmez.

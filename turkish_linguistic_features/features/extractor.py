@@ -29,7 +29,7 @@ from ..alphabet import _kucuk_harf
 from ..params import DEFAULT_PARAMS, FeatureParams, resolve_sent_thresholds
 from ..units.sentences import SENTENCE_RULES, VARSAYILAN_KURAL, kural_cumleleri
 from ..units.stems import govde_fiil_mi, govde_gecmisi
-from ..units.words import cumle_metinleri, sentence_groups, tumce_kesimleri, word_units
+from ..units.words import cumle_metinleri, sentence_groups, word_units
 from .dependency import dependency_features
 from .frequency_structure import (
     _curve_length_unrounded,
@@ -171,30 +171,29 @@ def _sentences_and_words(
     pos_data: list[tuple[str, str]], lang: str,
     morph_tags: list[tuple[str, str]] | None, morpheme_lists: list[Any] | None,
     kume: str = VARSAYILAN_KURAL,
-) -> tuple[list[list[str]], list[int], list[str], list[str],
+) -> tuple[list[list[str]], list[str], list[str],
            list[tuple[str, bool, int, int]], WordView]:
-    """The units every entry point starts from: sentences, in-word sentence cuts, words,
-    stand-alone symbols (``%``, ``+``), the word units they come from (``word_units``, read
-    once) and the per-word tags.
+    """The units every entry point starts from: sentences, words, stand-alone symbols
+    (``%``, ``+``), the word units they come from (``word_units``, read once) and the
+    per-word tags.
 
     - Sentences follow the general sentence rule (``kural_cumleleri``, 2026-10-06, Efe; ``kume``
       from ``FeatureParams.sentence_rule``, 2026-12-15), not spaCy's parser sentences. Only
       ``syntactic`` uses the parser sentences (``dep_data``).
     - A word is a whitespace unit with its edge punctuation removed that contains a letter
       or a digit (``kelime_birimleri``; the readability formulas count words the same way).
-      Where the sentence rule ends a sentence inside a unit (``geldi.Sonra``), the unit is
-      split there too (2026-11-30, Efe).
+      A unit is one word even with a sentence mark glued inside (``geldi.Sonra``), and the
+      sentence rule does not end a sentence there (2026-12-16, Efe).
     - Groups that need a tag per word take it from the first word token inside the word
       (``word_alignment``, 2026-10-07, Efe).
     """
     cumleler = kural_cumleleri(surface_tokens, lang, metin=raw_text, kume=kume)
-    kesimler = tumce_kesimleri(raw_text, cumleler)
-    birimler = word_units(raw_text, lang, kesimler)       # as kelime_birimleri, read once
+    birimler = word_units(raw_text, lang)       # as kelime_birimleri, read once
     kelimeler = [b for b, kelime_mi, _, _ in birimler if kelime_mi]
     semboller = [b for b, kelime_mi, _, _ in birimler if not kelime_mi]
     wv = word_view(raw_text, kelimeler, surface_tokens, pos_data, lemma_tokens,
                    morph_tags, morpheme_lists, cumleler, lang)
-    return cumleler, kesimler, kelimeler, semboller, birimler, wv
+    return cumleler, kelimeler, semboller, birimler, wv
 
 
 def _ngram_cumleleri(raw_text: str, surface_tokens: list[str], lemma_tokens: list[str],
@@ -203,7 +202,7 @@ def _ngram_cumleleri(raw_text: str, surface_tokens: list[str], lemma_tokens: lis
                      **_: Any) -> list[list[tuple[str, str, tuple[str, ...]]]]:
     """``ngram_matches`` için: ``_extract_features``'la aynı kelime ve cümleler, etiketli."""
     wv = _sentences_and_words(raw_text, surface_tokens, lemma_tokens, pos_data, lang,
-                              None, morpheme_lists, kume)[5]
+                              None, morpheme_lists, kume)[4]
     return _etiketli_cumleler(wv)
 
 
@@ -222,7 +221,7 @@ def _metin_birimleri(raw_text: str, surface_tokens: list[str], lemma_tokens: lis
                      kume: str = VARSAYILAN_KURAL, **_: Any) -> TextUnits:
     """``text_units`` için: ``_extract_features``'ın saydığı sözcükler ve tümceler."""
     wv = _sentences_and_words(raw_text, surface_tokens, lemma_tokens, pos_data, lang,
-                              None, None, kume)[5]
+                              None, None, kume)[4]
     # Syllables of each word, as the syllable keys count them; NaN where the reading cannot be
     # taken from the text (2026-11-26, Efe).
     heceler = birim_heceleri_sirayla(wv.words, lang)
@@ -299,7 +298,7 @@ def _extract_features(
     feats: dict[str, float] = {}
     # `sentences_as_tokens` (parser sentences) is read only by `syntactic`, to drop tokens
     # without a letter or digit (emoji). Word counts match expert counts on 57/57 TOMA texts.
-    cumleler, kesimler, kelimeler, semboller, birimler, wv = _sentences_and_words(
+    cumleler, kelimeler, semboller, birimler, wv = _sentences_and_words(
         raw_text, surface_tokens, lemma_tokens, pos_data, lang, morph_tags, morpheme_lists, kume)
     cumle_kelimeleri = sentence_groups(raw_text, cumleler, birimler)
     # Dile göre küçük harf: `str.lower()` Türkçede "I"yı "i" yapar, "İ"ye
@@ -408,7 +407,7 @@ def _extract_features(
 
     # ── paragraph (3) ─────────────────────────────────────────────────
     if istiyor("paragraph"):
-        feats.update(paragraph_stats(raw_text, cumle_kelimeleri, lang, kesimler))
+        feats.update(paragraph_stats(raw_text, cumle_kelimeleri, lang))
 
     # ── pos (17) — sözcük türü etiketinin metin genelindeki dağılımı (2026-10-26, Efe) ──
     if istiyor("pos"):

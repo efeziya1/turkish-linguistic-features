@@ -101,7 +101,7 @@ basic 4.0
 Seçim tümceye dayanan bütün sonuçları etkiler. Tümce sayısı ve uzunlukları, genel kuralı kullanan
 okunabilirlik formülleri, Kalyoncu'nun formülleri ve Türkçede Akana'nın çözümlemesi bunlardandır. Tümceyi
 kendi kaynağı tanımlayan formüller (Flesch, Flesch-Kincaid, Çetinkaya-Uzun, RIX) bu seçimden
-etkilenmez. `text_units`, `ngram_matches`, `segment_text` ve `analyze_corpus` de `params` alır,
+etkilenmez. `text_units`, `ngram_matches` ve `analyze_corpus` de `params` alır,
 böylece aynı tümceleri kullanır.
 
 ## Hangi öznitelik hangi parametreden etkilenir

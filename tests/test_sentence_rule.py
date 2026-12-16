@@ -180,9 +180,8 @@ def test_ngram_matches_analyze_ile_ayni_tumceler():
 
 
 @tr_model
-def test_segment_text_ve_analyze_corpus_params_alir(tmp_path):
+def test_analyze_corpus_params_alir(tmp_path):
     metin = "Geliyor musun? diye sordu. Sonra gitti."
-    assert tlf.segment_text(metin, segment_size=3, params=COMPLEX) == tlf.segment_text(metin, segment_size=3)
     (tmp_path / "A_metin.txt").write_text(metin, encoding="utf-8")
     c = tlf.analyze_corpus(tmp_path, params=COMPLEX, warn=False)[0]["sent_count"]
     b = tlf.analyze_corpus(tmp_path, warn=False)[0]["sent_count"]

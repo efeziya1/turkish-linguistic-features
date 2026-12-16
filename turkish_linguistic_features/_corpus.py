@@ -13,8 +13,6 @@ from ._analyze import _girdileri_denetle, analyze
 from ._checks import _as_phrases, _check_params, _check_segmenting
 from .features.syntactic import _obekleri_denetle
 from .file_loader import _load_corpus
-from .params import DEFAULT_PARAMS
-from .units.sentences import SENTENCE_RULES
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -120,8 +118,7 @@ def analyze_corpus(path: str | Path, lang: str = "tr",
         custom_ngrams = _as_phrases(custom_ngrams)
         _obekleri_denetle(custom_ngrams, lang)
     kayitlar = _load_corpus(path, segment_size=segment_size, min_fill=min_fill,
-                            unit=unit, lang=lang, model=model,
-                            kume=SENTENCE_RULES[(params or DEFAULT_PARAMS).sentence_rule])
+                            unit=unit, lang=lang)
 
     satirlar: list[dict[str, object]] = []
     for i, kayit in enumerate(kayitlar, 1):

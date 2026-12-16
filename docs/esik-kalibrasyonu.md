@@ -4,7 +4,8 @@
 alınmadı, gazete köşe yazılarında, varsayılan tümce kuralı ve varsayılan sözcükle ölçülerek seçildi. Bu belge ölçümü kayda geçirir.
 
 **Ölçüm:** 2026-10-06; sürüm 0.4.0 ile (2026-11-30), yeni tümce kuralıyla (2026-12-09) ve 0.5.0'ın
-varsayılan `basic` kuralıyla (2026-12-15) yeniden ölçüldü. Eşikler değişmedi.
+varsayılan `basic` kuralıyla (2026-12-15) ve boşluksuz birimde tümce bitirmeyen kuralla
+(2026-12-16) yeniden ölçüldü. Eşikler değişmedi.
 
 ## Sonuç
 
@@ -24,8 +25,8 @@ değerinde kalır ([ayrıntı](tr/nasil/parametreler.md)).
 | Kaynak | KEMİK (YTÜ) köşe yazısı derlemleri | KEMİK `30Columnists` |
 | Yazar | 137 | 30 |
 | Yazı | 4.321 | 1.485 |
-| Ölçülen sözcük | 2.108.444 | 1.078.604 |
-| **Ölçülen tümce** | **198.342** | **52.699** |
+| Ölçülen sözcük | 2.108.169 | 1.078.551 |
+| **Ölçülen tümce** | **198.067** | **52.646** |
 
 Türkçe yazar sayısı, kümelerdeki yazar klasörü adları büyük-küçük harf, Türkçe harf ve
 boşluk farkları birleştirilerek sayıldı; aynı yazar kümeler arasında farklı yazılmış
@@ -44,7 +45,7 @@ eşiği oradan türetmek döngüsel olurdu.
 
 ### Ham yüzdelik tablosu
 
-| Yüzdelik | TR (n = 198.342) | EN (n = 52.699) |
+| Yüzdelik | TR (n = 198.067) | EN (n = 52.646) |
 |---|---|---|
 | 5. | 2,0 | 5,0 |
 | 10. | 3,0 | 7,0 |
@@ -83,8 +84,8 @@ tümcenin taşıdığı bilgiyi yüklenebiliyor. Yüzeysel sözcük sayısı iki
 ## Ateşman (1997) ile karşılaştırma
 
 Ateşman (1997, s.73) Türkçede ortalama tümce uzunluğunu 9-10 sözcük olarak veriyor;
-derlemin ortancası (9,0) bununla tutuyor; ortalama 10,65 sözcüktür. İngilizce köşe yazılarında
-ortalama 20,48 sözcüktür. Bu, Ateşman'ın Flesch'e dayanarak İngilizce için verdiği 14-15
+derlemin ortancası (9,0) bununla tutuyor; ortalama 10,64 sözcüktür. İngilizce köşe yazılarında
+ortalama 20,49 sözcüktür. Bu, Ateşman'ın Flesch'e dayanarak İngilizce için verdiği 14-15
 sözcükten uzundur, ama Flesch'in (1948, s.230) metin türüne göre verdiği 8-29 sözcük
 aralığının içindedir; fark büyük olasılıkla metin türünden gelir.
 
@@ -98,7 +99,7 @@ ayırır:
 | Türkçe kısa (4 sözcükten kısa) | %12,2 | İngilizcede %3,0 |
 | Türkçe uzun (17 sözcükten uzun) | %14,9 | İngilizcede %54,3 |
 | İngilizce kısa (8 sözcükten kısa) | %12,4 | Türkçede %40,9 |
-| İngilizce uzun (32 sözcükten uzun) | %14,7 | Türkçede %1,7 |
+| İngilizce uzun (32 sözcükten uzun) | %14,8 | Türkçede %1,7 |
 
 Hiçbir eşik diğer dilde kendi dilindeki yüzdeliğe denk gelmez. Yani aynı adı taşıyan
 öznitelik, ortak bir eşikle iki dilde aynı şeyi ölçmez.

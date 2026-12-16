@@ -151,21 +151,22 @@ def test_desteklenmeyen_dil():
 
 
 @tr_model
-def test_bitisik_sozcuk_her_yerde_iki_sozcuk():
-    """``geldi.Sonra``: word_count, tümce uzunluğu ve text_units aynı 5 sözcüğü sayar (2026-11-30, Efe)."""
+def test_bitisik_sozcuk_her_yerde_tek_sozcuk():
+    """``geldi.Sonra``: word_count, tümce uzunluğu ve text_units aynı 4 sözcüğü tek tümcede sayar
+    (2026-12-16, Efe)."""
     metin = "Ali eve geldi.Sonra uyudu."
     b = tlf.text_units(metin, lang="tr")
     oz = tlf.analyze(metin, lang="tr")
     _sozlesme(b, oz)
-    assert b["sentences"] == [["Ali", "eve", "geldi"], ["Sonra", "uyudu"]]
+    assert b["sentences"] == [["Ali", "eve", "geldi.Sonra", "uyudu"]]
     assert oz["sent_len_mean"] == oz["word_count"] / oz["sent_count"]
 
 
 @tr_model
 def test_sozcuk_ve_tumce_ayni_sinirdan():
-    """Bitişik tümce sonu, tümce sonrası tek tırnak ve satır başı liste numarası: text_units ile
+    """Bitişik yazılmış tümce sonu (tırnaklı da) ve satır başı liste numarası: text_units ile
     tümce öznitelikleri aynı sözcükleri aynı tümcelerde sayar (2026-11-30, Efe; köşe yazısı
-    derleminden örnekler)."""
+    derleminden örnekler). Bitişik yazımda tümce bitmez, birim tek sözcüktür (2026-12-16, Efe)."""
     metin = ("Hakem etkilenir diye düşünürdüm.O zamanlar seyirci farklıydı. Şaşıp "
              "kalıyorum.'En' lafı çok iddialıdır. Golleri yedi.\n2- Del Bosque geldi.")
     b = tlf.text_units(metin, lang="tr")
@@ -176,8 +177,8 @@ def test_sozcuk_ve_tumce_ayni_sinirdan():
     ort = sum(uz) / len(uz)
     assert oz["sent_len_std"] == pytest.approx((sum((x - ort) ** 2 for x in uz) / len(uz)) ** 0.5,
                                                abs=1e-4)
-    assert b["sentences"][1][0] == "O" and b["sentences"][3][0] == "En"
-    assert b["sentences"][-1][0] == "2"
+    assert b["sentences"][0][3] == "düşünürdüm.O" and b["sentences"][1][1] == "kalıyorum.'En"
+    assert len(b["sentences"]) == 4 and b["sentences"][-1][0] == "2"
 
 
 # ── emoji at a word's edge (2026-12-03, Efe) ──────────────────────────

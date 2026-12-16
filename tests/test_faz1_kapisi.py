@@ -106,7 +106,6 @@ DURUMLAR: dict[str, tuple[tuple, tuple]] = {
     "words.kelime_birimleri": (("", "tr"), ("ev", "tr")),
     "words.sentence_groups": (("", [], []), ("Ev.", [["Ev", "."]], [("Ev", True, 0, 3)])),
     "words.strip_word_edges": (("",), ("ev.",)),
-    "words.tumce_kesimleri": (("", []), ("Ev.", [["Ev", "."]])),
     "sentences.kural_cumleleri": (([], "tr"), (["Ev", "."], "tr")),
     "sentences.duz_tirnak_acilislari": (("", []), ('"Ev', ['"', "Ev"])),
     "readability.turkish_readability_formulas": (("", []), ("Ev.", ["Ev", "."])),

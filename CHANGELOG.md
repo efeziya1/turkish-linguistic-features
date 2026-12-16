@@ -14,7 +14,7 @@ against 0.4.0. `FeatureParams(sentence_rule="complex")` is the closest to the ru
   after `?`, `!` or `…` continues the sentence, a blank line ends it, a mark in brackets
   (`önemli(!)`) does not end it, and a quotation of several sentences counts as one sentence.
   Formulas whose source defines the sentence (Flesch, Flesch-Kincaid, Çetinkaya-Uzun, RIX) are
-  not affected. `text_units`, `ngram_matches` and `segment_text` take `params` too. Parameters:
+  not affected. `text_units` and `ngram_matches` take `params` too. Parameters:
   22 → 23.
 - **A quotation of several sentences is one sentence** (`complex` rule):
   `"Geldim. Gördüm. Yendim." dedi.` is one sentence when a lowercase word or a comma follows
@@ -59,6 +59,11 @@ against 0.4.0. `FeatureParams(sentence_rule="complex")` is the closest to the ru
   it used to be two). `ve ark.` (academic "et al.") is added as a multi-part abbreviation, so
   `Milgrom ve ark. çalışmalarında…` and `Yılmaz ve ark. (2020)` stay one sentence without
   affecting the word `ark`.
+- **No sentence ends inside a whitespace unit** (both rules): a mark written between two words
+  without a space (`geldi.Sonra`) no longer ends the sentence, and the unit stays one word. It
+  used to be two words in two sentences. Misspellings are not corrected.
+- **`segment_text` no longer needs the spaCy model:** a word is a whitespace unit, so counting
+  by words reads the text alone.
 - **Abbreviations read letter by letter:** frequent capitalized abbreviations with a vowel that
   are spelled out (`AKP`, `İTÜ`, `RTÜK`) get their syllables from a list (`AKP` → 3). Other
   capitalized forms with a vowel are still read as words (`NATO` → 2).
