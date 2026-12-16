@@ -117,12 +117,14 @@ A sentence ends at:
 - **Marks in a row** (`?!`, `!!!`) count as one sentence end.
 - **A mark written without a space** does not end a sentence. When the mark stands between two
   words with no space (`came.Then`), the unit is one word and the sentence does not end there.
-- **`:`**: ends a sentence when a word starting with a capital, a quote, a dash or an
-  opening bracket follows. When a lowercase word or a number follows (a list, an
-  explanation, `10:30`), it does not.
+- **`:`** (`basic` only): ends a sentence when a word starting with a capital, a quote, a dash
+  or an opening bracket follows. When a lowercase word or a number follows (a list, an
+  explanation, `10:30`), it does not. In `complex`, `:` works like a comma and does not end a
+  sentence.
 - **the end of a paragraph** (`complex` only): the sentence ends before a blank line even when
   the paragraph ends without a mark (a heading, a signature). There are three exceptions. When the paragraph
-  ends with `:`, the colon rule decides. When it ends with a comma, the sentence goes on. When
+  ends with `:`, the sentence goes on, because an introduction ending in a colon waits for its
+  complement. When it ends with a comma, the sentence goes on. When
   it ends with a letter and the next paragraph begins in lowercase, the sentence goes on too.
 - **the end of the text**, even without a mark.
 
@@ -131,8 +133,11 @@ after `?`, `!` or `…` does not begin a new sentence (`Are you coming? he asked
 
 The tool has two sentence rules: `basic` (the default) and `complex`
 (`FeatureParams(sentence_rule="complex")`, [Change the thresholds](../how-to/parameters.md)). Both
-share `.` `?` `!` `…`, the conditional `:` and the rules for abbreviations and numbers. In `basic`,
-sentences end by punctuation alone. `complex` adds four rules that read the context. A lowercase
+share `.` `?` `!` `…` and the rules for abbreviations and numbers. `basic` follows the sentence
+of the readability sources. Sentences end by punctuation alone, and `:` ends one under a
+condition. `complex` follows the grammatical sentence. `:` does not end a sentence, because what
+follows it is what the main clause explains or quotes. `complex` also adds four rules that read
+the context. A lowercase
 word continues the sentence, a blank line ends it, a mark in brackets does not end it, and a
 quotation of several sentences counts as one sentence. All four give the right result in most of
 the corpus and have a few known errors. The table below gives the result of both rules.
@@ -141,8 +146,8 @@ the corpus and have a few known errors. The table below gives the result of both
 |---|---|---|
 | `He came. He left!` | 2 | 2 |
 | `What?! I don't know.` | 2 | 2 |
-| `She said: We leave tomorrow.` | 2: a capital after `:` | 2 |
-| `He bought three things: bread, milk and cheese.` | 1: lowercase after `:` | 1 |
+| `She said: We leave tomorrow.` | 1: `:` does not end a sentence | 2: a capital after `:` |
+| `He bought three things: bread, milk and cheese.` | 1 | 1: lowercase after `:` |
 | `The meeting began at 10:30.` | 1 | 1 |
 | `Dr. Smith arrived.` | 1 | 1 |
 | `Elma, armut vb. Sonra eve döndük.` | 2: a capital after `vb.` | 2 |
@@ -150,7 +155,7 @@ the corpus and have a few known errors. The table below gives the result of both
 | `"Where?" Tom asked.` | 2: a capital after a closing quote | 2 |
 | `"Go!", Tom said.` | 1: a comma after a closing quote | 2 |
 | `"I came. I saw. I conquered." he said.` | 1: a quotation of several sentences, then lowercase | 4 |
-| `He said: "I came. I saw."` | 2: a quotation opened after `:` is one sentence | 3 |
+| `He said: "I came. I saw."` | 1: the introduction and a quotation opened after `:` are one sentence | 3 |
 | `It was (sadly!) true.` | 1: lowercase after a closing bracket | 2 |
 | `Ford Motor Co., Detroit, grew.` | 1: a dot before a comma | 1 |
 | `A heading`, a blank line, `The text begins.` | 2: the end of a paragraph | 1 |
@@ -174,8 +179,8 @@ the corpus and have a few known errors. The table below gives the result of both
     A quotation of several sentences counts as one sentence. When a lowercase word or a comma
     follows the closing quote, the sentences inside the quotation are not split
     (`"I came. I saw. I conquered." he said.` is one sentence). A quotation opened right after a
-    colon is one sentence too. `He said: "I came. I saw."` counts as two sentences, the
-    introduction and the quotation. When a line break comes between the quotation and the next
+    colon is one sentence too, together with its introduction. `He said: "I came. I saw."` counts
+    as one sentence. When a line break comes between the quotation and the next
     word, the sentences inside stay separate. A quote attached to a word (`toplum"la`) closes the
     quotation. This rule holds in `complex` only. To count the sentences inside a quotation
     separately, choose `basic`.

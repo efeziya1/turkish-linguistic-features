@@ -126,7 +126,7 @@ farklı çıkabilir:
   (`Biliyor musunuz? kavramlar değişti mi, her şey değişiyor.`).
 - **Kısaltmadan sonra sayı.** Listedeki bir kısaltmayla biten tümce, sayıyla başlayan sonraki
   tümceyle birleşir (`Elma, armut vb. 1999'da fiyatlar arttı.`).
-- **İki noktadan sonra ad.** İki noktadan sonra büyük harf tümceyi bitirir (Kincaid vd. 1975,
+- **İki noktadan sonra ad.** `basic`te iki noktadan sonra büyük harf tümceyi bitirir (Kincaid vd. 1975,
   Çetinkaya 2010, Anderson 1983). Ardından tümce değil de bir ad gelse de sonuç aynıdır
   (`…bir subaya yoğunlaşmaya başladı: Napolyon Bonapart.` iki tümcedir).
 - **Kapanış tırnağından sonra ad.** Kapanış tırnağından sonra büyük harf tümceyi bitirir. Konuşmayı
@@ -134,7 +134,8 @@ farklı çıkabilir:
 - **Boş satır.** `complex`te boş satır, paragraf işaretsiz bitse de tümceyi bitirir. Boş satırla
   ayrılmış şiir dizeleri ayrı tümce sayılır.
 - **Uzun alıntı.** `complex`te birden çok tümceli alıntı tek tümce sayılır. Uzun bir alıntı bu
-  yüzden tek ve uzun bir tümce olarak ölçülür. Alıntının içindeki tümceleri ayrı saymak için
+  yüzden tek ve uzun bir tümce olarak ölçülür, iki noktayla biten bir paragraftan sonra geliyorsa
+  girişiyle birlikte. Alıntının içindeki tümceleri ayrı saymak için
   `basic` seçilmelidir.
 
 ### Seslem sayımında okunuşla sayılanlar ve atlananlar

@@ -30,10 +30,10 @@ __all__ = ["SENTENCE_RULES", "VARSAYILAN_KURAL", "cumle_sayisi", "kural_cumleler
 # Varsayılan cümle tanımı (2026-10-06, Efe): . ? ! … her zaman, ":" KOŞULLU. Koşullu işaret yalnız
 # sonrası yeni bir cümle gibi başlıyorsa (büyük harf, tırnak, tire ya da açılış parantezi) cümle
 # bitirir; küçük harf ya da rakamla sürüyorsa (liste, açıklama, 10:30) bitirmez. Gerekçe ve veri:
-# tez klasörü acik-konular.md §1.
+# tez klasörü acik-konular.md §1. ``complex``te iki nokta tümce bitirmez (``_CUMLE_KOSULLU``).
 _CUMLE_SONU = {
     "complex": ".?!…",       # McLaughlin 1969; Kincaid ARI; Coleman & Liau; kaynağı kural vermeyenler
-    "basic": ".?!…",            # varsayılanın işaretleri; ayrım bağlamsal üç kuralda
+    "basic": ".?!…",            # varsayılanın işaretleri; ayrım bağlamsal kurallarda
     # Kincaid ve ark. 1975 Flesch talimatı ; ve : sayıyor ama iki noktadan sonra tam cümle gelmiyorsa
     # saymıyor. "Tam cümle" yargısının yaklaşığı koşullu ":" (büyük harf/tırnak/tire/parantez).
     "kincaid": ".?!;…",
@@ -45,8 +45,13 @@ _CUMLE_SONU = {
     # tümce bitirir; iki nokta koşulsuz. Üç nokta noktalardan oluştuğu için tam durak sayılır.
     "anderson": ".?!:;…",
 }
-# Koşullu cümle bitiren işaretler (kümenin kendi işaretlerine ek).
-_CUMLE_KOSULLU = {"complex": ":", "basic": ":", "kincaid": ":", "cetinkaya": "",
+# Koşullu cümle bitiren işaretler (kümenin kendi işaretlerine ek). ``basic`` okunabilirlik
+# kaynaklarının tümcesini izler: büyük harf, tırnak, çizgi ya da açılış ayracıyla süren iki nokta
+# tümceyi bitirir (Kincaid vd. 1975, Çetinkaya 2010, Kalyoncu 2025; TOMA uzmanı da böyle sayar).
+# ``complex`` dilbilgisel tümceyi izler: iki noktadan sonraki bölüm ana tümcenin açıkladığı ya da
+# aktardığı sözdür, iki nokta virgül gibi tümce bitirmez (``Şöyle konuştu: Buradaki görüşmeler…``
+# tek tümce; 2026-12-16, Efe). UD Turkish-IMST de iki noktada bölmez.
+_CUMLE_KOSULLU = {"complex": "", "basic": ":", "kincaid": ":", "cetinkaya": "",
                   "anderson": ""}
 # Doğrudan konuşma istisnasını uygulayan kurallar: Anderson (1983) s.495 ``"Where?" he asked.``
 # ve ``"Go!" he ordered.`` dizilerini tek tümce sayar (2026-12-05, Efe).
@@ -62,8 +67,8 @@ _DOGRUDAN_KONUSMA = {"complex": False, "basic": False, "kincaid": False, "cetink
 _KUCUK_HARF_SURER = {"complex": True, "basic": False, "kincaid": False, "cetinkaya": False,
                      "anderson": False}
 # Paragraf sonu tümce sonudur (2026-12-09, Efe): boş satırdan önceki paragraf işaretsiz bitse de
-# (ara başlık, imza) tümce orada biter. İstisnaları ``_paragraf_suruyor``da (iki nokta, virgül,
-# harf + küçük harf). Yalnız ``complex`` kuralında; ``basic`` ve formül kuralları
+# (ara başlık, imza) tümce orada biter. İstisnaları ``_paragraf_suruyor``da (iki nokta ya da
+# virgül, harf + küçük harf). Yalnız ``complex`` kuralında; ``basic`` ve formül kuralları
 # yalnız işarete bakar.
 _PARAGRAF_BITIRIR = {"complex": True, "basic": False, "kincaid": False, "cetinkaya": False,
                      "anderson": False}
@@ -79,8 +84,9 @@ _AYRAC_ISARETI = {"complex": True, "basic": False, "kincaid": False, "cetinkaya"
                   "anderson": False}
 # Çok tümceli alıntı tek tümcedir (2026-12-15, Efe): çift tırnak içindeki iç sınırlar kalkar, iki
 # durumda. Kapanış tırnağından sonra tümce küçük harfle (ya da virgülle) sürüyorsa alıntı o tümcenin
-# parçasıdır (``"Geldim. Gördüm." dedi.`` → 1). Alıntı iki noktadan hemen sonra açılıyorsa giriş bir
-# tümce, alıntının bütünü bir tümcedir (``Ali şöyle dedi: "Geldim. Gördüm."`` → 2). Alıntının
+# parçasıdır (``"Geldim. Gördüm." dedi.`` → 1). Alıntı iki noktadan hemen sonra açılıyorsa alıntının
+# bütünü girişle birlikte bir tümcedir (``Ali şöyle dedi: "Geldim. Gördüm."`` → 1; iki nokta
+# ``complex``te tümce bitirmez, 2026-12-16). Alıntının
 # kapanışı aynı paragrafta bulunmazsa sınırlar kalır. Köşe yazılarında denetlendi: TR işaretle biten
 # alıntı 266 yerin 265'i, işaretsiz biten (``"…" dedi``) 100 örneğin 99'u, iki noktalı 100 örneğin 99'u;
 # EN 155 yerin hepsi doğru. Yanlışlar kaynaktaki tırnak hatası ya da eke yapışan tırnaktı (ikincisi
@@ -96,13 +102,14 @@ _BOSLUKTA_BITER = {"complex": True, "basic": True, "kincaid": False, "cetinkaya"
                    "anderson": False}
 # Kullanıcının seçebildiği genel tümce kuralları (``FeatureParams.sentence_rule``; 2026-12-15, Efe): adı
 # yukarıdaki sözlüklerin anahtarıyla aynı. İkisi temel noktalama ve yazım kurallarını paylaşır: ``. ? ! …``,
-# koşullu ``:``, kısaltma ve sayı korumaları. ``complex`` bunların üstüne derlemde
+# kısaltma ve sayı korumaları. ``basic``te iki nokta koşullu biter; ``complex``te hiç bitirmez
+# (``_CUMLE_KOSULLU``). ``complex`` bunların üstüne derlemde
 # çoğunlukla doğru, bilinen küçük bedeli olan dört bağlamsal kural ekler: küçük harf tümceyi sürdürür
 # (``_KUCUK_HARF_SURER``), boş satır tümceyi bitirir (``_PARAGRAF_BITIRIR``), ayraç içindeki işaret
 # bitirmez (``_AYRAC_ISARETI``), çok tümceli alıntı tek tümcedir (``_ALINTI_TEK_TUMCE``). ``basic``te
 # dördü de kapalı: tümce yalnız noktalamaya göre biter.
-# TOMA'nın 57 metninde uzman tümce sayısıyla ``complex`` 32, ``basic`` 38 metinde birebir; farkın
-# tamamı küçük harf kuralından (aktarma tümceleri, ``"…" demiş.``) (2026-12-15, Efe).
+# TOMA'nın 57 metninde uzman tümce sayısıyla ``complex`` 33, ``basic`` 38 metinde birebir; UD
+# Turkish-IMST'nin 169 belgesinde ``complex`` 138, ``basic`` 117 (2026-12-16, Efe).
 # Formüllerin kendi kuralları (``kincaid``, ``cetinkaya``, ``anderson``) seçimden etkilenmez.
 SENTENCE_RULES = {"complex": "complex", "basic": "basic"}
 # İç işlevlerin varsayılan kuralı: ``FeatureParams``'ın varsayılanı (``basic``). Varsayılan tek yerde,
@@ -484,17 +491,17 @@ def _ingilizce_kisaltma_suruyor(surface_tokens: list[str], i: int) -> bool:
     return False
 
 
-def _paragraf_suruyor(son: str, sonraki: str, kosullu: str) -> bool:
+def _paragraf_suruyor(son: str, sonraki: str) -> bool:
     """Paragraf sonunda açık kalan tümce sonraki paragrafta sürüyor mu (2026-12-09, Efe).
 
-    ``son``: paragrafın son tokenı; ``sonraki``: sonraki paragrafın ilk tokenı. İki noktayla
-    biten paragrafta iki nokta kuralı karar verir (``kosullu``; ``şunlardır:`` + ``1) ...``).
-    Virgülle biten paragrafta tümce sürer. Harfle biten paragrafın ardından küçük harfle başlayan
-    paragraf gelirse tümce sürer: tümce büyük harfle başlar.
+    ``son``: paragrafın son tokenı; ``sonraki``: sonraki paragrafın ilk tokenı. Yalnız ``complex``
+    kuralında çağrılır. İki nokta ya da virgülle biten paragrafta tümce sürer: ``complex``te iki
+    nokta virgül gibi tümce bitirmez, iki noktayla biten giriş tümlecini bekleyen eksik bir
+    tümcedir (``ileri sürüyor:`` + ``"…"``, ``sorun var:`` + ``1- …``; 2026-12-16, Efe). Harfle
+    biten paragrafın ardından küçük harfle başlayan paragraf gelirse tümce sürer: tümce büyük
+    harfle başlar.
     """
-    if kosullu and son[-1] in kosullu:  # ``03:44`` değil
-        return True
-    if son.endswith(","):
+    if son.endswith((",", ":")):  # ``03:44`` değil
         return True
     return son[-1].isalpha() and sonraki[0].isalpha() and sonraki[0].islower()
 
@@ -602,7 +609,7 @@ def _sinirlar(surface_tokens: list[str], isaretler: str, lang: str,
     onceki = ""
     for i, token in enumerate(surface_tokens):
         if (paragraf_biter and acik and i - 1 in paragraflar
-                and not _paragraf_suruyor(surface_tokens[i - 1], token, kosullu)):
+                and not _paragraf_suruyor(surface_tokens[i - 1], token)):
             sinirlar.append(i - 1)
             acik = False
         if not _isaret_mi(token):
@@ -721,7 +728,8 @@ def cumle_sayisi(surface_tokens: list[str], isaretler: str, lang: str, kosullu: 
     (``Dr.``) bitirmez. Virgülden önceki nokta hiç sınır sayılmaz (``Ford Motor Co., Detroit``).
 
     ``kosullu``: yalnız sonrası yeni bir cümle gibi başlıyorsa (büyük harf, tırnak, tire, açılış
-    parantezi) cümle bitiren işaretler (``basic``, ``complex`` ve Kincaid kuralında ``":"``).
+    parantezi) cümle bitiren işaretler (``basic`` ve Kincaid kuralında ``":"``; ``complex``te
+    iki nokta hiç bitirmez).
     ``10:30`` gibi rakamlar arası iki nokta tek token olduğundan hiç sınır olmaz.
 
     ``dogrudan_konusma``: ``"Where?" he asked.`` tek tümce (Anderson kuralı, ``_sinirlar``).
@@ -730,8 +738,8 @@ def cumle_sayisi(surface_tokens: list[str], isaretler: str, lang: str, kosullu: 
     ``_KUCUK_HARF_SURER``). ``metin``: tokenların geldiği metin; verilirse düz tırnakların yönü
     ve boş satırlar (paragraf sınırları) ondan çıkarılır (``_metin_bilgisi``).
     ``paragraf_biter``: paragraf sonu tümce sonudur (yalnız ``complex``, ``_PARAGRAF_BITIRIR``);
-    ``metin`` gerekir. Paragraf iki noktayla bitiyorsa iki nokta kuralı karar verir; virgülle
-    bitiyorsa ya da harfle bitip sonraki paragraf küçük harfle başlıyorsa tümce sürer.
+    ``metin`` gerekir. Paragraf iki nokta ya da virgülle bitiyorsa ya da harfle bitip sonraki
+    paragraf küçük harfle başlıyorsa tümce sürer.
     ``ayrac_isareti``: ayraç içindeki ``? ! …`` tümce bitirmez (yalnız ``complex``, ``_AYRAC_ISARETI``).
     ``alinti_tek_tumce``: çok tümceli alıntı tek tümcedir (yalnız ``complex``,
     ``_ALINTI_TEK_TUMCE``); düz tırnaklar için ``metin`` gerekir.

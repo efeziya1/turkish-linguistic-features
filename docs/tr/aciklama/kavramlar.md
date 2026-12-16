@@ -117,12 +117,12 @@ Tümceyi (İng. *sentence*) bitirenler:
 - **Art arda gelen işaretler** (`?!`, `!!!`) tek bir tümce sonu sayılır.
 - **Boşluksuz yazılan işaret** tümce bitirmez. İşaret iki sözcüğün arasına boşluk bırakılmadan
   yazılmışsa (`geldi.Sonra`) birim tek sözcüktür, tümce de orada bitmez.
-- **`:`**: ardından büyük harfle başlayan bir sözcük, tırnak, çizgi ya da açılış ayracı
-  geliyorsa tümce bitirir. Küçük harf ya da sayı geliyorsa (liste, açıklama, `10:30`)
-  bitirmez.
+- **`:`** (yalnız `basic`): ardından büyük harfle başlayan bir sözcük, tırnak, çizgi ya da
+  açılış ayracı geliyorsa tümce bitirir. Küçük harf ya da sayı geliyorsa (liste, açıklama,
+  `10:30`) bitirmez. `complex`te `:` virgül gibidir, tümce bitirmez.
 - **paragraf sonu** (yalnız `complex`): boş satırdan önceki paragraf işaretsiz bitse de (ara
-  başlık, imza) tümce orada biter. Üç istisnası var. Paragraf `:` ile bitiyorsa iki nokta kuralı karar verir.
-  Paragraf virgülle bitiyorsa tümce sürer. Paragraf harfle bitip sonraki paragraf küçük harfle
+  başlık, imza) tümce orada biter. Üç istisnası var. Paragraf `:` ile bitiyorsa tümce sürer, çünkü
+  iki noktayla biten giriş tümlecini bekler. Paragraf virgülle bitiyorsa tümce sürer. Paragraf harfle bitip sonraki paragraf küçük harfle
   başlıyorsa da tümce sürer.
 - **metnin sonu**: işaret olmasa da.
 
@@ -131,8 +131,10 @@ başlayan bir sözcük gelirse tümce bitmez (`Geliyor musun? diye sordu.`).
 
 Aracın iki tümce kuralı var: `basic` (varsayılan) ve `complex`
 (`FeatureParams(sentence_rule="complex")`, [Eşikleri değiştirmek](../nasil/parametreler.md)). İkisi
-`.` `?` `!` `…` işaretlerini, koşullu `:`'yı, kısaltma ve sayı kurallarını paylaşır. `basic`te tümce
-yalnız noktalamaya göre biter. `complex` bunlara dört bağlamsal kural ekler. Küçük harf tümceyi
+`.` `?` `!` `…` işaretlerini, kısaltma ve sayı kurallarını paylaşır. `basic` okunabilirlik
+kaynaklarının tümcesini izler. Tümce yalnız noktalamaya göre biter, `:` de koşullu olarak tümce
+bitirir. `complex` dilbilgisel tümceyi izler. `:` tümce bitirmez, çünkü ardından gelen bölüm ana
+tümcenin açıkladığı ya da aktardığı sözdür. `complex` bunlara dört bağlamsal kural da ekler. Küçük harf tümceyi
 sürdürür, boş satır tümceyi bitirir, ayraç içindeki işaret tümce bitirmez ve çok tümceli alıntı tek
 tümce sayılır. Dördü de derlemde çoğunlukla doğru sonuç verir. Az sayıda bilinen yanlışları vardır.
 Aşağıdaki tabloda iki kuralın sonucu yan yana verilmiştir.
@@ -141,8 +143,8 @@ Aşağıdaki tabloda iki kuralın sonucu yan yana verilmiştir.
 |---|---|---|
 | `Geldi. Gitti!` | 2 | 2 |
 | `Ne dedin?! Bilmiyorum.` | 2 | 2 |
-| `Şunu söyledi: Yarın geliyorum.` | 2: `:` sonrası büyük harf | 2 |
-| `Üç şey aldı: ekmek, süt ve peynir.` | 1: `:` sonrası küçük harf | 1 |
+| `Şunu söyledi: Yarın geliyorum.` | 1: `:` tümce bitirmez | 2: `:` sonrası büyük harf |
+| `Üç şey aldı: ekmek, süt ve peynir.` | 1 | 1: `:` sonrası küçük harf |
 | `Toplantı 10:30'da başladı.` | 1 | 1 |
 | `Dr. Ayşe geldi.` | 1 | 1 |
 | `Elma, armut vb. Sonra eve döndük.` | 2: `vb.` sonrası büyük harf | 2 |
@@ -154,7 +156,7 @@ Aşağıdaki tabloda iki kuralın sonucu yan yana verilmiştir.
 | `Bu önemli(!) adamları zapt eder.` | 1: ayraç içindeki işaret tümce bitirmez | 2 |
 | `"Gel!", Ali dedi.` | 1: kapanış tırnağından sonra virgül | 2 |
 | `"Geldim. Gördüm. Yendim." dedi.` | 1: çok tümceli alıntı, ardından küçük harf | 4 |
-| `Ali şöyle dedi: "Geldim. Gördüm."` | 2: `:` sonrası açılan alıntı tek tümce | 3 |
+| `Ali şöyle dedi: "Geldim. Gördüm."` | 1: giriş ve `:` sonrası açılan alıntı tek tümce | 3 |
 | `St. Joseph Lisesi'ne girdi.` | 1: `St.` tümce bitirmez | 1 |
 | `Arş. Gör. Ali geldi.` | 1: unvan tümce bitirmez | 1 |
 | `Ford Motor Co., Detroit'te kuruldu.` | 1: virgülden önceki nokta | 1 |
@@ -178,7 +180,7 @@ Aşağıdaki tabloda iki kuralın sonucu yan yana verilmiştir.
     Birden çok tümceli alıntı tek tümce sayılır. Alıntı kapandıktan sonra küçük harfle başlayan
     bir sözcük ya da virgül geliyorsa alıntının içindeki tümce sonları sayılmaz
     (`"Geldim. Gördüm. Yendim." dedi.` tek tümcedir). İki noktadan hemen sonra açılan alıntı da
-    tek tümcedir. `Ali şöyle dedi: "Geldim. Gördüm."` iki tümce sayılır, biri giriş, biri alıntı.
+    girişiyle birlikte tek tümcedir. `Ali şöyle dedi: "Geldim. Gördüm."` tek tümce sayılır.
     Alıntıyla ardındaki sözcük arasında satır sonu varsa alıntının içi ayrı tümceler olarak kalır.
     Sözcüğe bitişik tırnak (`toplum"la`) alıntıyı kapatır. Bu kural yalnız `complex`te geçerlidir.
     Alıntının içindeki tümceleri ayrı saymak için `basic` seçilmelidir.

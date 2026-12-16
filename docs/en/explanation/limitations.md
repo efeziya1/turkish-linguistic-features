@@ -134,7 +134,7 @@ sentence count can differ from the text:
 - **A number after an abbreviation.** A sentence that ends with an abbreviation from the list
   joins the next one when that one begins with a number
   (`Elma, armut vb. 1999'da fiyatlar arttı.`).
-- **A name after a colon.** A capital after a colon ends the sentence (Kincaid et al. 1975,
+- **A name after a colon.** In `basic`, a capital after a colon ends the sentence (Kincaid et al. 1975,
   Çetinkaya 2010, Anderson 1983). The result is the same when a name follows instead of a
   sentence (`…attention turned to a young officer: Napoleon Bonaparte.` is two sentences).
 - **A name after a closing quote.** A capital after a closing quote ends the sentence. When the
@@ -143,7 +143,8 @@ sentence count can differ from the text:
 - **Blank lines.** In `complex`, a blank line ends the sentence, even when the paragraph ends
   without a mark. Lines of verse separated by blank lines count as separate sentences.
 - **Long quotations.** In `complex`, a quotation of several sentences counts as one sentence, so
-  a long quotation is measured as one long sentence. To count the sentences inside it
+  a long quotation is measured as one long sentence, together with its introduction when it
+  follows a paragraph ending in a colon. To count the sentences inside it
   separately, choose `basic`.
 
 ### What the syllable count reads aloud, and what it skips

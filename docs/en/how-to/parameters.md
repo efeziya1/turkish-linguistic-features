@@ -79,9 +79,11 @@ fields set the size of a draw, the number of draws and the random seed.
 
 ## Sentence rule
 
-`sentence_rule` sets where a sentence ends. Both rules share `.` `?` `!` `…`, the conditional `:`
-and the rules for abbreviations and numbers. `basic` (the default) ends sentences by punctuation
-alone. `complex` adds four rules that read the context. A word starting with a lowercase letter
+`sentence_rule` sets where a sentence ends. Both rules share `.` `?` `!` `…` and the rules for
+abbreviations and numbers. `basic` (the default) follows the sentence of the readability sources
+and ends sentences by punctuation alone. A `:` followed by a capital, a quote, a dash or an
+opening bracket ends one too. `complex` follows the grammatical sentence. `:` does not end a
+sentence. `complex` also adds four rules that read the context. A word starting with a lowercase letter
 after `?`, `!` or `…` continues the sentence. A blank line ends it. A mark in brackets (`önemli(!)`)
 does not end it. A quotation of several sentences (`"Geldim. Gördüm." dedi.`) counts as one
 sentence ([Sentence](../explanation/concepts.md#sentence)).

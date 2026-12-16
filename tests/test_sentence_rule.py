@@ -109,7 +109,7 @@ def test_ayrac_icindeki_isaret_tumce_bitirmez(toks, beklenen):
     ('"Önemli (!)", Ali dedi.', 1),
     ('"Önemli (!)". Sonra.', 2),
     # son atlanan tırnak açılışsa yeni alıntı başlar: büyük harf biter
-    ('Gidemeyiz. (...)" "Mehmet Çandır: Türkiye.', 3),
+    ('Gidemeyiz. (...)" "Mehmet Çandır: Türkiye.', 2),
     ("Caniyi yakaladılar (!). Suçu yıkacak biri.", 2),
     ("Yakınsa (!), örgüt de yakındır.", 1),
     # tırnaklardan sonraki tokenın önünde satır sonu: tümce biter
@@ -264,10 +264,10 @@ def _alinti_toklari(metin):
     ("“Yarın gelirim. Bekle beni.” diye yazmış.", 1, 3),
     ('"Geldim. Gördüm" dedi.', 1, 2),
     ('"Gel! Otur!", dedi.', 1, 3),
-    # iki noktadan sonra: giriş bir tümce, alıntı bir tümce
-    ('Ali şöyle dedi: "Geldim. Gördüm." Sonra gitti.', 3, 4),
-    ('Ali şöyle dedi:\n\n"Geldim. Gördüm."', 2, 3),
-    ('Ali şöyle dedi: "Geldim. Gördüm." diye ekledi.', 2, 4),
+    # iki noktadan sonra: giriş ve alıntı bir tümce (complex'te iki nokta bitirmez, 2026-12-16)
+    ('Ali şöyle dedi: "Geldim. Gördüm." Sonra gitti.', 2, 4),
+    ('Ali şöyle dedi:\n\n"Geldim. Gördüm."', 1, 3),
+    ('Ali şöyle dedi: "Geldim. Gördüm." diye ekledi.', 1, 4),
     # alıntı bütün sayılmaz: büyük harf, satır sonu, kapanış yok, boş satır
     ('Geldi. "Ne? Bilmem." Ali gitti.', 4, 4),
     ('"Geldim. Gördüm."\nsonra sustu.', 3, 3),
@@ -286,7 +286,7 @@ def test_cok_tumceli_alinti_tek_tumce(metin, complex_, basic):
 
 @pytest.mark.parametrize("metin, complex_, basic", [
     ('"I came. I saw," he said.', 1, 2),
-    ('He said: "I came. I saw." Then he left.', 3, 4),
+    ('He said: "I came. I saw." Then he left.', 2, 4),
 ])
 def test_cok_tumceli_alinti_ingilizce(metin, complex_, basic):
     toks = _alinti_toklari(metin)
@@ -301,3 +301,31 @@ def test_alinti_kurali_sayim_ve_tumcelerde_ayni():
     toks = _alinti_toklari(metin)
     for kume in SENTENCE_RULES.values():
         assert _sayim(toks, kume, "tr", metin) == len(kural_cumleleri(toks, "tr", metin=metin, kume=kume))
+
+
+@pytest.mark.parametrize("metin, basic", [
+    ("Bir şey fark ettim: Hava çok soğuk.", 2),           # büyük harf
+    ('Ali dedi ki: "Geliyorum" ve çıktı.', 2),            # tırnak
+    ("Ayşe şöyle dedi: - Bence gitmeliyiz.", 2),          # çizgi
+    ("Ayşe şöyle dedi: -Bence gitmeliyiz.", 2),           # bitişik çizgi
+    ("Üç neden var: (1) zaman, (2) para.", 2),            # açılış ayracı
+    ("Şunları aldım: elma, armut.", 1),                   # küçük harf: iki kuralda da sürer
+])
+def test_complex_iki_noktada_bolmez(metin, basic):
+    """complex'te iki nokta virgül gibi tümce bitirmez; basic'in koşullu iki noktası değişmez
+    (2026-12-16, Efe)."""
+    toks = _alinti_toklari(metin)
+    assert len(kural_cumleleri(toks, "tr", metin=metin, kume="complex")) == 1
+    assert len(kural_cumleleri(toks, "tr", metin=metin, kume=SENTENCE_RULES["basic"])) == basic
+
+
+@pytest.mark.parametrize("metin", [
+    "Gerekçeler şunlardır:\n\nBirinci gerekçe budur.",
+    'Sözü ona bırakıyoruz:\n\n"İlk başladığımda zordu."',
+    "Şöyle ileri sürüyor:\n\n- O mimar çok iyidir.",
+])
+def test_complex_iki_noktayla_biten_paragrafta_tumce_surer(metin):
+    """İki noktayla biten giriş tümlecini bekleyen eksik bir tümcedir; boş satır onu bitirmez
+    (2026-12-16, Efe)."""
+    toks = _alinti_toklari(metin)
+    assert len(kural_cumleleri(toks, "tr", metin=metin, kume="complex")) == 1

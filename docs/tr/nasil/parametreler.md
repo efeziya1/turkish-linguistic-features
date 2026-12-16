@@ -79,9 +79,11 @@ seçimin boyunu, sayısını ve rastgeleliğin tohumunu belirler.
 
 ## Tümce kuralı
 
-`sentence_rule` tümcenin nerede bittiğini belirler. İki kural `.` `?` `!` `…` işaretlerini, koşullu
-`:`'yı, kısaltma ve sayı kurallarını paylaşır. `basic` (varsayılan) tümceyi yalnız noktalamaya göre
-bitirir. `complex` bunlara dört bağlamsal kural ekler. `?`, `!` ya da `…`'dan sonra küçük harfle
+`sentence_rule` tümcenin nerede bittiğini belirler. İki kural `.` `?` `!` `…` işaretlerini,
+kısaltma ve sayı kurallarını paylaşır. `basic` (varsayılan) okunabilirlik kaynaklarının tümcesini
+izler ve tümceyi yalnız noktalamaya göre bitirir. Büyük harf, tırnak, çizgi ya da açılış ayracıyla
+süren `:` da tümce bitirir. `complex` dilbilgisel tümceyi izler. `:` tümce bitirmez. `complex`
+bunlara dört bağlamsal kural da ekler. `?`, `!` ya da `…`'dan sonra küçük harfle
 başlayan sözcük tümcenin devamıdır. Boş satır tümceyi bitirir. Ayraç içindeki işaret (`önemli(!)`)
 tümce bitirmez. Çok tümceli alıntı (`"Geldim. Gördüm." dedi.`) tek tümce sayılır
 ([Tümce](../aciklama/kavramlar.md#tumce)).

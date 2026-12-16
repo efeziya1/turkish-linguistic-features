@@ -230,10 +230,11 @@ def test_uc_nokta_iki_yazimda_ayni_sayilir(lang, kume):
     ("en", "Items: apples, oranges.", 1),
 ])
 def test_varsayilan_kosullu_iki_nokta(lang, metin, beklenen):
-    """2026-10-06 (Efe): ":" yalnız sonrası yeni cümle gibi başlıyorsa cümle bitirir."""
+    """2026-10-06 (Efe): varsayılan (``basic``) kuralda ":" yalnız sonrası yeni cümle gibi
+    başlıyorsa cümle bitirir. ``complex``te hiç bitirmez (2026-12-16, ``test_sentence_rule``)."""
     from turkish_linguistic_features.features.readability import _sayim
 
-    assert _sayim(_tok(metin, lang), "complex", lang) == beklenen
+    assert _sayim(_tok(metin, lang), "basic", lang) == beklenen
 
 
 def test_cetinkaya_iki_noktayi_kosulsuz_bitirir():
@@ -545,13 +546,18 @@ _KURAL_METINLERI = [
 @pytest.mark.parametrize("lang", ["tr", "en"])
 def test_kural_cumleleri_tokenlari_kaybetmez_ve_sayiyla_uyusur(metin, lang):
     """Birleştirilince girdiyi verir; uzunluğu ``cumle_sayisi`` ile aynı (alfasayısal varsa)."""
-    from turkish_linguistic_features.units.sentences import _CUMLE_SONU, kural_cumleleri
+    from turkish_linguistic_features.units.sentences import (
+        _CUMLE_KOSULLU,
+        _CUMLE_SONU,
+        kural_cumleleri,
+    )
 
     tok = _tok(metin, lang)
     cumleler = kural_cumleleri(tok, lang, kume="complex")
     assert [t for c in cumleler for t in c] == tok
     if any(any(ch.isalnum() for ch in t) for t in tok):
-        assert len(cumleler) == cumle_sayisi(tok, _CUMLE_SONU["complex"], lang, ":")
+        assert len(cumleler) == cumle_sayisi(tok, _CUMLE_SONU["complex"], lang,
+                                             _CUMLE_KOSULLU["complex"])
 
 
 def test_ust_simge_liste_numarasi_sayilmaz():
@@ -632,7 +638,7 @@ def test_kucuk_harf_paragraf_sinirini_asmaz():
     ("AKŞENER'İN MEDYA BASKISI\n\nGeçen hafta konuştu.", 2),  # ara başlık
     ("Yazı burada bitiyor\n\nYeni yazı başlıyor.", 2),         # noktası unutulmuş paragraf
     ("Gerekçeler şunlardır:\n\n1) Birinci gerekçe.", 1),       # iki nokta + rakam: sürer
-    ("Gerekçeler şunlardır:\n\nBirinci gerekçe budur.", 2),    # iki nokta + büyük harf: biter
+    ("Gerekçeler şunlardır:\n\nBirinci gerekçe budur.", 1),    # iki nokta + büyük harf: sürer
     ("Gerekçeler şunlardır:\n\n* Birinci gerekçe.", 1),        # madde imi de sürer
     ("31 Aralık 2011 / 03:44\n\nYazı düşündürücü.", 2),        # saatteki iki nokta istisna değil
     ("Yasama şikâyetçi,\n\nYürütme şikâyetçi.", 1),            # virgül: sürer
@@ -642,7 +648,7 @@ def test_kucuk_harf_paragraf_sinirini_asmaz():
 ])
 def test_paragraf_sonu_tumce_sonudur(metin, beklenen):
     """Paragraf sonu tümce sonudur; iki nokta, virgül ve harf + küçük harf istisnaları
-    (2026-12-09, Efe)."""
+    (2026-12-09, Efe). İki noktayla biten paragrafta tümce her zaman sürer (2026-12-16, Efe)."""
     assert _tumce_sayisi(metin) == beklenen
 
 
