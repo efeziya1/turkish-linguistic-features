@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Türkçe metinden 236, İngilizce metinden 202 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 236 quantitative linguistic features from Turkish text and 202 from English text">
+        <meta name="description" content="Türkçe metinden 240, İngilizce metinden 202 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 240 quantitative linguistic features from Turkish text and 202 from English text">
       
       
       
@@ -2269,12 +2269,12 @@ seçimin boyunu, sayısını ve rastgeleliğin tohumunu belirler.</p>
 </details>
 <h2 id="tumce-kural">Tümce kuralı<a class="headerlink" href="#tumce-kural" title="Permanent link">&para;</a></h2>
 <p><code>sentence_rule</code> tümcenin nerede bittiğini belirler. İki kural <code>.</code> <code>?</code> <code>!</code> <code>…</code> işaretlerini,
-kısaltma ve sayı kurallarını paylaşır. <code>basic</code> (varsayılan) okunabilirlik kaynaklarının tümcesini
-izler ve tümceyi yalnız noktalamaya göre bitirir. Büyük harf, tırnak, çizgi ya da açılış ayracıyla
-süren <code>:</code> da tümce bitirir. <code>complex</code> dilbilgisel tümceyi izler. <code>:</code> tümce bitirmez. <code>complex</code>
-bunlara dört bağlamsal kural da ekler. <code>?</code>, <code>!</code> ya da <code>…</code>'dan sonra küçük harfle
-başlayan sözcük tümcenin devamıdır. Boş satır tümceyi bitirir. Ayraç içindeki işaret (<code>önemli(!)</code>)
-tümce bitirmez. Çok tümceli alıntı (<code>"Geldim. Gördüm." dedi.</code>) tek tümce sayılır
+kısaltma ve sayı kurallarını paylaşır. İkisinde de boş satır tümceyi bitirir, ayraçta yalnız işaret
+varsa (<code>önemli(!)</code>) tümce bitmez. <code>basic</code> (varsayılan) okunabilirlik kaynaklarının tümcesini
+izler. Büyük harf, tırnak, çizgi ya da açılış ayracıyla süren <code>:</code> da tümce bitirir. <code>complex</code>
+dilbilgisel tümceyi izler. <code>:</code> tümce bitirmez. <code>complex</code> bunlara üç bağlamsal kural da ekler.
+<code>?</code>, <code>!</code> ya da <code>…</code>'dan sonra küçük harfle başlayan sözcük tümcenin devamıdır. Ayraçtaki tümce ayrı
+tümce sayılmaz. Çok tümceli alıntı (<code>"Geldim. Gördüm." dedi.</code>) tek tümce sayılır
 (<a href="../../aciklama/kavramlar/#tumce">Tümce</a>).</p>
 <div class="highlight"><pre><span></span><code><span class="n">metin</span> <span class="o">=</span> <span class="s1">'"Gel!" dedi. Geliyor musun? diye sordu.'</span>
 <span class="k">for</span> <span class="n">kural</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"complex"</span><span class="p">,</span> <span class="s2">"basic"</span><span class="p">):</span>

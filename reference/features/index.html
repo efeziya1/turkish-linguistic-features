@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Türkçe metinden 236, İngilizce metinden 202 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 236 quantitative linguistic features from Turkish text and 202 from English text">
+        <meta name="description" content="Türkçe metinden 240, İngilizce metinden 202 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 240 quantitative linguistic features from Turkish text and 202 from English text">
       
       
       
@@ -2520,7 +2520,7 @@ published is a separate question — see the
 </tr>
 <tr>
 <td><code>readability</code></td>
-<td>21</td>
+<td>25</td>
 <td>Readability</td>
 </tr>
 <tr>
@@ -2540,7 +2540,7 @@ published is a separate question — see the
 </tr>
 </tbody>
 </table>
-<p><code>morphological_akana</code> is produced for Turkish only. <code>phonological</code> has 17 keys in Turkish and 15 in English (no vowel harmony); <code>readability</code> has 13 keys in Turkish and 9 in English (12 Turkish-only, 8 English-only, 1 shared).</p>
+<p><code>morphological_akana</code> is produced for Turkish only. <code>phonological</code> has 17 keys in Turkish and 15 in English (no vowel harmony); <code>readability</code> has 17 keys in Turkish and 9 in English (16 Turkish-only, 8 English-only, 1 shared).</p>
 <h2 id="lexical-lexical-richness-frequency"><code>lexical</code> — Lexical richness &amp; frequency<a class="headerlink" href="#lexical-lexical-richness-frequency" title="Permanent link">&para;</a></h2>
 <p>38 keys.</p>
 <table>
@@ -4030,7 +4030,7 @@ published is a separate question — see the
 </tbody>
 </table>
 <h2 id="readability-readability"><code>readability</code> — Readability<a class="headerlink" href="#readability-readability" title="Permanent link">&para;</a></h2>
-<p>21 keys.</p>
+<p>25 keys.</p>
 <table>
 <thead>
 <tr>
@@ -4050,6 +4050,38 @@ published is a separate question — see the
 <td><code>sqrt(words / sentences * (0.84 * H3 + 1.5 * H4 + 3.5 * H5 + 26.25 * H6)), Hk = words of k syllables per sentence, H6 = 6 or more</code></td>
 <td>at least 1 syllabifiable word</td>
 <td>Bezirci &amp; Yılmaz (2010) p.371, eq. (9)</td>
+</tr>
+<tr>
+<td><code>bezirci_h3</code></td>
+<td>words of 3 syllables per sentence (Bezirci-Yılmaz H3)</td>
+<td></td>
+<td><code>words of 3 syllables / sentences</code></td>
+<td>at least 1 syllabifiable word</td>
+<td>Bezirci &amp; Yılmaz (2010) p.370; p.371, eq. (9)</td>
+</tr>
+<tr>
+<td><code>bezirci_h4</code></td>
+<td>words of 4 syllables per sentence (Bezirci-Yılmaz H4)</td>
+<td></td>
+<td><code>words of 4 syllables / sentences</code></td>
+<td>at least 1 syllabifiable word</td>
+<td>Bezirci &amp; Yılmaz (2010) p.370; p.371, eq. (9)</td>
+</tr>
+<tr>
+<td><code>bezirci_h5</code></td>
+<td>words of 5 syllables per sentence (Bezirci-Yılmaz H5)</td>
+<td></td>
+<td><code>words of 5 syllables / sentences</code></td>
+<td>at least 1 syllabifiable word</td>
+<td>Bezirci &amp; Yılmaz (2010) p.370; p.371, eq. (9)</td>
+</tr>
+<tr>
+<td><code>bezirci_h6</code></td>
+<td>words of 6 or more syllables per sentence (Bezirci-Yılmaz H6)</td>
+<td></td>
+<td><code>words of 6 or more syllables / sentences</code></td>
+<td>at least 1 syllabifiable word</td>
+<td>Bezirci &amp; Yılmaz (2010) p.370; p.371, eq. (9)</td>
 </tr>
 <tr>
 <td><code>atesman</code></td>
@@ -4558,7 +4590,7 @@ published is a separate question — see the
 <dt><strong>Somers (1966)</strong></dt>
 <dd>Somers, H. H. (1966). Statistical methods in literary analysis. In J. Leed (Ed.), The Computer and Literary Style: Introductory Essays and Studies (Kent Studies in English 2, pp. 128–140). Kent, OH: Kent State University Press. The pages are from the reference list of Torruella &amp; Capsada (2013), which names the editor Leeds; editor, title and series were verified from library catalogues. The primary source could not be obtained.</dd>
 <dt><strong>This library's threshold calibration</strong></dt>
-<dd>This library's own measurement, not a published source. short_sent_threshold and long_sent_threshold were derived from the 15th and 85th percentiles of the sentence-length distribution of newspaper columns under the default sentence and word rules: TR 137 columnists / 4,321 articles / 198,067 sentences, EN 30 columnists / 1,485 articles / 52,646 sentences. Method and raw percentile table: docs/threshold-calibration.md.</dd>
+<dd>This library's own measurement, not a published source. short_sent_threshold and long_sent_threshold were derived from the 15th and 85th percentiles of the sentence-length distribution of newspaper columns under the default sentence and word rules: TR 137 columnists / 4,321 articles / 200,477 sentences, EN 30 columnists / 1,485 articles / 52,896 sentences. Method and raw percentile table: docs/threshold-calibration.md.</dd>
 <dt><strong>Torruella &amp; Capsada (2013)</strong></dt>
 <dd>Torruella, J., &amp; Capsada, R. (2013). Lexical statistics and tipological structures: A measure of lexical richness. Procedia - Social and Behavioral Sciences, 95, 447–454. DOI 10.1016/j.sbspro.2013.10.668</dd>
 <dt><strong>Tweedie &amp; Baayen (1998)</strong></dt>

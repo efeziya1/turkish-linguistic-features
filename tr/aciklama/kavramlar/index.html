@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Türkçe metinden 236, İngilizce metinden 202 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 236 quantitative linguistic features from Turkish text and 202 from English text">
+        <meta name="description" content="Türkçe metinden 240, İngilizce metinden 202 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 240 quantitative linguistic features from Turkish text and 202 from English text">
       
       
       
@@ -2338,7 +2338,7 @@
 <p><strong>Öznitelik</strong> (İng. <em>feature</em>), metnin ölçülebilir bir özelliğidir. Ortalama tümce uzunluğu
 (<code>sent_len_mean</code>), tür/türce oranı (<code>ttr</code>) ya da Ateşman okunabilirlik puanı (<code>atesman</code>) birer
 özniteliktir.</p>
-<p>Türkçedeki 236 öznitelik, dayandıkları kaynak bakımından beş türe ayrılır:</p>
+<p>Türkçedeki 240 öznitelik, dayandıkları kaynak bakımından beş türe ayrılır:</p>
 <table>
 <thead>
 <tr>
@@ -2351,7 +2351,7 @@
 <tbody>
 <tr>
 <td><strong>Alanyazın ölçüsü</strong> (İng. <em>literature measure</em>)</td>
-<td style="text-align: right;">142</td>
+<td style="text-align: right;">146</td>
 <td>Alanyazında önerilmiş bir ölçü; künyesi vardır</td>
 <td><code>mattr</code>, <code>mtld</code>, <code>atesman</code></td>
 </tr>
@@ -2545,9 +2545,10 @@ formülleri kendi kaynaklarının kuralını (aşağıda), <code>morphological_a
 <li><strong><code>:</code></strong> (yalnız <code>basic</code>): ardından büyük harfle başlayan bir sözcük, tırnak, çizgi ya da
   açılış ayracı geliyorsa tümce bitirir. Küçük harf ya da sayı geliyorsa (liste, açıklama,
   <code>10:30</code>) bitirmez. <code>complex</code>te <code>:</code> virgül gibidir, tümce bitirmez.</li>
-<li><strong>paragraf sonu</strong> (yalnız <code>complex</code>): boş satırdan önceki paragraf işaretsiz bitse de (ara
+<li><strong>paragraf sonu</strong>: boş satırdan önceki paragraf işaretsiz bitse de (ara
   başlık, imza) tümce orada biter. Üç istisnası var. Paragraf <code>:</code> ile bitiyorsa tümce sürer, çünkü
-  iki noktayla biten giriş tümlecini bekler. Paragraf virgülle bitiyorsa tümce sürer. Paragraf harfle bitip sonraki paragraf küçük harfle
+  iki noktayla biten giriş tümlecini bekler (<code>basic</code>te ardından büyük harf gelirse <code>:</code> kuralı
+  tümceyi bitirir). Paragraf virgülle bitiyorsa tümce sürer. Paragraf harfle bitip sonraki paragraf küçük harfle
   başlıyorsa da tümce sürer.</li>
 <li><strong>metnin sonu</strong>: işaret olmasa da.</li>
 </ul>
@@ -2555,12 +2556,13 @@ formülleri kendi kaynaklarının kuralını (aşağıda), <code>morphological_a
 başlayan bir sözcük gelirse tümce bitmez (<code>Geliyor musun? diye sordu.</code>).</p>
 <p>Aracın iki tümce kuralı var: <code>basic</code> (varsayılan) ve <code>complex</code>
 (<code>FeatureParams(sentence_rule="complex")</code>, <a href="../../nasil/parametreler/">Eşikleri değiştirmek</a>). İkisi
-<code>.</code> <code>?</code> <code>!</code> <code>…</code> işaretlerini, kısaltma ve sayı kurallarını paylaşır. <code>basic</code> okunabilirlik
-kaynaklarının tümcesini izler. Tümce yalnız noktalamaya göre biter, <code>:</code> de koşullu olarak tümce
-bitirir. <code>complex</code> dilbilgisel tümceyi izler. <code>:</code> tümce bitirmez, çünkü ardından gelen bölüm ana
-tümcenin açıkladığı ya da aktardığı sözdür. <code>complex</code> bunlara dört bağlamsal kural da ekler. Küçük harf tümceyi
-sürdürür, boş satır tümceyi bitirir, ayraç içindeki işaret tümce bitirmez ve çok tümceli alıntı tek
-tümce sayılır. Dördü de derlemde çoğunlukla doğru sonuç verir. Az sayıda bilinen yanlışları vardır.
+<code>.</code> <code>?</code> <code>!</code> <code>…</code> işaretlerini, kısaltma ve sayı kurallarını paylaşır. İkisinde de boş satır tümceyi
+bitirir, ayraçta yalnız işaret varsa (<code>önemli(!)</code>) tümce bitmez. <code>basic</code> okunabilirlik
+kaynaklarının tümcesini izler. <code>:</code> de koşullu olarak tümce bitirir. <code>complex</code> dilbilgisel tümceyi
+izler. <code>:</code> tümce bitirmez, çünkü ardından gelen bölüm ana tümcenin açıkladığı ya da aktardığı
+sözdür. <code>complex</code> bunlara üç bağlamsal kural da ekler. Küçük harf tümceyi sürdürür, ayraçtaki tümce
+ayrı tümce sayılmaz ve çok tümceli alıntı tek tümce sayılır. Üçü de derlemde çoğunlukla doğru sonuç
+verir. Az sayıda bilinen yanlışları vardır.
 Aşağıdaki tabloda iki kuralın sonucu yan yana verilmiştir.</p>
 <table>
 <thead>
@@ -2633,7 +2635,12 @@ Aşağıdaki tabloda iki kuralın sonucu yan yana verilmiştir.</p>
 </tr>
 <tr>
 <td><code>Bu önemli(!) adamları zapt eder.</code></td>
-<td>1: ayraç içindeki işaret tümce bitirmez</td>
+<td>1: ayraçta yalnız işaret</td>
+<td>1: ayraçta yalnız işaret</td>
+</tr>
+<tr>
+<td><code>Anadolu kentlerini, köylerini (Köy sözünü de çekinerek yazıyorum.) gezsek bile…</code></td>
+<td>1: ayraçtaki tümceden sonra küçük harf</td>
 <td>2</td>
 </tr>
 <tr>
@@ -2669,7 +2676,7 @@ Aşağıdaki tabloda iki kuralın sonucu yan yana verilmiştir.</p>
 <tr>
 <td><code>Ara başlık</code>, boş satır, <code>Metin başlıyor.</code></td>
 <td>2: paragraf sonu</td>
-<td>1</td>
+<td>2: paragraf sonu</td>
 </tr>
 <tr>
 <td><code>Geldi ve gitti</code></td>
@@ -2689,7 +2696,7 @@ sürdürür (<code>"Yarın gelirim." dedi.</code>). Kapanış tırnağından son
 büyük harf gelse de (<code>"Gel!", Ali dedi.</code>). Kapanış tırnağından sonra büyük harf gelirse tümce biter.
 Küçük harfli sözcük yeni bir satırın başındaysa da biter. Söyleşide soru bir satırda, küçük
 harfle başlayan yanıt alt satırda olabilir. Satır sonu işaretle kapanış tırnağı arasındaysa
-tümce sürer. <code>basic</code>te bu işaretlerden sonra tümce her zaman biter.</p>
+tümce sürer. <code>basic</code>te küçük harf tümceyi sürdürmez.</p>
 <p>Birden çok tümceli alıntı tek tümce sayılır. Alıntı kapandıktan sonra küçük harfle başlayan
 bir sözcük ya da virgül geliyorsa alıntının içindeki tümce sonları sayılmaz
 (<code>"Geldim. Gördüm. Yendim." dedi.</code> tek tümcedir). İki noktadan hemen sonra açılan alıntı da
@@ -2697,16 +2704,20 @@ girişiyle birlikte tek tümcedir. <code>Ali şöyle dedi: "Geldim. Gördüm."</
 Alıntıyla ardındaki sözcük arasında satır sonu varsa alıntının içi ayrı tümceler olarak kalır.
 Sözcüğe bitişik tırnak (<code>toplum"la</code>) alıntıyı kapatır. Bu kural yalnız <code>complex</code>te geçerlidir.
 Alıntının içindeki tümceleri ayrı saymak için <code>basic</code> seçilmelidir.</p>
-<p>Ayraç içinde tek başına duran <code>?</code>, <code>!</code> ya da <code>…</code> (<code>önemli(!)</code>, <code>Postmodern(!?)</code>, <code>bu iş (?)</code>)
-tümce bitirmez. Bu işaret yazarın şaşkınlığını ya da kuşkusunu gösterir. Üç noktanın üç yazımı (<code>(…)</code>,
-<code>(...)</code>, <code>(. . .)</code>) aynı davranır; tek nokta <code>(.)</code> bu kurala girmez. Ayraçtan sonraki tırnaklar
-atlanır. Araya tırnak girmediyse ya da son atlanan tırnak açılışsa ilk harfe bakılır. Büyük
-harf tümceyi bitirir (<code>ses çıkmadı (!) Benim de…</code>, <code>ses çıkmadı (!) "Benim de."</code>), küçük harf
-sürdürür (<code>Sözde (!) "barış" planı.</code>). Son atlanan tırnak kapanışsa tümce sürer, çünkü alıntı
-kapanmıştır (<code>"Önemli (!)" dedi.</code>, <code>"Çözüm adamı (!)" Mehmet Ali…</code>). Ayraçtan sonra noktalama
-gelirse karar o işaretindir. Nokta bitirir, virgül sürdürür. Tırnaklardan sonraki sözcük yeni
-bir satırın başındaysa tümce biter (<code>"Önemli (!)"</code> ↵ <code>dedi.</code>); satır sonu ayraçla kapanış
-tırnağı arasındaysa bitmez. Bu kural yalnız <code>complex</code>te geçerlidir.</p>
+<p>Ayraçta yalnız işaret varsa (<code>önemli(!)</code>, <code>Postmodern(!?)</code>, <code>bu iş (?)</code>, <code>(...)</code>) tümce
+bitmez, ardından büyük harf gelse de (<code>ses çıkmadı (!) Benim de…</code>). Bu işaret yazarın
+şaşkınlığını, kuşkusunu ya da atlanan bir bölümü gösterir. Üç noktanın üç yazımı (<code>(…)</code>,
+<code>(...)</code>, <code>(. . .)</code>) aynı davranır; tek nokta <code>(.)</code> bu kurala girmez. Ayraçtan sonra noktalama
+gelirse karar o işaretindir. Nokta bitirir, virgül sürdürür. Bu kural iki tümce kuralında da
+geçerlidir.</p>
+<p>Ayraçta tümce varsa <code>basic</code> onu ayrı tümce sayar. Kalyoncu (2025, s.xii) da ara cümleyi ayrı
+tümce sayar. <code>complex</code>te ayracın içindeki hiçbir işaret tümceyi bitirmez. Ayraç tümce bitiren
+bir işaretle kapanıp ardından büyük harfle başlayan bir sözcük gelirse tümce ayraçtan sonra
+biter. TDK Yazım Kılavuzu'nun iki örneği bunu gösterir.
+<code>köylerini (Köy sözünü de çekinerek yazıyorum.) gezsek bile…</code> tek tümcedir.
+<code>İhtiyar – (Yavaş yavaş Kaymakam'a yaklaşır.) Ne oluyor beyefendi?</code> iki tümcedir.</p>
+<p>Ayraç kuralları yalnız aynı satırda kapanan ayraçta uygulanır. Kapanmayan ayraç hiçbir şeyi
+etkilemez. <code>1)</code> gibi liste işaretleri ayraç sayılmaz.</p>
 <p>Kapanış tırnağı önceki tümcede kalır, açılış tırnağı sonraki tümceye geçer. Düz tırnak (<code>"</code>,
 <code>'</code>) hem açar hem kapar. Önünde boşluk olup arkasında olmayan düz tırnak açılış sayılır.</p>
 <p><strong>Kısaltmalar</strong></p>
@@ -2901,7 +2912,7 @@ biçimbirim çözümlemesi · Türkçe sözlükbirim · özel adlar
    ↓  3. aracın kuralları
 sözcük ve tümce sınırları; her sözcük etiketini kendi türcesinden alır
    ↓  4. öznitelik hesaplayıcıları
-236 sayı (İngilizcede 202)
+240 sayı (İngilizcede 202)
 </code></pre></div>
 <p>Akana, Türkçe biçimbirim çözümleyicisidir: Zemberek'in kurallarını taşıyan, Rust ile yazılmış ve
 Python'dan çağrılan bir pakettir. Java gibi ek bir ortam gerektirmez. Bir sözcüğün birden çok

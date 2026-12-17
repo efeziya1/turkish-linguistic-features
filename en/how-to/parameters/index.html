@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Türkçe metinden 236, İngilizce metinden 202 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 236 quantitative linguistic features from Turkish text and 202 from English text">
+        <meta name="description" content="Türkçe metinden 240, İngilizce metinden 202 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 240 quantitative linguistic features from Turkish text and 202 from English text">
       
       
       
@@ -2269,13 +2269,14 @@ fields set the size of a draw, the number of draws and the random seed.</p>
 </details>
 <h2 id="sentence-rule">Sentence rule<a class="headerlink" href="#sentence-rule" title="Permanent link">&para;</a></h2>
 <p><code>sentence_rule</code> sets where a sentence ends. Both rules share <code>.</code> <code>?</code> <code>!</code> <code>…</code> and the rules for
-abbreviations and numbers. <code>basic</code> (the default) follows the sentence of the readability sources
-and ends sentences by punctuation alone. A <code>:</code> followed by a capital, a quote, a dash or an
-opening bracket ends one too. <code>complex</code> follows the grammatical sentence. <code>:</code> does not end a
-sentence. <code>complex</code> also adds four rules that read the context. A word starting with a lowercase letter
-after <code>?</code>, <code>!</code> or <code>…</code> continues the sentence. A blank line ends it. A mark in brackets (<code>önemli(!)</code>)
-does not end it. A quotation of several sentences (<code>"Geldim. Gördüm." dedi.</code>) counts as one
-sentence (<a href="../../explanation/concepts/#sentence">Sentence</a>).</p>
+abbreviations and numbers. In both, a blank line ends a sentence, and a mark alone in brackets
+(<code>önemli(!)</code>) does not. <code>basic</code> (the default) follows the sentence of the readability sources. A
+<code>:</code> followed by a capital, a quote, a dash or an opening bracket ends one too. <code>complex</code> follows
+the grammatical sentence. <code>:</code> does not end a sentence. <code>complex</code> also adds three rules that read
+the context. A word starting with a lowercase letter after <code>?</code>, <code>!</code> or <code>…</code> continues the
+sentence. A sentence in brackets is not a sentence of its own. A quotation of several sentences
+(<code>"Geldim. Gördüm." dedi.</code>) counts as one sentence
+(<a href="../../explanation/concepts/#sentence">Sentence</a>).</p>
 <div class="highlight"><pre><span></span><code><span class="n">metin</span> <span class="o">=</span> <span class="s1">'"Gel!" dedi. Geliyor musun? diye sordu.'</span>
 <span class="k">for</span> <span class="n">kural</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"complex"</span><span class="p">,</span> <span class="s2">"basic"</span><span class="p">):</span>
     <span class="n">oz</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">analyze</span><span class="p">(</span><span class="n">metin</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"tr"</span><span class="p">,</span> <span class="n">params</span><span class="o">=</span><span class="n">tlf</span><span class="o">.</span><span class="n">FeatureParams</span><span class="p">(</span><span class="n">sentence_rule</span><span class="o">=</span><span class="n">kural</span><span class="p">))</span>

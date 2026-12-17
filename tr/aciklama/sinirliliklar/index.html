@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Türkçe metinden 236, İngilizce metinden 202 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 236 quantitative linguistic features from Turkish text and 202 from English text">
+        <meta name="description" content="Türkçe metinden 240, İngilizce metinden 202 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 240 quantitative linguistic features from Turkish text and 202 from English text">
       
       
       
@@ -2388,12 +2388,12 @@ tümce uzunluğu dağılımının 15. ve 85. yüzdeliğinden türetildi:</p>
 <tr>
 <td>Türkçe</td>
 <td style="text-align: right;">137</td>
-<td style="text-align: right;">198.067</td>
+<td style="text-align: right;">200.477</td>
 </tr>
 <tr>
 <td>İngilizce</td>
 <td style="text-align: right;">30</td>
-<td style="text-align: right;">52.646</td>
+<td style="text-align: right;">52.896</td>
 </tr>
 </tbody>
 </table>
@@ -2441,7 +2441,7 @@ Bu çözümleyicilerin doğruluğu sınırlıdır. Hatalar bütün ulamlara eşi
 olduğundan az, bazıları olduğundan çok sayılabilir. Daha doğru sonuçlar için daha kapsamlı ve
 daha doğru çözümleyiciler gereklidir.</p>
 <h3 id="ozniteliklerin-cogu-icin-yaymlanms-ornek-yok">Özniteliklerin çoğu için yayımlanmış örnek yok<a class="headerlink" href="#ozniteliklerin-cogu-icin-yaymlanms-ornek-yok" title="Permanent link">&para;</a></h3>
-<p><strong>142 aday özniteliğin 40'ı</strong> yayımlanmış bir örnekle karşılaştırıldı ve hepsi örtüştü (✅). <strong>102'si</strong>
+<p><strong>146 aday özniteliğin 40'ı</strong> yayımlanmış bir örnekle karşılaştırıldı ve hepsi örtüştü (✅). <strong>106'sı</strong>
 için kaynaklarda yayımlanmış bir örnek bulunamadı (🔍 açık). Kaynakların çoğu formülü yayımlar, ama
 formülü bir metne uyguladığı bir örnek vermez. Ayrıntı:
 <a href="../dogrulama/">doğrulama sistemi</a>.</p>
@@ -2486,8 +2486,11 @@ farklı çıkabilir:</p>
   (<code>…bir subaya yoğunlaşmaya başladı: Napolyon Bonapart.</code> iki tümcedir).</li>
 <li><strong>Kapanış tırnağından sonra ad.</strong> Kapanış tırnağından sonra büyük harf tümceyi bitirir. Konuşmayı
   aktaran tümce bir adla başlıyorsa iki tümce sayılır (<code>"Nereye?" Ali sordu.</code>).</li>
-<li><strong>Boş satır.</strong> <code>complex</code>te boş satır, paragraf işaretsiz bitse de tümceyi bitirir. Boş satırla
-  ayrılmış şiir dizeleri ayrı tümce sayılır.</li>
+<li><strong>Boş satır.</strong> Boş satır, paragraf işaretsiz bitse de tümceyi bitirir. Boş satırla
+  ayrılmış şiir dizeleri ayrı tümce sayılır. Paragraf noktalı virgülle bitip tümce sonraki
+  paragrafta sürüyorsa da tümce bölünür.</li>
+<li><strong>Ayraçtan sonra büyük harf.</strong> Ayraçta yalnız işaret varsa tümce bitmez. Yazar ayraçtan sonra
+  noktayı unutmuşsa iki tümce bir sayılır (<code>öldürdü (!) Ordu da işin içinde…</code>).</li>
 <li><strong>Uzun alıntı.</strong> <code>complex</code>te birden çok tümceli alıntı tek tümce sayılır. Uzun bir alıntı bu
   yüzden tek ve uzun bir tümce olarak ölçülür, iki noktayla biten bir paragraftan sonra geliyorsa
   girişiyle birlikte. Alıntının içindeki tümceleri ayrı saymak için

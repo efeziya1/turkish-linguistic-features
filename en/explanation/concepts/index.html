@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Türkçe metinden 236, İngilizce metinden 202 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 236 quantitative linguistic features from Turkish text and 202 from English text">
+        <meta name="description" content="Türkçe metinden 240, İngilizce metinden 202 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 240 quantitative linguistic features from Turkish text and 202 from English text">
       
       
       
@@ -2337,7 +2337,7 @@
 <h2 id="feature">Feature<a class="headerlink" href="#feature" title="Permanent link">&para;</a></h2>
 <p>A <strong>feature</strong> is a measurable property of a text. Mean sentence length (<code>sent_len_mean</code>), the
 type-token ratio (<code>ttr</code>) and the Ateşman readability score (<code>atesman</code>) are features.</p>
-<p>By the kind of source they rest on, the 236 Turkish features fall into five types:</p>
+<p>By the kind of source they rest on, the 240 Turkish features fall into five types:</p>
 <table>
 <thead>
 <tr>
@@ -2350,7 +2350,7 @@ type-token ratio (<code>ttr</code>) and the Ateşman readability score (<code>at
 <tbody>
 <tr>
 <td><strong>Literature measure</strong></td>
-<td style="text-align: right;">142</td>
+<td style="text-align: right;">146</td>
 <td>A measure proposed in the literature; it has a citation</td>
 <td><code>mattr</code>, <code>mtld</code>, <code>atesman</code></td>
 </tr>
@@ -2546,10 +2546,10 @@ words Akana can analyze.</p>
   or an opening bracket follows. When a lowercase word or a number follows (a list, an
   explanation, <code>10:30</code>), it does not. In <code>complex</code>, <code>:</code> works like a comma and does not end a
   sentence.</li>
-<li><strong>the end of a paragraph</strong> (<code>complex</code> only): the sentence ends before a blank line even when
+<li><strong>the end of a paragraph</strong>: the sentence ends before a blank line even when
   the paragraph ends without a mark (a heading, a signature). There are three exceptions. When the paragraph
   ends with <code>:</code>, the sentence goes on, because an introduction ending in a colon waits for its
-  complement. When it ends with a comma, the sentence goes on. When
+  complement (in <code>basic</code>, the <code>:</code> rule ends the sentence when a capital follows). When it ends with a comma, the sentence goes on. When
   it ends with a letter and the next paragraph begins in lowercase, the sentence goes on too.</li>
 <li><strong>the end of the text</strong>, even without a mark.</li>
 </ul>
@@ -2557,14 +2557,14 @@ words Akana can analyze.</p>
 after <code>?</code>, <code>!</code> or <code>…</code> does not begin a new sentence (<code>Are you coming? he asked.</code>).</p>
 <p>The tool has two sentence rules: <code>basic</code> (the default) and <code>complex</code>
 (<code>FeatureParams(sentence_rule="complex")</code>, <a href="../../how-to/parameters/">Change the thresholds</a>). Both
-share <code>.</code> <code>?</code> <code>!</code> <code>…</code> and the rules for abbreviations and numbers. <code>basic</code> follows the sentence
-of the readability sources. Sentences end by punctuation alone, and <code>:</code> ends one under a
-condition. <code>complex</code> follows the grammatical sentence. <code>:</code> does not end a sentence, because what
-follows it is what the main clause explains or quotes. <code>complex</code> also adds four rules that read
-the context. A lowercase
-word continues the sentence, a blank line ends it, a mark in brackets does not end it, and a
-quotation of several sentences counts as one sentence. All four give the right result in most of
-the corpus and have a few known errors. The table below gives the result of both rules.</p>
+share <code>.</code> <code>?</code> <code>!</code> <code>…</code> and the rules for abbreviations and numbers. In both, a blank line ends a
+sentence, and a mark alone in brackets (<code>önemli(!)</code>) does not. <code>basic</code> follows the sentence
+of the readability sources, and <code>:</code> ends a sentence under a condition. <code>complex</code> follows the
+grammatical sentence. <code>:</code> does not end a sentence, because what follows it is what the main
+clause explains or quotes. <code>complex</code> also adds three rules that read the context. A lowercase
+word continues the sentence, a sentence in brackets is not a sentence of its own, and a
+quotation of several sentences counts as one sentence. All three give the right result in most
+of the corpus and have a few known errors. The table below gives the result of both rules.</p>
 <table>
 <thead>
 <tr>
@@ -2636,8 +2636,13 @@ the corpus and have a few known errors. The table below gives the result of both
 </tr>
 <tr>
 <td><code>It was (sadly!) true.</code></td>
-<td>1: lowercase after a closing bracket</td>
+<td>1: a mark in a bracket with words</td>
 <td>2</td>
+</tr>
+<tr>
+<td><code>Önemli(!) adamlar geldi.</code></td>
+<td>1: a mark alone in brackets</td>
+<td>1: a mark alone in brackets</td>
 </tr>
 <tr>
 <td><code>Ford Motor Co., Detroit, grew.</code></td>
@@ -2647,7 +2652,7 @@ the corpus and have a few known errors. The table below gives the result of both
 <tr>
 <td><code>A heading</code>, a blank line, <code>The text begins.</code></td>
 <td>2: the end of a paragraph</td>
-<td>1</td>
+<td>2: the end of a paragraph</td>
 </tr>
 <tr>
 <td><code>He came and went</code></td>
@@ -2668,7 +2673,7 @@ after a closing quote continues the sentence, even before a capital (<code>"Go!"
 after a closing quote ends the sentence. So does a lowercase word at the start of a new
 line. In an interview the question may end a line and the answer begin the next one in
 lowercase. A line break between the mark and a closing quote does not end the sentence. In
-<code>basic</code>, the sentence always ends after these marks.</p>
+<code>basic</code>, a lowercase word does not continue the sentence.</p>
 <p>A quotation of several sentences counts as one sentence. When a lowercase word or a comma
 follows the closing quote, the sentences inside the quotation are not split
 (<code>"I came. I saw. I conquered." he said.</code> is one sentence). A quotation opened right after a
@@ -2677,17 +2682,20 @@ as one sentence. When a line break comes between the quotation and the next
 word, the sentences inside stay separate. A quote attached to a word (<code>toplum"la</code>) closes the
 quotation. This rule holds in <code>complex</code> only. To count the sentences inside a quotation
 separately, choose <code>basic</code>.</p>
-<p>A <code>?</code>, <code>!</code> or <code>…</code> standing alone in brackets (<code>önemli(!)</code>, <code>Postmodern(!?)</code>, <code>bu iş (?)</code>) does
-not end a sentence. It shows the writer's surprise or doubt. The three spellings of the ellipsis
-(<code>(…)</code>, <code>(...)</code>, <code>(. . .)</code>) behave alike; a single dot <code>(.)</code> is not covered. Quotes after the
-bracket are skipped. When no quote comes after the bracket or the last quote is an opening one, the
-first letter decides. A capital ends the sentence (<code>ses çıkmadı (!) Benim de…</code>,
-<code>ses çıkmadı (!) "Benim de."</code>), lowercase continues it (<code>Sözde (!) "barış" planı.</code>). When the
-last quote is a closing one, the sentence goes on, because the quotation has closed
-(<code>"Önemli (!)" dedi.</code>, <code>"Çözüm adamı (!)" Mehmet Ali…</code>). Punctuation after the bracket decides
-by itself. A dot ends the sentence, a comma continues it. When the word after the quotes begins
-a new line, the sentence ends (<code>"Önemli (!)"</code> ↵ <code>dedi.</code>); a line break between the bracket and a
-closing quote does not end it. This rule holds in <code>complex</code> only.</p>
+<p>When brackets hold only a mark (<code>önemli(!)</code>, <code>Postmodern(!?)</code>, <code>bu iş (?)</code>, <code>(...)</code>), the
+sentence does not end, even before a capital (<code>ses çıkmadı (!) Benim de…</code>). The mark shows the
+writer's surprise or doubt, or a part left out. The three spellings of the ellipsis (<code>(…)</code>,
+<code>(...)</code>, <code>(. . .)</code>) behave alike; a single dot <code>(.)</code> is not covered. Punctuation after the
+bracket decides by itself. A dot ends the sentence, a comma continues it. This rule holds in
+both sentence rules.</p>
+<p>When brackets hold a sentence, <code>basic</code> counts it as a sentence of its own. Kalyoncu (2025,
+p.xii) also counts a parenthetical sentence separately. In <code>complex</code>, no mark inside the
+brackets ends the sentence. When the brackets close after a sentence-ending mark and a word
+with a capital follows, the sentence ends after the brackets. Two examples from the TDK
+spelling guide show this. <code>köylerini (Köy sözünü de çekinerek yazıyorum.) gezsek bile…</code> is one
+sentence. <code>İhtiyar – (Yavaş yavaş Kaymakam'a yaklaşır.) Ne oluyor beyefendi?</code> is two.</p>
+<p>The bracket rules apply only to brackets that close on the same line. A bracket that never
+closes changes nothing. List markers such as <code>1)</code> are not brackets.</p>
 <p>A closing quote stays in the sentence before it, an opening quote moves to the sentence
 after it. A straight quote (<code>"</code>, <code>'</code>) can open or close. A straight quote with a space before
 it and none after it counts as opening.</p>
@@ -2881,7 +2889,7 @@ morpheme analysis · Turkish lemmas · proper nouns
    ↓  3. the tool's own rules
 word and sentence boundaries; each word takes its tags from its own token
    ↓  4. feature calculators
-236 numbers (202 in English)
+240 numbers (202 in English)
 </code></pre></div>
 <p>Akana is a Turkish morphological analyzer: a port of Zemberek's rules, written in Rust and
 called from Python. It needs no other environment such as Java. When a word has several

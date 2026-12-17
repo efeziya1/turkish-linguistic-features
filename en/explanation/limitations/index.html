@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Türkçe metinden 236, İngilizce metinden 202 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 236 quantitative linguistic features from Turkish text and 202 from English text">
+        <meta name="description" content="Türkçe metinden 240, İngilizce metinden 202 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 240 quantitative linguistic features from Turkish text and 202 from English text">
       
       
       
@@ -2389,12 +2389,12 @@ and the default word:</p>
 <tr>
 <td>Turkish</td>
 <td style="text-align: right;">137</td>
-<td style="text-align: right;">198,067</td>
+<td style="text-align: right;">200,477</td>
 </tr>
 <tr>
 <td>English</td>
 <td style="text-align: right;">30</td>
-<td style="text-align: right;">52,646</td>
+<td style="text-align: right;">52,896</td>
 </tr>
 </tbody>
 </table>
@@ -2446,7 +2446,7 @@ care. The accuracy of these analyzers is limited. Errors are not spread evenly a
 categories. Some categories may be counted too low, others too high. More accurate results
 need more comprehensive and more accurate analyzers.</p>
 <h3 id="most-features-have-no-published-example">Most features have no published example<a class="headerlink" href="#most-features-have-no-published-example" title="Permanent link">&para;</a></h3>
-<p>Of the <strong>142 candidate features, 40 were compared with a published example and all matched</strong> (✅). For <strong>102</strong>, no
+<p>Of the <strong>146 candidate features, 40 were compared with a published example and all matched</strong> (✅). For <strong>106</strong>, no
 published example was found in the sources (🔍 open): most sources publish a formula but
 no example of applying it to a text.
 Details: <a href="../verification/">The verification system</a>.</p>
@@ -2495,8 +2495,12 @@ sentence count can differ from the text:</p>
 <li><strong>A name after a closing quote.</strong> A capital after a closing quote ends the sentence. When the
   sentence that reports the speech begins with a name, it counts as two sentences
   (<code>"Where?" Tom asked.</code>).</li>
-<li><strong>Blank lines.</strong> In <code>complex</code>, a blank line ends the sentence, even when the paragraph ends
-  without a mark. Lines of verse separated by blank lines count as separate sentences.</li>
+<li><strong>Blank lines.</strong> A blank line ends the sentence, even when the paragraph ends
+  without a mark. Lines of verse separated by blank lines count as separate sentences. When a
+  paragraph ends with a semicolon and the sentence goes on in the next one, it is split too.</li>
+<li><strong>A capital after brackets.</strong> When brackets hold only a mark, the sentence does not end. When
+  the writer left out the dot after the brackets, two sentences count as one
+  (<code>öldürdü (!) Ordu da işin içinde…</code>).</li>
 <li><strong>Long quotations.</strong> In <code>complex</code>, a quotation of several sentences counts as one sentence, so
   a long quotation is measured as one long sentence, together with its introduction when it
   follows a paragraph ending in a colon. To count the sentences inside it
