@@ -2437,11 +2437,12 @@
 karşılaştırır. Durumların, toleransın ve kanıt türlerinin anlamı:
 <a href="../tr/aciklama/dogrulama/">Doğrulama sistemi</a>.</p>
 <p>✅ örtüşen · 🟡 belgelenmiş sapma · 🔍 açık · ❌ uyuşmazlık · ⚪ yalın tanım ·
-⚫ etiket oranı · 🔧 araca özgü · 📐 kalibre edilmiş. Tolerans: yayımlanan değerin %1'i, kaynağın bastığı ondalıkta eşitlik ya da kaynağın kendi girdilerinin verdiği sonuç.</p>
+⚫ etiket oranı · 🔧 araca özgü · 📐 kalibre edilmiş. Tolerans: yayımlanan değerin %1'i, kaynağın bastığı ondalıkta eşitlik ya da kaynağın kendi girdilerinin verdiği sonuç.
+QUITA kılavuzundaki örnek metinler telif nedeniyle depoda yoktur; kılavuzda yayımlıdır (§15.1–15.2, s.98; §15.4–15.5, s.105–106).</p>
 <p>Sayılar testlerin denetlediği karşılaştırma tablosundan üretilir; rapor elle düzenlenmez.</p>
 <h2 id="ozet">Özet<a class="headerlink" href="#ozet" title="Permanent link">&para;</a></h2>
 <h3 id="turkce-240-anahtar">Türkçe — 240 anahtar<a class="headerlink" href="#turkce-240-anahtar" title="Permanent link">&para;</a></h3>
-<p><strong>Doğrulama adayı — 146 öznitelik</strong> (163 karşılaştırma: bir öznitelik, mümkün olduğunda birden çok yayımlanmış örnekle sınanmıştır)</p>
+<p><strong>Doğrulama adayı — 146 öznitelik</strong> (197 karşılaştırma: bir öznitelik, mümkün olduğunda birden çok yayımlanmış örnekle sınanmıştır)</p>
 <table>
 <thead>
 <tr>
@@ -2488,7 +2489,7 @@ karşılaştırır. Durumların, toleransın ve kanıt türlerinin anlamı:
 </tbody>
 </table>
 <h3 id="ingilizce-202-anahtar">İngilizce — 202 anahtar<a class="headerlink" href="#ingilizce-202-anahtar" title="Permanent link">&para;</a></h3>
-<p><strong>Doğrulama adayı — 135 öznitelik</strong> (149 karşılaştırma: bir öznitelik, mümkün olduğunda birden çok yayımlanmış örnekle sınanmıştır)</p>
+<p><strong>Doğrulama adayı — 135 öznitelik</strong> (183 karşılaştırma: bir öznitelik, mümkün olduğunda birden çok yayımlanmış örnekle sınanmıştır)</p>
 <table>
 <thead>
 <tr>
@@ -2623,6 +2624,26 @@ karşılaştırır. Durumların, toleransın ve kanıt türlerinin anlamı:
 <td>4.433</td>
 <td>4.433</td>
 <td>+0.000</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>entropy</code></td>
+<td>QUITA §6.1.12</td>
+<td>Text 1</td>
+<td>uçtan uca</td>
+<td>4.463</td>
+<td>4.441</td>
+<td>-0.021</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>entropy</code></td>
+<td>QUITA §6.1.12</td>
+<td>Text 2</td>
+<td>uçtan uca</td>
+<td>4.433</td>
+<td>4.405</td>
+<td>-0.028</td>
 <td>✅</td>
 </tr>
 <tr>
@@ -2836,6 +2857,26 @@ karşılaştırır. Durumların, toleransın ve kanıt türlerinin anlamı:
 <td>✅</td>
 </tr>
 <tr>
+<td><code>ttr</code></td>
+<td>QUITA §6.1.1</td>
+<td>Text 1</td>
+<td>uçtan uca</td>
+<td>0.665</td>
+<td>0.665</td>
+<td>+0.000</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>ttr</code></td>
+<td>QUITA §6.1.1</td>
+<td>Text 2</td>
+<td>uçtan uca</td>
+<td>0.590</td>
+<td>0.593</td>
+<td>+0.003</td>
+<td>✅</td>
+</tr>
+<tr>
 <td><code>brunet_w</code></td>
 <td>Brunet (1978) p.65</td>
 <td>phrase longue · N=30, V=28</td>
@@ -2964,6 +3005,26 @@ karşılaştırır. Durumların, toleransın ve kanıt türlerinin anlamı:
 <td>0.455</td>
 <td>+0.000</td>
 <td>✅</td>
+</tr>
+<tr>
+<td><code>hapax_token_ratio</code></td>
+<td>QUITA §6.1.6</td>
+<td>Text 1</td>
+<td>uçtan uca</td>
+<td>0.547</td>
+<td>0.551</td>
+<td>+0.004</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>hapax_token_ratio</code></td>
+<td>QUITA §6.1.6</td>
+<td>Text 2</td>
+<td>uçtan uca</td>
+<td>0.455</td>
+<td>0.447</td>
+<td>-0.008</td>
+<td>🟡</td>
 </tr>
 <tr>
 <td><code>mattr</code></td>
@@ -3646,6 +3707,26 @@ karşılaştırır. Durumların, toleransın ve kanıt türlerinin anlamı:
 <td>✅</td>
 </tr>
 <tr>
+<td><code>h_point</code></td>
+<td>QUITA §6.1.2</td>
+<td>Text 1</td>
+<td>uçtan uca</td>
+<td>5.000</td>
+<td>5.000</td>
+<td>+0.000</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>h_point</code></td>
+<td>QUITA §6.1.2</td>
+<td>Text 2</td>
+<td>uçtan uca</td>
+<td>4.750</td>
+<td>4.750</td>
+<td>+0.000</td>
+<td>✅</td>
+</tr>
+<tr>
 <td><code>vocab_richness_r1</code></td>
 <td>QUITA §6.1.3</td>
 <td>Text 1 · N=179, h=5</td>
@@ -3663,6 +3744,26 @@ karşılaştırır. Durumların, toleransın ve kanıt türlerinin anlamı:
 <td>0.838</td>
 <td>0.838</td>
 <td>+0.000</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>vocab_richness_r1</code></td>
+<td>QUITA §6.1.3</td>
+<td>Text 1</td>
+<td>uçtan uca</td>
+<td>0.835</td>
+<td>0.832</td>
+<td>-0.003</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>vocab_richness_r1</code></td>
+<td>QUITA §6.1.3</td>
+<td>Text 2</td>
+<td>uçtan uca</td>
+<td>0.838</td>
+<td>0.836</td>
+<td>-0.002</td>
 <td>✅</td>
 </tr>
 <tr>
@@ -3686,6 +3787,26 @@ karşılaştırır. Durumların, toleransın ve kanıt türlerinin anlamı:
 <td>✅</td>
 </tr>
 <tr>
+<td><code>vocab_richness_r4</code></td>
+<td>QUITA §6.1.9</td>
+<td>Text 1</td>
+<td>uçtan uca</td>
+<td>0.696</td>
+<td>0.695</td>
+<td>-0.001</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>vocab_richness_r4</code></td>
+<td>QUITA §6.1.9</td>
+<td>Text 2</td>
+<td>uçtan uca</td>
+<td>0.649</td>
+<td>0.645</td>
+<td>-0.004</td>
+<td>✅</td>
+</tr>
+<tr>
 <td><code>repeat_rate</code></td>
 <td>QUITA §6.1.4</td>
 <td>Text 1 · N=179</td>
@@ -3706,6 +3827,26 @@ karşılaştırır. Durumların, toleransın ve kanıt türlerinin anlamı:
 <td>✅</td>
 </tr>
 <tr>
+<td><code>repeat_rate</code></td>
+<td>QUITA §6.1.4</td>
+<td>Text 1</td>
+<td>uçtan uca</td>
+<td>0.020</td>
+<td>0.020</td>
+<td>+0.001</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td><code>repeat_rate</code></td>
+<td>QUITA §6.1.4</td>
+<td>Text 2</td>
+<td>uçtan uca</td>
+<td>0.021</td>
+<td>0.022</td>
+<td>+0.001</td>
+<td>🟡</td>
+</tr>
+<tr>
 <td><code>rr_mcintosh</code></td>
 <td>QUITA §6.1.5</td>
 <td>Text 1 · V=119</td>
@@ -3723,6 +3864,26 @@ karşılaştırır. Durumların, toleransın ve kanıt türlerinin anlamı:
 <td>0.939</td>
 <td>0.939</td>
 <td>+0.000</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>rr_mcintosh</code></td>
+<td>QUITA §6.1.5</td>
+<td>Text 1</td>
+<td>uçtan uca</td>
+<td>0.946</td>
+<td>0.945</td>
+<td>-0.001</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>rr_mcintosh</code></td>
+<td>QUITA §6.1.5</td>
+<td>Text 2</td>
+<td>uçtan uca</td>
+<td>0.939</td>
+<td>0.938</td>
+<td>-0.001</td>
 <td>✅</td>
 </tr>
 <tr>
@@ -3746,6 +3907,26 @@ karşılaştırır. Durumların, toleransın ve kanıt türlerinin anlamı:
 <td>✅</td>
 </tr>
 <tr>
+<td><code>gini_coef</code></td>
+<td>QUITA §6.1.8</td>
+<td>Text 1</td>
+<td>uçtan uca</td>
+<td>0.304</td>
+<td>0.305</td>
+<td>+0.001</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>gini_coef</code></td>
+<td>QUITA §6.1.8</td>
+<td>Text 2</td>
+<td>uçtan uca</td>
+<td>0.351</td>
+<td>0.355</td>
+<td>+0.004</td>
+<td>🟡</td>
+</tr>
+<tr>
 <td><code>curve_length</code></td>
 <td>QUITA §6.1.10</td>
 <td>Text 1 · eq. (6.21)</td>
@@ -3766,6 +3947,26 @@ karşılaştırır. Durumların, toleransın ve kanıt türlerinin anlamı:
 <td>✅</td>
 </tr>
 <tr>
+<td><code>curve_length</code></td>
+<td>QUITA §6.1.10</td>
+<td>Text 1</td>
+<td>uçtan uca</td>
+<td>129.356</td>
+<td>127.356</td>
+<td>-2.000</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td><code>curve_length</code></td>
+<td>QUITA §6.1.10</td>
+<td>Text 2</td>
+<td>uçtan uca</td>
+<td>134.279</td>
+<td>131.279</td>
+<td>-3.000</td>
+<td>🟡</td>
+</tr>
+<tr>
 <td><code>curve_length_r</code></td>
 <td>QUITA §6.1.11</td>
 <td>Text 1 · Lh=14.29145</td>
@@ -3783,6 +3984,26 @@ karşılaştırır. Durumların, toleransın ve kanıt türlerinin anlamı:
 <td>0.866</td>
 <td>0.866</td>
 <td>+0.000</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>curve_length_r</code></td>
+<td>QUITA §6.1.11</td>
+<td>Text 1</td>
+<td>uçtan uca</td>
+<td>0.889</td>
+<td>0.888</td>
+<td>-0.002</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>curve_length_r</code></td>
+<td>QUITA §6.1.11</td>
+<td>Text 2</td>
+<td>uçtan uca</td>
+<td>0.866</td>
+<td>0.863</td>
+<td>-0.003</td>
 <td>✅</td>
 </tr>
 <tr>
@@ -3806,6 +4027,26 @@ karşılaştırır. Durumların, toleransın ve kanıt türlerinin anlamı:
 <td>✅</td>
 </tr>
 <tr>
+<td><code>lambda_pa</code></td>
+<td>QUITA §6.1.7</td>
+<td>Text 1</td>
+<td>uçtan uca</td>
+<td>3.749</td>
+<td>3.741</td>
+<td>-0.007</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>lambda_pa</code></td>
+<td>QUITA §6.1.7</td>
+<td>Text 2</td>
+<td>uçtan uca</td>
+<td>3.529</td>
+<td>3.492</td>
+<td>-0.037</td>
+<td>🟡</td>
+</tr>
+<tr>
 <td><code>adjusted_modulus</code></td>
 <td>QUITA §6.1.13</td>
 <td>Text 1 · M=24.01416249; kaynak log₁₀ ile 10.6594 → / ln 10</td>
@@ -3826,6 +4067,26 @@ karşılaştırır. Durumların, toleransın ve kanıt türlerinin anlamı:
 <td>✅</td>
 </tr>
 <tr>
+<td><code>adjusted_modulus</code></td>
+<td>QUITA §6.1.13</td>
+<td>Text 1</td>
+<td>uçtan uca</td>
+<td>4.629</td>
+<td>4.568</td>
+<td>-0.062</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td><code>adjusted_modulus</code></td>
+<td>QUITA §6.1.13</td>
+<td>Text 2</td>
+<td>uçtan uca</td>
+<td>4.864</td>
+<td>4.760</td>
+<td>-0.104</td>
+<td>🟡</td>
+</tr>
+<tr>
 <td><code>writers_view_alpha</code></td>
 <td>QUITA §6.2.3</td>
 <td>Text 1 · arccos(−0.374487816)</td>
@@ -3843,6 +4104,26 @@ karşılaştırır. Durumların, toleransın ve kanıt türlerinin anlamı:
 <td>1.844</td>
 <td>1.844</td>
 <td>+0.000</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>writers_view_alpha</code></td>
+<td>QUITA §6.2.3</td>
+<td>Text 1</td>
+<td>uçtan uca</td>
+<td>1.955</td>
+<td>1.955</td>
+<td>+0.001</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>writers_view_alpha</code></td>
+<td>QUITA §6.2.3</td>
+<td>Text 2</td>
+<td>uçtan uca</td>
+<td>1.844</td>
+<td>1.845</td>
+<td>+0.001</td>
 <td>✅</td>
 </tr>
 <tr>
@@ -3866,6 +4147,26 @@ karşılaştırır. Durumların, toleransın ve kanıt türlerinin anlamı:
 <td>✅</td>
 </tr>
 <tr>
+<td><code>thematic_concentration</code></td>
+<td>QUITA §6.2.5 p.51</td>
+<td>Text 3</td>
+<td>uçtan uca</td>
+<td>0.242</td>
+<td>0.273</td>
+<td>+0.030</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td><code>thematic_concentration</code></td>
+<td>QUITA §6.2.5 p.51</td>
+<td>Text 4</td>
+<td>uçtan uca</td>
+<td>0.167</td>
+<td>0.133</td>
+<td>-0.033</td>
+<td>🟡</td>
+</tr>
+<tr>
 <td><code>secondary_thematic_concentration</code></td>
 <td>QUITA §6.2.6 p.54</td>
 <td>Text 3 · Table 6.9 · h=5.5</td>
@@ -3884,6 +4185,26 @@ karşılaştırır. Durumların, toleransın ve kanıt türlerinin anlamı:
 <td>0.148</td>
 <td>+0.000</td>
 <td>✅</td>
+</tr>
+<tr>
+<td><code>secondary_thematic_concentration</code></td>
+<td>QUITA §6.2.6 p.54</td>
+<td>Text 3</td>
+<td>uçtan uca</td>
+<td>0.224</td>
+<td>0.233</td>
+<td>+0.009</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td><code>secondary_thematic_concentration</code></td>
+<td>QUITA §6.2.6 p.54</td>
+<td>Text 4</td>
+<td>uçtan uca</td>
+<td>0.148</td>
+<td>0.140</td>
+<td>-0.008</td>
+<td>🟡</td>
 </tr>
 <tr>
 <td><code>sent_len_mean</code></td>
@@ -3924,6 +4245,26 @@ karşılaştırır. Durumların, toleransın ve kanıt türlerinin anlamı:
 <td>0.814</td>
 <td>+0.000</td>
 <td>✅</td>
+</tr>
+<tr>
+<td><code>activity_ratio</code></td>
+<td>QUITA §6.2.2</td>
+<td>Text 1</td>
+<td>uçtan uca</td>
+<td>0.650</td>
+<td>0.485</td>
+<td>-0.165</td>
+<td>🟡</td>
+</tr>
+<tr>
+<td><code>activity_ratio</code></td>
+<td>QUITA §6.2.2</td>
+<td>Text 2</td>
+<td>uçtan uca</td>
+<td>0.814</td>
+<td>0.706</td>
+<td>-0.108</td>
+<td>🟡</td>
 </tr>
 <tr>
 <td><code>arc_len_mean</code></td>
@@ -3979,9 +4320,14 @@ karşılaştırır. Durumların, toleransın ve kanıt türlerinin anlamı:
 </table>
 <p><strong><code>yule_k</code>, <code>hapax_ratio</code> notu:</strong> Yule yalnız adları sayıyor (s.17); satır formülü Yule'ün kendi sıklık dağılımıyla sınar.</p>
 <p><strong><code>ttr</code> (Text 2 · V/N = 121/202) notu:</strong> Kaynağın kendi sayıları (V=121, N=202) 121/202 = 0,599 verir; kaynak bu sonucu yuvarlamak yerine kesmiş ve 0,59 basmış (iki ondalığa yuvarlanmışı 0,60). Aracın değeri aritmetiğe uyuyor; fark yayımlanan değerin %1,5'i ve toleransı yalnız bu nedenle aşıyor. Aracın değeri kaynağın kendi sayılarıyla yapılan hesaba uyduğu için örtüşen sayılır.</p>
+<p><strong><code>hapax_token_ratio</code>, <code>repeat_rate</code>, <code>gini_coef</code>, <code>curve_length</code>, <code>lambda_pa</code>, <code>adjusted_modulus</code> sapması:</strong> Text 2: QUITA tireli sözcükleri ve 's'yi ayırır, tlf ayırmaz (N 199, kılavuzda 202).</p>
+<p><strong><code>repeat_rate</code>, <code>curve_length</code>, <code>adjusted_modulus</code> sapması:</strong> Text 1: QUITA tireli sözcükleri ve 's'yi ayırır, tlf ayırmaz (N 176, kılavuzda 179).</p>
 <p><strong><code>thematic_concentration</code> (Text 3 · Table 6.7 · h=5.5) notu:</strong> Kaynağın hesabı (s.51) iki terimi topluyor: 2·(3·7)/198 = 42/198 ve 2·(1·6)/198 = 12/198. Kaynak ikinci terimde 2 çarpanını atlamış ve 48/198 = 0,242424 basmış. Kendi girdileri 54/198 = 0,272727 verir; aracın değeri bu.</p>
 <p><strong><code>thematic_concentration</code>, <code>secondary_thematic_concentration</code> notu:</strong> QUITA tematik sözcükleri elle seçiyor (s.50); satırda sözcüklere gerçek türleri verildi, araç aynı sözcükleri seçiyor.</p>
+<p><strong><code>thematic_concentration</code>, <code>secondary_thematic_concentration</code> sapması:</strong> Text 3: QUITA konu sözcüklerini elle seçer, tlf sözcük türü etiketinden; tlf sözlükbirim sayar.</p>
+<p><strong><code>thematic_concentration</code>, <code>secondary_thematic_concentration</code> sapması:</strong> Text 4: tlf sözlükbirim sayar, kılavuz sözcük biçimi; sözcük biçimiyle değer aynıdır.</p>
 <p><strong><code>sent_len_mean</code>, <code>sent_len_std</code> notu:</strong> Yule tümceyi dilbilgisel bütünlükle belirliyor (s.363–364); satır formülü Yule'ün 5 sözcüklük sınıflarının orta değerleriyle sınar.</p>
+<p><strong><code>activity_ratio</code> sapması:</strong> tlf yalnız VERB sayar, AUX'u saymaz; QUITA'nın etiketleyicisi be/have'i de eylem sayar.</p>
 <h3 id="ack-dogrulanabilir-henuz-dogrulanmad">🔍 Açık — doğrulanabilir, henüz doğrulanmadı<a class="headerlink" href="#ack-dogrulanabilir-henuz-dogrulanmad" title="Permanent link">&para;</a></h3>
 <p>95 anahtar. Kaynak formülü ya da özniteliği yayımlamış, ama onu bir metne uygulayıp sonucunu vermemiş.</p>
 <table>

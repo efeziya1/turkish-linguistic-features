@@ -2705,15 +2705,15 @@ Alıntıyla ardındaki sözcük arasında satır sonu varsa alıntının içi ay
 Sözcüğe bitişik tırnak (<code>toplum"la</code>) alıntıyı kapatır. Bu kural yalnız <code>complex</code>te geçerlidir.
 Alıntının içindeki tümceleri ayrı saymak için <code>basic</code> seçilmelidir.</p>
 <p>Ayraçta yalnız işaret varsa (<code>önemli(!)</code>, <code>Postmodern(!?)</code>, <code>bu iş (?)</code>, <code>(...)</code>) tümce
-bitmez, ardından büyük harf gelse de (<code>ses çıkmadı (!) Benim de…</code>). Bu işaret yazarın
-şaşkınlığını, kuşkusunu ya da atlanan bir bölümü gösterir. Üç noktanın üç yazımı (<code>(…)</code>,
-<code>(...)</code>, <code>(. . .)</code>) aynı davranır; tek nokta <code>(.)</code> bu kurala girmez. Ayraçtan sonra noktalama
-gelirse karar o işaretindir. Nokta bitirir, virgül sürdürür. Bu kural iki tümce kuralında da
-geçerlidir.</p>
+bitmez, ardından aynı satırda büyük harf gelse de (<code>ses çıkmadı (!) Benim de…</code>). Bu işaret
+yazarın şaşkınlığını, kuşkusunu ya da atlanan bir bölümü gösterir. Üç noktanın üç yazımı
+(<code>(…)</code>, <code>(...)</code>, <code>(. . .)</code>) ve tek nokta <code>(.)</code> aynı davranır. Ayraçtan sonra noktalama gelirse
+karar o işaretindir. Nokta bitirir, virgül sürdürür. Ayraçtan sonraki sözcük yeni bir satırın
+başındaysa tümce biter. Bu kural iki tümce kuralında da geçerlidir.</p>
 <p>Ayraçta tümce varsa <code>basic</code> onu ayrı tümce sayar. Kalyoncu (2025, s.xii) da ara cümleyi ayrı
 tümce sayar. <code>complex</code>te ayracın içindeki hiçbir işaret tümceyi bitirmez. Ayraç tümce bitiren
 bir işaretle kapanıp ardından büyük harfle başlayan bir sözcük gelirse tümce ayraçtan sonra
-biter. TDK Yazım Kılavuzu'nun iki örneği bunu gösterir.
+biter. TDK Yazım Kuralları'ndaki iki örnek bunu gösterir.
 <code>köylerini (Köy sözünü de çekinerek yazıyorum.) gezsek bile…</code> tek tümcedir.
 <code>İhtiyar – (Yavaş yavaş Kaymakam'a yaklaşır.) Ne oluyor beyefendi?</code> iki tümcedir.</p>
 <p>Ayraç kuralları yalnız aynı satırda kapanan ayraçta uygulanır. Kapanmayan ayraç hiçbir şeyi
@@ -2878,12 +2878,12 @@ ayrı türdür. Bu, aracın tasarım kararıdır. Kaynağı başka birim kullana
 <p>Bazı öznitelikler türü sözlükbirimle (İng. <em>lemma</em>) sayar. Bunlarda <code>kitap</code> ile <code>kitaplar</code>
 tek türdür.</p>
 <ul>
-<li><strong>h-noktasına dayanan ölçüler.</strong> <code>frequency_structure</code> grubundaki <code>h_point</code>, <code>gini_coef</code>,
-  <code>thematic_concentration</code> gibi ölçüler sözlükbirim sayar. Yüzey biçimle sayılsa metnin
-  konusu olan sözcük çekimli biçimlerine bölünürdü. Her biçimin sıklığı düşük kalır, ölçü de
-  konuyu göremezdi. Kaynak da bu amaçla yüzey biçimleri saymayı uygun bulmaz
-  (Čech, Garabík &amp; Altmann 2015, s.218). Aynı gruptaki Zipf ve kısalık yasası ölçüleri yüzey
-  biçim sayar.</li>
+<li><strong>Konu yoğunlaşması.</strong> <code>thematic_concentration</code> ve <code>secondary_thematic_concentration</code>
+  sözlükbirim sayar ve h-noktasını sözlükbirimlerin dağılımından alır. Yüzey biçimle sayılsa
+  metnin konusu olan sözcük çekimli biçimlerine bölünürdü. Her biçimin sıklığı düşük kalır, ölçü
+  de konuyu göremezdi. Kaynak da bu amaçla yüzey biçimleri saymayı uygun bulmaz
+  (Čech, Garabík &amp; Altmann 2015, s.218). <code>frequency_structure</code> grubunun öteki ölçüleri
+  (<code>h_point</code>, <code>gini_coef</code>, Zipf ve kısalık yasası ölçüleri) kaynakları gibi yüzey biçim sayar.</li>
 <li><strong><code>*_variation</code> ölçüleri.</strong> Kaynakları bu ölçüleri sözlükbirimle tanımlar (Lu 2012).</li>
 <li><strong><code>wordfreq_mean</code> ve <code>wordfreq_rare_ratio</code>.</strong> Sıklık listesinde Türkçe çekimli biçimlerin
   yalnız bir kısmı vardır (<code>kitaplar</code> var, <code>kitaplarımızdan</code> yok). Her sözcük listede aynı

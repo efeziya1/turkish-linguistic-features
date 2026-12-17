@@ -2683,16 +2683,16 @@ word, the sentences inside stay separate. A quote attached to a word (<code>topl
 quotation. This rule holds in <code>complex</code> only. To count the sentences inside a quotation
 separately, choose <code>basic</code>.</p>
 <p>When brackets hold only a mark (<code>önemli(!)</code>, <code>Postmodern(!?)</code>, <code>bu iş (?)</code>, <code>(...)</code>), the
-sentence does not end, even before a capital (<code>ses çıkmadı (!) Benim de…</code>). The mark shows the
-writer's surprise or doubt, or a part left out. The three spellings of the ellipsis (<code>(…)</code>,
-<code>(...)</code>, <code>(. . .)</code>) behave alike; a single dot <code>(.)</code> is not covered. Punctuation after the
-bracket decides by itself. A dot ends the sentence, a comma continues it. This rule holds in
-both sentence rules.</p>
+sentence does not end, even before a capital on the same line (<code>ses çıkmadı (!) Benim de…</code>).
+The mark shows the writer's surprise or doubt, or a part left out. The three spellings of the
+ellipsis (<code>(…)</code>, <code>(...)</code>, <code>(. . .)</code>) and a single dot <code>(.)</code> behave alike. Punctuation after the
+bracket decides by itself. A dot ends the sentence, a comma continues it. When the word after
+the bracket begins a new line, the sentence ends. This rule holds in both sentence rules.</p>
 <p>When brackets hold a sentence, <code>basic</code> counts it as a sentence of its own. Kalyoncu (2025,
 p.xii) also counts a parenthetical sentence separately. In <code>complex</code>, no mark inside the
 brackets ends the sentence. When the brackets close after a sentence-ending mark and a word
 with a capital follows, the sentence ends after the brackets. Two examples from the TDK
-spelling guide show this. <code>köylerini (Köy sözünü de çekinerek yazıyorum.) gezsek bile…</code> is one
+spelling rules show this. <code>köylerini (Köy sözünü de çekinerek yazıyorum.) gezsek bile…</code> is one
 sentence. <code>İhtiyar – (Yavaş yavaş Kaymakam'a yaklaşır.) Ne oluyor beyefendi?</code> is two.</p>
 <p>The bracket rules apply only to brackets that close on the same line. A bracket that never
 closes changes nothing. List markers such as <code>1)</code> are not brackets.</p>
@@ -2857,12 +2857,13 @@ this is handled separately.</p>
 another unit (<code>brunet_w</code>, <code>herdan_c</code>, <code>yule_k</code>), the citation says so.</p>
 <p>Some features count types as lemmas. For them, <code>book</code> and <code>books</code> are one type.</p>
 <ul>
-<li><strong>Measures built on the h-point.</strong> In the <code>frequency_structure</code> group, measures such as
-  <code>h_point</code>, <code>gini_coef</code> and <code>thematic_concentration</code> count lemmas. Counted as surface forms,
+<li><strong>Thematic concentration.</strong> <code>thematic_concentration</code> and <code>secondary_thematic_concentration</code>
+  count lemmas and take their h-point from the lemma distribution. Counted as surface forms,
   the word a text is about would split into its inflected forms. Each form would stay rare,
   and the measure would miss the topic. The source, too, finds word forms of little use for
-  this purpose (Čech, Garabík &amp; Altmann 2015, p.218). The Zipf and brevity law measures in the
-  same group count surface forms.</li>
+  this purpose (Čech, Garabík &amp; Altmann 2015, p.218). The other measures of the
+  <code>frequency_structure</code> group (<code>h_point</code>, <code>gini_coef</code>, the Zipf and brevity law measures)
+  count surface forms, as their sources do.</li>
 <li><strong>The <code>*_variation</code> measures.</strong> Their source defines them on lemmas (Lu 2012).</li>
 <li><strong><code>wordfreq_mean</code> and <code>wordfreq_rare_ratio</code>.</strong> The frequency list has only some Turkish
   inflected forms (<code>kitaplar</code> is in it, <code>kitaplarımızdan</code> is not). Words are looked up by lemma
