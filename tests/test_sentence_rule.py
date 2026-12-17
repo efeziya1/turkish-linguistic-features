@@ -80,8 +80,8 @@ def test_tirnaktan_onceki_satir_sonu_tumceyi_bitirmez():
 @pytest.mark.parametrize("toks, beklenen", [
     (["Bu", "önemli", "(", "!", ")", "adamları", "zapt", "eder", "."], 1),
     (["Postmodern", "(", "!", "?", ")", "bir", "yorum", "."], 1),
-    # Ayraçtan sonra büyük harf: tümce biter (noktası unutulmuş tümce sonu; 2026-12-15, Efe).
-    (["Ses", "çıkmadı", "(", "!", ")", "Benim", "de", "dikkatimi", "çekmemişti", "."], 2),
+    # Ayraçta yalnız işaret: ardından büyük harf gelse de tümce bitmez (2026-12-17, Efe).
+    (["Ses", "çıkmadı", "(", "!", ")", "Benim", "de", "dikkatimi", "çekmemişti", "."], 1),
     (["Yakınsa", "(", "!", ")", ",", "örgüt", "de", "yakındır", "."], 1),   # virgül sürdürür
     # Üç noktanın üç yazımı aynı davranır; tek nokta ayraçta işaret sayılmaz.
     (["Metinde", "(", "…", ")", "devam", "etti", "."], 1),
@@ -94,45 +94,85 @@ def test_tirnaktan_onceki_satir_sonu_tumceyi_bitirmez():
     (["Gel", "!", "(", "Bağırdı", ".", ")", "Sonra", "gitti", "."], 3),
 ])
 def test_ayrac_icindeki_isaret_tumce_bitirmez(toks, beklenen):
-    """``complex``te ayraç içindeki ``? ! …`` tümce bitirmez (2026-12-15, Efe)."""
+    """Ayraçta yalnız işaret varsa tümce bitmez, iki genel kuralda (2026-12-15; 2026-12-17, Efe)."""
     assert len(kural_cumleleri(toks, "tr", kume="complex")) == beklenen
+    if "Bağırdı" not in toks:          # ayraçtaki tümce basic'te ayrı tümcedir
+        assert len(kural_cumleleri(toks, "tr", kume="basic")) == beklenen
 
 
 @pytest.mark.parametrize("metin, beklenen", [
-    # açılış tırnağı atlanır: büyük harf biter, küçük harf sürer
-    ('Ses çıkmadı (!) "Benim de."', 2),
-    ("Ses çıkmadı (!) “Benim de.”", 2),
+    # ayraçta yalnız işaret: ardından tırnak ve büyük harf gelse de tümce bitmez (2026-12-17, Efe)
+    ('Ses çıkmadı (!) "Benim de."', 1),
+    ("Ses çıkmadı (!) “Benim de.”", 1),
     ('Sözde (!) "barış" planı.', 1),
     # kapanış tırnağı atlanır, tümce sürer; ardından gelen işaret kendi kararını verir
     ('"Önemli (!)" dedi.', 1),
     ('"Çözüm adamı (!)" Mehmet Ali geldi.', 1),
     ('"Önemli (!)", Ali dedi.', 1),
     ('"Önemli (!)". Sonra.', 2),
-    # son atlanan tırnak açılışsa yeni alıntı başlar: büyük harf biter
     ('Gidemeyiz. (...)" "Mehmet Çandır: Türkiye.', 2),
     ("Caniyi yakaladılar (!). Suçu yıkacak biri.", 2),
     ("Yakınsa (!), örgüt de yakındır.", 1),
-    # tırnaklardan sonraki tokenın önünde satır sonu: tümce biter
-    ("Ses çıkmadı (!)\nyeni satır geldi.", 2),
-    ('"Önemli (!)"\ndedi.', 2),
-    ('"Önemli (!)\n" dedi.', 1),        # satır sonu ayraçla kapanış tırnağı arasında
+    # satır sonu da tümceyi bitirmez (2026-12-17, Efe)
+    ("Ses çıkmadı (!)\nyeni satır geldi.", 1),
+    ('"Önemli (!)"\ndedi.', 1),
+    ('"Önemli (!)\n" dedi.', 1),
     ("Yakınsa (!),\nyeni satır.", 1),    # virgül aynı satırda
 ])
 def test_ayrac_sonrasi_tirnak_ve_satir_sonu(metin, beklenen):
-    """Ayraçtan sonraki tırnaklar atlanır; satır sonu tümceyi bitirir (2026-12-15, Efe)."""
+    """Ayraçta yalnız işaret varsa tümce bitmez; ardından gelen işaret kendi kararını verir
+    (2026-12-15; 2026-12-17, Efe)."""
     toks = re.findall(r"\.\.\.|\w+|[^\w\s]", metin)
     assert len(kural_cumleleri(toks, "tr", metin=metin, kume="complex")) == beklenen
+    if ":" not in metin:                # basic'te iki nokta koşullu biter
+        assert len(kural_cumleleri(toks, "tr", metin=metin, kume="basic")) == beklenen
+
+
+def _say(metin: str, kume: str) -> int:
+    toks = re.findall(r"\.\.\.|\w+|[^\w\s]", metin)
+    return len(kural_cumleleri(toks, "tr", metin=metin, kume=kume))
+
+
+@pytest.mark.parametrize("metin, complex_, basic", [
+    # TDK Yazım Kılavuzu, Noktalama İşaretleri: ayraçtaki tümceden sonra küçük harf sürer,
+    # büyük harf yeni tümcedir (2026-12-17, Efe)
+    ("Anadolu kentlerini, köylerini (Köy sözünü de çekinerek yazıyorum.) gezsek bile…", 1, 2),
+    ("İhtiyar – (Yavaş yavaş Kaymakam'a yaklaşır.) Ne oluyor beyefendi?", 2, 2),
+    # ayracın içindeki öbür işaretler complex'te bitirmez; basic ayraçtaki tümceleri ayrı sayar
+    ("Ali geldi. (Bu konuya sonra döneceğiz. Şimdi değil.) sonra gitti.", 2, 4),
+    ("Ali geldi. (Bu konuya döneceğiz.) Sonra gitti.", 3, 3),
+    ("Ali geldi (bkz. aşağıda). Sonra gitti.", 2, 2),
+])
+def test_ayractaki_tumce(metin, complex_, basic):
+    """``complex``te ayraçta sözcük varsa içindeki işaret tümce bitirmez; ayraç tümce bitiren
+    işaretle kapanıp büyük harf gelirse tümce ayraçtan sonra biter (2026-12-17, Efe)."""
+    assert _say(metin, "complex") == complex_
+    assert _say(metin, "basic") == basic
+
+
+@pytest.mark.parametrize("kume", ["basic", "complex"])
+@pytest.mark.parametrize("metin, beklenen", [
+    ("Açık (ayraç kapanmadı. Yine de. Son.", 3),          # kapanmayan ayraç etkisiz
+    ("Bir (satır\nöbür satır.) Son. Bitti.", 3),          # başka satırda kapanan ayraç etkisiz
+    ("Bir (satır\nöbür (!) satır. Son.", 2),              # aynı satırdaki iç ayraç geçerli
+    ("Liste: 1) elma. 2) armut. Sonra geldi.", 3),        # eşi olmayan kapanış ayraç değil
+    ("Metinde (.) Devam etti.", 2),                       # tek nokta işaret sayılmaz
+])
+def test_ayrac_yalniz_ayni_satirda(metin, beklenen, kume):
+    """Ayraç kuralları yalnız aynı satırda kapanan ayraçta uygulanır (2026-12-17, Efe)."""
+    assert _say(metin, kume) == beklenen
 
 
 @pytest.mark.parametrize("toks, metin, complex_, basic", [
     (["Bu", "önemli", "(", "!", ")", "adamları", "zapt", "eder", "."],
-     "Bu önemli (!) adamları zapt eder.", 1, 2),
-    (["Metinde", "(", "...", ")", "devam", "etti", "."], "Metinde (...) devam etti.", 1, 2),
-    (["Ara", "başlık", "Metin", "başlıyor", "."], "Ara başlık\n\nMetin başlıyor.", 2, 1),
+     "Bu önemli (!) adamları zapt eder.", 1, 1),
+    (["Metinde", "(", "...", ")", "devam", "etti", "."], "Metinde (...) devam etti.", 1, 1),
+    (["Ara", "başlık", "Metin", "başlıyor", "."], "Ara başlık\n\nMetin başlıyor.", 2, 2),
     (["Geliyor", "musun", "?", "diye", "sordu", "."], "Geliyor musun? diye sordu.", 1, 2),
 ])
 def test_basic_baglamsal_kurallari_kullanmaz(toks, metin, complex_, basic):
-    """``basic`` yalnız noktalamaya bakar: küçük harf, boş satır ve ayraç kuralları kapalı."""
+    """``basic`` küçük harf kuralını kullanmaz; boş satır ve ayraçtaki işaret kuralları iki
+    kuralda ortaktır (2026-12-17, Efe)."""
     assert len(kural_cumleleri(toks, "tr", metin=metin, kume="complex")) == complex_
     assert len(kural_cumleleri(toks, "tr", metin=metin, kume=SENTENCE_RULES["basic"])) == basic
 

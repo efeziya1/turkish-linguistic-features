@@ -2,18 +2,19 @@
 
 ## [Unreleased]
 
-This release makes the sentence rule a choice. The default is now `basic`, which ends sentences
-by punctuation alone. Sentence counts, sentence lengths and every value built on them change
+This release makes the sentence rule a choice. The default is now `basic`, which follows the
+sentence of the readability sources. Sentence counts, sentence lengths and every value built on them change
 against 0.4.0. `FeatureParams(sentence_rule="complex")` is the closest to the rule of 0.4.0.
 
 ### Added
 
 - **Sentence rule as a parameter:** `FeatureParams(sentence_rule=...)`, `"basic"` (the default)
   or `"complex"`. Both share `.` `?` `!` `…` and the rules for abbreviations and numbers.
+  In both, a blank line ends a sentence and a mark alone in brackets (`önemli(!)`) does not.
   `basic` follows the readability sources and keeps the conditional `:`; in `complex` a colon
-  never ends a sentence. `complex` also adds four rules that read the context. A lowercase word
-  after `?`, `!` or `…` continues the sentence, a blank line ends it, a mark in brackets
-  (`önemli(!)`) does not end it, and a quotation of several sentences counts as one sentence.
+  never ends a sentence. `complex` also adds three rules that read the context. A lowercase word
+  after `?`, `!` or `…` continues the sentence, a sentence in brackets is not a sentence of its
+  own, and a quotation of several sentences counts as one sentence.
   Formulas whose source defines the sentence (Flesch, Flesch-Kincaid, Çetinkaya-Uzun, RIX) are
   not affected. `text_units` and `ngram_matches` take `params` too. Parameters:
   22 → 23.
@@ -22,21 +23,26 @@ against 0.4.0. `FeatureParams(sentence_rule="complex")` is the closest to the ru
   the quotation. A quotation opened right after a colon is one sentence with its introduction
   (`Ali şöyle dedi: "Geldim. Gördüm."` is one sentence). To count the sentences inside a
   quotation, use `basic`.
+- **Bezirci-Yılmaz components** (Turkish): `bezirci_h3`, `bezirci_h4`, `bezirci_h5` and
+  `bezirci_h6`, words of 3, 4, 5 and 6+ syllables per sentence (H3–H6), counted as in
+  `bezirci_yilmaz`. Keys: Turkish 236 → 240.
 - **Threshold calibration scripts** in `scripts/esik_kalibrasyonu/`: they build the column
   corpora from the KEMİK download and measure the sentence-length thresholds. The thresholds
   are unchanged with the new default (TR 4/17, EN 8/32).
 
 ### Changed
 
-- **A mark in brackets does not end a sentence** (`complex` rule): `önemli(!) adamları`,
+- **A mark alone in brackets does not end a sentence** (both rules): `önemli(!) adamları`,
   `Postmodern(!?) bir yorum`, `bu iş (?) bitti` and the three spellings of the ellipsis (`(…)`,
-  `(...)`, `(. . .)`) are one sentence each; the mark shows the writer's surprise or doubt. Quotes
-  after the bracket are skipped and the last of them decides: after an opening quote, a capital
-  ends the sentence (`ses çıkmadı (!) "Benim de."`), while after a closing quote the sentence
-  goes on (`"Çözüm adamı (!)" Mehmet Ali…`). A capital directly after the bracket
-  (`ses çıkmadı (!) Benim de…`, where the dot was left out) or a line break before the next word ends the sentence;
-  punctuation after the bracket decides by itself. Formulas with a sentence rule of their own
-  (Çetinkaya-Uzun ends a sentence at brackets) are not affected.
+  `(...)`, `(. . .)`) are one sentence each, even before a capital (`ses çıkmadı (!) Benim de…`).
+  Punctuation after the bracket decides by itself.
+- **A sentence in brackets** (`complex` rule): no mark inside the brackets ends the sentence.
+  When the brackets close after `.` `?` `!` or `…` and a word with a capital follows, the
+  sentence ends after the brackets (`İhtiyar – (Yavaş yavaş Kaymakam'a yaklaşır.) Ne oluyor
+  beyefendi?` is two sentences). `basic` counts a sentence in brackets separately.
+- **Bracket rules apply only to brackets closed on the same line.** A bracket that never closes
+  changes nothing, and list markers such as `1)` are not brackets. Formulas with a sentence rule
+  of their own (Çetinkaya-Uzun ends a sentence at brackets) are not affected.
 - **A line break ends the sentence before a lowercase word** (`complex` rule): after `?`, `!`
   or `…` a lowercase word that begins a new line no longer continues the sentence (an interview
   question and the answer below it are two sentences). A line break before a closing quote does
@@ -83,8 +89,12 @@ against 0.4.0. `FeatureParams(sentence_rule="complex")` is the closest to the ru
   and `istanbul` are the same word in type counts and n-gram matching.
 - **Citations:** page and equation numbers corrected for `vocab_richness_r1`, `kalyoncu_k3`,
   `arc_len_mean`, `parse_depth_mean`, `posdiv`, `front_vowel_ratio` and `back_vowel_ratio`.
-- The docstrings of `analyze` and `_extract_features` give the key counts of 0.4.0
-  (Turkish 236, English 202).
+- **Numbers in Kalyoncu's word count** are read as the syllable count reads them: a unit
+  glued to a number (`5km` = beş kilometre, two words; it used to be one), `4x4` (dört çarpı
+  dört) and a date with dots (`15.07.2016`, read like `15/07/2016`). Other lowercase letters
+  after a number are still a suffix (`1990lar`).
+- The docstrings of `analyze` and `_extract_features` give the current key counts
+  (Turkish 240, English 202).
 
 ## [0.4.0] - 2026-12-13
 

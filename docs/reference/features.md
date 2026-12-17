@@ -69,12 +69,12 @@ published is a separate question — see the
 | `morphological` | 19 | Morphological features (spaCy) |
 | `morphological_akana` | 28 | Morphological features (Akana) |
 | `phonological` | 17 | Phonological features |
-| `readability` | 21 | Readability |
+| `readability` | 25 | Readability |
 | `punctuation` | 23 | Punctuation & orthography |
 | `chars` | 32 | Character frequencies |
 | `custom_ngrams` | dynamic | User-defined n-grams |
 
-`morphological_akana` is produced for Turkish only. `phonological` has 17 keys in Turkish and 15 in English (no vowel harmony); `readability` has 13 keys in Turkish and 9 in English (12 Turkish-only, 8 English-only, 1 shared).
+`morphological_akana` is produced for Turkish only. `phonological` has 17 keys in Turkish and 15 in English (no vowel harmony); `readability` has 17 keys in Turkish and 9 in English (16 Turkish-only, 8 English-only, 1 shared).
 
 
 ## `lexical` — Lexical richness & frequency {data-toc-label="Lexical richness & frequency"}
@@ -310,11 +310,15 @@ published is a separate question — see the
 
 ## `readability` — Readability {data-toc-label="Readability"}
 
-21 keys.
+25 keys.
 
 | Key | Description | Interpretation | Formula | Requires | Source |
 |---|---|---|---|---|---|
 | `bezirci_yilmaz` | Bezirci-Yılmaz; higher = harder | Roughly the Turkish school grade the text suits: 7.34 means a 7th-8th grade reader. | `sqrt(words / sentences * (0.84 * H3 + 1.5 * H4 + 3.5 * H5 + 26.25 * H6)), Hk = words of k syllables per sentence, H6 = 6 or more` | at least 1 syllabifiable word | Bezirci & Yılmaz (2010) p.371, eq. (9) |
+| `bezirci_h3` | words of 3 syllables per sentence (Bezirci-Yılmaz H3) |  | `words of 3 syllables / sentences` | at least 1 syllabifiable word | Bezirci & Yılmaz (2010) p.370; p.371, eq. (9) |
+| `bezirci_h4` | words of 4 syllables per sentence (Bezirci-Yılmaz H4) |  | `words of 4 syllables / sentences` | at least 1 syllabifiable word | Bezirci & Yılmaz (2010) p.370; p.371, eq. (9) |
+| `bezirci_h5` | words of 5 syllables per sentence (Bezirci-Yılmaz H5) |  | `words of 5 syllables / sentences` | at least 1 syllabifiable word | Bezirci & Yılmaz (2010) p.370; p.371, eq. (9) |
+| `bezirci_h6` | words of 6 or more syllables per sentence (Bezirci-Yılmaz H6) |  | `words of 6 or more syllables / sentences` | at least 1 syllabifiable word | Bezirci & Yılmaz (2010) p.370; p.371, eq. (9) |
 | `atesman` | Ateşman; higher = easier | 90-100 very easy, 70-89 easy, 50-69 medium, 30-49 difficult, 1-29 very difficult. | `198.825 - 40.175 * syllables/word - 2.610 * words/sentence` | at least 1 syllabifiable word | Ateşman (1997) p.74, eq. (2) |
 | `cetinkaya_uzun` | Çetinkaya-Uzun; higher = easier | 0-34 frustration level (roughly grades 10-12), 35-50 instructional level (grades 8-9), 51 and above independent level (grades 5-7). | `118.823 - 25.987 * syllables/word - 0.971 * words/sentence; ": ( )" end sentences` | at least 1 syllabifiable word | Çetinkaya (2010) p.85; counting rules p.93; levels p.88 |
 | `flesch_reading_ease` | Flesch Reading Ease (EN) | 0-30 very difficult, 30-50 difficult, 50-60 fairly difficult, 60-70 standard, 70-80 fairly easy, 80-90 easy, 90-100 very easy. | `206.835 - 1.015 * words/sentence - 84.6 * syllables/word` | at least 1 syllabifiable word | Flesch (1948) Formula A; coefficient .846, unit = syllables per 100 words |
@@ -558,7 +562,7 @@ Created only when you pass `custom_ngrams` to `analyze()`.
 :   Somers, H. H. (1966). Statistical methods in literary analysis. In J. Leed (Ed.), The Computer and Literary Style: Introductory Essays and Studies (Kent Studies in English 2, pp. 128–140). Kent, OH: Kent State University Press. The pages are from the reference list of Torruella & Capsada (2013), which names the editor Leeds; editor, title and series were verified from library catalogues. The primary source could not be obtained.
 
 **This library's threshold calibration**
-:   This library's own measurement, not a published source. short_sent_threshold and long_sent_threshold were derived from the 15th and 85th percentiles of the sentence-length distribution of newspaper columns under the default sentence and word rules: TR 137 columnists / 4,321 articles / 198,067 sentences, EN 30 columnists / 1,485 articles / 52,646 sentences. Method and raw percentile table: docs/threshold-calibration.md.
+:   This library's own measurement, not a published source. short_sent_threshold and long_sent_threshold were derived from the 15th and 85th percentiles of the sentence-length distribution of newspaper columns under the default sentence and word rules: TR 137 columnists / 4,321 articles / 200,477 sentences, EN 30 columnists / 1,485 articles / 52,896 sentences. Method and raw percentile table: docs/threshold-calibration.md.
 
 **Torruella & Capsada (2013)**
 :   Torruella, J., & Capsada, R. (2013). Lexical statistics and tipological structures: A measure of lexical richness. Procedia - Social and Behavioral Sciences, 95, 447–454. DOI 10.1016/j.sbspro.2013.10.668

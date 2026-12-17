@@ -17,14 +17,14 @@ Sayılar testlerin denetlediği karşılaştırma tablosundan üretilir; rapor e
 
 ## Özet
 
-### Türkçe — 236 anahtar
+### Türkçe — 240 anahtar
 
-**Doğrulama adayı — 142 öznitelik** (163 karşılaştırma: bir öznitelik, mümkün olduğunda birden çok yayımlanmış örnekle sınanmıştır)
+**Doğrulama adayı — 146 öznitelik** (163 karşılaştırma: bir öznitelik, mümkün olduğunda birden çok yayımlanmış örnekle sınanmıştır)
 
 | Durum | Öznitelik sayısı |
 |---|---|
 | ✅ örtüşen | 40 |
-| 🔍 açık — kaynakta sayısal örnek yok | 102 |
+| 🔍 açık — kaynakta sayısal örnek yok | 106 |
 
 
 **Doğrulama adayı olmayan — 94 öznitelik.** Bunlarda aranacak yayımlanmış bir sayı yoktur.
@@ -393,7 +393,7 @@ Bu satırlar dile bağlı değildir, iki dilde aynı sonucu verir. Bir anahtarı
 | `emoji_ratio` | — | ⚪ |
 | `emoji_variety` | — | ⚪ |
 
-## Yalnız Türkçede — 42 anahtar
+## Yalnız Türkçede — 46 anahtar
 
 
 ### Sayısal karşılaştırması olanlar
@@ -428,12 +428,16 @@ Bu satırlar dile bağlı değildir, iki dilde aynı sonucu verir. Bir anahtarı
 
 ### 🔍 Açık — doğrulanabilir, henüz doğrulanmadı
 
-7 anahtar. Kaynak formülü ya da özniteliği yayımlamış, ama onu bir metne uygulayıp sonucunu vermemiş.
+11 anahtar. Kaynak formülü ya da özniteliği yayımlamış, ama onu bir metne uygulayıp sonucunu vermemiş.
 
 | Anahtar | Kaynak | Durum |
 |---|---|---|
 | `akana_verb_suffix_diversity` | Brezina & Pallotti (2019) pp.107–108: variety in 100 random 10-verb samples (MC10), with no between-sample component; suffixes from Akana, tag set from Akın & Akın (2007) | 🔍 |
 | `harmony_fronting_ratio` | Harrison, Dras & Kapicioglu (2002) p.220, (2): share of harmonic words, monosyllables excluded (p.222, fn. 4), as in Mayer et al. (2010) p.10; fronting harmony as in Göksel & Kerslake (2005) §3.1, the exceptions of §3.4 count as disharmonic | 🔍 |
+| `bezirci_h3` | Bezirci & Yılmaz (2010) p.370; p.371, eq. (9) | 🔍 |
+| `bezirci_h4` | Bezirci & Yılmaz (2010) p.370; p.371, eq. (9) | 🔍 |
+| `bezirci_h5` | Bezirci & Yılmaz (2010) p.370; p.371, eq. (9) | 🔍 |
+| `bezirci_h6` | Bezirci & Yılmaz (2010) p.370; p.371, eq. (9) | 🔍 |
 | `kalyoncu_kl` | Kalyoncu (2025) p.71-72, nine counting rules; word list Appendix 1, pp.129-160; rules 3, 5, 6 and 8 are not applied | 🔍 |
 | `kalyoncu_ttr` | Kalyoncu (2025) p.73; not the type-token ratio but the share of stems occurring once | 🔍 |
 | `kalyoncu_kco` | Kalyoncu (2025) p.73; "judgment" counted as verb or verbal, as in his CYargi (p.73) | 🔍 |

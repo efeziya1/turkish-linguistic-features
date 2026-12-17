@@ -14,8 +14,8 @@ tümce uzunluğu dağılımının 15. ve 85. yüzdeliğinden türetildi:
 
 | Dil | Yazar | Tümce |
 |---|---:|---:|
-| Türkçe | 137 | 198.067 |
-| İngilizce | 30 | 52.646 |
+| Türkçe | 137 | 200.477 |
+| İngilizce | 30 | 52.896 |
 
 Köşe yazısı **tek bir tür**. Tümce uzunluğu metin türüne göre de değişir. Zhou vd. (2025,
 s.14) İngilizce ve Çince metinlerde ortalama tümce uzunluğunu türün dilden daha çok
@@ -77,7 +77,7 @@ daha doğru çözümleyiciler gereklidir.
 
 ### Özniteliklerin çoğu için yayımlanmış örnek yok
 
-**142 aday özniteliğin 40'ı** yayımlanmış bir örnekle karşılaştırıldı ve hepsi örtüştü (✅). **102'si**
+**146 aday özniteliğin 40'ı** yayımlanmış bir örnekle karşılaştırıldı ve hepsi örtüştü (✅). **106'sı**
 için kaynaklarda yayımlanmış bir örnek bulunamadı (🔍 açık). Kaynakların çoğu formülü yayımlar, ama
 formülü bir metne uyguladığı bir örnek vermez. Ayrıntı:
 [doğrulama sistemi](dogrulama.md).
@@ -131,8 +131,11 @@ farklı çıkabilir:
   (`…bir subaya yoğunlaşmaya başladı: Napolyon Bonapart.` iki tümcedir).
 - **Kapanış tırnağından sonra ad.** Kapanış tırnağından sonra büyük harf tümceyi bitirir. Konuşmayı
   aktaran tümce bir adla başlıyorsa iki tümce sayılır (`"Nereye?" Ali sordu.`).
-- **Boş satır.** `complex`te boş satır, paragraf işaretsiz bitse de tümceyi bitirir. Boş satırla
-  ayrılmış şiir dizeleri ayrı tümce sayılır.
+- **Boş satır.** Boş satır, paragraf işaretsiz bitse de tümceyi bitirir. Boş satırla
+  ayrılmış şiir dizeleri ayrı tümce sayılır. Paragraf noktalı virgülle bitip tümce sonraki
+  paragrafta sürüyorsa da tümce bölünür.
+- **Ayraçtan sonra büyük harf.** Ayraçta yalnız işaret varsa tümce bitmez. Yazar ayraçtan sonra
+  noktayı unutmuşsa iki tümce bir sayılır (`öldürdü (!) Ordu da işin içinde…`).
 - **Uzun alıntı.** `complex`te birden çok tümceli alıntı tek tümce sayılır. Uzun bir alıntı bu
   yüzden tek ve uzun bir tümce olarak ölçülür, iki noktayla biten bir paragraftan sonra geliyorsa
   girişiyle birlikte. Alıntının içindeki tümceleri ayrı saymak için

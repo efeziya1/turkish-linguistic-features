@@ -1,6 +1,7 @@
-"""Okunabilirlik formülleri — ``readability`` grubu (TR 13 · EN 9).
+"""Okunabilirlik formülleri — ``readability`` grubu (TR 17 · EN 9).
 
-- Türkçe: ``atesman`` · ``cetinkaya_uzun`` · ``bezirci_yilmaz``; Kalyoncu (2025) K1–K4 ve
+- Türkçe: ``atesman`` · ``cetinkaya_uzun`` · ``bezirci_yilmaz`` ve bileşenleri
+  ``bezirci_h3``–``bezirci_h6``; Kalyoncu (2025) K1–K4 ve
   bileşenleri (9) ayrı modülde, ``kalyoncu``
 - İngilizce: ``flesch_reading_ease`` · ``flesch_kincaid_grade`` · ``smog`` ·
   ``polysyllabic_word_ratio`` (Türkçe eşiği belirlenene kadar yalnız EN) ·
@@ -43,6 +44,7 @@ import unicodedata
 from ..units.sentences import (
     _ALINTI_TEK_TUMCE,
     _AYRAC_ISARETI,
+    _AYRAC_TUMCESI,
     _BOSLUKTA_BITER,
     _CUMLE_KOSULLU,
     _CUMLE_SONU,
@@ -64,6 +66,8 @@ _SMOG_MIN_CUMLE = 30
 
 # Bezirci & Yılmaz (2010) s.370: EKOK 21000 / (Tablo 1-c oranı × 1000) / 100.
 _BEZIRCI_KATSAYI = {3: 0.84, 4: 1.5, 5: 3.5, 6: 26.25}
+# H3–H6 (s.370) ayrı öznitelik: tümce başına k heceli sözcük, H6 = 6 ve üstü (2026-12-17, Efe).
+_BEZIRCI_BILESENLER = {3: "bezirci_h3", 4: "bezirci_h4", 5: "bezirci_h5", 6: "bezirci_h6"}
 
 
 # ── sayım ─────────────────────────────────────────────────────────────
@@ -72,13 +76,14 @@ _BEZIRCI_KATSAYI = {3: 0.84, 4: 1.5, 5: 3.5, 6: 26.25}
 def _sayim(surface_tokens: list[str], kume: str, lang: str, metin: str | None = None) -> int:
     """Adlandırılmış kuralla cümle sayısı (``_CUMLE_SONU`` + ``_CUMLE_KOSULLU``,
     ``_DOGRUDAN_KONUSMA``, ``_KUCUK_HARF_SURER``, ``_PARAGRAF_BITIRIR``, ``_AYRAC_ISARETI``,
-    ``_ALINTI_TEK_TUMCE``, ``_BOSLUKTA_BITER``). ``metin`` düz tırnakların yönü, paragraf
+    ``_AYRAC_TUMCESI``, ``_ALINTI_TEK_TUMCE``, ``_BOSLUKTA_BITER``). ``metin`` düz tırnakların yönü, paragraf
     sınırları ve boşluk birimleri için."""
     return cumle_sayisi(surface_tokens, _CUMLE_SONU[kume], lang, _CUMLE_KOSULLU[kume],
                         _DOGRUDAN_KONUSMA[kume], _KUCUK_HARF_SURER[kume], metin,
                         _PARAGRAF_BITIRIR[kume], ayrac_isareti=_AYRAC_ISARETI[kume],
                         alinti_tek_tumce=_ALINTI_TEK_TUMCE[kume],
-                        boslukta_biter=_BOSLUKTA_BITER[kume])
+                        boslukta_biter=_BOSLUKTA_BITER[kume],
+                        ayrac_tumcesi=_AYRAC_TUMCESI[kume])
 
 
 def _hecelenen(heceler_sirayla: list[int | None]) -> list[int]:
@@ -115,6 +120,8 @@ def turkish_readability_formulas(raw_text: str, surface_tokens: list[str],
       Sembol kelime sayılır; ``:`` ve parantezler cümle bitirir (Çetinkaya 2010, s.93).
     - bezirci_yilmaz = √(OKS · (0.84·H3 + 1.5·H4 + 3.5·H5 + 26.25·H6)),
       OKS ve Hk cümle başına (H6 = 6 veya daha fazla heceli).
+    - bezirci_h3 … bezirci_h6 = H3–H6, formülün bileşenleri, aynı sayımla
+      (Bezirci & Yılmaz 2010 s.370; 2026-12-17, Efe).
 
     Ateşman ve Çetinkaya yükseldikçe metin kolaylaşır; Bezirci-Yılmaz zorlaşır.
     Ateşman ve Bezirci-Yılmaz kaynakları kelime ve cümle tanımı vermiyor;
@@ -131,7 +138,8 @@ def _turkish_formulas(kelimeler: list[str], semboller: list[str],
                       kume: str = VARSAYILAN_KURAL) -> dict[str, float]:
     """``turkish_readability_formulas`` on units already counted; ``heceler_sirayla`` is
     ``birim_heceleri_sirayla(kelimeler, "tr")``."""
-    sonuc = {"atesman": math.nan, "cetinkaya_uzun": math.nan, "bezirci_yilmaz": math.nan}
+    sonuc = {"atesman": math.nan, "cetinkaya_uzun": math.nan, "bezirci_yilmaz": math.nan,
+             **dict.fromkeys(_BEZIRCI_BILESENLER.values(), math.nan)}
 
     heceler = _hecelenen(heceler_sirayla)
     cumle = _sayim(surface_tokens, kume, "tr", metin)
@@ -140,6 +148,8 @@ def _turkish_formulas(kelimeler: list[str], semboller: list[str],
         kelime_cumle = len(kelimeler) / cumle
         sonuc["atesman"] = round(198.825 - 40.175 * hece_kelime - 2.610 * kelime_cumle, 4)
         braket = sum(_BEZIRCI_KATSAYI[min(h, 6)] for h in heceler if h >= 3) / cumle
+        for k, anahtar in _BEZIRCI_BILESENLER.items():
+            sonuc[anahtar] = round(sum(1 for h in heceler if min(h, 6) == k) / cumle, 4)
         sonuc["bezirci_yilmaz"] = round(math.sqrt(kelime_cumle * braket), 4)
 
     c_kelimeler = kelimeler + semboller

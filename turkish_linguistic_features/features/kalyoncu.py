@@ -55,9 +55,18 @@ from typing import Any
 
 from ..alphabet import _kucuk_harf
 from ..params import DEFAULT_PARAMS, FeatureParams
-from ..units.spoken_forms import SEMBOLLER, UNITS_AFTER_NUMBER, read_ordinal, read_time, sayi_oku
+from ..units.spoken_forms import (
+    OLCU_BIRIMLERI,
+    SEMBOLLER,
+    UNITS_AFTER_NUMBER,
+    kisaltma_oku,
+    read_ordinal,
+    read_time,
+    sayi_oku,
+)
 from ..units.stems import FIILIMSI, SERTLESME, govde_fiil_mi, mastar
 from .morphological import _genel_tur
+from .phonetic import _CARPI, _NOKTALI_TARIH
 
 __all__ = ["KALYONCU_KEYS", "kalyoncu_features", "kalyoncu_list"]
 
@@ -86,11 +95,22 @@ def _liste_sapkasiz() -> frozenset[str]:
 # ── sayılar ───────────────────────────────────────────────────────────
 
 def _sayi_sozcukleri(kok: str) -> list[str]:
-    """Rakam içeren parçanın okunuşundaki sözcükler; okunamıyorsa parçanın kendisi."""
+    """Rakam içeren parçanın okunuşundaki sözcükler; okunamıyorsa parçanın kendisi.
+
+    Hece sayacıyla aynı okunur (``phonetic._tr_yazim_hecesi``): iki sayı arasındaki ``x``/``*``
+    "çarpı" (``4x4``), noktalı tarih bölü çizgili tarih gibi parça parça (``15.07.2016``),
+    sayıya bitişik ölçü birimi okunuşuyla (``5km``) (2026-12-17, Efe).
+    """
     for oku in (sayi_oku, read_time, read_ordinal):
         acilim = oku(kok)
         if acilim is not None:
             return acilim.split()
+    carpi = _CARPI.fullmatch(kok)
+    if carpi is not None:
+        return _sayi_sozcukleri(carpi.group(1)) + ["çarpı"] + _sayi_sozcukleri(carpi.group(2))
+    tarih = _NOKTALI_TARIH.fullmatch(kok)
+    if tarih is not None:
+        return [s for p in tarih.groups()[:3] for s in _sayi_sozcukleri(p)]
     yapisik = _SAYI_HARF.fullmatch(kok)
     if yapisik is not None:
         sayi = sayi_oku(yapisik.group(1))
@@ -99,6 +119,8 @@ def _sayi_sozcukleri(kok: str) -> list[str]:
             birim = UNITS_AFTER_NUMBER.get(harfler)
             if birim is not None:
                 return sayi.split() + [birim]
+            if _kucuk_harf(harfler, "tr") in OLCU_BIRIMLERI:
+                return sayi.split() + (kisaltma_oku(harfler) or harfler).split()
             # Küçük harfli ek (1990lar) okunuşa yapışır; büyük harf (3G) ayrı okunur.
             return sayi.split() + ([] if harfler.islower() else [_kucuk_harf(harfler, "tr")])
     if "-" in kok or "/" in kok:

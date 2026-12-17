@@ -5,11 +5,11 @@
 A **feature** is a measurable property of a text. Mean sentence length (`sent_len_mean`), the
 type-token ratio (`ttr`) and the Ateşman readability score (`atesman`) are features.
 
-By the kind of source they rest on, the 236 Turkish features fall into five types:
+By the kind of source they rest on, the 240 Turkish features fall into five types:
 
 | Type | Count | What | Example |
 |---|---:|---|---|
-| **Literature measure** | 142 | A measure proposed in the literature; it has a citation | `mattr`, `mtld`, `atesman` |
+| **Literature measure** | 146 | A measure proposed in the literature; it has a citation | `mattr`, `mtld`, `atesman` |
 | **Tag ratio** | 70 | The share of a tag that spaCy or Akana gives to words; the citation points at the scheme that defines the tag, not at a measure | `pos_noun_ratio` (Universal Dependencies), `akana_case_loc_ratio` (Akana) |
 | **Plain definition** | 17 | Not based on a named measure in the literature; no citation | `question_sent_ratio`: the share of sentences ending in a question mark |
 | **Tool-specific** | 5 | The formula or the concept comes from the literature; the measure and what it is applied to are this tool's decision | `sent_len_entropy`: Shannon entropy applied to sentence lengths; `harmony_rounding_ratio`: the share of words that follow the rounding harmony rule |
@@ -121,10 +121,10 @@ A sentence ends at:
   or an opening bracket follows. When a lowercase word or a number follows (a list, an
   explanation, `10:30`), it does not. In `complex`, `:` works like a comma and does not end a
   sentence.
-- **the end of a paragraph** (`complex` only): the sentence ends before a blank line even when
+- **the end of a paragraph**: the sentence ends before a blank line even when
   the paragraph ends without a mark (a heading, a signature). There are three exceptions. When the paragraph
   ends with `:`, the sentence goes on, because an introduction ending in a colon waits for its
-  complement. When it ends with a comma, the sentence goes on. When
+  complement (in `basic`, the `:` rule ends the sentence when a capital follows). When it ends with a comma, the sentence goes on. When
   it ends with a letter and the next paragraph begins in lowercase, the sentence goes on too.
 - **the end of the text**, even without a mark.
 
@@ -133,14 +133,14 @@ after `?`, `!` or `…` does not begin a new sentence (`Are you coming? he asked
 
 The tool has two sentence rules: `basic` (the default) and `complex`
 (`FeatureParams(sentence_rule="complex")`, [Change the thresholds](../how-to/parameters.md)). Both
-share `.` `?` `!` `…` and the rules for abbreviations and numbers. `basic` follows the sentence
-of the readability sources. Sentences end by punctuation alone, and `:` ends one under a
-condition. `complex` follows the grammatical sentence. `:` does not end a sentence, because what
-follows it is what the main clause explains or quotes. `complex` also adds four rules that read
-the context. A lowercase
-word continues the sentence, a blank line ends it, a mark in brackets does not end it, and a
-quotation of several sentences counts as one sentence. All four give the right result in most of
-the corpus and have a few known errors. The table below gives the result of both rules.
+share `.` `?` `!` `…` and the rules for abbreviations and numbers. In both, a blank line ends a
+sentence, and a mark alone in brackets (`önemli(!)`) does not. `basic` follows the sentence
+of the readability sources, and `:` ends a sentence under a condition. `complex` follows the
+grammatical sentence. `:` does not end a sentence, because what follows it is what the main
+clause explains or quotes. `complex` also adds three rules that read the context. A lowercase
+word continues the sentence, a sentence in brackets is not a sentence of its own, and a
+quotation of several sentences counts as one sentence. All three give the right result in most
+of the corpus and have a few known errors. The table below gives the result of both rules.
 
 | Text | `complex` | `basic` |
 |---|---|---|
@@ -156,9 +156,10 @@ the corpus and have a few known errors. The table below gives the result of both
 | `"Go!", Tom said.` | 1: a comma after a closing quote | 2 |
 | `"I came. I saw. I conquered." he said.` | 1: a quotation of several sentences, then lowercase | 4 |
 | `He said: "I came. I saw."` | 1: the introduction and a quotation opened after `:` are one sentence | 3 |
-| `It was (sadly!) true.` | 1: lowercase after a closing bracket | 2 |
+| `It was (sadly!) true.` | 1: a mark in a bracket with words | 2 |
+| `Önemli(!) adamlar geldi.` | 1: a mark alone in brackets | 1: a mark alone in brackets |
 | `Ford Motor Co., Detroit, grew.` | 1: a dot before a comma | 1 |
-| `A heading`, a blank line, `The text begins.` | 2: the end of a paragraph | 1 |
+| `A heading`, a blank line, `The text begins.` | 2: the end of a paragraph | 2: the end of a paragraph |
 | `He came and went` | 1: no mark; the text ends | 1 |
 
 ??? note "Detailed sentence rules (quotes, abbreviations, ordinals, lists)"
@@ -174,7 +175,7 @@ the corpus and have a few known errors. The table below gives the result of both
     after a closing quote ends the sentence. So does a lowercase word at the start of a new
     line. In an interview the question may end a line and the answer begin the next one in
     lowercase. A line break between the mark and a closing quote does not end the sentence. In
-    `basic`, the sentence always ends after these marks.
+    `basic`, a lowercase word does not continue the sentence.
 
     A quotation of several sentences counts as one sentence. When a lowercase word or a comma
     follows the closing quote, the sentences inside the quotation are not split
@@ -185,17 +186,22 @@ the corpus and have a few known errors. The table below gives the result of both
     quotation. This rule holds in `complex` only. To count the sentences inside a quotation
     separately, choose `basic`.
 
-    A `?`, `!` or `…` standing alone in brackets (`önemli(!)`, `Postmodern(!?)`, `bu iş (?)`) does
-    not end a sentence. It shows the writer's surprise or doubt. The three spellings of the ellipsis
-    (`(…)`, `(...)`, `(. . .)`) behave alike; a single dot `(.)` is not covered. Quotes after the
-    bracket are skipped. When no quote comes after the bracket or the last quote is an opening one, the
-    first letter decides. A capital ends the sentence (`ses çıkmadı (!) Benim de…`,
-    `ses çıkmadı (!) "Benim de."`), lowercase continues it (`Sözde (!) "barış" planı.`). When the
-    last quote is a closing one, the sentence goes on, because the quotation has closed
-    (`"Önemli (!)" dedi.`, `"Çözüm adamı (!)" Mehmet Ali…`). Punctuation after the bracket decides
-    by itself. A dot ends the sentence, a comma continues it. When the word after the quotes begins
-    a new line, the sentence ends (`"Önemli (!)"` ↵ `dedi.`); a line break between the bracket and a
-    closing quote does not end it. This rule holds in `complex` only.
+    When brackets hold only a mark (`önemli(!)`, `Postmodern(!?)`, `bu iş (?)`, `(...)`), the
+    sentence does not end, even before a capital (`ses çıkmadı (!) Benim de…`). The mark shows the
+    writer's surprise or doubt, or a part left out. The three spellings of the ellipsis (`(…)`,
+    `(...)`, `(. . .)`) behave alike; a single dot `(.)` is not covered. Punctuation after the
+    bracket decides by itself. A dot ends the sentence, a comma continues it. This rule holds in
+    both sentence rules.
+
+    When brackets hold a sentence, `basic` counts it as a sentence of its own. Kalyoncu (2025,
+    p.xii) also counts a parenthetical sentence separately. In `complex`, no mark inside the
+    brackets ends the sentence. When the brackets close after a sentence-ending mark and a word
+    with a capital follows, the sentence ends after the brackets. Two examples from the TDK
+    spelling guide show this. `köylerini (Köy sözünü de çekinerek yazıyorum.) gezsek bile…` is one
+    sentence. `İhtiyar – (Yavaş yavaş Kaymakam'a yaklaşır.) Ne oluyor beyefendi?` is two.
+
+    The bracket rules apply only to brackets that close on the same line. A bracket that never
+    closes changes nothing. List markers such as `1)` are not brackets.
 
     A closing quote stays in the sentence before it, an opening quote moves to the sentence
     after it. A straight quote (`"`, `'`) can open or close. A straight quote with a space before
@@ -377,7 +383,7 @@ morpheme analysis · Turkish lemmas · proper nouns
    ↓  3. the tool's own rules
 word and sentence boundaries; each word takes its tags from its own token
    ↓  4. feature calculators
-236 numbers (202 in English)
+240 numbers (202 in English)
 ```
 
 Akana is a Turkish morphological analyzer: a port of Zemberek's rules, written in Rust and

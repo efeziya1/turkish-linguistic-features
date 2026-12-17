@@ -15,6 +15,7 @@ from turkish_linguistic_features.features.kalyoncu import (
     ozel_ad_mi,
     sayi_mi,
 )
+from turkish_linguistic_features.features.phonetic import birim_hecesi
 from turkish_linguistic_features.features.registry import STATIC_GROUP_KEYS, describe_feature
 from turkish_linguistic_features.params import FeatureParams
 from turkish_linguistic_features.units.stems import govde, govde_gecmisi, govde_zinciri
@@ -92,6 +93,24 @@ def test_rakamli_sozcuk_okunusunun_sozcukleriyle_sayilir(birim, sayi):
 ])
 def test_spoken_words_use_turkish_lowercase(birim, okunus):
     assert okunus_sozcukleri(birim) == okunus
+
+
+@pytest.mark.parametrize("birim, okunus", [
+    ("5km", ["beş", "kilometre"]),          # listedeki ölçü birimi okunur
+    ("10cm'lik", ["on", "santimetre"]),
+    ("2kg", ["iki", "kilogram"]),
+    ("5KM", ["beş", "kilometre"]),
+    ("4x4", ["dört", "çarpı", "dört"]),
+    ("4*5", ["dört", "çarpı", "beş"]),
+    ("15/07/2016", ["on", "beş", "sıfır", "yedi", "iki", "bin", "on", "altı"]),
+    ("15.07.2016", ["on", "beş", "sıfır", "yedi", "iki", "bin", "on", "altı"]),
+    ("15.07.2016'da", ["on", "beş", "sıfır", "yedi", "iki", "bin", "on", "altı"]),
+])
+def test_okunus_hece_sayaciyla_ayni(birim, okunus):
+    """Birim, çarpı ve noktalı tarih hece sayacındaki gibi okunur (2026-12-17, Efe)."""
+    assert okunus_sozcukleri(birim) == okunus
+    kok = birim.split("'")[0]
+    assert birim_hecesi(kok, "tr") == sum(birim_hecesi(s, "tr") for s in okunus)
 
 
 # ── gövde ve fiilimsi ─────────────────────────────────────────────────

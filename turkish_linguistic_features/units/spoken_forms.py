@@ -58,6 +58,13 @@ KISALTMALAR: dict[str, str] = {
     "tc": "Türkiye Cumhuriyeti", "abd": "a be de", "tl": "Türk lirası",
 }
 
+# Listedeki ölçü birimleri (uzunluk, ağırlık, hacim, zaman, bilişim, enerji). Kalyoncu sayımında
+# sayıya bitişik yazılınca birim olarak okunur (5km = beş kilometre); öteki küçük harfler ek
+# sayılır (1990lar) (2026-12-17, Efe). Hece sayacı bitişik harfleri zaten okunuşuyla sayar.
+OLCU_BIRIMLERI = frozenset({
+    "mm", "cm", "km", "mg", "gr", "kg", "ml", "cl", "lt", "cc", "ms", "sn", "dk", "kw", "mb", "gb",
+})
+
 # Büyük/küçük harfe göre anlamı değişenler — önce bunlara bakılır.
 _KISALTMA_TAM_YAZIM: dict[str, str] = {
     "MS": "milattan sonra",     # ms → milisaniye

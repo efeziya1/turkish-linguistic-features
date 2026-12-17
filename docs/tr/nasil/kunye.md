@@ -98,7 +98,7 @@ sözlükbirim sayısı" demektir.
 Bir dış etiket şemasının kategorisini sayan anahtarların künyesi ise `None` değildir.
 Örneğin `case_loc_ratio`'nun künyesi UD'dir, etiketi spaCy verir.
 
-Türkçedeki 236 anahtarın **17'sinin** künyesi yoktur.
+Türkçedeki 240 anahtarın **17'sinin** künyesi yoktur.
 
 ## Kaynakçayı oluşturmak
 

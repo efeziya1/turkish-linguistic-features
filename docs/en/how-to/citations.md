@@ -100,7 +100,7 @@ A `citation` of `None` means the feature rests on no source; it is **a plain def
 have a citation. For example, the citation of `case_loc_ratio` is UD, and its tags come from
 spaCy.
 
-**17 of the 236** Turkish keys have no citation.
+**17 of the 240** Turkish keys have no citation.
 
 ## Building a bibliography for your methods section
 

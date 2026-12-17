@@ -80,12 +80,12 @@ seçimin boyunu, sayısını ve rastgeleliğin tohumunu belirler.
 ## Tümce kuralı
 
 `sentence_rule` tümcenin nerede bittiğini belirler. İki kural `.` `?` `!` `…` işaretlerini,
-kısaltma ve sayı kurallarını paylaşır. `basic` (varsayılan) okunabilirlik kaynaklarının tümcesini
-izler ve tümceyi yalnız noktalamaya göre bitirir. Büyük harf, tırnak, çizgi ya da açılış ayracıyla
-süren `:` da tümce bitirir. `complex` dilbilgisel tümceyi izler. `:` tümce bitirmez. `complex`
-bunlara dört bağlamsal kural da ekler. `?`, `!` ya da `…`'dan sonra küçük harfle
-başlayan sözcük tümcenin devamıdır. Boş satır tümceyi bitirir. Ayraç içindeki işaret (`önemli(!)`)
-tümce bitirmez. Çok tümceli alıntı (`"Geldim. Gördüm." dedi.`) tek tümce sayılır
+kısaltma ve sayı kurallarını paylaşır. İkisinde de boş satır tümceyi bitirir, ayraçta yalnız işaret
+varsa (`önemli(!)`) tümce bitmez. `basic` (varsayılan) okunabilirlik kaynaklarının tümcesini
+izler. Büyük harf, tırnak, çizgi ya da açılış ayracıyla süren `:` da tümce bitirir. `complex`
+dilbilgisel tümceyi izler. `:` tümce bitirmez. `complex` bunlara üç bağlamsal kural da ekler.
+`?`, `!` ya da `…`'dan sonra küçük harfle başlayan sözcük tümcenin devamıdır. Ayraçtaki tümce ayrı
+tümce sayılmaz. Çok tümceli alıntı (`"Geldim. Gördüm." dedi.`) tek tümce sayılır
 ([Tümce](../aciklama/kavramlar.md#tumce)).
 
 ```python

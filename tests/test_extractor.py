@@ -57,8 +57,8 @@ BOS_GIRDI = dict(raw_text="", surface_tokens=[], lemma_tokens=[], pos_data=[],
                  sentences_as_tokens=[], morpheme_lists=[], morph_tags=[], lang="tr")
 
 # Sözleşme §6'dan türetilmiş beklenti — koddan ölçülmedi.
-# TR taban 236; `dep_data` verilmediği için `syntactic` (17) atlanır.
-TR_DEP_SIZ = 236 - 17
+# TR taban 240; `dep_data` verilmediği için `syntactic` (17) atlanır.
+TR_DEP_SIZ = 240 - 17
 EN_DEP_SIZ = 202 - 17
 
 

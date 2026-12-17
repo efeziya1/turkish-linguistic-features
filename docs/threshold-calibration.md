@@ -6,8 +6,9 @@ and the default word.
 This document records that measurement.
 
 **Measured:** 2026-10-06; re-measured with version 0.4.0 (2026-11-30), with the new sentence rule
-(2026-12-09), with the default `basic` rule of 0.5.0 (2026-12-15) and with the rule that ends no
-sentence inside a whitespace unit (2026-12-16). The thresholds did not change.
+(2026-12-09), with the default `basic` rule of 0.5.0 (2026-12-15) with the rule that ends no
+sentence inside a whitespace unit (2026-12-16) and with the blank-line and bracket rules added to
+`basic` (2026-12-17). The thresholds did not change.
 
 ## Result
 
@@ -28,7 +29,7 @@ leave out keeps the value above ([details](en/how-to/parameters.md)).
 | Columnists | 137 | 30 |
 | Articles | 4,321 | 1,485 |
 | Words measured | 2,108,169 | 1,078,551 |
-| **Sentences measured** | **198,067** | **52,646** |
+| **Sentences measured** | **200,477** | **52,896** |
 
 The Turkish columnists were counted after merging case, Turkish letters and spacing in the
 corpora's author folder names; the same author can be spelled differently across corpora
@@ -49,19 +50,19 @@ requires a threshold, and deriving the threshold from it would be circular.
 
 ### Raw percentile table
 
-| Percentile | TR (n = 198,067) | EN (n = 52,646) |
+| Percentile | TR (n = 200,477) | EN (n = 52,896) |
 |---|---|---|
-| 5th | 2.0 | 5.0 |
+| 5th | 2.0 | 4.0 |
 | 10th | 3.0 | 7.0 |
 | **15th** | **4.0** | **8.0** |
-| 25th | 5.0 | 12.0 |
+| 25th | 5.0 | 11.0 |
 | 50th (median) | 9.0 | 19.0 |
 | 75th | 14.0 | 27.0 |
 | **85th** | **17.0** | **32.0** |
 | 90th | 20.0 | 36.0 |
 | 95th | 25.0 | 43.0 |
 
-In Turkish the 85th percentile sits on the boundary. At 17, 14.9% of sentences count as long; at 18, 12.9%.
+In Turkish the 85th percentile sits on the boundary. At 17, 14.6% of sentences count as long; at 18, 12.6%.
 
 ### Short and long sentences
 
@@ -70,8 +71,8 @@ A **short sentence** is shorter than the threshold (fewer words than `short_sent
 sentence whose length equals the threshold is in neither count.
 
 Why: sentence lengths are whole numbers, so whether the threshold itself is included changes
-the share noticeably. In Turkish, including it would count 19.2% of sentences as short and
-17.3% as long; excluding it gives 12.2% short and 14.9% long. The second pair is closer to
+the share noticeably. In Turkish, including it would count 20.0% of sentences as short and
+17.0% as long; excluding it gives 12.8% short and 14.6% long. The second pair is closer to
 15%.
 
 ## Why a language-specific threshold
@@ -88,8 +89,8 @@ word count does not measure the same thing in the two languages.
 ## Comparison with Ateşman (1997)
 
 Ateşman (1997, p.73) gives 9–10 words as the mean sentence length of Turkish; the
-corpus median (9.0) agrees with it, and the mean is 10.64 words. In English columns the mean
-is 20.49 words. That is longer than the 14–15 words Ateşman gives for English, following
+corpus median (9.0) agrees with it, and the mean is 10.52 words. In English columns the mean
+is 20.39 words. That is longer than the 14–15 words Ateşman gives for English, following
 Flesch, but inside the 8–29-word range Flesch (1948, p.230) gives across genres; the
 difference most likely comes from genre.
 
@@ -100,10 +101,10 @@ sentences:
 
 | Threshold | In its own language | In the other language |
 |---|---:|---:|
-| Turkish short (under 4 words) | 12.2% | English 3.0% |
-| Turkish long (over 17 words) | 14.9% | English 54.3% |
-| English short (under 8 words) | 12.4% | Turkish 40.9% |
-| English long (over 32 words) | 14.8% | Turkish 1.7% |
+| Turkish short (under 4 words) | 12.8% | English 3.1% |
+| Turkish long (over 17 words) | 14.6% | English 54.1% |
+| English short (under 8 words) | 12.6% | Turkish 41.7% |
+| English long (over 32 words) | 14.6% | Turkish 1.6% |
 
 No threshold falls on the same percentile in the other language. So a feature with the
 same name does not measure the same thing in both languages under a shared threshold.

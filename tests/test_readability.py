@@ -306,7 +306,8 @@ def test_turkce_formuller_metin2():
     """Makale Tablo 9: Ateşman 23,094 · Çetinkaya 23,084. Bezirci-Yılmaz'da makale
     30,4231 (H6'yı 26,35 diye yanlış aktarmış); birincil katsayı 26.25 ile 30.3922."""
     sonuc = turkish_readability_formulas(METIN2, _tok(METIN2, "tr"))
-    assert set(sonuc) == {"atesman", "cetinkaya_uzun", "bezirci_yilmaz"}
+    assert set(sonuc) == {"atesman", "cetinkaya_uzun", "bezirci_yilmaz",
+                          "bezirci_h3", "bezirci_h4", "bezirci_h5", "bezirci_h6"}
     assert sonuc["atesman"] == pytest.approx(23.094, abs=0.01)
     assert sonuc["cetinkaya_uzun"] == pytest.approx(23.084, abs=0.01)
     assert sonuc["bezirci_yilmaz"] == pytest.approx(30.3922, abs=0.01)
@@ -322,6 +323,27 @@ def test_bezirci_yilmaz_katsayilari():
         metin = kelime + "."
         sonuc = turkish_readability_formulas(metin, _tok(metin, "tr"))
         assert sonuc["bezirci_yilmaz"] == pytest.approx(math.sqrt(katsayi), abs=1e-4), kelime
+
+
+def test_bezirci_bilesenleri():
+    """H3–H6 (Bezirci & Yılmaz 2010 s.370): tümce başına 3, 4, 5 ve 6+ heceli sözcük;
+    formüldeki sayımın aynısı (2026-12-17, Efe)."""
+    metin = "Kitaplar okundu. Kitaplarım kitaplarımız kitaplarımızdan geldi. Kitaplarımızdaki."
+    sonuc = turkish_readability_formulas(metin, _tok(metin, "tr"))
+    # 3 tümce; 3 heceli: kitaplar, okundu · 4: kitaplarım · 5: kitaplarımız ·
+    # 6+: kitaplarımızdan (6), kitaplarımızdaki (7)
+    assert sonuc["bezirci_h3"] == pytest.approx(2 / 3, abs=1e-4)
+    assert sonuc["bezirci_h4"] == pytest.approx(1 / 3, abs=1e-4)
+    assert sonuc["bezirci_h5"] == pytest.approx(1 / 3, abs=1e-4)
+    assert sonuc["bezirci_h6"] == pytest.approx(2 / 3, abs=1e-4)
+    oks = 7 / 3
+    braket = (0.84 * 2 + 1.5 + 3.5 + 26.25 * 2) / 3
+    assert sonuc["bezirci_yilmaz"] == pytest.approx(math.sqrt(oks * braket), abs=1e-4)
+
+
+def test_bezirci_bilesenleri_bos_metinde_nan():
+    sonuc = turkish_readability_formulas("", [])
+    assert all(math.isnan(sonuc[f"bezirci_h{k}"]) for k in (3, 4, 5, 6))
 
 
 def test_bezirci_yilmaz_formul_sekli():
@@ -653,7 +675,7 @@ def test_paragraf_sonu_tumce_sonudur(metin, beklenen):
 
 
 def test_paragraf_kurali_formul_kurallarina_girmez():
-    """Paragraf kuralı yalnız ``complex`` kuralında."""
+    """Paragraf kuralı yalnız genel kurallarda (``basic``, ``complex``), formül kurallarında yok."""
     from turkish_linguistic_features.units.sentences import _CUMLE_SONU, _PARAGRAF_BITIRIR
 
     metin = "Yazı burada bitiyor\n\nYeni yazı başlıyor."

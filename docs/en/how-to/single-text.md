@@ -20,19 +20,20 @@ values are numbers.
 tr = tlf.analyze(tr_text, lang="tr")
 en = tlf.analyze(en_text, lang="en")
 
-len(tr)   # 236
+len(tr)   # 240
 len(en)   # 202
 ```
 
-The 34 extra Turkish features come from:
+The 38 extra Turkish features come from:
 
 - **+28** Akana morphological analysis: the `morphological_akana` group (morpheme
   chain, case, mood and tense) — Turkish only.
 - **+2** front/back harmony (`harmony_fronting_ratio`) and rounding harmony
   (`harmony_rounding_ratio`) — a property of Turkish; not produced for English.
-- **+4** readability: 12 Turkish-only features (the Ateşman, Çetinkaya-Uzun and
-  Bezirci-Yılmaz formulas; Kalyoncu's four formulas and five
-  components), 8 English-only features (the Flesch, Flesch-Kincaid,
+- **+8** readability: 16 Turkish-only features (the Ateşman, Çetinkaya-Uzun and
+  Bezirci-Yılmaz formulas; the four components of Bezirci-Yılmaz, words of 3, 4, 5
+  and 6+ syllables per sentence; Kalyoncu's four formulas and five components),
+  8 English-only features (the Flesch, Flesch-Kincaid,
   SMOG, ARI, Coleman-Liau, LIX and RIX formulas and the polysyllabic word ratio); the
   shared `long_word_ratio` exists in both.
 
@@ -47,12 +48,12 @@ The `phonological` group has 17 features in Turkish and 15 in English.
 
 ## Ask for specific groups
 
-If you do not need all 236 features, pick groups; the output then carries
+If you do not need all 240 features, pick groups; the output then carries
 only those groups' keys:
 
 ```python
 oz = tlf.analyze(text, lang="tr", groups=["readability", "lexical"])
-len(oz)     # 51
+len(oz)     # 55
 ```
 
 Picking groups hardly changes the speed: most of the time goes to the spaCy and Akana
@@ -73,7 +74,7 @@ The groups and their feature counts in each language:
 | `pos` | Parts of speech | part-of-speech shares and variation | 17 | 17 |
 | `syntactic` | Syntactic features | dependency distance, hierarchical distance, share of head-final dependencies, part of speech of the sentence-final word | 17 | 17 |
 | `phonological` | Phonological features | vowel and consonant distribution, vowel harmony, syllable count | 17 | 15 |
-| `readability` | Readability | readability formulas and their components | 13 | 9 |
+| `readability` | Readability | readability formulas and their components | 17 | 9 |
 | `sentence` | Sentence features | sentence count, length and question share | 10 | 10 |
 | `paragraph` | Paragraph structure | paragraph count and length | 3 | 3 |
 

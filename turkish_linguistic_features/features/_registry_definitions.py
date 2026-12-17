@@ -70,11 +70,13 @@ PER_LANGUAGE = "per_language"
 
 # Yalnız tek dilde üretilen öznitelikler: dile göre değişen terim bu dilin kaydına iner (extractor'daki
 # `turkish_readability_formulas` ve `english_readability_formulas` ayrımı).
+_BEZIRCI_H = ("bezirci_h3", "bezirci_h4", "bezirci_h5", "bezirci_h6")
 _KALYONCU = ("kalyoncu_kl", "kalyoncu_ttr", "kalyoncu_kco", "kalyoncu_yco", "kalyoncu_ocu",
              "kalyoncu_k1", "kalyoncu_k2", "kalyoncu_k3", "kalyoncu_k4")
 
 ONLY_LANGUAGE: dict[str, str] = {
-    **dict.fromkeys(("atesman", "bezirci_yilmaz", "cetinkaya_uzun") + _KALYONCU, "tr"),
+    **dict.fromkeys(("atesman", "bezirci_yilmaz", "cetinkaya_uzun") + _BEZIRCI_H + _KALYONCU,
+                    "tr"),
     **dict.fromkeys(("flesch_reading_ease", "flesch_kincaid_grade", "smog",
                      "polysyllabic_word_ratio", "ari", "coleman_liau", "lix", "rix"), "en"),
 }
@@ -92,7 +94,7 @@ _SYLLABLE_PHONETIC = (
 _SYLLABLE_READABILITY = (
     "bezirci_yilmaz", "atesman", "cetinkaya_uzun", "flesch_reading_ease", "flesch_kincaid_grade",
     "smog", "polysyllabic_word_ratio",
-)
+) + _BEZIRCI_H
 _AKANA_VERB = (
     "akana_verb_suffix_diversity", "akana_tense_past_def_ratio", "akana_tense_past_nar_ratio",
     "akana_tense_present_ratio", "akana_tense_aorist_ratio", "akana_tense_prog_ratio",
@@ -146,6 +148,7 @@ FEATURE_SENTENCE: dict[str, str | None] = {
     "posdiv": "default",
     "sent_syllable_mean": "default",
     "atesman": "default", "bezirci_yilmaz": "default", "cetinkaya_uzun": "cetinkaya",
+    **dict.fromkeys(_BEZIRCI_H, "default"),
     "flesch_reading_ease": "kincaid", "flesch_kincaid_grade": "kincaid", "smog": "default",
     "ari": "default", "coleman_liau": "default", "lix": "default", "rix": "anderson",
     **dict.fromkeys(("kalyoncu_kco", "kalyoncu_yco", "kalyoncu_ocu", "kalyoncu_k1", "kalyoncu_k2",

@@ -18,14 +18,14 @@ edited by hand.
 
 ## Summary
 
-### Turkish — 236 keys
+### Turkish — 240 keys
 
-**Verification candidates — 142 features** (163 comparisons: where possible, a feature was tested against more than one published example)
+**Verification candidates — 146 features** (163 comparisons: where possible, a feature was tested against more than one published example)
 
 | Status | Features |
 |---|---|
 | ✅ match | 40 |
-| 🔍 open — no worked example in source | 102 |
+| 🔍 open — no worked example in source | 106 |
 
 
 **Not verification candidates — 94 features.** There is no published number to look for in these.
@@ -394,7 +394,7 @@ These rows do not depend on the language and give the same result in both. A key
 | `emoji_ratio` | — | ⚪ |
 | `emoji_variety` | — | ⚪ |
 
-## Turkish only — 42 keys
+## Turkish only — 46 keys
 
 
 ### Keys with a numeric comparison
@@ -429,12 +429,16 @@ These rows do not depend on the language and give the same result in both. A key
 
 ### 🔍 Open — verifiable, not yet verified
 
-7 keys. The source published the formula or the feature but did not apply it to a text and print the result.
+11 keys. The source published the formula or the feature but did not apply it to a text and print the result.
 
 | Key | Source | Status |
 |---|---|---|
 | `akana_verb_suffix_diversity` | Brezina & Pallotti (2019) pp.107–108: variety in 100 random 10-verb samples (MC10), with no between-sample component; suffixes from Akana, tag set from Akın & Akın (2007) | 🔍 |
 | `harmony_fronting_ratio` | Harrison, Dras & Kapicioglu (2002) p.220, (2): share of harmonic words, monosyllables excluded (p.222, fn. 4), as in Mayer et al. (2010) p.10; fronting harmony as in Göksel & Kerslake (2005) §3.1, the exceptions of §3.4 count as disharmonic | 🔍 |
+| `bezirci_h3` | Bezirci & Yılmaz (2010) p.370; p.371, eq. (9) | 🔍 |
+| `bezirci_h4` | Bezirci & Yılmaz (2010) p.370; p.371, eq. (9) | 🔍 |
+| `bezirci_h5` | Bezirci & Yılmaz (2010) p.370; p.371, eq. (9) | 🔍 |
+| `bezirci_h6` | Bezirci & Yılmaz (2010) p.370; p.371, eq. (9) | 🔍 |
 | `kalyoncu_kl` | Kalyoncu (2025) p.71-72, nine counting rules; word list Appendix 1, pp.129-160; rules 3, 5, 6 and 8 are not applied | 🔍 |
 | `kalyoncu_ttr` | Kalyoncu (2025) p.73; not the type-token ratio but the share of stems occurring once | 🔍 |
 | `kalyoncu_kco` | Kalyoncu (2025) p.73; "judgment" counted as verb or verbal, as in his CYargi (p.73) | 🔍 |

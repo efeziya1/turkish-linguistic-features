@@ -227,6 +227,10 @@ FEATURE_DESCRIPTIONS: dict[str, str] = {
     'sent_syllable_mean': 'syllables per sentence',
     # ── readability ─────────────────────────────────────────────
     'bezirci_yilmaz': 'Bezirci-Yılmaz; higher = harder',
+    'bezirci_h3': 'words of 3 syllables per sentence (Bezirci-Yılmaz H3)',
+    'bezirci_h4': 'words of 4 syllables per sentence (Bezirci-Yılmaz H4)',
+    'bezirci_h5': 'words of 5 syllables per sentence (Bezirci-Yılmaz H5)',
+    'bezirci_h6': 'words of 6 or more syllables per sentence (Bezirci-Yılmaz H6)',
     'atesman': 'Ateşman; higher = easier',
     'cetinkaya_uzun': 'Çetinkaya-Uzun; higher = easier',
     'flesch_reading_ease': 'Flesch Reading Ease (EN)',
@@ -496,6 +500,10 @@ FEATURE_FORMULAS: dict[str, str] = {
     'bezirci_yilmaz':
         'sqrt(words / sentences * (0.84 * H3 + 1.5 * H4 + 3.5 * H5 + 26.25 * H6)), Hk = words of k '
         'syllables per sentence, H6 = 6 or more',
+    'bezirci_h3': 'words of 3 syllables / sentences',
+    'bezirci_h4': 'words of 4 syllables / sentences',
+    'bezirci_h5': 'words of 5 syllables / sentences',
+    'bezirci_h6': 'words of 6 or more syllables / sentences',
     'atesman': '198.825 - 40.175 * syllables/word - 2.610 * words/sentence',
     'cetinkaya_uzun':
         '118.823 - 25.987 * syllables/word - 0.971 * words/sentence; ": ( )" end sentences',
@@ -742,6 +750,8 @@ FEATURE_REQUIRES: dict[str, str] = {
     'sent_syllable_mean': 'at least 1 sentence with a syllabifiable word',
     # ── readability ─────────────────────────────────────────────
     'bezirci_yilmaz': 'at least 1 syllabifiable word',
+    **dict.fromkeys(('bezirci_h3', 'bezirci_h4', 'bezirci_h5', 'bezirci_h6'),
+                    'at least 1 syllabifiable word'),
     'atesman': 'at least 1 syllabifiable word',
     'cetinkaya_uzun': 'at least 1 syllabifiable word',
     'flesch_reading_ease': 'at least 1 syllabifiable word',
@@ -1129,6 +1139,8 @@ FEATURE_CITATIONS: dict[str, str] = {
     'syllable_6plus_ratio': 'Bezirci & Yılmaz (2010) Table 1-c',
     # ── readability ─────────────────────────────────────────
     'bezirci_yilmaz': 'Bezirci & Yılmaz (2010) p.371, eq. (9)',
+    **dict.fromkeys(('bezirci_h3', 'bezirci_h4', 'bezirci_h5', 'bezirci_h6'),
+                    'Bezirci & Yılmaz (2010) p.370; p.371, eq. (9)'),
     'atesman': 'Ateşman (1997) p.74, eq. (2)',
     'cetinkaya_uzun': 'Çetinkaya (2010) p.85; counting rules p.93; levels p.88',
     'flesch_reading_ease':
@@ -1357,8 +1369,8 @@ BIBLIOGRAPHY: dict[str, str] = {
         "This library's own measurement, not a published source. short_sent_threshold "
         'and long_sent_threshold were derived from the 15th and 85th percentiles of '
         'the sentence-length distribution of newspaper columns under the default sentence '
-        'and word rules: TR 137 columnists / 4,321 articles / 198,067 sentences, EN 30 columnists / '
-        '1,485 articles / 52,646 sentences. Method and raw percentile '
+        'and word rules: TR 137 columnists / 4,321 articles / 200,477 sentences, EN 30 columnists / '
+        '1,485 articles / 52,896 sentences. Method and raw percentile '
         'table: docs/threshold-calibration.md.',
     'Ateşman (1997)':
         'Ateşman, E. (1997). Türkçede okunabilirliğin ölçülmesi. Dil Dergisi, 58, '

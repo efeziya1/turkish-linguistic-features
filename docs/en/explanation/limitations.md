@@ -15,8 +15,8 @@ and the default word:
 
 | Language | Columnists | Sentences |
 |---|---:|---:|
-| Turkish | 137 | 198,067 |
-| English | 30 | 52,646 |
+| Turkish | 137 | 200,477 |
+| English | 30 | 52,896 |
 
 A column is a **single genre**. Sentence length also varies with genre. Zhou et al. (2025,
 p.14) found that in English and Chinese texts, genre explains more of the variance in mean
@@ -82,7 +82,7 @@ need more comprehensive and more accurate analyzers.
 
 ### Most features have no published example
 
-Of the **142 candidate features, 40 were compared with a published example and all matched** (✅). For **102**, no
+Of the **146 candidate features, 40 were compared with a published example and all matched** (✅). For **106**, no
 published example was found in the sources (🔍 open): most sources publish a formula but
 no example of applying it to a text.
 Details: [The verification system](verification.md).
@@ -140,8 +140,12 @@ sentence count can differ from the text:
 - **A name after a closing quote.** A capital after a closing quote ends the sentence. When the
   sentence that reports the speech begins with a name, it counts as two sentences
   (`"Where?" Tom asked.`).
-- **Blank lines.** In `complex`, a blank line ends the sentence, even when the paragraph ends
-  without a mark. Lines of verse separated by blank lines count as separate sentences.
+- **Blank lines.** A blank line ends the sentence, even when the paragraph ends
+  without a mark. Lines of verse separated by blank lines count as separate sentences. When a
+  paragraph ends with a semicolon and the sentence goes on in the next one, it is split too.
+- **A capital after brackets.** When brackets hold only a mark, the sentence does not end. When
+  the writer left out the dot after the brackets, two sentences count as one
+  (`öldürdü (!) Ordu da işin içinde…`).
 - **Long quotations.** In `complex`, a quotation of several sentences counts as one sentence, so
   a long quotation is measured as one long sentence, together with its introduction when it
   follows a paragraph ending in a colon. To count the sentences inside it

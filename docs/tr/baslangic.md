@@ -57,7 +57,7 @@ print(len(oz))
 ```
 
 ```text
-236
+240
 ```
 
 Metnin ilk tümcesi Chomsky'nin *Syntactic Structures* (1957) kitabındandır.
@@ -108,7 +108,7 @@ nan
 Metin 25 sözcük; `mattr` en az 100 sözcük ister. Araç eksik veriyle
 sayı **uydurmaz**, `nan` (İng. *not a number*, "sayı değil") döndürür.
 
-Metin kısaldıkça `nan` artar. Üç sözcüklük bir metinde (`Kısa bir tümce.`) 236 öznitelikten **48'i**
+Metin kısaldıkça `nan` artar. Üç sözcüklük bir metinde (`Kısa bir tümce.`) 240 öznitelikten **48'i**
 `nan` döner. Bu bir hata değildir. Ayrıntı: **[NaN ne demek](aciklama/nan.md)**.
 
 ## 6. Bir özniteliğin kaynağını görmek

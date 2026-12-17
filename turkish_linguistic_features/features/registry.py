@@ -1,4 +1,4 @@
-"""Öznitelik registry — 212 statik anahtarın tek doğruluk kaynağı (T19).
+"""Öznitelik registry — 216 statik anahtarın tek doğruluk kaynağı (T19).
 
 ``describe_feature(key)`` bir anahtar hakkında bilinen her şeyi tek çağrıda
 döndürür: ne ölçtüğü, nasıl hesaplandığı, hangi ölçekte olduğu, hangi
@@ -6,7 +6,7 @@ döndürür: ne ölçtüğü, nasıl hesaplandığı, hangi ölçekte olduğu, h
 kadar metin gerektirdiği ve künyesi. Kullanıcı üç ayrı sözlüğe bakmak zorunda
 kalmasın diye tek giriş noktası budur.
 
-Taban şema **TR 236 · EN 202**: 212 statik anahtardan dile özgü olanlar (TR 204, EN 170)
+Taban şema **TR 240 · EN 202**: 216 statik anahtardan dile özgü olanlar (TR 208, EN 170)
 + iki dilde aynı 32 ``char_*``.
 ``custom_ngrams`` istenmedikçe anahtar üretmez, bu yüzden toplama girmez.
 13 grup = 11 statik + 2 önekle eşleşen: ``chars`` (her zaman aynı 32 harf) ve
@@ -138,7 +138,8 @@ STATIC_GROUP_KEYS: dict[str, tuple[str, ...]] = {
         'sent_syllable_mean',
     ),
     "readability": (
-        'bezirci_yilmaz', 'atesman', 'cetinkaya_uzun', 'flesch_reading_ease',
+        'bezirci_yilmaz', 'bezirci_h3', 'bezirci_h4', 'bezirci_h5', 'bezirci_h6',
+        'atesman', 'cetinkaya_uzun', 'flesch_reading_ease',
         'flesch_kincaid_grade', 'smog', 'ari', 'coleman_liau', 'lix', 'rix',
         'polysyllabic_word_ratio', 'long_word_ratio',
         'kalyoncu_kl', 'kalyoncu_ttr', 'kalyoncu_kco', 'kalyoncu_yco', 'kalyoncu_ocu',
