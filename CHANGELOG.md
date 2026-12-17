@@ -26,6 +26,9 @@ against 0.4.0. `FeatureParams(sentence_rule="complex")` is the closest to the ru
 - **Bezirci-Yılmaz components** (Turkish): `bezirci_h3`, `bezirci_h4`, `bezirci_h5` and
   `bezirci_h6`, words of 3, 4, 5 and 6+ syllables per sentence (H3–H6), counted as in
   `bezirci_yilmaz`. Keys: Turkish 236 → 240.
+- **QUITA end-to-end comparisons** in the verification report: the sample texts of the QUITA
+  manual run through the tool (34 comparisons, deviations explained). The texts are not in the
+  repository; the report script reads them from outside it (`TLF_QUITA_METINLERI`).
 - **Threshold calibration scripts** in `scripts/esik_kalibrasyonu/`: they build the column
   corpora from the KEMİK download and measure the sentence-length thresholds. The thresholds
   are unchanged with the new default (TR 4/17, EN 8/32).

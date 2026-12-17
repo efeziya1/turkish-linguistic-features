@@ -92,8 +92,9 @@ step leading to it is correct.
 
 **Formula** feeds the inputs to the function directly — for example
 "syllables per word 2.2 and words per sentence 4". It verifies the formula
-and its coefficients, not the pipeline. Of the 40 verified Turkish features, 37 were tested
-this way; the end-to-end ones are the Ateşman, Çetinkaya-Uzun and Bezirci-Yılmaz formulas.
+and its coefficients, not the pipeline. Of the 40 verified Turkish features, 26 were tested
+this way only. The ones that match end to end are the Ateşman, Çetinkaya-Uzun and Bezirci-Yılmaz
+formulas and 11 measures on the sample texts of the QUITA manual.
 
 ## Why 106 features are still 🔍 open
 
@@ -150,7 +151,7 @@ All fourteen features match the source on both texts.
 
 40 of the 146 Turkish literature measures have a worked example published by their source.
 All 40 match that example. For the rest, the source defines the measure by its formula but
-does not apply it to a text and publish the result. Three of the 40 are tested end to end,
+does not apply it to a text and publish the result. 14 of the 40 are tested end to end,
 that is, together with word, syllable and sentence counting.
 
 ## For ⚪, 🔧 and 📐 the tool gives the definition

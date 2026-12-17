@@ -87,8 +87,9 @@ sayı tutuyorsa yalnız formül değil, ona giden bütün adımlar doğrudur.
 
 **Formül karşılaştırması** (İng. *formula comparison*), fonksiyona girdileri doğrudan verir — örneğin "seslem/sözcük 2,2
 ve sözcük/tümce 4". Formülü ve katsayıları doğrular, çözümleme hattını
-doğrulamaz. Türkçede doğrulanan 40 özniteliğin 37'si bu yolla sınanmıştır; uçtan uca sınananlar
-Ateşman, Çetinkaya-Uzun ve Bezirci-Yılmaz formülleridir.
+doğrulamaz. Türkçede doğrulanan 40 özniteliğin 26'sı yalnız bu yolla sınanmıştır. Uçtan uca
+örtüşenler Ateşman, Çetinkaya-Uzun ve Bezirci-Yılmaz formülleri ile QUITA kılavuzunun örnek
+metinlerindeki 11 ölçüdür.
 
 ## Neden 106 öznitelik hâlâ 🔍 açık
 
@@ -143,7 +144,7 @@ On dört özniteliğin hepsi iki metinde de kaynakla örtüşür.
 
 Türkçedeki 146 alanyazın ölçüsünün 40'ı için kaynağın yayımladığı bir hesaplama örneği vardır.
 Bu 40 özniteliğin hepsi o örnekle örtüşür. Kalanların kaynağı ölçüyü formülüyle tanımlar, ama
-formülü bir metne uygulayıp sonucunu yayımlamaz. Örtüşen 40 öznitelikten üçü uçtan uca, yani
+formülü bir metne uygulayıp sonucunu yayımlamaz. Örtüşen 40 öznitelikten 14'ü uçtan uca, yani
 sözcük, seslem ve tümce sayımıyla birlikte sınanır.
 
 ## ⚪, 🔧 ve 📐 için tanımı araç verir

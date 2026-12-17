@@ -100,6 +100,10 @@ def facts() -> dict[str, float]:
                 f"{lang}_cited_non_candidates": sayim[G.SEMA] + sayim[G.ARACA_OZGU]
                 + sayim[G.KALIBRE],
                 f"{lang}_matched_by_formula": sum(1 for t in turler.values() if t == {G.FORMUL}),
+                f"{lang}_matched_end_to_end": sum(1 for t in turler.values() if G.UCTAN_UCA in t),
+                f"{lang}_matched_end_to_end_quita": len({
+                    s["anahtar"] for s in rapor if s["durum"] == G.BIREBIR
+                    and s["tur"] == G.UCTAN_UCA and str(s["kaynak"]).startswith("QUITA")}),
                 f"{lang}_readability": len(okunabilirlik),
                 **{f"{lang}_group_{g}": n for g, n in gruplar.items()},
             })
@@ -305,8 +309,14 @@ CLAIMS = [
                                       r"(?P<tr_matched>\d+)'ı için"),
     ("docs/en/explanation/verification.md", r"(?P<tr_matched>\d+) of the (?P<tr_candidates>\d+) "
                                             r"Turkish literature measures have"),
-    ("docs/tr/aciklama/dogrulama.md", r"Örtüşen (?P<tr_matched>\d+) öznitelikten üçü"),
-    ("docs/en/explanation/verification.md", r"Three of the (?P<tr_matched>\d+) are tested"),
+    ("docs/tr/aciklama/dogrulama.md", r"Örtüşen (?P<tr_matched>\d+) öznitelikten "
+                                      r"(?P<tr_matched_end_to_end>\d+)'ü uçtan uca"),
+    ("docs/en/explanation/verification.md", r"(?P<tr_matched_end_to_end>\d+) of the "
+                                            r"(?P<tr_matched>\d+) are tested end to end"),
+    ("docs/tr/aciklama/dogrulama.md", r"QUITA kılavuzunun örnek\s+metinlerindeki "
+                                      r"(?P<tr_matched_end_to_end_quita>\d+) ölçüdür"),
+    ("docs/en/explanation/verification.md", r"formulas and (?P<tr_matched_end_to_end_quita>\d+) "
+                                            r"measures on the sample texts"),
     ("docs/tr/aciklama/sinirliliklar.md", r"`morphological_akana` grubundaki "
                                           r"(?P<tr_group_morphological_akana>\d+) öznitelik"),
     ("docs/en/explanation/limitations.md", r"The (?P<tr_group_morphological_akana>\d+) features "

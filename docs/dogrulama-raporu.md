@@ -11,6 +11,7 @@ karşılaştırır. Durumların, toleransın ve kanıt türlerinin anlamı:
 
 ✅ örtüşen · 🟡 belgelenmiş sapma · 🔍 açık · ❌ uyuşmazlık · ⚪ yalın tanım ·
 ⚫ etiket oranı · 🔧 araca özgü · 📐 kalibre edilmiş. Tolerans: yayımlanan değerin %1'i, kaynağın bastığı ondalıkta eşitlik ya da kaynağın kendi girdilerinin verdiği sonuç.
+QUITA kılavuzundaki örnek metinler telif nedeniyle depoda yoktur; kılavuzda yayımlıdır (§15.1–15.2, s.98; §15.4–15.5, s.105–106).
 
 Sayılar testlerin denetlediği karşılaştırma tablosundan üretilir; rapor elle düzenlenmez.
 
@@ -19,7 +20,7 @@ Sayılar testlerin denetlediği karşılaştırma tablosundan üretilir; rapor e
 
 ### Türkçe — 240 anahtar
 
-**Doğrulama adayı — 146 öznitelik** (163 karşılaştırma: bir öznitelik, mümkün olduğunda birden çok yayımlanmış örnekle sınanmıştır)
+**Doğrulama adayı — 146 öznitelik** (197 karşılaştırma: bir öznitelik, mümkün olduğunda birden çok yayımlanmış örnekle sınanmıştır)
 
 | Durum | Öznitelik sayısı |
 |---|---|
@@ -38,7 +39,7 @@ Sayılar testlerin denetlediği karşılaştırma tablosundan üretilir; rapor e
 
 ### İngilizce — 202 anahtar
 
-**Doğrulama adayı — 135 öznitelik** (149 karşılaştırma: bir öznitelik, mümkün olduğunda birden çok yayımlanmış örnekle sınanmıştır)
+**Doğrulama adayı — 135 öznitelik** (183 karşılaştırma: bir öznitelik, mümkün olduğunda birden çok yayımlanmış örnekle sınanmıştır)
 
 | Durum | Öznitelik sayısı |
 |---|---|
@@ -72,6 +73,8 @@ Bu satırlar dile bağlı değildir, iki dilde aynı sonucu verir. Bir anahtarı
 | `entropy` | Shannon (1948) p.408 | p = .99, .01; kaynak bit ile .081 → × ln 2 | formül | 0.056 | 0.056 | +0.000 | ✅ |
 | `entropy` | QUITA §6.1.12 | Text 1 · eq. (6.26); kaynak bit ile 6.438043 → × ln 2 | formül | 4.463 | 4.463 | +0.000 | ✅ |
 | `entropy` | QUITA §6.1.12 | Text 2 · eq. (6.26); kaynak bit ile 6.395099 → × ln 2 | formül | 4.433 | 4.433 | +0.000 | ✅ |
+| `entropy` | QUITA §6.1.12 | Text 1 | uçtan uca | 4.463 | 4.441 | -0.021 | ✅ |
+| `entropy` | QUITA §6.1.12 | Text 2 | uçtan uca | 4.433 | 4.405 | -0.028 | ✅ |
 | `yule_k` | Yule (1944) p.57 | Table 2.4 · Macaulay, adlar · S1=8045, S2=183963 | formül | 27.200 | 27.180 | -0.020 | ✅ |
 | `ttr` | Torruella & Capsada (2013) p.449 | Table 1 · blok 1 · N=24606, V=3480 | formül | 0.140 | 0.141 | +0.001 | ✅ |
 | `ttr` | Torruella & Capsada (2013) p.449 | Table 1 · blok 2 · N=24606, V=3402 | formül | 0.140 | 0.138 | -0.002 | ✅ |
@@ -93,6 +96,8 @@ Bu satırlar dile bağlı değildir, iki dilde aynı sonucu verir. Bir anahtarı
 | `ttr` | Torruella & Capsada (2013) p.449 | Table 1 · toplam · N=418301, V=16960 | formül | 0.040 | 0.041 | +0.001 | ✅ |
 | `ttr` | QUITA §6.1.1 | Text 1 · V/N = 119/179 | formül | 0.665 | 0.665 | +0.000 | ✅ |
 | `ttr` | QUITA §6.1.1 | Text 2 · V/N = 121/202 | formül | 0.590 | 0.599 | +0.009 | ✅ |
+| `ttr` | QUITA §6.1.1 | Text 1 | uçtan uca | 0.665 | 0.665 | +0.000 | ✅ |
+| `ttr` | QUITA §6.1.1 | Text 2 | uçtan uca | 0.590 | 0.593 | +0.003 | ✅ |
 | `brunet_w` | Brunet (1978) p.65 | phrase longue · N=30, V=28 | formül | 10.790 | 10.789 | -0.001 | ✅ |
 | `brunet_w` | Brunet (1978) p.65 | phrase longue · N=42, V=35 | formül | 10.440 | 10.443 | +0.003 | ✅ |
 | `brunet_w` | Brunet (1978) p.65 | phrase longue · N=84, V=60 | formül | 10.480 | 10.478 | -0.002 | ✅ |
@@ -106,6 +111,8 @@ Bu satırlar dile bağlı değildir, iki dilde aynı sonucu verir. Bir anahtarı
 | `hapax_ratio` | Yule (1944) p.17 | Table 2.4 · Macaulay, adlar · V1=990, V=2048 | formül | 0.483 | 0.483 | +0.000 | ✅ |
 | `hapax_token_ratio` | QUITA §6.1.6 | Text 1 · 98/179 | formül | 0.547 | 0.547 | +0.000 | ✅ |
 | `hapax_token_ratio` | QUITA §6.1.6 | Text 2 · 92/202 | formül | 0.455 | 0.455 | +0.000 | ✅ |
+| `hapax_token_ratio` | QUITA §6.1.6 | Text 1 | uçtan uca | 0.547 | 0.551 | +0.004 | ✅ |
+| `hapax_token_ratio` | QUITA §6.1.6 | Text 2 | uçtan uca | 0.455 | 0.447 | -0.008 | 🟡 |
 | `mattr` | Bestgen (2023) Table S2.2 | satır 1 · ABBBBBBBBB · pencere 4 | formül | 0.286 | 0.286 | +0.000 | ✅ |
 | `mattr` | Bestgen (2023) Table S2.2 | satır 2 · BABBBBBBBB · pencere 4 | formül | 0.321 | 0.321 | +0.000 | ✅ |
 | `mattr` | Bestgen (2023) Table S2.2 | satır 3 · BBABBBBBBB · pencere 4 | formül | 0.357 | 0.357 | +0.000 | ✅ |
@@ -174,34 +181,62 @@ Bu satırlar dile bağlı değildir, iki dilde aynı sonucu verir. Bir anahtarı
 | `brevity_b` | Popescu et al. (2009) p.199, Table 10.1 | H-04 · 6 sıklık sınıfı · F 1–27.28 | formül | 0.443 | 0.443 | +0.000 | ✅ |
 | `h_point` | QUITA §6.1.2 | Text 1 · sıra 5 = sıklık 5 | formül | 5.000 | 5.000 | +0.000 | ✅ |
 | `h_point` | QUITA §6.1.2 | Text 2 · ara değerleme, eq. (6.2) | formül | 4.750 | 4.750 | +0.000 | ✅ |
+| `h_point` | QUITA §6.1.2 | Text 1 | uçtan uca | 5.000 | 5.000 | +0.000 | ✅ |
+| `h_point` | QUITA §6.1.2 | Text 2 | uçtan uca | 4.750 | 4.750 | +0.000 | ✅ |
 | `vocab_richness_r1` | QUITA §6.1.3 | Text 1 · N=179, h=5 | formül | 0.835 | 0.835 | +0.000 | ✅ |
 | `vocab_richness_r1` | QUITA §6.1.3 | Text 2 · N=202, h=4.75 → ⌊h⌋=4 | formül | 0.838 | 0.838 | +0.000 | ✅ |
+| `vocab_richness_r1` | QUITA §6.1.3 | Text 1 | uçtan uca | 0.835 | 0.832 | -0.003 | ✅ |
+| `vocab_richness_r1` | QUITA §6.1.3 | Text 2 | uçtan uca | 0.838 | 0.836 | -0.002 | ✅ |
 | `vocab_richness_r4` | QUITA §6.1.9 | Text 1 · 1−G | formül | 0.696 | 0.696 | +0.000 | ✅ |
 | `vocab_richness_r4` | QUITA §6.1.9 | Text 2 · 1−G | formül | 0.649 | 0.649 | +0.000 | ✅ |
+| `vocab_richness_r4` | QUITA §6.1.9 | Text 1 | uçtan uca | 0.696 | 0.695 | -0.001 | ✅ |
+| `vocab_richness_r4` | QUITA §6.1.9 | Text 2 | uçtan uca | 0.649 | 0.645 | -0.004 | ✅ |
 | `repeat_rate` | QUITA §6.1.4 | Text 1 · N=179 | formül | 0.020 | 0.020 | +0.000 | ✅ |
 | `repeat_rate` | QUITA §6.1.4 | Text 2 · N=202 | formül | 0.021 | 0.021 | +0.000 | ✅ |
+| `repeat_rate` | QUITA §6.1.4 | Text 1 | uçtan uca | 0.020 | 0.020 | +0.001 | 🟡 |
+| `repeat_rate` | QUITA §6.1.4 | Text 2 | uçtan uca | 0.021 | 0.022 | +0.001 | 🟡 |
 | `rr_mcintosh` | QUITA §6.1.5 | Text 1 · V=119 | formül | 0.946 | 0.946 | +0.000 | ✅ |
 | `rr_mcintosh` | QUITA §6.1.5 | Text 2 · V=121 | formül | 0.939 | 0.939 | +0.000 | ✅ |
+| `rr_mcintosh` | QUITA §6.1.5 | Text 1 | uçtan uca | 0.946 | 0.945 | -0.001 | ✅ |
+| `rr_mcintosh` | QUITA §6.1.5 | Text 2 | uçtan uca | 0.939 | 0.938 | -0.001 | ✅ |
 | `gini_coef` | QUITA §6.1.8 | Text 1 · m₁=41.88268156 | formül | 0.304 | 0.304 | +0.000 | ✅ |
 | `gini_coef` | QUITA §6.1.8 | Text 2 · m₁=39.75742574 | formül | 0.351 | 0.351 | +0.000 | ✅ |
+| `gini_coef` | QUITA §6.1.8 | Text 1 | uçtan uca | 0.304 | 0.305 | +0.001 | ✅ |
+| `gini_coef` | QUITA §6.1.8 | Text 2 | uçtan uca | 0.351 | 0.355 | +0.004 | 🟡 |
 | `curve_length` | QUITA §6.1.10 | Text 1 · eq. (6.21) | formül | 129.356 | 129.356 | +0.000 | ✅ |
 | `curve_length` | QUITA §6.1.10 | Text 2 · eq. (6.21) | formül | 134.279 | 134.279 | +0.000 | ✅ |
+| `curve_length` | QUITA §6.1.10 | Text 1 | uçtan uca | 129.356 | 127.356 | -2.000 | 🟡 |
+| `curve_length` | QUITA §6.1.10 | Text 2 | uçtan uca | 134.279 | 131.279 | -3.000 | 🟡 |
 | `curve_length_r` | QUITA §6.1.11 | Text 1 · Lh=14.29145 | formül | 0.889 | 0.890 | +0.000 | ✅ |
 | `curve_length_r` | QUITA §6.1.11 | Text 2 · Lh=18.03607 | formül | 0.866 | 0.866 | +0.000 | ✅ |
+| `curve_length_r` | QUITA §6.1.11 | Text 1 | uçtan uca | 0.889 | 0.888 | -0.002 | ✅ |
+| `curve_length_r` | QUITA §6.1.11 | Text 2 | uçtan uca | 0.866 | 0.863 | -0.003 | ✅ |
 | `lambda_pa` | QUITA §6.1.7 | Text 1 · L·ln N/N, L=129.3559482; kaynak log₁₀ ile 1.628 → × ln 10 | formül | 3.749 | 3.749 | +0.000 | ✅ |
 | `lambda_pa` | QUITA §6.1.7 | Text 2 · L·ln N/N, L=134.2787065; kaynak log₁₀ ile 1.5325 → × ln 10 | formül | 3.529 | 3.529 | +0.000 | ✅ |
+| `lambda_pa` | QUITA §6.1.7 | Text 1 | uçtan uca | 3.749 | 3.741 | -0.007 | ✅ |
+| `lambda_pa` | QUITA §6.1.7 | Text 2 | uçtan uca | 3.529 | 3.492 | -0.037 | 🟡 |
 | `adjusted_modulus` | QUITA §6.1.13 | Text 1 · M=24.01416249; kaynak log₁₀ ile 10.6594 → / ln 10 | formül | 4.629 | 4.629 | +0.000 | ✅ |
 | `adjusted_modulus` | QUITA §6.1.13 | Text 2 · M=25.81931678; kaynak log₁₀ ile 11.19973 → / ln 10 | formül | 4.864 | 4.864 | +0.000 | ✅ |
+| `adjusted_modulus` | QUITA §6.1.13 | Text 1 | uçtan uca | 4.629 | 4.568 | -0.062 | 🟡 |
+| `adjusted_modulus` | QUITA §6.1.13 | Text 2 | uçtan uca | 4.864 | 4.760 | -0.104 | 🟡 |
 | `writers_view_alpha` | QUITA §6.2.3 | Text 1 · arccos(−0.374487816) | formül | 1.955 | 1.955 | +0.000 | ✅ |
 | `writers_view_alpha` | QUITA §6.2.3 | Text 2 · arccos(−0.269972586) | formül | 1.844 | 1.844 | +0.000 | ✅ |
+| `writers_view_alpha` | QUITA §6.2.3 | Text 1 | uçtan uca | 1.955 | 1.955 | +0.001 | ✅ |
+| `writers_view_alpha` | QUITA §6.2.3 | Text 2 | uçtan uca | 1.844 | 1.845 | +0.001 | ✅ |
 | `thematic_concentration` | QUITA §6.2.5 p.51 | Text 3 · Table 6.7 · h=5.5 | formül | 0.242 | 0.273 | +0.030 | ✅ |
 | `thematic_concentration` | QUITA §6.2.5 p.51 | Text 4 · Table 6.8 · h=6 | formül | 0.167 | 0.167 | +0.000 | ✅ |
+| `thematic_concentration` | QUITA §6.2.5 p.51 | Text 3 | uçtan uca | 0.242 | 0.273 | +0.030 | 🟡 |
+| `thematic_concentration` | QUITA §6.2.5 p.51 | Text 4 | uçtan uca | 0.167 | 0.133 | -0.033 | 🟡 |
 | `secondary_thematic_concentration` | QUITA §6.2.6 p.54 | Text 3 · Table 6.9 · h=5.5 | formül | 0.224 | 0.224 | +0.000 | ✅ |
 | `secondary_thematic_concentration` | QUITA §6.2.6 p.54 | Text 4 · Table 6.10 · h=6 | formül | 0.148 | 0.148 | +0.000 | ✅ |
+| `secondary_thematic_concentration` | QUITA §6.2.6 p.54 | Text 3 | uçtan uca | 0.224 | 0.233 | +0.009 | 🟡 |
+| `secondary_thematic_concentration` | QUITA §6.2.6 p.54 | Text 4 | uçtan uca | 0.148 | 0.140 | -0.008 | 🟡 |
 | `sent_len_mean` | Yule (1939) p.371 | Bacon · Table A · 936 tümce | formül | 48.450 | 48.454 | +0.004 | ✅ |
 | `sent_len_std` | Yule (1939) p.371 | Bacon · Table A · 936 tümce | formül | 32.380 | 32.376 | -0.004 | ✅ |
 | `activity_ratio` | QUITA §6.2.2 | Text 1 · 26 eylem / 14 sıfat | formül | 0.650 | 0.650 | +0.000 | ✅ |
 | `activity_ratio` | QUITA §6.2.2 | Text 2 · 35 eylem / 8 sıfat | formül | 0.814 | 0.814 | +0.000 | ✅ |
+| `activity_ratio` | QUITA §6.2.2 | Text 1 | uçtan uca | 0.650 | 0.485 | -0.165 | 🟡 |
+| `activity_ratio` | QUITA §6.2.2 | Text 2 | uçtan uca | 0.814 | 0.706 | -0.108 | 🟡 |
 | `arc_len_mean` | Jing & Liu (2015) p.164 | Figure 3 · 'Mr. Nixon was to…' | formül | 1.167 | 1.167 | +0.000 | ✅ |
 | `arc_len_mean` | Liu (2008) eq. (1) | 'I actually live in Beijing' · 5/4 | formül | 1.250 | 1.250 | +0.000 | ✅ |
 | `parse_depth_mean` | Jing & Liu (2015) p.164 | Figure 3 · MHD = 12/6 | formül | 2.000 | 2.000 | +0.000 | ✅ |
@@ -212,11 +247,21 @@ Bu satırlar dile bağlı değildir, iki dilde aynı sonucu verir. Bir anahtarı
 
 **`ttr` (Text 2 · V/N = 121/202) notu:** Kaynağın kendi sayıları (V=121, N=202) 121/202 = 0,599 verir; kaynak bu sonucu yuvarlamak yerine kesmiş ve 0,59 basmış (iki ondalığa yuvarlanmışı 0,60). Aracın değeri aritmetiğe uyuyor; fark yayımlanan değerin %1,5'i ve toleransı yalnız bu nedenle aşıyor. Aracın değeri kaynağın kendi sayılarıyla yapılan hesaba uyduğu için örtüşen sayılır.
 
+**`hapax_token_ratio`, `repeat_rate`, `gini_coef`, `curve_length`, `lambda_pa`, `adjusted_modulus` sapması:** Text 2: QUITA tireli sözcükleri ve 's'yi ayırır, tlf ayırmaz (N 199, kılavuzda 202).
+
+**`repeat_rate`, `curve_length`, `adjusted_modulus` sapması:** Text 1: QUITA tireli sözcükleri ve 's'yi ayırır, tlf ayırmaz (N 176, kılavuzda 179).
+
 **`thematic_concentration` (Text 3 · Table 6.7 · h=5.5) notu:** Kaynağın hesabı (s.51) iki terimi topluyor: 2·(3·7)/198 = 42/198 ve 2·(1·6)/198 = 12/198. Kaynak ikinci terimde 2 çarpanını atlamış ve 48/198 = 0,242424 basmış. Kendi girdileri 54/198 = 0,272727 verir; aracın değeri bu.
 
 **`thematic_concentration`, `secondary_thematic_concentration` notu:** QUITA tematik sözcükleri elle seçiyor (s.50); satırda sözcüklere gerçek türleri verildi, araç aynı sözcükleri seçiyor.
 
+**`thematic_concentration`, `secondary_thematic_concentration` sapması:** Text 3: QUITA konu sözcüklerini elle seçer, tlf sözcük türü etiketinden; tlf sözlükbirim sayar.
+
+**`thematic_concentration`, `secondary_thematic_concentration` sapması:** Text 4: tlf sözlükbirim sayar, kılavuz sözcük biçimi; sözcük biçimiyle değer aynıdır.
+
 **`sent_len_mean`, `sent_len_std` notu:** Yule tümceyi dilbilgisel bütünlükle belirliyor (s.363–364); satır formülü Yule'ün 5 sözcüklük sınıflarının orta değerleriyle sınar.
+
+**`activity_ratio` sapması:** tlf yalnız VERB sayar, AUX'u saymaz; QUITA'nın etiketleyicisi be/have'i de eylem sayar.
 
 ### 🔍 Açık — doğrulanabilir, henüz doğrulanmadı
 

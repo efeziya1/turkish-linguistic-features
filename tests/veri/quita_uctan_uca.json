@@ -1,0 +1,44 @@
+{
+ "text1": {
+  "ttr": 0.664773,
+  "lambda_pa": 3.7414,
+  "writers_view_alpha": 1.9553,
+  "h_point": 5.0,
+  "vocab_richness_r1": 0.832386,
+  "repeat_rate": 0.020209,
+  "rr_mcintosh": 0.945227,
+  "hapax_token_ratio": 0.551136,
+  "gini_coef": 0.305458,
+  "vocab_richness_r4": 0.694542,
+  "curve_length": 127.3559,
+  "curve_length_r": 0.887783,
+  "entropy": 4.441131,
+  "adjusted_modulus": 4.5678,
+  "activity_ratio": 0.48485
+ },
+ "text2": {
+  "ttr": 0.592965,
+  "lambda_pa": 3.492,
+  "writers_view_alpha": 1.845,
+  "h_point": 4.75,
+  "vocab_richness_r1": 0.835584,
+  "repeat_rate": 0.022045,
+  "rr_mcintosh": 0.937862,
+  "hapax_token_ratio": 0.447236,
+  "gini_coef": 0.355123,
+  "vocab_richness_r4": 0.644877,
+  "curve_length": 131.2787,
+  "curve_length_r": 0.862612,
+  "entropy": 4.404583,
+  "adjusted_modulus": 4.7601,
+  "activity_ratio": 0.70588
+ },
+ "text3": {
+  "thematic_concentration": 0.272727,
+  "secondary_thematic_concentration": 0.232955
+ },
+ "text4": {
+  "thematic_concentration": 0.133333,
+  "secondary_thematic_concentration": 0.140152
+ }
+}

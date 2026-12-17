@@ -11,6 +11,7 @@ source it rests on**. What the statuses, the tolerance and the kinds of evidence
 
 ✅ match · 🟡 documented deviation · 🔍 open · ❌ mismatch · ⚪ plain definition ·
 ⚫ tag ratio · 🔧 tool-specific · 📐 calibrated. Tolerance: 1% of the published value, equality at the decimals the source printed, or the result of the source's own inputs.
+The sample texts of the QUITA manual are not in the repository for copyright reasons; they are published in the manual (§15.1–15.2, p.98; §15.4–15.5, pp.105–106).
 
 The numbers are generated from the comparison table the tests check; the report is not
 edited by hand.
@@ -20,7 +21,7 @@ edited by hand.
 
 ### Turkish — 240 keys
 
-**Verification candidates — 146 features** (163 comparisons: where possible, a feature was tested against more than one published example)
+**Verification candidates — 146 features** (197 comparisons: where possible, a feature was tested against more than one published example)
 
 | Status | Features |
 |---|---|
@@ -39,7 +40,7 @@ edited by hand.
 
 ### English — 202 keys
 
-**Verification candidates — 135 features** (149 comparisons: where possible, a feature was tested against more than one published example)
+**Verification candidates — 135 features** (183 comparisons: where possible, a feature was tested against more than one published example)
 
 | Status | Features |
 |---|---|
@@ -73,6 +74,8 @@ These rows do not depend on the language and give the same result in both. A key
 | `entropy` | Shannon (1948) p.408 | p = .99, .01; source .081 in bits → × ln 2 | formula | 0.056 | 0.056 | +0.000 | ✅ |
 | `entropy` | QUITA §6.1.12 | Text 1 · eq. (6.26); source 6.438043 in bits → × ln 2 | formula | 4.463 | 4.463 | +0.000 | ✅ |
 | `entropy` | QUITA §6.1.12 | Text 2 · eq. (6.26); source 6.395099 in bits → × ln 2 | formula | 4.433 | 4.433 | +0.000 | ✅ |
+| `entropy` | QUITA §6.1.12 | Text 1 | end-to-end | 4.463 | 4.441 | -0.021 | ✅ |
+| `entropy` | QUITA §6.1.12 | Text 2 | end-to-end | 4.433 | 4.405 | -0.028 | ✅ |
 | `yule_k` | Yule (1944) p.57 | Table 2.4 · Macaulay, nouns · S1=8045, S2=183963 | formula | 27.200 | 27.180 | -0.020 | ✅ |
 | `ttr` | Torruella & Capsada (2013) p.449 | Table 1 · block 1 · N=24606, V=3480 | formula | 0.140 | 0.141 | +0.001 | ✅ |
 | `ttr` | Torruella & Capsada (2013) p.449 | Table 1 · block 2 · N=24606, V=3402 | formula | 0.140 | 0.138 | -0.002 | ✅ |
@@ -94,6 +97,8 @@ These rows do not depend on the language and give the same result in both. A key
 | `ttr` | Torruella & Capsada (2013) p.449 | Table 1 · total · N=418301, V=16960 | formula | 0.040 | 0.041 | +0.001 | ✅ |
 | `ttr` | QUITA §6.1.1 | Text 1 · V/N = 119/179 | formula | 0.665 | 0.665 | +0.000 | ✅ |
 | `ttr` | QUITA §6.1.1 | Text 2 · V/N = 121/202 | formula | 0.590 | 0.599 | +0.009 | ✅ |
+| `ttr` | QUITA §6.1.1 | Text 1 | end-to-end | 0.665 | 0.665 | +0.000 | ✅ |
+| `ttr` | QUITA §6.1.1 | Text 2 | end-to-end | 0.590 | 0.593 | +0.003 | ✅ |
 | `brunet_w` | Brunet (1978) p.65 | phrase longue · N=30, V=28 | formula | 10.790 | 10.789 | -0.001 | ✅ |
 | `brunet_w` | Brunet (1978) p.65 | phrase longue · N=42, V=35 | formula | 10.440 | 10.443 | +0.003 | ✅ |
 | `brunet_w` | Brunet (1978) p.65 | phrase longue · N=84, V=60 | formula | 10.480 | 10.478 | -0.002 | ✅ |
@@ -107,6 +112,8 @@ These rows do not depend on the language and give the same result in both. A key
 | `hapax_ratio` | Yule (1944) p.17 | Table 2.4 · Macaulay, nouns · V1=990, V=2048 | formula | 0.483 | 0.483 | +0.000 | ✅ |
 | `hapax_token_ratio` | QUITA §6.1.6 | Text 1 · 98/179 | formula | 0.547 | 0.547 | +0.000 | ✅ |
 | `hapax_token_ratio` | QUITA §6.1.6 | Text 2 · 92/202 | formula | 0.455 | 0.455 | +0.000 | ✅ |
+| `hapax_token_ratio` | QUITA §6.1.6 | Text 1 | end-to-end | 0.547 | 0.551 | +0.004 | ✅ |
+| `hapax_token_ratio` | QUITA §6.1.6 | Text 2 | end-to-end | 0.455 | 0.447 | -0.008 | 🟡 |
 | `mattr` | Bestgen (2023) Table S2.2 | line 1 · ABBBBBBBBB · window 4 | formula | 0.286 | 0.286 | +0.000 | ✅ |
 | `mattr` | Bestgen (2023) Table S2.2 | line 2 · BABBBBBBBB · window 4 | formula | 0.321 | 0.321 | +0.000 | ✅ |
 | `mattr` | Bestgen (2023) Table S2.2 | line 3 · BBABBBBBBB · window 4 | formula | 0.357 | 0.357 | +0.000 | ✅ |
@@ -175,34 +182,62 @@ These rows do not depend on the language and give the same result in both. A key
 | `brevity_b` | Popescu et al. (2009) p.199, Table 10.1 | H-04 · 6 frequency classes · F 1–27.28 | formula | 0.443 | 0.443 | +0.000 | ✅ |
 | `h_point` | QUITA §6.1.2 | Text 1 · rank 5 = frequency 5 | formula | 5.000 | 5.000 | +0.000 | ✅ |
 | `h_point` | QUITA §6.1.2 | Text 2 · interpolation, eq. (6.2) | formula | 4.750 | 4.750 | +0.000 | ✅ |
+| `h_point` | QUITA §6.1.2 | Text 1 | end-to-end | 5.000 | 5.000 | +0.000 | ✅ |
+| `h_point` | QUITA §6.1.2 | Text 2 | end-to-end | 4.750 | 4.750 | +0.000 | ✅ |
 | `vocab_richness_r1` | QUITA §6.1.3 | Text 1 · N=179, h=5 | formula | 0.835 | 0.835 | +0.000 | ✅ |
 | `vocab_richness_r1` | QUITA §6.1.3 | Text 2 · N=202, h=4.75 → ⌊h⌋=4 | formula | 0.838 | 0.838 | +0.000 | ✅ |
+| `vocab_richness_r1` | QUITA §6.1.3 | Text 1 | end-to-end | 0.835 | 0.832 | -0.003 | ✅ |
+| `vocab_richness_r1` | QUITA §6.1.3 | Text 2 | end-to-end | 0.838 | 0.836 | -0.002 | ✅ |
 | `vocab_richness_r4` | QUITA §6.1.9 | Text 1 · 1−G | formula | 0.696 | 0.696 | +0.000 | ✅ |
 | `vocab_richness_r4` | QUITA §6.1.9 | Text 2 · 1−G | formula | 0.649 | 0.649 | +0.000 | ✅ |
+| `vocab_richness_r4` | QUITA §6.1.9 | Text 1 | end-to-end | 0.696 | 0.695 | -0.001 | ✅ |
+| `vocab_richness_r4` | QUITA §6.1.9 | Text 2 | end-to-end | 0.649 | 0.645 | -0.004 | ✅ |
 | `repeat_rate` | QUITA §6.1.4 | Text 1 · N=179 | formula | 0.020 | 0.020 | +0.000 | ✅ |
 | `repeat_rate` | QUITA §6.1.4 | Text 2 · N=202 | formula | 0.021 | 0.021 | +0.000 | ✅ |
+| `repeat_rate` | QUITA §6.1.4 | Text 1 | end-to-end | 0.020 | 0.020 | +0.001 | 🟡 |
+| `repeat_rate` | QUITA §6.1.4 | Text 2 | end-to-end | 0.021 | 0.022 | +0.001 | 🟡 |
 | `rr_mcintosh` | QUITA §6.1.5 | Text 1 · V=119 | formula | 0.946 | 0.946 | +0.000 | ✅ |
 | `rr_mcintosh` | QUITA §6.1.5 | Text 2 · V=121 | formula | 0.939 | 0.939 | +0.000 | ✅ |
+| `rr_mcintosh` | QUITA §6.1.5 | Text 1 | end-to-end | 0.946 | 0.945 | -0.001 | ✅ |
+| `rr_mcintosh` | QUITA §6.1.5 | Text 2 | end-to-end | 0.939 | 0.938 | -0.001 | ✅ |
 | `gini_coef` | QUITA §6.1.8 | Text 1 · m₁=41.88268156 | formula | 0.304 | 0.304 | +0.000 | ✅ |
 | `gini_coef` | QUITA §6.1.8 | Text 2 · m₁=39.75742574 | formula | 0.351 | 0.351 | +0.000 | ✅ |
+| `gini_coef` | QUITA §6.1.8 | Text 1 | end-to-end | 0.304 | 0.305 | +0.001 | ✅ |
+| `gini_coef` | QUITA §6.1.8 | Text 2 | end-to-end | 0.351 | 0.355 | +0.004 | 🟡 |
 | `curve_length` | QUITA §6.1.10 | Text 1 · eq. (6.21) | formula | 129.356 | 129.356 | +0.000 | ✅ |
 | `curve_length` | QUITA §6.1.10 | Text 2 · eq. (6.21) | formula | 134.279 | 134.279 | +0.000 | ✅ |
+| `curve_length` | QUITA §6.1.10 | Text 1 | end-to-end | 129.356 | 127.356 | -2.000 | 🟡 |
+| `curve_length` | QUITA §6.1.10 | Text 2 | end-to-end | 134.279 | 131.279 | -3.000 | 🟡 |
 | `curve_length_r` | QUITA §6.1.11 | Text 1 · Lh=14.29145 | formula | 0.889 | 0.890 | +0.000 | ✅ |
 | `curve_length_r` | QUITA §6.1.11 | Text 2 · Lh=18.03607 | formula | 0.866 | 0.866 | +0.000 | ✅ |
+| `curve_length_r` | QUITA §6.1.11 | Text 1 | end-to-end | 0.889 | 0.888 | -0.002 | ✅ |
+| `curve_length_r` | QUITA §6.1.11 | Text 2 | end-to-end | 0.866 | 0.863 | -0.003 | ✅ |
 | `lambda_pa` | QUITA §6.1.7 | Text 1 · L·ln N/N, L=129.3559482; source 1.628 in log₁₀ → × ln 10 | formula | 3.749 | 3.749 | +0.000 | ✅ |
 | `lambda_pa` | QUITA §6.1.7 | Text 2 · L·ln N/N, L=134.2787065; source 1.5325 in log₁₀ → × ln 10 | formula | 3.529 | 3.529 | +0.000 | ✅ |
+| `lambda_pa` | QUITA §6.1.7 | Text 1 | end-to-end | 3.749 | 3.741 | -0.007 | ✅ |
+| `lambda_pa` | QUITA §6.1.7 | Text 2 | end-to-end | 3.529 | 3.492 | -0.037 | 🟡 |
 | `adjusted_modulus` | QUITA §6.1.13 | Text 1 · M=24.01416249; source 10.6594 in log₁₀ → / ln 10 | formula | 4.629 | 4.629 | +0.000 | ✅ |
 | `adjusted_modulus` | QUITA §6.1.13 | Text 2 · M=25.81931678; source 11.19973 in log₁₀ → / ln 10 | formula | 4.864 | 4.864 | +0.000 | ✅ |
+| `adjusted_modulus` | QUITA §6.1.13 | Text 1 | end-to-end | 4.629 | 4.568 | -0.062 | 🟡 |
+| `adjusted_modulus` | QUITA §6.1.13 | Text 2 | end-to-end | 4.864 | 4.760 | -0.104 | 🟡 |
 | `writers_view_alpha` | QUITA §6.2.3 | Text 1 · arccos(−0.374487816) | formula | 1.955 | 1.955 | +0.000 | ✅ |
 | `writers_view_alpha` | QUITA §6.2.3 | Text 2 · arccos(−0.269972586) | formula | 1.844 | 1.844 | +0.000 | ✅ |
+| `writers_view_alpha` | QUITA §6.2.3 | Text 1 | end-to-end | 1.955 | 1.955 | +0.001 | ✅ |
+| `writers_view_alpha` | QUITA §6.2.3 | Text 2 | end-to-end | 1.844 | 1.845 | +0.001 | ✅ |
 | `thematic_concentration` | QUITA §6.2.5 p.51 | Text 3 · Table 6.7 · h=5.5 | formula | 0.242 | 0.273 | +0.030 | ✅ |
 | `thematic_concentration` | QUITA §6.2.5 p.51 | Text 4 · Table 6.8 · h=6 | formula | 0.167 | 0.167 | +0.000 | ✅ |
+| `thematic_concentration` | QUITA §6.2.5 p.51 | Text 3 | end-to-end | 0.242 | 0.273 | +0.030 | 🟡 |
+| `thematic_concentration` | QUITA §6.2.5 p.51 | Text 4 | end-to-end | 0.167 | 0.133 | -0.033 | 🟡 |
 | `secondary_thematic_concentration` | QUITA §6.2.6 p.54 | Text 3 · Table 6.9 · h=5.5 | formula | 0.224 | 0.224 | +0.000 | ✅ |
 | `secondary_thematic_concentration` | QUITA §6.2.6 p.54 | Text 4 · Table 6.10 · h=6 | formula | 0.148 | 0.148 | +0.000 | ✅ |
+| `secondary_thematic_concentration` | QUITA §6.2.6 p.54 | Text 3 | end-to-end | 0.224 | 0.233 | +0.009 | 🟡 |
+| `secondary_thematic_concentration` | QUITA §6.2.6 p.54 | Text 4 | end-to-end | 0.148 | 0.140 | -0.008 | 🟡 |
 | `sent_len_mean` | Yule (1939) p.371 | Bacon · Table A · 936 sentences | formula | 48.450 | 48.454 | +0.004 | ✅ |
 | `sent_len_std` | Yule (1939) p.371 | Bacon · Table A · 936 sentences | formula | 32.380 | 32.376 | -0.004 | ✅ |
 | `activity_ratio` | QUITA §6.2.2 | Text 1 · 26 verbs / 14 adjectives | formula | 0.650 | 0.650 | +0.000 | ✅ |
 | `activity_ratio` | QUITA §6.2.2 | Text 2 · 35 verbs / 8 adjectives | formula | 0.814 | 0.814 | +0.000 | ✅ |
+| `activity_ratio` | QUITA §6.2.2 | Text 1 | end-to-end | 0.650 | 0.485 | -0.165 | 🟡 |
+| `activity_ratio` | QUITA §6.2.2 | Text 2 | end-to-end | 0.814 | 0.706 | -0.108 | 🟡 |
 | `arc_len_mean` | Jing & Liu (2015) p.164 | Figure 3 · 'Mr. Nixon was to…' | formula | 1.167 | 1.167 | +0.000 | ✅ |
 | `arc_len_mean` | Liu (2008) eq. (1) | 'I actually live in Beijing' · 5/4 | formula | 1.250 | 1.250 | +0.000 | ✅ |
 | `parse_depth_mean` | Jing & Liu (2015) p.164 | Figure 3 · MHD = 12/6 | formula | 2.000 | 2.000 | +0.000 | ✅ |
@@ -213,11 +248,21 @@ These rows do not depend on the language and give the same result in both. A key
 
 **`ttr` (Text 2 · V/N = 121/202) note:** The source's own counts (V=121, N=202) give 121/202 = 0.599; the source truncated that result instead of rounding it and printed 0.59 (rounded to two decimals it is 0.60). The tool's value follows the arithmetic; the difference is 1.5% of the published value and exceeds the tolerance for this reason alone. It counts as a match because the tool's value agrees with the calculation from the source's own numbers.
 
+**`hapax_token_ratio`, `repeat_rate`, `gini_coef`, `curve_length`, `lambda_pa`, `adjusted_modulus` deviation:** Text 2: QUITA splits hyphenated words and 's, tlf does not (N 199, 202 in the manual).
+
+**`repeat_rate`, `curve_length`, `adjusted_modulus` deviation:** Text 1: QUITA splits hyphenated words and 's, tlf does not (N 176, 179 in the manual).
+
 **`thematic_concentration` (Text 3 · Table 6.7 · h=5.5) note:** The source's calculation (p.51) adds two terms: 2·(3·7)/198 = 42/198 and 2·(1·6)/198 = 12/198. The source dropped the factor 2 in the second term and printed 48/198 = 0.242424. Its own inputs give 54/198 = 0.272727, which is the tool's value.
 
 **`thematic_concentration`, `secondary_thematic_concentration` note:** QUITA picks the thematic words by hand (p.50); the row gives the words their real parts of speech, and the tool picks the same words.
 
+**`thematic_concentration`, `secondary_thematic_concentration` deviation:** Text 3: QUITA picks the thematic words by hand, tlf by part-of-speech tag; tlf counts lemmas.
+
+**`thematic_concentration`, `secondary_thematic_concentration` deviation:** Text 4: tlf counts lemmas, the manual word forms; with word forms the value is the same.
+
 **`sent_len_mean`, `sent_len_std` note:** Yule decides sentences by grammatical completeness (pp.363–364); the row checks the formula with the mid-values of his 5-word classes.
+
+**`activity_ratio` deviation:** tlf counts VERB only, not AUX; QUITA's tagger counts be/have as verbs too.
 
 ### 🔍 Open — verifiable, not yet verified
 

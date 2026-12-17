@@ -115,13 +115,39 @@ def test_aritmetik_istisnasi_quita_ttr():
 
     İstisna yalnız gerekçe yazılıysa ve bizim değer kaynağın kendi aritmetiğini veriyorsa işler.
     """
-    from scripts.generate_verification_report import BIREBIR, rapor_satirlari
-    ttr = [s for s in rapor_satirlari("tr") if s["anahtar"] == "ttr" and s["beklenen"] == 0.59]
+    from scripts.generate_verification_report import BIREBIR, FORMUL, rapor_satirlari
+    ttr = [s for s in rapor_satirlari("tr")
+           if s["anahtar"] == "ttr" and s["beklenen"] == 0.59 and s["tur"] == FORMUL]
     assert len(ttr) == 1
     s = ttr[0]
     assert s["durum"] == BIREBIR and s["gerekce"]
     assert not math.isclose(s["bizim"], s["beklenen"], rel_tol=0.01)   # tolerans dışı
     assert s["bizim"] == pytest.approx(121 / 202, abs=1e-3)
+
+
+def test_quita_uctan_uca_dosyasi_tam():
+    """QUITA'nın dört metninde 34 uçtan uca değer, yalnız sayı olarak depoda (2026-12-17, Efe)."""
+    import json
+
+    from scripts.generate_verification_report import QUITA_UU_DOSYASI
+    veri = json.loads(QUITA_UU_DOSYASI.read_text(encoding="utf-8"))
+    assert sorted(veri) == ["text1", "text2", "text3", "text4"]
+    assert sum(len(v) for v in veri.values()) == 34
+
+
+def test_quita_uctan_uca_guncel():
+    """Metinler depo dışında varsa tlf'nin değerleri depodaki sayılarla aynı olmalı; metinler
+    telif nedeniyle depoda yok, yoksa test atlanır (2026-12-17, Efe)."""
+    import json
+
+    from scripts.generate_verification_report import (
+        QUITA_UU_DOSYASI,
+        quita_metinleri_var,
+        quita_uctan_uca_hesapla,
+    )
+    if not quita_metinleri_var():
+        pytest.skip("QUITA metinleri yok (TLF_QUITA_METINLERI)")
+    assert quita_uctan_uca_hesapla() == json.loads(QUITA_UU_DOSYASI.read_text(encoding="utf-8"))
 
 
 def test_rapor_guncel():

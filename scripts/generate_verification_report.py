@@ -16,7 +16,9 @@ testler ayrışamaz.
 
 from __future__ import annotations
 
+import json
 import math
+import os
 from pathlib import Path
 from typing import Any
 
@@ -1150,6 +1152,95 @@ for _anahtar, (_bolum, _b1, _b2, _o1, _o2) in _QUITA_ORNEKLER.items():
     ])
 
 
+# ── QUITA örnek metinleri uçtan uca (2026-12-17, Efe) ──────────────────
+#
+# Formül satırları kılavuzun sıklık dağılımını fonksiyona verir; bu satırlar metnin kendisini
+# tlf'den geçirir (lang="en", varsayılan sözcük ve tümce kuralı, hiçbir şey değiştirilmeden).
+# Metinler kılavuzda yayımlı: Text 1 ve 2 (Orwell) §15.1–15.2 s.98, Text 3 (Hardy) §15.4 s.105,
+# Text 4 (Sigerson) §15.5 s.105–106. Orwell metinleri telifli olduğu için hiçbir metin depoya
+# girmez (Efe, 2026-09-24; 2026-12-17). Betik metinleri depo dışından okur
+# (``TLF_QUITA_METINLERI``, yoksa deponun yanındaki ``tlf-kaynaklar/quita-metinleri``). tlf'nin
+# bu metinlerde ürettiği değerler yalnız sayı olarak ``tests/veri/quita_uctan_uca.json``'da durur:
+# metin yoksa rapor oradan üretilir, metin varsa değerler yeniden hesaplanıp dosya güncellenir;
+# ``test_quita_uctan_uca_guncel`` ikisinin ayrışmadığını sınar (metin yoksa atlanır).
+QUITA_METIN_DIZINI = Path(os.environ.get(
+    "TLF_QUITA_METINLERI",
+    Path(__file__).resolve().parents[2] / "tlf-kaynaklar" / "quita-metinleri"))
+QUITA_UU_DOSYASI = Path(__file__).resolve().parents[1] / "tests" / "veri" / "quita_uctan_uca.json"
+_QUITA_UU_ANAHTARLAR = {1: list(_QUITA_ORNEKLER) + ["activity_ratio"],
+                        2: list(_QUITA_ORNEKLER) + ["activity_ratio"],
+                        3: ["thematic_concentration", "secondary_thematic_concentration"],
+                        4: ["thematic_concentration", "secondary_thematic_concentration"]}
+_QUITA_UU_ONBELLEK: dict[str, dict[str, float]] = {}
+
+
+def quita_metinleri_var() -> bool:
+    return all((QUITA_METIN_DIZINI / f"text{no}.txt").is_file() for no in _QUITA_UU_ANAHTARLAR)
+
+
+def quita_uctan_uca_hesapla() -> dict[str, dict[str, float]]:
+    """Dört metni tlf'den geçirir; ``{"text1": {anahtar: değer}, …}``."""
+    sonuc = {}
+    for no, anahtarlar in _QUITA_UU_ANAHTARLAR.items():
+        metin = (QUITA_METIN_DIZINI / f"text{no}.txt").read_text(encoding="utf-8")
+        oz = tlf.analyze(metin, lang="en", warn=False)
+        sonuc[f"text{no}"] = {a: oz[a] for a in anahtarlar}
+    return sonuc
+
+
+def _quita_uu(no: int, anahtar: str) -> float:
+    if not _QUITA_UU_ONBELLEK:
+        if quita_metinleri_var():
+            _QUITA_UU_ONBELLEK.update(quita_uctan_uca_hesapla())
+        else:
+            _QUITA_UU_ONBELLEK.update(json.loads(QUITA_UU_DOSYASI.read_text(encoding="utf-8")))
+    return _QUITA_UU_ONBELLEK[f"text{no}"][anahtar]
+
+
+def _tire_gerekcesi(no: int) -> dict[str, str]:
+    n_tlf, n_q = {1: (176, 179), 2: (199, 202)}[no]
+    return _iki(f"Text {no}: QUITA tireli sözcükleri ve 's'yi ayırır, tlf ayırmaz (N {n_tlf}, kılavuzda "
+                f"{n_q}).",
+                f"Text {no}: QUITA splits hyphenated words and 's, tlf does not (N {n_tlf}, {n_q} in "
+                "the manual).")
+
+
+_QUITA_UU_GEREKCE: dict[tuple[str, int], dict[str, str]] = {
+    **{(a, no): _tire_gerekcesi(no) for a, no in (
+        ("lambda_pa", 2), ("gini_coef", 2), ("hapax_token_ratio", 2), ("repeat_rate", 1),
+        ("repeat_rate", 2), ("curve_length", 1), ("curve_length", 2), ("adjusted_modulus", 1),
+        ("adjusted_modulus", 2))},
+    **dict.fromkeys((("activity_ratio", 1), ("activity_ratio", 2)), _iki(
+        "tlf yalnız VERB sayar, AUX'u saymaz; QUITA'nın etiketleyicisi be/have'i de eylem sayar.",
+        "tlf counts VERB only, not AUX; QUITA's tagger counts be/have as verbs too.")),
+    **dict.fromkeys((("thematic_concentration", 3), ("secondary_thematic_concentration", 3)), _iki(
+        "Text 3: QUITA konu sözcüklerini elle seçer, tlf sözcük türü etiketinden; tlf sözlükbirim sayar.",
+        "Text 3: QUITA picks the thematic words by hand, tlf by part-of-speech tag; tlf counts lemmas.")),
+    **dict.fromkeys((("thematic_concentration", 4), ("secondary_thematic_concentration", 4)), _iki(
+        "Text 4: tlf sözlükbirim sayar, kılavuz sözcük biçimi; sözcük biçimiyle değer aynıdır.",
+        "Text 4: tlf counts lemmas, the manual word forms; with word forms the value is the same.")),
+}
+_QUITA_UU_BEKLENEN: dict[tuple[str, int], tuple[str, float]] = {
+    **{(a, 1): (b[0], b[1]) for a, b in _QUITA_ORNEKLER.items()},
+    **{(a, 2): (b[0], b[2]) for a, b in _QUITA_ORNEKLER.items()},
+    ("activity_ratio", 1): ("§6.2.2", _quita_activity(26, 14)),
+    ("activity_ratio", 2): ("§6.2.2", _quita_activity(35, 8)),
+    ("thematic_concentration", 3): ("§6.2.5 p.51", 0.242424),
+    ("thematic_concentration", 4): ("§6.2.5 p.51", 0.166667),
+    ("secondary_thematic_concentration", 3): ("§6.2.6 p.54", 0.223864),
+    ("secondary_thematic_concentration", 4): ("§6.2.6 p.54", 0.147727),
+}
+
+for _no, _anahtarlar in _QUITA_UU_ANAHTARLAR.items():
+    for _anahtar in _anahtarlar:
+        _bolum, _beklenen = _QUITA_UU_BEKLENEN[(_anahtar, _no)]
+        KARSILASTIRMALAR.setdefault(_anahtar, []).append(Karsilastirma(
+            f"QUITA {_bolum}",
+            f"Text {_no}",
+            _beklenen, (lambda a=_anahtar, n=_no: _quita_uu(n, a)),
+            gerekce=_QUITA_UU_GEREKCE.get((_anahtar, _no), ""), tur=UCTAN_UCA))
+
+
 # ── dizge karşılaştırmaları ───────────────────────────────────────────
 #
 # Sayı değil bölütleme sınanıyor. Seslem sayısı ünlü sayımından gelir; bu
@@ -1251,6 +1342,7 @@ karşılaştırır. Durumların, toleransın ve kanıt türlerinin anlamı:
 
 ✅ örtüşen · 🟡 belgelenmiş sapma · 🔍 açık · ❌ uyuşmazlık · ⚪ yalın tanım ·
 ⚫ etiket oranı · 🔧 araca özgü · 📐 kalibre edilmiş. Tolerans: yayımlanan değerin %1'i, kaynağın bastığı ondalıkta eşitlik ya da kaynağın kendi girdilerinin verdiği sonuç.
+QUITA kılavuzundaki örnek metinler telif nedeniyle depoda yoktur; kılavuzda yayımlıdır (§15.1–15.2, s.98; §15.4–15.5, s.105–106).
 
 Sayılar testlerin denetlediği karşılaştırma tablosundan üretilir; rapor elle düzenlenmez.
 
@@ -1269,6 +1361,7 @@ source it rests on**. What the statuses, the tolerance and the kinds of evidence
 
 ✅ match · 🟡 documented deviation · 🔍 open · ❌ mismatch · ⚪ plain definition ·
 ⚫ tag ratio · 🔧 tool-specific · 📐 calibrated. Tolerance: 1% of the published value, equality at the decimals the source printed, or the result of the source's own inputs.
+The sample texts of the QUITA manual are not in the repository for copyright reasons; they are published in the manual (§15.1–15.2, p.98; §15.4–15.5, pp.105–106).
 
 The numbers are generated from the comparison table the tests check; the report is not
 edited by hand.
@@ -1612,6 +1705,13 @@ def uret(dil: str = "tr") -> str:
 DOSYA_ADI = {"tr": "dogrulama-raporu.md", "en": "verification-report.md"}
 
 if __name__ == "__main__":
+    # Metinler varsa tlf'nin QUITA değerleri yenilenir; yoksa depodaki sayılar kullanılır.
+    if quita_metinleri_var():
+        QUITA_UU_DOSYASI.write_text(json.dumps(quita_uctan_uca_hesapla(), indent=1) + "\n",
+                                    encoding="utf-8")
+        print(f"Yazildi: {QUITA_UU_DOSYASI}")
+    else:
+        print(f"QUITA metinleri yok ({QUITA_METIN_DIZINI}); {QUITA_UU_DOSYASI.name} kullanildi")
     belgeler = Path(__file__).resolve().parents[1] / "docs"
     belgeler.mkdir(exist_ok=True)
     for _dil, _ad in DOSYA_ADI.items():
