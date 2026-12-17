@@ -76,9 +76,10 @@ _PARAGRAF_BITIRIR = {"complex": True, "basic": True, "kincaid": False, "cetinkay
 # ``Postmodern(!?) bir yorum``, ``bu iş (?) bitti``, ``(...)``; yazarın şaşkınlığını, kuşkusunu ya da
 # atlanan bir bölümü gösterir; tek nokta ``(.)`` da (2026-12-17, Efe). Ardından aynı satırda büyük harf
 # gelse de bitmez; satır sonu gelirse biter. Ayraçtan sonra işaret gelirse
-# karar o işaretindir (nokta bitirir, virgül sürdürür). Yalnız aynı satırda kapanan ayraç sayılır;
-# kapanmayan ayraç hiçbir şeyi etkilemez (``_ayrac_haritasi``). İki genel kuralda; formül kuralları
-# işareti işaret olarak sayar (Çetinkaya'da ayraç zaten tümce bitirir).
+# karar o işaretindir (nokta bitirir, virgül sürdürür). Yalnız aynı satırda ve en çok 80 sözcük
+# içinde kapanan ayraç sayılır; kapanmayan ayraç hiçbir şeyi etkilemez (``_ayrac_haritasi``). İki
+# genel kuralda; formül kuralları işareti işaret olarak sayar (Çetinkaya'da ayraç zaten tümce
+# bitirir).
 _AYRAC_ISARETI = {"complex": True, "basic": True, "kincaid": False, "cetinkaya": False,
                   "anderson": False}
 # Ayraçta sözcük varsa içindeki hiçbir işaret tümce bitirmez (2026-12-17, Efe). Ayraç tümce bitiren
@@ -295,6 +296,12 @@ def _bosluksuz_sinirlar(surface_tokens: list[str], sinirlar: list[int],
     return kalkan
 
 
+# Ayraç en çok bu kadar sözcük içinde kapanmalı (2026-12-17, Efe). Satır sonu olmayan metinde (UD
+# belgeleri, tek satırlık romanlar) kapanmayan bir ayraç çok ileride başka bir kapanışla eşleşip
+# yüzlerce tümceyi birleştiriyordu.
+_AYRAC_EN_COK_SOZCUK = 80
+
+
 def _ayrac_haritasi(surface_tokens: list[str], satirlar: frozenset[int],
                     paragraflar: frozenset[int]) -> dict[int, tuple[int, int, bool]]:
     """Aynı satırda kapanan ayraçların içindeki tokenlar: indeks → (açılış, kapanış, ayraçta
@@ -302,8 +309,9 @@ def _ayrac_haritasi(surface_tokens: list[str], satirlar: frozenset[int],
     2026-12-17, Efe).
 
     Ayraç ``(`` ile açılır, ``)`` ile kapanır. Eşi olmayan kapanış ayraç sayılmaz (``1)`` gibi
-    liste işaretleri). Kapanmayan ya da başka satırda kapanan ayraç hiçbir şeyi etkilemez;
-    açık ayraçlar paragraf sonunda unutulur."""
+    liste işaretleri). Kapanmayan, başka satırda ya da ``_AYRAC_EN_COK_SOZCUK``tan çok sözcük
+    sonra kapanan ayraç hiçbir şeyi etkilemez: metin ayraç yokmuş gibi işlenir. Açık ayraçlar
+    paragraf sonunda unutulur."""
     yigin: list[int] = []
     harita: dict[int, tuple[int, int, bool]] = {}
     for i, token in enumerate(surface_tokens):
@@ -311,10 +319,10 @@ def _ayrac_haritasi(surface_tokens: list[str], satirlar: frozenset[int],
             yigin.append(i)
         elif token == ")" and yigin:
             k = yigin.pop()
-            if not any(x in satirlar for x in range(k, i)):
-                sozlu = any(any(c.isalnum() for c in t) for t in surface_tokens[k + 1:i])
+            sozcuk = sum(1 for t in surface_tokens[k + 1:i] if any(c.isalnum() for c in t))
+            if sozcuk <= _AYRAC_EN_COK_SOZCUK and not any(x in satirlar for x in range(k, i)):
                 for x in range(k + 1, i):
-                    harita.setdefault(x, (k, i, sozlu))
+                    harita.setdefault(x, (k, i, sozcuk > 0))
         if i in paragraflar:
             yigin = []
     return harita

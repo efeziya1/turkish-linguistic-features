@@ -202,8 +202,8 @@ Aşağıdaki tabloda iki kuralın sonucu yan yana verilmiştir.
     `köylerini (Köy sözünü de çekinerek yazıyorum.) gezsek bile…` tek tümcedir.
     `İhtiyar – (Yavaş yavaş Kaymakam'a yaklaşır.) Ne oluyor beyefendi?` iki tümcedir.
 
-    Ayraç kuralları yalnız aynı satırda kapanan ayraçta uygulanır. Kapanmayan ayraç hiçbir şeyi
-    etkilemez. `1)` gibi liste işaretleri ayraç sayılmaz.
+    Ayraç kuralları yalnız aynı satırda ve en çok 80 sözcük içinde kapanan ayraçta uygulanır.
+    Kapanmayan ayraç hiçbir şeyi etkilemez. `1)` gibi liste işaretleri ayraç sayılmaz.
 
     Kapanış tırnağı önceki tümcede kalır, açılış tırnağı sonraki tümceye geçer. Düz tırnak (`"`,
     `'`) hem açar hem kapar. Önünde boşluk olup arkasında olmayan düz tırnak açılış sayılır.

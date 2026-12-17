@@ -200,8 +200,8 @@ of the corpus and have a few known errors. The table below gives the result of b
     spelling rules show this. `köylerini (Köy sözünü de çekinerek yazıyorum.) gezsek bile…` is one
     sentence. `İhtiyar – (Yavaş yavaş Kaymakam'a yaklaşır.) Ne oluyor beyefendi?` is two.
 
-    The bracket rules apply only to brackets that close on the same line. A bracket that never
-    closes changes nothing. List markers such as `1)` are not brackets.
+    The bracket rules apply only to brackets that close on the same line and within 80 words. A
+    bracket that never closes changes nothing. List markers such as `1)` are not brackets.
 
     A closing quote stays in the sentence before it, an opening quote moves to the sentence
     after it. A straight quote (`"`, `'`) can open or close. A straight quote with a space before

@@ -51,7 +51,7 @@ against 0.4.0. `FeatureParams(sentence_rule="complex")` is the closest to the ru
   When the brackets close after `.` `?` `!` or `…` and a word with a capital follows, the
   sentence ends after the brackets (`İhtiyar – (Yavaş yavaş Kaymakam'a yaklaşır.) Ne oluyor
   beyefendi?` is two sentences). `basic` counts a sentence in brackets separately.
-- **Bracket rules apply only to brackets closed on the same line.** A bracket that never closes
+- **Bracket rules apply only to brackets closed on the same line and within 80 words.** A bracket that never closes
   changes nothing, and list markers such as `1)` are not brackets. Formulas with a sentence rule
   of their own (Çetinkaya-Uzun ends a sentence at brackets) are not affected.
 - **A line break ends the sentence before a lowercase word** (`complex` rule): after `?`, `!`

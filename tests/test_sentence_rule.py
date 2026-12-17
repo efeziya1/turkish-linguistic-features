@@ -164,6 +164,14 @@ def test_ayrac_yalniz_ayni_satirda(metin, beklenen, kume):
     assert _say(metin, kume) == beklenen
 
 
+@pytest.mark.parametrize("sozcuk, beklenen", [(79, 1), (80, 1), (81, 2)])
+def test_ayrac_en_cok_80_sozcuk(sozcuk, beklenen):
+    """80'den çok sözcük sonra kapanan ayraç ayraç sayılmaz, metin ayraç yokmuş gibi işlenir
+    (2026-12-17, Efe)."""
+    metin = "Ali geldi (" + "kelime " * (sozcuk - 1) + "bitti.) sonra gitti."
+    assert _say(metin, "complex") == beklenen
+
+
 @pytest.mark.parametrize("toks, metin, complex_, basic", [
     (["Bu", "önemli", "(", "!", ")", "adamları", "zapt", "eder", "."],
      "Bu önemli (!) adamları zapt eder.", 1, 1),
