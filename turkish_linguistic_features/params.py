@@ -139,7 +139,7 @@ DEFAULT_PARAMS = FeatureParams()
 # uzunluğu dağılımının 15. ve 85. yüzdeliğinden türetildi (2026-10-06; 0.4.0 ile 2026-11-30'da,
 # yeni tümce kuralıyla 2026-12-09'da, 0.5.0'ın basic varsayılanıyla 2026-12-15'te, boşluksuz
 # birimde tümce bitirmeyen kuralla 2026-12-16'da, basic'e eklenen boş satır ve ayraç kurallarıyla
-# 2026-12-17'de yeniden ölçüldü; TR: 137 yazar / 4.321 yazı / 200.477 cümle, EN: 30 yazar /
+# 2026-12-17'de yeniden ölçüldü; TR: 137 yazar / 4.321 yazı / 200.481 cümle, EN: 30 yazar /
 # 1.485 yazı / 52.896 cümle).
 # Yöntem ve ham yüzdelik tablosu: `docs/esik-kalibrasyonu.md`; betikler: `scripts/esik_kalibrasyonu/`.
 SENT_THRESHOLDS_BY_LANG: dict[str, tuple[int, int]] = {

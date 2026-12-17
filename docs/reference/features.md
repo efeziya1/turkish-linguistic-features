@@ -139,8 +139,8 @@ published is a separate question — see the
 | `lambda_pa` | length-normalized curve length | Higher = a richer vocabulary; it also reflects how neighboring frequencies relate, so texts with the same TTR can differ. | `L * ln(N) / N` | at least 1 word | QUITA §6.1.7; Popescu, Čech & Altmann (2011) |
 | `adjusted_modulus` | distance from the h-point to the curve ends |  | `sqrt((f(1) / h)^2 + (V / h)^2) / ln(N)` | at least 2 words | QUITA §6.1.13 |
 | `writers_view_alpha` | angle at the h-point, in radians |  | `arccos(-((h - 1) * (f(1) - h) + (h - 1) * (V - h)) / (sqrt((h - 1)^2 + (f(1) - h)^2) * sqrt((h - 1)^2 + (V - h)^2))), in radians` | at least 1 word; undefined when the h-point meets a curve end | Popescu, Mačutek & Altmann (2009) eq. 4.5 |
-| `thematic_concentration` | weight of lexical words above the h-point | Higher = the text is more focused on its topic: some content words are used as often as the most common function words. | `sum(2 * (h - r') * f(r')) / (h * (h - 1) * f(1)), r' < h` | at least 2 types, one of them repeated | QUITA §6.2.5; thematic words = lexical words (NOUN, PROPN, VERB, ADJ, ADV), QUITA pp.50-51 leaves the choice to the researcher |
-| `secondary_thematic_concentration` | weight of lexical words up to rank 2h |  | `sum((2 * h - r') * f(r')) / (h * (2 * h - 1) * f(1)), r' <= 2 * h` | at least 1 word | QUITA §6.2.6; thematic words as in thematic_concentration |
+| `thematic_concentration` | weight of lexical words above the h-point | Higher = the text is more focused on its topic: some content words are used as often as the most common function words. | `sum(2 * (h - r') * f(r')) / (h * (h - 1) * f(1)), r' < h; h = h-point of the lemma distribution` | at least 2 types, one of them repeated | QUITA §6.2.5; thematic words = lexical words (NOUN, PROPN, VERB, ADJ, ADV), QUITA pp.50-51 leaves the choice to the researcher. Counted on lemmas with their own h-point, as Čech, Popescu & Altmann (2013) p.5 (word forms give TC = 0, p.8) and Čech, Garabík & Altmann (2015) p.218 advise; QUITA's examples use word forms |
+| `secondary_thematic_concentration` | weight of lexical words up to rank 2h |  | `sum((2 * h - r') * f(r')) / (h * (2 * h - 1) * f(1)), r' <= 2 * h; h as in thematic_concentration` | at least 1 word | QUITA §6.2.6; thematic words and lemmas as in thematic_concentration |
 | `zipf_exponent` | Zipf slope | Higher = frequency more concentrated on the few most frequent words. | `abs(slope) of the least-squares fit ln f(r) ~ ln r` | at least 10 distinct words | Piantadosi (2014) eq. (1); the same source criticizes estimating r and f(r) from the same corpus |
 | `zipf_r2` | fit quality of the Zipf line |  | `R^2 of the zipf_exponent fit` | at least 10 distinct words, not all equally frequent | Piantadosi (2014) eq. (1); the same source criticizes estimating r and f(r) from the same corpus |
 | `zipf_mandelbrot_q` | Zipf-Mandelbrot shift |  | `q minimizing the residual of the least-squares fit ln f(r) ~ ln(r + q), q = 0, 0.1 … 10` | at least 10 distinct words | Piantadosi (2014) eq. (2); the same source criticizes estimating r and f(r) from the same corpus |
@@ -195,7 +195,7 @@ published is a separate question — see the
 | `pos_intj_ratio` | share of INTJ words |  | `tag count / words` | at least 1 word | de Marneffe et al. (2021) Table 1 (UPOS tag set) |
 | `pronoun_ratio` | share of pronoun words |  | `PRON / words` | at least 1 word | Deutsch, Jasbi & Shieber (2020) Table 6 "pronouns per word", listed among existing features; original source not traced |
 | `verb_dist_mean` | mean word gap between consecutive verbs |  | `mean difference of VERB positions` | at least 2 verbs | QUITA §6.2.1 |
-| `activity_ratio` | activity Q | Higher = more verbs than adjectives (an active, eventful style); lower = a more descriptive style. | `VERB / (VERB + ADJ)` | at least 1 verb or adjective | QUITA §6.2.2 |
+| `activity_ratio` | activity Q | Higher = more verbs than adjectives (an active, eventful style); lower = a more descriptive style. | `VERB / (VERB + ADJ)` | at least 1 verb or adjective | QUITA §6.2.2; VERB only, AUX left out, unlike QUITA's tagger: the indicator depends on including copula, auxiliary or modal verbs (Popescu, Mačutek & Altmann (2009) pp.171-172), and spaCy's Turkish AUX also covers the question particle mi and değil |
 | `posddev` | how uneven the POS distribution is |  | `sqrt(sum((x - mean(x))^2) / 12), x = each of the 12 pos_*_ratio values` | at least 1 word | Deutsch, Jasbi & Shieber (2020) Definition 3.3 (POSDdev); computed over ratios, 12 UD tags |
 | `posdiv` | how much sentences differ from the document in POS make-up |  | `mean(D_KL(P_s ‖ P_d)), P_s = POS shares of a sentence, P_d = POS shares of the text` | at least 1 word | Deutsch, Jasbi & Shieber (2020) Definition 3.4 (POSdiv); natural logarithm (nats), the source does not state the base |
 
@@ -388,7 +388,7 @@ Created only when you pass `custom_ngrams` to `analyze()`.
 
 ## Bibliography
 
-67 works. Every citation above names at least one of these verbatim, and every entry here is named by at least one citation or a page of these docs — both directions are tested.
+68 works. Every citation above names at least one of these verbatim, and every entry here is named by at least one citation or a page of these docs — both directions are tested.
 
 **Akana**
 :   Akana — a Rust port of the Zemberek morphological analyzer, with Python bindings (Altai Yapay Zeka Teknolojileri A.Ş.). Version 0.12.0. github.com/altaidevorg/akana
@@ -422,6 +422,9 @@ Created only when you pass `custom_ngrams` to `analyze()`.
 
 **Čech, Garabík & Altmann (2015)**
 :   Čech, R., Garabík, R., & Altmann, G. (2015). Testing the thematic concentration of text. Journal of Quantitative Linguistics, 22(3), 215–232. DOI 10.1080/09296174.2015.1037157
+
+**Čech, Popescu & Altmann (2013)**
+:   Čech, R., Popescu, I.-I., & Altmann, G. (2013). Methods of analysis of a thematic concentration of the text. Czech and Slovak Linguistic Review, 1/2013, 4–21.
 
 **Çetinkaya (2010)**
 :   Çetinkaya, G. (2010). Türkçe metinlerin okunabilirlik düzeylerinin tanımlanması ve sınıflandırılması [Unpublished doctoral dissertation]. Ankara Üniversitesi, Sosyal Bilimler Enstitüsü. Advisor: Leylâ Uzun. 252 pp. hdl:20.500.12812/519962
@@ -562,7 +565,7 @@ Created only when you pass `custom_ngrams` to `analyze()`.
 :   Somers, H. H. (1966). Statistical methods in literary analysis. In J. Leed (Ed.), The Computer and Literary Style: Introductory Essays and Studies (Kent Studies in English 2, pp. 128–140). Kent, OH: Kent State University Press. The pages are from the reference list of Torruella & Capsada (2013), which names the editor Leeds; editor, title and series were verified from library catalogues. The primary source could not be obtained.
 
 **This library's threshold calibration**
-:   This library's own measurement, not a published source. short_sent_threshold and long_sent_threshold were derived from the 15th and 85th percentiles of the sentence-length distribution of newspaper columns under the default sentence and word rules: TR 137 columnists / 4,321 articles / 200,477 sentences, EN 30 columnists / 1,485 articles / 52,896 sentences. Method and raw percentile table: docs/threshold-calibration.md.
+:   This library's own measurement, not a published source. short_sent_threshold and long_sent_threshold were derived from the 15th and 85th percentiles of the sentence-length distribution of newspaper columns under the default sentence and word rules: TR 137 columnists / 4,321 articles / 200,481 sentences, EN 30 columnists / 1,485 articles / 52,896 sentences. Method and raw percentile table: docs/threshold-calibration.md.
 
 **Torruella & Capsada (2013)**
 :   Torruella, J., & Capsada, R. (2013). Lexical statistics and tipological structures: A measure of lexical richness. Procedia - Social and Behavioral Sciences, 95, 447–454. DOI 10.1016/j.sbspro.2013.10.668

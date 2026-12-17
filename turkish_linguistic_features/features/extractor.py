@@ -138,7 +138,7 @@ def _lemma_pos(lemma_tokens: list[str],
                pos_data: list[tuple[str, str]]) -> list[tuple[str, str]]:
     """``thematic_concentration`` için **lemma → POS** listesi.
 
-    ``frequency_structure`` lemma sıklıklarıyla çalışır, ``pos_data`` ise yüzey
+    TC ve STC lemma sıklıklarıyla çalışır, ``pos_data`` ise yüzey
     biçim taşır; ikisi doğrudan eşleşmez ve lemma "kitap" ``pos_data``'da
     bulunamadığı için TC sessizce 0 çıkardı (2026-09-16, Efe). Çözüm:
     ``pos_data``'dan ``NON_WORD_POS`` atılır — kalan etiketler ``lemma_tokens``
@@ -359,40 +359,41 @@ def _extract_features(
         feats.update(msttr(kucuk_kelimeler, params.msttr_segment_size))
         feats.update(lexical_density(wv.pos))
 
-    # ── frequency_structure (19) — lemma sıklıkları ───────────────────
-    # Birim h-point ailesinde tek olmak zorunda: TC h-point'i kullanıyor. Zipf ölçüleri
-    # (2026-10-26, Efe: içeriğe göre bu grupta, değerleri değişmez) sözcük biçimi sıklığından.
-    # Kısalık yasası da sözcük biçimi sayar (Popescu et al. 2009 s.199 "word forms");
-    # hece, hece anahtarlarıyla aynı yoldan (2026-12-02, Efe).
+    # ── frequency_structure (19) ──────────────────────────────────────
+    # Sözcük biçimi sıklıkları (2026-12-17, Efe): h-point ailesinin 11 ölçüsü, kaynakları gibi
+    # (Popescu & Altmann 2006; Popescu vd. 2009; Popescu, Čech & Altmann 2011; QUITA). Zipf ölçüleri
+    # (2026-10-26) ve kısalık yasası (Popescu et al. 2009 s.199 "word forms") da sözcük biçimi
+    # sayar; hece, hece anahtarlarıyla aynı yoldan (2026-12-02, Efe). Konu yoğunlaşması (TC, STC)
+    # lemma sayar ve h-point'ini lemma dağılımından alır (Čech, Popescu & Altmann 2013 s.5; Čech,
+    # Garabík & Altmann 2015 s.218).
     if istiyor("frequency_structure"):
         feats.update(zipf(freqs))
         feats.update(zipf_mandelbrot(freqs))
         feats.update(brevity_law(kucuk_kelimeler, heceler,
                                  params.brevity_window))
-        lemma_pos = _lemma_pos(wv.lemmas, wv.pos)
-        lemmalar = [lem for lem, _ in lemma_pos]
-        l_freqs, l_N, l_V, l_items = rank_word_freq_table(lemmalar, lang)
         # Measures built on h and L get the unrounded values; only the outputs are rounded
         # (2026-12-10, Efe), as for rr_mcintosh below.
-        h = _h_point_unrounded(l_freqs)
-        f1 = int(l_freqs[0]) if l_V else 0
-        feats["h_point"] = h_point(l_freqs)
-        feats.update(vocab_richness_r1(l_freqs, l_N, h))
-        feats.update(vocab_richness_r4(l_freqs, l_N, l_V))
-        rr = repeat_rate(l_freqs, l_N)
-        feats.update(rr)
-        # Unrounded RR: the rounded one put rr_mcintosh above 1 (1.000001) when every lemma
+        h = _h_point_unrounded(freqs)
+        f1 = int(freqs[0]) if V else 0
+        feats["h_point"] = h_point(freqs)
+        feats.update(vocab_richness_r1(freqs, N, h))
+        feats.update(vocab_richness_r4(freqs, N, V))
+        feats.update(repeat_rate(freqs, N))
+        # Unrounded RR: the rounded one put rr_mcintosh above 1 (1.000001) when every form
         # occurs once (2026-12-03, Efe).
-        feats.update(rr_mcintosh(_repeat_rate_unrounded(l_freqs, l_N), l_V))
-        feats.update(gini_coef(l_freqs, l_N, l_V))
-        egri = curve_length(l_freqs)
-        feats.update(egri)
-        feats.update(curve_length_indicator(l_freqs, h))
-        feats.update(lambda_pa(_curve_length_unrounded(l_freqs), l_N))
-        feats.update(adjusted_modulus(f1, l_V, h, l_N))
-        feats.update(writers_view(f1, l_V, h))
-        feats.update(thematic_concentration(l_items, lemma_pos, h, lang))
-        feats.update(secondary_thematic_concentration(l_items, lemma_pos, h, lang))
+        feats.update(rr_mcintosh(_repeat_rate_unrounded(freqs, N), V))
+        feats.update(gini_coef(freqs, N, V))
+        feats.update(curve_length(freqs))
+        feats.update(curve_length_indicator(freqs, h))
+        feats.update(lambda_pa(_curve_length_unrounded(freqs), N))
+        feats.update(adjusted_modulus(f1, V, h, N))
+        feats.update(writers_view(f1, V, h))
+        lemma_pos = _lemma_pos(wv.lemmas, wv.pos)
+        lemmalar = [lem for lem, _ in lemma_pos]
+        l_freqs, _, _, l_items = rank_word_freq_table(lemmalar, lang)
+        l_h = _h_point_unrounded(l_freqs)
+        feats.update(thematic_concentration(l_items, lemma_pos, l_h, lang))
+        feats.update(secondary_thematic_concentration(l_items, lemma_pos, l_h, lang))
 
     # ── sentence (10) ─────────────────────────────────────────────────
     if istiyor("sentence"):

@@ -189,16 +189,16 @@ Aşağıdaki tabloda iki kuralın sonucu yan yana verilmiştir.
     Alıntının içindeki tümceleri ayrı saymak için `basic` seçilmelidir.
 
     Ayraçta yalnız işaret varsa (`önemli(!)`, `Postmodern(!?)`, `bu iş (?)`, `(...)`) tümce
-    bitmez, ardından büyük harf gelse de (`ses çıkmadı (!) Benim de…`). Bu işaret yazarın
-    şaşkınlığını, kuşkusunu ya da atlanan bir bölümü gösterir. Üç noktanın üç yazımı (`(…)`,
-    `(...)`, `(. . .)`) aynı davranır; tek nokta `(.)` bu kurala girmez. Ayraçtan sonra noktalama
-    gelirse karar o işaretindir. Nokta bitirir, virgül sürdürür. Bu kural iki tümce kuralında da
-    geçerlidir.
+    bitmez, ardından aynı satırda büyük harf gelse de (`ses çıkmadı (!) Benim de…`). Bu işaret
+    yazarın şaşkınlığını, kuşkusunu ya da atlanan bir bölümü gösterir. Üç noktanın üç yazımı
+    (`(…)`, `(...)`, `(. . .)`) ve tek nokta `(.)` aynı davranır. Ayraçtan sonra noktalama gelirse
+    karar o işaretindir. Nokta bitirir, virgül sürdürür. Ayraçtan sonraki sözcük yeni bir satırın
+    başındaysa tümce biter. Bu kural iki tümce kuralında da geçerlidir.
 
     Ayraçta tümce varsa `basic` onu ayrı tümce sayar. Kalyoncu (2025, s.xii) da ara cümleyi ayrı
     tümce sayar. `complex`te ayracın içindeki hiçbir işaret tümceyi bitirmez. Ayraç tümce bitiren
     bir işaretle kapanıp ardından büyük harfle başlayan bir sözcük gelirse tümce ayraçtan sonra
-    biter. TDK Yazım Kılavuzu'nun iki örneği bunu gösterir.
+    biter. TDK Yazım Kuralları'ndaki iki örnek bunu gösterir.
     `köylerini (Köy sözünü de çekinerek yazıyorum.) gezsek bile…` tek tümcedir.
     `İhtiyar – (Yavaş yavaş Kaymakam'a yaklaşır.) Ne oluyor beyefendi?` iki tümcedir.
 
@@ -344,12 +344,12 @@ ayrı türdür. Bu, aracın tasarım kararıdır. Kaynağı başka birim kullana
 Bazı öznitelikler türü sözlükbirimle (İng. *lemma*) sayar. Bunlarda `kitap` ile `kitaplar`
 tek türdür.
 
-- **h-noktasına dayanan ölçüler.** `frequency_structure` grubundaki `h_point`, `gini_coef`,
-  `thematic_concentration` gibi ölçüler sözlükbirim sayar. Yüzey biçimle sayılsa metnin
-  konusu olan sözcük çekimli biçimlerine bölünürdü. Her biçimin sıklığı düşük kalır, ölçü de
-  konuyu göremezdi. Kaynak da bu amaçla yüzey biçimleri saymayı uygun bulmaz
-  (Čech, Garabík & Altmann 2015, s.218). Aynı gruptaki Zipf ve kısalık yasası ölçüleri yüzey
-  biçim sayar.
+- **Konu yoğunlaşması.** `thematic_concentration` ve `secondary_thematic_concentration`
+  sözlükbirim sayar ve h-noktasını sözlükbirimlerin dağılımından alır. Yüzey biçimle sayılsa
+  metnin konusu olan sözcük çekimli biçimlerine bölünürdü. Her biçimin sıklığı düşük kalır, ölçü
+  de konuyu göremezdi. Kaynak da bu amaçla yüzey biçimleri saymayı uygun bulmaz
+  (Čech, Garabík & Altmann 2015, s.218). `frequency_structure` grubunun öteki ölçüleri
+  (`h_point`, `gini_coef`, Zipf ve kısalık yasası ölçüleri) kaynakları gibi yüzey biçim sayar.
 - **`*_variation` ölçüleri.** Kaynakları bu ölçüleri sözlükbirimle tanımlar (Lu 2012).
 - **`wordfreq_mean` ve `wordfreq_rare_ratio`.** Sıklık listesinde Türkçe çekimli biçimlerin
   yalnız bir kısmı vardır (`kitaplar` var, `kitaplarımızdan` yok). Her sözcük listede aynı

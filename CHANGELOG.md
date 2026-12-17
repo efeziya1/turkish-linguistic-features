@@ -32,10 +32,18 @@ against 0.4.0. `FeatureParams(sentence_rule="complex")` is the closest to the ru
 
 ### Changed
 
+- **The h-point measures count word forms:** `h_point`, `vocab_richness_r1`, `vocab_richness_r4`,
+  `repeat_rate`, `rr_mcintosh`, `gini_coef`, `curve_length`, `curve_length_r`, `lambda_pa`,
+  `adjusted_modulus` and `writers_view_alpha` now count lowercased word forms, as their sources
+  do, instead of lemmas; their values change and they no longer need the lemmatizer.
+  `thematic_concentration` and `secondary_thematic_concentration` still count lemmas and now
+  take the h-point of the lemma distribution. Their citations and that of `activity_ratio`
+  (verbs only, no auxiliaries) say where the tool departs from QUITA.
 - **A mark alone in brackets does not end a sentence** (both rules): `önemli(!) adamları`,
-  `Postmodern(!?) bir yorum`, `bu iş (?) bitti` and the three spellings of the ellipsis (`(…)`,
-  `(...)`, `(. . .)`) are one sentence each, even before a capital (`ses çıkmadı (!) Benim de…`).
-  Punctuation after the bracket decides by itself.
+  `Postmodern(!?) bir yorum`, `bu iş (?) bitti`, `(.)` and the three spellings of the ellipsis
+  (`(…)`, `(...)`, `(. . .)`) are one sentence each, even before a capital on the same line
+  (`ses çıkmadı (!) Benim de…`). A line break after the bracket ends the sentence; punctuation
+  after it decides by itself.
 - **A sentence in brackets** (`complex` rule): no mark inside the brackets ends the sentence.
   When the brackets close after `.` `?` `!` or `…` and a word with a capital follows, the
   sentence ends after the brackets (`İhtiyar – (Yavaş yavaş Kaymakam'a yaklaşır.) Ne oluyor
@@ -90,9 +98,10 @@ against 0.4.0. `FeatureParams(sentence_rule="complex")` is the closest to the ru
 - **Citations:** page and equation numbers corrected for `vocab_richness_r1`, `kalyoncu_k3`,
   `arc_len_mean`, `parse_depth_mean`, `posdiv`, `front_vowel_ratio` and `back_vowel_ratio`.
 - **Numbers in Kalyoncu's word count** are read as the syllable count reads them: a unit
-  glued to a number (`5km` = beş kilometre, two words; it used to be one), `4x4` (dört çarpı
-  dört) and a date with dots (`15.07.2016`, read like `15/07/2016`). Other lowercase letters
-  after a number are still a suffix (`1990lar`).
+  glued to a number (`5km` = beş kilometre, two words; it used to be one), `4x4` and `4×4`
+  (dört çarpı dört) and a date with dots (`15.07.2016`, read like `15/07/2016`). A currency
+  glued to a number is the number and the currency's name (`5TL` = beş lira, `1.000TL` = bin
+  lira). Other lowercase letters after a number are still a suffix (`1990lar`).
 - The docstrings of `analyze` and `_extract_features` give the current key counts
   (Turkish 240, English 202).
 

@@ -14,14 +14,23 @@ Girdi ``rank_word_freq_table()`` (``lexical.py``) çıktısıdır: ``freqs`` aza
 sıralı, ``N`` toplam token, ``V`` tekil tip, ``items`` ``(kelime, frekans)``.
 Rank 1 en sık kelimedir.
 
-**Birim: lemma (2026-09-16, Efe).** Bu modülün 13 ölçüsü lemma sıklıklarından hesaplanır
-— TC h-point'i kullandığı için birim grup içinde tek olmalı. Kaynak: Čech,
-Popescu & Altmann (2012) "lemmatization is a more adequately focused approach
-eliminating the effect of synthetic morphology"; Čech, Garabík & Altmann
-(2015) kelime biçimlerini bu amaç için "scarcely relevant" buluyor. ``lexical``
-grubu ise yüzey biçim sayar (farklı gelenek, farklı karar). TC/STC'ye verilen
-``pos_data`` bu yüzden **lemma → POS** eşlemesi olmalıdır: ``items``'taki
-kelimeler lemma, ``pos_data``'nın ilk alanı da lemma (T20 hizalar).
+**Birim (2026-12-17, Efe).** h-point ailesinin 11 ölçüsü sözcük biçimi sıklıklarından
+hesaplanır (dile göre küçük harfe çevrilmiş yüzey biçimi, ``lexical`` grubundaki gibi):
+kaynakları sözcük biçimi sayar. Popescu & Altmann (2006) "we shall take into account word
+forms … without the necessity of insecure lemmatisation"; Popescu vd. (2009) ve Popescu,
+Mačutek & Altmann (2009) tabloları sözcük biçimiyle; Popescu, Čech & Altmann (2011) lambda'yı
+bilerek sözcük biçimiyle sayar; QUITA'nın bütün örnekleri sözcük biçimiyle.
+
+Konu yoğunlaşması (TC, STC) lemma sayar ve h-point'ini kendi lemma dağılımından alır;
+``h_point`` özniteliğinden bağımsızdır. Kaynak: Čech, Popescu & Altmann (2013, s.5) "lemmatization
+is a more adequately focused approach eliminating the effect of synthetic morphology"; sözcük
+biçimiyle Slovakça şiirde TC = 0 çıkıyor (s.8). Čech,
+Garabík & Altmann (2015, s.218) sözcük biçimlerini bu amaç için "scarcely relevant" buluyor.
+QUITA'nın örnekleri sözcük biçimiyle; bu kaynaktan bilinçli bir ayrılmadır. TC/STC'ye verilen
+``pos_data`` bu yüzden **lemma → POS** eşlemesi olmalıdır: ``items``'taki kelimeler lemma,
+``pos_data``'nın ilk alanı da lemma (T20 hizalar). Önceki karar (2026-09-16) on üç ölçünün
+hepsini lemmayla sayıyordu, çünkü TC h-point'i kullanıyor ve birim grup içinde tek olmalı
+deniyordu; TC kendi h-point'ini aldığı için bu gerekçe kalktı.
 
 Formüller birincil kaynaktan okundu (K12, Kademe A):
 

@@ -29,7 +29,7 @@ leave out keeps the value above ([details](en/how-to/parameters.md)).
 | Columnists | 137 | 30 |
 | Articles | 4,321 | 1,485 |
 | Words measured | 2,108,169 | 1,078,551 |
-| **Sentences measured** | **200,477** | **52,896** |
+| **Sentences measured** | **200,481** | **52,896** |
 
 The Turkish columnists were counted after merging case, Turkish letters and spacing in the
 corpora's author folder names; the same author can be spelled differently across corpora
@@ -50,7 +50,7 @@ requires a threshold, and deriving the threshold from it would be circular.
 
 ### Raw percentile table
 
-| Percentile | TR (n = 200,477) | EN (n = 52,896) |
+| Percentile | TR (n = 200,481) | EN (n = 52,896) |
 |---|---|---|
 | 5th | 2.0 | 4.0 |
 | 10th | 3.0 | 7.0 |

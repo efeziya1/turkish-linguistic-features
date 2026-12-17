@@ -187,17 +187,17 @@ of the corpus and have a few known errors. The table below gives the result of b
     separately, choose `basic`.
 
     When brackets hold only a mark (`önemli(!)`, `Postmodern(!?)`, `bu iş (?)`, `(...)`), the
-    sentence does not end, even before a capital (`ses çıkmadı (!) Benim de…`). The mark shows the
-    writer's surprise or doubt, or a part left out. The three spellings of the ellipsis (`(…)`,
-    `(...)`, `(. . .)`) behave alike; a single dot `(.)` is not covered. Punctuation after the
-    bracket decides by itself. A dot ends the sentence, a comma continues it. This rule holds in
-    both sentence rules.
+    sentence does not end, even before a capital on the same line (`ses çıkmadı (!) Benim de…`).
+    The mark shows the writer's surprise or doubt, or a part left out. The three spellings of the
+    ellipsis (`(…)`, `(...)`, `(. . .)`) and a single dot `(.)` behave alike. Punctuation after the
+    bracket decides by itself. A dot ends the sentence, a comma continues it. When the word after
+    the bracket begins a new line, the sentence ends. This rule holds in both sentence rules.
 
     When brackets hold a sentence, `basic` counts it as a sentence of its own. Kalyoncu (2025,
     p.xii) also counts a parenthetical sentence separately. In `complex`, no mark inside the
     brackets ends the sentence. When the brackets close after a sentence-ending mark and a word
     with a capital follows, the sentence ends after the brackets. Two examples from the TDK
-    spelling guide show this. `köylerini (Köy sözünü de çekinerek yazıyorum.) gezsek bile…` is one
+    spelling rules show this. `köylerini (Köy sözünü de çekinerek yazıyorum.) gezsek bile…` is one
     sentence. `İhtiyar – (Yavaş yavaş Kaymakam'a yaklaşır.) Ne oluyor beyefendi?` is two.
 
     The bracket rules apply only to brackets that close on the same line. A bracket that never
@@ -343,12 +343,13 @@ another unit (`brunet_w`, `herdan_c`, `yule_k`), the citation says so.
 
 Some features count types as lemmas. For them, `book` and `books` are one type.
 
-- **Measures built on the h-point.** In the `frequency_structure` group, measures such as
-  `h_point`, `gini_coef` and `thematic_concentration` count lemmas. Counted as surface forms,
+- **Thematic concentration.** `thematic_concentration` and `secondary_thematic_concentration`
+  count lemmas and take their h-point from the lemma distribution. Counted as surface forms,
   the word a text is about would split into its inflected forms. Each form would stay rare,
   and the measure would miss the topic. The source, too, finds word forms of little use for
-  this purpose (Čech, Garabík & Altmann 2015, p.218). The Zipf and brevity law measures in the
-  same group count surface forms.
+  this purpose (Čech, Garabík & Altmann 2015, p.218). The other measures of the
+  `frequency_structure` group (`h_point`, `gini_coef`, the Zipf and brevity law measures)
+  count surface forms, as their sources do.
 - **The `*_variation` measures.** Their source defines them on lemmas (Lu 2012).
 - **`wordfreq_mean` and `wordfreq_rare_ratio`.** The frequency list has only some Turkish
   inflected forms (`kitaplar` is in it, `kitaplarımızdan` is not). Words are looked up by lemma

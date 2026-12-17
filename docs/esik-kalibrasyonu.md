@@ -26,7 +26,7 @@ değerinde kalır ([ayrıntı](tr/nasil/parametreler.md)).
 | Yazar | 137 | 30 |
 | Yazı | 4.321 | 1.485 |
 | Ölçülen sözcük | 2.108.169 | 1.078.551 |
-| **Ölçülen tümce** | **200.477** | **52.896** |
+| **Ölçülen tümce** | **200.481** | **52.896** |
 
 Türkçe yazar sayısı, kümelerdeki yazar klasörü adları büyük-küçük harf, Türkçe harf ve
 boşluk farkları birleştirilerek sayıldı; aynı yazar kümeler arasında farklı yazılmış
@@ -45,7 +45,7 @@ eşiği oradan türetmek döngüsel olurdu.
 
 ### Ham yüzdelik tablosu
 
-| Yüzdelik | TR (n = 200.477) | EN (n = 52.896) |
+| Yüzdelik | TR (n = 200.481) | EN (n = 52.896) |
 |---|---|---|
 | 5. | 2,0 | 4,0 |
 | 10. | 3,0 | 7,0 |

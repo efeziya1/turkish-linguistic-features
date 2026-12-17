@@ -74,7 +74,8 @@ _PARAGRAF_BITIRIR = {"complex": True, "basic": True, "kincaid": False, "cetinkay
                      "anderson": False}
 # Ayraçta yalnız işaret varsa tümce bitmez (2026-12-15; 2026-12-17, Efe): ``önemli(!) adamları``,
 # ``Postmodern(!?) bir yorum``, ``bu iş (?) bitti``, ``(...)``; yazarın şaşkınlığını, kuşkusunu ya da
-# atlanan bir bölümü gösterir. Ardından büyük harf gelse de bitmez. Ayraçtan sonra işaret gelirse
+# atlanan bir bölümü gösterir; tek nokta ``(.)`` da (2026-12-17, Efe). Ardından aynı satırda büyük harf
+# gelse de bitmez; satır sonu gelirse biter. Ayraçtan sonra işaret gelirse
 # karar o işaretindir (nokta bitirir, virgül sürdürür). Yalnız aynı satırda kapanan ayraç sayılır;
 # kapanmayan ayraç hiçbir şeyi etkilemez (``_ayrac_haritasi``). İki genel kuralda; formül kuralları
 # işareti işaret olarak sayar (Çetinkaya'da ayraç zaten tümce bitirir).
@@ -82,9 +83,9 @@ _AYRAC_ISARETI = {"complex": True, "basic": True, "kincaid": False, "cetinkaya":
                   "anderson": False}
 # Ayraçta sözcük varsa içindeki hiçbir işaret tümce bitirmez (2026-12-17, Efe). Ayraç tümce bitiren
 # işaretle kapanıp ardından büyük harfle başlayan sözcük gelirse tümce ayraçtan sonra biter
-# (``_ayracta_surer``; TDK Yazım Kılavuzu'nun iki örneği). Yalnız ``complex``te: ``basic``
-# okunabilirlik alanyazınına uyar ve ayraçtaki tümceyi ayrı sayar (Kalyoncu 2025 s.xii, "ara cümle
-# olarak belirtilmiş, kendi anlam bütünlüğü olan cümleler").
+# (``_ayracta_surer``; TDK Yazım Kuralları, Noktalama İşaretleri'ndeki iki örnek). Yalnız
+# ``complex``te: ``basic`` okunabilirlik alanyazınına uyar ve ayraçtaki tümceyi ayrı sayar
+# (Kalyoncu 2025 s.xii, "ara cümle olarak belirtilmiş, kendi anlam bütünlüğü olan cümleler").
 _AYRAC_TUMCESI = {"complex": True, "basic": False, "kincaid": False, "cetinkaya": False,
                   "anderson": False}
 # Çok tümceli alıntı tek tümcedir (2026-12-15, Efe): çift tırnak içindeki iç sınırlar kalkar, iki
@@ -320,14 +321,16 @@ def _ayrac_haritasi(surface_tokens: list[str], satirlar: frozenset[int],
 
 
 def _ayracta_surer(surface_tokens: list[str], i: int, harita: dict[int, tuple[int, int, bool]],
-                   ayrac_isareti: bool, ayrac_tumcesi: bool) -> bool:
+                   ayrac_isareti: bool, ayrac_tumcesi: bool,
+                   satirlar: frozenset[int] = frozenset()) -> bool:
     """``i``'deki token ayraç içinde olduğu için tümceyi bitirmiyor mu (2026-12-17, Efe)?
 
-    ``ayrac_isareti``: ayraçta yalnız işaret varsa (``(!)``, ``(?)``, ``(!?)``, ``(...)``) içindeki
-    işaret tümce bitirmez, ardından büyük harf gelse de. Tek nokta (``(.)``) işaret sayılmaz.
+    ``ayrac_isareti``: ayraçta yalnız işaret varsa (``(!)``, ``(?)``, ``(!?)``, ``(...)``, ``(.)``)
+    içindeki işaret tümce bitirmez, ardından aynı satırda büyük harf gelse de. Ayraçtan sonra (araya
+    giren tırnaklar atlanarak) satır sonu gelirse tümce biter.
     ``ayrac_tumcesi``: ayraçta sözcük varsa içindeki hiçbir işaret tümce bitirmez. Ayraç tümce
     bitiren işaretle kapanıp ardından büyük harfle başlayan bir sözcük geliyorsa tümce ayraçtan
-    sonra biter. Dayanak TDK Yazım Kılavuzu'nun Noktalama İşaretleri sayfasındaki iki örnek:
+    sonra biter. Dayanak TDK Yazım Kuralları, Noktalama İşaretleri (Açıklamalar) sayfasındaki iki örnek:
     ``köylerini (Köy sözünü de çekinerek yazıyorum.) gezsek bile`` sürer, ``İhtiyar – (Yavaş
     yavaş Kaymakam'a yaklaşır.) Ne oluyor beyefendi?`` yeni tümcedir."""
     if i not in harita:
@@ -335,7 +338,13 @@ def _ayracta_surer(surface_tokens: list[str], i: int, harita: dict[int, tuple[in
     k, j, sozlu = harita[i]
     if not sozlu:
         icerik = "".join(surface_tokens[k + 1:j])
-        return ayrac_isareti and (any(c in "?!…" for c in icerik) or icerik.count(".") >= 2)
+        if not (ayrac_isareti and any(c in ".?!…" for c in icerik)):
+            return False
+        m = j + 1
+        while m < len(surface_tokens) and surface_tokens[m] and all(
+                c in _TIRNAKLAR for c in surface_tokens[m]):
+            m += 1
+        return not (m < len(surface_tokens) and m - 1 in satirlar)
     if not ayrac_tumcesi:
         return False
     kapanista = all(not any(c.isalnum() for c in t) for t in surface_tokens[i + 1:j])
@@ -631,7 +640,7 @@ def _sinirlar(surface_tokens: list[str], isaretler: str, lang: str,
                 acik = True
                 onceki_sozcuk, onceki = onceki, token
                 if ayraclar and _ayracta_surer(surface_tokens, i, ayraclar, ayrac_isareti,
-                                               ayrac_tumcesi):
+                                               ayrac_tumcesi, satirlar):
                     continue
                 virgul_ardinda = (i + 1 < len(surface_tokens)
                                   and surface_tokens[i + 1].startswith(","))
@@ -660,7 +669,8 @@ def _sinirlar(surface_tokens: list[str], isaretler: str, lang: str,
             continue
         if not acik:
             continue
-        if ayraclar and _ayracta_surer(surface_tokens, i, ayraclar, ayrac_isareti, ayrac_tumcesi):
+        if ayraclar and _ayracta_surer(surface_tokens, i, ayraclar, ayrac_isareti, ayrac_tumcesi,
+                                       satirlar):
             continue
         if any(c in isaretler for c in token):
             if dogrudan_konusma and _dogrudan_konusma_suruyor(surface_tokens, i):

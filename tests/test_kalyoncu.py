@@ -113,6 +113,24 @@ def test_okunus_hece_sayaciyla_ayni(birim, okunus):
     assert birim_hecesi(kok, "tr") == sum(birim_hecesi(s, "tr") for s in okunus)
 
 
+@pytest.mark.parametrize("birim, okunus", [
+    # Bitişik para birimi sayı + birim adı (Kalyoncu 2025 s.xiii; 2026-12-17, Efe)
+    ("5tl", ["beş", "lira"]),
+    ("5TL", ["beş", "lira"]),
+    ("5TL'lik", ["beş", "lira"]),
+    ("5$", ["beş", "dolar"]),
+    ("1.000TL", ["bin", "lira"]),
+    ("5,5TL", ["beş", "virgül", "beş", "lira"]),
+    ("4×4", ["dört", "çarpı", "dört"]),
+    # değişmeyenler: kesir iki sözcük, tarih parça parça, küçük harfli ek atılır
+    ("1/2", ["bir", "iki"]),
+    ("15/07/2016", ["on", "beş", "sıfır", "yedi", "iki", "bin", "on", "altı"]),
+    ("1990lar", ["bin", "dokuz", "yüz", "doksan"]),
+])
+def test_para_birimi_ve_carpi_isareti(birim, okunus):
+    assert okunus_sozcukleri(birim) == okunus
+
+
 # ── gövde ve fiilimsi ─────────────────────────────────────────────────
 
 @pytest.mark.parametrize(("m", "lemma", "kelime", "beklenen"), [

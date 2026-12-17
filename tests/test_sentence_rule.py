@@ -83,13 +83,13 @@ def test_tirnaktan_onceki_satir_sonu_tumceyi_bitirmez():
     # Ayraçta yalnız işaret: ardından büyük harf gelse de tümce bitmez (2026-12-17, Efe).
     (["Ses", "çıkmadı", "(", "!", ")", "Benim", "de", "dikkatimi", "çekmemişti", "."], 1),
     (["Yakınsa", "(", "!", ")", ",", "örgüt", "de", "yakındır", "."], 1),   # virgül sürdürür
-    # Üç noktanın üç yazımı aynı davranır; tek nokta ayraçta işaret sayılmaz.
+    # Üç noktanın üç yazımı ve tek nokta aynı davranır (2026-12-17, Efe).
     (["Metinde", "(", "…", ")", "devam", "etti", "."], 1),
     (["Metinde", "(", "...", ")", "devam", "etti", "."], 1),
     (["Metinde", "(", ".", ".", ".", ")", "devam", "etti", "."], 1),
     (["Metinde", "(", "…", ")", ",", "devam", "etti", "."], 1),
     (["Metinde", "(", "...", ")", ",", "devam", "etti", "."], 1),
-    (["Metinde", "(", ".", ")", "Devam", "etti", "."], 2),
+    (["Metinde", "(", ".", ")", "Devam", "etti", "."], 1),
     (["Bitti", "(", "!", ")", ".", "Sonra", "gitti", "."], 2),       # ayraçtan sonraki nokta bitirir
     (["Gel", "!", "(", "Bağırdı", ".", ")", "Sonra", "gitti", "."], 3),
 ])
@@ -113,10 +113,10 @@ def test_ayrac_icindeki_isaret_tumce_bitirmez(toks, beklenen):
     ('Gidemeyiz. (...)" "Mehmet Çandır: Türkiye.', 2),
     ("Caniyi yakaladılar (!). Suçu yıkacak biri.", 2),
     ("Yakınsa (!), örgüt de yakındır.", 1),
-    # satır sonu da tümceyi bitirmez (2026-12-17, Efe)
-    ("Ses çıkmadı (!)\nyeni satır geldi.", 1),
-    ('"Önemli (!)"\ndedi.', 1),
-    ('"Önemli (!)\n" dedi.', 1),
+    # ayraçtan (ve tırnaklardan) sonra satır sonu tümceyi bitirir (2026-12-17, Efe)
+    ("Ses çıkmadı (!)\nyeni satır geldi.", 2),
+    ('"Önemli (!)"\ndedi.', 2),
+    ('"Önemli (!)\n" dedi.', 1),        # satır sonu ayraçla kapanış tırnağı arasında
     ("Yakınsa (!),\nyeni satır.", 1),    # virgül aynı satırda
 ])
 def test_ayrac_sonrasi_tirnak_ve_satir_sonu(metin, beklenen):
@@ -134,7 +134,8 @@ def _say(metin: str, kume: str) -> int:
 
 
 @pytest.mark.parametrize("metin, complex_, basic", [
-    # TDK Yazım Kılavuzu, Noktalama İşaretleri: ayraçtaki tümceden sonra küçük harf sürer,
+    # TDK Yazım Kuralları, Noktalama İşaretleri (Açıklamalar),
+    # https://tdk.gov.tr/icerik/yazim-kurallari/nokta/ : ayraçtaki tümceden sonra küçük harf sürer,
     # büyük harf yeni tümcedir (2026-12-17, Efe)
     ("Anadolu kentlerini, köylerini (Köy sözünü de çekinerek yazıyorum.) gezsek bile…", 1, 2),
     ("İhtiyar – (Yavaş yavaş Kaymakam'a yaklaşır.) Ne oluyor beyefendi?", 2, 2),
@@ -156,7 +157,7 @@ def test_ayractaki_tumce(metin, complex_, basic):
     ("Bir (satır\nöbür satır.) Son. Bitti.", 3),          # başka satırda kapanan ayraç etkisiz
     ("Bir (satır\nöbür (!) satır. Son.", 2),              # aynı satırdaki iç ayraç geçerli
     ("Liste: 1) elma. 2) armut. Sonra geldi.", 3),        # eşi olmayan kapanış ayraç değil
-    ("Metinde (.) Devam etti.", 2),                       # tek nokta işaret sayılmaz
+    ("Metinde (.) Devam etti.", 1),                       # tek nokta da yalnız işarettir
 ])
 def test_ayrac_yalniz_ayni_satirda(metin, beklenen, kume):
     """Ayraç kuralları yalnız aynı satırda kapanan ayraçta uygulanır (2026-12-17, Efe)."""

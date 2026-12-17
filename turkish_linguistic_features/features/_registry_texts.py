@@ -353,8 +353,10 @@ FEATURE_FORMULAS: dict[str, str] = {
     'writers_view_alpha':
         'arccos(-((h - 1) * (f(1) - h) + (h - 1) * (V - h)) / (sqrt((h - 1)^2 + (f(1) - h)^2) * '
         'sqrt((h - 1)^2 + (V - h)^2))), in radians',
-    'thematic_concentration': "sum(2 * (h - r') * f(r')) / (h * (h - 1) * f(1)), r' < h",
-    'secondary_thematic_concentration': "sum((2 * h - r') * f(r')) / (h * (2 * h - 1) * f(1)), r' <= 2 * h",
+    'thematic_concentration': "sum(2 * (h - r') * f(r')) / (h * (h - 1) * f(1)), r' < h; h = h-point of the "
+                              'lemma distribution',
+    'secondary_thematic_concentration': "sum((2 * h - r') * f(r')) / (h * (2 * h - 1) * f(1)), r' <= 2 * h; "
+                                        'h as in thematic_concentration',
     'zipf_exponent': 'abs(slope) of the least-squares fit ln f(r) ~ ln r',
     'zipf_r2': 'R^2 of the zipf_exponent fit',
     'zipf_mandelbrot_q':
@@ -912,9 +914,14 @@ FEATURE_CITATIONS: dict[str, str] = {
     'lambda_pa': 'QUITA §6.1.7; Popescu, Čech & Altmann (2011)',
     'adjusted_modulus': 'QUITA §6.1.13',
     'writers_view_alpha': 'Popescu, Mačutek & Altmann (2009) eq. 4.5',
+    # Lemma, kendi h-point'iyle (2026-12-17, Efe): QUITA'nın örnekleri sözcük biçimiyle, bilinçli ayrılma.
     'thematic_concentration': 'QUITA §6.2.5; thematic words = lexical words (NOUN, PROPN, VERB, ADJ, '
-                              'ADV), QUITA pp.50-51 leaves the choice to the researcher',
-    'secondary_thematic_concentration': 'QUITA §6.2.6; thematic words as in thematic_concentration',
+                              'ADV), QUITA pp.50-51 leaves the choice to the researcher. Counted on '
+                              'lemmas with their own h-point, as Čech, Popescu & Altmann (2013) p.5 '
+                              '(word forms give TC = 0, p.8) and Čech, Garabík & Altmann (2015) '
+                              'p.218 advise; QUITA\'s examples use word forms',
+    'secondary_thematic_concentration': 'QUITA §6.2.6; thematic words and lemmas as in '
+                                        'thematic_concentration',
     'zipf_exponent':
         'Piantadosi (2014) eq. (1); the same source criticizes estimating r and f(r) '
         'from the same corpus',
@@ -950,7 +957,11 @@ FEATURE_CITATIONS: dict[str, str] = {
     'pos_num_ratio': 'de Marneffe et al. (2021) Table 1 (UPOS tag set)',
     'pos_intj_ratio': 'de Marneffe et al. (2021) Table 1 (UPOS tag set)',
     'verb_dist_mean': 'QUITA §6.2.1',
-    'activity_ratio': 'QUITA §6.2.2',
+    # Yalnız VERB (2026-12-17, Efe): QUITA'nın etiketleyicisinden bilinçli ayrılma.
+    'activity_ratio': 'QUITA §6.2.2; VERB only, AUX left out, unlike QUITA\'s tagger: the indicator '
+                      'depends on including copula, auxiliary or modal verbs (Popescu, Mačutek & '
+                      'Altmann (2009) pp.171-172), and spaCy\'s Turkish AUX also covers the '
+                      'question particle mi and değil',
     'posddev':
         'Deutsch, Jasbi & Shieber (2020) Definition 3.3 (POSDdev); computed over '
         'ratios, 12 UD tags',
@@ -1369,7 +1380,7 @@ BIBLIOGRAPHY: dict[str, str] = {
         "This library's own measurement, not a published source. short_sent_threshold "
         'and long_sent_threshold were derived from the 15th and 85th percentiles of '
         'the sentence-length distribution of newspaper columns under the default sentence '
-        'and word rules: TR 137 columnists / 4,321 articles / 200,477 sentences, EN 30 columnists / '
+        'and word rules: TR 137 columnists / 4,321 articles / 200,481 sentences, EN 30 columnists / '
         '1,485 articles / 52,896 sentences. Method and raw percentile '
         'table: docs/threshold-calibration.md.',
     'Ateşman (1997)':
@@ -1401,6 +1412,9 @@ BIBLIOGRAPHY: dict[str, str] = {
         'Coleman, M., & Liau, T. L. (1975). A computer readability formula designed '
         'for machine scoring. Journal of Applied Psychology, 60(2), 283–284. '
         'DOI 10.1037/h0076540',
+    'Čech, Popescu & Altmann (2013)':
+        'Čech, R., Popescu, I.-I., & Altmann, G. (2013). Methods of analysis of a thematic '
+        'concentration of the text. Czech and Slovak Linguistic Review, 1/2013, 4–21.',
     'Čech, Garabík & Altmann (2015)':
         'Čech, R., Garabík, R., & Altmann, G. (2015). Testing the thematic concentration of '
         'text. Journal of Quantitative Linguistics, 22(3), 215–232. '

@@ -76,7 +76,13 @@ KALYONCU_KEYS = (
 )
 
 _SAPKA = str.maketrans("âîû", "aiu")
-_SAYI_HARF = re.compile(r"(\d+(?:,\d+)?)([^\W\d_]+)")
+# Sayıya bitişik harfler: sayı kısmı ``sayi_oku``'nun okuduğu her biçim olabilir (``5km``, ``1.000TL``,
+# ``76.80TL``; 2026-12-17, Efe).
+_SAYI_HARF = re.compile(r"(\d[\d.,]*?)([^\W\d_]+)")
+# Kalyoncu (2025, s.xiii) rakamla yazılmış ifadenin yazılı hâlini sayar: bitişik para birimi sayı +
+# birim adı, ``5tl`` = beş lira (2 sözcük). ``$``, ``€``, ``₺`` sembol olarak okunur (``SEMBOLLER``).
+# Yalnız bu sayımda; hece sayacının okunuşu değişmez (2026-12-17, Efe).
+_PARA_BIRIMLERI = {"tl": "lira"}
 
 
 @lru_cache(maxsize=1)
@@ -97,15 +103,16 @@ def _liste_sapkasiz() -> frozenset[str]:
 def _sayi_sozcukleri(kok: str) -> list[str]:
     """Rakam içeren parçanın okunuşundaki sözcükler; okunamıyorsa parçanın kendisi.
 
-    Hece sayacıyla aynı okunur (``phonetic._tr_yazim_hecesi``): iki sayı arasındaki ``x``/``*``
-    "çarpı" (``4x4``), noktalı tarih bölü çizgili tarih gibi parça parça (``15.07.2016``),
-    sayıya bitişik ölçü birimi okunuşuyla (``5km``) (2026-12-17, Efe).
+    Hece sayacıyla aynı okunur (``phonetic._tr_yazim_hecesi``): iki sayı arasındaki ``x``/``×``/``*``
+    "çarpı" (``4x4``, ``4×4``), noktalı tarih bölü çizgili tarih gibi parça parça (``15.07.2016``),
+    sayıya bitişik ölçü birimi okunuşuyla (``5km``). Bitişik para birimi sayı + birim adıdır
+    (``5TL`` = beş lira). Kesir değişmez: ``1/2`` iki sözcüktür (2026-12-17, Efe).
     """
     for oku in (sayi_oku, read_time, read_ordinal):
         acilim = oku(kok)
         if acilim is not None:
             return acilim.split()
-    carpi = _CARPI.fullmatch(kok)
+    carpi = _CARPI.fullmatch(kok.replace("×", "x"))
     if carpi is not None:
         return _sayi_sozcukleri(carpi.group(1)) + ["çarpı"] + _sayi_sozcukleri(carpi.group(2))
     tarih = _NOKTALI_TARIH.fullmatch(kok)
@@ -119,6 +126,9 @@ def _sayi_sozcukleri(kok: str) -> list[str]:
             birim = UNITS_AFTER_NUMBER.get(harfler)
             if birim is not None:
                 return sayi.split() + [birim]
+            para = _PARA_BIRIMLERI.get(_kucuk_harf(harfler, "tr"))
+            if para is not None:
+                return sayi.split() + [para]
             if _kucuk_harf(harfler, "tr") in OLCU_BIRIMLERI:
                 return sayi.split() + (kisaltma_oku(harfler) or harfler).split()
             # Küçük harfli ek (1990lar) okunuşa yapışır; büyük harf (3G) ayrı okunur.

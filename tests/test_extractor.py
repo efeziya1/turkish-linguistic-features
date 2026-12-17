@@ -135,6 +135,30 @@ def test_brunet_v_yuzey_bicim():
     assert feats["brunet_w"] != brunet_w(60, 30)["brunet_w"]
 
 
+def test_h_point_ailesi_sozcuk_bicimi_tc_lemma():
+    """h-point ailesinin 11 ölçüsü sözcük biçimi, TC ve STC lemma sayar; TC h-point'ini lemma
+    dağılımından alır (2026-12-17, Efe)."""
+    import numpy as np
+
+    from turkish_linguistic_features.features import frequency_structure as F
+
+    # Yüzey biçimler hep farklı (her biri 1 kez), lemmalar tekrarlı: ev ×6, kitap ×4, …
+    sozcukler = ["ev", "evler", "evde", "evden", "eve", "evi", "kitap", "kitaplar", "kitapta",
+                 "kitabı", "gel", "geldi", "gelir", "su"]
+    lemmalar = ["ev"] * 6 + ["kitap"] * 4 + ["gel"] * 3 + ["su"]
+    girdi = dict(raw_text=" ".join(sozcukler), surface_tokens=sozcukler, lemma_tokens=lemmalar,
+                 pos_data=[(s, "NOUN") for s in sozcukler])
+    feats = _extract_features(**girdi, groups=["frequency_structure"])
+    bicim = np.array([1] * 14)
+    assert feats["h_point"] == F.h_point(bicim) == 1.0
+    assert feats["gini_coef"] == F.gini_coef(bicim, 14, 14)["gini_coef"]
+    lemma = np.array([6, 4, 3, 1])
+    assert F.h_point(lemma) == 3.0
+    items = [("ev", 6), ("kitap", 4), ("gel", 3), ("su", 1)]
+    tc = F.thematic_concentration(items, list(zip(lemmalar, ["NOUN"] * 14, strict=True)), 3.0)
+    assert feats["thematic_concentration"] == tc["thematic_concentration"] > 0
+
+
 # ── dil ve grup davranışı ─────────────────────────────────────────────
 
 

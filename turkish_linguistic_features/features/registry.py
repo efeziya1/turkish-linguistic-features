@@ -208,6 +208,10 @@ FEATURE_INPUTS: dict[str, tuple[str, ...]] = {
     # kısalık yasası: sözcük biçimi ve hecesi
     "brevity_b": _METIN,
     "brevity_b_window": _METIN,
+    # h-point ailesi: sözcük biçimi sıklığı (2026-12-17, Efe); TC ve STC grubun lemmasında kalır
+    **dict.fromkeys(("h_point", "vocab_richness_r1", "vocab_richness_r4", "repeat_rate", "rr_mcintosh",
+                     "gini_coef", "curve_length", "curve_length_r", "lambda_pa", "adjusted_modulus",
+                     "writers_view_alpha"), _METIN),
     # sentence: soru işaretine bakan noktalamaya bakar, kelimeye değil
     "question_sent_ratio": ("surface_tokens",),
     # paragraph: cümle sayısı

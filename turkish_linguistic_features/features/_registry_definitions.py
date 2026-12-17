@@ -182,6 +182,12 @@ FEATURE_WORD: dict[str, str | None] = {
 
 # ── öteki terimler: (grup tablosu, öznitelik tablosu) ─────────────────
 
+# h-point ailesi sözcük biçimi sayar (2026-12-17, Efe); TC ve STC lemmada kalır.
+_HPOINT_BICIM = (
+    "h_point", "vocab_richness_r1", "vocab_richness_r4", "repeat_rate", "rr_mcintosh",
+    "gini_coef", "curve_length", "curve_length_r", "lambda_pa", "adjusted_modulus",
+    "writers_view_alpha",
+)
 _TYPE_LEMMA = ("lemma_type_count", "noun_variation", "verb_variation", "adj_variation",
                "adv_variation", "wordfreq_mean", "wordfreq_rare_ratio", "surface_per_lemma")
 
@@ -194,7 +200,8 @@ TERMS: dict[str, tuple[dict[str, str | None], dict[str, str | None]]] = {
          "word_count": None, "lexical_density": None,
          # Zipf ölçüleri frequency_structure'da ama sözcük biçimi sayar (2026-10-26, Efe).
          **_hepsi("lowercase_surface", ("zipf_exponent", "zipf_r2", "zipf_mandelbrot_q",
-                                        "zipf_mandelbrot_s", "brevity_b", "brevity_b_window"))},
+                                        "zipf_mandelbrot_s", "brevity_b", "brevity_b_window")),
+         **_hepsi("lowercase_surface", _HPOINT_BICIM)},
     ),
     "syllable": ({}, _hepsi(PER_LANGUAGE, _SYLLABLE_PHONETIC + _SYLLABLE_READABILITY
                             + ("brevity_b", "brevity_b_window"))),
