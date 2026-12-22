@@ -409,7 +409,7 @@ Created only when you pass `custom_ngrams` to `analyze()`.
 :   Bezirci, B., & Yılmaz, A. E. (2010). Türkçe için yeni bir okunabilirlik ölçütü önerisi. SIU2010 — IEEE 18. Sinyal İşleme ve İletişim Uygulamaları Kurultayı, Diyarbakır, 368–371.
 
 **Björnsson (1968)**
-:   Björnsson, C. H. (1968). Läsbarhet. Pedagogiskt utvecklingsarbete vid Stockholms skolor 6. Stockholm: Bokförlaget Liber. 269 pp. The record was verified from three secondary reference lists: Anderson (1983), Çetinkaya (2010), Falkenjack et al. (2013); series and extent from Google Books. The primary source could not be obtained.
+:   Björnsson, C. H. (1968). Läsbarhet. Lärarbiblioteket. Stockholm: Liber. 269 pp. Series, publisher and extent from the Swedish national library catalogue (LIBRIS, record 8079176); author, title and year also from three secondary reference lists: Anderson (1983), Çetinkaya (2010), Falkenjack et al. (2013). The primary source could not be obtained.
 
 **Brezina & Pallotti (2019)**
 :   Brezina, V., & Pallotti, G. (2019). Morphological complexity in written L2 texts. Second Language Research, 35(1), 99–119. DOI 10.1177/0267658316643125
