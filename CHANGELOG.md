@@ -26,6 +26,11 @@ against 0.4.0. `FeatureParams(sentence_rule="complex")` is the closest to the ru
 - **Bezirci-Yılmaz components** (Turkish): `bezirci_h3`, `bezirci_h4`, `bezirci_h5` and
   `bezirci_h6`, words of 3, 4, 5 and 6+ syllables per sentence (H3–H6), counted as in
   `bezirci_yilmaz`. Keys: Turkish 236 → 240.
+- **Dağdeviren-Küçüktepe readability formula** (Turkish): `dagdeviren_kucuktepe`, for primary
+  school texts (Bağcı Dağdeviren 2024); higher = easier. The printed formula and its
+  description on p.54 leave out "100 −", which the scores in Table 3.7 and the levels in
+  Table 3.6 require. `nan` above the source's limits (275 words, 11 words per sentence,
+  3 syllables per word). Keys: Turkish 240 → 241.
 - **QUITA end-to-end comparisons** in the verification report: the sample texts of the QUITA
   manual run through the tool (34 comparisons, deviations explained). The texts are not in the
   repository; the report script reads them from outside it (`TLF_QUITA_METINLERI`).

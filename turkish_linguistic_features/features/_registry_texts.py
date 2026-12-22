@@ -233,6 +233,7 @@ FEATURE_DESCRIPTIONS: dict[str, str] = {
     'bezirci_h6': 'words of 6 or more syllables per sentence (Bezirci-Yılmaz H6)',
     'atesman': 'Ateşman; higher = easier',
     'cetinkaya_uzun': 'Çetinkaya-Uzun; higher = easier',
+    'dagdeviren_kucuktepe': 'Dağdeviren-Küçüktepe, primary school texts; higher = easier',
     'flesch_reading_ease': 'Flesch Reading Ease (EN)',
     'flesch_kincaid_grade': 'Flesch-Kincaid grade (EN)',
     'smog': 'SMOG grade (EN)',
@@ -283,7 +284,7 @@ FEATURE_DESCRIPTIONS: dict[str, str] = {
 
 # Anahtar → NASIL hesaplandığı. Anahtarın kendi satırı yoksa describe_feature
 # grup adındaki satıra düşer; bu yalnız anahtarları önekle tanımlanan iki grupta var
-# (chars: 32 sabit harf, custom_ngrams: dinamik). 206 statik anahtarın hepsinin kendi
+# (chars: 32 sabit harf, custom_ngrams: dinamik). 217 statik anahtarın hepsinin kendi
 # satırı var.
 FEATURE_FORMULAS: dict[str, str] = {
     # ── lexical ─────────────────────────────────────────────────
@@ -509,6 +510,10 @@ FEATURE_FORMULAS: dict[str, str] = {
     'atesman': '198.825 - 40.175 * syllables/word - 2.610 * words/sentence',
     'cetinkaya_uzun':
         '118.823 - 25.987 * syllables/word - 0.971 * words/sentence; ": ( )" end sentences',
+    'dagdeviren_kucuktepe':
+        '100 - 100 * X4 * (5 * X3 + 2 * X2 + X1) / 8; X1 = 1.57 * types / words, '
+        'X2 = sin(1.57 * words / 275), X3 = sin(1.57 * (words / sentence) / 11), '
+        'X4 = sin(1.57 * (syllables / word)^2 / 9)',
     'flesch_reading_ease': '206.835 - 1.015 * words/sentence - 84.6 * syllables/word',
     'flesch_kincaid_grade': '0.39 * words/sentence + 11.8 * syllables/word - 15.59',
     'smog': '3.1291 + 1.0430 * sqrt(polysyllables * 30 / sentences)',
@@ -756,6 +761,8 @@ FEATURE_REQUIRES: dict[str, str] = {
                     'at least 1 syllabifiable word'),
     'atesman': 'at least 1 syllabifiable word',
     'cetinkaya_uzun': 'at least 1 syllabifiable word',
+    'dagdeviren_kucuktepe': ('at least 1 syllabifiable word; at most 275 words, 11 words per '
+                             'sentence and 3 syllables per word'),
     'flesch_reading_ease': 'at least 1 syllabifiable word',
     'flesch_kincaid_grade': 'at least 1 syllabifiable word',
     'smog': 'at least 30 sentences and 1 syllabifiable word',
@@ -1154,6 +1161,10 @@ FEATURE_CITATIONS: dict[str, str] = {
                     'Bezirci & Yılmaz (2010) p.370; p.371, eq. (9)'),
     'atesman': 'Ateşman (1997) p.74, eq. (2)',
     'cetinkaya_uzun': 'Çetinkaya (2010) p.85; counting rules p.93; levels p.88',
+    'dagdeviren_kucuktepe':
+        ('Bağcı Dağdeviren (2024) p.53; levels p.54, Table 3.6; the printed formula and its '
+         'description on p.54 leave out "100 -", which the scores in Table 3.7 (pp.55-56) and '
+         'the levels in Table 3.6 require'),
     'flesch_reading_ease':
         'Flesch (1948) Formula A; coefficient .846, unit = syllables per 100 words',
     'flesch_kincaid_grade': 'Kincaid et al. (1975) p.14, Table 3, "New"',
@@ -1332,14 +1343,16 @@ FEATURE_INTERPRETATIONS: dict[str, str] = {
                          'Turkish it falls with inverted word order. Not comparable between Turkish and '
                          'English (different annotation schemes).'),
     # readability — Ateşman (1997) p.74; Bezirci & Yılmaz (2010) p.371; Çetinkaya (2010) p.88,
-    # Table 13; Kalyoncu (2025) pp.102-105, Tables 36-39; Flesch (1948) p.230, Table 5;
-    # Kincaid et al. (1975); McLaughlin (1969) p.639; Smith & Senter (1967); Coleman & Liau (1975)
-    # p.284; Anderson (1983) p.493, Table 3
+    # Table 13; Bağcı Dağdeviren (2024) p.54, Table 3.6; Kalyoncu (2025) pp.102-105, Tables 36-39;
+    # Flesch (1948) p.230, Table 5; Kincaid et al. (1975); McLaughlin (1969) p.639; Smith & Senter
+    # (1967); Coleman & Liau (1975) p.284; Anderson (1983) p.493, Table 3
     'atesman': '90-100 very easy, 70-89 easy, 50-69 medium, 30-49 difficult, 1-29 very difficult.',
     'bezirci_yilmaz': 'Roughly the Turkish school grade the text suits: 7.34 means a 7th-8th '
                       'grade reader.',
     'cetinkaya_uzun': '0-34 frustration level (roughly grades 10-12), 35-50 instructional level '
                       '(grades 8-9), 51 and above independent level (grades 5-7).',
+    'dagdeviren_kucuktepe': '35 and above grade 1, 30-35 grade 2, 15-30 grade 3, 0-15 grade 4 '
+                            '(Turkish primary school).',
     'kalyoncu_k1': '<30 below grade 3, 30-40 grades 3-4, 40-50 grades 5-6, 50-60 grades 7-8, '
                    '60-70 grades 9-10, 70-76 grades 11-12, 76-85 undergraduate, >85 graduate.',
     'kalyoncu_k2': '<35 below grade 3, 35-45 grades 3-4, 45-55 grades 5-6, 55-60 grades 7-8, '
@@ -1386,6 +1399,11 @@ BIBLIOGRAPHY: dict[str, str] = {
     'Ateşman (1997)':
         'Ateşman, E. (1997). Türkçede okunabilirliğin ölçülmesi. Dil Dergisi, 58, '
         '71–74. Ankara Üniversitesi TÖMER. ISSN 1300-3542.',
+    'Bağcı Dağdeviren (2024)':
+        'Bağcı Dağdeviren, Ş. (2024). İlkokul öğrencileri için düzeyleştirilmiş metin ve '
+        'okunabilirlik formülü geliştirilmesi üzerine bir araştırma [Unpublished doctoral '
+        'dissertation]. İstanbul Üniversitesi-Cerrahpaşa, Lisansüstü Eğitim Enstitüsü. '
+        'Advisor: Coşkun Küçüktepe. 122 pp.',
     'Bestgen (2023)':
         'Bestgen, Y. (2023). Measuring lexical diversity in texts: The twofold length '
         'problem. arXiv:2307.04626. Published version: Language Learning, 74(3), '

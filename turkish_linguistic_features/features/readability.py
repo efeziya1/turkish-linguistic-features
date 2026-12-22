@@ -1,7 +1,7 @@
-"""Okunabilirlik formülleri — ``readability`` grubu (TR 17 · EN 9).
+"""Okunabilirlik formülleri — ``readability`` grubu (TR 18 · EN 9).
 
 - Türkçe: ``atesman`` · ``cetinkaya_uzun`` · ``bezirci_yilmaz`` ve bileşenleri
-  ``bezirci_h3``–``bezirci_h6``; Kalyoncu (2025) K1–K4 ve
+  ``bezirci_h3``–``bezirci_h6`` · ``dagdeviren_kucuktepe``; Kalyoncu (2025) K1–K4 ve
   bileşenleri (9) ayrı modülde, ``kalyoncu``
 - İngilizce: ``flesch_reading_ease`` · ``flesch_kincaid_grade`` · ``smog`` ·
   ``polysyllabic_word_ratio`` (Türkçe eşiği belirlenene kadar yalnız EN) ·
@@ -41,6 +41,7 @@ from __future__ import annotations
 import math
 import unicodedata
 
+from ..alphabet import _kucuk_harf
 from ..units.sentences import (
     _ALINTI_TEK_TUMCE,
     _AYRAC_ISARETI,
@@ -68,6 +69,13 @@ _SMOG_MIN_CUMLE = 30
 _BEZIRCI_KATSAYI = {3: 0.84, 4: 1.5, 5: 3.5, 6: 26.25}
 # H3–H6 (s.370) ayrı öznitelik: tümce başına k heceli sözcük, H6 = 6 ve üstü (2026-12-17, Efe).
 _BEZIRCI_BILESENLER = {3: "bezirci_h3", 4: "bezirci_h4", 5: "bezirci_h5", 6: "bezirci_h6"}
+
+# Bağcı Dağdeviren (2024) s.53: kaynağın üst sınırları (MEB 2021 raporundan). Aşan metinde
+# değer NaN; sınıra eşit değer hesaplanır. Sinüs bu sınırlardan sonra düşer, uzun metin daha
+# kolay görünürdü (2026-12-22, Efe).
+_DK_SOZCUK_UST = 275          # sözcük
+_DK_TUMCE_UST = 11            # tümce başına sözcük
+_DK_HECE_UST = 3              # sözcük başına hece
 
 
 # ── sayım ─────────────────────────────────────────────────────────────
@@ -111,9 +119,43 @@ def _harf_sayisi(kelime: str) -> int:
 # ── formüller ─────────────────────────────────────────────────────────
 
 
+def _dagdeviren_kucuktepe_puani(x1: float, x2: float, x3: float, x4: float) -> float:
+    """Dağdeviren-Küçüktepe puanı, kaynağın X1–X4'ünden (Bağcı Dağdeviren 2024 s.53).
+
+    ``100 − 100·X4·(5·X3 + 2·X2 + X1) / 8``. Basılı formülde ``100 −`` yok, s.54'teki açıklama da
+    (bütün X'ler 1 ise puan 100) onsuz formülü anlatıyor. Tablo 3.7'deki (s.55–56) 16 puanın
+    hepsi ancak 100'den çıkarınca çıkıyor (en büyük fark 0,04), düzey tablosunun (Tablo 3.6)
+    yönü de buna uyuyor; ``100 −`` kalır (2026-12-22, Efe). Ayrı işlev: kaynağın adım
+    adım hesabı ayrı sınansın.
+    """
+    return 100 - 100 * x4 * (5 * x3 + 2 * x2 + x1) / 8
+
+
+def _dagdeviren_kucuktepe(sozcuk: int, tur: int, tumce: int, hece_sozcuk: float) -> float:
+    """Sayımlardan puan; kaynağın üst sınırlarından birini aşan metinde NaN.
+
+    - X1 = 1.57·tür/sözcük (sinüssüz, kaynaktaki gibi)
+    - X2 = sin(1.57·sözcük/275)
+    - X3 = sin(1.57·(sözcük/tümce)/11)
+    - X4 = sin(1.57·(hece/sözcük)²/9)
+
+    1.57 kaynaktaki gibi kalır, π/2 yazılmaz.
+    """
+    sozcuk_tumce = sozcuk / tumce
+    if (sozcuk > _DK_SOZCUK_UST or sozcuk_tumce > _DK_TUMCE_UST
+            or hece_sozcuk > _DK_HECE_UST):
+        return math.nan
+    x1 = 1.57 * tur / sozcuk
+    x2 = math.sin(1.57 * sozcuk / _DK_SOZCUK_UST)
+    x3 = math.sin(1.57 * sozcuk_tumce / _DK_TUMCE_UST)
+    x4 = math.sin(1.57 * hece_sozcuk ** 2 / 9)
+    return _dagdeviren_kucuktepe_puani(x1, x2, x3, x4)
+
+
 def turkish_readability_formulas(raw_text: str, surface_tokens: list[str],
                                  kume: str = VARSAYILAN_KURAL) -> dict[str, float]:
-    """Ateşman (1997), Çetinkaya-Uzun (2010), Bezirci-Yılmaz (2010).
+    """Ateşman (1997), Çetinkaya-Uzun (2010), Bezirci-Yılmaz (2010), Dağdeviren-Küçüktepe
+    (Bağcı Dağdeviren 2024).
 
     - atesman        = 198.825 − 40.175·(hece/kelime) − 2.610·(kelime/cümle)
     - cetinkaya_uzun = 118.823 − 25.987·(hece/kelime) − 0.971·(kelime/cümle)
@@ -122,10 +164,15 @@ def turkish_readability_formulas(raw_text: str, surface_tokens: list[str],
       OKS ve Hk cümle başına (H6 = 6 veya daha fazla heceli).
     - bezirci_h3 … bezirci_h6 = H3–H6, formülün bileşenleri, aynı sayımla
       (Bezirci & Yılmaz 2010 s.370; 2026-12-17, Efe).
+    - dagdeviren_kucuktepe = 100 − 100·X4·(5·X3 + 2·X2 + X1)/8 (``_dagdeviren_kucuktepe``).
+      Ateşman'ın sayımı; tür = küçük harfe çevrilmiş yazılı biçim (Türkçe I/İ kuralıyla).
+      Kaynak tür tanımı vermiyor; Tablo 3.7 büyük ve küçük harfi ayrı sayıyor, burada bilerek
+      ayrı sayılmıyor (2026-12-22, Efe). 275 sözcük, tümce başına 11 sözcük ya da sözcük
+      başına 3 hece aşılırsa NaN.
 
-    Ateşman ve Çetinkaya yükseldikçe metin kolaylaşır; Bezirci-Yılmaz zorlaşır.
-    Ateşman ve Bezirci-Yılmaz kaynakları kelime ve cümle tanımı vermiyor;
-    varsayılan kural uygulanır.
+    Ateşman, Çetinkaya ve Dağdeviren-Küçüktepe yükseldikçe metin kolaylaşır; Bezirci-Yılmaz
+    zorlaşır. Ateşman, Bezirci-Yılmaz ve Dağdeviren-Küçüktepe kaynakları kelime ve cümle tanımı
+    vermiyor; varsayılan kural uygulanır.
     """
     kelimeler, semboller = kelime_birimleri(raw_text, "tr")
     return _turkish_formulas(kelimeler, semboller, birim_heceleri_sirayla(kelimeler, "tr"),
@@ -139,7 +186,8 @@ def _turkish_formulas(kelimeler: list[str], semboller: list[str],
     """``turkish_readability_formulas`` on units already counted; ``heceler_sirayla`` is
     ``birim_heceleri_sirayla(kelimeler, "tr")``."""
     sonuc = {"atesman": math.nan, "cetinkaya_uzun": math.nan, "bezirci_yilmaz": math.nan,
-             **dict.fromkeys(_BEZIRCI_BILESENLER.values(), math.nan)}
+             **dict.fromkeys(_BEZIRCI_BILESENLER.values(), math.nan),
+             "dagdeviren_kucuktepe": math.nan}
 
     heceler = _hecelenen(heceler_sirayla)
     cumle = _sayim(surface_tokens, kume, "tr", metin)
@@ -151,6 +199,9 @@ def _turkish_formulas(kelimeler: list[str], semboller: list[str],
         for k, anahtar in _BEZIRCI_BILESENLER.items():
             sonuc[anahtar] = round(sum(1 for h in heceler if min(h, 6) == k) / cumle, 4)
         sonuc["bezirci_yilmaz"] = round(math.sqrt(kelime_cumle * braket), 4)
+        tur = len({_kucuk_harf(k, "tr") for k in kelimeler})
+        sonuc["dagdeviren_kucuktepe"] = round(
+            _dagdeviren_kucuktepe(len(kelimeler), tur, cumle, hece_kelime), 4)
 
     c_kelimeler = kelimeler + semboller
     c_heceler = heceler + _sembol_heceleri(semboller, "tr")

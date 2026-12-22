@@ -49,8 +49,8 @@ def test_grup_sayilari():
 
 
 def test_statik_anahtar_sayisi():
-    """Statik anahtar sayısı (taban şema TR 240, EN 202, 32 `char_*` ile)."""
-    assert len(TUM_STATIK) == 216
+    """Statik anahtar sayısı (taban şema TR 241, EN 202, 32 `char_*` ile)."""
+    assert len(TUM_STATIK) == 217
 
 
 def test_anahtarlar_gruplar_arasi_tekrarlanmaz():
@@ -200,7 +200,7 @@ def test_describe_bilinmeyen_anahtar():
 
 
 def test_her_statik_anahtar_describe_edilebiliyor():
-    """216 statik anahtarın hiçbiri boş alan döndürmemeli."""
+    """217 statik anahtarın hiçbiri boş alan döndürmemeli."""
     for k in TUM_STATIK:
         d = describe_feature(k)
         assert d["description"], f"{k}: açıklama boş"
@@ -367,11 +367,24 @@ def test_kaynakcadaki_her_eser_en_az_bir_kunyede_kullaniliyor():
 
 # Belgede yazar-yıl biçiminde anılan eser: "Lu (2012)", "Lu 2012", "Kincaid vd. (1975)",
 # "Göksel & Kerslake'tendir (2005)", "(Čech, Garabík & Altmann 2015, s.218)".
+# Soyadından önceki büyük harfli sözcük ayrı yakalanır: iki sözcüklü soyadı ("Bağcı Dağdeviren")
+# kaynakçada varsa öyle okunur, yoksa sözcük atılır ("Örneğin Ateşman (1997)").
 _AD = r"(?:de |van )?[A-ZÇĞİÖŞÜČ][\w\-]*(?:['’]\w+)?"
 _BAG = r"(?:,\s+|\s+&\s+|\s+ve\s+|\s+and\s+)"
 _ANILAN_ESER = re.compile(
-    rf"(?<![\w.])({_AD}(?:{_BAG}{_AD})*(?:\s+(?:et al\.|vd\.|ve ark\.))?),?\s+"
+    r"(?<![\w.])(?:([A-ZÇĞİÖŞÜČ][\w\-]*) )?"
+    rf"({_AD}(?:{_BAG}{_AD})*(?:\s+(?:et al\.|vd\.|ve ark\.))?),?\s+"
     r"\(?((?:1[89]|20)\d\d)\b")
+
+
+def _bilinen_eserler() -> set[str]:
+    """Kaynakçanın anahtarları; ``Herdan (1960/1964)`` iki yılla da."""
+    bilinen = set(BIBLIOGRAPHY)
+    for eser in BIBLIOGRAPHY:
+        m = re.fullmatch(r"(.+) \(([\d/]+)\)", eser)
+        if m:
+            bilinen |= {f"{m.group(1)} ({yil})" for yil in m.group(2).split("/")}
+    return bilinen
 
 
 def _anilan_eserler(metin: str) -> set[str]:
@@ -382,11 +395,14 @@ def _anilan_eserler(metin: str) -> set[str]:
     metin = re.sub(r"```.*?```", " ", metin, flags=re.S)
     metin = re.sub(r"`[^`\n]*`", " ", metin)
     eserler = set()
+    bilinen = _bilinen_eserler()
     for m in _ANILAN_ESER.finditer(metin):
-        yazar = re.sub(r"['’]\w+", "", re.sub(r"\s+", " ", m.group(1)))
+        on, yazar, yil = m.groups()
+        yazar = re.sub(r"['’]\w+", "", re.sub(r"\s+", " ", yazar))
         yazar = re.sub(r" (?:vd\.|ve ark\.)$", " et al.", yazar)
         yazar = re.sub(r" (?:ve|and) ", " & ", yazar)
-        eserler.add(f"{yazar} ({m.group(2)})")
+        iki_sozcuk = f"{on} {yazar} ({yil})"
+        eserler.add(iki_sozcuk if on and iki_sozcuk in bilinen else f"{yazar} ({yil})")
     return eserler
 
 
@@ -394,11 +410,7 @@ def test_belgede_anilan_her_eser_kaynakcada():
     """Belgede anılan eser kaynakçada olmalı (2026-12-08, Efe): üstteki testin tersi.
 
     ``Herdan (1960/1964)`` iki yılla da anılabilir. ``features.md`` kaynakçanın kendisi."""
-    bilinen = set(BIBLIOGRAPHY)
-    for eser in BIBLIOGRAPHY:
-        m = re.fullmatch(r"(.+) \(([\d/]+)\)", eser)
-        if m:
-            bilinen |= {f"{m.group(1)} ({yil})" for yil in m.group(2).split("/")}
+    bilinen = _bilinen_eserler()
     kok = Path(__file__).resolve().parents[1]
     sayfalar = [p for p in sorted((kok / "docs").rglob("*.md")) if p.name != "features.md"]
     eksik = {f"{eser} — {p.relative_to(kok).as_posix()}"
@@ -415,6 +427,10 @@ def test_belgede_anilan_her_eser_kaynakcada():
      {"Kincaid et al. (1975)", "Göksel & Kerslake (2005)"}),
     ("Kalyoncu'nun (2025) listesi", {"Kalyoncu (2025)"}),
     ("`Yıl 1953. Bunun` okunur", set()),
+    # İki sözcüklü soyadı kaynakçada varsa bütün okunur; yoksa önceki sözcük atılır.
+    ("Bağcı Dağdeviren (2024) Table 3.7", {"Bağcı Dağdeviren (2024)"}),
+    ("Örneğin Ateşman (1997) der.", {"Ateşman (1997)"}),
+    ("Yalnız Dağdeviren (2024) yazılırsa", {"Dağdeviren (2024)"}),
 ])
 def test_anilan_eser_bulucu(metin, beklenen):
     assert _anilan_eserler(metin) == beklenen

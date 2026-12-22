@@ -6,11 +6,11 @@
 (`sent_len_mean`), tür/türce oranı (`ttr`) ya da Ateşman okunabilirlik puanı (`atesman`) birer
 özniteliktir.
 
-Türkçedeki 240 öznitelik, dayandıkları kaynak bakımından beş türe ayrılır:
+Türkçedeki 241 öznitelik, dayandıkları kaynak bakımından beş türe ayrılır:
 
 | Tür | Sayı | Ne | Örnek |
 |---|---:|---|---|
-| **Alanyazın ölçüsü** (İng. *literature measure*) | 146 | Alanyazında önerilmiş bir ölçü; künyesi vardır | `mattr`, `mtld`, `atesman` |
+| **Alanyazın ölçüsü** (İng. *literature measure*) | 147 | Alanyazında önerilmiş bir ölçü; künyesi vardır | `mattr`, `mtld`, `atesman` |
 | **Etiket oranı** (İng. *tag ratio*) | 70 | spaCy'nin ya da Akana'nın sözcüklere verdiği bir etiketin metindeki payı; künyesi etiketi tanımlayan şemadır, ölçünün kendisi değil | `pos_noun_ratio` (Evrensel Bağımlılıklar), `akana_case_loc_ratio` (Akana) |
 | **Yalın tanım** (İng. *plain definition*) | 17 | Alanyazında adı olan bir ölçüye dayanmaz; künyesi yoktur | `question_sent_ratio`: soru işaretiyle biten tümcelerin payı |
 | **Araca özgü** (İng. *tool-specific*) | 5 | Formülü ya da kavramı alanyazından alınmıştır; ölçüyü ve hangi veriye uygulanacağını araç belirler | `sent_len_entropy`: Shannon entropisinin tümce uzunluklarına uygulanması; `harmony_rounding_ratio`: küçük ünlü uyumu kuralına uyan sözcüklerin payı |
@@ -307,8 +307,8 @@ Harfle ölçülen sözcük uzunluğu (`word_letter_mean`) da aynı biçimde hesa
 (Mendenhall 1887, s.239). Karakterle ölçülen sözcük uzunluğu (`word_len_mean`) ise
 bütün sözcükleri ve bütün karakterleri sayar.
 
-Tabloda olmayan formüller (Ateşman, Bezirci-Yılmaz, SMOG, LIX) genel kuralı
-kullanır. Seslemler (İng. *syllables*) bütün formüllerde okunuşa göre sayılır. `1918` "bin dokuz yüz
+Tabloda olmayan formüller (Ateşman, Bezirci-Yılmaz, Dağdeviren-Küçüktepe, SMOG, LIX) genel
+kuralı kullanır. Seslemler (İng. *syllables*) bütün formüllerde okunuşa göre sayılır. `1918` "bin dokuz yüz
 on sekiz" olarak 7 seslemdir. `%50` ve `TBMM` 4'er seslemdir. Ayrıntı:
 [Sınırlılıklar](sinirliliklar.md).
 
@@ -386,7 +386,7 @@ biçimbirim çözümlemesi · Türkçe sözlükbirim · özel adlar
    ↓  3. aracın kuralları
 sözcük ve tümce sınırları; her sözcük etiketini kendi türcesinden alır
    ↓  4. öznitelik hesaplayıcıları
-240 sayı (İngilizcede 202)
+241 sayı (İngilizcede 202)
 ```
 
 Akana, Türkçe biçimbirim çözümleyicisidir: Zemberek'in kurallarını taşıyan, Rust ile yazılmış ve

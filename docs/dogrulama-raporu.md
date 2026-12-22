@@ -18,13 +18,13 @@ Sayılar testlerin denetlediği karşılaştırma tablosundan üretilir; rapor e
 
 ## Özet
 
-### Türkçe — 240 anahtar
+### Türkçe — 241 anahtar
 
-**Doğrulama adayı — 146 öznitelik** (197 karşılaştırma: bir öznitelik, mümkün olduğunda birden çok yayımlanmış örnekle sınanmıştır)
+**Doğrulama adayı — 147 öznitelik** (213 karşılaştırma: bir öznitelik, mümkün olduğunda birden çok yayımlanmış örnekle sınanmıştır)
 
 | Durum | Öznitelik sayısı |
 |---|---|
-| ✅ örtüşen | 40 |
+| ✅ örtüşen | 41 |
 | 🔍 açık — kaynakta sayısal örnek yok | 106 |
 
 
@@ -438,7 +438,7 @@ Bu satırlar dile bağlı değildir, iki dilde aynı sonucu verir. Bir anahtarı
 | `emoji_ratio` | — | ⚪ |
 | `emoji_variety` | — | ⚪ |
 
-## Yalnız Türkçede — 46 anahtar
+## Yalnız Türkçede — 47 anahtar
 
 
 ### Sayısal karşılaştırması olanlar
@@ -462,6 +462,22 @@ Bu satırlar dile bağlı değildir, iki dilde aynı sonucu verir. Bir anahtarı
 | `bezirci_yilmaz` | Bezirci & Yılmaz (2010) Table 3 | en kolay metnin H değerleri | formül | 3.030 | 3.025 | -0.005 | ✅ |
 | `bezirci_yilmaz` | Bezirci & Yılmaz (2010) Table 3 | en zor metnin H değerleri | formül | 18.820 | 18.815 | -0.005 | ✅ |
 | `bezirci_yilmaz` | Bezirci & Yılmaz (2010) Table 3 | ortalama H değerleri | formül | 8.300 | 8.341 | +0.041 | ✅ |
+| `dagdeviren_kucuktepe` | Bağcı Dağdeviren (2024) Table 3.7 | Köstebek Köri · 1. sınıf · X1–X4 | formül | 41.800 | 41.810 | +0.010 | ✅ |
+| `dagdeviren_kucuktepe` | Bağcı Dağdeviren (2024) Table 3.7 | Köstebek Köri · 2. sınıf · X1–X4 | formül | 34.500 | 34.535 | +0.035 | ✅ |
+| `dagdeviren_kucuktepe` | Bağcı Dağdeviren (2024) Table 3.7 | Köstebek Köri · 3. sınıf · X1–X4 | formül | 26.100 | 26.116 | +0.016 | ✅ |
+| `dagdeviren_kucuktepe` | Bağcı Dağdeviren (2024) Table 3.7 | Köstebek Köri · 4. sınıf · X1–X4 | formül | 12.800 | 12.759 | -0.041 | ✅ |
+| `dagdeviren_kucuktepe` | Bağcı Dağdeviren (2024) Table 3.7 | Bıcır'ın Kırmızı Hırkası · 1. sınıf · X1–X4 | formül | 39.600 | 39.630 | +0.030 | ✅ |
+| `dagdeviren_kucuktepe` | Bağcı Dağdeviren (2024) Table 3.7 | Bıcır'ın Kırmızı Hırkası · 2. sınıf · X1–X4 | formül | 30.500 | 30.527 | +0.027 | ✅ |
+| `dagdeviren_kucuktepe` | Bağcı Dağdeviren (2024) Table 3.7 | Bıcır'ın Kırmızı Hırkası · 3. sınıf · X1–X4 | formül | 17.700 | 17.694 | -0.006 | ✅ |
+| `dagdeviren_kucuktepe` | Bağcı Dağdeviren (2024) Table 3.7 | Bıcır'ın Kırmızı Hırkası · 4. sınıf · X1–X4 | formül | 12.200 | 12.208 | +0.008 | ✅ |
+| `dagdeviren_kucuktepe` | Bağcı Dağdeviren (2024) Table 3.7 | Kınalı ve Fırtına · 1. sınıf · X1–X4 | formül | 37.300 | 37.268 | -0.032 | ✅ |
+| `dagdeviren_kucuktepe` | Bağcı Dağdeviren (2024) Table 3.7 | Kınalı ve Fırtına · 2. sınıf · X1–X4 | formül | 29.300 | 29.263 | -0.037 | ✅ |
+| `dagdeviren_kucuktepe` | Bağcı Dağdeviren (2024) Table 3.7 | Kınalı ve Fırtına · 3. sınıf · X1–X4 | formül | 18.100 | 18.135 | +0.035 | ✅ |
+| `dagdeviren_kucuktepe` | Bağcı Dağdeviren (2024) Table 3.7 | Kınalı ve Fırtına · 4. sınıf · X1–X4 | formül | 13.500 | 13.475 | -0.025 | ✅ |
+| `dagdeviren_kucuktepe` | Bağcı Dağdeviren (2024) Table 3.7 | Yavru Karga · 1. sınıf · X1–X4 | formül | 36.100 | 36.123 | +0.023 | ✅ |
+| `dagdeviren_kucuktepe` | Bağcı Dağdeviren (2024) Table 3.7 | Yavru Karga · 2. sınıf · X1–X4 | formül | 29.800 | 29.843 | +0.043 | ✅ |
+| `dagdeviren_kucuktepe` | Bağcı Dağdeviren (2024) Table 3.7 | Yavru Karga · 3. sınıf · X1–X4 | formül | 18.400 | 18.390 | -0.010 | ✅ |
+| `dagdeviren_kucuktepe` | Bağcı Dağdeviren (2024) Table 3.7 | Yavru Karga · 4. sınıf · X1–X4 | formül | 8.400 | 8.420 | +0.020 | ✅ |
 | `kalyoncu_k1` | Kalyoncu et al. (2026) p.304, Figure 2 | TOMA çıktısı · KL 8.04 · TTR 41.32 · KCO 84.21 · YCO 18.9474 · OCU 12.74 | formül | 76.790 | 76.785 | -0.005 | ✅ |
 | `kalyoncu_k2` | Kalyoncu et al. (2026) p.304, Figure 2 | TOMA çıktısı · KL 8.04 · TTR 41.32 · KCO 84.21 · YCO 18.9474 · OCU 12.74 | formül | 64.350 | 64.352 | +0.002 | ✅ |
 | `kalyoncu_k3` | Kalyoncu et al. (2026) p.304, Figure 2 | TOMA çıktısı · KL 8.04 · TTR 41.32 · KCO 84.21 · YCO 18.9474 · OCU 12.74 | formül | 64.480 | 64.486 | +0.006 | ✅ |

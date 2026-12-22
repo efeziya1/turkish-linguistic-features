@@ -75,8 +75,8 @@ _KALYONCU = ("kalyoncu_kl", "kalyoncu_ttr", "kalyoncu_kco", "kalyoncu_yco", "kal
              "kalyoncu_k1", "kalyoncu_k2", "kalyoncu_k3", "kalyoncu_k4")
 
 ONLY_LANGUAGE: dict[str, str] = {
-    **dict.fromkeys(("atesman", "bezirci_yilmaz", "cetinkaya_uzun") + _BEZIRCI_H + _KALYONCU,
-                    "tr"),
+    **dict.fromkeys(("atesman", "bezirci_yilmaz", "cetinkaya_uzun", "dagdeviren_kucuktepe")
+                    + _BEZIRCI_H + _KALYONCU, "tr"),
     **dict.fromkeys(("flesch_reading_ease", "flesch_kincaid_grade", "smog",
                      "polysyllabic_word_ratio", "ari", "coleman_liau", "lix", "rix"), "en"),
 }
@@ -93,7 +93,7 @@ _SYLLABLE_PHONETIC = (
 )
 _SYLLABLE_READABILITY = (
     "bezirci_yilmaz", "atesman", "cetinkaya_uzun", "flesch_reading_ease", "flesch_kincaid_grade",
-    "smog", "polysyllabic_word_ratio",
+    "smog", "polysyllabic_word_ratio", "dagdeviren_kucuktepe",
 ) + _BEZIRCI_H
 _AKANA_VERB = (
     "akana_verb_suffix_diversity", "akana_tense_past_def_ratio", "akana_tense_past_nar_ratio",
@@ -148,6 +148,7 @@ FEATURE_SENTENCE: dict[str, str | None] = {
     "posdiv": "default",
     "sent_syllable_mean": "default",
     "atesman": "default", "bezirci_yilmaz": "default", "cetinkaya_uzun": "cetinkaya",
+    "dagdeviren_kucuktepe": "default",
     **dict.fromkeys(_BEZIRCI_H, "default"),
     "flesch_reading_ease": "kincaid", "flesch_kincaid_grade": "kincaid", "smog": "default",
     "ari": "default", "coleman_liau": "default", "lix": "default", "rix": "anderson",
@@ -201,7 +202,9 @@ TERMS: dict[str, tuple[dict[str, str | None], dict[str, str | None]]] = {
          # Zipf ölçüleri frequency_structure'da ama sözcük biçimi sayar (2026-10-26, Efe).
          **_hepsi("lowercase_surface", ("zipf_exponent", "zipf_r2", "zipf_mandelbrot_q",
                                         "zipf_mandelbrot_s", "brevity_b", "brevity_b_window")),
-         **_hepsi("lowercase_surface", _HPOINT_BICIM)},
+         **_hepsi("lowercase_surface", _HPOINT_BICIM),
+         # Kaynak tür tanımı vermiyor; büyük-küçük harf bilerek ayrı sayılmıyor (2026-12-22, Efe).
+         "dagdeviren_kucuktepe": "lowercase_surface"},
     ),
     "syllable": ({}, _hepsi(PER_LANGUAGE, _SYLLABLE_PHONETIC + _SYLLABLE_READABILITY
                             + ("brevity_b", "brevity_b_window"))),

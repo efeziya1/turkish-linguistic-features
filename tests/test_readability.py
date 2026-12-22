@@ -307,7 +307,8 @@ def test_turkce_formuller_metin2():
     30,4231 (H6'yı 26,35 diye yanlış aktarmış); birincil katsayı 26.25 ile 30.3922."""
     sonuc = turkish_readability_formulas(METIN2, _tok(METIN2, "tr"))
     assert set(sonuc) == {"atesman", "cetinkaya_uzun", "bezirci_yilmaz",
-                          "bezirci_h3", "bezirci_h4", "bezirci_h5", "bezirci_h6"}
+                          "bezirci_h3", "bezirci_h4", "bezirci_h5", "bezirci_h6",
+                          "dagdeviren_kucuktepe"}
     assert sonuc["atesman"] == pytest.approx(23.094, abs=0.01)
     assert sonuc["cetinkaya_uzun"] == pytest.approx(23.084, abs=0.01)
     assert sonuc["bezirci_yilmaz"] == pytest.approx(30.3922, abs=0.01)
@@ -390,6 +391,90 @@ def test_cetinkaya_unlem_cumle_sonu():
     metin = "Ne güzel! Geldik."
     sonuc = turkish_readability_formulas(metin, _tok(metin, "tr"))
     assert sonuc["cetinkaya_uzun"] == pytest.approx(118.823 - 25.987 * 5 / 3 - 0.971 * 3 / 2, abs=1e-3)
+
+
+# ── Dağdeviren-Küçüktepe (Bağcı Dağdeviren 2024) ──────────────────────
+
+# Tablo 3.7 (s.55–56): X1, X2, X3, X4, puan. Tabloda X3 sütununun başlığı X4 basılmış.
+_DK_TABLO_3_7 = [
+    ("Köstebek Köri 1", 1.409, 0.221, 0.640996, 0.92073, 41.8),
+    ("Köstebek Köri 2", 1.289, 0.373, 0.715189, 0.93339, 34.5),
+    ("Köstebek Köri 3", 1.174, 0.646, 0.827872, 0.89484, 26.1),
+    ("Köstebek Köri 4", 1.057, 0.907, 0.961121, 0.90916, 12.8),
+    ("Bıcır'ın Kırmızı Hırkası 1", 1.350, 0.282, 0.654587, 0.93111, 39.6),
+    ("Bıcır'ın Kırmızı Hırkası 2", 1.206, 0.516, 0.785770, 0.90125, 30.5),
+    ("Bıcır'ın Kırmızı Hırkası 3", 1.202, 0.736, 0.886273, 0.92669, 17.7),
+    ("Bıcır'ın Kırmızı Hırkası 4", 1.169, 0.900, 0.919027, 0.92851, 12.2),
+    ("Kınalı ve Fırtına 1", 1.287, 0.282, 0.654587, 0.97944, 37.3),
+    ("Kınalı ve Fırtına 2", 1.146, 0.540, 0.814296, 0.89861, 29.3),
+    ("Kınalı ve Fırtına 3", 1.120, 0.755, 0.877419, 0.93332, 18.1),
+    ("Kınalı ve Fırtına 4", 1.068, 0.959, 0.959309, 0.88943, 13.5),
+    ("Yavru Karga 1", 1.209, 0.410, 0.819286, 0.83425, 36.1),
+    ("Yavru Karga 2", 1.244, 0.545, 0.819782, 0.87248, 29.8),
+    ("Yavru Karga 3", 1.180, 0.795, 0.912336, 0.89049, 18.4),
+    ("Yavru Karga 4", 1.079, 0.980, 0.979944, 0.92287, 8.4),
+]
+
+
+@pytest.mark.parametrize("metin, x1, x2, x3, x4, puan", _DK_TABLO_3_7,
+                         ids=[r[0] for r in _DK_TABLO_3_7])
+def test_dagdeviren_kucuktepe_tablo_3_7(metin, x1, x2, x3, x4, puan):
+    """Kaynağın X1–X4'ü, kaynağın puanını verir; "100 −" basılı formülde yok (s.53)."""
+    from turkish_linguistic_features.features.readability import _dagdeviren_kucuktepe_puani
+    assert _dagdeviren_kucuktepe_puani(x1, x2, x3, x4) == pytest.approx(puan, rel=0.01)
+    assert round(_dagdeviren_kucuktepe_puani(x1, x2, x3, x4), 1) == puan
+
+
+def _dk(metin: str) -> float:
+    return turkish_readability_formulas(metin, _tok(metin, "tr"))["dagdeviren_kucuktepe"]
+
+
+def _dk_beklenen(sozcuk: int, tur: int, tumce: int, hece_sozcuk: float) -> float:
+    x1 = 1.57 * tur / sozcuk
+    x2 = math.sin(1.57 * sozcuk / 275)
+    x3 = math.sin(1.57 * sozcuk / tumce / 11)
+    x4 = math.sin(1.57 * hece_sozcuk ** 2 / 9)
+    return 100 - 100 * x4 * (5 * x3 + 2 * x2 + x1) / 8
+
+
+def test_dagdeviren_kucuktepe_sozcuk_siniri():
+    """275 sözcük hesaplanır, 276 NaN (s.53). Tümce başına sözcük 11'in altında kalır."""
+    tumce = "Ev " + "ev " * 9 + "ev."                       # 11 sözcük
+    metin = " ".join([tumce] * 25)                          # 275 sözcük, 25 tümce
+    assert _dk(metin) == pytest.approx(_dk_beklenen(275, 1, 25, 1), abs=1e-3)
+    assert math.isnan(_dk(metin + " Ev."))                   # 276 sözcük, 26 tümce
+
+
+def test_dagdeviren_kucuktepe_tumce_siniri():
+    """Tümce başına 11 sözcük hesaplanır, 12 NaN (s.53)."""
+    on_bir = "Ev " + "ev " * 9 + "ev."
+    assert _dk(on_bir) == pytest.approx(_dk_beklenen(11, 1, 1, 1), abs=1e-3)
+    assert math.isnan(_dk("Ev " + "ev " * 10 + "ev."))
+
+
+def test_dagdeviren_kucuktepe_hece_siniri():
+    """Sözcük başına 3 hece hesaplanır, 3'ün üstü NaN (s.53)."""
+    assert _dk("Kitaplar.") == pytest.approx(_dk_beklenen(1, 1, 1, 3), abs=1e-3)
+    assert math.isnan(_dk("Kitaplar kitapları."))           # 3.5 hece
+
+
+def test_dagdeviren_kucuktepe_buyuk_kucuk_harf_tek_tur():
+    """``Yavru`` ve ``yavru`` tek tür (2026-12-22, Efe); ``Irmak`` ve ``ırmak`` da."""
+    assert _dk("Yavru yavru geldi.") == pytest.approx(_dk_beklenen(3, 2, 1, 2), abs=1e-3)
+    assert _dk("Irmak ırmak aktı.") == pytest.approx(_dk_beklenen(3, 2, 1, 2), abs=1e-3)
+
+
+def test_dagdeviren_kucuktepe_bos_metinde_nan():
+    assert math.isnan(_dk(""))
+
+
+def test_dagdeviren_kucuktepe_yalniz_turkcede():
+    """Türkçe ilkokul metinleri için kuruldu (ilke D); İngilizce ve genel formüllerde yok."""
+    from turkish_linguistic_features.features.registry import describe_feature
+    metin = "The cat sat."
+    assert "dagdeviren_kucuktepe" not in english_readability_formulas(metin, _tok(metin, "en"))
+    assert "dagdeviren_kucuktepe" not in general_readability_formulas(metin, _tok(metin, "en"), "en")
+    assert describe_feature("dagdeviren_kucuktepe")["definitions"]["syllable"]["name"] == "vowel_count"
 
 
 # ── İngilizce formüller ───────────────────────────────────────────────

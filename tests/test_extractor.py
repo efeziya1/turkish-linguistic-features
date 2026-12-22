@@ -57,8 +57,8 @@ BOS_GIRDI = dict(raw_text="", surface_tokens=[], lemma_tokens=[], pos_data=[],
                  sentences_as_tokens=[], morpheme_lists=[], morph_tags=[], lang="tr")
 
 # Sözleşme §6'dan türetilmiş beklenti — koddan ölçülmedi.
-# TR taban 240; `dep_data` verilmediği için `syntactic` (17) atlanır.
-TR_DEP_SIZ = 240 - 17
+# TR taban 241; `dep_data` verilmediği için `syntactic` (17) atlanır.
+TR_DEP_SIZ = 241 - 17
 EN_DEP_SIZ = 202 - 17
 
 
@@ -171,11 +171,12 @@ def test_ingilizcede_akana_grubu_hic_uretilmez():
 
 @pytest.mark.cmudict            # İngilizce hece sayımı
 def test_okunabilirlik_dile_gore_ayriliyor():
-    """TR'de 3 Türkçe formül, EN'de 8 İngilizce formül; karşı tarafta hiç yok (ilke D)."""
+    """TR'de 4 Türkçe formül, EN'de 8 İngilizce formül; karşı tarafta hiç yok (ilke D)."""
     tr = _extract_features(**ORNEK_GIRDI)
     en = _extract_features(**{**ORNEK_GIRDI, "lang": "en"})
-    assert {"bezirci_yilmaz", "atesman", "cetinkaya_uzun"} <= set(tr)
-    assert not {"bezirci_yilmaz", "atesman", "cetinkaya_uzun"} & set(en)
+    turkce = {"bezirci_yilmaz", "atesman", "cetinkaya_uzun", "dagdeviren_kucuktepe"}
+    assert turkce <= set(tr)
+    assert not turkce & set(en)
     assert {"flesch_reading_ease", "flesch_kincaid_grade", "smog",
             "polysyllabic_word_ratio", "ari", "coleman_liau", "lix", "rix"} <= set(en)
     assert not {"flesch_reading_ease", "smog", "ari", "coleman_liau", "lix", "rix"} & set(tr)

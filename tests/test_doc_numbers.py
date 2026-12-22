@@ -306,7 +306,7 @@ CLAIMS = [
     ("docs/tr/aciklama/dogrulama.md", r"## Neden (?P<tr_open>\d+) öznitelik"),
     ("docs/en/explanation/verification.md", r"## Why (?P<tr_open>\d+) features"),
     ("docs/tr/aciklama/dogrulama.md", r"Türkçedeki (?P<tr_candidates>\d+) alanyazın ölçüsünün "
-                                      r"(?P<tr_matched>\d+)'ı için"),
+                                      r"(?P<tr_matched>\d+)'\w+ için"),
     ("docs/en/explanation/verification.md", r"(?P<tr_matched>\d+) of the (?P<tr_candidates>\d+) "
                                             r"Turkish literature measures have"),
     ("docs/tr/aciklama/dogrulama.md", r"Örtüşen (?P<tr_matched>\d+) öznitelikten "

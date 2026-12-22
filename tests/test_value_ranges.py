@@ -184,9 +184,13 @@ def test_en_values_stay_inside_their_scale_with_small_windows():
 @pytest.mark.tr_model
 def test_long_text_fills_most_keys():
     """The long text is long enough that windowed keys are not NaN: otherwise the range
-    check above would pass on NaN without checking anything."""
+    check above would pass on NaN without checking anything.
+
+    ``dagdeviren_kucuktepe`` is NaN above 275 words by design (Bağcı Dağdeviren 2024 p.53;
+    2026-12-22, Efe); the medium text (243 words) checks its range."""
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
         oz = tlf.analyze(TR_METINLER["uzun"])
-    bos = sorted(k for k, v in oz.items() if math.isnan(v))
+    assert math.isnan(oz["dagdeviren_kucuktepe"])
+    bos = sorted(k for k, v in oz.items() if math.isnan(v) and k != "dagdeviren_kucuktepe")
     assert bos == [], bos

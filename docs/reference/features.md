@@ -69,12 +69,12 @@ published is a separate question — see the
 | `morphological` | 19 | Morphological features (spaCy) |
 | `morphological_akana` | 28 | Morphological features (Akana) |
 | `phonological` | 17 | Phonological features |
-| `readability` | 25 | Readability |
+| `readability` | 26 | Readability |
 | `punctuation` | 23 | Punctuation & orthography |
 | `chars` | 32 | Character frequencies |
 | `custom_ngrams` | dynamic | User-defined n-grams |
 
-`morphological_akana` is produced for Turkish only. `phonological` has 17 keys in Turkish and 15 in English (no vowel harmony); `readability` has 17 keys in Turkish and 9 in English (16 Turkish-only, 8 English-only, 1 shared).
+`morphological_akana` is produced for Turkish only. `phonological` has 17 keys in Turkish and 15 in English (no vowel harmony); `readability` has 18 keys in Turkish and 9 in English (17 Turkish-only, 8 English-only, 1 shared).
 
 
 ## `lexical` — Lexical richness & frequency {data-toc-label="Lexical richness & frequency"}
@@ -310,7 +310,7 @@ published is a separate question — see the
 
 ## `readability` — Readability {data-toc-label="Readability"}
 
-25 keys.
+26 keys.
 
 | Key | Description | Interpretation | Formula | Requires | Source |
 |---|---|---|---|---|---|
@@ -321,6 +321,7 @@ published is a separate question — see the
 | `bezirci_h6` | words of 6 or more syllables per sentence (Bezirci-Yılmaz H6) |  | `words of 6 or more syllables / sentences` | at least 1 syllabifiable word | Bezirci & Yılmaz (2010) p.370; p.371, eq. (9) |
 | `atesman` | Ateşman; higher = easier | 90-100 very easy, 70-89 easy, 50-69 medium, 30-49 difficult, 1-29 very difficult. | `198.825 - 40.175 * syllables/word - 2.610 * words/sentence` | at least 1 syllabifiable word | Ateşman (1997) p.74, eq. (2) |
 | `cetinkaya_uzun` | Çetinkaya-Uzun; higher = easier | 0-34 frustration level (roughly grades 10-12), 35-50 instructional level (grades 8-9), 51 and above independent level (grades 5-7). | `118.823 - 25.987 * syllables/word - 0.971 * words/sentence; ": ( )" end sentences` | at least 1 syllabifiable word | Çetinkaya (2010) p.85; counting rules p.93; levels p.88 |
+| `dagdeviren_kucuktepe` | Dağdeviren-Küçüktepe, primary school texts; higher = easier | 35 and above grade 1, 30-35 grade 2, 15-30 grade 3, 0-15 grade 4 (Turkish primary school). | `100 - 100 * X4 * (5 * X3 + 2 * X2 + X1) / 8; X1 = 1.57 * types / words, X2 = sin(1.57 * words / 275), X3 = sin(1.57 * (words / sentence) / 11), X4 = sin(1.57 * (syllables / word)^2 / 9)` | at least 1 syllabifiable word; at most 275 words, 11 words per sentence and 3 syllables per word | Bağcı Dağdeviren (2024) p.53; levels p.54, Table 3.6; the printed formula and its description on p.54 leave out "100 -", which the scores in Table 3.7 (pp.55-56) and the levels in Table 3.6 require |
 | `flesch_reading_ease` | Flesch Reading Ease (EN) | 0-30 very difficult, 30-50 difficult, 50-60 fairly difficult, 60-70 standard, 70-80 fairly easy, 80-90 easy, 90-100 very easy. | `206.835 - 1.015 * words/sentence - 84.6 * syllables/word` | at least 1 syllabifiable word | Flesch (1948) Formula A; coefficient .846, unit = syllables per 100 words |
 | `flesch_kincaid_grade` | Flesch-Kincaid grade (EN) | Approximately the US school grade level of the text. | `0.39 * words/sentence + 11.8 * syllables/word - 15.59` | at least 1 syllabifiable word | Kincaid et al. (1975) p.14, Table 3, "New" |
 | `smog` | SMOG grade (EN) | The school grade a reader must have reached to understand the text fully. | `3.1291 + 1.0430 * sqrt(polysyllables * 30 / sentences)` | at least 30 sentences and 1 syllabifiable word | McLaughlin (1969) p.643, Table 1, eq. (d); the source samples 30 sentences, here the whole text is counted and scaled to 30 sentences |
@@ -388,7 +389,7 @@ Created only when you pass `custom_ngrams` to `analyze()`.
 
 ## Bibliography
 
-68 works. Every citation above names at least one of these verbatim, and every entry here is named by at least one citation or a page of these docs — both directions are tested.
+69 works. Every citation above names at least one of these verbatim, and every entry here is named by at least one citation or a page of these docs — both directions are tested.
 
 **Akana**
 :   Akana — a Rust port of the Zemberek morphological analyzer, with Python bindings (Altai Yapay Zeka Teknolojileri A.Ş.). Version 0.12.0. github.com/altaidevorg/akana
@@ -401,6 +402,9 @@ Created only when you pass `custom_ngrams` to `analyze()`.
 
 **Ateşman (1997)**
 :   Ateşman, E. (1997). Türkçede okunabilirliğin ölçülmesi. Dil Dergisi, 58, 71–74. Ankara Üniversitesi TÖMER. ISSN 1300-3542.
+
+**Bağcı Dağdeviren (2024)**
+:   Bağcı Dağdeviren, Ş. (2024). İlkokul öğrencileri için düzeyleştirilmiş metin ve okunabilirlik formülü geliştirilmesi üzerine bir araştırma [Unpublished doctoral dissertation]. İstanbul Üniversitesi-Cerrahpaşa, Lisansüstü Eğitim Enstitüsü. Advisor: Coşkun Küçüktepe. 122 pp.
 
 **Bestgen (2023)**
 :   Bestgen, Y. (2023). Measuring lexical diversity in texts: The twofold length problem. arXiv:2307.04626. Published version: Language Learning, 74(3), 638–671 (2024), DOI 10.1111/lang.12630 — the preprint was used here.

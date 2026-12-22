@@ -673,6 +673,48 @@ KARSILASTIRMALAR: dict[str, list[Karsilastirma]] = {
 }
 
 
+# ── Bağcı Dağdeviren (2024) s.55–56, Tablo 3.7 ────────────────────────
+#
+# Dört metnin dört sınıf düzeyindeki biçimi; her satırda X1–X4 ve puan (2026-12-22, Efe). Tabloda
+# X3 sütununun başlığı X4 basılmış. Kaynağın X'leri formül işlevine veriliyor: satırlar formülü
+# sınar. Yöntem: kaynak sözcük, tümce, hece ve farklı sözcük tanımı vermiyor; tablo değerleri büyük
+# ve küçük harfi ayrı saydığını gösteriyor, tlf bilerek ayrı saymıyor. Uçtan uca satır yok:
+# metinler tezin ekinde, ama bu harf kararı yüzünden 16 metnin yalnız 3'ü %1 içinde kalıyor.
+# Yuvarlama: puan bir ondalık basılmış. Kaynak yuvarlıyor, kesmiyor: basılı X'lerden çıkan 16
+# puanın 16'sı yuvarlamaya, 10'u kesmeye uyuyor (12,759 → 12,8).
+_DK_TABLO_3_7: list[tuple[str, int, tuple[float, float, float, float], float]] = [
+    ("Köstebek Köri", 1, (1.409, 0.221, 0.640996, 0.92073), 41.8),
+    ("Köstebek Köri", 2, (1.289, 0.373, 0.715189, 0.93339), 34.5),
+    ("Köstebek Köri", 3, (1.174, 0.646, 0.827872, 0.89484), 26.1),
+    ("Köstebek Köri", 4, (1.057, 0.907, 0.961121, 0.90916), 12.8),
+    ("Bıcır'ın Kırmızı Hırkası", 1, (1.350, 0.282, 0.654587, 0.93111), 39.6),
+    ("Bıcır'ın Kırmızı Hırkası", 2, (1.206, 0.516, 0.785770, 0.90125), 30.5),
+    ("Bıcır'ın Kırmızı Hırkası", 3, (1.202, 0.736, 0.886273, 0.92669), 17.7),
+    ("Bıcır'ın Kırmızı Hırkası", 4, (1.169, 0.900, 0.919027, 0.92851), 12.2),
+    ("Kınalı ve Fırtına", 1, (1.287, 0.282, 0.654587, 0.97944), 37.3),
+    ("Kınalı ve Fırtına", 2, (1.146, 0.540, 0.814296, 0.89861), 29.3),
+    ("Kınalı ve Fırtına", 3, (1.120, 0.755, 0.877419, 0.93332), 18.1),
+    ("Kınalı ve Fırtına", 4, (1.068, 0.959, 0.959309, 0.88943), 13.5),
+    ("Yavru Karga", 1, (1.209, 0.410, 0.819286, 0.83425), 36.1),
+    ("Yavru Karga", 2, (1.244, 0.545, 0.819782, 0.87248), 29.8),
+    ("Yavru Karga", 3, (1.180, 0.795, 0.912336, 0.89049), 18.4),
+    ("Yavru Karga", 4, (1.079, 0.980, 0.979944, 0.92287), 8.4),
+]
+
+
+def _dk_puan(x: tuple[float, float, float, float]) -> float:
+    from turkish_linguistic_features.features.readability import _dagdeviren_kucuktepe_puani
+    return _dagdeviren_kucuktepe_puani(*x)
+
+
+KARSILASTIRMALAR["dagdeviren_kucuktepe"] = [
+    Karsilastirma("Bağcı Dağdeviren (2024) Table 3.7",
+                  _iki(f"{_ad} · {_sinif}. sınıf · X1–X4", f"{_ad} · grade {_sinif} · X1–X4"),
+                  _puan, (lambda x=_x: _dk_puan(x)), tur=FORMUL, basamak=1)
+    for _ad, _sinif, _x, _puan in _DK_TABLO_3_7
+]
+
+
 # ── Torruella & Capsada (2013) s.449, Tablo 1 ─────────────────────────
 #
 # 418.301 sözcüklük eser 17 eşit bloğa bölünmüş; her blok ve toplam için N, V ve yedi

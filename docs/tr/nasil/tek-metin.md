@@ -19,20 +19,21 @@ oz = tlf.analyze(metin, lang="tr")
 tr = tlf.analyze(tr_metin, lang="tr")
 en = tlf.analyze(en_metin, lang="en")
 
-len(tr)   # 240
+len(tr)   # 241
 len(en)   # 202
 ```
 
-Türkçedeki 38 fazla öznitelik şunlardan gelir:
+Türkçedeki 39 fazla öznitelik şunlardan gelir:
 
 - **+28** Akana biçimbirim (İng. *morpheme*) çözümlemesi (`morphological_akana` grubu). Biçimbirim
   zinciri, durum, kip ve zamanı ölçer. Anahtarlar yalnız Türkçede üretilir.
 - **+2** büyük ünlü uyumu (`harmony_fronting_ratio`) ve küçük ünlü uyumu (`harmony_rounding_ratio`).
   Türkçenin özelliğidir, İngilizcede üretilmez.
-- **+8** okunabilirlik. Türkçeye özgü 16 öznitelik vardır (Ateşman, Çetinkaya-Uzun ve Bezirci-Yılmaz
-  formülleri; Bezirci-Yılmaz'ın dört bileşeni, yani tümce başına 3, 4, 5 ve 6+ seslemli sözcük
-  sayısı; Kalyoncu'nun dört formülü ve beş bileşeni). İngilizceye özgü 8 öznitelik vardır (Flesch,
-  Flesch-Kincaid, SMOG, ARI, Coleman-Liau, LIX ve RIX formülleri ile çok seslemli sözcük oranı).
+- **+9** okunabilirlik. Türkçeye özgü 17 öznitelik vardır (Ateşman, Çetinkaya-Uzun, Bezirci-Yılmaz ve
+  Dağdeviren-Küçüktepe formülleri; Bezirci-Yılmaz'ın dört bileşeni, yani tümce başına 3, 4, 5 ve 6+
+  seslemli sözcük sayısı; Kalyoncu'nun dört formülü ve beş bileşeni). İngilizceye özgü 8 öznitelik
+  vardır (Flesch, Flesch-Kincaid, SMOG, ARI, Coleman-Liau, LIX ve RIX formülleri ile çok seslemli
+  sözcük oranı).
   Ortak olan `long_word_ratio` iki dilde de üretilir.
 
 Okunabilirlik formülü yalnız kurulduğu dilde hesaplanır. Bir formülün katsayıları kurulduğu
@@ -46,12 +47,12 @@ katsayıları Türkçe metinlerden yeniden hesaplamıştır. Bu yüzden Türkçe
 
 ## Yalnız bazı grupları istemek
 
-240 özniteliğin hepsi gerekmiyorsa grup seçilebilir; çıktı yalnız o grupların
+241 özniteliğin hepsi gerekmiyorsa grup seçilebilir; çıktı yalnız o grupların
 anahtarlarını taşır:
 
 ```python
 oz = tlf.analyze(metin, lang="tr", groups=["readability", "lexical"])
-len(oz)     # 55
+len(oz)     # 56
 ```
 
 Grup seçmek hızı pek değiştirmez. Sürenin çoğu spaCy ve Akana ön işlemesinde geçer ve bu her durumda
@@ -72,7 +73,7 @@ Gruplar ve her dilde kaç öznitelik içerdikleri:
 | `pos` | Sözcük türleri | sözcük türlerinin (İng. *parts of speech*) oranları ve çeşitliliği | 17 | 17 |
 | `syntactic` | Sözdizimsel öznitelikler | bağımlılık uzaklığı, hiyerarşik uzaklık, baş-son bağların payı, tümce sonundaki sözcüğün türü | 17 | 17 |
 | `phonological` | Sesbilimsel öznitelikler | ünlü ve ünsüz dağılımı, ünlü uyumu, seslem sayısı | 17 | 15 |
-| `readability` | Okunabilirlik | okunabilirlik formülleri ve bileşenleri | 17 | 9 |
+| `readability` | Okunabilirlik | okunabilirlik formülleri ve bileşenleri | 18 | 9 |
 | `sentence` | Tümce öznitelikleri | tümce sayısı, uzunluğu ve soru tümcesi oranı | 10 | 10 |
 | `paragraph` | Paragraf yapısı | paragraf sayısı ve uzunluğu | 3 | 3 |
 

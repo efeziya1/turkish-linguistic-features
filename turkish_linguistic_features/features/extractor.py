@@ -272,7 +272,7 @@ def _extract_features(
     Returns
     -------
     dict[str, float]
-        Anahtar → değer. Türkçe taban 240, İngilizce 202; ``dep_data``
+        Anahtar → değer. Türkçe taban 241, İngilizce 202; ``dep_data``
         verilmezse her ikisinden de 16 eksik.
 
     Raises
@@ -450,7 +450,7 @@ def _extract_features(
         feats.update(_syllable_distribution(hecelenen))
         feats.update(_sentence_syllable_mean(heceler, cumle_kelimeleri))
 
-    # ── readability (TR 17 · EN 9) — dil ayrımı burada ────────────────
+    # ── readability (TR 18 · EN 9) — dil ayrımı burada ────────────────
     if istiyor("readability"):
         feats.update(_general_formulas(raw_text, kelimeler, semboller, surface_tokens, lang,
                                        kume))
