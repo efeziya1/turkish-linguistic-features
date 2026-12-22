@@ -26,6 +26,8 @@ Kaynaklar:
   ``Opr.`` unvanlar gibi ``BITIRMEZ``de (``Opr. Dr. Ali``).
 - İngilizce (2026-12-15, Efe): ``EN_`` listeleri. spaCy'nin ``en_core_web_sm`` modeli ``Mr.``, ``Dr.``,
   ``e.g.`` gibi kısaltmaları noktasıyla tek token tutar (tümce bitirmezler); aşağıdakileri böler.
+  2026-12-22 (Efe): pySBD 0.3.4'ün İngilizce listesi (Sadvilkar ve Neumann 2020, MIT,
+  https://github.com/nipunsadvilkar/pySBD); seçim ``EN_`` listelerinin üstündeki notta.
 Seçimin gerekçeleri satır satır ``kisaltma_inceleme.md``'de (Efe'nin incelemesi, depo dışında).
 """
 
@@ -92,10 +94,38 @@ COK_PARCALI: tuple[tuple[str, ...], ...] = tuple(tuple(k.split(" ")) for k in (
 #
 # Ardından küçük harf ya da rakam gelirse tümce bitmez, büyük harf gelirse biter (``etc. while``
 # bir tümce, ``etc. It can`` iki; ``6 lb. Weight loss`` derlemde gerçek tümce sonu).
-EN_KUCUK_HARF: frozenset[str] = frozenset({"etc.", "et al.", "lb.", "lbs.", "oz.", "approx."})
+#
+# pySBD'den eklenenler (2026-12-22, Efe): pySBD 0.3.4 (Sadvilkar ve Neumann 2020; MIT),
+# ``pysbd/lang/common/standard.py``, ``Standard.Abbreviation``. pySBD'nin üç grubu buradaki üç
+# grupla aynıdır (``ABBREVIATIONS`` → ``EN_KUCUK_HARF``, ``PREPOSITIVE_ABBREVIATIONS`` →
+# ``EN_BITIRMEZ``, ``NUMBER_ABBREVIATIONS`` → ``EN_RAKAM``). spaCy'nin zaten tek token tuttukları
+# (aylar, eyaletler, ``Mr.``, ``Inc.``) ve noktasız hâli sıradan bir İngilizce sözcük ya da yaygın bir
+# ad olanlar alınmadı (``is``, ``me``, ``man``, ``may``, ``art``, ``min``, ``sec``, ``fed``, ``ken``…;
+# Türkçe listedeki ilke). pySBD büyük-küçük harfe duyarsızdır; burada küçük ve ilk harfi büyük
+# yazım ayrı ayrı girer. pySBD'nin genel grubundaki unvanlar (``Mme.``, ``Msgr.``, ``Drs.``,
+# ``Comdr.``, ``Pfc.``, ``Sfc.``) addan önce geldikleri için ``EN_BITIRMEZ``e alındı.
+_PYSBD_GENEL = (
+    "adj", "adv", "alta", "assn", "asst", "ave", "bld", "bldg", "blvd", "btw", "cl", "cres", "ct",
+    "dak", "dept", "dist", "esp", "esq", "expy", "fwy", "fy", "hosp", "hr", "hway", "hwy", "insp",
+    "mex", "mfg", "mm", "mtn", "nr", "ont", "pd", "pde", "penna", "pl", "plz", "rd", "rs", "rt",
+    "sask", "sr", "surg", "tce", "tex", "univ", "ut", "viz", "vt", "wisc", "wy", "wyo", "yuk")
+
+
+def _iki_yazim(kisaltmalar: tuple[str, ...]) -> set[str]:
+    """Küçük harfli ve ilk harfi büyük yazım, noktasıyla (``ave`` → ``ave.``, ``Ave.``)."""
+    return {k + "." for k in kisaltmalar} | {k[0].upper() + k[1:] + "." for k in kisaltmalar}
+
+
+EN_KUCUK_HARF: frozenset[str] = frozenset(
+    {"etc.", "et al.", "lb.", "lbs.", "oz.", "approx."} | _iki_yazim(_PYSBD_GENEL)
+    | {"D.Phil.", "Dr.phil.", "Dr.Phil.", "Dr.philos.", "USAFA."})
 # Yalnız ardından rakam gelirse tümce bitmez (``No. 97``); büyük harften önce ``no`` sözcüğüdür
-# (``Surprised, no. MacAskill``: derlemde 19 yerin hepsi).
-EN_RAKAM: frozenset[str] = frozenset({"No.", "Nos.", "Fig.", "Vol.", "pp.", "Eq."})
+# (``Surprised, no. MacAskill``: derlemde 19 yerin hepsi). pySBD'den: ``Ext. 25``.
+EN_RAKAM: frozenset[str] = frozenset({"No.", "Nos.", "Fig.", "Vol.", "pp.", "Eq."} | _iki_yazim(("ext",)))
 # Addan önce gelen unvan ve rütbeler: tümce hiç bitmez (``Col. Robert McCormick``).
 EN_BITIRMEZ: frozenset[str] = frozenset({"Col.", "Capt.", "Lt.", "Sgt.", "Maj.", "Adm.", "Cpl.",
-                                         "Pvt.", "Hon."})
+                                         "Pvt.", "Hon.",
+                                         # pySBD'den (2026-12-22)
+                                         "Attys.", "Brig.", "Cmdr.", "Det.", "Mssrs.", "Reps.",
+                                         "Sens.", "Supt.", "Comdr.", "Drs.", "Mlle.", "Mme.",
+                                         "Msgr.", "Pfc.", "Sfc."})

@@ -67,7 +67,11 @@ against 0.4.0. `FeatureParams(sentence_rule="complex")` is the closest to the ru
   sentence wrongly. `etc.`, `et al.`, `lb.`, `lbs.`, `oz.`, `approx.` continue before a lowercase
   word or a digit (`etc. while`); `No.`, `Nos.`, `Fig.`, `Vol.`, `pp.`, `Eq.` before a digit
   (`No. 97`); titles and ranks (`Col.`, `Capt.`, `Lt.`, `Sgt.`, `Maj.`, `Adm.`, `Cpl.`, `Pvt.`,
-  `Hon.`) never end it. Matching is case-sensitive. A number after such a dot is not taken for a
+  `Hon.`) never end it. The lists also take 73 abbreviations from pySBD 0.3.4 (Sadvilkar and
+  Neumann 2020): `Ave.`, `Dept.`, `viz.` continue before a lowercase word or a digit, `Ext.` before
+  a digit, and titles such as `Mme.`, `Msgr.`, `Brig.` never end a sentence. Entries spelled like
+  an ordinary English word (`is`, `me`, `may`, `art`) are left out. Matching is case-sensitive.
+  A number after such a dot is not taken for a
   list number (`See Fig. 3. Next.` is two sentences). This applies to both rules and to the
   formula rules.
 - **`… .` is an ellipsis** (`complex` rule): an ellipsis followed by a dot and a lowercase word

@@ -283,6 +283,16 @@ def test_sira_sayisi_tumce_ve_sozcuk_ayni_karari_verir(metin, tumce, sayi):
     ("The late Col . Robert McCormick spoke .", 1),
     ("It was in the FT . So here goes .", 2),          # Ft. listede yok
     ("I ate a fig . Then left .", 2),                  # harfe duyarlı
+    # pySBD'den eklenenler (2026-12-22, Efe)
+    ("He lives on Main Ave . near the park .", 1),
+    ("See the Dept . of Labor report .", 1),
+    ("The sun , viz . the star , rose .", 1),
+    ("Turn left at Oak Ave . Then stop .", 2),         # büyük harf: tümce sonu
+    ("It was Mme . Curie who came .", 1),              # unvan: hiç bitirmez
+    ("Call Ext . 25 now .", 1),
+    ("She has a D.Phil . from Oxford .", 1),
+    ("He is . Then he left .", 2),                     # is alınmadı: sıradan sözcük
+    ("Ask me . and go .", 2),                          # me alınmadı
 ])
 def test_ingilizce_kisaltmalar(kume, metin, beklenen):
     """İngilizce kısaltma listeleri iki genel kuralda da (2026-12-15, Efe)."""
