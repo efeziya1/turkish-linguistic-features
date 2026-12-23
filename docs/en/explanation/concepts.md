@@ -92,7 +92,7 @@ contains at least one letter or digit**.
 
 | Text | Words |
 |---|---|
-| `He read it.` | `He`, `read`, `it`: the full stop is not part of the word |
+| `He read it.` | `He`, `read`, `it`: the period is not part of the word |
 | `e-mail`, `it's`, `50%` | one word each: marks inside a word stay |
 | `in 1999` | `in`, `1999`: a number is also treated as a word |
 | `This — is a test ...` | `This`, `is`, `a`, `test`: `—` and `...` on their own are not words |

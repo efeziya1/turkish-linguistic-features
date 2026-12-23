@@ -145,7 +145,7 @@ def word_view(raw_text: str, words: list[str], surface_tokens: list[str],
     last_sent = 0
     for w, (i, harfli) in zip(words, tokenlar, strict=True):
         # The word's sentence is that of its first token with a letter or digit, so a quote the
-        # model tagged as a word ('En after a full stop) or a list number tagged PUNCT (2-)
+        # model tagged as a word ('En after a period) or a list number tagged PUNCT (2-)
         # does not pull it into the sentence before; the tag still comes from ``i``
         # (2026-11-30, Efe).
         if harfli is not None and harfli < len(sent_of):
