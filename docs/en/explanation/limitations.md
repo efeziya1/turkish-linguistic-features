@@ -203,8 +203,8 @@ that look like times (`4.50` lira) are read as times and come out two syllables 
     A number followed by a capitalized word is not read as an ordinal in four cases:
 
     - it has four digits,
-    - it comes after one of the words `yüzde`, `bin`, `milyon`, `milyar`, `sayısı` or
-      `ortalaması`, or after a separate `%` (`% 62. Toplumun` → altmış iki),
+    - it comes after one of the words `yüzde`, `binde`, `bin`, `milyon`, `milyar`, `sayı`, `sayısı`,
+      `toplam`, `ortalaması`, `yaşı` or `yaşım`, or after a separate `%` (`% 62. Toplumun` → altmış iki),
     - it is the last group of a telephone number (`0212 230 33 33. Bugün` → otuz üç). That group
       has two digits and comes after a group of two or three digits, which comes after a group of
       three,

@@ -247,7 +247,7 @@ def test_analyze_corpus_params_alir(tmp_path):
 def test_sira_sayisi_ardinda_olamayan_sozcuk(sonraki, madde, beklenen):
     """Sayı + nokta + sıra sayısının ardından gelemeyen sözcük tümce sonudur (2026-12-15, Efe)."""
     from turkish_linguistic_features.units.words import _sayi_tumce_sonu
-    assert _sayi_tumce_sonu("3", "Toplam", sonraki, madde) is beklenen
+    assert _sayi_tumce_sonu("3", "Kalan", sonraki, madde) is beklenen
 
 
 @pytest.mark.parametrize("sayi, onceki, daha_onceki, beklenen", [
@@ -288,8 +288,32 @@ def test_telefon_ve_yuzde_tumce_ve_sozcuk(metin, tumce, birim):
 
 
 @tr_model
+@pytest.mark.parametrize("metin, tumce, birim", [
+    ("Bu oran binde 4. Bulgaristan daha iyi.", 2, "4"),
+    ("Bulunan sayı 183. Açık oylama yapıldı.", 2, "183"),
+    ("Dünyada toplam 348. Eğer böyleyse kötü.", 2, "348"),
+    ("Ortalama yaşı 44. Dünyanın gerisinde.", 2, "44"),
+    ("Benim yaşım 46. Yirmi yıl çalıştım.", 2, "46"),
+    ("Kuşadası'nda 90. Yani turizm zorda.", 2, "90"),
+    ("Hastane sayımız hâlâ 11. Bu mu ilerleme?", 2, "11"),
+    ("Şimdi 818. Bunlardan 465 tanesi yeni.", 2, "818"),
+    ("Bugün 15. İşte sonuç ortada.", 2, "15"),
+    ("Daha sonra 84. Neredeyse üç katı.", 2, "84"),
+    ("Kulübün 3 puanı var ve 2. Lig takımı kazandı.", 1, "2."),   # "puanı" listede yok
+    ("Danıştay ise 8. Dairesi kararını bozdu.", 1, "8."),          # "ise" listede yok
+    ("2. Dünya Savaşı bitti.", 1, "2."),
+])
+def test_miktar_ve_sira_ardinda_olmaz_yeni_sozcukler(metin, tumce, birim):
+    """2026-12-23 eklenen on sözcük (Efe): iki kuralda da tümce sayısı ve sayının birimi."""
+    for p in (BASIC, COMPLEX):
+        tumceler = tlf.text_units(metin, params=p)["sentences"]
+        assert len(tumceler) == tumce
+        assert tumceler[0][-1] == birim if tumce == 2 else birim in tumceler[0]
+
+
+@tr_model
 @pytest.mark.parametrize("metin, tumce, sayi", [
-    ("Toplam 3. Sonra geldi.", 2, "3"),
+    ("Kalan 3. Sonra geldi.", 2, "3"),
     ("Saat 9. Şimdi Haberler.", 2, "9"),
     ("2. Dünya Savaşı bitti.", 1, "2."),
     ("Biraz bekledim. 9. Zaten geç kalmıştı.", 2, "9."),

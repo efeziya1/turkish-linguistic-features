@@ -64,7 +64,7 @@ against 0.4.0. `FeatureParams(sentence_rule="complex")` is the closest to the ru
   question and the answer below it are two sentences). A line break before a closing quote does
   not end it (`ne demek?` ↵ `" şeklinde`). A blank line already ended it.
 - **A number before a word that cannot follow an ordinal ends the sentence** (Turkish, both
-  rules): `Toplam 3. Sonra geldi.` and `Saat 9. Şimdi Haberler.` are two sentences, and the number
+  rules): `Kalan 3. Sonra geldi.` and `Saat 9. Şimdi Haberler.` are two sentences, and the number
   is read as a cardinal (`üç`, not `üçüncü`). The word is from a closed list of conjunctions,
   sentence adverbs and pronouns (`ama`, `sonra`, `şimdi`, `belki`, `biz`, `buna` …). A list item
   (`Bekledim. 9. Zaten…`) and an all-capitals heading (`18. BELKİ`) are not affected.
@@ -117,6 +117,9 @@ against 0.4.0. `FeatureParams(sentence_rule="complex")` is the closest to the ru
 - **A telephone number or a separate `%` before a capital ends the sentence** (Turkish, both
   rules): `Telefon 0212 230 33 33. Bugün gelin.` and `Oranı % 62. Toplumun…` are two
   sentences, and the number is read as a cardinal (`otuz üç`, not `otuz üçüncü`).
+- **More words decide a number before a capital** (Turkish, both rules): after `binde`,
+  `sayı`, `toplam`, `yaşı` or `yaşım`, and before `Yani`, `Bu`, `Bunlardan`, `İşte` or
+  `Neredeyse`, the number ends the sentence (`Benim yaşım 46. Yirmi yıl…`).
 - The docstrings of `analyze` and `_extract_features` give the current key counts
   (Turkish 240, English 202).
 

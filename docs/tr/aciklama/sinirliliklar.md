@@ -190,8 +190,8 @@ ondalıklar (`4.50` lira) saat okunur ve iki seslem eksik sayılır.
     ikinci). Ardından büyük harf gelen sayı şu dört durumda sıra sayısı okunmaz:
 
     - dört basamaklıysa,
-    - önünde `yüzde`, `bin`, `milyon`, `milyar`, `sayısı` ya da `ortalaması` sözcüklerinden biri
-      ya da ayrı yazılmış `%` varsa (`% 62. Toplumun` → altmış iki),
+    - önünde `yüzde`, `binde`, `bin`, `milyon`, `milyar`, `sayı`, `sayısı`, `toplam`, `ortalaması`,
+      `yaşı` ya da `yaşım` sözcüklerinden biri ya da ayrı yazılmış `%` varsa (`% 62. Toplumun` → altmış iki),
     - telefon numarasının son öbeğiyse (`0212 230 33 33. Bugün` → otuz üç). Bu öbek iki
       basamaklıdır, önünde iki ya da üç basamaklı bir öbek, onun önünde de üç basamaklı bir öbek
       vardır,

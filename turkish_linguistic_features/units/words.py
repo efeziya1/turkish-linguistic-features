@@ -113,19 +113,25 @@ def word_units(raw_text: str, lang: str) -> list[tuple[str, bool, int, int]]:
 # ``parlamentoların sayısı 19.``, ``yaş ortalaması 24.``. "sayısı" and "ortalaması" were added
 # after a count in the column corpus: every number after them before a capital ended a
 # sentence (5 and 1 cases; 2026-12-05, Efe). ``%`` written apart is ``yüzde`` (``% 62.``;
-# 2026-12-23, Efe).
-_MIKTAR_ONU = frozenset({"yüzde", "bin", "milyon", "milyar", "sayısı", "ortalaması", "%"})
+# 2026-12-23, Efe). "binde", "sayı", "toplam", "yaşı" and "yaşım" were chosen from a reading of
+# news, columns, novels, UD and ParlaMint-TR (``binde 4.``, ``yaşım 46.``; 2026-12-23, Efe);
+# "puanı" was left out (``3 puanı; 2. Lig``).
+_MIKTAR_ONU = frozenset({"yüzde", "binde", "bin", "milyon", "milyar", "sayı", "sayısı", "toplam",
+                         "ortalaması", "yaşı", "yaşım", "%"})
 
 # Words that cannot follow an ordinal: conjunctions, sentence adverbs and pronouns do not begin a
 # noun phrase, so ``Saat 9. Şimdi`` ends a sentence while ``2. Dünya`` does not (2026-12-15,
 # Efe). Measured in the columns, the novel corpus, TOMA and every Turkish UD treebank: 3 changed
 # places, all right; in UD none of them follows an ordinal inside a sentence. Words that may
-# begin a name are left out (``Bugün``, ``Yarın`` newspapers; ``Ben``; ``Hala``).
+# begin a name are left out (``Bugün``, ``Yarın`` newspapers; ``Ben``; ``Hala``). "yani", "bu",
+# "bunlardan", "işte" and "neredeyse" were added after the same reading as ``_MIKTAR_ONU``'s
+# (``90. Yani``, ``11. Bu mu``; 2026-12-23, Efe).
 _SIRA_ARDINDA_OLMAZ = frozenset("""
-    ama ancak fakat lakin oysa oysaki halbuki çünkü zira ve veya yoksa hem hatta üstelik ayrıca
-    nitekim böylece dolayısıyla yine meğer zaten sonra önce şimdi artık henüz hâlâ aslında belki
-    örneğin mesela kısacası sonuçta özellikle genellikle sadece yalnızca burada orada dün sen
-    biz siz onlar bunu buna bunda bundan bunun bunlar şunu şuna onu ona onda ondan onun
+    ama ancak fakat lakin oysa oysaki halbuki çünkü zira ve veya yoksa yani hem hatta üstelik
+    ayrıca nitekim böylece dolayısıyla yine meğer zaten sonra önce şimdi artık henüz hâlâ aslında
+    belki örneğin mesela kısacası sonuçta özellikle genellikle sadece yalnızca neredeyse işte
+    burada orada dün sen biz siz onlar bu bunu buna bunda bundan bunun bunlar bunlardan şunu şuna
+    onu ona onda ondan onun
 """.split())
 # A number right after these, or at the start of a line or text, is a list item or a heading
 # number (``…bekleyebilirdim. 9. Zaten``, ``1. Özür; 2. Bunu``): the rule above does not apply.
@@ -137,8 +143,9 @@ def _sayi_tumce_sonu(sayi: str, onceki: str, sonraki: str, madde: bool = True,
                      daha_onceki: str = "") -> bool:
     """A number, a dot, then a capitalised word: the dot ends the sentence, not an ordinal.
 
-    It does when the number has four digits (``Yıl 1953. Bunun``) or comes after ``yüzde``,
-    ``bin``, ``milyon``, ``milyar``, ``sayısı``, ``ortalaması`` or ``%`` (``yüzde 26. Genç``,
+    It does when the number has four digits (``Yıl 1953. Bunun``) or comes after a word of
+    ``_MIKTAR_ONU`` (``yüzde``, ``binde``, ``bin``, ``milyon``, ``milyar``, ``sayı``, ``sayısı``,
+    ``toplam``, ``ortalaması``, ``yaşı``, ``yaşım``) or ``%`` (``yüzde 26. Genç``,
     ``% 62. Toplumun``). In KEMİK columns and news every sampled case ended a sentence
     (2026-11-29, Efe). It does at the end of a telephone number: a two-digit number after a
     group of two or three digits and a group of three (``0212 230 33 33. Bugün``;
