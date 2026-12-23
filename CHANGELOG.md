@@ -120,6 +120,9 @@ against 0.4.0. `FeatureParams(sentence_rule="complex")` is the closest to the ru
 - **More words decide a number before a capital** (Turkish, both rules): after `binde`,
   `sayı`, `toplam`, `yaşı` or `yaşım`, and before `Yani`, `Bu`, `Bunlardan`, `İşte` or
   `Neredeyse`, the number ends the sentence (`Benim yaşım 46. Yirmi yıl…`).
+- **A blank line after a number and its dot** ends the sentence in the word rule too (Turkish):
+  `ekle, 20.` and a blank line is read `yirmi`, not `yirminci`, as the sentence rule already
+  ended the sentence there. A single line break (`3.` ↵ `kat`) still reads an ordinal.
 - The docstrings of `analyze` and `_extract_features` give the current key counts
   (Turkish 240, English 202).
 

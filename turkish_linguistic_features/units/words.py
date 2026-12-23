@@ -26,6 +26,10 @@ __all__ = ["cumle_birimleri", "cumle_metinleri", "is_word_token", "kelime_biriml
 # Kelime biriminin kenarından atılan noktalama.
 _KENAR = ".,;:!?…\"'“”‘’«»()[]{}–—-/*"
 
+# Boş satır = paragraf sınırı, paragraf öznitelikleriyle aynı (``syntactic._PARA_SPLIT_HAM``). Tümce
+# kuralı (``sentences._metin_bilgisi``) ve sözcük kuralı (``word_units``) bunu kullanır.
+_BOS_SATIR = re.compile(r"\r?\n[ \t]*\r?\n")
+
 # Emoji at a word's edge is dropped like edge punctuation (2026-12-03, Efe): ``güzel😀`` is the
 # word ``güzel``. Emoji is Unicode's own ``Extended_Pictographic`` (😀 ❤ ⚽ © ™, not ° or ₺,
 # which are read aloud), with the parts that build one emoji: skin tone, flag letters, the
@@ -99,8 +103,10 @@ def word_units(raw_text: str, lang: str) -> list[tuple[str, bool, int, int]]:
         sayi_mi = birim.isdecimal() or roma_sayi(birim) is not None       # 3. kat, XVI. yüzyıl
         madde = (i == 0 or not ham[:1].isalnum() or parcalar[i - 1][0][-1:] in _MADDE_ONCESI
                  or "\n" in raw_text[parcalar[i - 1][2]:bas])
+        bos_satir = (i + 1 < len(parcalar)
+                     and _BOS_SATIR.search(raw_text, son, parcalar[i + 1][1]) is not None)
         if lang == "tr" and sayi_mi and _ordinal_dot(ham, birim, onceki, sonrakiler, madde,
-                                                     daha_onceki):
+                                                     daha_onceki, bos_satir):
             birim += "."
         if any(c.isalnum() for c in birim):
             out.append((birim, True, bas, son))
@@ -168,15 +174,19 @@ def _sayi_tumce_sonu(sayi: str, onceki: str, sonraki: str, madde: bool = True,
 
 
 def _ordinal_dot(ham: str, birim: str, onceki: str, sonrakiler: list[str],
-                 madde: bool = True, daha_onceki: str = "") -> bool:
+                 madde: bool = True, daha_onceki: str = "", bos_satir: bool = False) -> bool:
     """The dot after the number is ordinal: a comma follows it, or a word (unless the dot
-    ends the sentence, ``_sayi_tumce_sonu``)."""
+    ends the sentence, ``_sayi_tumce_sonu``). A blank line after the dot (``bos_satir``) ends
+    the sentence, as in the sentence rule, whatever the case of the next word
+    (``ekle, 20.`` ↵↵ ``Öbürleri`` → ``20``; 2026-12-23, Efe). A single line break does not
+    (``3.`` ↵ ``kat``)."""
     sonra = ham[ham.find(birim) + len(birim):]
     if not sonra.startswith("."):
         return False
     if sonra[1:2] == ",":
         return True
-    return (sonra == "." and bool(sonrakiler) and any(c.isalnum() for c in sonrakiler[0])
+    return (sonra == "." and not bos_satir and bool(sonrakiler)
+            and any(c.isalnum() for c in sonrakiler[0])
             and not _sayi_tumce_sonu(birim, onceki, sonrakiler[0], madde, daha_onceki))
 
 

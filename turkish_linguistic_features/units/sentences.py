@@ -10,14 +10,13 @@ Saf hesap; paket içinden yalnız L0'ı ve ``units``i görür.
 
 from __future__ import annotations
 
-import re
 from bisect import bisect_left, bisect_right
 
 from ..alphabet import _kucuk_harf
 from ..params import DEFAULT_PARAMS
 from .abbreviations import BITIRMEZ, COK_PARCALI, EN_BITIRMEZ, EN_KUCUK_HARF, EN_RAKAM, TEK_PARCALI
 from .spoken_forms import kisaltma_oku, roma_sayi
-from .words import _MADDE_ONCESI, _sayi_tumce_sonu, strip_word_edges
+from .words import _BOS_SATIR, _MADDE_ONCESI, _sayi_tumce_sonu, strip_word_edges
 
 __all__ = ["SENTENCE_RULES", "VARSAYILAN_KURAL", "cumle_sayisi", "kural_cumleleri"]
 
@@ -245,10 +244,6 @@ def duz_tirnak_acilislari(metin: str, surface_tokens: list[str]) -> frozenset[in
     bugünkü gibi kapanış sayılır.
     """
     return _metin_bilgisi(metin, surface_tokens)[0]
-
-
-# Boş satır = paragraf sınırı, paragraf öznitelikleriyle aynı (``syntactic._PARA_SPLIT_HAM``).
-_BOS_SATIR = re.compile(r"\r?\n[ \t]*\r?\n")
 
 
 def _metin_bilgisi(metin: str, surface_tokens: list[str]

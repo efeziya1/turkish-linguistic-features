@@ -212,7 +212,9 @@ that look like times (`4.50` lira) are read as times and come out two syllables 
       list-item guard of the sentence rule, [Concepts](concepts.md)).
 
     `Yıl 1953. Bunun` is read bin dokuz yüz elli üç, and `yüzde 26. Genç` is read yüzde yirmi
-    altı. `Sonuç 3.` at the end of a text is read üç.
+    altı. `Sonuç 3.` at the end of a text is read üç. A number with a blank line after its dot is
+    not read as an ordinal either, and the sentence ends there (`ekle, 20.` ↵↵ `Öbürleri` → yirmi).
+    After a single line break it stays an ordinal (`3.` ↵ `kat`).
 
     How a dot inside a number is read depends on the digits. With an hour of 0–24 before the dot
     and two digits of 00–59 after it, the number is read as a time (`8.15` → sekiz on beş,

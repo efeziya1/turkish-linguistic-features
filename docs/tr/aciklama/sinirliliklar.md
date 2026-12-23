@@ -199,7 +199,8 @@ ondalıklar (`4.50` lira) saat okunur ve iki seslem eksik sayılır.
       tümce kuralındaki liste ve madde başı koruması, [Kavramlar](kavramlar.md)).
 
     `Yıl 1953. Bunun` bin dokuz yüz elli üç, `yüzde 26. Genç` yüzde yirmi altı diye okunur.
-    Metnin sonundaki `Sonuç 3.` de üç diye okunur.
+    Metnin sonundaki `Sonuç 3.` de üç diye okunur. Noktadan sonra boş satır gelen sayı da sıra sayısı
+    okunmaz, tümce orada biter (`ekle, 20.` ↵↵ `Öbürleri` → yirmi). Tek satır sonundan sonra sıra sayısı kalır (`3.` ↵ `kat`).
 
     Sayının içindeki noktanın okunuşu rakamlara bağlıdır. Noktadan önce 0–24 arası bir saat,
     sonra 00–59 arası iki basamak varsa saat okunur (`8.15` → sekiz on beş, `12.30` → on iki

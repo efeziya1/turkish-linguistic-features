@@ -312,6 +312,23 @@ def test_miktar_ve_sira_ardinda_olmaz_yeni_sozcukler(metin, tumce, birim):
 
 
 @tr_model
+@pytest.mark.parametrize("metin, tumce, birim", [
+    ("Stepneyi ekle, 20.\n\nÖbürleri gelmedi.", 2, "20"),
+    ("Sayımız 85.\n\nneymiş efendim.", 2, "85"),
+    ("Evimiz 3.\nkatta.", 1, "3."),                 # tek satır sonu: sıra sayısı
+    ("Evimiz 3. katta.", 1, "3."),
+    ("2. Dünya Savaşı bitti.", 1, "2."),
+])
+def test_sayidan_sonra_bos_satir(metin, tumce, birim):
+    """Sayı + noktadan sonra boş satır: sözcük kuralı da tümce kuralı gibi tümce sonu okur
+    (2026-12-23, Efe)."""
+    for p in (BASIC, COMPLEX):
+        tumceler = tlf.text_units(metin, params=p)["sentences"]
+        assert len(tumceler) == tumce
+        assert tumceler[0][-1] == birim if tumce == 2 else birim in tumceler[0]
+
+
+@tr_model
 @pytest.mark.parametrize("metin, tumce, sayi", [
     ("Kalan 3. Sonra geldi.", 2, "3"),
     ("Saat 9. Şimdi Haberler.", 2, "9"),
