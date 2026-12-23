@@ -262,7 +262,7 @@ Aşağıdaki tabloda iki kuralın sonucu yan yana verilmiştir.
     (`Bekledim. 9. Zaten…`).
     Sonraki sözcüğün bütün harfleri büyükse de çalışmaz (`18. BELKİ`, içindekiler). `Bugün`,
     `Yarın` gibi ad da olabilen sözcükler listede yoktur. Listenin dışındaki büyük
-    harfli sözcüklerde (`Toplam 3. Ali geldi.`) yazı `2. Abdülhamid`le aynı biçimdedir ve kural
+    harfli sözcüklerde (`Kalan 3. Ali geldi.`) yazı `2. Abdülhamid`le aynı biçimdedir ve kural
     ikisini ayırt edemez.
 
     **Liste numaraları**

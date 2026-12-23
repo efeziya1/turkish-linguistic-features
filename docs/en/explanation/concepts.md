@@ -262,7 +262,7 @@ of the corpus and have a few known errors. The table below gives the result of b
     with `.`, `?`, `!`, `…`, `:`, `;`, a closing bracket or a quote, or the number begins a line or the
     text (`Bekledim. 9. Zaten…`). Nor does it apply when the next word is all capitals
     (`18. BELKİ`, a table of contents). Words that can also be names, such as `Bugün`
-    and `Yarın`, are not in the list. With other capitalized words (`Toplam 3. Ali geldi.`) the writing
+    and `Yarın`, are not in the list. With other capitalized words (`Kalan 3. Ali geldi.`) the writing
     has the same form as `2. Abdülhamid`, and the rule cannot tell them apart.
 
     **List numbers**
