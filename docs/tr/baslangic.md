@@ -32,7 +32,16 @@ python -m nltk.downloader cmudict
 
 # İsteğe bağlı — iki wordfreq_* özniteliği için
 pip install "wordfreq>=3.0"
+
+# İsteğe bağlı — BERTurk'e dayanan iki bağlaşıklık ve bağdaşıklık özniteliği için
+pip install "torch>=2.15" "transformers>=5.26"
+# sonra model bir kez indirilir (yaklaşık 425 MB); analyze modeli hiç indirmez
+hf download dbmdz/bert-base-turkish-cased config.json dbmdz_bert-base-turkish-cased.json model.safetensors tokenizer_config.json vocab.txt --revision b6e1de16c983e0f2c70664591ea3f22810072608
 ```
+
+`[all]` ekstrası yalnız wordfreq'i kurar, BERTurk paketlerini kurmaz. Onlar `[berturk]`
+ekstrasındadır. Paketler ya da model yoksa `berturk_similarity` ve `kalyoncu_coherence` `nan` olur
+ve `MissingDependencyWarning` verilir. `tfidf_similarity` yine ölçülür.
 
 Akana (Türkçe biçimbirim çözümleyicisi) araçla birlikte kendiliğinden kurulur.
 
@@ -57,7 +66,7 @@ print(len(oz))
 ```
 
 ```text
-241
+244
 ```
 
 Metnin ilk tümcesi Chomsky'nin *Syntactic Structures* (1957) kitabındandır.
@@ -108,7 +117,7 @@ nan
 Metin 25 sözcük; `mattr` en az 100 sözcük ister. Araç eksik veriyle
 sayı **uydurmaz**, `nan` (İng. *not a number*, "sayı değil") döndürür.
 
-Metin kısaldıkça `nan` artar. Üç sözcüklük bir metinde (`Kısa bir tümce.`) 241 öznitelikten **48'i**
+Metin kısaldıkça `nan` artar. Üç sözcüklük bir metinde (`Kısa bir tümce.`) 244 öznitelikten **51'i**
 `nan` döner. Bu bir hata değildir. Ayrıntı: **[NaN ne demek](aciklama/nan.md)**.
 
 ## 6. Bir özniteliğin kaynağını görmek

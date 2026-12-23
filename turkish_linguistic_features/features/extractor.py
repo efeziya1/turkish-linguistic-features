@@ -30,6 +30,7 @@ from ..params import DEFAULT_PARAMS, FeatureParams, resolve_sent_thresholds
 from ..units.sentences import SENTENCE_RULES, VARSAYILAN_KURAL, kural_cumleleri
 from ..units.stems import govde_fiil_mi, govde_gecmisi
 from ..units.words import cumle_metinleri, sentence_groups, word_units
+from .cohesion import cohesion_features
 from .dependency import dependency_features
 from .frequency_structure import (
     _curve_length_unrounded,
@@ -272,7 +273,7 @@ def _extract_features(
     Returns
     -------
     dict[str, float]
-        Anahtar → değer. Türkçe taban 241, İngilizce 202; ``dep_data``
+        Anahtar → değer. Türkçe taban 244, İngilizce 202; ``dep_data``
         verilmezse her ikisinden de 16 eksik.
 
     Raises
@@ -471,6 +472,12 @@ def _extract_features(
         else:
             feats.update(_english_formulas(kelimeler, semboller, heceler, surface_tokens,
                                            raw_text, kume))
+
+    # ── cohesion (TR 3) — komşu tümcelerin benzerliği; yalnız Türkçe (2026-12-23, Efe) ──
+    # İngilizcede anahtar hiç üretilmez, ``kalyoncu_*`` gibi.
+    if istiyor("cohesion") and lang == "tr":
+        feats.update(cohesion_features(raw_text, [b for b in birimler if b[1]], wv.sentences,
+                                       wv.lemmas, params.berturk))
 
     # ── punctuation (23) ──────────────────────────────────────────────
     if istiyor("punctuation"):

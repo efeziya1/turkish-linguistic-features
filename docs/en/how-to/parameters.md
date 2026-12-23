@@ -1,7 +1,7 @@
 # Change the thresholds
 
 Window sizes, thresholds and sample counts live in `FeatureParams`. These are the
-parameters; the tool has 23, and you can change all of them.
+parameters; the tool has 24, and you can change all of them.
 
 ## Usage
 
@@ -54,6 +54,7 @@ columns ([Threshold calibration](../../threshold-calibration.md)).
 | `long_sent_threshold` | TR **17** · EN **32** | `long_sent_ratio` |
 | `max_parse_depth` | 20 | `parse_depth_mean` |
 | `sentence_rule` | `basic` | every feature that rests on sentences ([Sentence rule](#sentence-rule)) |
+| `berturk` | `True` | `berturk_similarity`, `kalyoncu_coherence` |
 
 `akana_verb_suffix_diversity` draws 10 verbs at random from the text, counts the different
 morphemes among them, and averages this count over many draws. The three `verb_suffix_*`
@@ -70,6 +71,7 @@ fields set the size of a draw, the number of draws and the random seed.
     - `vocd_sample_min` must not exceed `vocd_sample_max`.
     - The short sentence threshold must not exceed the long one.
     - `sentence_rule` must be `basic` or `complex`.
+    - `berturk` must be `True` or `False`.
 
     If a rule fails, an error is raised. The message names the field and its default:
 

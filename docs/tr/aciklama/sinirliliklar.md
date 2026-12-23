@@ -77,7 +77,7 @@ daha doğru çözümleyiciler gereklidir.
 
 ### Özniteliklerin çoğu için yayımlanmış örnek yok
 
-**147 aday özniteliğin 41'i** yayımlanmış bir örnekle karşılaştırıldı ve hepsi örtüştü (✅). **106'sı**
+**150 aday özniteliğin 42'si** yayımlanmış bir örnekle karşılaştırıldı ve hepsi örtüştü (✅). **108'i**
 için kaynaklarda yayımlanmış bir örnek bulunamadı (🔍 açık). Kaynakların çoğu formülü yayımlar, ama
 formülü bir metne uyguladığı bir örnek vermez. Ayrıntı:
 [doğrulama sistemi](dogrulama.md).
@@ -255,3 +255,15 @@ MTLD'nin 0,72 eşiği (McCarthy ve Jarvis 2010, s.385), HD-D'nin 42 sözcüklük
 metinlerle belirlendi ve Türkçe metinlerle sınanmadı. Türkçede de geçerli olabilirler, ama
 bu gösterilmedi. Bir sabitin bir derlemde denenmesi
 için: [Eşikleri değiştirmek](../nasil/parametreler.md).
+
+### Bağlaşıklık ve bağdaşıklık formülü küçük ve bilerek çeşitlendirilmiş bir örneklemle kuruldu
+
+`kalyoncu_coherence` formülü 25 metinle kuruldu (Kalyoncu vd. 2026a, s.5–6). Bu metinlerin 10'u
+olduğu gibi alındı. 9'unun bağlaşıklığı ve bağdaşıklığı bilerek bozuldu. 6'sı baştan
+bağlaşıklığı ve bağdaşıklığı olmadan yazıldı. Bozma ve yazmada bir yapay zekâ aracından yardım
+alındı. Örneklem uç durumları göstermek için böyle seçildi (aykırı durum örneklemesi, s.5).
+
+Özgün hesap tümceleri ve kökleri Zemberek'le bulur. Araç kendi tümce kuralını ve Akana'nın
+sözlükbirimlerini kullanır. Bu yüzden değerler kaynağınkilerden biraz farklı çıkabilir. TOMA'nın
+57 metninde `basic` ile puan farkı ortalama 0,26'dır. Metinlerin 54'ü kaynakla aynı aralığa
+düşer.

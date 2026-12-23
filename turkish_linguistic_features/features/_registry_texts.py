@@ -252,6 +252,15 @@ FEATURE_DESCRIPTIONS: dict[str, str] = {
     'kalyoncu_k2': 'Kalyoncu text difficulty, formula 2; higher = harder',
     'kalyoncu_k3': 'Kalyoncu text difficulty, formula 3; higher = harder',
     'kalyoncu_k4': 'Kalyoncu text difficulty, formula 4; higher = harder',
+    # ── cohesion ────────────────────────────────────────────────
+    'tfidf_similarity': ('how many of their words (lemmas) neighbouring sentences share: the mean '
+                         'similarity of each sentence to the next; first input of '
+                         'kalyoncu_coherence'),
+    'berturk_similarity': ('how alike neighbouring sentences are for the BERTurk language model: '
+                           'the mean similarity of each sentence to the next; second input of '
+                           'kalyoncu_coherence, which falls as this value rises'),
+    'kalyoncu_coherence': ('Kalyoncu et al. coherence/cohesion score from the two similarities; '
+                           'higher = more coherent; a different source from kalyoncu_k1-k4'),
     # ── punctuation ─────────────────────────────────────────────
     'digit_ratio': 'share of digit characters',
     'punct_comma_ratio': 'share of comma marks among all marks',
@@ -284,7 +293,7 @@ FEATURE_DESCRIPTIONS: dict[str, str] = {
 
 # Anahtar → NASIL hesaplandığı. Anahtarın kendi satırı yoksa describe_feature
 # grup adındaki satıra düşer; bu yalnız anahtarları önekle tanımlanan iki grupta var
-# (chars: 32 sabit harf, custom_ngrams: dinamik). 217 statik anahtarın hepsinin kendi
+# (chars: 32 sabit harf, custom_ngrams: dinamik). 220 statik anahtarın hepsinin kendi
 # satırı var.
 FEATURE_FORMULAS: dict[str, str] = {
     # ── lexical ─────────────────────────────────────────────────
@@ -541,6 +550,17 @@ FEATURE_FORMULAS: dict[str, str] = {
     'kalyoncu_k2': '25.457 + 0.877 * kalyoncu_kl + 0.668 * kalyoncu_ttr + 0.333 * kalyoncu_ocu',
     'kalyoncu_k3': '25.153 + 0.834 * kalyoncu_kl + 0.686 * kalyoncu_ttr + 0.226 * kalyoncu_yco',
     'kalyoncu_k4': '43.368 + 1.008 * kalyoncu_kl + 0.624 * kalyoncu_ocu',
+    # ── cohesion ────────────────────────────────────────────────
+    'tfidf_similarity':
+        ('mean of cos(v_i, v_i+1) over neighbouring sentences; v = TF-IDF vector of the '
+         "sentence's lemmas (lowercase, 2 or more characters, stop words kept), each sentence a "
+         'document: tf = count, idf = ln((1 + n) / (1 + df)) + 1, L2-normalised'),
+    'berturk_similarity':
+        ('mean of cos(c_i, c_i+1) over neighbouring sentences; c = last-layer [CLS] vector of '
+         "dbmdz/bert-base-turkish-cased (revision b6e1de1) for the sentence's lemmas with its "
+         'punctuation in place, at most 512 word pieces'),
+    'kalyoncu_coherence':
+        '12.318 + 25.386 * tfidf_similarity - 9.651 * berturk_similarity (unrounded inputs)',
     # ── punctuation ─────────────────────────────────────────────
     'digit_ratio': 'digits / characters',
     'punct_comma_ratio': 'marks of this type / all marks',
@@ -781,6 +801,12 @@ FEATURE_REQUIRES: dict[str, str] = {
     'kalyoncu_k2': 'all three components',
     'kalyoncu_k3': 'all three components',
     'kalyoncu_k4': 'both components',
+    # ── cohesion ────────────────────────────────────────────────
+    'tfidf_similarity': 'at least 2 sentences with words',
+    'berturk_similarity': ('at least 2 sentences with words; torch and transformers installed and '
+                           'the BERTurk model downloaded once (Getting started); '
+                           'FeatureParams.berturk True'),
+    'kalyoncu_coherence': 'both components',
     # ── punctuation ─────────────────────────────────────────────
     'digit_ratio': 'non-empty text',
     'punct_comma_ratio': 'at least 1 punctuation mark',
@@ -1201,6 +1227,19 @@ FEATURE_CITATIONS: dict[str, str] = {
     'kalyoncu_k2': 'Kalyoncu (2025) p.98, Table 32; grade levels p.103',
     'kalyoncu_k3': 'Kalyoncu (2025) p.98, Table 33; grade levels p.104',
     'kalyoncu_k4': 'Kalyoncu (2025) p.99, Table 34; grade levels p.105',
+    # cohesion — Glottometrics 61 (2026-12-23, Efe). The method section (p.9) numbers the text
+    # versions differently from the Table 6 note (p.16); the note's versions match the TOMA values.
+    'tfidf_similarity':
+        ('Kalyoncu et al. (2026a) p.9 (each sentence a document, scikit-learn TfidfVectorizer), '
+         'p.10 (mean cosine of neighbouring sentences); TF-IDF4 = stemmed and '
+         'punctuation-cleaned text, Table 6 note p.16'),
+    'berturk_similarity':
+        ('Kalyoncu et al. (2026a) p.9 ([CLS] vector, no mean pooling), p.10 (mean cosine of '
+         'neighbouring sentences); BERTurk3 = stemmed text, Table 6 note p.16; the model: '
+         'Schweter (2020)'),
+    'kalyoncu_coherence':
+        ('Kalyoncu et al. (2026a) p.17, Table 8 (second regression), p.18 (equation; '
+         'interpretation ranges, Table 9); used by TOMA, Kalyoncu et al. (2026b) p.299, Table 3'),
     # ── 2026-10-07 citation search (Efe): primary sources read in tlf-kaynaklar ──
     # Dynamic group: every char_* key takes this citation (registry._citation).
     'chars':
@@ -1361,6 +1400,16 @@ FEATURE_INTERPRETATIONS: dict[str, str] = {
                    '60-65 grades 9-10, 65-70 grades 11-12, 70-85 undergraduate, >85 graduate.',
     'kalyoncu_k4': '<40 below grade 3, 40-50 grades 3-4, 50-55 grades 5-6, 55-59 grades 7-8, '
                    '59-65 grades 9-10, 65-72 grades 11-12, 72-85 undergraduate, >85 graduate.',
+    # cohesion — Kalyoncu et al. (2026a) pp.13-18, Tables 4-6, 8 and 9 (2026-12-23, Efe).
+    'tfidf_similarity': ('Higher = neighbouring sentences repeat more of the same words. 0 = no '
+                         'shared word between any two neighbours.'),
+    'berturk_similarity': ('Higher = neighbouring sentences are closer for the language model. In '
+                           'kalyoncu_coherence a higher value lowers the score.'),
+    'kalyoncu_coherence': ('0-5.4 incoherent, 5.4-7.1 partially coherent (the text should be '
+                           'reviewed), 7.1-10 coherent. The source calls the score coherence/'
+                           'cohesion; at the means of its inputs (0.07 and 0.83) the formula gives '
+                           "the experts' mean coherence rating (6.09), not their cohesion rating "
+                           '(6.56).'),
     'flesch_reading_ease': '0-30 very difficult, 30-50 difficult, 50-60 fairly difficult, 60-70 '
                            'standard, 70-80 fairly easy, 80-90 easy, 90-100 very easy.',
     'flesch_kincaid_grade': 'Approximately the US school grade level of the text.',
@@ -1507,7 +1556,11 @@ BIBLIOGRAPHY: dict[str, str] = {
         'Kalyoncu, M. R., & Memiş, M. (2024). Türkçe için oluşturulmuş okunabilirlik '
         'formüllerinin karşılaştırılması ve tutarlılık sorgusu. Ana Dili Eğitimi Dergisi, '
         '12(2), 417–436. DOI 10.16916/aded.1434650',
-    'Kalyoncu et al. (2026)':
+    'Kalyoncu et al. (2026a)':
+        'Kalyoncu, M. R., Akdoğan, B. A., Memiş, M., & Kamisli Ozturk, Z. (2026). Automatic '
+        'measurement of cohesion and coherence in agglutinative languages: A cohesion and '
+        'coherence formula for Turkish. Glottometrics, 61, 1–26. DOI 10.53482/2026_61_435',
+    'Kalyoncu et al. (2026b)':
         'Kalyoncu, M. R., Memiş, M., Kurudayıoğlu, M., & Doğan, S. (2026). TOMA: Türkçe '
         "Okunabilirlik ve Metin Analizi Programı'nın geliştirilmesi. International Journal "
         "of Languages' Education and Teaching, 14, 294–309. DOI 10.71084/ijlet.1991409",
@@ -1584,6 +1637,12 @@ BIBLIOGRAPHY: dict[str, str] = {
     'Robinson (1970)':
         'Robinson, J. J. (1970). Dependency structures and transformational rules. Language, '
         '46(2), 259–285. JSTOR 412278',
+    # The model behind berturk_similarity, not the formula's source (2026-12-23, Efe): Zenodo
+    # version 1.0.0; the Hugging Face weights date from 2020 (revision b6e1de1 adds an AIBOM file).
+    'Schweter (2020)':
+        'Schweter, S. (2020). BERTurk - BERT models for Turkish (Version 1.0.0) [Software]. '
+        'Zenodo. DOI 10.5281/zenodo.3770924. Used as dbmdz/bert-base-turkish-cased on Hugging '
+        'Face, revision b6e1de16c983e0f2c70664591ea3f22810072608.',
     'Shannon (1948)':
         'Shannon, C. E. (1948). A mathematical theory of communication. Bell System '
         'Technical Journal, 27(3), 379–423; 27(4), 623–656. '

@@ -5,11 +5,11 @@
 A **feature** is a measurable property of a text. Mean sentence length (`sent_len_mean`), the
 type-token ratio (`ttr`) and the Ateşman readability score (`atesman`) are features.
 
-By the kind of source they rest on, the 241 Turkish features fall into five types:
+By the kind of source they rest on, the 244 Turkish features fall into five types:
 
 | Type | Count | What | Example |
 |---|---:|---|---|
-| **Literature measure** | 147 | A measure proposed in the literature; it has a citation | `mattr`, `mtld`, `atesman` |
+| **Literature measure** | 150 | A measure proposed in the literature; it has a citation | `mattr`, `mtld`, `atesman` |
 | **Tag ratio** | 70 | The share of a tag that spaCy or Akana gives to words; the citation points at the scheme that defines the tag, not at a measure | `pos_noun_ratio` (Universal Dependencies), `akana_case_loc_ratio` (Akana) |
 | **Plain definition** | 17 | Not based on a named measure in the literature; no citation | `question_sent_ratio`: the share of sentences ending in a question mark |
 | **Tool-specific** | 5 | The formula or the concept comes from the literature; the measure and what it is applied to are this tool's decision | `sent_len_entropy`: Shannon entropy applied to sentence lengths; `harmony_rounding_ratio`: the share of words that follow the rounding harmony rule |
@@ -44,7 +44,7 @@ length is `punct_char_ratio` (punctuation marks / characters).
 
 ## Group
 
-Features are organized into 12 groups (13 with the `ngram_*` keys created when
+Features are organized into 13 groups (14 with the `ngram_*` keys created when
 you pass `custom_ngrams`). A group serves both to organize and to select: you can compute
 only the groups you need.
 
@@ -379,6 +379,41 @@ derived from adjectives; the tool counts all adverbs.
 
 `describe_feature(key)["definitions"]` names the rule each feature uses.
 
+### Similarity of neighbouring sentences
+
+The `cohesion` group measures in two ways how closely a sentence connects to the next one. It
+is computed for Turkish only. English output has no such keys.
+
+- `tfidf_similarity` says how many words two neighbouring sentences share. Words are counted as
+  lemmas, so `geldi` and `gelecek` are the same `gel`. A shared word found in few sentences counts
+  more than a word found in almost every sentence (`ve`, `bir`). 0 means that no two neighbouring
+  sentences share a word.
+- `berturk_similarity` says how alike two neighbouring sentences are for the BERTurk language
+  model. BERTurk is a model trained on a large Turkish corpus. It turns each sentence into a list
+  of numbers. Sentences used in similar contexts get similar lists. So two sentences without a
+  shared word can still come out similar on this measure.
+
+Both are computed for every pair of neighbouring sentences in the text, and the output is their
+mean. Both are the two inputs of the `kalyoncu_coherence` formula:
+
+```text
+kalyoncu_coherence = 12.318 + 25.386 × tfidf_similarity − 9.651 × berturk_similarity
+```
+
+The formula is the regression of Kalyoncu et al. (2026a, p.17, Table 8). TOMA uses it too
+(Kalyoncu et al. 2026b, p.299, Table 3). As `berturk_similarity` rises, the score falls. A score
+of 0–5.4 reads as incoherent, 5.4–7.1 as partially coherent, 7.1–10 as coherent (Table 9). The
+source calls the score both coherence and cohesion. At the means of its inputs the formula gives
+the experts' mean coherence rating (6.09), not their mean cohesion rating (6.56) (Tables 4 and 6).
+`kalyoncu_coherence` rests on a different source from `kalyoncu_k1`–`kalyoncu_k4`.
+
+The sentences come from the tool's sentence rule and follow `sentence_rule`. On the 57 TOMA texts,
+`basic` is closer to the source's values. `berturk_similarity` needs extra packages and a model
+downloaded once ([Getting started](../getting-started.md)). Without them, `berturk_similarity` and
+`kalyoncu_coherence` are `nan`, and `tfidf_similarity` is still measured. Once the packages and the
+model are installed, BERTurk slows down every analysis. `FeatureParams(berturk=False)` turns it
+off.
+
 ## The pipeline
 
 When you call `analyze`, the text goes through four stages:
@@ -392,7 +427,7 @@ morpheme analysis · Turkish lemmas · proper nouns
    ↓  3. the tool's own rules
 word and sentence boundaries; each word takes its tags from its own token
    ↓  4. feature calculators
-241 numbers (202 in English)
+244 numbers (202 in English)
 ```
 
 Akana is a Turkish morphological analyzer: a port of Zemberek's rules, written in Rust and

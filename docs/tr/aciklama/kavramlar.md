@@ -6,11 +6,11 @@
 (`sent_len_mean`), tür/türce oranı (`ttr`) ya da Ateşman okunabilirlik puanı (`atesman`) birer
 özniteliktir.
 
-Türkçedeki 241 öznitelik, dayandıkları kaynak bakımından beş türe ayrılır:
+Türkçedeki 244 öznitelik, dayandıkları kaynak bakımından beş türe ayrılır:
 
 | Tür | Sayı | Ne | Örnek |
 |---|---:|---|---|
-| **Alanyazın ölçüsü** (İng. *literature measure*) | 147 | Alanyazında önerilmiş bir ölçü; künyesi vardır | `mattr`, `mtld`, `atesman` |
+| **Alanyazın ölçüsü** (İng. *literature measure*) | 150 | Alanyazında önerilmiş bir ölçü; künyesi vardır | `mattr`, `mtld`, `atesman` |
 | **Etiket oranı** (İng. *tag ratio*) | 70 | spaCy'nin ya da Akana'nın sözcüklere verdiği bir etiketin metindeki payı; künyesi etiketi tanımlayan şemadır, ölçünün kendisi değil | `pos_noun_ratio` (Evrensel Bağımlılıklar), `akana_case_loc_ratio` (Akana) |
 | **Yalın tanım** (İng. *plain definition*) | 17 | Alanyazında adı olan bir ölçüye dayanmaz; künyesi yoktur | `question_sent_ratio`: soru işaretiyle biten tümcelerin payı |
 | **Araca özgü** (İng. *tool-specific*) | 5 | Formülü ya da kavramı alanyazından alınmıştır; ölçüyü ve hangi veriye uygulanacağını araç belirler | `sent_len_entropy`: Shannon entropisinin tümce uzunluklarına uygulanması; `harmony_rounding_ratio`: küçük ünlü uyumu kuralına uyan sözcüklerin payı |
@@ -45,8 +45,8 @@ olduğunu `punct_char_ratio` söyler (noktalama işaretleri / karakterler).
 
 ## Grup
 
-Öznitelikler 12 gruba ayrılır (`custom_ngrams` verilince oluşan `ngram_*`
-anahtarlarıyla 13). Grup hem düzenlemeye hem seçmeye yarar: Yalnız gereken gruplar
+Öznitelikler 13 gruba ayrılır (`custom_ngrams` verilince oluşan `ngram_*`
+anahtarlarıyla 14). Grup hem düzenlemeye hem seçmeye yarar: Yalnız gereken gruplar
 hesaplatılabilir.
 
 ```python
@@ -380,6 +380,43 @@ sıfattan türeyenleri sayar; araç bütün belirteçleri sayar.
 Bir özniteliğin hangi kuralı kullandığını
 `describe_feature(anahtar)["definitions"]` söyler.
 
+### Komşu tümcelerin benzerliği
+
+`cohesion` grubu, bir tümcenin ardından gelen tümceye ne kadar bağlandığını iki yoldan ölçer.
+Yalnız Türkçede hesaplanır. İngilizcede bu anahtarlar çıktıda yoktur.
+
+- `tfidf_similarity`, iki komşu tümcenin ne kadar ortak sözcük kullandığını söyler. Sözcükler
+  sözlükbirim olarak sayılır, `geldi` ile `gelecek` aynı `gel`dir. Az tümcede geçen ortak
+  sözcük, hemen her tümcede geçen sözcükten (`ve`, `bir`) daha çok sayılır. 0, hiçbir komşu
+  tümcenin ortak sözcüğü olmadığını gösterir.
+- `berturk_similarity`, iki komşu tümcenin BERTurk dil modeline göre ne kadar benzediğini
+  söyler. BERTurk, büyük bir Türkçe derlemle eğitilmiş bir modeldir. Her tümceyi bir sayı
+  dizisine çevirir. Benzer bağlamlarda kullanılan tümceler benzer diziler alır. Bu yüzden ortak
+  sözcüğü olmayan iki tümce de bu ölçüye göre benzer çıkabilir.
+
+İkisi de metindeki bütün komşu tümce çiftleri için hesaplanır, çıktı bunların ortalamasıdır.
+İkisi `kalyoncu_coherence` formülünün iki girdisidir:
+
+```text
+kalyoncu_coherence = 12,318 + 25,386 × tfidf_similarity − 9,651 × berturk_similarity
+```
+
+Formül Kalyoncu vd. (2026a, s.17, Tablo 8) regresyonudur. TOMA da bu formülü kullanır
+(Kalyoncu vd. 2026b, s.299, Tablo 3). `berturk_similarity` yükseldikçe puan düşer. Bu sayfada
+*cohesion* bağlaşıklık, *coherence* bağdaşıklıktır. TOMA makalesi (Kalyoncu vd. 2026b) bunlara
+bağdaşıklık ve tutarlılık der. Puan 0–5,4 arasında bağdaşık değil, 5,4–7,1 arasında kısmen
+bağdaşık, 7,1–10 arasında bağdaşık okunur (Tablo 9). Kalyoncu vd. (2026a) puana hem bağdaşıklık
+hem bağlaşıklık (İng. *coherence*, *cohesion*) der. Formül girdilerinin ortalamasında
+uzmanların bağdaşıklık puanlarının ortalamasını (6,09) verir, bağlaşıklık puanlarınınkini (6,56)
+vermez (Tablo 4 ve 6). `kalyoncu_coherence`, `kalyoncu_k1`–`kalyoncu_k4`'ten ayrı bir kaynağa
+dayanır.
+
+Tümceler aracın tümce kuralından gelir ve `sentence_rule`'a uyar. TOMA'nın 57 metninde kaynağın
+değerlerine `basic` daha yakındır. `berturk_similarity` ek paketler ve bir kez indirilen bir
+model ister ([Başlangıç](../baslangic.md)). Bunlar yoksa `berturk_similarity` ve
+`kalyoncu_coherence` `nan` olur, `tfidf_similarity` yine ölçülür. Paketleri ve modeli kurmuş
+kullanıcıda BERTurk her çözümlemeyi yavaşlatır. `FeatureParams(berturk=False)` onu kapatır.
+
 ## Çözümleme hattı
 
 `analyze` çağrılınca metin dört aşamadan geçer; bu adımların bütününe çözümleme hattı
@@ -394,7 +431,7 @@ biçimbirim çözümlemesi · Türkçe sözlükbirim · özel adlar
    ↓  3. aracın kuralları
 sözcük ve tümce sınırları; her sözcük etiketini kendi türcesinden alır
    ↓  4. öznitelik hesaplayıcıları
-241 sayı (İngilizcede 202)
+244 sayı (İngilizcede 202)
 ```
 
 Akana, Türkçe biçimbirim çözümleyicisidir: Zemberek'in kurallarını taşıyan, Rust ile yazılmış ve

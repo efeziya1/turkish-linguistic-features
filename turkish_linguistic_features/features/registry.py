@@ -1,4 +1,4 @@
-"""Öznitelik registry — 217 statik anahtarın tek doğruluk kaynağı (T19).
+"""Öznitelik registry — 220 statik anahtarın tek doğruluk kaynağı (T19).
 
 ``describe_feature(key)`` bir anahtar hakkında bilinen her şeyi tek çağrıda
 döndürür: ne ölçtüğü, nasıl hesaplandığı, hangi ölçekte olduğu, hangi
@@ -6,10 +6,10 @@ döndürür: ne ölçtüğü, nasıl hesaplandığı, hangi ölçekte olduğu, h
 kadar metin gerektirdiği ve künyesi. Kullanıcı üç ayrı sözlüğe bakmak zorunda
 kalmasın diye tek giriş noktası budur.
 
-Taban şema **TR 241 · EN 202**: 217 statik anahtardan dile özgü olanlar (TR 209, EN 170)
+Taban şema **TR 244 · EN 202**: 220 statik anahtardan dile özgü olanlar (TR 212, EN 170)
 + iki dilde aynı 32 ``char_*``.
 ``custom_ngrams`` istenmedikçe anahtar üretmez, bu yüzden toplama girmez.
-13 grup = 11 statik + 2 önekle eşleşen: ``chars`` (her zaman aynı 32 harf) ve
+14 grup = 12 statik + 2 önekle eşleşen: ``chars`` (her zaman aynı 32 harf) ve
 ``custom_ngrams`` (kullanıcının verdiği dizilere göre; tek gerçekten dinamik grup).
 
 Metin tabloları ``_registry_texts.py``'de — orası veri, burası yapı ve mantık
@@ -53,6 +53,7 @@ GROUP_LABELS: dict[str, str] = {
     "morphological_akana": "Morphological features (Akana)",
     "phonological": "Phonological features",
     "readability": "Readability",
+    "cohesion": "Cohesion",
     "punctuation": "Punctuation & orthography",
     "chars": "Character frequencies",
     "custom_ngrams": "User-defined n-grams",
@@ -145,6 +146,9 @@ STATIC_GROUP_KEYS: dict[str, tuple[str, ...]] = {
         'kalyoncu_kl', 'kalyoncu_ttr', 'kalyoncu_kco', 'kalyoncu_yco', 'kalyoncu_ocu',
         'kalyoncu_k1', 'kalyoncu_k2', 'kalyoncu_k3', 'kalyoncu_k4',
     ),
+    "cohesion": (
+        'tfidf_similarity', 'berturk_similarity', 'kalyoncu_coherence',
+    ),
     "punctuation": (
         'char_count', 'digit_ratio', 'punct_count', 'punct_comma_ratio', 'punct_period_ratio',
         'punct_semicolon_ratio',
@@ -170,7 +174,7 @@ _CUMLE = ("raw_text", "surface_tokens")
 _ETIKET = ("raw_text", "surface_tokens", "pos_data")
 _LEMMA = ("raw_text", "surface_tokens", "lemma_tokens", "pos_data")
 
-# Grubun varsayılanı — 13'ünün hepsi burada olmak zorunda.
+# Grubun varsayılanı — 14'ünün hepsi burada olmak zorunda.
 GROUP_INPUTS: dict[str, tuple[str, ...]] = {
     "lexical": _METIN,
     "frequency_structure": _LEMMA,
@@ -182,6 +186,7 @@ GROUP_INPUTS: dict[str, tuple[str, ...]] = {
     "morphological_akana": ("raw_text", "surface_tokens", "pos_data", "morpheme_lists"),
     "phonological": _METIN,
     "readability": _CUMLE,
+    "cohesion": _LEMMA,
     "punctuation": _METIN,
     "chars": _METIN,
     # türev eşleme biçimbirimleri okur
@@ -242,7 +247,7 @@ SCALES: frozenset[str] = frozenset({
     "ratio_0_1", "nats", "length", "count", "score",
 })
 
-# Her grubun varsayılanı — 13'ünün hepsi burada olmak zorunda.
+# Her grubun varsayılanı — 14'ünün hepsi burada olmak zorunda.
 GROUP_SCALES: dict[str, str] = {
     "lexical": "ratio_0_1",
     "frequency_structure": "ratio_0_1",
@@ -254,6 +259,7 @@ GROUP_SCALES: dict[str, str] = {
     "morphological_akana": "ratio_0_1",
     "phonological": "ratio_0_1",
     "readability": "score",
+    "cohesion": "score",
     "punctuation": "ratio_0_1",
     "chars": "ratio_0_1",
     "custom_ngrams": "count",
@@ -336,6 +342,9 @@ FEATURE_SCALES: dict[str, str] = {
     "polysyllabic_word_ratio": "ratio_0_1",
     "long_word_ratio": "ratio_0_1",
     "kalyoncu_ocu": "length",
+    # cohesion (grup varsayılanı score): TF-IDF vektörlerinde eksi bileşen yok, kosinüs 0-1;
+    # BERTurk kosinüsü tanımı gereği -1 ile 1 arası.
+    "tfidf_similarity": "ratio_0_1",
     # punctuation
     "punct_entropy": "nats",
     "punct_variety": "count",
@@ -369,6 +378,7 @@ FEATURE_PARAMS: dict[str, tuple[str, ...]] = {
     "parse_depth_mean": ("max_parse_depth",),
     **dict.fromkeys(("kalyoncu_ttr", "kalyoncu_k1", "kalyoncu_k2", "kalyoncu_k3"),
                     ("kalyoncu_ttr_window",)),
+    **dict.fromkeys(("berturk_similarity", "kalyoncu_coherence"), ("berturk",)),
 }
 
 

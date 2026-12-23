@@ -66,6 +66,11 @@ class FeatureParams:
     # kuralı kullanan okunabilirlik formülleri. Kaynağın kendi kuralını izleyen formüller (Flesch,
     # Çetinkaya-Uzun, Rix) etkilenmez. Ayrıntı ``units.sentences.SENTENCE_RULES``.
     sentence_rule: str = "basic"
+    # BERTurk benzerliği (2026-12-23, Efe): False ise ``berturk_similarity`` ve
+    # ``kalyoncu_coherence`` NaN, torch ve transformers hiç yüklenmez, eksik paket ya da model
+    # uyarısı da çıkmaz. Paketi ve modeli kurmuş kullanıcıda her ``analyze``'ı yavaşlatan tek
+    # öbek bu; kapatmak için.
+    berturk: bool = True
 
     def __post_init__(self) -> None:
         """Every field is checked here, so a wrong value fails at once and names its field
@@ -85,6 +90,8 @@ class FeatureParams:
             raise TypeError(mesaj)
         if self.sentence_rule not in ("basic", "complex"):
             raise ValueError(mesaj)
+        if not isinstance(self.berturk, bool):
+            raise TypeError(f"berturk must be True or False (default True), not {self.berturk!r}")
         _number(self, "mtld_threshold", "between 0 and 1, exclusive",
                 lambda x: 0 < x < 1)
         _number(self, "brunet_w_a", "above 0", lambda x: x > 0)

@@ -70,6 +70,8 @@ DEFINITION_INFO: dict[tuple[str, str], tuple[str, str]] = {
     # ── character ──
     ("character", "token_string_length"): ("tlf",
         "len() of the lowercased word string, digits included."),
+    ("character", "lemma_string_length"): ("tlf",
+        "len() of the lowercased lemma string; lemmas of one character are left out."),
     ("character", "non_space_character"): ("tlf",
         "Every non-whitespace character of the raw text, punctuation included."),
     ("character", "raw_character"): ("tlf",

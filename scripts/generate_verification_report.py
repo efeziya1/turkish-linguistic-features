@@ -1086,10 +1086,37 @@ def _toma(anahtar: str) -> float:
 
 for _anahtar, _deger in _TOMA_K.items():
     KARSILASTIRMALAR.setdefault(_anahtar, []).append(
-        Karsilastirma("Kalyoncu et al. (2026) p.304, Figure 2",
+        Karsilastirma("Kalyoncu et al. (2026b) p.304, Figure 2",
                       _iki("TOMA çıktısı · KL 8.04 · TTR 41.32 · KCO 84.21 · YCO 18.9474 · OCU 12.74",
                            "TOMA output · KL 8.04 · TTR 41.32 · KCO 84.21 · YCO 18.9474 · OCU 12.74"),
                       _deger, (lambda a=_anahtar: _toma(a)), tur=FORMUL))
+
+
+# ── Kalyoncu vd. (2026a, 2026b): bağlaşıklık/bağdaşıklık formülü (2026-12-23, Efe) ──
+#
+# Regresyon doğrusu girdilerin ortalamasından geçer: formül, iki benzerliğin ortalamasında
+# bağımlı değişkenin ortalamasını verir. İki kaynak bu ortalamaları basıyor. Glottometrics
+# (2026a): TF-IDF⁴ 0,07 ve BERTurk³ 0,83 (s.16, Tablo 6), uzmanların coherence ortalaması 6,09
+# (s.13, Tablo 4); TOMA (2026b): 0,077, 0,800 ve 6,54 (s.299, Tablo 4). Fark girdilerin
+# yuvarlanmasından gelir (iki ve üç ondalık). Satırlar yalnız katsayıları sınar; tlf'nin
+# benzerlik hesabı 57 TOMA metniyle ayrıca sınandı, metinler depoya girmez.
+
+
+def _kalyoncu_puani(tfidf: float, berturk: float) -> float:
+    from turkish_linguistic_features.features.cohesion import kalyoncu_puani
+    return kalyoncu_puani(tfidf, berturk)
+
+
+KARSILASTIRMALAR.setdefault("kalyoncu_coherence", []).extend([
+    Karsilastirma("Kalyoncu et al. (2026a) p.13, Table 4; p.16, Table 6",
+                  _iki("ortalamalar · TF-IDF⁴ 0.07 · BERTurk³ 0.83 · fark girdilerin yuvarlanmasından",
+                       "means · TF-IDF⁴ 0.07 · BERTurk³ 0.83 · the difference comes from rounded inputs"),
+                  6.09, lambda: _kalyoncu_puani(0.07, 0.83), tur=FORMUL),
+    Karsilastirma("Kalyoncu et al. (2026b) p.299, Table 4",
+                  _iki("ortalamalar · TF-IDF 0.077 · BERTurk 0.800 · fark girdilerin yuvarlanmasından",
+                       "means · TF-IDF 0.077 · BERTurk 0.800 · the difference comes from rounded inputs"),
+                  6.54, lambda: _kalyoncu_puani(0.077, 0.800), tur=FORMUL),
+])
 
 
 # ── Bakılıp eklenmeyen örnekler (2026-12-10, Efe) ─────────────────────

@@ -3,8 +3,8 @@
 [![CI](https://github.com/efeziya1/turkish-linguistic-features/actions/workflows/ci.yml/badge.svg)](https://github.com/efeziya1/turkish-linguistic-features/actions/workflows/ci.yml)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23009540.svg)](https://doi.org/10.5281/zenodo.23009540)
 
-Extracts 241 quantitative linguistic features from Turkish text and 202 from
-English. Every feature has its formula written out; 224 of the Turkish features
+Extracts 244 quantitative linguistic features from Turkish text and 202 from
+English. Every feature has its formula written out; 227 of the Turkish features
 and 185 of the English ones cite a source in the literature, and the rest are
 plain definitions (such as the dash's share of punctuation marks). The
 [verification report](https://efeziya1.github.io/turkish-linguistic-features/verification-report/) shows which ones have been
@@ -60,7 +60,14 @@ python -m nltk.downloader cmudict
 
 # Optional — for the two wordfreq_* features:
 pip install "wordfreq>=3.0"
+
+# Optional — for the two BERTurk-based cohesion features:
+pip install "torch>=2.15" "transformers>=5.26"
+# then download the model once (about 425 MB); analyze never downloads it:
+hf download dbmdz/bert-base-turkish-cased config.json dbmdz_bert-base-turkish-cased.json model.safetensors tokenizer_config.json vocab.txt --revision b6e1de16c983e0f2c70664591ea3f22810072608
 ```
+
+The `[all]` extra installs wordfreq only, not the BERTurk packages; they are in `[berturk]`.
 
 If something is missing, `analyze()` stops with an error that shows the
 command to run.
@@ -75,7 +82,7 @@ loading it prints a `W094` warning; both are harmless
 Twelve public names:
 
 ```python
-tlf.analyze(text, lang="tr")                     # 241 features (TR) / 202 (EN)
+tlf.analyze(text, lang="tr")                     # 244 features (TR) / 202 (EN)
 tlf.analyze(text, groups=["readability"])        # one group only
 tlf.analyze_corpus("corpus/")                    # one row per file
 tlf.analyze_corpus("corpus/", segment_size=1000) # or split into chunks

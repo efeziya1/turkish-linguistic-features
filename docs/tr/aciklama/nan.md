@@ -22,10 +22,10 @@ len(kisa), len(nan_olan)
 ```
 
 ```text
-(241, 48)
+(244, 51)
 ```
 
-241 öznitelikten **48'i** `nan`'dır. Örnekler:
+244 öznitelikten **51'i** `nan`'dır. Örnekler:
 
 ```text
 ['aspect_imp_ratio', 'aspect_perf_ratio', 'aspect_prog_ratio', 'dugast_u',
@@ -68,11 +68,20 @@ olur. `parse_depth_mean` tümce ayrıştırılamazsa değer üretemez.
 `verb_dist_mean` metinde en az iki eylem yoksa ölçülemez. Hiç eylem içermeyen bir metinde
 eylemlerin zaman ve görünüş oranları hesaplanamaz.
 Metinde hiç noktalama işareti yoksa `punct_…_ratio` öznitelikleri hesaplanamaz.
+Tek tümcelik metinde komşu tümce yoktur. `tfidf_similarity`, `berturk_similarity` ve
+`kalyoncu_coherence` bu yüzden `nan` olur.
 
 ### 3. İsteğe bağlı bir paket kurulu değil
 
 `wordfreq` kurulu değilse `wordfreq_mean` ve `wordfreq_rare_ratio` `nan`
 döner ve araç bir `MissingDependencyWarning` uyarısı verir.
+
+`torch` ya da `transformers` kurulu değilse `berturk_similarity` ve `kalyoncu_coherence` `nan`
+döner. Uyarı aynıdır. Paketler kurulu ama BERTurk modeli indirilmemişse sonuç da uyarı da
+aynıdır. Bu durumda uyarı modeli indirecek komutu gösterir. Araç modeli kendiliğinden indirmez
+([Başlangıç](../baslangic.md)). `tfidf_similarity` ek paket istemez ve yine ölçülür.
+`FeatureParams(berturk=False)` ile iki öznitelik bilerek kapatılırsa da `nan` olurlar. Bu
+durumda paket ve model hiç aranmaz, uyarı da verilmez.
 
 ```python
 oz = tlf.analyze(metin, lang="tr", warn=False)

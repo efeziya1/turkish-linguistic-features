@@ -18,14 +18,14 @@ Sayılar testlerin denetlediği karşılaştırma tablosundan üretilir; rapor e
 
 ## Özet
 
-### Türkçe — 241 anahtar
+### Türkçe — 244 anahtar
 
-**Doğrulama adayı — 147 öznitelik** (213 karşılaştırma: bir öznitelik, mümkün olduğunda birden çok yayımlanmış örnekle sınanmıştır)
+**Doğrulama adayı — 150 öznitelik** (215 karşılaştırma: bir öznitelik, mümkün olduğunda birden çok yayımlanmış örnekle sınanmıştır)
 
 | Durum | Öznitelik sayısı |
 |---|---|
-| ✅ örtüşen | 41 |
-| 🔍 açık — kaynakta sayısal örnek yok | 106 |
+| ✅ örtüşen | 42 |
+| 🔍 açık — kaynakta sayısal örnek yok | 108 |
 
 
 **Doğrulama adayı olmayan — 94 öznitelik.** Bunlarda aranacak yayımlanmış bir sayı yoktur.
@@ -438,7 +438,7 @@ Bu satırlar dile bağlı değildir, iki dilde aynı sonucu verir. Bir anahtarı
 | `emoji_ratio` | — | ⚪ |
 | `emoji_variety` | — | ⚪ |
 
-## Yalnız Türkçede — 47 anahtar
+## Yalnız Türkçede — 50 anahtar
 
 
 ### Sayısal karşılaştırması olanlar
@@ -478,10 +478,12 @@ Bu satırlar dile bağlı değildir, iki dilde aynı sonucu verir. Bir anahtarı
 | `dagdeviren_kucuktepe` | Bağcı Dağdeviren (2024) Table 3.7 | Yavru Karga · 2. sınıf · X1–X4 | formül | 29.800 | 29.843 | +0.043 | ✅ |
 | `dagdeviren_kucuktepe` | Bağcı Dağdeviren (2024) Table 3.7 | Yavru Karga · 3. sınıf · X1–X4 | formül | 18.400 | 18.390 | -0.010 | ✅ |
 | `dagdeviren_kucuktepe` | Bağcı Dağdeviren (2024) Table 3.7 | Yavru Karga · 4. sınıf · X1–X4 | formül | 8.400 | 8.420 | +0.020 | ✅ |
-| `kalyoncu_k1` | Kalyoncu et al. (2026) p.304, Figure 2 | TOMA çıktısı · KL 8.04 · TTR 41.32 · KCO 84.21 · YCO 18.9474 · OCU 12.74 | formül | 76.790 | 76.785 | -0.005 | ✅ |
-| `kalyoncu_k2` | Kalyoncu et al. (2026) p.304, Figure 2 | TOMA çıktısı · KL 8.04 · TTR 41.32 · KCO 84.21 · YCO 18.9474 · OCU 12.74 | formül | 64.350 | 64.352 | +0.002 | ✅ |
-| `kalyoncu_k3` | Kalyoncu et al. (2026) p.304, Figure 2 | TOMA çıktısı · KL 8.04 · TTR 41.32 · KCO 84.21 · YCO 18.9474 · OCU 12.74 | formül | 64.480 | 64.486 | +0.006 | ✅ |
-| `kalyoncu_k4` | Kalyoncu et al. (2026) p.304, Figure 2 | TOMA çıktısı · KL 8.04 · TTR 41.32 · KCO 84.21 · YCO 18.9474 · OCU 12.74 | formül | 59.420 | 59.422 | +0.002 | ✅ |
+| `kalyoncu_k1` | Kalyoncu et al. (2026b) p.304, Figure 2 | TOMA çıktısı · KL 8.04 · TTR 41.32 · KCO 84.21 · YCO 18.9474 · OCU 12.74 | formül | 76.790 | 76.785 | -0.005 | ✅ |
+| `kalyoncu_k2` | Kalyoncu et al. (2026b) p.304, Figure 2 | TOMA çıktısı · KL 8.04 · TTR 41.32 · KCO 84.21 · YCO 18.9474 · OCU 12.74 | formül | 64.350 | 64.352 | +0.002 | ✅ |
+| `kalyoncu_k3` | Kalyoncu et al. (2026b) p.304, Figure 2 | TOMA çıktısı · KL 8.04 · TTR 41.32 · KCO 84.21 · YCO 18.9474 · OCU 12.74 | formül | 64.480 | 64.486 | +0.006 | ✅ |
+| `kalyoncu_k4` | Kalyoncu et al. (2026b) p.304, Figure 2 | TOMA çıktısı · KL 8.04 · TTR 41.32 · KCO 84.21 · YCO 18.9474 · OCU 12.74 | formül | 59.420 | 59.422 | +0.002 | ✅ |
+| `kalyoncu_coherence` | Kalyoncu et al. (2026a) p.13, Table 4; p.16, Table 6 | ortalamalar · TF-IDF⁴ 0.07 · BERTurk³ 0.83 · fark girdilerin yuvarlanmasından | formül | 6.090 | 6.085 | -0.005 | ✅ |
+| `kalyoncu_coherence` | Kalyoncu et al. (2026b) p.299, Table 4 | ortalamalar · TF-IDF 0.077 · BERTurk 0.800 · fark girdilerin yuvarlanmasından | formül | 6.540 | 6.552 | +0.012 | ✅ |
 
 **`bezirci_yilmaz` (Kalyoncu & Memiş (2024) Table 9 · Text 2) notu:** Makale H6 ara değerini yuvarlamış; fark 0,031 ve iki değer de aynı okunabilirlik sınıfına düşüyor (akademik, 16+).
 
@@ -489,7 +491,7 @@ Bu satırlar dile bağlı değildir, iki dilde aynı sonucu verir. Bir anahtarı
 
 ### 🔍 Açık — doğrulanabilir, henüz doğrulanmadı
 
-11 anahtar. Kaynak formülü ya da özniteliği yayımlamış, ama onu bir metne uygulayıp sonucunu vermemiş.
+13 anahtar. Kaynak formülü ya da özniteliği yayımlamış, ama onu bir metne uygulayıp sonucunu vermemiş.
 
 | Anahtar | Kaynak | Durum |
 |---|---|---|
@@ -504,6 +506,8 @@ Bu satırlar dile bağlı değildir, iki dilde aynı sonucu verir. Bir anahtarı
 | `kalyoncu_kco` | Kalyoncu (2025) p.73; "judgment" counted as verb or verbal, as in his CYargi (p.73) | 🔍 |
 | `kalyoncu_yco` | Kalyoncu (2025) p.74 | 🔍 |
 | `kalyoncu_ocu` | Kalyoncu (2025) p.77; numbers read aloud, p.xiii | 🔍 |
+| `tfidf_similarity` | Kalyoncu et al. (2026a) p.9 (each sentence a document, scikit-learn TfidfVectorizer), p.10 (mean cosine of neighbouring sentences); TF-IDF4 = stemmed and punctuation-cleaned text, Table 6 note p.16 | 🔍 |
+| `berturk_similarity` | Kalyoncu et al. (2026a) p.9 ([CLS] vector, no mean pooling), p.10 (mean cosine of neighbouring sentences); BERTurk3 = stemmed text, Table 6 note p.16; the model: Schweter (2020) | 🔍 |
 
 ### Doğrulama adayı olmayanlar
 

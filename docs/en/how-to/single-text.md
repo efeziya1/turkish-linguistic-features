@@ -20,11 +20,11 @@ values are numbers.
 tr = tlf.analyze(tr_text, lang="tr")
 en = tlf.analyze(en_text, lang="en")
 
-len(tr)   # 241
+len(tr)   # 244
 len(en)   # 202
 ```
 
-The 39 extra Turkish features come from:
+The 42 extra Turkish features come from:
 
 - **+28** Akana morphological analysis: the `morphological_akana` group (morpheme
   chain, case, mood and tense) — Turkish only.
@@ -48,7 +48,7 @@ The `phonological` group has 17 features in Turkish and 15 in English.
 
 ## Ask for specific groups
 
-If you do not need all 241 features, pick groups; the output then carries
+If you do not need all 244 features, pick groups; the output then carries
 only those groups' keys:
 
 ```python
@@ -76,6 +76,7 @@ The groups and their feature counts in each language:
 | `phonological` | Phonological features | vowel and consonant distribution, vowel harmony, syllable count | 17 | 15 |
 | `readability` | Readability | readability formulas and their components | 18 | 9 |
 | `sentence` | Sentence features | sentence count, length and question share | 10 | 10 |
+| `cohesion` | Cohesion | similarity of neighbouring sentences and the Kalyoncu et al. formula | 3 | — |
 | `paragraph` | Paragraph structure | paragraph count and length | 3 | 3 |
 
 `chars` counts letters only: one key for each of the same 32 letters in both languages (the
@@ -260,6 +261,18 @@ oz = tlf.analyze(text, lang="en", warn=False)
 `warn=False` **does not change the computation** — it only silences the
 warning. The feature is still `nan`. The same setting also silences
 `ParagraphStructureWarning`, issued when a text over 1000 words has no paragraph boundary.
+
+The same warning is issued when `torch` or `transformers` is missing or the BERTurk model has not
+been downloaded. Then `berturk_similarity` and `kalyoncu_coherence` stay `nan`. When the model is
+missing, the warning shows the command that downloads it. If you do not want BERTurk at all,
+turning it off is faster than silencing the warning:
+
+```python
+oz = tlf.analyze(text, lang="tr", params=tlf.FeatureParams(berturk=False))
+```
+
+With this setting the two features are `nan`, the packages and the model are not looked for, and
+no warning is given.
 
 ## Use a different spaCy model
 

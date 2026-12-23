@@ -31,7 +31,16 @@ python -m nltk.downloader cmudict
 
 # Optional — for the two wordfreq_* features
 pip install "wordfreq>=3.0"
+
+# Optional — for the two BERTurk-based cohesion features
+pip install "torch>=2.15" "transformers>=5.26"
+# then download the model once (about 425 MB); analyze never downloads it
+hf download dbmdz/bert-base-turkish-cased config.json dbmdz_bert-base-turkish-cased.json model.safetensors tokenizer_config.json vocab.txt --revision b6e1de16c983e0f2c70664591ea3f22810072608
 ```
+
+The `[all]` extra installs wordfreq only, not the BERTurk packages; they are in `[berturk]`.
+Without the packages or the model, `berturk_similarity` and `kalyoncu_coherence` are `nan` with a
+`MissingDependencyWarning`, and `tfidf_similarity` is still measured.
 
 Akana (the Turkish morphological analyzer) is installed automatically with the tool.
 

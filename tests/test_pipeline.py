@@ -111,14 +111,14 @@ def test_morfem_uclusunun_sirasi():
 
 @tr_model
 def test_to_dict_extractor_ile_uyumlu():
-    """Türkçe uçtan uca: taban şemanın tamamı, 241 anahtar."""
+    """Türkçe uçtan uca: taban şemanın tamamı, 244 anahtar."""
     from turkish_linguistic_features.features.extractor import _extract_features
     pt = Preprocessor(lang="tr").process(
         "Küçük çocuk bahçede top oynuyordu. Annesi ona seslendi ve eve çağırdı.\n\n"
         "Çocuk koşarak geldi, yorgun görünüyordu."
     )
     feats = _extract_features(**pt.to_dict())
-    assert len(feats) == 241
+    assert len(feats) == 244
 
 
 @tr_model

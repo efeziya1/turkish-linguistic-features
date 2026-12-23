@@ -68,11 +68,21 @@ suffixes. `parse_depth_mean` cannot produce a value if no
 sentence parses. `verb_dist_mean` cannot be measured unless the text has at least two verbs. In a text
 with no verbs, the tense and aspect shares of verbs cannot be computed.
 The `punct_…_ratio` features cannot be computed if the text has no punctuation marks.
+A one-sentence text has no neighbouring sentences, so `tfidf_similarity`,
+`berturk_similarity` and `kalyoncu_coherence` are `nan`.
 
 ### 3. An optional package is missing
 
 Without `wordfreq`, `wordfreq_mean` and `wordfreq_rare_ratio` return `nan`
 and the tool issues a `MissingDependencyWarning`.
+
+Without `torch` or `transformers`, `berturk_similarity` and `kalyoncu_coherence` return `nan`,
+with the same warning. When the packages are installed but the BERTurk model has not been
+downloaded, the result and the warning are the same. The warning then shows the command that
+downloads the model. The tool never downloads it by itself
+([Getting started](../getting-started.md)). `tfidf_similarity` needs no extra package and is
+still measured. When `FeatureParams(berturk=False)` turns the two features off on purpose, they
+are `nan` too. Then the packages and the model are not looked for, and no warning is given.
 
 ```python
 oz = tlf.analyze(text, lang="en", warn=False)

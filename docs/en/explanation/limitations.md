@@ -82,7 +82,7 @@ need more comprehensive and more accurate analyzers.
 
 ### Most features have no published example
 
-Of the **147 candidate features, 41 were compared with a published example and all matched** (✅). For **106**, no
+Of the **150 candidate features, 42 were compared with a published example and all matched** (✅). For **108**, no
 published example was found in the sources (🔍 open): most sources publish a formula but
 no example of applying it to a text.
 Details: [The verification system](verification.md).
@@ -270,3 +270,15 @@ MTLD's 0.72 threshold (McCarthy & Jarvis 2010, p.385), HD-D's 42-word sample (p.
 been tested on Turkish texts. They may hold for Turkish too, but this has not been shown.
 To try a constant on your own corpus:
 [Change the thresholds](../how-to/parameters.md).
+
+### The cohesion formula was built on a small, deliberately varied sample
+
+The `kalyoncu_coherence` formula was built on 25 texts (Kalyoncu et al. 2026a, pp.5–6). Of these,
+10 were taken as they were, 9 had their cohesion and coherence deliberately disrupted, and 6 were
+written to be incoherent from the start. An AI tool helped with the disrupting and the writing.
+The sample was chosen this way to show extreme cases (extreme case sampling, p.5).
+
+The original computation finds sentences and stems with Zemberek. The tool uses its own sentence
+rule and Akana's lemmas, so its values can differ slightly from the source's. On the 57 TOMA
+texts, with `basic`, the score differs by 0.26 on average, and 54 of the texts fall in the same
+range as the source.

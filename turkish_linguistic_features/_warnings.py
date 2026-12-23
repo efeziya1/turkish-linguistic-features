@@ -34,6 +34,9 @@ class ParagraphStructureWarning(UserWarning):
 # pyproject'teki alt sınırla kurar (2026-10-06).
 _KURULUM_KOMUTU: dict[str, str] = {
     "wordfreq": 'pip install "wordfreq>=3.0"',
+    # BERTurk benzerliği (2026-12-23, Efe): alt sınır 57 TOMA metninde çalıştırılan sürüm.
+    "torch": 'pip install "torch>=2.15" "transformers>=5.26"',
+    "transformers": 'pip install "torch>=2.15" "transformers>=5.26"',
 }
 
 
@@ -62,6 +65,20 @@ def uyar_eksik_bagimlilik(paket: str, atlanan: str) -> None:
     warnings.warn(
         f"{atlanan} skipped: '{paket}' is not installed. "
         f"To install it: {kurulum_ipucu(paket)}",
+        MissingDependencyWarning,
+        stacklevel=3,
+    )
+
+
+def uyar_eksik_model(model: str, atlanan: str, komut: str) -> None:
+    """Paket kurulu ama model yerel önbellekte yokken verilen uyarı (2026-12-23, Efe).
+
+    Model ``analyze`` sırasında kendiliğinden indirilmez; uyarı bir kez çalıştırılacak indirme
+    komutunu gösterir. Eksik paket uyarısıyla aynı tür: ``warn=False`` ikisini de kapatır.
+    """
+    warnings.warn(
+        f"{atlanan} skipped: the model '{model}' is not in the local Hugging Face cache, and "
+        f"analyze never downloads it. To download it once: {komut}",
         MissingDependencyWarning,
         stacklevel=3,
     )

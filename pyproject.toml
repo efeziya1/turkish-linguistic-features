@@ -59,6 +59,10 @@ Issues        = "https://github.com/efeziya1/turkish-linguistic-features/issues"
 
 [project.optional-dependencies]
 lexical_freq = ["wordfreq>=3.0,<4"]
+# BERTurk benzerliği (berturk_similarity, kalyoncu_coherence; 2026-12-23, Efe). Alt sınır 57 TOMA
+# metninde çalıştırılan sürüm. Kurulum yaklaşık 750 MB, model ayrıca 425 MB; bu yüzden `all`a
+# girmez.
+berturk = ["torch>=2.15,<3", "transformers>=5.26,<6"]
 all = ["wordfreq>=3.0,<4"]
 # `dev` ekstrası 2026-09-21'de kaldırıldı: geliştirme bağımlılıkları
 # requirements.txt'te, tek yerde. Yayımlanan paket onları duyurmasın.

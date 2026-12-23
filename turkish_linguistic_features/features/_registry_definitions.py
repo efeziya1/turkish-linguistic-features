@@ -41,7 +41,7 @@ TERM_VALUES: dict[str, frozenset[str]] = {
                          "akana_surface_letter"}),
     "character": frozenset({
         "token_string_length", "non_space_character", "raw_character", "sentence_text_character",
-        "non_punctuation_character",
+        "non_punctuation_character", "lemma_string_length",
     }),
     "long_word": frozenset({"7_plus_letters", "7_plus_characters"}),
     "paragraph": frozenset({"blank_line"}),
@@ -73,10 +73,11 @@ PER_LANGUAGE = "per_language"
 _BEZIRCI_H = ("bezirci_h3", "bezirci_h4", "bezirci_h5", "bezirci_h6")
 _KALYONCU = ("kalyoncu_kl", "kalyoncu_ttr", "kalyoncu_kco", "kalyoncu_yco", "kalyoncu_ocu",
              "kalyoncu_k1", "kalyoncu_k2", "kalyoncu_k3", "kalyoncu_k4")
+_COHESION = ("tfidf_similarity", "berturk_similarity", "kalyoncu_coherence")
 
 ONLY_LANGUAGE: dict[str, str] = {
     **dict.fromkeys(("atesman", "bezirci_yilmaz", "cetinkaya_uzun", "dagdeviren_kucuktepe")
-                    + _BEZIRCI_H + _KALYONCU, "tr"),
+                    + _BEZIRCI_H + _KALYONCU + _COHESION, "tr"),
     **dict.fromkeys(("flesch_reading_ease", "flesch_kincaid_grade", "smog",
                      "polysyllabic_word_ratio", "ari", "coleman_liau", "lix", "rix"), "en"),
 }
@@ -142,7 +143,7 @@ def _hepsi(deger: str, anahtarlar: tuple[str, ...]) -> dict[str, str | None]:
 # ── cümle ─────────────────────────────────────────────────────────────
 
 GROUP_SENTENCE: dict[str, str | None] = {"sentence": "default", "syntactic": "spacy_parser",
-                                          "custom_ngrams": "default"}
+                                          "custom_ngrams": "default", "cohesion": "default"}
 FEATURE_SENTENCE: dict[str, str | None] = {
     "sents_per_para_mean": "default",
     "posdiv": "default",
@@ -165,6 +166,7 @@ GROUP_WORD: dict[str, str | None] = {
     "lexical": "space_unit", "frequency_structure": "space_unit", "sentence": "space_unit",
     "pos": "space_unit", "morphological": "space_unit",
     "syntactic": "pos_token", "readability": "space_unit", "custom_ngrams": "space_unit",
+    "cohesion": "space_unit",
 }
 FEATURE_WORD: dict[str, str | None] = {
     "sent_len_char_mean": None,
@@ -196,7 +198,9 @@ TERMS: dict[str, tuple[dict[str, str | None], dict[str, str | None]]] = {
     "sentence": (GROUP_SENTENCE, FEATURE_SENTENCE),
     "word": (GROUP_WORD, FEATURE_WORD),
     "type": (
-        {"lexical": "lowercase_surface", "frequency_structure": PER_LANGUAGE},
+        # cohesion: tümcenin terimleri Akana sözlükbirimleri (2026-12-23, Efe)
+        {"lexical": "lowercase_surface", "frequency_structure": PER_LANGUAGE,
+         "cohesion": PER_LANGUAGE},
         {**_hepsi(PER_LANGUAGE, _TYPE_LEMMA), "word_len_mean": None, "word_letter_mean": None,
          "word_count": None, "lexical_density": None,
          # Zipf ölçüleri frequency_structure'da ama sözcük biçimi sayar (2026-10-26, Efe).
@@ -219,6 +223,7 @@ TERMS: dict[str, tuple[dict[str, str | None], dict[str, str | None]]] = {
     ),
     "character": ({}, {
         "word_len_mean": "token_string_length",
+        "tfidf_similarity": "lemma_string_length",
         "ari": "non_space_character",
         **_hepsi("raw_character", ("char_count", "digit_ratio", "punct_char_ratio",
                                      "whitespace_ratio")),

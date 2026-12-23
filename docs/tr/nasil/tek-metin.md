@@ -19,11 +19,11 @@ oz = tlf.analyze(metin, lang="tr")
 tr = tlf.analyze(tr_metin, lang="tr")
 en = tlf.analyze(en_metin, lang="en")
 
-len(tr)   # 241
+len(tr)   # 244
 len(en)   # 202
 ```
 
-Türkçedeki 39 fazla öznitelik şunlardan gelir:
+Türkçedeki 42 fazla öznitelik şunlardan gelir:
 
 - **+28** Akana biçimbirim (İng. *morpheme*) çözümlemesi (`morphological_akana` grubu). Biçimbirim
   zinciri, durum, kip ve zamanı ölçer. Anahtarlar yalnız Türkçede üretilir.
@@ -47,7 +47,7 @@ katsayıları Türkçe metinlerden yeniden hesaplamıştır. Bu yüzden Türkçe
 
 ## Yalnız bazı grupları istemek
 
-241 özniteliğin hepsi gerekmiyorsa grup seçilebilir; çıktı yalnız o grupların
+244 özniteliğin hepsi gerekmiyorsa grup seçilebilir; çıktı yalnız o grupların
 anahtarlarını taşır:
 
 ```python
@@ -75,6 +75,7 @@ Gruplar ve her dilde kaç öznitelik içerdikleri:
 | `phonological` | Sesbilimsel öznitelikler | ünlü ve ünsüz dağılımı, ünlü uyumu, seslem sayısı | 17 | 15 |
 | `readability` | Okunabilirlik | okunabilirlik formülleri ve bileşenleri | 18 | 9 |
 | `sentence` | Tümce öznitelikleri | tümce sayısı, uzunluğu ve soru tümcesi oranı | 10 | 10 |
+| `cohesion` | Bağlaşıklık ve bağdaşıklık | komşu tümcelerin benzerliği ve Kalyoncu vd. formülü | 3 | — |
 | `paragraph` | Paragraf yapısı | paragraf sayısı ve uzunluğu | 3 | 3 |
 
 `chars` yalnız harfleri sayar. İki dilde aynı 32 harfin (Türkçe ve İngilizce alfabelerin birleşimi)
@@ -265,6 +266,17 @@ oz = tlf.analyze(metin, lang="tr", warn=False)
 `warn=False` **hesaplamayı değiştirmez**, yalnız uyarıyı susturur. Eksik
 öznitelik yine `nan` döner. Aynı ayar, 1000 sözcüğü geçen bir metinde paragraf
 sınırı bulunamadığında verilen `ParagraphStructureWarning`'ı da susturur.
+
+Aynı uyarı `torch` ya da `transformers` kurulu değilse ya da BERTurk modeli indirilmemişse de
+verilir. O zaman `berturk_similarity` ve `kalyoncu_coherence` `nan` kalır. Model eksikse uyarı
+modeli indirecek komutu gösterir. BERTurk bilerek kullanılmayacaksa uyarıyı susturmak yerine
+onu kapatmak daha hızlıdır:
+
+```python
+oz = tlf.analyze(metin, lang="tr", params=tlf.FeatureParams(berturk=False))
+```
+
+Bu ayarla iki öznitelik `nan` olur, paket ve model aranmaz, uyarı verilmez.
 
 ## Farklı bir spaCy modeli kullanmak
 

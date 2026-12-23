@@ -8,6 +8,11 @@ against 0.4.0. `FeatureParams(sentence_rule="complex")` is the closest to the ru
 
 ### Added
 
+- **Similarity of neighbouring sentences (Turkish):** a new `cohesion` group with
+  `tfidf_similarity`, `berturk_similarity` and the Kalyoncu et al. (2026) score
+  `kalyoncu_coherence`. The BERTurk value needs `torch` and `transformers` (extra `[berturk]`,
+  not part of `[all]`) and a model downloaded once; `analyze` never downloads it.
+  `FeatureParams(berturk=False)` turns it off. Turkish keys: 241 → 244; parameters: 23 → 24.
 - **Sentence rule as a parameter:** `FeatureParams(sentence_rule=...)`, `"basic"` (the default)
   or `"complex"`. Both share `.` `?` `!` `…` and the rules for abbreviations and numbers.
   In both, a blank line ends a sentence and a mark alone in brackets (`önemli(!)`) does not.

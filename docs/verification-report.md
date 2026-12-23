@@ -19,14 +19,14 @@ edited by hand.
 
 ## Summary
 
-### Turkish — 241 keys
+### Turkish — 244 keys
 
-**Verification candidates — 147 features** (213 comparisons: where possible, a feature was tested against more than one published example)
+**Verification candidates — 150 features** (215 comparisons: where possible, a feature was tested against more than one published example)
 
 | Status | Features |
 |---|---|
-| ✅ match | 41 |
-| 🔍 open — no worked example in source | 106 |
+| ✅ match | 42 |
+| 🔍 open — no worked example in source | 108 |
 
 
 **Not verification candidates — 94 features.** There is no published number to look for in these.
@@ -439,7 +439,7 @@ These rows do not depend on the language and give the same result in both. A key
 | `emoji_ratio` | — | ⚪ |
 | `emoji_variety` | — | ⚪ |
 
-## Turkish only — 47 keys
+## Turkish only — 50 keys
 
 
 ### Keys with a numeric comparison
@@ -479,10 +479,12 @@ These rows do not depend on the language and give the same result in both. A key
 | `dagdeviren_kucuktepe` | Bağcı Dağdeviren (2024) Table 3.7 | Yavru Karga · grade 2 · X1–X4 | formula | 29.800 | 29.843 | +0.043 | ✅ |
 | `dagdeviren_kucuktepe` | Bağcı Dağdeviren (2024) Table 3.7 | Yavru Karga · grade 3 · X1–X4 | formula | 18.400 | 18.390 | -0.010 | ✅ |
 | `dagdeviren_kucuktepe` | Bağcı Dağdeviren (2024) Table 3.7 | Yavru Karga · grade 4 · X1–X4 | formula | 8.400 | 8.420 | +0.020 | ✅ |
-| `kalyoncu_k1` | Kalyoncu et al. (2026) p.304, Figure 2 | TOMA output · KL 8.04 · TTR 41.32 · KCO 84.21 · YCO 18.9474 · OCU 12.74 | formula | 76.790 | 76.785 | -0.005 | ✅ |
-| `kalyoncu_k2` | Kalyoncu et al. (2026) p.304, Figure 2 | TOMA output · KL 8.04 · TTR 41.32 · KCO 84.21 · YCO 18.9474 · OCU 12.74 | formula | 64.350 | 64.352 | +0.002 | ✅ |
-| `kalyoncu_k3` | Kalyoncu et al. (2026) p.304, Figure 2 | TOMA output · KL 8.04 · TTR 41.32 · KCO 84.21 · YCO 18.9474 · OCU 12.74 | formula | 64.480 | 64.486 | +0.006 | ✅ |
-| `kalyoncu_k4` | Kalyoncu et al. (2026) p.304, Figure 2 | TOMA output · KL 8.04 · TTR 41.32 · KCO 84.21 · YCO 18.9474 · OCU 12.74 | formula | 59.420 | 59.422 | +0.002 | ✅ |
+| `kalyoncu_k1` | Kalyoncu et al. (2026b) p.304, Figure 2 | TOMA output · KL 8.04 · TTR 41.32 · KCO 84.21 · YCO 18.9474 · OCU 12.74 | formula | 76.790 | 76.785 | -0.005 | ✅ |
+| `kalyoncu_k2` | Kalyoncu et al. (2026b) p.304, Figure 2 | TOMA output · KL 8.04 · TTR 41.32 · KCO 84.21 · YCO 18.9474 · OCU 12.74 | formula | 64.350 | 64.352 | +0.002 | ✅ |
+| `kalyoncu_k3` | Kalyoncu et al. (2026b) p.304, Figure 2 | TOMA output · KL 8.04 · TTR 41.32 · KCO 84.21 · YCO 18.9474 · OCU 12.74 | formula | 64.480 | 64.486 | +0.006 | ✅ |
+| `kalyoncu_k4` | Kalyoncu et al. (2026b) p.304, Figure 2 | TOMA output · KL 8.04 · TTR 41.32 · KCO 84.21 · YCO 18.9474 · OCU 12.74 | formula | 59.420 | 59.422 | +0.002 | ✅ |
+| `kalyoncu_coherence` | Kalyoncu et al. (2026a) p.13, Table 4; p.16, Table 6 | means · TF-IDF⁴ 0.07 · BERTurk³ 0.83 · the difference comes from rounded inputs | formula | 6.090 | 6.085 | -0.005 | ✅ |
+| `kalyoncu_coherence` | Kalyoncu et al. (2026b) p.299, Table 4 | means · TF-IDF 0.077 · BERTurk 0.800 · the difference comes from rounded inputs | formula | 6.540 | 6.552 | +0.012 | ✅ |
 
 **`bezirci_yilmaz` (Kalyoncu & Memiş (2024) Table 9 · Text 2) note:** The paper rounded its H6 intermediate value; the difference is 0.031 and both values fall in the same readability class (academic, 16+).
 
@@ -490,7 +492,7 @@ These rows do not depend on the language and give the same result in both. A key
 
 ### 🔍 Open — verifiable, not yet verified
 
-11 keys. The source published the formula or the feature but did not apply it to a text and print the result.
+13 keys. The source published the formula or the feature but did not apply it to a text and print the result.
 
 | Key | Source | Status |
 |---|---|---|
@@ -505,6 +507,8 @@ These rows do not depend on the language and give the same result in both. A key
 | `kalyoncu_kco` | Kalyoncu (2025) p.73; "judgment" counted as verb or verbal, as in his CYargi (p.73) | 🔍 |
 | `kalyoncu_yco` | Kalyoncu (2025) p.74 | 🔍 |
 | `kalyoncu_ocu` | Kalyoncu (2025) p.77; numbers read aloud, p.xiii | 🔍 |
+| `tfidf_similarity` | Kalyoncu et al. (2026a) p.9 (each sentence a document, scikit-learn TfidfVectorizer), p.10 (mean cosine of neighbouring sentences); TF-IDF4 = stemmed and punctuation-cleaned text, Table 6 note p.16 | 🔍 |
+| `berturk_similarity` | Kalyoncu et al. (2026a) p.9 ([CLS] vector, no mean pooling), p.10 (mean cosine of neighbouring sentences); BERTurk3 = stemmed text, Table 6 note p.16; the model: Schweter (2020) | 🔍 |
 
 ### Not verification candidates
 

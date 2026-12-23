@@ -42,15 +42,16 @@ TUM_STATIK = [k for ks in STATIC_GROUP_KEYS.values() for k in ks]
 
 
 def test_grup_sayilari():
-    """11 statik + 2 dinamik = 13 grup (`syntactic` 2026-10-26'da dağıtıldı)."""
-    assert len(STATIC_GROUP_KEYS) == 11
+    """12 statik + 2 dinamik = 14 grup (`syntactic` 2026-10-26'da dağıtıldı; `cohesion`
+    2026-12-23'te eklendi)."""
+    assert len(STATIC_GROUP_KEYS) == 12
     assert len(DYNAMIC_PREFIXES) == 2
-    assert len(GROUP_LABELS) == 13
+    assert len(GROUP_LABELS) == 14
 
 
 def test_statik_anahtar_sayisi():
-    """Statik anahtar sayısı (taban şema TR 241, EN 202, 32 `char_*` ile)."""
-    assert len(TUM_STATIK) == 217
+    """Statik anahtar sayısı (taban şema TR 244, EN 202, 32 `char_*` ile)."""
+    assert len(TUM_STATIK) == 220
 
 
 def test_anahtarlar_gruplar_arasi_tekrarlanmaz():
@@ -200,7 +201,7 @@ def test_describe_bilinmeyen_anahtar():
 
 
 def test_her_statik_anahtar_describe_edilebiliyor():
-    """217 statik anahtarın hiçbiri boş alan döndürmemeli."""
+    """220 statik anahtarın hiçbiri boş alan döndürmemeli."""
     for k in TUM_STATIK:
         d = describe_feature(k)
         assert d["description"], f"{k}: açıklama boş"

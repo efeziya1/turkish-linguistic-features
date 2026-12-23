@@ -1,7 +1,7 @@
 # Eşikleri değiştirmek
 
 Pencere boyları, eşikler (İng. *thresholds*) ve örneklem sayıları `FeatureParams` içinde
-durur. Bunlara parametre (İng. *parameter*) denir; araçta 23 parametre var ve hepsi
+durur. Bunlara parametre (İng. *parameter*) denir; araçta 24 parametre var ve hepsi
 değiştirilebilir.
 
 ## Kullanım
@@ -54,6 +54,7 @@ değişir. Bu iki eşik, köşe yazılarındaki tümce uzunluklarına göre beli
 | `long_sent_threshold` | TR **17** · EN **32** | `long_sent_ratio` |
 | `max_parse_depth` | 20 | `parse_depth_mean` |
 | `sentence_rule` | `basic` | tümceye dayanan bütün öznitelikler ([Tümce kuralı](#tumce-kurali)) |
+| `berturk` | `True` | `berturk_similarity`, `kalyoncu_coherence` |
 
 `akana_verb_suffix_diversity`, metnin eylemlerinden rastgele 10'ar eylem seçip her seçimde
 kaç farklı biçimbirim görüldüğünü sayar ve bunun ortalamasını verir. Üç `verb_suffix_*` alanı bu
@@ -70,6 +71,7 @@ seçimin boyunu, sayısını ve rastgeleliğin tohumunu belirler.
     - `vocd_sample_min`, `vocd_sample_max`'tan büyük olmamalı.
     - Kısa tümce eşiği uzun tümce eşiğinden büyük olmamalı.
     - `sentence_rule` `basic` ya da `complex` olmalı.
+    - `berturk` `True` ya da `False` olmalı.
 
     Bir kural tutmazsa hata verilir. İleti alanın adını ve varsayılan değerini söyler:
 
