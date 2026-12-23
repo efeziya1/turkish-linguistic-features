@@ -82,7 +82,14 @@ from ..units.spoken_forms import (
     read_time,
     sayi_oku,
 )
-from ..units.stems import FIILIMSI, SERTLESME, govde_fiil_mi, govde_turleri, mastar
+from ..units.stems import (
+    FIILIMSI,
+    SERTLESME,
+    govde_fiil_mi,
+    govde_turleri,
+    mastar,
+    yumusamayla_baslar,
+)
 from .morphological import _genel_tur
 from .phonetic import _CARPI, _NOKTALI_TARIH
 
@@ -192,10 +199,6 @@ def _listede(kelime: str, gov: str, fiil: bool) -> bool:
     return any(a.translate(_SAPKA) in liste for a in adaylar)
 
 
-# Gövdenin son ünsüzü sözcükte yumuşamış olabilir: ``kitap`` → ``kitabı``, ``renk`` → ``rengi``.
-_YUMUSAMA = {"p": "b", "ç": "c", "t": "d", "k": "ğg"}
-
-
 def _turevi_listede(kelime: str, govdeler: Any) -> bool:
     """Kalyoncu'nun 2. ve 3. kuralı (s.71–72; 2026-12-23, Efe): ``govdeler``'den biri listede
     ve sözcük onunla başlıyorsa liste içi.
@@ -207,15 +210,10 @@ def _turevi_listede(kelime: str, govdeler: Any) -> bool:
     liste = _liste_sapkasiz()
     for gov, fiil in govdeler:
         g = _kucuk_harf(gov, "tr").translate(_SAPKA)
-        if g and (mastar(g) if fiil else g) in liste and _ile_baslar(k, g):
+        if g and (mastar(g) if fiil else g) in liste and yumusamayla_baslar(k, g):
             return True
     return False
 
-
-def _ile_baslar(kelime: str, gov: str) -> bool:
-    if kelime.startswith(gov):
-        return True
-    return any(kelime.startswith(gov[:-1] + y) for y in _YUMUSAMA.get(gov[-1], ""))
 
 
 def sayi_mi(etiket: str, morfemler: Any) -> bool:

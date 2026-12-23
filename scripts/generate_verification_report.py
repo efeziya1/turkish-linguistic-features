@@ -127,6 +127,9 @@ ARACA_OZGU_ANAHTARLARI = frozenset({
     "brevity_b_window",
     # Lee & Lee'nin ad sayımları, kayan pencere ve 100'lük pencere bizim (2026-12-23, Efe).
     "entity_variety_window",
+    # Yinelemenin tanımı alanyazından, metindeki sıklığını ölçmek bizim (2026-12-24, Efe).
+    "akana_full_reduplication_ratio",
+    "akana_partial_reduplication_ratio",
 })
 KALIBRE_ANAHTARLARI = frozenset({
     "short_sent_ratio",         # eşik kendi kalibrasyonumuzdan

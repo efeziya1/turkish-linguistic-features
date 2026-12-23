@@ -16,7 +16,7 @@ from typing import Any
 from ..alphabet import _kucuk_harf
 
 __all__ = ["FIILIMSI", "SERTLESME", "TURLER", "govde", "govde_fiil_mi", "govde_gecmisi",
-           "govde_turleri", "govde_turu", "govde_zinciri", "mastar"]
+           "govde_turleri", "govde_turu", "govde_zinciri", "mastar", "yumusamayla_baslar"]
 
 # Akana'nın sözcük türü etiketleri: türetmeden sonra yeni tür ayrı bir öge olarak gelir.
 TURLER = frozenset({
@@ -137,6 +137,19 @@ def _yapim_adimlari(morfemler: Any) -> tuple[list[str], list[str]]:
             ekler.append(_kucuk_harf(yuzey, "tr"))
             turler.append(turler[-1])
     return ekler, turler
+
+
+# Gövdenin son ünsüzü sözcükte yumuşamış olabilir: ``kitap`` → ``kitabı``, ``renk`` → ``rengi``.
+_YUMUSAMA = {"p": "b", "ç": "c", "t": "d", "k": "ğg"}
+
+
+def yumusamayla_baslar(sozcuk: str, govde: str) -> bool:
+    """``sozcuk`` ``govde`` ile başlıyor mu; gövdenin son ünsüzünün yumuşaması kabul edilir
+    (``soluğa`` ``soluk`` ile başlar). Küçük harf ve şapka çağıranın işidir."""
+    if sozcuk.startswith(govde):
+        return True
+    return bool(govde) and any(sozcuk.startswith(govde[:-1] + y)
+                               for y in _YUMUSAMA.get(govde[-1], ""))
 
 
 def mastar(govde: str) -> str:

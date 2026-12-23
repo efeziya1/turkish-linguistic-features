@@ -118,7 +118,7 @@ def test_to_dict_extractor_ile_uyumlu():
         "Çocuk koşarak geldi, yorgun görünüyordu."
     )
     feats = _extract_features(**pt.to_dict())
-    assert len(feats) == 249
+    assert len(feats) == 251
 
 
 @tr_model

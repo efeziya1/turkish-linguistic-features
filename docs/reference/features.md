@@ -67,7 +67,7 @@ published is a separate question — see the
 | `pos` | 17 | Parts of speech |
 | `syntactic` | 17 | Syntactic features |
 | `morphological` | 19 | Morphological features (spaCy) |
-| `morphological_akana` | 28 | Morphological features (Akana) |
+| `morphological_akana` | 30 | Morphological features (Akana) |
 | `phonological` | 17 | Phonological features |
 | `readability` | 26 | Readability |
 | `cohesion` | 3 | Cohesion |
@@ -253,7 +253,7 @@ published is a separate question — see the
 
 ## `morphological_akana` — Morphological features (Akana) {data-toc-label="Morphological features (Akana)"}
 
-28 keys.
+30 keys.
 
 | Key | Description | Interpretation | Formula | Requires | Source |
 |---|---|---|---|---|---|
@@ -285,6 +285,8 @@ published is a separate question — see the
 | `akana_modal_possibility_ratio` | share of ability verbs |  | `verbs with Able or Unable / verbs` | at least 1 verb | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) |
 | `akana_modal_necessity_ratio` | share of necessity verbs |  | `verbs with Neces / verbs` | at least 1 verb | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) |
 | `akana_question_particle_ratio` | share of question particles |  | `words with root Ques / analyzed words` | at least 1 analyzed word | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) |
+| `akana_full_reduplication_ratio` | share of full reduplications (yavaş yavaş, el ele) |  | `pairs of neighbouring words in a sentence, with only a space between, that have the same lowercased form (yavaş yavaş) or where the second adds suffixes to the first and Akana gives both the first as a noun, adjective, adverb, pronoun or Dup lemma (el ele) / words; words of length 1 and numbers excluded, a run of the same word counted once; not counted: both words suffixed (günden güne), written as one word (birbiri), güzel mi güzel, kitap mitap, çatır çutur` | at least 1 word; Akana | this library's own measure; what counts as full reduplication follows the definition of Rubino (2013), WALS Online chapter 27: the repetition of an entire word, word stem or root; lemmas and word classes from Akana |
+| `akana_partial_reduplication_ratio` | share of partially reduplicated words (bembeyaz) |  | `words of the form first consonant + first vowel + p, m, s or r (+ a/e after p, ıl/am after r) + base, where Akana analyzes the base as an underived adjective or adverb (bembeyaz, sapasağlam) / words` | at least 1 word; Akana | this library's own measure; only the recognition rule rests on sources: Göksel & Kerslake (2005) §9.1, pp.90–91 (p before a vowel, the a/e, ıl and am segments, the linking consonant not among the first two consonants of the base) and Stachowski (2014) (linking consonants p, m, s, r, p.148; only adjectives and adverbs, p.134); a base of at least three letters and a/e only after p are this library's own decision; word classes from Akana |
 
 ## `phonological` — Phonological features {data-toc-label="Phonological features"}
 
@@ -413,7 +415,7 @@ Created only when you pass `custom_ngrams` to `analyze()`.
 
 ## Bibliography
 
-73 works. Every citation above names at least one of these verbatim, and every entry here is named by at least one citation or a page of these docs — both directions are tested.
+74 works. Every citation above names at least one of these verbatim, and every entry here is named by at least one citation or a page of these docs — both directions are tested.
 
 **Akana**
 :   Akana — a Rust port of the Zemberek morphological analyzer, with Python bindings (Altai Yapay Zeka Teknolojileri A.Ş.). Version 0.12.0. github.com/altaidevorg/akana
@@ -582,6 +584,9 @@ Created only when you pass `custom_ngrams` to `analyze()`.
 
 **Robinson (1970)**
 :   Robinson, J. J. (1970). Dependency structures and transformational rules. Language, 46(2), 259–285. JSTOR 412278
+
+**Rubino (2013)**
+:   Rubino, C. (2013). Reduplication. In M. S. Dryer & M. Haspelmath (Eds.), WALS Online (v2020.6) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.23010827 (https://wals.info/chapter/27)
 
 **Schweter (2020)**
 :   Schweter, S. (2020). BERTurk - BERT models for Turkish (Version 1.0.0) [Software]. Zenodo. DOI 10.5281/zenodo.3770924. Used as dbmdz/bert-base-turkish-cased on Hugging Face, revision b6e1de16c983e0f2c70664591ea3f22810072608.

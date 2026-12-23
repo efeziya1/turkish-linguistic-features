@@ -167,6 +167,8 @@ def analyze(text: str, lang: str = "tr", model: str | None = None,
         sonuc = _extract_features(**islenmis.to_dict(), entities=islenmis.entities,
                                   analysis_stems=islenmis.analysis_stems,
                                   reduplication_bases=islenmis.reduplication_bases,
+                                  analysis_lemmas=islenmis.analysis_lemmas,
+                                  partial_reduplications=islenmis.partial_reduplications,
                                   groups=groups, params=params,
                                   custom_ngrams=custom_ngrams)
     # NumPy numbers in FeatureParams made some values np.float64 (2026-12-03, Efe).

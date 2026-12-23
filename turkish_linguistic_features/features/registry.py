@@ -130,6 +130,7 @@ STATIC_GROUP_KEYS: dict[str, tuple[str, ...]] = {
         'akana_causative_suffix_ratio', 'akana_mood_imp_ratio', 'akana_mood_opt_ratio',
         'akana_modal_possibility_ratio',
         'akana_modal_necessity_ratio', 'akana_question_particle_ratio',
+        'akana_full_reduplication_ratio', 'akana_partial_reduplication_ratio',
     ),
     "phonological": (
         'vowel_ratio', 'front_vowel_ratio', 'back_vowel_ratio',
@@ -230,6 +231,12 @@ FEATURE_INPUTS: dict[str, tuple[str, ...]] = {
     "sents_per_para_mean": _CUMLE,
     # morphological: lemma okur, biçimbilim etiketi okumaz
     "surface_per_lemma": _LEMMA,
+    # morphological_akana: yineleme biçimbirim okumaz; Akana'nın bütün çözümlemelerinin lemmaları
+    # ve kısmi yineleme tanıması ön işlemeden gelir (2026-12-24, Efe).
+    "akana_full_reduplication_ratio": ("raw_text", "surface_tokens", "pos_data",
+                                       "sentences_as_tokens", "analysis_lemmas"),
+    "akana_partial_reduplication_ratio": ("raw_text", "surface_tokens", "pos_data",
+                                          "partial_reduplications"),
     # phonological: cümle başına
     "sent_syllable_mean": _CUMLE,
     # readability: cümle saymayanlar; Kalyoncu (2025) Akana gövdesi ve PROPN okur.

@@ -115,6 +115,7 @@ from .readability import (
     _general_formulas,
     _turkish_formulas,
 )
+from .reduplication import reduplication_ratios
 from .registry import GROUP_LABELS
 from .syntactic import (
     activity_ratio,
@@ -260,6 +261,8 @@ def _extract_features(
     entities: Any = None,
     analysis_stems: Any = None,
     reduplication_bases: Any = None,
+    analysis_lemmas: Any = None,
+    partial_reduplications: Any = None,
 ) -> dict[str, float]:
     """Registry'de kayıtlı öznitelikleri üretir.
 
@@ -435,11 +438,14 @@ def _extract_features(
         feats.update(surface_per_lemma(wv.words, wv.pos, wv.lemmas, lang))
         feats.update(spacy_morph_ratios(wv.morph, wv.pos))
 
-    # ── morphological_akana (28) — yalnız Türkçe ─────────────────────
+    # ── morphological_akana (30) — yalnız Türkçe ─────────────────────
     # K11: dil şemayı belirler. İngilizcede grup hiç üretilmez; Akana
     # İngilizce çözümlemiyor, kurmak bir şeyi değiştirmez.
     if istiyor("morphological_akana") and lang == "tr" and wv.morphemes is not None:
         feats.update(akana_morfoloji(wv.morphemes, wv.pos, params))
+        # Tam ve kısmi yineleme (2026-12-24, Efe): Akana çıktısı ön işlemeden.
+        feats.update(reduplication_ratios(raw_text, wv.words, wv.sentences, wv.token_indices,
+                                          analysis_lemmas, partial_reduplications))
 
     # ── phonological (TR 17 · EN 15) ──────────────────────────────────
     if istiyor("phonological"):

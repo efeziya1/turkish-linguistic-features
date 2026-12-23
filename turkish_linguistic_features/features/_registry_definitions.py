@@ -156,6 +156,7 @@ FEATURE_SENTENCE: dict[str, str | None] = {
     **dict.fromkeys(_BEZIRCI_H, "default"),
     "flesch_reading_ease": "kincaid", "flesch_kincaid_grade": "kincaid", "smog": "default",
     "ari": "default", "coleman_liau": "default", "lix": "default", "rix": "anderson",
+    "akana_full_reduplication_ratio": "default",
     **dict.fromkeys(("kalyoncu_kco", "kalyoncu_yco", "kalyoncu_ocu", "kalyoncu_k1", "kalyoncu_k2",
                      "kalyoncu_k3", "kalyoncu_k4"), "default"),
 }
@@ -185,6 +186,9 @@ FEATURE_WORD: dict[str, str | None] = {
     # Kalyoncu (2025) s.xiii: rakam okunuşunun sözcükleriyle sayılır (2026-10-27, Efe).
     **_hepsi("space_unit_numbers_read", _KALYONCU),
     "rix": "white_space_piece",
+    # Yineleme oranları: payda varsayılan sözcük (2026-12-24, Efe).
+    **_hepsi("space_unit", ("akana_full_reduplication_ratio",
+                            "akana_partial_reduplication_ratio")),
 }
 
 # ── öteki terimler: (grup tablosu, öznitelik tablosu) ─────────────────

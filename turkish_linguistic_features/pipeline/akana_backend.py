@@ -109,7 +109,7 @@ class AkanaBackend:
     def __init__(self) -> None:
         self._secici: akana.Disambiguator | None = None
         self._morfoloji: akana.Morphology | None = None
-        self._govde_onbellek: dict[str, tuple[tuple[str, bool], ...]] = {}
+        self._cozumleme_onbellek: dict[str, tuple[Analysis, ...]] = {}
 
     def _ensure_loaded(self) -> None:
         if self._secici is None:
@@ -210,20 +210,79 @@ class AkanaBackend:
             out.append(tuple(govdeler))
         return out
 
-    def _tum_govdeler(self, tok: str) -> tuple[tuple[str, bool], ...]:
-        """``tok``'un bütün çözümlemelerinin gövdeleri, sözcük biçimine göre önbellekli."""
-        bulunan = self._govde_onbellek.get(tok)
+    def _cozumlemeler(self, tok: str) -> tuple[Analysis, ...]:
+        """``tok``'un Akana'daki bütün çözümlemeleri ``(morfemler, gövde)``, sözcük biçimine
+        göre önbellekli."""
+        bulunan = self._cozumleme_onbellek.get(tok)
         if bulunan is None:
-            govdeler: dict[tuple[str, bool], None] = {}
-            assert self._morfoloji is not None
-            for okuma in self._morfoloji.analyze(tok):
-                morfemler, govde = _cevir(okuma)
-                govdeler.update(dict.fromkeys(
-                    (_kucuk_harf(g, "tr"), fiil) for g, fiil in govde_turleri(morfemler, govde)))
-            bulunan = tuple(govdeler)
-            if len(self._govde_onbellek) < 100_000:
-                self._govde_onbellek[tok] = bulunan
+            if self._morfoloji is None:
+                self._morfoloji = akana.Morphology()
+            bulunan = tuple(_cevir(okuma) for okuma in self._morfoloji.analyze(tok))
+            if len(self._cozumleme_onbellek) < 100_000:
+                self._cozumleme_onbellek[tok] = bulunan
         return bulunan
+
+    def _tum_govdeler(self, tok: str) -> tuple[tuple[str, bool], ...]:
+        """``tok``'un bütün çözümlemelerinin gövdeleri."""
+        govdeler: dict[tuple[str, bool], None] = {}
+        for morfemler, govde in self._cozumlemeler(tok):
+            govdeler.update(dict.fromkeys(
+                (_kucuk_harf(g, "tr"), fiil) for g, fiil in govde_turleri(morfemler, govde)))
+        return tuple(govdeler)
+
+    def analysis_lemmas(self, tokens: list[str]) -> list[tuple[tuple[str, str, bool], ...]]:
+        """Türcenin Akana'daki bütün çözümlemelerinin ``(lemma, tür, eksiz_mi)`` üçlüleri.
+
+        Lemma aracın Türkçe lemması (sözlük maddesi + yapım ekleri), tür gövdenin Akana türü
+        (``units.stems.govde_turu``). Eksiz çözümlemede kökten sonra yüzeyi olan biçimbirim yoktur
+        (``el``: ``Noun+A3sg``). Tam yineleme sayımı kullanır (2026-12-24, Efe). Harfsiz türcede
+        boş demet.
+        """
+        self._ensure_loaded()
+        out: list[tuple[tuple[str, str, bool], ...]] = []
+        for tok in tokens:
+            if not any(c.isalpha() for c in tok):
+                out.append(())
+                continue
+            out.append(tuple(dict.fromkeys(
+                (_kucuk_harf(govde, "tr"), govde_turu(morfemler),
+                 not any(yuzey for _, yuzey, _ in morfemler[1:]))
+                for morfemler, govde in self._cozumlemeler(tok))))
+        return out
+
+    def partial_reduplications(self, tokens: list[str],
+                               analyses: list[tuple[tuple[Morpheme, ...], str]]) -> list[bool]:
+        """Türce kısmi yineleme mi (``bembeyaz``, ``sapasağlam``; 2026-12-24, Efe).
+
+        Biçim ``units.pekistirme.pekistirme_tabani``'den, KL'nin 6. kuralıyla ortak. Akana'nın
+        çözümlediği türcede seçilen çözümlemenin lemması sıfat ya da belirteç olmalı, asıl sözcüğün
+        Akana'da yapım eksiz (yalın) bir sıfat ya da belirteç çözümlemesi bulunmalı: türemiş asıl
+        sözcük sayılmaz (``tumturaklı`` → ``turaklı``). Akana'nın hiç çözümleyemediği türcede
+        (``büsbüyük``) baş kısım atılır, kalanın en az üç harfli bir sıfat ya da belirteç lemması
+        olmalı. ``analyses`` ``analyze_sentence``'in çıktısıdır.
+        """
+        self._ensure_loaded()
+        out: list[bool] = []
+        for tok, (morfemler, lemma) in zip(tokens, analyses, strict=True):
+            kismi = False
+            if not any(c.isalpha() for c in tok):
+                pass
+            elif morfemler[0][0] != "Unk":
+                taban = (pekistirme_tabani(lemma) if govde_turu(morfemler) in _PEKISEN
+                         else None)
+                kismi = taban is not None and self._yalin_pekisen(taban)
+            elif not self._cozumlemeler(tok):
+                kalan = pekistirme_tabani(tok)
+                kismi = kalan is not None and any(len(g) >= 3
+                                                  for g in self._pekisen_govdeler(kalan))
+            out.append(kismi)
+        return out
+
+    def _yalin_pekisen(self, sozcuk: str) -> bool:
+        """``sozcuk``'ün yapım eksiz bir sıfat ya da belirteç çözümlemesi var mı."""
+        return any(govde_turu(morfemler) in _PEKISEN and _kucuk_harf(govde, "tr") == sozcuk
+                   and not any(yuzey and turetim for _, yuzey, turetim in morfemler[1:])
+                   for morfemler, govde in self._cozumlemeler(sozcuk))
 
     def reduplication_bases(self, tokens: list[str],
                             analyses: list[tuple[tuple[Morpheme, ...], str]]
@@ -250,7 +309,7 @@ class AkanaBackend:
                          else None)
                 if taban is not None and any(g == taban for g in self._pekisen_govdeler(taban)):
                     tabanlar = (taban,)
-            elif not self._morfoloji.analyze(tok):
+            elif not self._cozumlemeler(tok):
                 kalan = pekistirme_tabani(tok)
                 if kalan is not None:
                     tabanlar = tuple(dict.fromkeys(self._pekisen_govdeler(kalan)))
@@ -259,13 +318,8 @@ class AkanaBackend:
 
     def _pekisen_govdeler(self, sozcuk: str) -> list[str]:
         """``sozcuk``'ün sıfat ya da belirteç olan gövdeleri, bütün çözümlemelerinden."""
-        assert self._morfoloji is not None
-        govdeler = []
-        for okuma in self._morfoloji.analyze(sozcuk):
-            morfemler, govde = _cevir(okuma)
-            if govde_turu(morfemler) in _PEKISEN:
-                govdeler.append(_kucuk_harf(govde, "tr"))
-        return govdeler
+        return [_kucuk_harf(govde, "tr") for morfemler, govde in self._cozumlemeler(sozcuk)
+                if govde_turu(morfemler) in _PEKISEN]
 
     def proper_noun_spans(self, text: str) -> list[tuple[int, int]]:
         """Kişi, yer ve kurum adlarının ``text`` içindeki karakter aralıkları (0.4.0, Efe).

@@ -213,12 +213,15 @@ class Preprocessor:
     def _akana(self, surface: list[str], pos: list[tuple[str, str]], metin: str | None = None,
                kume: str = VARSAYILAN_KURAL
                ) -> tuple[tuple[tuple[Morpheme, ...], ...], list[str], tuple[tuple[str, ...], ...],
-                          tuple[tuple[tuple[str, bool], ...], ...], tuple[tuple[str, ...], ...]]:
+                          tuple[tuple[tuple[str, bool], ...], ...], tuple[tuple[str, ...], ...],
+                          tuple[tuple[tuple[str, str, bool], ...], ...], tuple[bool, ...]]:
         """Turkish ``morpheme_lists`` and ``lemma_tokens`` from Akana, sentence by sentence.
 
         Also the inflected roots of lexicalized forms, the stems of every analysis and the
         bases of reduplicated forms (``inflected_roots``, ``analysis_stems``,
-        ``reduplication_bases``), all used only by Kalyoncu's list check.
+        ``reduplication_bases``), all used only by Kalyoncu's list check, and the lemmas of
+        every analysis and partial reduplications (``analysis_lemmas``,
+        ``partial_reduplications``) for the two reduplication ratios.
 
         Akana's disambiguator picks each token's analysis within a sentence of the library's
         own sentence rule (``kural_cumleleri``), the same sentences every other group uses;
@@ -239,7 +242,9 @@ class Preprocessor:
                   for (_, lem), (_, p) in zip(secilen, pos, strict=True) if p not in NON_WORD_POS]
         return (morfemler, lemmas, tuple(morf.inflected_roots(surface, secilen)),
                 tuple(morf.analysis_stems(surface, secilen)),
-                tuple(morf.reduplication_bases(surface, secilen)))
+                tuple(morf.reduplication_bases(surface, secilen)),
+                tuple(morf.analysis_lemmas(surface)),
+                tuple(morf.partial_reduplications(surface, secilen)))
 
     def _morph(self) -> AkanaBackend:
         if self._morph_backend is None:
@@ -322,10 +327,12 @@ class Preprocessor:
         kokler: tuple[tuple[str, ...], ...] = ()
         govdeler: tuple[tuple[tuple[str, bool], ...], ...] = ()
         tabanlar: tuple[tuple[str, ...], ...] = ()
+        lemmalar: tuple[tuple[tuple[str, str, bool], ...], ...] = ()
+        kismi: tuple[bool, ...] = ()
         if self.lang == "tr":
             # İngilizcede morpheme_lists boş (K11), lemma spaCy'nin.
-            morfemler, lemma, kokler, govdeler, tabanlar = self._akana(surface, pos, raw_text,
-                                                                        kume)
+            (morfemler, lemma, kokler, govdeler, tabanlar, lemmalar,
+             kismi) = self._akana(surface, pos, raw_text, kume)
 
         return ProcessedText(
             raw_text=raw_text,
@@ -340,6 +347,8 @@ class Preprocessor:
             inflected_roots=kokler,
             analysis_stems=govdeler,
             reduplication_bases=tabanlar,
+            analysis_lemmas=lemmalar,
+            partial_reduplications=kismi,
             entities=tuple(adlar) if adli else None,
         )
 

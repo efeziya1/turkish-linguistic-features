@@ -204,6 +204,8 @@ FEATURE_DESCRIPTIONS: dict[str, str] = {
     'akana_modal_possibility_ratio': 'share of ability verbs',
     'akana_modal_necessity_ratio': 'share of necessity verbs',
     'akana_question_particle_ratio': 'share of question particles',
+    'akana_full_reduplication_ratio': 'share of full reduplications (yavaş yavaş, el ele)',
+    'akana_partial_reduplication_ratio': 'share of partially reduplicated words (bembeyaz)',
     'akana_possessive_ratio': 'share of words with a possessive suffix',
     'akana_mood_imp_ratio': 'share of imperative verbs',
     'akana_mood_opt_ratio': 'share of optative verbs',
@@ -489,6 +491,17 @@ FEATURE_FORMULAS: dict[str, str] = {
     'akana_modal_possibility_ratio': 'verbs with Able or Unable / verbs',
     'akana_modal_necessity_ratio': 'verbs with Neces / verbs',
     'akana_question_particle_ratio': 'words with root Ques / analyzed words',
+    'akana_full_reduplication_ratio':
+        ('pairs of neighbouring words in a sentence, with only a space between, that have the '
+         'same lowercased form (yavaş yavaş) or where the second adds suffixes to the first and '
+         'Akana gives both the first as a noun, adjective, adverb, pronoun or Dup lemma (el ele) '
+         '/ words; words of length 1 and numbers excluded, a run of the same word counted once; '
+         'not counted: both words suffixed (günden güne), written as one word (birbiri), '
+         'güzel mi güzel, kitap mitap, çatır çutur'),
+    'akana_partial_reduplication_ratio':
+        ('words of the form first consonant + first vowel + p, m, s or r (+ a/e after p, ıl/am '
+         'after r) + base, where Akana analyzes the base as an underived adjective or adverb '
+         '(bembeyaz, sapasağlam) / words'),
     'akana_possessive_ratio': 'words with P1sg, P2sg, P3sg, P1pl, P2pl or P3pl / analyzed words',
     'akana_mood_imp_ratio': 'verbs with Imp / verbs',
     'akana_mood_opt_ratio': 'verbs with Opt / verbs',
@@ -772,6 +785,8 @@ FEATURE_REQUIRES: dict[str, str] = {
     'akana_modal_possibility_ratio': 'at least 1 verb',
     'akana_modal_necessity_ratio': 'at least 1 verb',
     'akana_question_particle_ratio': 'at least 1 analyzed word',
+    'akana_full_reduplication_ratio': 'at least 1 word; Akana',
+    'akana_partial_reduplication_ratio': 'at least 1 word; Akana',
     'akana_possessive_ratio': 'at least 1 analyzed word',
     'akana_mood_imp_ratio': 'at least 1 verb',
     'akana_mood_opt_ratio': 'at least 1 verb',
@@ -1098,6 +1113,17 @@ FEATURE_CITATIONS: dict[str, str] = {
     'akana_suffix_bigram_entropy':
         ('Shannon (1948) entropy; applying it to the suffix pairs within a word is this '
          "library's own decision; suffixes from Akana, tag set from Akın & Akın (2007)"),
+    'akana_full_reduplication_ratio':
+        ("this library's own measure; what counts as full reduplication follows the "
+         'definition of Rubino (2013), WALS Online chapter 27: the repetition of an entire word, '
+         'word stem or root; lemmas and word classes from Akana'),
+    'akana_partial_reduplication_ratio':
+        ("this library's own measure; only the recognition rule rests on sources: Göksel & "
+         'Kerslake (2005) §9.1, pp.90–91 (p before a vowel, the a/e, ıl and am segments, the '
+         'linking consonant not among the first two consonants of the base) and Stachowski '
+         '(2014) (linking consonants p, m, s, r, p.148; only adjectives and adverbs, p.134); a '
+         "base of at least three letters and a/e only after p are this library's own decision; "
+         'word classes from Akana'),
     'akana_derivational_suffix_ratio':
         "Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın "
         '(2007)',
@@ -1696,6 +1722,10 @@ BIBLIOGRAPHY: dict[str, str] = {
         '46(2), 259–285. JSTOR 412278',
     # The model behind berturk_similarity, not the formula's source (2026-12-23, Efe): Zenodo
     # version 1.0.0; the Hugging Face weights date from 2020 (revision b6e1de1 adds an AIBOM file).
+    'Rubino (2013)':
+        'Rubino, C. (2013). Reduplication. In M. S. Dryer & M. Haspelmath (Eds.), WALS Online '
+        '(v2020.6) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.23010827 '
+        '(https://wals.info/chapter/27)',
     'Schweter (2020)':
         'Schweter, S. (2020). BERTurk - BERT models for Turkish (Version 1.0.0) [Software]. '
         'Zenodo. DOI 10.5281/zenodo.3770924. Used as dbmdz/bert-base-turkish-cased on Hugging '

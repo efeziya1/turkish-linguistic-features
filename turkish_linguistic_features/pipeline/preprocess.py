@@ -48,6 +48,11 @@ class ProcessedText:
     # ``surface_tokens`` ile hizalı; öteki türcelerde boş demet. Yalnız KL'nin liste denetimi
     # için (2026-12-24, Efe). ``to_dict``'te yok: ``analyze`` ayrıca verir.
     reduplication_bases: tuple[tuple[str, ...], ...] = ()
+    # Türkçe: türcenin Akana'daki bütün çözümlemelerinin ``(lemma, tür, eksiz_mi)`` üçlüleri ve
+    # türcenin kısmi yineleme olup olmadığı (``bembeyaz``), ``surface_tokens`` ile hizalı. Yalnız
+    # iki yineleme oranı için (2026-12-24, Efe). ``to_dict``'te yok: ``analyze`` ayrıca verir.
+    analysis_lemmas:     tuple[tuple[tuple[str, str, bool], ...], ...] = ()
+    partial_reduplications: tuple[bool, ...] = ()
     # Kişi, yer ve kurum adları; konumlar ``raw_text``'te (görünmezler silinmiş metin). Türkçe
     # Akana'dan, İngilizce spaCy'nin ``ner``'inden, yalnız istenince; istenmediyse None
     # (2026-12-23, Efe). ``to_dict``'te yok: ``analyze`` ``entities=`` diye ayrıca verir.

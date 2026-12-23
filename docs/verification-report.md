@@ -19,7 +19,7 @@ edited by hand.
 
 ## Summary
 
-### Turkish — 249 keys
+### Turkish — 251 keys
 
 **Verification candidates — 154 features** (215 comparisons: where possible, a feature was tested against more than one published example)
 
@@ -29,13 +29,13 @@ edited by hand.
 | 🔍 open — no worked example in source | 112 |
 
 
-**Not verification candidates — 95 features.** There is no published number to look for in these.
+**Not verification candidates — 97 features.** There is no published number to look for in these.
 
 | Status | Features |
 |---|---|
 | ⚪ plain definition — no source | 17 |
 | ⚫ tag ratio — not a measure | 70 |
-| 🔧 tool-specific — the application is this library's | 6 |
+| 🔧 tool-specific — the application is this library's | 8 |
 | 📐 calibrated — threshold from this library's calibration | 2 |
 
 ### English — 207 keys
@@ -444,7 +444,7 @@ These rows do not depend on the language and give the same result in both. A key
 | `emoji_ratio` | — | ⚪ |
 | `emoji_variety` | — | ⚪ |
 
-## Turkish only — 50 keys
+## Turkish only — 52 keys
 
 
 ### Keys with a numeric comparison
@@ -517,7 +517,7 @@ These rows do not depend on the language and give the same result in both. A key
 
 ### Not verification candidates
 
-28 keys. There is no published number to look for in these.
+30 keys. There is no published number to look for in these.
 
 | Key | Source | Status |
 |---|---|---|
@@ -548,6 +548,8 @@ These rows do not depend on the language and give the same result in both. A key
 | `akana_mood_imp_ratio` | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) | ⚫ |
 | `akana_mood_opt_ratio` | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) | ⚫ |
 | `akana_question_particle_ratio` | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) | ⚫ |
+| `akana_full_reduplication_ratio` | this library's own measure; what counts as full reduplication follows the definition of Rubino (2013), WALS Online chapter 27: the repetition of an entire word, word stem or root; lemmas and word classes from Akana | 🔧 |
+| `akana_partial_reduplication_ratio` | this library's own measure; only the recognition rule rests on sources: Göksel & Kerslake (2005) §9.1, pp.90–91 (p before a vowel, the a/e, ıl and am segments, the linking consonant not among the first two consonants of the base) and Stachowski (2014) (linking consonants p, m, s, r, p.148; only adjectives and adverbs, p.134); a base of at least three letters and a/e only after p are this library's own decision; word classes from Akana | 🔧 |
 | `harmony_rounding_ratio` | Göksel & Kerslake (2005) §3.1 — rounding harmony, strictly a suffix phenomenon; measuring the share of words that obey it as a whole-word pattern is this library's own decision | 🔧 |
 
 ## English only — 8 keys
