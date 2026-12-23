@@ -64,7 +64,7 @@ FEATURE_DESCRIPTIONS: dict[str, str] = {
     'dugast_u': "Dugast's Uber index",
     'guiraud_r': "Guiraud's root TTR",
     'cttr': "Carroll's corrected TTR",
-    'summer_s': "Summer's S, log-log type-token ratio",
+    'summer_s': "Somers' S, log-log type-token ratio",
     'maas_a2': "Maas' a²; higher = more repetitive",
     'herdan_vm': "Herdan's Vm; higher = more repetitive",
     'honore_r': "Honoré's R; higher = more words used once, richer vocabulary",
@@ -97,7 +97,8 @@ FEATURE_DESCRIPTIONS: dict[str, str] = {
     'curve_length': 'arc length of the rank-frequency curve',
     'curve_length_r': 'share of the curve length below the h-point',
     'lambda_pa': 'length-normalized curve length',
-    'adjusted_modulus': 'distance from the h-point to the curve ends',
+    'adjusted_modulus': ('vocabulary size and top word frequency relative to the h-point, '
+                         'combined and divided by log N'),
     'writers_view_alpha': 'angle at the h-point, in radians',
     'thematic_concentration': 'weight of lexical words above the h-point',
     'secondary_thematic_concentration': 'weight of lexical words up to rank 2h',
