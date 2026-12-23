@@ -507,7 +507,7 @@ These rows do not depend on the language and give the same result in both. A key
 | `bezirci_h4` | Bezirci & Yılmaz (2010) p.370; p.371, eq. (9) | 🔍 |
 | `bezirci_h5` | Bezirci & Yılmaz (2010) p.370; p.371, eq. (9) | 🔍 |
 | `bezirci_h6` | Bezirci & Yılmaz (2010) p.370; p.371, eq. (9) | 🔍 |
-| `kalyoncu_kl` | Kalyoncu (2025) p.71-72, nine counting rules; word list Appendix 1, pp.129-160; rules 3, 5, 6 and 8 are not applied | 🔍 |
+| `kalyoncu_kl` | Kalyoncu (2025) p.71-72, nine counting rules; word list Appendix 1, pp.129-160; rules 5, 6 and 8 are not applied; the source does not list the common derivational suffixes of rule 3, so every one Akana recognizes counts (this library's own decision) | 🔍 |
 | `kalyoncu_ttr` | Kalyoncu (2025) p.73; not the type-token ratio but the share of stems occurring once | 🔍 |
 | `kalyoncu_kco` | Kalyoncu (2025) p.73; "judgment" counted as verb or verbal, as in his CYargi (p.73) | 🔍 |
 | `kalyoncu_yco` | Kalyoncu (2025) p.74 | 🔍 |

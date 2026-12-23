@@ -165,6 +165,7 @@ def analyze(text: str, lang: str = "tr", model: str | None = None,
             warnings.simplefilter("ignore", MissingDependencyWarning)
             warnings.simplefilter("ignore", ParagraphStructureWarning)
         sonuc = _extract_features(**islenmis.to_dict(), entities=islenmis.entities,
+                                  analysis_stems=islenmis.analysis_stems,
                                   groups=groups, params=params,
                                   custom_ngrams=custom_ngrams)
     # NumPy numbers in FeatureParams made some values np.float64 (2026-12-03, Efe).

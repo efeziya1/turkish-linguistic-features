@@ -17,11 +17,21 @@ sınıf düzeyi tabloları s.101–105. Kararlar 2026-10-27 (Efe, S1–S10):
   Belirsizlikte Akana'nın gidericisinin seçtiği çözümleme. Çözümlenemeyen sözcükte gövde küçük harfli sözcük.
 - **KL:** listede olmayan sözcük / sözcük × 100. Sözcük şu üç biçimden biri listedeyse liste
   içidir: küçük harfli kendisi, gövdesi, fiilse gövde + -mak/-mek (yumuşamış son ünsüz
-  sertleştirilerek de denenir). Akana'nın kalıplaşmış tek parça çözümlediği biçimde
+  sertleştirilerek de denenir; sözcük gövdeyle aynıysa da: emir ``bak`` → ``bakmak``,
+  2026-12-23, Efe). Akana'nın kalıplaşmış tek parça çözümlediği biçimde
   (``içinde``, ``sırasında``: Adv/Postp) yalnız çekim eki taşıyan öteki okumanın kökü de
   denenir (``iç``, ``sıra``): 2. kural çekimli hâli liste içi sayar (2026-12-01, Efe).
   Karşılaştırmada şapka iki tarafta da silinir (TOMA ile aynı,
   Kalyoncu vd. 2026 s.298). Özel ad (1. kural) ve sayı (9. kural) paydada kalır, paya girmez.
+- **KL, türevler (2. ve 3. kural, s.71–72; 2026-12-23, Efe):** yukarıdakiler tutmazsa Akana'nın
+  sözcük için verdiği bütün çözümlemelere bakılır, seçilen de içinde, seçilen ``Unk`` olsa da.
+  Her çözümlemeden sözlük maddesi, ara gövdeler ve son gövde alınır (``gazetecilik`` →
+  ``gazete``, ``gazeteci``, ``gazetecilik``); fiil gövdesi -mak/-mek ile, öbürü yalın aranır.
+  Gövdelerden biri listedeyse ve sözcük onunla başlıyorsa sözcük liste içidir (``simitçi`` →
+  ``simit``). Başlama denetiminde son ünsüzün yumuşaması kabul edilir (p→b, ç→c, t→d, k→ğ/g),
+  şapka iki tarafta da silinir. Kaynak "yaygın" yapım eklerini saymaz; araç Akana'nın gövdeye
+  aldığı bütün yapım eklerini kabul eder, ek ya da istisna listesi yoktur (aracın kararı).
+  Bağlama bakılmadığı için bazı sözcükler yanlış köke bağlanır (``süreç`` → ``süre``).
 - **Özel ad:** ``PROPN`` etiketli sözcük. Türkçede ön işleme Akana'nın ad tanıyıcısının kişi, yer,
   kurum dediği sözcükleri ``PROPN`` yapar (0.4.0, Efe, 2026-11-25); 0.3.0'daki büyük harf kuralı
   kalktı (UD sınamasında NER'den belirgin biçimde daha az doğru).
@@ -30,7 +40,7 @@ sınıf düzeyi tabloları s.101–105. Kararlar 2026-10-27 (Efe, S1–S10):
   ``üçüncü``). 0.3.0'daki "öbür çözümlemelerden birinin kökü ``Num``" dalı kalktı (0.4.0, Efe):
   Kalyoncu'nun 9. kuralında yok, aracın eklemesiydi.
 - **Çözümleme:** aracın geri kalanındaki gibi Akana'nın belirsizlik gidericisinin tümce içinde
-  seçtiği çözümleme (0.4.0, Efe).
+  seçtiği çözümleme (0.4.0, Efe). Yalnız KL'nin türev denetimi öbür çözümlemelere de bakar.
 - **TTR:** bir kez geçen gövde / sözcük × 100; ``kalyoncu_ttr_window``'dan (500) uzun metinde
   adımı 1 olan kayan pencerelerin ortalaması (MATTR; s.73). Şapka silinmez.
 - **Fiilimsi:** aşağıdaki Akana etiketlerinden birini taşıyan sözcük. Sözcük başına en çok bir.
@@ -40,8 +50,8 @@ sınıf düzeyi tabloları s.101–105. Kararlar 2026-10-27 (Efe, S1–S10):
   tümce × 100. Kalyoncu "yargı"yı CYargı'da fiil + fiilimsi olarak sayar (s.73).
 - **YCO:** fiilimsi / tümce × 10. **OCU:** sözcük / tümce.
 
-Uygulanmayan kurallar: yaygın yapım ekli türevler (3.), yansıma (5.), pekiştirme (6.), uzak
-anlam (8.), anlama dayalı tümce sınırı. Seçilen çözümlemedeki hatalar düzeltilmez.
+Uygulanmayan kurallar: yansıma (5.), pekiştirme (6.), uzak anlam (8.), anlama dayalı tümce
+sınırı. KL'nin türev denetimi dışında seçilen çözümlemedeki hatalar düzeltilmez.
 """
 
 from __future__ import annotations
@@ -64,7 +74,7 @@ from ..units.spoken_forms import (
     read_time,
     sayi_oku,
 )
-from ..units.stems import FIILIMSI, SERTLESME, govde_fiil_mi, mastar
+from ..units.stems import FIILIMSI, SERTLESME, govde_fiil_mi, govde_turleri, mastar
 from .morphological import _genel_tur
 from .phonetic import _CARPI, _NOKTALI_TARIH
 
@@ -163,13 +173,41 @@ def okunus_sozcukleri(birim: str) -> list[str]:
 # ── gövde ─────────────────────────────────────────────────────────────
 
 def _listede(kelime: str, gov: str, fiil: bool) -> bool:
-    adaylar = {_kucuk_harf(kelime, "tr"), gov}
+    govdeler = {gov}
     if gov and gov[-1] in SERTLESME:
-        adaylar.add(gov[:-1] + SERTLESME[gov[-1]])
+        govdeler.add(gov[:-1] + SERTLESME[gov[-1]])
+    adaylar = govdeler | {_kucuk_harf(kelime, "tr")}
     if fiil:
-        adaylar |= {mastar(a) for a in tuple(adaylar - {_kucuk_harf(kelime, "tr")})}
+        # Sözcük gövdeyle aynıysa da (emir ``bak``) mastar denenir (2026-12-23, Efe).
+        adaylar |= {mastar(a) for a in govdeler}
     liste = _liste_sapkasiz()
     return any(a.translate(_SAPKA) in liste for a in adaylar)
+
+
+# Gövdenin son ünsüzü sözcükte yumuşamış olabilir: ``kitap`` → ``kitabı``, ``renk`` → ``rengi``.
+_YUMUSAMA = {"p": "b", "ç": "c", "t": "d", "k": "ğg"}
+
+
+def _turevi_listede(kelime: str, govdeler: Any) -> bool:
+    """Kalyoncu'nun 2. ve 3. kuralı (s.71–72; 2026-12-23, Efe): ``govdeler``'den biri listede
+    ve sözcük onunla başlıyorsa liste içi.
+
+    ``govdeler`` ``(gövde, fiil_mi)`` çiftleridir; fiil gövdesi -mak/-mek ile, öbürü yalın
+    aranır. Başlama denetiminde son ünsüzün yumuşaması kabul edilir, şapka silinir.
+    """
+    k = _kucuk_harf(kelime, "tr").translate(_SAPKA)
+    liste = _liste_sapkasiz()
+    for gov, fiil in govdeler:
+        g = _kucuk_harf(gov, "tr").translate(_SAPKA)
+        if g and (mastar(g) if fiil else g) in liste and _ile_baslar(k, g):
+            return True
+    return False
+
+
+def _ile_baslar(kelime: str, gov: str) -> bool:
+    if kelime.startswith(gov):
+        return True
+    return any(kelime.startswith(gov[:-1] + y) for y in _YUMUSAMA.get(gov[-1], ""))
 
 
 def sayi_mi(etiket: str, morfemler: Any) -> bool:
@@ -229,14 +267,18 @@ def _kalyoncu_formulas(kl: float, ttr: float, kco: float, yco: float,
 def kalyoncu_features(words: list[str], pos: list[tuple[str, str]], lemmas: list[str],
                       morphemes: list[Any], sentences: list[list[str]],
                       params: FeatureParams | None = None,
-                      inflected_roots: list[tuple[str, ...]] | None = None) -> dict[str, float]:
+                      inflected_roots: list[tuple[str, ...]] | None = None,
+                      analysis_stems: list[tuple[tuple[str, bool], ...]] | None = None,
+                      ) -> dict[str, float]:
     """KL, TTR, KCO, YCO, OCU ve K1–K4 (Kalyoncu 2025).
 
     Girdiler ``word_view``'un sözcük başına listeleri; ``sentences`` sözcükleri tümce tümce
     verir ve sırayla ``words``'ü oluşturur. Gövde, fiilimsi ve tümce sayımı ``morphemes`` ve
     ``lemmas``'tan (Akana'nın seçtiği çözümleme). ``inflected_roots`` sözcük başına
     kalıplaşmış biçimin çekimli kökleridir (``içinde`` → ``iç``); biri listedeyse sözcük liste
-    içidir (2. kural, 2026-12-01, Efe).
+    içidir (2. kural, 2026-12-01, Efe). ``analysis_stems`` sözcük başına Akana'nın bütün
+    çözümlemelerinin gövdeleridir; seçilen çözümlemenin gövdeleriyle birlikte türev denetimine
+    girer (2. ve 3. kural, 2026-12-23, Efe).
     """
     if params is None:
         params = DEFAULT_PARAMS
@@ -266,7 +308,9 @@ def kalyoncu_features(words: list[str], pos: list[tuple[str, str]], lemmas: list
             sayi = sayi_mi(etiket, m)
             kokler = inflected_roots[i - 1] if inflected_roots else ()
             if (not (sayi or ozel_ad_mi(etiket)) and not _listede(w, gov, fiil)
-                    and not any(_listede(k, k, False) for k in kokler)):
+                    and not any(_listede(k, k, False) for k in kokler)
+                    and not _turevi_listede(w, (() if bilinmiyor else govde_turleri(m, gov))
+                                            + (analysis_stems[i - 1] if analysis_stems else ()))):
                 liste_disi += 1
             if fiilimsi_mi(m):
                 c_fiilimsi += 1

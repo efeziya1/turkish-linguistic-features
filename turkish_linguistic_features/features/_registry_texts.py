@@ -542,7 +542,8 @@ FEATURE_FORMULAS: dict[str, str] = {
     'long_word_ratio': 'long words / words',
     'kalyoncu_kl':
         ("100 * words not in Kalyoncu's list / words; a word is in the list if its form, "
-         'stem or infinitive is (circumflexes ignored); proper nouns and numbers count as '
+         'stem or infinitive is, or if it begins with a listed stem of any of its Akana '
+         'analyses (simitçi → simit); circumflexes ignored; proper nouns and numbers count as '
          'in the list'),
     'kalyoncu_ttr':
         '100 * stems occurring once / words; texts longer than kalyoncu_ttr_window: mean over '
@@ -1237,7 +1238,8 @@ FEATURE_CITATIONS: dict[str, str] = {
     'long_word_ratio': 'Anderson (1983) p.491; long word = 7+ letters',
     'kalyoncu_kl':
         'Kalyoncu (2025) p.71-72, nine counting rules; word list Appendix 1, pp.129-160; '
-        'rules 3, 5, 6 and 8 are not applied',
+        'rules 5, 6 and 8 are not applied; the source does not list the common derivational '
+        "suffixes of rule 3, so every one Akana recognizes counts (this library's own decision)",
     'kalyoncu_ttr': 'Kalyoncu (2025) p.73; not the type-token ratio but the share of stems '
                     'occurring once',
     'kalyoncu_kco': 'Kalyoncu (2025) p.73; "judgment" counted as verb or verbal, as in his '

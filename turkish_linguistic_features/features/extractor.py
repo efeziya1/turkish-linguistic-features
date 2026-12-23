@@ -258,6 +258,7 @@ def _extract_features(
     dep_data: Any = None,
     inflected_roots: list[tuple[str, ...]] | None = None,
     entities: Any = None,
+    analysis_stems: Any = None,
 ) -> dict[str, float]:
     """Registry'de kayıtlı öznitelikleri üretir.
 
@@ -467,8 +468,13 @@ def _extract_features(
                 if inflected_roots:
                     kokler = [inflected_roots[i] if i is not None else ()
                               for i in wv.token_indices]
+                # Bütün çözümlemelerin gövdeleri (KL, 2. ve 3. kural; 2026-12-23, Efe).
+                govdeler = None
+                if analysis_stems:
+                    govdeler = [analysis_stems[i] if i is not None else ()
+                                for i in wv.token_indices]
                 feats.update(kalyoncu_features(wv.words, wv.pos, wv.lemmas, wv.morphemes,
-                                               wv.sentences, params, kokler))
+                                               wv.sentences, params, kokler, govdeler))
             else:
                 feats.update(dict.fromkeys(KALYONCU_KEYS, math.nan))
         else:

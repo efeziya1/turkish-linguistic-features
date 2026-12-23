@@ -8,6 +8,7 @@ import pytest
 from turkish_linguistic_features.features.kalyoncu import (
     KALYONCU_KEYS,
     _bir_kez_oran,
+    _turevi_listede,
     fiilimsi_mi,
     kalyoncu_features,
     kalyoncu_list,
@@ -18,7 +19,12 @@ from turkish_linguistic_features.features.kalyoncu import (
 from turkish_linguistic_features.features.phonetic import birim_hecesi
 from turkish_linguistic_features.features.registry import STATIC_GROUP_KEYS, describe_feature
 from turkish_linguistic_features.params import FeatureParams
-from turkish_linguistic_features.units.stems import govde, govde_gecmisi, govde_zinciri
+from turkish_linguistic_features.units.stems import (
+    govde,
+    govde_gecmisi,
+    govde_turleri,
+    govde_zinciri,
+)
 
 EV = (("Noun", "ev", False), ("A3sg", "", False))
 EVE = (("Noun", "ev", False), ("A3sg", "", False), ("Dat", "e", False))
@@ -42,6 +48,11 @@ EVDEYDI = (("Noun", "ev", False), ("A3sg", "", False), ("Loc", "de", False),
 HIKAYE = (("Noun", "hikâye", False), ("A3sg", "", False))
 AHMET = (("Noun", "Ahmet", False), ("A3sg", "", False))
 BILINMEYEN = (("Unk", "xqzt", False),)
+# Kökü listede olmayan türev (uydurma kök + -çı).
+XQZTCILAR = (("Noun", "xqzt", False), ("A3sg", "", False), ("Agt", "çı", True),
+             ("Noun", "", False), ("A3pl", "lar", False))
+YAZICILAR = (("Verb", "yaz", False), ("Agt", "ıcı", True), ("Noun", "", False),
+             ("A3pl", "lar", False))
 
 
 def _girdi(*cumleler):
@@ -160,6 +171,15 @@ def test_govde_zinciri_ve_gecmisi():
     assert govde_gecmisi(BILINMEYEN, "xqzt") == ("xqzt",)
     assert govde_gecmisi(None, "house") == ("house",)
 
+
+def test_govde_turleri_her_ara_govdenin_turu():
+    """Türeme zincirindeki her gövde türüyle: ``yaz`` fiil, ``yazıcı`` ad (2026-12-23, Efe)."""
+    assert govde_turleri(YAZICILAR, "yazıcı") == (("yaz", True), ("yazıcı", False))
+    assert govde_turleri(GAZETECILIGI, "gazetecilik") == (
+        ("gazete", False), ("gazeteci", False), ("gazetecilik", False))
+    assert govde_turleri(GELDI, "gel") == (("gel", True),)
+    assert govde_turleri(BILINMEYEN, "xqzt") == (("xqzt", False),)
+
 ORADAKI = (("Noun", "ora", False), ("A3sg", "", False), ("Loc", "da", False),
            ("Rel", "ki", True), ("Adj", "", False))
 YAKASINDAKI = (("Noun", "yaka", False), ("A3sg", "", False), ("P3sg", "sı", False),
@@ -214,15 +234,17 @@ def test_ocu_sayiyi_okunusuyla_sayar_harfsiz_tumceyi_de_sayar():
 
 def test_kl_ozel_ad_ve_sayi_liste_ici_sapka_silinir():
     """Ahmet (PROPN) ve sayı paya girmez; "hikaye" listedeki "hikâye" ile eşleşir."""
-    girdi = _girdi([("Ahmet", "PROPN", "ahmet", AHMET),
-                    ("eve", "NOUN", "ev", EVE),
-                    ("hikaye", "NOUN", "hikâye", HIKAYE),
-                    ("12", "NUM", "12", (("Num", "12", False),)),
-                    ("kitapçılar", "NOUN", "kitapçı", KITAPCILAR),
-                    ("geldi", "VERB", "gel", GELDI)])
-    sonuc = kalyoncu_features(*girdi)
-    # 7 sözcük (12 = on iki); liste dışı yalnız "kitapçılar" (gövde kitapçı listede yok).
-    assert sonuc["kalyoncu_kl"] == round(100 / 7, 4)
+    def kl(sozcuk, lemma, m):
+        return kalyoncu_features(*_girdi([("Ahmet", "PROPN", "ahmet", AHMET),
+                                          ("eve", "NOUN", "ev", EVE),
+                                          ("hikaye", "NOUN", "hikâye", HIKAYE),
+                                          ("12", "NUM", "12", (("Num", "12", False),)),
+                                          (sozcuk, "NOUN", lemma, m),
+                                          ("geldi", "VERB", "gel", GELDI)]))["kalyoncu_kl"]
+    # 7 sözcük (12 = on iki); liste dışı yalnız "xqztçılar" (kökü xqzt listede yok).
+    assert kl("xqztçılar", "xqztçı", XQZTCILAR) == round(100 / 7, 4)
+    # "kitapçılar" kitap'tan türer, kitap listede: 3. kural (2026-12-23, Efe).
+    assert kl("kitapçılar", "kitapçı", KITAPCILAR) == 0.0
 
 
 def test_kl_kaliplasmis_bicimin_cekimli_koku_liste_ici():
@@ -251,6 +273,53 @@ def test_kl_fiil_mastarla_ve_yumusamis_unsuz_sertlesmis_bulunur():
                     ("küçültülmek", "VERB", "küçül", KUCULTULMEK),
                     ("öğretmenliği", "NOUN", "öğretmenlik", OGRETMENLIGI)])
     assert kalyoncu_features(*girdi)["kalyoncu_kl"] == 0.0
+
+
+def test_kl_emir_mastarla_bulunur():
+    """Sözcük gövdeyle aynı olsa da fiilin mastarı denenir: "bak" → "bakmak" (2026-12-23, Efe)."""
+    bak = (("Verb", "bak", False), ("Imp", "", False), ("A2sg", "", False))
+    girdi = _girdi([("bak", "VERB", "bak", bak)])
+    assert kalyoncu_features(*girdi)["kalyoncu_kl"] == 0.0
+
+
+def test_kl_turev_koku_listedeyse_liste_ici():
+    """2. ve 3. kural (2026-12-23, Efe): türeme zincirindeki gövdelerden biri listede ve sözcük
+    onunla başlıyorsa liste içi; kökü listede olmayan türev liste dışı kalır."""
+    yazicilar = _girdi([("yazıcılar", "NOUN", "yazıcı", YAZICILAR)])
+    assert kalyoncu_features(*yazicilar)["kalyoncu_kl"] == 0.0          # yaz → yazmak
+    gazeteciligi = _girdi([("gazeteciliği", "NOUN", "gazetecilik", GAZETECILIGI)])
+    assert kalyoncu_features(*gazeteciligi)["kalyoncu_kl"] == 0.0       # gazete
+    xqzt = _girdi([("xqztçılar", "NOUN", "xqztçı", XQZTCILAR)])
+    assert kalyoncu_features(*xqzt)["kalyoncu_kl"] == 100.0
+
+
+def test_kl_turev_ad_govdesi_yalniz_mastariyla_eslesmez():
+    """Fiil olmayan gövde yalın aranır: "bak" listede yok, "bakmak" var. Ad gövdesi "bak"
+    eşleşmez, fiil gövdesi "bak" eşleşir. Seçilen çözümleme Unk olsa da öbürlerine bakılır."""
+    girdi = _girdi([("bakx", "NOUN", "bakx", BILINMEYEN)])
+    assert kalyoncu_features(*girdi, None, None, [(("bak", False),)])["kalyoncu_kl"] == 100.0
+    assert kalyoncu_features(*girdi, None, None, [(("bak", True),)])["kalyoncu_kl"] == 0.0
+
+
+def test_turev_sozcuk_govdeyle_baslamali_yumusama_kabul():
+    assert _turevi_listede("kitabı", (("kitap", False),))           # p → b
+    assert _turevi_listede("rengi", (("renk", False),))             # k → g
+    assert _turevi_listede("hikayeci", (("hikâye", False),))        # şapka iki tarafta silinir
+    assert not _turevi_listede("zkitap", (("kitap", False),))       # gövdeyle başlamıyor
+    assert not _turevi_listede("kitapçı", (("xqzt", False),))       # gövde listede yok
+
+
+@pytest.mark.tr_model
+@pytest.mark.parametrize("metin", [
+    "Simitçi geldi.",                 # Akana simitçi'yi seçer, öbür çözümlemede simit + -çi
+    "Gazetecilik zor.",
+    "Bak!",                           # emir: bakmak
+    "Doğanın eşsiz manzarası.",       # seçilen doğan, öbür çözümleme doğa
+])
+def test_kl_turev_ve_emir_uctan_uca(metin):
+    """Gerçek Akana çözümlemesiyle liste içi (2026-12-23, Efe)."""
+    import turkish_linguistic_features as tlf
+    assert tlf.analyze(metin, lang="tr", groups=["readability"])["kalyoncu_kl"] == 0.0
 
 
 def test_kco_fiilimsi_ya_da_iki_fiil():

@@ -69,6 +69,10 @@ as a verbal (bak-an). The named entity recognizer that finds proper nouns also m
 names that are ordinary words too: in *Kitabı Sevgi bana verdi* 'Sevgi gave me the book'
 `Sevgi` counts as a noun (`NOUN`).
 
+When `kalyoncu_kl` checks whether a word is in the list, it tries every Akana analysis of the
+word. The check does not look at the context, so some words are tied to the wrong root. For
+example, `süreci` can count as derived from `süre`, and `kuramlar` from `kura`.
+
 Features produced by the morphological analyzers (spaCy and Akana) should be interpreted with
 care. The accuracy of these analyzers is limited. Errors are not spread evenly across
 categories. Some categories may be counted too low, others too high. More accurate results

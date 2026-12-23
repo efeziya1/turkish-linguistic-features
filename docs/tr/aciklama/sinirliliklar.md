@@ -63,6 +63,10 @@ yanlıştır. Örneğin *Bakan dün geldi* tümcesinde `bakan` eylemsi (bak-an) 
 ad tanıyıcı da aynı zamanda sözcük olan bazı adları kaçırır. Örneğin *Kitabı Sevgi bana verdi*
 tümcesinde `Sevgi` ad (`NOUN`) sayılır.
 
+`kalyoncu_kl` bir sözcüğün listede olup olmadığına bakarken sözcüğün Akana'daki bütün
+çözümlemelerini dener. Bu denetim bağlama bakmaz. Bu yüzden bazı sözcükler yanlış köke bağlanır.
+Örneğin `süreci` `süre`den, `kuramlar` `kura`dan türemiş sayılabilir.
+
 Biçimbilimsel çözümleyicilerin (spaCy ve Akana) ürettiği öznitelikler dikkatle yorumlanmalıdır.
 Bu çözümleyicilerin doğruluğu sınırlıdır. Hatalar bütün ulamlara eşit dağılmaz. Bazı ulamlar
 olduğundan az, bazıları olduğundan çok sayılabilir. Daha doğru sonuçlar için daha kapsamlı ve

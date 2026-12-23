@@ -323,7 +323,7 @@ kaynağın hesapladığı biçimde hesaplanır.
 | Flesch, Flesch-Kincaid | Tek başına duran simgeler de sözcüktür | Noktalı virgül de tümce bitirir | Kincaid vd. (1975) s.38 |
 | ARI | Tek başına duran simgeler de sözcüktür | Genel kural | Kincaid vd. (1975) s.33 |
 | RIX | Boşlukla sınırlanan her parça sözcüktür; tire, noktalama ve ayraç atılınca 7 ya da daha fazla karakteri olan sözcük uzundur | İki nokta ve noktalı virgül de tümce bitirir; `"Where?" he asked.` tek tümcedir | Anderson (1983) s.495 |
-| Kalyoncu'nun dört formülü ve bileşenleri | Sayı, okunuşundaki sözcüklerle sayılır: `1968`, "bin dokuz yüz altmış sekiz" olarak 5 sözcüktür | Genel kural | Kalyoncu (2025) s.xiii |
+| Kalyoncu'nun dört formülü ve bileşenleri | Sayı, okunuşundaki sözcüklerle sayılır: `1968`, "bin dokuz yüz altmış sekiz" olarak 5 sözcüktür. Listedeki sözcüğün çekimli ve yapım ekli biçimleri de liste içidir (`simit`, `simitçi`). Kaynak yaygın yapım eklerini saymaz. Araç Akana'nın tanıdığı bütün yapım eklerini kabul eder | Genel kural | Kalyoncu (2025) s.xiii, s.71–72 |
 | Coleman-Liau | Uzunluk harfle sayılır. Harf ortalamasına yalnız harfi olan ve rakamı olmayan sözcükler girer. `1999` ve `1962'de` bu ortalamaya girmez, tümce oranında sözcük sayılır | Genel kural | Coleman & Liau (1975) s.284 |
 
 Tablodaki formüllerden kendi tümce kuralı olanlarda (Çetinkaya-Uzun, Flesch, Flesch-Kincaid,

@@ -212,8 +212,12 @@ class Preprocessor:
 
     def _akana(self, surface: list[str], pos: list[tuple[str, str]], metin: str | None = None,
                kume: str = VARSAYILAN_KURAL
-               ) -> tuple[tuple[tuple[Morpheme, ...], ...], list[str], tuple[tuple[str, ...], ...]]:
+               ) -> tuple[tuple[tuple[Morpheme, ...], ...], list[str], tuple[tuple[str, ...], ...],
+                          tuple[tuple[tuple[str, bool], ...], ...]]:
         """Turkish ``morpheme_lists`` and ``lemma_tokens`` from Akana, sentence by sentence.
+
+        Also the inflected roots of lexicalized forms and the stems of every analysis
+        (``inflected_roots``, ``analysis_stems``), both used only by Kalyoncu's list check.
 
         Akana's disambiguator picks each token's analysis within a sentence of the library's
         own sentence rule (``kural_cumleleri``), the same sentences every other group uses;
@@ -232,7 +236,8 @@ class Preprocessor:
         morfemler = tuple(m for m, _ in secilen)
         lemmas = [_kucuk_harf(lem, "tr")
                   for (_, lem), (_, p) in zip(secilen, pos, strict=True) if p not in NON_WORD_POS]
-        return morfemler, lemmas, tuple(morf.inflected_roots(surface, secilen))
+        return (morfemler, lemmas, tuple(morf.inflected_roots(surface, secilen)),
+                tuple(morf.analysis_stems(surface, secilen)))
 
     def _morph(self) -> AkanaBackend:
         if self._morph_backend is None:
@@ -313,9 +318,10 @@ class Preprocessor:
 
         morfemler: tuple[tuple[Morpheme, ...], ...] = ()
         kokler: tuple[tuple[str, ...], ...] = ()
+        govdeler: tuple[tuple[tuple[str, bool], ...], ...] = ()
         if self.lang == "tr":
             # İngilizcede morpheme_lists boş (K11), lemma spaCy'nin.
-            morfemler, lemma, kokler = self._akana(surface, pos, raw_text, kume)
+            morfemler, lemma, kokler, govdeler = self._akana(surface, pos, raw_text, kume)
 
         return ProcessedText(
             raw_text=raw_text,
@@ -328,6 +334,7 @@ class Preprocessor:
             lang=self.lang,
             dep_data=tuple(dep),
             inflected_roots=kokler,
+            analysis_stems=govdeler,
             entities=tuple(adlar) if adli else None,
         )
 

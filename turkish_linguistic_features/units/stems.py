@@ -16,7 +16,7 @@ from typing import Any
 from ..alphabet import _kucuk_harf
 
 __all__ = ["FIILIMSI", "SERTLESME", "TURLER", "govde", "govde_fiil_mi", "govde_gecmisi",
-           "govde_zinciri", "mastar"]
+           "govde_turleri", "govde_zinciri", "mastar"]
 
 # Akana'nın sözcük türü etiketleri: türetmeden sonra yeni tür ayrı bir öge olarak gelir.
 TURLER = frozenset({
@@ -83,6 +83,20 @@ def govde_gecmisi(morfemler: Any, govde: str) -> tuple[str, ...]:
     return govde_zinciri(madde, ekler) if madde else (govde,)
 
 
+def govde_turleri(morfemler: Any, govde: str) -> tuple[tuple[str, bool], ...]:
+    """``govde_gecmisi`` ve her gövdenin fiil olup olmadığı (``yazıcı`` → ``("yaz", True)``,
+    ``("yazıcı", False)``). Tür, Akana'nın yapım ekinden sonra yazdığı tür etiketidir.
+    Çözümlenemeyen sözcükte yalnız gövde, fiil değil.
+    """
+    if not morfemler or morfemler[0][0] == "Unk":
+        return ((govde, False),)
+    ekler, turler = _yapim_adimlari(morfemler)
+    madde = govde[:len(govde) - sum(len(e) for e in ekler)]
+    if not madde:
+        return ((govde, turler[-1] == "Verb"),)
+    return tuple(zip(govde_zinciri(madde, ekler), (t == "Verb" for t in turler), strict=True))
+
+
 def govde_fiil_mi(morfemler: Any) -> bool:
     """Gövde fiil mi (``okuyan`` → ``oku``, fiil). Çözümlenemeyen sözcük fiil değil."""
     return bool(morfemler) and morfemler[0][0] != "Unk" and _yapim_ekleri(morfemler)[1]
@@ -90,11 +104,21 @@ def govde_fiil_mi(morfemler: Any) -> bool:
 
 def _yapim_ekleri(morfemler: Any) -> tuple[list[str], bool]:
     """Gövdeye giren yapım eklerinin yüzeyleri (boş olanlar atlanır) ve gövdenin türü fiil mi."""
+    ekler, turler = _yapim_adimlari(morfemler)
+    return ekler, turler[-1] == "Verb"
+
+
+def _yapim_adimlari(morfemler: Any) -> tuple[list[str], list[str]]:
+    """Gövdeye giren yapım eklerinin yüzeyleri ve türeme zincirindeki her gövdenin türü.
+
+    ``turler`` ``govde_zinciri``'nin adımlarıyla hizalıdır: sözlük maddesinin türü, sonra her
+    ekten sonraki gövdenin türü.
+    """
     ekler: list[str] = []
-    tur = morfemler[0][0]
+    turler = [morfemler[0][0]]
     for etiket, yuzey, turetim in morfemler[1:]:
         if etiket in TURLER:
-            tur = etiket
+            turler[-1] = etiket
             continue
         if not turetim:
             if yuzey:
@@ -104,7 +128,8 @@ def _yapim_ekleri(morfemler: Any) -> tuple[list[str], bool]:
             break
         if yuzey:
             ekler.append(_kucuk_harf(yuzey, "tr"))
-    return ekler, tur == "Verb"
+            turler.append(turler[-1])
+    return ekler, turler
 
 
 def mastar(govde: str) -> str:

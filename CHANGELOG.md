@@ -50,6 +50,10 @@ against 0.4.0. `FeatureParams(sentence_rule="complex")` is the closest to the ru
 
 ### Changed
 
+- **Kalyoncu's list counts derived words** (`kalyoncu_kl`, so K1–K4 too): rules 2 and 3
+  of Kalyoncu (2025) now apply. A word that begins with a listed stem of any of its Akana
+  analyses is in the list (`simitçi` from `simit`); before, derived words were not checked.
+  A bare imperative is now found through its infinitive (`bak` → `bakmak`). Values change.
 - **New default sentence thresholds:** Turkish 5/21 (was 4/17), English 9/33 (was 8/32), the
   mean of the 15th and 85th percentiles in columns, parliamentary speeches and Wikipedia
   articles. `short_sent_ratio` and `long_sent_ratio` change.

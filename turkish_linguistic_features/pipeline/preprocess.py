@@ -40,6 +40,10 @@ class ProcessedText:
     # Türkçe: kalıplaşmış tek parça çözümlenen türcenin çekimli okumalarının kökleri
     # (``içinde`` → ``("iç",)``), ``surface_tokens`` ile hizalı; öteki türcelerde boş demet.
     inflected_roots:     tuple[tuple[str, ...], ...] = ()
+    # Türkçe: türcenin Akana'daki bütün çözümlemelerinin gövdeleri ve fiil olup olmadıkları
+    # (``gazetecilik`` → gazete, gazeteci, gazetecilik), ``surface_tokens`` ile hizalı. Yalnız KL'nin
+    # liste denetimi için (2026-12-23, Efe). ``to_dict``'te yok: ``analyze`` ayrıca verir.
+    analysis_stems:      tuple[tuple[tuple[str, bool], ...], ...] = ()
     # Kişi, yer ve kurum adları; konumlar ``raw_text``'te (görünmezler silinmiş metin). Türkçe
     # Akana'dan, İngilizce spaCy'nin ``ner``'inden, yalnız istenince; istenmediyse None
     # (2026-12-23, Efe). ``to_dict``'te yok: ``analyze`` ``entities=`` diye ayrıca verir.

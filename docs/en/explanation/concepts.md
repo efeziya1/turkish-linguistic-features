@@ -324,7 +324,7 @@ formula is computed the way its source computed it.
 | Flesch, Flesch-Kincaid | Symbols standing alone are words too | A semicolon also ends a sentence | Kincaid et al. (1975) p.38 |
 | ARI | Symbols standing alone are words too | General rule | Kincaid et al. (1975) p.33 |
 | RIX | Any piece bounded by white space is a word; a word is long with 7 or more characters once hyphens, punctuation and brackets are left out | A colon and a semicolon also end a sentence; `"Where?" he asked.` is one sentence | Anderson (1983) p.495 |
-| Kalyoncu's four formulas and their components | A number counts as the words of its reading: `1968`, "bin dokuz yüz altmış sekiz", is 5 words | General rule | Kalyoncu (2025) p.xiii |
+| Kalyoncu's four formulas and their components | A number counts as the words of its reading: `1968`, "bin dokuz yüz altmış sekiz", is 5 words. Inflected and derived forms of a listed word are in the list too (`simit`, `simitçi`). The source does not list the common derivational suffixes, so the tool accepts every derivational suffix Akana recognizes | General rule | Kalyoncu (2025) p.xiii, pp.71–72 |
 | Coleman-Liau | Length is counted in letters. Only words with a letter and no digit enter the letter average. `1999` and `1962'de` are left out of it but count as words in the sentence rate | General rule | Coleman & Liau (1975) p.284 |
 
 Of the formulas in the table, those with a sentence rule of their own (Çetinkaya-Uzun, Flesch,

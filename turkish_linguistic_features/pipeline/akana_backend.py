@@ -29,6 +29,7 @@ from ..alphabet import _kucuk_harf
 from ..exceptions import LinguisticFeaturesError
 from ..units.ozel_adlar import ozel_ad_araliklari
 from ..units.stems import govde as _govde
+from ..units.stems import govde_turleri
 from .preprocess import Morpheme
 
 Analysis = tuple[tuple[Morpheme, ...], str]       # (morfemler, sözlükbirim)
@@ -105,6 +106,7 @@ class AkanaBackend:
     def __init__(self) -> None:
         self._secici: akana.Disambiguator | None = None
         self._morfoloji: akana.Morphology | None = None
+        self._govde_onbellek: dict[str, tuple[tuple[str, bool], ...]] = {}
 
     def _ensure_loaded(self) -> None:
         if self._secici is None:
@@ -157,8 +159,8 @@ class AkanaBackend:
         ilgeç olarak çözümler; sözlükbirimi biçimin kendisidir. Aynı biçimin yalnız çekim eki
         taşıyan öteki okumalarının kökleri döner (``içinde`` → ``iç``): Kalyoncu'nun 2. kuralı
         listedeki sözcüğün çekimli hâlini liste içi sayar (KL, 2026-12-01, Efe). Yapım ekli
-        okuma alınmaz (3. kural uygulanmıyor). Öteki türcelerde boş demet. ``analyses``
-        ``analyze_sentence``'in çıktısıdır.
+        okuma alınmaz; yapım ekli türevleri ``analysis_stems`` verir. Öteki türcelerde boş
+        demet. ``analyses`` ``analyze_sentence``'in çıktısıdır.
         """
         self._ensure_loaded()
         if self._morfoloji is None:
@@ -180,6 +182,45 @@ class AkanaBackend:
                     kokler.append(kok)
             out.append(tuple(kokler))
         return out
+
+    def analysis_stems(self, tokens: list[str],
+                       analyses: list[tuple[tuple[Morpheme, ...], str]]
+                       ) -> list[tuple[tuple[str, bool], ...]]:
+        """Türcenin Akana'daki bütün çözümlemelerinin gövdeleri ve fiil olup olmadıkları.
+
+        Her çözümlemeden sözlük maddesi, ara gövdeler ve son gövde alınır (``gazetecilik`` →
+        ``gazete``, ``gazeteci``, ``gazetecilik``; ``units.stems.govde_turleri``). Seçilen
+        çözümleme de içindedir, ``Unk`` olsa da öbür çözümlemelere bakılır. Yalnız KL'nin liste
+        denetimi kullanır: Kalyoncu'nun 2. ve 3. kuralı (2026-12-23, Efe). Harfsiz türcede boş
+        demet. ``analyses`` ``analyze_sentence``'in çıktısıdır.
+        """
+        self._ensure_loaded()
+        if self._morfoloji is None:
+            self._morfoloji = akana.Morphology()
+        out: list[tuple[tuple[str, bool], ...]] = []
+        for tok, (morfemler, lemma) in zip(tokens, analyses, strict=True):
+            if not any(c.isalpha() for c in tok):
+                out.append(())
+                continue
+            govdeler = dict.fromkeys(govde_turleri(morfemler, _kucuk_harf(lemma, "tr")))
+            govdeler.update(dict.fromkeys(self._tum_govdeler(tok)))
+            out.append(tuple(govdeler))
+        return out
+
+    def _tum_govdeler(self, tok: str) -> tuple[tuple[str, bool], ...]:
+        """``tok``'un bütün çözümlemelerinin gövdeleri, sözcük biçimine göre önbellekli."""
+        bulunan = self._govde_onbellek.get(tok)
+        if bulunan is None:
+            govdeler: dict[tuple[str, bool], None] = {}
+            assert self._morfoloji is not None
+            for okuma in self._morfoloji.analyze(tok):
+                morfemler, govde = _cevir(okuma)
+                govdeler.update(dict.fromkeys(
+                    (_kucuk_harf(g, "tr"), fiil) for g, fiil in govde_turleri(morfemler, govde)))
+            bulunan = tuple(govdeler)
+            if len(self._govde_onbellek) < 100_000:
+                self._govde_onbellek[tok] = bulunan
+        return bulunan
 
     def proper_noun_spans(self, text: str) -> list[tuple[int, int]]:
         """Kişi, yer ve kurum adlarının ``text`` içindeki karakter aralıkları (0.4.0, Efe).

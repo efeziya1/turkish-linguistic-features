@@ -239,10 +239,11 @@ FEATURE_INPUTS: dict[str, tuple[str, ...]] = {
     "long_word_ratio": _METIN,
     **dict.fromkeys(("kalyoncu_ttr", "kalyoncu_kco", "kalyoncu_yco"),
                     _LEMMA + ("morpheme_lists",)),
-    # Çekimli kökler (içinde → iç) yalnız liste denetiminde: KL ve onu içeren K1–K4.
+    # Çekimli kökler (içinde → iç) ve bütün çözümlemelerin gövdeleri yalnız liste denetiminde:
+    # KL ve onu içeren K1–K4.
     **dict.fromkeys(("kalyoncu_kl", "kalyoncu_k1", "kalyoncu_k2", "kalyoncu_k3",
                      "kalyoncu_k4"),
-                    _LEMMA + ("morpheme_lists", "inflected_roots")),
+                    _LEMMA + ("morpheme_lists", "inflected_roots", "analysis_stems")),
 }
 
 
