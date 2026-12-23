@@ -272,7 +272,7 @@ sample counts. Twenty-two fields; the full table is in
 !!! note
 
     `short_sent_threshold` and `long_sent_threshold` default to `None`,
-    which means "use the calibrated value for `lang`" (TR 4/17, EN 8/32).
+    which means "use the calibrated value for `lang`" (TR 5/21, EN 9/33).
 
 Every field is checked when the object is created: a wrong type (`"50"`, `2.0` for a
 whole number) raises `TypeError`, a value out of range (`mattr_window=0`,

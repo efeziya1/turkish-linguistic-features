@@ -2,8 +2,8 @@
 
 Sonuçlar ``docs/esik-kalibrasyonu.md``'de.
 
-Derlemler ``temizle.py`` (Türkçe) ve ``temizle_en.py`` (İngilizce) ile üretilir. Ölçüm kurulu tlf'nin
-kendi işlevleriyle, ``sentence`` grubuyla aynı yoldan yapılır:
+Derlemler ``clean_columns_tr.py`` (Türkçe) ve ``clean_columns_en.py`` (İngilizce) ile üretilir.
+Ölçüm kurulu tlf'nin kendi işlevleriyle, ``sentence`` grubuyla aynı yoldan yapılır:
 
 - türce: spaCy boş türceleyici (``spacy.blank``; modelin türceleyicisiyle aynı kurallar)
 - tümce: ``units.sentences.kural_cumleleri(..., metin=)`` (varsayılan tümce kuralı, ham metinle)
@@ -11,13 +11,13 @@ kendi işlevleriyle, ``sentence`` grubuyla aynı yoldan yapılır:
 - kısa: uzunluk < kısa eşik; uzun: uzunluk > uzun eşik (``syntactic`` ile aynı)
 
 Denetim: her dilde ilk 10 metinde ``tlf.analyze`` çıktısıyla (``sent_count``, ``short_sent_ratio``,
-``long_sent_ratio``) karşılaştırılır. Eşik olarak 15. ve 85. yüzdelik okunur; ``ESIK`` bugünkü
+``long_sent_ratio``) karşılaştırılır. Eşik olarak 15. ve 85. yüzdelik okunur; ``ESIK`` aracın bugünkü
 varsayılanlardır, payları raporlamak için kullanılır.
 
 ``PYTHONHASHSEED=0`` ile çalıştırılır. Kullanım::
 
-    PYTHONHASHSEED=0 python scripts/esik_kalibrasyonu/olc.py \
-        --tr <TR derlem> --en <EN derlem> --cikti sonuc.json
+    PYTHONHASHSEED=0 python scripts/threshold_calibration/measure_columns.py \
+        --columns-tr <TR derlem> --columns-en <EN derlem> --output sonuc.json
 """
 import argparse
 import csv
@@ -30,9 +30,12 @@ from pathlib import Path
 
 import numpy as np
 
+from turkish_linguistic_features.params import SENT_THRESHOLDS_BY_LANG as ESIK
+
 warnings.filterwarnings("ignore")
 
-ESIK = {"tr": (4, 17), "en": (8, 32)}
+# ``ESIK``: aracın bugünkü varsayılanları (``params.SENT_THRESHOLDS_BY_LANG``); paylar bunlarla
+# raporlanır.
 P = [5, 10, 15, 25, 50, 75, 85, 90, 95]
 _tok = None
 _dil = None
@@ -126,9 +129,12 @@ if __name__ == "__main__":
     if sys.flags.hash_randomization or os.environ.get("PYTHONHASHSEED") != "0":
         sys.exit("PYTHONHASHSEED=0 ile çalıştırın.")
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--tr", required=True, help="temizle.py çıktısı (manifest.csv + metinler/)")
-    ap.add_argument("--en", required=True, help="temizle_en.py çıktısı (manifest.csv + metinler/)")
-    ap.add_argument("--cikti", help="sonuçların yazılacağı JSON dosyası")
-    ap.add_argument("--is", dest="is_sayisi", type=int, default=6, help="süreç sayısı (varsayılan 6)")
+    ap.add_argument("--columns-tr", dest="tr", required=True,
+                    help="clean_columns_tr.py çıktısı (manifest.csv + metinler/)")
+    ap.add_argument("--columns-en", dest="en", required=True,
+                    help="clean_columns_en.py çıktısı (manifest.csv + metinler/)")
+    ap.add_argument("--output", dest="cikti", help="sonuçların yazılacağı JSON dosyası")
+    ap.add_argument("--workers", dest="is_sayisi", type=int, default=6,
+                    help="süreç sayısı (varsayılan 6)")
     a = ap.parse_args()
     main({"tr": a.tr, "en": a.en}, a.cikti, a.is_sayisi)

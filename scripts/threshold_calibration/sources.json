@@ -1,0 +1,516 @@
+{
+ "parlamint": [
+  {
+   "dosya": "ParlaMint-GB\\ParlaMint-GB.tgz",
+   "url": "https://www.clarin.si/repository/xmlui/bitstream/handle/11356/2004/ParlaMint-GB.tgz?sequence=14&isAllowed=y",
+   "bayt": 545300967,
+   "sha256": "6ca899e53b94b93025dca6ffb7d7310d54d55092ad7c42b66a056023ce7f76ac"
+  },
+  {
+   "dosya": "ParlaMint-TR/ParlaMint-TR.tgz",
+   "url": "http://hdl.handle.net/11356/2004",
+   "bayt": 297184431,
+   "sha256": "cc4cd0c7106d6dc283749bc355cd5f6243a7e0c2174be2aeefb2bb95cce7474c"
+  }
+ ],
+ "vikipedi": [
+  {
+   "dosya": "Vikipedi\\20231101.tr\\train-00000-of-00002.parquet",
+   "url": "https://huggingface.co/datasets/wikimedia/wikipedia/resolve/b04c8d1ceb2f5cd4588862100d08de323dccfbaa/20231101.tr/train-00000-of-00002.parquet",
+   "bayt": 339973499,
+   "sha256": "6994014607c0920f049ff62c3ea03bfaa218848fa31fa331b6ad1e17ef8f393a"
+  },
+  {
+   "dosya": "Vikipedi\\20231101.tr\\train-00001-of-00002.parquet",
+   "url": "https://huggingface.co/datasets/wikimedia/wikipedia/resolve/b04c8d1ceb2f5cd4588862100d08de323dccfbaa/20231101.tr/train-00001-of-00002.parquet",
+   "bayt": 212950160,
+   "sha256": "252310d22e2a6e08cf43fe0da1e4f2761e1e5437451326888b43d1c6798db73e"
+  },
+  {
+   "dosya": "Vikipedi\\20231101.en\\train-00000-of-00041.parquet",
+   "url": "https://huggingface.co/datasets/wikimedia/wikipedia/resolve/b04c8d1ceb2f5cd4588862100d08de323dccfbaa/20231101.en/train-00000-of-00041.parquet",
+   "bayt": 420296449,
+   "sha256": "382e7f6f09e488b24793a7f7cfc659879d5a22da2cf2efec6491665f0c019677"
+  },
+  {
+   "dosya": "Vikipedi\\20231101.en\\train-00001-of-00041.parquet",
+   "url": "https://huggingface.co/datasets/wikimedia/wikipedia/resolve/b04c8d1ceb2f5cd4588862100d08de323dccfbaa/20231101.en/train-00001-of-00041.parquet",
+   "bayt": 351448367,
+   "sha256": "6cd57a5825312ca966313d4a1b614690b5c4fb53cee9b124bc0e999977eb36cf"
+  },
+  {
+   "dosya": "Vikipedi\\20231101.en\\train-00002-of-00041.parquet",
+   "url": "https://huggingface.co/datasets/wikimedia/wikipedia/resolve/b04c8d1ceb2f5cd4588862100d08de323dccfbaa/20231101.en/train-00002-of-00041.parquet",
+   "bayt": 329024669,
+   "sha256": "b18674f163d4f106e43396fd58412a79b80a418c72bb728c20af439e7ca4d5b7"
+  },
+  {
+   "dosya": "Vikipedi\\20231101.en\\train-00003-of-00041.parquet",
+   "url": "https://huggingface.co/datasets/wikimedia/wikipedia/resolve/b04c8d1ceb2f5cd4588862100d08de323dccfbaa/20231101.en/train-00003-of-00041.parquet",
+   "bayt": 330779424,
+   "sha256": "0b8a6f452f5ef59d0986a067f70110feb16d7c1d281ba2db0b3df32933618fcc"
+  },
+  {
+   "dosya": "Vikipedi\\20231101.en\\train-00004-of-00041.parquet",
+   "url": "https://huggingface.co/datasets/wikimedia/wikipedia/resolve/b04c8d1ceb2f5cd4588862100d08de323dccfbaa/20231101.en/train-00004-of-00041.parquet",
+   "bayt": 306945391,
+   "sha256": "1424300f113c13ee022b7929185fa4f7e20c6195ba563d728e8a3dc47c8e9aba"
+  },
+  {
+   "dosya": "Vikipedi\\20231101.en\\train-00005-of-00041.parquet",
+   "url": "https://huggingface.co/datasets/wikimedia/wikipedia/resolve/b04c8d1ceb2f5cd4588862100d08de323dccfbaa/20231101.en/train-00005-of-00041.parquet",
+   "bayt": 243974056,
+   "sha256": "220d31bb222ba2d449c845733622a6a2b7a89db3e28b24bfcb3a9bb3e52c6c8d"
+  },
+  {
+   "dosya": "Vikipedi\\20231101.en\\train-00006-of-00041.parquet",
+   "url": "https://huggingface.co/datasets/wikimedia/wikipedia/resolve/b04c8d1ceb2f5cd4588862100d08de323dccfbaa/20231101.en/train-00006-of-00041.parquet",
+   "bayt": 266288728,
+   "sha256": "b8becbe9989a2c63f129a707a4674a84fb093c163673b1f4ce97afbf5306f04c"
+  },
+  {
+   "dosya": "Vikipedi\\20231101.en\\train-00007-of-00041.parquet",
+   "url": "https://huggingface.co/datasets/wikimedia/wikipedia/resolve/b04c8d1ceb2f5cd4588862100d08de323dccfbaa/20231101.en/train-00007-of-00041.parquet",
+   "bayt": 228195804,
+   "sha256": "adebba8b075444923ba42ed6214fe205efc756c773f440d98cbdd88a33597c2c"
+  },
+  {
+   "dosya": "Vikipedi\\20231101.en\\train-00008-of-00041.parquet",
+   "url": "https://huggingface.co/datasets/wikimedia/wikipedia/resolve/b04c8d1ceb2f5cd4588862100d08de323dccfbaa/20231101.en/train-00008-of-00041.parquet",
+   "bayt": 247687191,
+   "sha256": "905f959921ab8de07e7ce238d7c9ef33bd597585a17a99c3ba00163b25002bef"
+  },
+  {
+   "dosya": "Vikipedi\\20231101.en\\train-00009-of-00041.parquet",
+   "url": "https://huggingface.co/datasets/wikimedia/wikipedia/resolve/b04c8d1ceb2f5cd4588862100d08de323dccfbaa/20231101.en/train-00009-of-00041.parquet",
+   "bayt": 227378231,
+   "sha256": "465bd99719b0f2d1974402b7922a7a66399675dc6218a0a40057e0512592c07b"
+  },
+  {
+   "dosya": "Vikipedi\\20231101.en\\train-00010-of-00041.parquet",
+   "url": "https://huggingface.co/datasets/wikimedia/wikipedia/resolve/b04c8d1ceb2f5cd4588862100d08de323dccfbaa/20231101.en/train-00010-of-00041.parquet",
+   "bayt": 233604795,
+   "sha256": "cd8b4e9ee2506ba5f47d552c56e2a7569402a6814d9fa171c0e995e56859e51b"
+  },
+  {
+   "dosya": "Vikipedi\\20231101.en\\train-00011-of-00041.parquet",
+   "url": "https://huggingface.co/datasets/wikimedia/wikipedia/resolve/b04c8d1ceb2f5cd4588862100d08de323dccfbaa/20231101.en/train-00011-of-00041.parquet",
+   "bayt": 231748583,
+   "sha256": "881e8efe6dbaddd34791fdc2158123ed344c436263b9052a0d659418fff89c3a"
+  },
+  {
+   "dosya": "Vikipedi\\20231101.en\\train-00012-of-00041.parquet",
+   "url": "https://huggingface.co/datasets/wikimedia/wikipedia/resolve/b04c8d1ceb2f5cd4588862100d08de323dccfbaa/20231101.en/train-00012-of-00041.parquet",
+   "bayt": 239222511,
+   "sha256": "d33835c5e69d5f2464cab1ad70b998ec37e084ea0c0ef9f837fac4a9bb030860"
+  },
+  {
+   "dosya": "Vikipedi\\20231101.en\\train-00013-of-00041.parquet",
+   "url": "https://huggingface.co/datasets/wikimedia/wikipedia/resolve/b04c8d1ceb2f5cd4588862100d08de323dccfbaa/20231101.en/train-00013-of-00041.parquet",
+   "bayt": 241146961,
+   "sha256": "9abcab8c808952dc6a4822da1591db51de980a792ed37acd3bd243ebd99d200e"
+  },
+  {
+   "dosya": "Vikipedi\\20231101.en\\train-00014-of-00041.parquet",
+   "url": "https://huggingface.co/datasets/wikimedia/wikipedia/resolve/b04c8d1ceb2f5cd4588862100d08de323dccfbaa/20231101.en/train-00014-of-00041.parquet",
+   "bayt": 222798405,
+   "sha256": "7419912e150b17ce395ea039620c21a7e1cb54731c7c2fd2ccbbed56674eeccd"
+  },
+  {
+   "dosya": "Vikipedi\\20231101.en\\train-00015-of-00041.parquet",
+   "url": "https://huggingface.co/datasets/wikimedia/wikipedia/resolve/b04c8d1ceb2f5cd4588862100d08de323dccfbaa/20231101.en/train-00015-of-00041.parquet",
+   "bayt": 234578705,
+   "sha256": "1d11ff44d5579dbb9e1976330cdf70ec8b04a7a5dfe4113916b71551fb3cf715"
+  },
+  {
+   "dosya": "Vikipedi\\20231101.en\\train-00016-of-00041.parquet",
+   "url": "https://huggingface.co/datasets/wikimedia/wikipedia/resolve/b04c8d1ceb2f5cd4588862100d08de323dccfbaa/20231101.en/train-00016-of-00041.parquet",
+   "bayt": 503153575,
+   "sha256": "e559da89b795e365bc1d1bb87576d1a5478c346cf37eb06159caf9579fe1e54e"
+  },
+  {
+   "dosya": "Vikipedi\\20231101.en\\train-00017-of-00041.parquet",
+   "url": "https://huggingface.co/datasets/wikimedia/wikipedia/resolve/b04c8d1ceb2f5cd4588862100d08de323dccfbaa/20231101.en/train-00017-of-00041.parquet",
+   "bayt": 230813705,
+   "sha256": "216cd1e4921cc884ebdaed94b61d3e15560f502f73752f3694ed05e6347a6562"
+  },
+  {
+   "dosya": "Vikipedi\\20231101.en\\train-00018-of-00041.parquet",
+   "url": "https://huggingface.co/datasets/wikimedia/wikipedia/resolve/b04c8d1ceb2f5cd4588862100d08de323dccfbaa/20231101.en/train-00018-of-00041.parquet",
+   "bayt": 231055386,
+   "sha256": "64fb53939ab6aae24299cdafa2ce88e115d91930be35609b2dcfc1fc3b9f85eb"
+  },
+  {
+   "dosya": "Vikipedi\\20231101.en\\train-00019-of-00041.parquet",
+   "url": "https://huggingface.co/datasets/wikimedia/wikipedia/resolve/b04c8d1ceb2f5cd4588862100d08de323dccfbaa/20231101.en/train-00019-of-00041.parquet",
+   "bayt": 195276969,
+   "sha256": "99c23125b0dd115d68f4a921376880e307bdfcbf3bfd66ae4ed90e853e1dadac"
+  },
+  {
+   "dosya": "Vikipedi\\20231101.en\\train-00020-of-00041.parquet",
+   "url": "https://huggingface.co/datasets/wikimedia/wikipedia/resolve/b04c8d1ceb2f5cd4588862100d08de323dccfbaa/20231101.en/train-00020-of-00041.parquet",
+   "bayt": 225141733,
+   "sha256": "79ee06627f4ba2fec056fcd23c077a29238bbcbacc3187e8d1a0b47e663e9c7a"
+  },
+  {
+   "dosya": "Vikipedi\\20231101.en\\train-00021-of-00041.parquet",
+   "url": "https://huggingface.co/datasets/wikimedia/wikipedia/resolve/b04c8d1ceb2f5cd4588862100d08de323dccfbaa/20231101.en/train-00021-of-00041.parquet",
+   "bayt": 216445587,
+   "sha256": "e9f695672d916793439d8f48893ecde94c61b0eb038a0034c4e1f1f194205979"
+  },
+  {
+   "dosya": "Vikipedi\\20231101.en\\train-00022-of-00041.parquet",
+   "url": "https://huggingface.co/datasets/wikimedia/wikipedia/resolve/b04c8d1ceb2f5cd4588862100d08de323dccfbaa/20231101.en/train-00022-of-00041.parquet",
+   "bayt": 201995404,
+   "sha256": "50ba80435bf2fd0b818533a1ca3118454a3ae275dc2250e0b68dc852dd03f3d2"
+  },
+  {
+   "dosya": "Vikipedi\\20231101.en\\train-00023-of-00041.parquet",
+   "url": "https://huggingface.co/datasets/wikimedia/wikipedia/resolve/b04c8d1ceb2f5cd4588862100d08de323dccfbaa/20231101.en/train-00023-of-00041.parquet",
+   "bayt": 212615391,
+   "sha256": "b722b7e4039c65382286b6aa5a35f9a4c5d3536b758c346a94af7a2a692cc6bb"
+  },
+  {
+   "dosya": "Vikipedi\\20231101.en\\train-00024-of-00041.parquet",
+   "url": "https://huggingface.co/datasets/wikimedia/wikipedia/resolve/b04c8d1ceb2f5cd4588862100d08de323dccfbaa/20231101.en/train-00024-of-00041.parquet",
+   "bayt": 220729597,
+   "sha256": "eb9818bff41110829f39f8100aee5936cf6088c72a5925c2b08bcd3c37ac0170"
+  },
+  {
+   "dosya": "Vikipedi\\20231101.en\\train-00025-of-00041.parquet",
+   "url": "https://huggingface.co/datasets/wikimedia/wikipedia/resolve/b04c8d1ceb2f5cd4588862100d08de323dccfbaa/20231101.en/train-00025-of-00041.parquet",
+   "bayt": 221292721,
+   "sha256": "fed7d34add9b161745dd2677ff3c5f782a471f433bae80c59933e9b68225be93"
+  },
+  {
+   "dosya": "Vikipedi\\20231101.en\\train-00026-of-00041.parquet",
+   "url": "https://huggingface.co/datasets/wikimedia/wikipedia/resolve/b04c8d1ceb2f5cd4588862100d08de323dccfbaa/20231101.en/train-00026-of-00041.parquet",
+   "bayt": 208188233,
+   "sha256": "ffffb7d303ef78b47c4c835211b35f6052ffa2d5998e3f65d69bb7fe512ee69c"
+  },
+  {
+   "dosya": "Vikipedi\\20231101.en\\train-00027-of-00041.parquet",
+   "url": "https://huggingface.co/datasets/wikimedia/wikipedia/resolve/b04c8d1ceb2f5cd4588862100d08de323dccfbaa/20231101.en/train-00027-of-00041.parquet",
+   "bayt": 213980716,
+   "sha256": "1f0c7bcaf2aeb9765a981c8911b95ab3a9e50456bbad64e50e722a53b8608ccc"
+  },
+  {
+   "dosya": "Vikipedi\\20231101.en\\train-00028-of-00041.parquet",
+   "url": "https://huggingface.co/datasets/wikimedia/wikipedia/resolve/b04c8d1ceb2f5cd4588862100d08de323dccfbaa/20231101.en/train-00028-of-00041.parquet",
+   "bayt": 188376392,
+   "sha256": "10589a39188af404fa458da252df7dcf22c6f6395a1501d9243ef56ce4c3c148"
+  },
+  {
+   "dosya": "Vikipedi\\20231101.en\\train-00029-of-00041.parquet",
+   "url": "https://huggingface.co/datasets/wikimedia/wikipedia/resolve/b04c8d1ceb2f5cd4588862100d08de323dccfbaa/20231101.en/train-00029-of-00041.parquet",
+   "bayt": 217775627,
+   "sha256": "8f24c4250d69dbee36962d587cac632098635fa78e8705db140cce68928bb9d3"
+  },
+  {
+   "dosya": "Vikipedi\\20231101.en\\train-00030-of-00041.parquet",
+   "url": "https://huggingface.co/datasets/wikimedia/wikipedia/resolve/b04c8d1ceb2f5cd4588862100d08de323dccfbaa/20231101.en/train-00030-of-00041.parquet",
+   "bayt": 203945186,
+   "sha256": "1de329963a4aaed0c40d820a564487dc98ef113c8ca6b88b11d495d6a4b98774"
+  },
+  {
+   "dosya": "Vikipedi\\20231101.en\\train-00031-of-00041.parquet",
+   "url": "https://huggingface.co/datasets/wikimedia/wikipedia/resolve/b04c8d1ceb2f5cd4588862100d08de323dccfbaa/20231101.en/train-00031-of-00041.parquet",
+   "bayt": 215470925,
+   "sha256": "55e58e33710b9326e1ce3aab1319377afd9ce18df089b08aba2ab9286228666e"
+  },
+  {
+   "dosya": "Vikipedi\\20231101.en\\train-00032-of-00041.parquet",
+   "url": "https://huggingface.co/datasets/wikimedia/wikipedia/resolve/b04c8d1ceb2f5cd4588862100d08de323dccfbaa/20231101.en/train-00032-of-00041.parquet",
+   "bayt": 214242576,
+   "sha256": "354c4d35fa089351ed4ec1622fd8930f309dddd3dccbf411e4dd8a52eff638d4"
+  },
+  {
+   "dosya": "Vikipedi\\20231101.en\\train-00033-of-00041.parquet",
+   "url": "https://huggingface.co/datasets/wikimedia/wikipedia/resolve/b04c8d1ceb2f5cd4588862100d08de323dccfbaa/20231101.en/train-00033-of-00041.parquet",
+   "bayt": 202706223,
+   "sha256": "a5140a1c80805d599b791fbd668d0f49972eecf0cd2d863cede53013f52e0900"
+  },
+  {
+   "dosya": "Vikipedi\\20231101.en\\train-00034-of-00041.parquet",
+   "url": "https://huggingface.co/datasets/wikimedia/wikipedia/resolve/b04c8d1ceb2f5cd4588862100d08de323dccfbaa/20231101.en/train-00034-of-00041.parquet",
+   "bayt": 219010799,
+   "sha256": "298528554e93a3fae9f694087a7376b70be223084b2739ef9488418202a948ab"
+  },
+  {
+   "dosya": "Vikipedi\\20231101.en\\train-00035-of-00041.parquet",
+   "url": "https://huggingface.co/datasets/wikimedia/wikipedia/resolve/b04c8d1ceb2f5cd4588862100d08de323dccfbaa/20231101.en/train-00035-of-00041.parquet",
+   "bayt": 224459876,
+   "sha256": "460ab2f5a2da091e310d0f86c461a73f22b189f22ac7115e4708a5da9baf4d1c"
+  },
+  {
+   "dosya": "Vikipedi\\20231101.en\\train-00036-of-00041.parquet",
+   "url": "https://huggingface.co/datasets/wikimedia/wikipedia/resolve/b04c8d1ceb2f5cd4588862100d08de323dccfbaa/20231101.en/train-00036-of-00041.parquet",
+   "bayt": 610276598,
+   "sha256": "7385c9f0482cd592578c1c22c5eaaad8bc3013bec4e3bfe394b441dc728f78a9"
+  },
+  {
+   "dosya": "Vikipedi\\20231101.en\\train-00037-of-00041.parquet",
+   "url": "https://huggingface.co/datasets/wikimedia/wikipedia/resolve/b04c8d1ceb2f5cd4588862100d08de323dccfbaa/20231101.en/train-00037-of-00041.parquet",
+   "bayt": 674143674,
+   "sha256": "f2f7718efc3165ed599ec0d99fef07b98ec4dd0da902ffc330dd5c75016240cb"
+  },
+  {
+   "dosya": "Vikipedi\\20231101.en\\train-00038-of-00041.parquet",
+   "url": "https://huggingface.co/datasets/wikimedia/wikipedia/resolve/b04c8d1ceb2f5cd4588862100d08de323dccfbaa/20231101.en/train-00038-of-00041.parquet",
+   "bayt": 538231796,
+   "sha256": "16ff05ab829cb9c983db14b7f77a677d279f8120571e67b2793735851b71ae89"
+  },
+  {
+   "dosya": "Vikipedi\\20231101.en\\train-00039-of-00041.parquet",
+   "url": "https://huggingface.co/datasets/wikimedia/wikipedia/resolve/b04c8d1ceb2f5cd4588862100d08de323dccfbaa/20231101.en/train-00039-of-00041.parquet",
+   "bayt": 464851854,
+   "sha256": "63a0be9b1b458b834428c897e37a6e2643e0c33dd4ac08a994f3b3dbeee124e1"
+  },
+  {
+   "dosya": "Vikipedi\\20231101.en\\train-00040-of-00041.parquet",
+   "url": "https://huggingface.co/datasets/wikimedia/wikipedia/resolve/b04c8d1ceb2f5cd4588862100d08de323dccfbaa/20231101.en/train-00040-of-00041.parquet",
+   "bayt": 421630218,
+   "sha256": "fed6addb1da9364fcf42c6953539eecc21bbc2cf3cd33743684e6872ce6c468a"
+  }
+ ],
+ "ceviri": [
+  {
+   "dosya": "Vikipedi\\ceviri-listesi\\en-tr.json",
+   "url": "cxpublishedtranslations",
+   "sayi": 67477,
+   "tarih": "2026-12-23",
+   "sha256": "441a48c1599ca62f3f9c7b7916d97a655978ad960469c05caac1c70cef899cc4"
+  },
+  {
+   "dosya": "Vikipedi\\ceviri-listesi\\de-tr.json",
+   "url": "cxpublishedtranslations",
+   "sayi": 1853,
+   "tarih": "2026-12-23",
+   "sha256": "efba70320dac7d96f48909a7206f0e56b1f332dff363d6a4caaea3a3be5bda4e"
+  },
+  {
+   "dosya": "Vikipedi\\ceviri-listesi\\fr-tr.json",
+   "url": "cxpublishedtranslations",
+   "sayi": 231,
+   "tarih": "2026-12-23",
+   "sha256": "a5fcc38c2d7568e9421bd934cb39f32c245413099cfb6ab8a454d4def4b661d1"
+  },
+  {
+   "dosya": "Vikipedi\\ceviri-listesi\\es-tr.json",
+   "url": "cxpublishedtranslations",
+   "sayi": 195,
+   "tarih": "2026-12-23",
+   "sha256": "e3413b0cac974b9eb16c03fe1fce9d630583c20c2a9977e0ad38b87db77f619c"
+  },
+  {
+   "dosya": "Vikipedi\\ceviri-listesi\\ru-tr.json",
+   "url": "cxpublishedtranslations",
+   "sayi": 248,
+   "tarih": "2026-12-23",
+   "sha256": "8f47ad9517c6959c55a36fcc049d3ac310c1783b3aa036ef3a36123a294685e3"
+  },
+  {
+   "dosya": "Vikipedi\\ceviri-listesi\\it-tr.json",
+   "url": "cxpublishedtranslations",
+   "sayi": 422,
+   "tarih": "2026-12-23",
+   "sha256": "6a2a9c8205d4d9b6bceae7e54832581d471935dd439c3a8d98eaf2ecd9abf2ba"
+  },
+  {
+   "dosya": "Vikipedi\\ceviri-listesi\\pt-tr.json",
+   "url": "cxpublishedtranslations",
+   "sayi": 6373,
+   "tarih": "2026-12-23",
+   "sha256": "2bfc6a7098b6bc1b65acc3aaf0f214fb3186b626ea254bff75edaaf9fa82076b"
+  },
+  {
+   "dosya": "Vikipedi\\ceviri-listesi\\nl-tr.json",
+   "url": "cxpublishedtranslations",
+   "sayi": 265,
+   "tarih": "2026-12-23",
+   "sha256": "875b67c99040d034da6490c0cf2f014fb4e2e5f7ce1b8e6d1d83338f80672809"
+  },
+  {
+   "dosya": "Vikipedi\\ceviri-listesi\\pl-tr.json",
+   "url": "cxpublishedtranslations",
+   "sayi": 96,
+   "tarih": "2026-12-23",
+   "sha256": "95826031c9a31ed3efb00022cf87e35e465ae13373cc7d63060b7e505aa032a2"
+  },
+  {
+   "dosya": "Vikipedi\\ceviri-listesi\\uk-tr.json",
+   "url": "cxpublishedtranslations",
+   "sayi": 31,
+   "tarih": "2026-12-23",
+   "sha256": "a55ab211e84308359d0cdac593e979de1b79e5cd754a2d47290fc5a25f31e733"
+  },
+  {
+   "dosya": "Vikipedi\\ceviri-listesi\\ar-tr.json",
+   "url": "cxpublishedtranslations",
+   "sayi": 73,
+   "tarih": "2026-12-23",
+   "sha256": "7123b0fe0bb8602f4130ab514171d003528dd6b1f6e47128c766470d83e79409"
+  },
+  {
+   "dosya": "Vikipedi\\ceviri-listesi\\az-tr.json",
+   "url": "cxpublishedtranslations",
+   "sayi": 747,
+   "tarih": "2026-12-23",
+   "sha256": "3296781965c6dee7082851dbee503c20307b8b7c22f91db3bf5a70ec1f63bd14"
+  },
+  {
+   "dosya": "Vikipedi\\ceviri-listesi\\fa-tr.json",
+   "url": "cxpublishedtranslations",
+   "sayi": 70,
+   "tarih": "2026-12-23",
+   "sha256": "741f3e114a68b5681f2215eb9683a7c8d45def7fc1debb9a53332aa97b02df13"
+  },
+  {
+   "dosya": "Vikipedi\\ceviri-listesi\\ja-tr.json",
+   "url": "cxpublishedtranslations",
+   "sayi": 26,
+   "tarih": "2026-12-23",
+   "sha256": "84ed7c6057bfbe38d41d7a4ac023769fa73294bb67fb0fead706ec6974fe1611"
+  },
+  {
+   "dosya": "Vikipedi\\ceviri-listesi\\zh-tr.json",
+   "url": "cxpublishedtranslations",
+   "sayi": 4,
+   "tarih": "2026-12-23",
+   "sha256": "f7b7a709ddfea19bb16b13179375567b49275491327db79a3c8fe5951fa5f86a"
+  },
+  {
+   "dosya": "Vikipedi\\ceviri-listesi\\sv-tr.json",
+   "url": "cxpublishedtranslations",
+   "sayi": 228,
+   "tarih": "2026-12-23",
+   "sha256": "66fdd98de73030617b7ef731eabe1828723dfe3d6c851d3c49fea4b0bfdcae28"
+  },
+  {
+   "dosya": "Vikipedi\\ceviri-listesi\\ca-tr.json",
+   "url": "cxpublishedtranslations",
+   "sayi": 54,
+   "tarih": "2026-12-23",
+   "sha256": "1d8dc555c1084dd03b2da0d0397adecca5edebbf6516c21534cfd89de915ac52"
+  },
+  {
+   "dosya": "Vikipedi\\ceviri-listesi\\de-en.json",
+   "url": "cxpublishedtranslations",
+   "sayi": 5097,
+   "tarih": "2026-12-23",
+   "sha256": "480331c4347e8991c3a98d0513ebe07ae46730081362e323018e5b7190c9f9e1"
+  },
+  {
+   "dosya": "Vikipedi\\ceviri-listesi\\fr-en.json",
+   "url": "cxpublishedtranslations",
+   "sayi": 6027,
+   "tarih": "2026-12-23",
+   "sha256": "bcc3f6509f1044e7d54888c8d1df4228f80caff4baedd6e7a2deee55c29d3680"
+  },
+  {
+   "dosya": "Vikipedi\\ceviri-listesi\\es-en.json",
+   "url": "cxpublishedtranslations",
+   "sayi": 6361,
+   "tarih": "2026-12-23",
+   "sha256": "7bb8a08fe7b4ad844b5c6713b9cce545cb43473cba5ad40d14c817387104d521"
+  },
+  {
+   "dosya": "Vikipedi\\ceviri-listesi\\ru-en.json",
+   "url": "cxpublishedtranslations",
+   "sayi": 2378,
+   "tarih": "2026-12-23",
+   "sha256": "1945dedc82a0900db6bdce559c37d1ab4a428ff81d8050f278cdbfcde8511c35"
+  },
+  {
+   "dosya": "Vikipedi\\ceviri-listesi\\it-en.json",
+   "url": "cxpublishedtranslations",
+   "sayi": 1955,
+   "tarih": "2026-12-23",
+   "sha256": "3ce82b578e40c5527cceeffa5d42f63aa61ea2201595f92b573a822a912edc1e"
+  },
+  {
+   "dosya": "Vikipedi\\ceviri-listesi\\pt-en.json",
+   "url": "cxpublishedtranslations",
+   "sayi": 2482,
+   "tarih": "2026-12-23",
+   "sha256": "2272927270b57c5a0d50f20880501c8664300eac078becf41f5e7f7023e12db3"
+  },
+  {
+   "dosya": "Vikipedi\\ceviri-listesi\\nl-en.json",
+   "url": "cxpublishedtranslations",
+   "sayi": 1464,
+   "tarih": "2026-12-23",
+   "sha256": "0ce8274277a119ad97d6e7eac8e083e04efb3d7eb32b7f9b0c1ffa6151dea30d"
+  },
+  {
+   "dosya": "Vikipedi\\ceviri-listesi\\pl-en.json",
+   "url": "cxpublishedtranslations",
+   "sayi": 1152,
+   "tarih": "2026-12-23",
+   "sha256": "bd6dc79a92e8d387ce1d41a0cd7135c29e5c78945262b714a67f9e71402d4899"
+  },
+  {
+   "dosya": "Vikipedi\\ceviri-listesi\\uk-en.json",
+   "url": "cxpublishedtranslations",
+   "sayi": 1202,
+   "tarih": "2026-12-23",
+   "sha256": "07ea12bc9567103b323bec36136a3e4a58e014ed17cb49a2d9186dcf67f4a3e1"
+  },
+  {
+   "dosya": "Vikipedi\\ceviri-listesi\\ar-en.json",
+   "url": "cxpublishedtranslations",
+   "sayi": 1445,
+   "tarih": "2026-12-23",
+   "sha256": "cdf3c75e0d86ccaaefb20b5202aecac77a40f1267f4cd7060aea3b27386f9e68"
+  },
+  {
+   "dosya": "Vikipedi\\ceviri-listesi\\az-en.json",
+   "url": "cxpublishedtranslations",
+   "sayi": 177,
+   "tarih": "2026-12-23",
+   "sha256": "a3867ca1a53828a80d87e34bf5312987970e86ad553025312f085340ceb961c3"
+  },
+  {
+   "dosya": "Vikipedi\\ceviri-listesi\\fa-en.json",
+   "url": "cxpublishedtranslations",
+   "sayi": 1602,
+   "tarih": "2026-12-23",
+   "sha256": "c631207bd701efdf4e9a4b0a42619278070e5dcd8cfb3f6081c442628e584a63"
+  },
+  {
+   "dosya": "Vikipedi\\ceviri-listesi\\ja-en.json",
+   "url": "cxpublishedtranslations",
+   "sayi": 1857,
+   "tarih": "2026-12-23",
+   "sha256": "cabc9eeeb637ee59d84253aed714bfb7fd0db0f34101d18223c27dc8f2db5d54"
+  },
+  {
+   "dosya": "Vikipedi\\ceviri-listesi\\zh-en.json",
+   "url": "cxpublishedtranslations",
+   "sayi": 2017,
+   "tarih": "2026-12-23",
+   "sha256": "5718989476e7f81f45db8015731a7a43b8115f0f39153c3d69cbf357cbc92d46"
+  },
+  {
+   "dosya": "Vikipedi\\ceviri-listesi\\sv-en.json",
+   "url": "cxpublishedtranslations",
+   "sayi": 822,
+   "tarih": "2026-12-23",
+   "sha256": "1219081b492d34e67035f5b11e87bd7b209ebe8da470f5eab1e5ee81bdc71d42"
+  },
+  {
+   "dosya": "Vikipedi\\ceviri-listesi\\ca-en.json",
+   "url": "cxpublishedtranslations",
+   "sayi": 381,
+   "tarih": "2026-12-23",
+   "sha256": "3101e92069988fd4173aa0cfc6707a71ee95ed71b4e298bb32689584eebf0d7c"
+  },
+  {
+   "dosya": "Vikipedi\\ceviri-listesi\\tr-en.json",
+   "url": "cxpublishedtranslations",
+   "sayi": 1227,
+   "tarih": "2026-12-23",
+   "sha256": "25a515390add07bf78c8a3572b1aceb88fcd561789ea11d968ddaf9a15c242b4"
+  }
+ ]
+}

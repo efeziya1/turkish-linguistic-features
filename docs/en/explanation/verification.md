@@ -176,8 +176,8 @@ Five examples:
 | ⚪ `lemma_type_count` | number of different lemmas in the text | — (no source) |
 | ⚪ `sent_syllable_mean` | mean syllables per sentence | — (no source) |
 | 🔧 `sent_len_entropy` | Shannon entropy (nats) of the distribution of sentence lengths | the entropy formula — Shannon (1948) |
-| 📐 `short_sent_ratio` | sentences shorter than 4 words / sentences (8 in English) | the threshold value — [threshold calibration](../../threshold-calibration.md) |
-| 📐 `long_sent_ratio` | sentences longer than 17 words / sentences (32 in English) | the threshold value — [threshold calibration](../../threshold-calibration.md) |
+| 📐 `short_sent_ratio` | sentences shorter than 5 words / sentences (9 in English) | the threshold value — [threshold calibration](../../threshold-calibration.md) |
+| 📐 `long_sent_ratio` | sentences longer than 21 words / sentences (33 in English) | the threshold value — [threshold calibration](../../threshold-calibration.md) |
 
 The part in the last column (the entropy formula, the threshold value) is cited with its own
 source. The measure as a whole is not presented as that source's own.

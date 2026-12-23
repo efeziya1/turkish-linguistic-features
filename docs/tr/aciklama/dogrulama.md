@@ -169,8 +169,8 @@ tlf.describe_feature("sent_len_entropy")["formula"]
 | ⚪ `lemma_type_count` | metindeki farklı sözlükbirim sayısı | — (kaynağı yok) |
 | ⚪ `sent_syllable_mean` | tümce başına ortalama seslem | — (kaynağı yok) |
 | 🔧 `sent_len_entropy` | tümce uzunluklarının dağılımının Shannon entropisi (nat) | entropi formülü — Shannon (1948) |
-| 📐 `short_sent_ratio` | 4 sözcükten kısa tümce / tümce (İngilizcede 8) | eşik değeri — [eşik kalibrasyonu](../../esik-kalibrasyonu.md) |
-| 📐 `long_sent_ratio` | 17 sözcükten uzun tümce / tümce (İngilizcede 32) | eşik değeri — [eşik kalibrasyonu](../../esik-kalibrasyonu.md) |
+| 📐 `short_sent_ratio` | 5 sözcükten kısa tümce / tümce (İngilizcede 9) | eşik değeri — [eşik kalibrasyonu](../../esik-kalibrasyonu.md) |
+| 📐 `long_sent_ratio` | 21 sözcükten uzun tümce / tümce (İngilizcede 33) | eşik değeri — [eşik kalibrasyonu](../../esik-kalibrasyonu.md) |
 
 Tablonun son sütunundaki parça (entropi formülü, eşik değeri) kendi kaynağıyla anılır. Ölçünün
 bütünü ise o kaynağa ait gibi gösterilmez.

@@ -1,12 +1,14 @@
 """KEMİK 30Columnists (İngilizce köşe yazıları) → temiz UTF-8; Türkçe köşe yazılarıyla AYNI kurallar.
 
-``temizle.py``'deki ``temizle()`` doğrudan çağrılır (aynı satır kuralları: harfsiz/URL/tarih/başlık/imza,
-eğri tırnak → düz). Tek fark: kodlama UTF-8 değilse cp1252 okunur; tarih deseni Türkçe aylara göre,
-İngilizce metinde eşleşmez (zararsız). Kopya atma: bayt-bayt ve temiz metin; 50 sözcükten kısa olan atılır.
+``clean_columns_tr.py``'deki ``temizle()`` doğrudan çağrılır (aynı satır kuralları:
+harfsiz/URL/tarih/başlık/imza, eğri tırnak → düz). Tek fark: kodlama UTF-8 değilse cp1252 okunur;
+tarih deseni Türkçe aylara göre, İngilizce metinde eşleşmez (zararsız). Kopya atma: bayt-bayt ve
+temiz metin; 50 sözcükten kısa olan atılır.
 
 Kullanım::
 
-    python scripts/esik_kalibrasyonu/temizle_en.py --kemik <kemik_public_corpora/raw> --cikti <klasör>
+    python scripts/threshold_calibration/clean_columns_en.py \
+        --kemik <kemik_public_corpora/raw> --output <klasör>
 """
 import argparse
 import collections
@@ -14,7 +16,7 @@ import csv
 import hashlib
 import os
 
-from temizle import temizle
+from clean_columns_tr import temizle
 
 
 def main(ham_kok, cikti):
@@ -68,6 +70,6 @@ def main(ham_kok, cikti):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--kemik", required=True, help="KEMİK kemik_public_corpora/raw klasörü")
-    ap.add_argument("--cikti", required=True, help="temiz derlemin yazılacağı klasör")
+    ap.add_argument("--output", dest="cikti", required=True, help="temiz derlemin yazılacağı klasör")
     a = ap.parse_args()
     main(a.kemik, a.cikti)

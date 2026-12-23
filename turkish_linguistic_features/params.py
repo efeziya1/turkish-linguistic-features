@@ -146,17 +146,17 @@ def _number(params: FeatureParams, ad: str, aralik: str, uygun: Callable[[float]
 
 DEFAULT_PARAMS = FeatureParams()
 
-# Türkçe cümleler İngilizce'den kısa — aynı eşik iki dile uymuyor. Değerler
-# gazete köşe yazılarında, varsayılan cümle kuralı ve varsayılan kelime birimiyle ölçülen cümle
-# uzunluğu dağılımının 15. ve 85. yüzdeliğinden türetildi (2026-10-06; 0.4.0 ile 2026-11-30'da,
-# yeni tümce kuralıyla 2026-12-09'da, 0.5.0'ın basic varsayılanıyla 2026-12-15'te, boşluksuz
-# birimde tümce bitirmeyen kuralla 2026-12-16'da, basic'e eklenen boş satır ve ayraç kurallarıyla
-# 2026-12-17'de yeniden ölçüldü; TR: 137 yazar / 4.321 yazı / 200.481 cümle, EN: 30 yazar /
-# 1.485 yazı / 52.896 cümle).
-# Yöntem ve ham yüzdelik tablosu: `docs/esik-kalibrasyonu.md`; betikler: `scripts/esik_kalibrasyonu/`.
+# Türkçe tümceler İngilizceden kısa: aynı eşik iki dile uymuyor. Her dilde üç türün (köşe yazısı,
+# meclis konuşması, Vikipedi maddesi) tümce uzunluklarının 15. ve 85. yüzdeliği alınır; dilin eşiği
+# bu üç değerin ortalamasıdır, en yakın tam sayıya yuvarlanır (TR kısa 4, 4, 6 → 4,67 → 5; uzun
+# 17, 23, 22 → 20,67 → 21; EN kısa 8, 11, 9 → 9,33 → 9; uzun 32, 37, 30 → 33). Tümceler
+# varsayılan (`basic`) tümce kuralıyla ve varsayılan sözcükle sayıldı (tlf c807da6; 2026-12-23,
+# Efe). Hiçbir eşik her türde aynı payı ayırmaz (Türkçede uzun tümce: köşe yazısı %8,0, meclis
+# %17,6, Vikipedi %15,3); kullanıcı kendi eşiğini verebilir.
+# Yöntem ve tablolar: `docs/esik-kalibrasyonu.md`; betikler: `scripts/threshold_calibration/`.
 SENT_THRESHOLDS_BY_LANG: dict[str, tuple[int, int]] = {
-    "tr": (4, 17),
-    "en": (8, 32),
+    "tr": (5, 21),
+    "en": (9, 33),
 }
 
 # Yalnız `SENT_THRESHOLDS_BY_LANG`'da olmayan bir dil için. `analyze()` dili

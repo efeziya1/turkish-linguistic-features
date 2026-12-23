@@ -1,7 +1,7 @@
 """KEMİK Türkçe köşe yazıları → tümce eşiği kalibrasyonu için temiz UTF-8 metinler.
 
 Eşiklerin ölçüldüğü derlemi üretir (``docs/esik-kalibrasyonu.md``). Ham veri değişmez; çıktı
-``<cikti>/metinler/`` klasörüne yazılır. Metinler depoya girmez, yalnız sayılar yayımlanır.
+``<output>/metinler/`` klasörüne yazılır. Metinler depoya girmez, yalnız sayılar yayımlanır.
 
 Kurallar (hepsi kayda geçer):
   1. cp1254 → UTF-8 (UTF-8 olan dosya olduğu gibi okunur), CRLF → LF.
@@ -22,7 +22,8 @@ SHA-256'lar, atılan satır türleri), ``cikarilanlar.csv``, ``atilan_satirlar.t
 
 Kullanım::
 
-    python scripts/esik_kalibrasyonu/temizle.py --kemik <kemik_public_corpora/raw> --cikti <klasör>
+    python scripts/threshold_calibration/clean_columns_tr.py \
+        --kemik <kemik_public_corpora/raw> --output <klasör>
 """
 import argparse
 import csv
@@ -159,6 +160,6 @@ def main(ham_kok, cikti):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--kemik", required=True, help="KEMİK kemik_public_corpora/raw klasörü")
-    ap.add_argument("--cikti", required=True, help="temiz derlemin yazılacağı klasör")
+    ap.add_argument("--output", dest="cikti", required=True, help="temiz derlemin yazılacağı klasör")
     a = ap.parse_args()
     main(a.kemik, a.cikti)

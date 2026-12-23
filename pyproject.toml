@@ -109,6 +109,12 @@ ignore = ["UP038"]
 # bölmek rapor çıktısını değiştirir.
 "scripts/generate_verification_report.py" = ["E501"]
 "scripts/generate_feature_reference.py" = ["E501"]
+# Meclis ve Vikipedi eşik ölçümü (2026-12-23, Efe): makaledeki sıkışık yazımıyla taşındı; mantık
+# değişmesin diye satırlar açılmadı. Yalnız biçim kuralları susturulur.
+"scripts/threshold_calibration/download.py" = ["E501", "E701", "E702", "E731", "E741", "B023"]
+"scripts/threshold_calibration/build.py" = ["E501", "E701", "E702", "E731", "E741", "B023"]
+"scripts/threshold_calibration/measure.py" = ["E501", "E701", "E702", "E731", "E741", "B023"]
+"scripts/threshold_calibration/analyze.py" = ["E501", "E701", "E702", "E731", "E741", "B023"]
 
 [tool.mypy]
 packages = ["turkish_linguistic_features"]

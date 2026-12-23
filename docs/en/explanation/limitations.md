@@ -6,26 +6,20 @@ interpreting the results.
 
 ## Limitations of the tool
 
-### The sentence thresholds were measured on newspaper columns only
+### The sentence thresholds do not give the same share in every genre
 
-The `short_sent_ratio` and `long_sent_ratio` thresholds (TR 4/17, EN 8/32)
-were derived from the 15th and 85th percentiles of the sentence-length
-distribution in newspaper columns, measured with the default sentence rule
-and the default word:
+The `short_sent_ratio` and `long_sent_ratio` thresholds (TR 5/21, EN 9/33) are the mean of three
+genres. In each language newspaper columns, parliamentary speeches and Wikipedia articles were
+measured. In each genre the 15th and 85th percentiles of sentence length were taken, and the mean
+of the three was rounded to the nearest whole number.
 
-| Language | Columnists | Sentences |
-|---|---:|---:|
-| Turkish | 137 | 200,481 |
-| English | 30 | 52,896 |
-
-A column is a **single genre**. Sentence length also varies with genre. Zhou et al. (2025,
-p.14) found that in English and Chinese texts, genre explains more of the variance in mean
-sentence length than language does. The authors present this as a preliminary study of two
-languages and three genres (p.5). So the thresholds may come out differently for novels,
-technical writing, transcripts, poetry or children's books.
-
-Both corpora come from a limited number of writers. In the English corpus of only 30
-columnists in particular, the thresholds may reflect those writers' style.
+No threshold gives the same share in every genre. In Turkish, long sentences make 8.0% of columns,
+17.6% of parliamentary speech and 15.3% of Wikipedia. Sentence length varies with genre. Zhou et
+al. (2025, p.14) found that in English and Chinese texts, genre explains more of the variance in
+mean sentence length than language does. The authors present this as a preliminary study of two
+languages and three genres (p.5). In novels, technical writing, poetry or children's books the
+shares may differ even more. You can set your own thresholds with `short_sent_threshold` and
+`long_sent_threshold`.
 
 The thresholds show where a sentence falls in the corpus. They do not show whether readers
 actually find such sentences short or long. Method:

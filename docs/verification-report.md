@@ -379,8 +379,8 @@ These rows do not depend on the language and give the same result in both. A key
 |---|---|---|
 | `lemma_type_count` | — | ⚪ |
 | `brevity_b_window` | Zipf (1935) p.38; Popescu et al. (2009) pp.198–200, as in brevity_b, averaged over sliding windows; the windowing and the 500-word window are this library's own decision | 🔧 |
-| `short_sent_ratio` | This library's threshold calibration (docs/threshold-calibration.md): TR 4, EN 8, the 15th percentile of sentence length in newspaper columns. Ateşman's 4 words is a text mean, not a threshold | 📐 |
-| `long_sent_ratio` | This library's threshold calibration (docs/threshold-calibration.md): TR 17, EN 32, the 85th percentile of sentence length in newspaper columns. Ateşman's 30 is a text mean, not a sentence threshold | 📐 |
+| `short_sent_ratio` | This library's threshold calibration (docs/threshold-calibration.md): TR 5, EN 9, the mean of the 15th percentiles of sentence length in columns, parliamentary speeches and Wikipedia articles, rounded. Ateşman's 4 words is a text mean, not a threshold | 📐 |
+| `long_sent_ratio` | This library's threshold calibration (docs/threshold-calibration.md): TR 21, EN 33, the mean of the 85th percentiles of sentence length in columns, parliamentary speeches and Wikipedia articles, rounded. Ateşman's 30 is a text mean, not a sentence threshold | 📐 |
 | `sent_len_entropy` | Shannon (1948) Theorem 2 — the entropy formula; applying it to the distribution of sentence lengths is this library's own decision | 🔧 |
 | `question_sent_ratio` | — | ⚪ |
 | `pos_noun_ratio` | de Marneffe et al. (2021) Table 1 (UPOS tag set) | ⚫ |

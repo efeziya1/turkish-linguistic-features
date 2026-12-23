@@ -915,13 +915,14 @@ FEATURE_CITATIONS: dict[str, str] = {
     # so not cited (K10, 2026-10-07, Efe).
     'sent_len_mean': 'Flesch (1948) p.223, element (1) "Average Sentence Length in Words"',
     'short_sent_ratio':
-        ("This library's threshold calibration (docs/threshold-calibration.md): TR 4, EN "
-         "8, the 15th percentile of sentence length in newspaper columns. Ateşman's 4 "
-         'words is a text mean, not a threshold'),
+        ("This library's threshold calibration (docs/threshold-calibration.md): TR 5, EN 9, "
+         'the mean of the 15th percentiles of sentence length in columns, parliamentary speeches '
+         "and Wikipedia articles, rounded. Ateşman's 4 words is a text mean, not a threshold"),
     'long_sent_ratio':
-        ("This library's threshold calibration (docs/threshold-calibration.md): TR 17, EN "
-         "32, the 85th percentile of sentence length in newspaper columns. Ateşman's 30 is "
-         'a text mean, not a sentence threshold'),
+        ("This library's threshold calibration (docs/threshold-calibration.md): TR 21, EN 33, "
+         'the mean of the 85th percentiles of sentence length in columns, parliamentary speeches '
+         "and Wikipedia articles, rounded. Ateşman's 30 is a text mean, not a sentence "
+         'threshold'),
     'sent_len_entropy':
         'Shannon (1948) Theorem 2 — the entropy formula; applying it to the distribution of '
         "sentence lengths is this library's own decision",
@@ -1425,6 +1426,12 @@ FEATURE_INTERPRETATIONS: dict[str, str] = {
                       '(grades 8-9), 51 and above independent level (grades 5-7).',
     'dagdeviren_kucuktepe': '35 and above grade 1, 30-35 grade 2, 15-30 grade 3, 0-15 grade 4 '
                             '(Turkish primary school).',
+    # sentence — the thresholds (2026-12-23, Efe): no threshold gives the same share in every genre.
+    'short_sent_ratio': ('Higher = more very short sentences. No threshold gives the same share in '
+                         'every genre; set your own with short_sent_threshold.'),
+    'long_sent_ratio': ('Higher = more very long sentences. No threshold gives the same share in '
+                        'every genre (Turkish long sentences: columns 8.0%, parliament 17.6%, '
+                        'Wikipedia 15.3%); set your own with long_sent_threshold.'),
     'kalyoncu_k1': '<30 below grade 3, 30-40 grades 3-4, 40-50 grades 5-6, 50-60 grades 7-8, '
                    '60-70 grades 9-10, 70-76 grades 11-12, 76-85 undergraduate, >85 graduate.',
     'kalyoncu_k2': '<35 below grade 3, 35-45 grades 3-4, 45-55 grades 5-6, 55-60 grades 7-8, '
@@ -1474,12 +1481,14 @@ BIBLIOGRAPHY: dict[str, str] = {
         'Anderson, J. (1983). Lix and Rix: Variations on a little-known readability '
         'index. Journal of Reading, 26(6), 490–496. JSTOR 40031755.',
     "This library's threshold calibration":
-        "This library's own measurement, not a published source. short_sent_threshold "
-        'and long_sent_threshold were derived from the 15th and 85th percentiles of '
-        'the sentence-length distribution of newspaper columns under the default sentence '
-        'and word rules: TR 137 columnists / 4,321 articles / 200,481 sentences, EN 30 columnists / '
-        '1,485 articles / 52,896 sentences. Method and raw percentile '
-        'table: docs/threshold-calibration.md.',
+        "This library's own measurement, not a published source. In each language the 15th "
+        'and 85th percentiles of sentence length were taken in three genres, under the default '
+        'sentence and word rules; a threshold is the mean of the three, rounded to the nearest '
+        'whole number. TR: columns 4,321 texts / 200,503 sentences, parliament (ParlaMint 5.0, '
+        'TBMM, 2015-2022) 111,446 speeches / 1,979,263 sentences, Wikipedia (November 2023) '
+        '234,126 articles / 4,832,253 sentences; EN: columns 1,485 / 52,896, parliament (House '
+        'of Commons) 340,594 / 2,851,815, Wikipedia 390,332 / 10,385,913. Method and tables: '
+        'docs/threshold-calibration.md.',
     'Ateşman (1997)':
         'Ateşman, E. (1997). Türkçede okunabilirliğin ölçülmesi. Dil Dergisi, 58, '
         '71–74. Ankara Üniversitesi TÖMER. ISSN 1300-3542.',

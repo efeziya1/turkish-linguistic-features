@@ -19,13 +19,13 @@ print(oz["short_sent_ratio"])
 ```
 
 The sentences of the text have 2, 2 and 7 words. A short sentence has fewer words than the
-threshold. The default threshold is 4, so two sentences are short and `short_sent_ratio` is
+threshold. The default threshold is 5, so two sentences are short and `short_sent_ratio` is
 0.666667. With a threshold of 10 the 7-word sentence is short too. All three sentences are
 short, and the value is 1.0.
 
 Fields you leave out keep their default values. Only the sentence thresholds have a default that
 depends on the language. These two thresholds were set from sentence lengths in newspaper
-columns ([Threshold calibration](../../threshold-calibration.md)).
+columns, parliamentary speeches and Wikipedia articles ([Threshold calibration](../../threshold-calibration.md)).
 
 ## Every field
 
@@ -50,8 +50,8 @@ columns ([Threshold calibration](../../threshold-calibration.md)).
 | `verb_suffix_num_samples` | 100 | `akana_verb_suffix_diversity` |
 | `verb_suffix_random_seed` | 42 | `akana_verb_suffix_diversity` |
 | `kalyoncu_ttr_window` | 500 | `kalyoncu_ttr`, `kalyoncu_k1`–`kalyoncu_k3` |
-| `short_sent_threshold` | TR **4** · EN **8** | `short_sent_ratio` |
-| `long_sent_threshold` | TR **17** · EN **32** | `long_sent_ratio` |
+| `short_sent_threshold` | TR **5** · EN **9** | `short_sent_ratio` |
+| `long_sent_threshold` | TR **21** · EN **33** | `long_sent_ratio` |
 | `max_parse_depth` | 20 | `parse_depth_mean` |
 | `sentence_rule` | `basic` | every feature that rests on sentences ([Sentence rule](#sentence-rule)) |
 | `berturk` | `True` | `berturk_similarity`, `kalyoncu_coherence` |

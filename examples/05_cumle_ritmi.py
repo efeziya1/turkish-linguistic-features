@@ -78,7 +78,7 @@ def main() -> None:
     print(f"\nEn düzenli ritim : {en_duzenli['label']} (uçlar {en_duzenli['uclar']:.3f})")
     print(f"En dalgalı ritim : {en_dalgali['label']} (uçlar {en_dalgali['uclar']:.3f})")
     print("\nUçlar = kısa + uzun tümcelerin payı: tümce uzunluğunun ne kadar oynadığı.")
-    print("Kısa/uzun eşikleri dile göre kalibre edilmiştir (Türkçe 4 / 17 sözcük).")
+    print("Kısa/uzun eşikleri dile göre kalibre edilmiştir (Türkçe 5 / 21 sözcük).")
 
     CIKTI_DIZINI.mkdir(parents=True, exist_ok=True)
     yol = CIKTI_DIZINI / "cumle_ritmi.csv"

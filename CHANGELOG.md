@@ -44,12 +44,15 @@ against 0.4.0. `FeatureParams(sentence_rule="complex")` is the closest to the ru
 - **QUITA end-to-end comparisons** in the verification report: the sample texts of the QUITA
   manual run through the tool (34 comparisons, deviations explained). The texts are not in the
   repository; the report script reads them from outside it (`TLF_QUITA_METINLERI`).
-- **Threshold calibration scripts** in `scripts/esik_kalibrasyonu/`: they build the column
-  corpora from the KEMİK download and measure the sentence-length thresholds. The thresholds
-  are unchanged with the new default (TR 4/17, EN 8/32).
+- **Threshold calibration scripts** in `scripts/threshold_calibration/`: they clean the column
+  corpora, download and build the parliament and Wikipedia corpora, and measure the
+  sentence-length thresholds.
 
 ### Changed
 
+- **New default sentence thresholds:** Turkish 5/21 (was 4/17), English 9/33 (was 8/32), the
+  mean of the 15th and 85th percentiles in columns, parliamentary speeches and Wikipedia
+  articles. `short_sent_ratio` and `long_sent_ratio` change.
 - **The h-point measures count word forms:** `h_point`, `vocab_richness_r1`, `vocab_richness_r4`,
   `repeat_rate`, `rr_mcintosh`, `gini_coef`, `curve_length`, `curve_length_r`, `lambda_pa`,
   `adjusted_modulus` and `writers_view_alpha` now count lowercased word forms, as their sources

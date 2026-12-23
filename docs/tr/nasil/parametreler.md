@@ -20,11 +20,12 @@ print(oz["short_sent_ratio"])
 ```
 
 Metnin tümceleri 2, 2 ve 7 sözcüktür. Kısa tümce, eşikten az sözcüklü tümcedir. Varsayılan eşik
-4 olduğu için iki tümce kısa sayılır ve `short_sent_ratio` 0.666667 çıkar. Eşik 10 yapılınca 7
+5 olduğu için iki tümce kısa sayılır ve `short_sent_ratio` 0.666667 çıkar. Eşik 10 yapılınca 7
 sözcüklük tümce de kısa sayılır. Üç tümcenin üçü de kısadır, değer 1.0 olur.
 
 Verilmeyen alanlar varsayılan değerinde kalır. Yalnızca tümce eşiklerinin varsayılanı dile göre
-değişir. Bu iki eşik, köşe yazılarındaki tümce uzunluklarına göre belirlenmiştir
+değişir. Bu iki eşik, köşe yazıları, meclis konuşmaları ve Vikipedi maddelerindeki tümce
+uzunluklarına göre belirlenmiştir
 ([Eşik kalibrasyonu](../../esik-kalibrasyonu.md)).
 
 ## Bütün alanlar
@@ -50,8 +51,8 @@ değişir. Bu iki eşik, köşe yazılarındaki tümce uzunluklarına göre beli
 | `verb_suffix_num_samples` | 100 | `akana_verb_suffix_diversity` |
 | `verb_suffix_random_seed` | 42 | `akana_verb_suffix_diversity` |
 | `kalyoncu_ttr_window` | 500 | `kalyoncu_ttr`, `kalyoncu_k1`–`kalyoncu_k3` |
-| `short_sent_threshold` | TR **4** · EN **8** | `short_sent_ratio` |
-| `long_sent_threshold` | TR **17** · EN **32** | `long_sent_ratio` |
+| `short_sent_threshold` | TR **5** · EN **9** | `short_sent_ratio` |
+| `long_sent_threshold` | TR **21** · EN **33** | `long_sent_ratio` |
 | `max_parse_depth` | 20 | `parse_depth_mean` |
 | `sentence_rule` | `basic` | tümceye dayanan bütün öznitelikler ([Tümce kuralı](#tumce-kurali)) |
 | `berturk` | `True` | `berturk_similarity`, `kalyoncu_coherence` |

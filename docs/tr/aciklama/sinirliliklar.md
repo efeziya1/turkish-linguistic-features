@@ -6,25 +6,18 @@ gereken noktaları.
 
 ## Aracın sınırlılıkları
 
-### Tümce eşikleri yalnız gazete köşe yazılarından ölçüldü
+### Tümce eşikleri her türde aynı payı ayırmaz
 
-`short_sent_ratio` ve `long_sent_ratio` eşikleri (İng. *thresholds*; TR 4/17, EN 8/32)
-gazete köşe yazılarında, varsayılan tümce kuralı ve varsayılan sözcükle ölçülen
-tümce uzunluğu dağılımının 15. ve 85. yüzdeliğinden türetildi:
+`short_sent_ratio` ve `long_sent_ratio` eşikleri (İng. *thresholds*; TR 5/21, EN 9/33) üç türün
+ortalamasıdır. Her dilde köşe yazısı, meclis konuşması ve Vikipedi maddesi ölçüldü. Her türde tümce
+uzunluğunun 15. ve 85. yüzdeliği alındı ve üçünün ortalaması en yakın tam sayıya yuvarlandı.
 
-| Dil | Yazar | Tümce |
-|---|---:|---:|
-| Türkçe | 137 | 200.481 |
-| İngilizce | 30 | 52.896 |
-
-Köşe yazısı **tek bir tür**. Tümce uzunluğu metin türüne göre de değişir. Zhou vd. (2025,
-s.14) İngilizce ve Çince metinlerde ortalama tümce uzunluğunu türün dilden daha çok
-belirlediğini bulmuştur. Yazarlar bunu iki dil ve üç türle yapılmış bir ön inceleme olarak
-sunar (s.5). Bu yüzden roman, teknik metin, konuşma dökümü, şiir ya da çocuk kitabında eşikler
-farklı çıkabilir.
-
-İki derlem de sınırlı sayıda yazarın yazılarından oluşur. Özellikle 30 yazarlık İngilizce
-derlemde eşikler bu yazarların üslubundan etkilenmiş olabilir.
+Hiçbir eşik her türde aynı payı ayırmaz. Türkçede uzun tümcelerin payı köşe yazılarında %8,0,
+mecliste %17,6, Vikipedi'de %15,3'tür. Tümce uzunluğu türe göre değişir. Zhou vd. (2025, s.14)
+İngilizce ve Çince metinlerde ortalama tümce uzunluğunu türün dilden daha çok belirlediğini
+bulmuştur. Yazarlar bunu iki dil ve üç türle yapılmış bir ön inceleme olarak sunar (s.5). Roman,
+teknik metin, şiir ya da çocuk kitabında paylar daha da farklı çıkabilir. Kullanıcı kendi eşiğini
+`short_sent_threshold` ve `long_sent_threshold` ile verebilir.
 
 Eşikler bir tümcenin derlemdeki yerini gösterir. Okurların o tümceyi gerçekten kısa ya da uzun
 bulup bulmadığını göstermez. Yöntem: [Eşik kalibrasyonu](../../esik-kalibrasyonu.md).
