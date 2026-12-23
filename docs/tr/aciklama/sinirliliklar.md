@@ -187,11 +187,14 @@ ondalıklar (`4.50` lira) saat okunur ve iki seslem eksik sayılır.
 
     Ardından nokta gelen sayı çoğu zaman sıra sayısı olarak okunur. Noktadan sonra bir sözcük ya
     da virgül geliyorsa sayı sıra sayısı okunur (`3. kat` → üçüncü kat, `2. Dünya Savaşı` →
-    ikinci). Ardından büyük harf gelen sayı şu üç durumda sıra sayısı okunmaz:
+    ikinci). Ardından büyük harf gelen sayı şu dört durumda sıra sayısı okunmaz:
 
     - dört basamaklıysa,
     - önünde `yüzde`, `bin`, `milyon`, `milyar`, `sayısı` ya da `ortalaması` sözcüklerinden biri
-      varsa,
+      ya da ayrı yazılmış `%` varsa (`% 62. Toplumun` → altmış iki),
+    - telefon numarasının son öbeğiyse (`0212 230 33 33. Bugün` → otuz üç). Bu öbek iki
+      basamaklıdır, önünde iki ya da üç basamaklı bir öbek, onun önünde de üç basamaklı bir öbek
+      vardır,
     - ardından sıra sayısından sonra gelemeyecek bir sözcük geliyorsa (`Saat 9. Şimdi` → dokuz;
       tümce kuralındaki liste ve madde başı koruması, [Kavramlar](kavramlar.md)).
 

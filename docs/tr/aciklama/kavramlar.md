@@ -251,8 +251,10 @@ Aşağıdaki tabloda iki kuralın sonucu yan yana verilmiştir.
 
     Türkçede rakamdan sonraki nokta, ardından bir sözcük geliyorsa sıra sayısının noktası sayılır
     ve tümce bitirmez (`3. kat`). Dört basamaklı sayı (`Yıl 1999. Bitti.`) ya da önünde
-    `yüzde`, `bin`, `milyon`, `milyar`, `sayısı`, `ortalaması` olan sayı (`yüzde 26. Genç`) büyük harften önce tümce
-    bitirir. Noktadan sonra sıra sayısının ardından gelemeyecek bir sözcük varsa da tümce biter.
+    `yüzde`, `bin`, `milyon`, `milyar`, `sayısı`, `ortalaması` ya da ayrı yazılmış `%` olan sayı (`yüzde 26. Genç`,
+    `% 62. Toplumun`) büyük harften önce tümce bitirir. Telefon numarasının son öbeği de tümce bitirir
+    (`0212 230 33 33. Bugün`). Bu öbek iki basamaklıdır, önünde iki ya da üç basamaklı bir öbek, onun
+    önünde de üç basamaklı bir öbek vardır. Noktadan sonra sıra sayısının ardından gelemeyecek bir sözcük varsa da tümce biter.
     Bu sözcükler bağlaç, tümce başı belirteci ya da adıldır (`ama`, `ancak`, `sonra`, `şimdi`, `belki`, `biz`,
     `buna` gibi kapalı bir liste). `Toplam 3. Sonra geldi.` iki tümcedir, `2. Dünya Savaşı` tek.
     Sayı bir madde başıysa bu son kural çalışmaz. Önündeki sözcük `.`, `?`, `!`, `…`, `:`, `;`, kapanan

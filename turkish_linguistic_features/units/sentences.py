@@ -17,7 +17,7 @@ from ..alphabet import _kucuk_harf
 from ..params import DEFAULT_PARAMS
 from .abbreviations import BITIRMEZ, COK_PARCALI, EN_BITIRMEZ, EN_KUCUK_HARF, EN_RAKAM, TEK_PARCALI
 from .spoken_forms import kisaltma_oku, roma_sayi
-from .words import _MADDE_ONCESI, _sayi_tumce_sonu
+from .words import _MADDE_ONCESI, _sayi_tumce_sonu, strip_word_edges
 
 __all__ = ["SENTENCE_RULES", "VARSAYILAN_KURAL", "cumle_sayisi", "kural_cumleleri"]
 
@@ -162,6 +162,11 @@ def _isaret_mi(token: str) -> bool:
 
 def _baslik_harfli(token: str) -> bool:
     return token[:1].isupper()
+
+
+def _geri(sozcukler: list[str], n: int) -> str:
+    """Sondan ``n``. sözcük; yoksa boş dizgi."""
+    return sozcukler[-n] if len(sozcukler) >= n else ""
 
 
 def _sonraki_sozcuk(surface_tokens: list[str], i: int) -> str | None:
@@ -636,6 +641,9 @@ def _sinirlar(surface_tokens: list[str], isaretler: str, lang: str,
     sinirlar: list[int] = []
     acik = False
     onceki = ""
+    # Sayı kuralı için son üç sözcük; tek başına ``%`` de sayılır (``% 62.``, ``words.word_units``
+    # gibi; 2026-12-23, Efe).
+    sayi_oncesi: list[str] = []
     ayraclar = (_ayrac_haritasi(surface_tokens, satirlar, paragraflar)
                 if ayrac_isareti or ayrac_tumcesi else {})
     for i, token in enumerate(surface_tokens):
@@ -643,10 +651,14 @@ def _sinirlar(surface_tokens: list[str], isaretler: str, lang: str,
                 and not _paragraf_suruyor(surface_tokens[i - 1], token)):
             sinirlar.append(i - 1)
             acik = False
+        if strip_word_edges(token) == "%":
+            sayi_oncesi = (sayi_oncesi + [token])[-3:]
         if not _isaret_mi(token):
             if any(c.isalnum() for c in token):
                 acik = True
-                onceki_sozcuk, onceki = onceki, token
+                onceki_sozcuk, daha_onceki = _geri(sayi_oncesi, 1), _geri(sayi_oncesi, 2)
+                sayi_oncesi = (sayi_oncesi + [token])[-3:]
+                onceki = token
                 if ayraclar and _ayracta_surer(surface_tokens, i, ayraclar, ayrac_isareti,
                                                ayrac_tumcesi, satirlar):
                     continue
@@ -671,7 +683,7 @@ def _sinirlar(surface_tokens: list[str], isaretler: str, lang: str,
                     madde = (i == 0 or surface_tokens[i - 1][-1:] in _MADDE_ONCESI
                              or i - 1 in satirlar)
                     if sonraki is not None and _sayi_tumce_sonu(token[:-1], onceki_sozcuk, sonraki,
-                                                                madde):
+                                                                madde, daha_onceki):
                         sinirlar.append(i)
                         acik = False
             continue
@@ -703,7 +715,7 @@ def _sinirlar(surface_tokens: list[str], isaretler: str, lang: str,
                          or roma_sayi(surface_tokens[i - 1]) is not None)):
                 sonraki = _sonraki_sozcuk(surface_tokens, i)
                 if sonraki is None or not _sayi_tumce_sonu(surface_tokens[i - 1], onceki_sozcuk,
-                                                           sonraki):
+                                                           sonraki, daha_onceki=daha_onceki):
                     continue
             paragraf_sonu = i in paragraflar
             if (lang == "tr" and token == "." and not paragraf_sonu

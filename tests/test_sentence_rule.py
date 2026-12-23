@@ -250,6 +250,43 @@ def test_sira_sayisi_ardinda_olamayan_sozcuk(sonraki, madde, beklenen):
     assert _sayi_tumce_sonu("3", "Toplam", sonraki, madde) is beklenen
 
 
+@pytest.mark.parametrize("sayi, onceki, daha_onceki, beklenen", [
+    ("33", "33", "230", True), ("23", "92", "337", True), ("33", "230", "(212)", True),
+    ("33", "33", "", False),           # tek öbek telefon değil
+    ("2", "2010", "", False),          # 2010 2. Lig
+    ("1", "2000", "1999", False),      # 1999 2000 1. Lig
+    ("62", "%", "Oranı", True),        # % 62. Toplumun
+])
+def test_telefon_numarasi_ve_yuzde_isareti(sayi, onceki, daha_onceki, beklenen):
+    """Telefon numarasının ve ayrı yazılan ``%``ten sonraki sayının noktası tümce bitirir
+    (2026-12-23, Efe)."""
+    from turkish_linguistic_features.units.words import _sayi_tumce_sonu
+    assert _sayi_tumce_sonu(sayi, onceki, "Bugün", False, daha_onceki) is beklenen
+
+
+@tr_model
+@pytest.mark.parametrize("metin, tumce, birim", [
+    ("Telefon numarası (0212) 230 33 33. Efendim, bugün gelin.", 2, "33"),
+    ("Telefon 0212 230 33 33. Bugün gelin.", 2, "33"),
+    ("Telefonumuz 0212 337 92 23. Mail adresi aşağıda.", 2, "23"),
+    ("2010 2. Lig sezonu başladı.", 1, "2."),
+    ("1999 2000 1. Lig maçı.", 1, "1."),
+    ("Oranı % 62. Toplumun düzeyi düşük.", 2, "62"),
+    ("Oranı yüzde 62. Toplumun düzeyi düşük.", 2, "62"),
+    ("Oranı %62. Toplumun düzeyi düşük.", 2, "%62"),
+    ("Ligde 3. Beşiktaş oldu.", 1, "3."),
+    ("İstanbul 13. Ağır Ceza Mahkemesi karar verdi.", 1, "13."),
+    ("Öğrenci sayısı 25. Bunların çoğu kız.", 2, "25"),
+    ("Yıl 1953. Bunun nedeni belli.", 2, "1953"),
+])
+def test_telefon_ve_yuzde_tumce_ve_sozcuk(metin, tumce, birim):
+    """İki kuralda da tümce sayısı ve sayının birimi; iki tümcede sayı ilk tümcenin sonudur."""
+    for p in (BASIC, COMPLEX):
+        tumceler = tlf.text_units(metin, params=p)["sentences"]
+        assert len(tumceler) == tumce
+        assert tumceler[0][-1] == birim if tumce == 2 else birim in tumceler[0]
+
+
 @tr_model
 @pytest.mark.parametrize("metin, tumce, sayi", [
     ("Toplam 3. Sonra geldi.", 2, "3"),

@@ -200,11 +200,14 @@ that look like times (`4.50` lira) are read as times and come out two syllables 
 
     A number followed by a dot is usually read as an ordinal. When a word or a comma follows the
     dot, the number is read as an ordinal (`3. kat` → üçüncü kat, `2. Dünya Savaşı` → ikinci).
-    A number followed by a capitalized word is not read as an ordinal in three cases:
+    A number followed by a capitalized word is not read as an ordinal in four cases:
 
     - it has four digits,
     - it comes after one of the words `yüzde`, `bin`, `milyon`, `milyar`, `sayısı` or
-      `ortalaması`,
+      `ortalaması`, or after a separate `%` (`% 62. Toplumun` → altmış iki),
+    - it is the last group of a telephone number (`0212 230 33 33. Bugün` → otuz üç). That group
+      has two digits and comes after a group of two or three digits, which comes after a group of
+      three,
     - the word after it cannot come after an ordinal (`Saat 9. Şimdi` → dokuz; the list and the
       list-item guard of the sentence rule, [Concepts](concepts.md)).
 

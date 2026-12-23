@@ -84,13 +84,14 @@ def word_units(raw_text: str, lang: str) -> list[tuple[str, bool, int, int]]:
     semboller = SEMBOLLER[lang]
     parcalar = [(m.group(), m.start(), m.end()) for m in re.finditer(r"\S+", raw_text)]
     out: list[tuple[str, bool, int, int]] = []
-    # The word before a number is the last chunk with a letter or digit, as in the sentence
-    # rule: ``yüzde ? 26. Genç`` reads ``yüzde``, not ``?`` (2026-12-05, Efe).
-    onceki_sozcuk = ""
+    # The words before a number are the last chunks with a letter or digit, as in the sentence
+    # rule: ``yüzde ? 26. Genç`` reads ``yüzde``, not ``?`` (2026-12-05, Efe). A lone ``%``
+    # counts as one of them (``% 62. Toplumun``; 2026-12-23, Efe).
+    onceki_sozcuk = daha_onceki_sozcuk = ""
     for i, (ham, bas, son) in enumerate(parcalar):
-        onceki = onceki_sozcuk
-        if any(c.isalnum() for c in ham):
-            onceki_sozcuk = ham
+        onceki, daha_onceki = onceki_sozcuk, daha_onceki_sozcuk
+        if any(c.isalnum() for c in ham) or strip_word_edges(ham) == "%":
+            onceki_sozcuk, daha_onceki_sozcuk = ham, onceki_sozcuk
         birim = strip_word_edges(ham)
         if not birim:
             continue
@@ -98,7 +99,8 @@ def word_units(raw_text: str, lang: str) -> list[tuple[str, bool, int, int]]:
         sayi_mi = birim.isdecimal() or roma_sayi(birim) is not None       # 3. kat, XVI. yüzyıl
         madde = (i == 0 or not ham[:1].isalnum() or parcalar[i - 1][0][-1:] in _MADDE_ONCESI
                  or "\n" in raw_text[parcalar[i - 1][2]:bas])
-        if lang == "tr" and sayi_mi and _ordinal_dot(ham, birim, onceki, sonrakiler, madde):
+        if lang == "tr" and sayi_mi and _ordinal_dot(ham, birim, onceki, sonrakiler, madde,
+                                                     daha_onceki):
             birim += "."
         if any(c.isalnum() for c in birim):
             out.append((birim, True, bas, son))
@@ -110,8 +112,9 @@ def word_units(raw_text: str, lang: str) -> list[tuple[str, bool, int, int]]:
 # Words before a number that is a quantity, never an ordinal: ``yüzde 26.``, ``372 bin 262.``,
 # ``parlamentoların sayısı 19.``, ``yaş ortalaması 24.``. "sayısı" and "ortalaması" were added
 # after a count in the column corpus: every number after them before a capital ended a
-# sentence (5 and 1 cases; 2026-12-05, Efe).
-_MIKTAR_ONU = frozenset({"yüzde", "bin", "milyon", "milyar", "sayısı", "ortalaması"})
+# sentence (5 and 1 cases; 2026-12-05, Efe). ``%`` written apart is ``yüzde`` (``% 62.``;
+# 2026-12-23, Efe).
+_MIKTAR_ONU = frozenset({"yüzde", "bin", "milyon", "milyar", "sayısı", "ortalaması", "%"})
 
 # Words that cannot follow an ordinal: conjunctions, sentence adverbs and pronouns do not begin a
 # noun phrase, so ``Saat 9. Şimdi`` ends a sentence while ``2. Dünya`` does not (2026-12-15,
@@ -130,28 +133,35 @@ _SIRA_ARDINDA_OLMAZ = frozenset("""
 _MADDE_ONCESI = ".?!…:;)]\"'”’»"
 
 
-def _sayi_tumce_sonu(sayi: str, onceki: str, sonraki: str, madde: bool = True) -> bool:
+def _sayi_tumce_sonu(sayi: str, onceki: str, sonraki: str, madde: bool = True,
+                     daha_onceki: str = "") -> bool:
     """A number, a dot, then a capitalised word: the dot ends the sentence, not an ordinal.
 
     It does when the number has four digits (``Yıl 1953. Bunun``) or comes after ``yüzde``,
-    ``bin``, ``milyon``, ``milyar``, ``sayısı`` or ``ortalaması`` (``yüzde 26. Genç``). In
-    KEMİK columns and news every sampled case ended a sentence (2026-11-29, Efe). It also does
-    when the next word cannot follow an ordinal (``Saat 9. Şimdi``, ``_SIRA_ARDINDA_OLMAZ``),
-    unless the number is a list item or heading number (``madde``) or the next word is all
-    capitals (``18. BELKİ``, a table of contents). The word rule and the sentence rule both use
-    this.
+    ``bin``, ``milyon``, ``milyar``, ``sayısı``, ``ortalaması`` or ``%`` (``yüzde 26. Genç``,
+    ``% 62. Toplumun``). In KEMİK columns and news every sampled case ended a sentence
+    (2026-11-29, Efe). It does at the end of a telephone number: a two-digit number after a
+    group of two or three digits and a group of three (``0212 230 33 33. Bugün``;
+    ``daha_onceki`` is the word before ``onceki``; 2026-12-23, Efe). It also does when the next
+    word cannot follow an ordinal (``Saat 9. Şimdi``, ``_SIRA_ARDINDA_OLMAZ``), unless the
+    number is a list item or heading number (``madde``) or the next word is all capitals
+    (``18. BELKİ``, a table of contents). The word rule and the sentence rule both use this.
     """
     govde = sonraki.strip(_KENAR)
     if not (sayi.isdecimal() and govde[:1].isupper()):
         return False
     if len(sayi) == 4 or _kucuk_harf(onceki.strip(_KENAR), "tr") in _MIKTAR_ONU:
         return True
+    grup, ilk_grup = onceki.strip(_KENAR), daha_onceki.strip(_KENAR)
+    if (len(sayi) == 2 and grup.isdecimal() and len(grup) in (2, 3)
+            and ilk_grup.isdecimal() and len(ilk_grup) == 3):
+        return True
     return (not madde and not (len(govde) > 1 and govde.isupper())
             and _kucuk_harf(govde, "tr") in _SIRA_ARDINDA_OLMAZ)
 
 
 def _ordinal_dot(ham: str, birim: str, onceki: str, sonrakiler: list[str],
-                 madde: bool = True) -> bool:
+                 madde: bool = True, daha_onceki: str = "") -> bool:
     """The dot after the number is ordinal: a comma follows it, or a word (unless the dot
     ends the sentence, ``_sayi_tumce_sonu``)."""
     sonra = ham[ham.find(birim) + len(birim):]
@@ -160,7 +170,7 @@ def _ordinal_dot(ham: str, birim: str, onceki: str, sonrakiler: list[str],
     if sonra[1:2] == ",":
         return True
     return (sonra == "." and bool(sonrakiler) and any(c.isalnum() for c in sonrakiler[0])
-            and not _sayi_tumce_sonu(birim, onceki, sonrakiler[0], madde))
+            and not _sayi_tumce_sonu(birim, onceki, sonrakiler[0], madde, daha_onceki))
 
 
 def cumle_birimleri(raw_text: str, cumleler: list[list[str]], lang: str) -> list[list[str]]:

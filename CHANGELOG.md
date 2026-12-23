@@ -114,6 +114,9 @@ against 0.4.0. `FeatureParams(sentence_rule="complex")` is the closest to the ru
   (dört çarpı dört) and a date with dots (`15.07.2016`, read like `15/07/2016`). A currency
   glued to a number is the number and the currency's name (`5TL` = beş lira, `1.000TL` = bin
   lira). Other lowercase letters after a number are still a suffix (`1990lar`).
+- **A telephone number or a separate `%` before a capital ends the sentence** (Turkish, both
+  rules): `Telefon 0212 230 33 33. Bugün gelin.` and `Oranı % 62. Toplumun…` are two
+  sentences, and the number is read as a cardinal (`otuz üç`, not `otuz üçüncü`).
 - The docstrings of `analyze` and `_extract_features` give the current key counts
   (Turkish 240, English 202).
 

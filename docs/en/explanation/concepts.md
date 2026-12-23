@@ -252,8 +252,10 @@ of the corpus and have a few known errors. The table below gives the result of b
 
     In Turkish, a dot after digits is the dot of an ordinal when a word follows it, and does not
     end a sentence (`3. kat`). A four-digit number (`Yıl 1999. Bitti.`) or a number after
-    `yüzde`, `bin`, `milyon`, `milyar`, `sayısı` or `ortalaması` (`yüzde 26. Genç`) ends the sentence before a
-    capitalized word. So does a number followed by a word that cannot come after an ordinal, such as a
+    `yüzde`, `bin`, `milyon`, `milyar`, `sayısı`, `ortalaması` or a separate `%` (`yüzde 26. Genç`,
+    `% 62. Toplumun`) ends the sentence before a capitalized word. So does the last group of a telephone
+    number (`0212 230 33 33. Bugün`). That group has two digits and comes after a group of two or three
+    digits, which comes after a group of three. So does a number followed by a word that cannot come after an ordinal, such as a
     conjunction, a sentence adverb or a pronoun (a closed list such as `ama`, `ancak`, `sonra`,
     `şimdi`, `belki`, `biz`, `buna`). `Toplam 3. Sonra geldi.` is two sentences, `2. Dünya Savaşı`
     one. This last rule does not apply when the number is a list item. A number is a list item when the word before it ends
