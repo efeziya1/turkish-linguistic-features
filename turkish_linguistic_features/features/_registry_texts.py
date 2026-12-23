@@ -98,7 +98,7 @@ FEATURE_DESCRIPTIONS: dict[str, str] = {
     'curve_length_r': 'share of the curve length below the h-point',
     'lambda_pa': 'length-normalized curve length',
     'adjusted_modulus': ('vocabulary size and top word frequency relative to the h-point, '
-                         'combined and divided by log N'),
+                         'combined and divided by ln N'),
     'writers_view_alpha': 'angle at the h-point, in radians',
     'thematic_concentration': 'weight of lexical words above the h-point',
     'secondary_thematic_concentration': 'weight of lexical words up to rank 2h',
