@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Türkçe metinden 240, İngilizce metinden 202 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 240 quantitative linguistic features from Turkish text and 202 from English text">
+        <meta name="description" content="Türkçe metinden 244, İngilizce metinden 202 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 244 quantitative linguistic features from Turkish text and 202 from English text">
       
       
       
@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -55,7 +55,7 @@
     
       <link rel="stylesheet" href="../../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -2103,7 +2103,7 @@
 
 <h1 id="change-the-thresholds">Change the thresholds<a class="headerlink" href="#change-the-thresholds" title="Permanent link">&para;</a></h1>
 <p>Window sizes, thresholds and sample counts live in <code>FeatureParams</code>. These are the
-parameters; the tool has 23, and you can change all of them.</p>
+parameters; the tool has 24, and you can change all of them.</p>
 <h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">turkish_linguistic_features</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">tlf</span>
 
@@ -2246,6 +2246,11 @@ columns (<a href="../../../threshold-calibration/">Threshold calibration</a>).</
 <td><code>basic</code></td>
 <td>every feature that rests on sentences (<a href="#sentence-rule">Sentence rule</a>)</td>
 </tr>
+<tr>
+<td><code>berturk</code></td>
+<td><code>True</code></td>
+<td><code>berturk_similarity</code>, <code>kalyoncu_coherence</code></td>
+</tr>
 </tbody>
 </table>
 <p><code>akana_verb_suffix_diversity</code> draws 10 verbs at random from the text, counts the different
@@ -2262,6 +2267,7 @@ fields set the size of a draw, the number of draws and the random seed.</p>
 <li><code>vocd_sample_min</code> must not exceed <code>vocd_sample_max</code>.</li>
 <li>The short sentence threshold must not exceed the long one.</li>
 <li><code>sentence_rule</code> must be <code>basic</code> or <code>complex</code>.</li>
+<li><code>berturk</code> must be <code>True</code> or <code>False</code>.</li>
 </ul>
 <p>If a rule fails, an error is raised. The message names the field and its default:</p>
 <div class="highlight"><pre><span></span><code>ValueError: mattr_window must be a whole number of at least 1 (default 50), not 0

@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Türkçe metinden 240, İngilizce metinden 202 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 240 quantitative linguistic features from Turkish text and 202 from English text">
+        <meta name="description" content="Türkçe metinden 244, İngilizce metinden 202 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 244 quantitative linguistic features from Turkish text and 202 from English text">
       
       
       
@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -55,7 +55,7 @@
     
       <link rel="stylesheet" href="../../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -1058,6 +1058,17 @@
     <span class="md-ellipsis">
       
         İçeriksel sözcük
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#komsu-tumcelerin-benzerligi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Komşu tümcelerin benzerliği
       
     </span>
   </a>
@@ -2286,6 +2297,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#komsu-tumcelerin-benzerligi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Komşu tümcelerin benzerliği
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2338,7 +2360,7 @@
 <p><strong>Öznitelik</strong> (İng. <em>feature</em>), metnin ölçülebilir bir özelliğidir. Ortalama tümce uzunluğu
 (<code>sent_len_mean</code>), tür/türce oranı (<code>ttr</code>) ya da Ateşman okunabilirlik puanı (<code>atesman</code>) birer
 özniteliktir.</p>
-<p>Türkçedeki 240 öznitelik, dayandıkları kaynak bakımından beş türe ayrılır:</p>
+<p>Türkçedeki 244 öznitelik, dayandıkları kaynak bakımından beş türe ayrılır:</p>
 <table>
 <thead>
 <tr>
@@ -2351,7 +2373,7 @@
 <tbody>
 <tr>
 <td><strong>Alanyazın ölçüsü</strong> (İng. <em>literature measure</em>)</td>
-<td style="text-align: right;">146</td>
+<td style="text-align: right;">150</td>
 <td>Alanyazında önerilmiş bir ölçü; künyesi vardır</td>
 <td><code>mattr</code>, <code>mtld</code>, <code>atesman</code></td>
 </tr>
@@ -2428,8 +2450,8 @@ türünün bütün noktalama işaretleri içindeki payıdır; toplamları 1 eder
 noktalama işareti olduğunu <code>punct_count</code>, metnin uzunluğuna göre ne kadar noktalama
 olduğunu <code>punct_char_ratio</code> söyler (noktalama işaretleri / karakterler).</p>
 <h2 id="grup">Grup<a class="headerlink" href="#grup" title="Permanent link">&para;</a></h2>
-<p>Öznitelikler 12 gruba ayrılır (<code>custom_ngrams</code> verilince oluşan <code>ngram_*</code>
-anahtarlarıyla 13). Grup hem düzenlemeye hem seçmeye yarar: Yalnız gereken gruplar
+<p>Öznitelikler 13 gruba ayrılır (<code>custom_ngrams</code> verilince oluşan <code>ngram_*</code>
+anahtarlarıyla 14). Grup hem düzenlemeye hem seçmeye yarar: Yalnız gereken gruplar
 hesaplatılabilir.</p>
 <div class="highlight"><pre><span></span><code><span class="n">oz</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">analyze</span><span class="p">(</span><span class="n">metin</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"tr"</span><span class="p">,</span> <span class="n">groups</span><span class="o">=</span><span class="p">[</span><span class="s2">"readability"</span><span class="p">,</span> <span class="s2">"lexical"</span><span class="p">])</span>
 </code></pre></div>
@@ -2705,7 +2727,13 @@ Alıntıyla ardındaki sözcük arasında satır sonu varsa alıntının içi ay
 Sözcüğe bitişik tırnak (<code>toplum"la</code>) alıntıyı kapatır. Bu kural yalnız <code>complex</code>te geçerlidir.
 Alıntının içindeki tümceleri ayrı saymak için <code>basic</code> seçilmelidir.</p>
 <p>Ayraçta yalnız işaret varsa (<code>önemli(!)</code>, <code>Postmodern(!?)</code>, <code>bu iş (?)</code>, <code>(...)</code>) tümce
-bitmez, ardından aynı satırda büyük harf gelse de (<code>ses çıkmadı (!) Benim de…</code>). Bu işaret
+bitmez. Türkçede ayraçtan sonra aynı satırda, arada boşlukla, büyük harfle başlayan bir sözcük
+gelirse tümce biter (<code>Ne güzel (!) Aferin size.</code> iki tümcedir). Sözcükten önce açılış tırnağı
+olabilir. İki durumda tümce sürer. Ayraç alıntının ya da satırın başındaysa ya da hemen önünde
+virgül, noktalı virgül, iki nokta, çizgi ya da nokta varsa sürer. Büyük harfli sözcük kişi, yer
+ya da kurum adıysa da sürer (<code>tüccarı (!) Adnan Kaşıkçı geldi</code> tek tümcedir). Adları Akana'nın
+ad tanıyıcısı bulur. Bu büyük harf kuralı yalnız Türkçede geçerlidir. İngilizcede ayraçtan
+sonraki büyük harf tümceyi bitirmez. Bu işaret
 yazarın şaşkınlığını, kuşkusunu ya da atlanan bir bölümü gösterir. Üç noktanın üç yazımı
 (<code>(…)</code>, <code>(...)</code>, <code>(. . .)</code>) ve tek nokta <code>(.)</code> aynı davranır. Ayraçtan sonra noktalama gelirse
 karar o işaretindir. Nokta bitirir, virgül sürdürür. Ayraçtan sonraki sözcük yeni bir satırın
@@ -2741,6 +2769,18 @@ noktasıdır (<code>Ford Motor Co., Detroit</code>, <code>İş Bankası Yay., 20
   (<code>St. Petersburg</code>, <code>St. Joseph Lisesi</code>). Unvanlar da öyledir: <code>Prof.</code>, <code>Doç.</code>,
   <code>Arş. Gör.</code>, <code>Öğr. Gör.</code>, <code>Yrd. Doç.</code>, <code>Opr.</code> (<code>Arş. Gör. Ali geldi.</code>).</li>
 </ul>
+<p>Genel iki kuralda (<code>basic</code>, <code>complex</code>) Türkçe için dört kural daha vardır. Formül kuralları
+bunları uygulamaz.</p>
+<ul>
+<li><strong><code>örn.</code> ve <code>çev.</code></strong> ardından büyük harf gelse de tümce bitirmez (<code>(örn. Audi)</code>).</li>
+<li><strong><code>ör.</code></strong> önünde açılış ayracı, çizgi, virgül, noktalı virgül ya da iki nokta varsa tümce
+  bitirmez (<code>(ör. Windows bilgisayarlar)</code>). <code>ör</code> bir eylem de olabildiği için öbür yerlerde
+  tümce biter (<code>Saçını ör. Sonra çıkalım.</code> iki tümcedir).</li>
+<li><strong><code>no.</code></strong> ardından boşlukla <code>lu</code> ya da <code>lı</code> gelirse tümce bitirmez (<code>799 sıra no. lu</code>).</li>
+<li><strong><code>d.</code> ve <code>ö.</code></strong> (doğum, ölüm) önünde açılış ayracı, çizgi, virgül ya da noktalı virgül varsa
+  ve ardından rakam geliyorsa tümce bitirmez (<code>(d. 26 Kasım 1949 – ö. 2010)</code>). Eğik çizgi bu
+  koşula girmez (<code>50/d. 50/d</code> iki tümcedir).</li>
+</ul>
 <p>Kısaltmanın noktasından sonra boş satır geliyorsa tümce biter.</p>
 <p>İngilizcede spaCy'nin noktasıyla birlikte tek parça tuttuğu kısaltmalar (<code>Dr.</code>, <code>Jan.</code>)
 tümce bitirmez. spaCy'nin noktasından ayırdığı kısaltmalar için üç kural var; hepsi
@@ -2753,21 +2793,31 @@ yazıldığı gibi tanınır (<code>Fig.</code> kısaltmadır, <code>fig.</code>
 <li><strong>Unvan ve rütbeler</strong> (<code>Col.</code>, <code>Capt.</code>, <code>Lt.</code>, <code>Sgt.</code>, <code>Maj.</code>, <code>Adm.</code>, <code>Cpl.</code>, <code>Pvt.</code>, <code>Hon.</code>)
   tümce bitirmez (<code>Col. Robert McCormick</code>).</li>
 </ul>
+<p>Genel iki kuralda İngilizce için de dört kural daha vardır. Formül kuralları bunları uygulamaz.</p>
+<ul>
+<li><strong><code>hon.</code>, <code>a.k.a.</code>, <code>cf.</code></strong> tümce bitirmez (<code>my hon. Friend</code>).</li>
+<li><strong><code>no.</code>, <code>vol.</code>, <code>ca.</code>, <code>est.</code>, <code>fl.</code></strong> ardından rakam gelirse tümce bitirmez (<code>ca. 1500</code>).</li>
+<li><strong><code>vol.</code> ve <code>Vol.</code></strong> ardından Roma rakamı gelirse de tümce bitirmez (<code>Vol. III</code>). Tek <code>I</code>
+  zamirden ayrılamadığı için bu kurala girmez (<code>See the second vol. I liked it.</code> iki tümcedir).</li>
+<li><strong><code>Fr.</code>, <code>Ste.</code>, <code>Sto.</code></strong> ardından büyük harf gelirse tümce bitirmez (<code>Fr. Enraght</code>).</li>
+</ul>
 <p>Kısaltmanın noktasından sonra gelen sayı liste numarası sayılmaz. <code>See Fig. 3. Next.</code> iki
 tümcedir.</p>
 <p><strong>Sıra sayıları</strong></p>
 <p>Türkçede rakamdan sonraki nokta, ardından bir sözcük geliyorsa sıra sayısının noktası sayılır
 ve tümce bitirmez (<code>3. kat</code>). Dört basamaklı sayı (<code>Yıl 1999. Bitti.</code>) ya da önünde
-<code>yüzde</code>, <code>bin</code>, <code>milyon</code>, <code>milyar</code>, <code>sayısı</code>, <code>ortalaması</code> olan sayı (<code>yüzde 26. Genç</code>) büyük harften önce tümce
-bitirir. Noktadan sonra sıra sayısının ardından gelemeyecek bir sözcük varsa da tümce biter.
+<code>yüzde</code>, <code>binde</code>, <code>bin</code>, <code>milyon</code>, <code>milyar</code>, <code>sayı</code>, <code>sayısı</code>, <code>toplam</code>, <code>ortalaması</code>, <code>yaşı</code>, <code>yaşım</code> ya da
+ayrı yazılmış <code>%</code> olan sayı (<code>yüzde 26. Genç</code>, <code>% 62. Toplumun</code>) büyük harften önce tümce bitirir. Telefon numarasının son öbeği de tümce bitirir
+(<code>0212 230 33 33. Bugün</code>). Bu öbek iki basamaklıdır, önünde iki ya da üç basamaklı bir öbek, onun
+önünde de üç basamaklı bir öbek vardır. Noktadan sonra sıra sayısının ardından gelemeyecek bir sözcük varsa da tümce biter.
 Bu sözcükler bağlaç, tümce başı belirteci ya da adıldır (<code>ama</code>, <code>ancak</code>, <code>sonra</code>, <code>şimdi</code>, <code>belki</code>, <code>biz</code>,
-<code>buna</code> gibi kapalı bir liste). <code>Toplam 3. Sonra geldi.</code> iki tümcedir, <code>2. Dünya Savaşı</code> tek.
+<code>buna</code> gibi kapalı bir liste). <code>Kalan 3. Sonra geldi.</code> iki tümcedir, <code>2. Dünya Savaşı</code> tek.
 Sayı bir madde başıysa bu son kural çalışmaz. Önündeki sözcük <code>.</code>, <code>?</code>, <code>!</code>, <code>…</code>, <code>:</code>, <code>;</code>, kapanan
 ayraç ya da tırnakla bitiyorsa ya da sayı satırın veya metnin başındaysa sayı madde başıdır
 (<code>Bekledim. 9. Zaten…</code>).
 Sonraki sözcüğün bütün harfleri büyükse de çalışmaz (<code>18. BELKİ</code>, içindekiler). <code>Bugün</code>,
 <code>Yarın</code> gibi ad da olabilen sözcükler listede yoktur. Listenin dışındaki büyük
-harfli sözcüklerde (<code>Toplam 3. Ali geldi.</code>) yazı <code>2. Abdülhamid</code>le aynı biçimdedir ve kural
+harfli sözcüklerde (<code>Kalan 3. Ali geldi.</code>) yazı <code>2. Abdülhamid</code>le aynı biçimdedir ve kural
 ikisini ayırt edemez.</p>
 <p><strong>Liste numaraları</strong></p>
 <p>Tümce sonundan ya da <code>:</code> işaretinden sonra gelen liste numarası tümce bitirmez. İngilizcede <code>Why? 2.
@@ -2842,12 +2892,13 @@ kaynağın hesapladığı biçimde hesaplanır.</p>
 <p>Tablodaki formüllerden kendi tümce kuralı olanlarda (Çetinkaya-Uzun, Flesch, Flesch-Kincaid,
 RIX) küçük harfin tümceyi sürdürmesi ve paragraf sonu kuralları uygulanmaz. RIX'in kaynağı
 doğrudan konuşma için kendi kuralını koyar. Kısaltma kuralları, <code>St.</code>, virgülden önceki nokta
-ve kısaltmadan sonraki boş satır bu formüllerde de geçerlidir.</p>
+ve kısaltmadan sonraki boş satır bu formüllerde de geçerlidir. Yalnız genel kurallarda geçerli
+olan kısaltma kuralları bunun dışındadır (<a href="#tumce">Kısaltmalar</a>).</p>
 <p>Harfle ölçülen sözcük uzunluğu (<code>word_letter_mean</code>) da aynı biçimde hesaplanır
 (Mendenhall 1887, s.239). Karakterle ölçülen sözcük uzunluğu (<code>word_len_mean</code>) ise
 bütün sözcükleri ve bütün karakterleri sayar.</p>
-<p>Tabloda olmayan formüller (Ateşman, Bezirci-Yılmaz, SMOG, LIX) genel kuralı
-kullanır. Seslemler (İng. <em>syllables</em>) bütün formüllerde okunuşa göre sayılır. <code>1918</code> "bin dokuz yüz
+<p>Tabloda olmayan formüller (Ateşman, Bezirci-Yılmaz, Dağdeviren-Küçüktepe, SMOG, LIX) genel
+kuralı kullanır. Seslemler (İng. <em>syllables</em>) bütün formüllerde okunuşa göre sayılır. <code>1918</code> "bin dokuz yüz
 on sekiz" olarak 7 seslemdir. <code>%50</code> ve <code>TBMM</code> 4'er seslemdir. Ayrıntı:
 <a href="../sinirliliklar/">Sınırlılıklar</a>.</p>
 <h3 id="sozcugun-etiketi">Sözcüğün etiketi<a class="headerlink" href="#sozcugun-etiketi" title="Permanent link">&para;</a></h3>
@@ -2901,6 +2952,37 @@ tek türdür.</p>
 sıfattan türeyenleri sayar; araç bütün belirteçleri sayar.</p>
 <p>Bir özniteliğin hangi kuralı kullandığını
 <code>describe_feature(anahtar)["definitions"]</code> söyler.</p>
+<h3 id="komsu-tumcelerin-benzerligi">Komşu tümcelerin benzerliği<a class="headerlink" href="#komsu-tumcelerin-benzerligi" title="Permanent link">&para;</a></h3>
+<p><code>cohesion</code> grubu, bir tümcenin ardından gelen tümceye ne kadar bağlandığını iki yoldan ölçer.
+Yalnız Türkçede hesaplanır. İngilizcede bu anahtarlar çıktıda yoktur.</p>
+<ul>
+<li><code>tfidf_similarity</code>, iki komşu tümcenin ne kadar ortak sözcük kullandığını söyler. Sözcükler
+  sözlükbirim olarak sayılır, <code>geldi</code> ile <code>gelecek</code> aynı <code>gel</code>dir. Az tümcede geçen ortak
+  sözcük, hemen her tümcede geçen sözcükten (<code>ve</code>, <code>bir</code>) daha çok sayılır. 0, hiçbir komşu
+  tümcenin ortak sözcüğü olmadığını gösterir.</li>
+<li><code>berturk_similarity</code>, iki komşu tümcenin BERTurk dil modeline göre ne kadar benzediğini
+  söyler. BERTurk, büyük bir Türkçe derlemle eğitilmiş bir modeldir. Her tümceyi bir sayı
+  dizisine çevirir. Benzer bağlamlarda kullanılan tümceler benzer diziler alır. Bu yüzden ortak
+  sözcüğü olmayan iki tümce de bu ölçüye göre benzer çıkabilir.</li>
+</ul>
+<p>İkisi de metindeki bütün komşu tümce çiftleri için hesaplanır, çıktı bunların ortalamasıdır.
+İkisi <code>kalyoncu_coherence</code> formülünün iki girdisidir:</p>
+<div class="highlight"><pre><span></span><code>kalyoncu_coherence = 12,318 + 25,386 × tfidf_similarity − 9,651 × berturk_similarity
+</code></pre></div>
+<p>Formül Kalyoncu vd. (2026a, s.17, Tablo 8) regresyonudur. TOMA da bu formülü kullanır
+(Kalyoncu vd. 2026b, s.299, Tablo 3). <code>berturk_similarity</code> yükseldikçe puan düşer. Bu sayfada
+<em>cohesion</em> bağlaşıklık, <em>coherence</em> bağdaşıklıktır. TOMA makalesi (Kalyoncu vd. 2026b) bunlara
+bağdaşıklık ve tutarlılık der. Puan 0–5,4 arasında bağdaşık değil, 5,4–7,1 arasında kısmen
+bağdaşık, 7,1–10 arasında bağdaşık okunur (Tablo 9). Kalyoncu vd. (2026a) puana hem bağdaşıklık
+hem bağlaşıklık (İng. <em>coherence</em>, <em>cohesion</em>) der. Formül girdilerinin ortalamasında
+uzmanların bağdaşıklık puanlarının ortalamasını (6,09) verir, bağlaşıklık puanlarınınkini (6,56)
+vermez (Tablo 4 ve 6). <code>kalyoncu_coherence</code>, <code>kalyoncu_k1</code>–<code>kalyoncu_k4</code>'ten ayrı bir kaynağa
+dayanır.</p>
+<p>Tümceler aracın tümce kuralından gelir ve <code>sentence_rule</code>'a uyar. TOMA'nın 57 metninde kaynağın
+değerlerine <code>basic</code> daha yakındır. <code>berturk_similarity</code> ek paketler ve bir kez indirilen bir
+model ister (<a href="../../baslangic/">Başlangıç</a>). Bunlar yoksa <code>berturk_similarity</code> ve
+<code>kalyoncu_coherence</code> <code>nan</code> olur, <code>tfidf_similarity</code> yine ölçülür. Paketleri ve modeli kurmuş
+kullanıcıda BERTurk her çözümlemeyi yavaşlatır. <code>FeatureParams(berturk=False)</code> onu kapatır.</p>
 <h2 id="cozumleme-hatt">Çözümleme hattı<a class="headerlink" href="#cozumleme-hatt" title="Permanent link">&para;</a></h2>
 <p><code>analyze</code> çağrılınca metin dört aşamadan geçer; bu adımların bütününe çözümleme hattı
 (İng. <em>pipeline</em>) denir:</p>
@@ -2912,7 +2994,7 @@ biçimbirim çözümlemesi · Türkçe sözlükbirim · özel adlar
    ↓  3. aracın kuralları
 sözcük ve tümce sınırları; her sözcük etiketini kendi türcesinden alır
    ↓  4. öznitelik hesaplayıcıları
-240 sayı (İngilizcede 202)
+244 sayı (İngilizcede 202)
 </code></pre></div>
 <p>Akana, Türkçe biçimbirim çözümleyicisidir: Zemberek'in kurallarını taşıyan, Rust ile yazılmış ve
 Python'dan çağrılan bir pakettir. Java gibi ek bir ortam gerektirmez. Bir sözcüğün birden çok

@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Türkçe metinden 240, İngilizce metinden 202 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 240 quantitative linguistic features from Turkish text and 202 from English text">
+        <meta name="description" content="Türkçe metinden 244, İngilizce metinden 202 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 244 quantitative linguistic features from Turkish text and 202 from English text">
       
       
       
@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -55,7 +55,7 @@
     
       <link rel="stylesheet" href="../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -2210,7 +2210,15 @@ python<span class="w"> </span>-m<span class="w"> </span>nltk.downloader<span cla
 
 <span class="c1"># İsteğe bağlı — iki wordfreq_* özniteliği için</span>
 pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"wordfreq&gt;=3.0"</span>
+
+<span class="c1"># İsteğe bağlı — BERTurk'e dayanan iki bağlaşıklık ve bağdaşıklık özniteliği için</span>
+pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"torch&gt;=2.15"</span><span class="w"> </span><span class="s2">"transformers&gt;=5.26"</span>
+<span class="c1"># sonra model bir kez indirilir (yaklaşık 425 MB); analyze modeli hiç indirmez</span>
+hf<span class="w"> </span>download<span class="w"> </span>dbmdz/bert-base-turkish-cased<span class="w"> </span>config.json<span class="w"> </span>dbmdz_bert-base-turkish-cased.json<span class="w"> </span>model.safetensors<span class="w"> </span>tokenizer_config.json<span class="w"> </span>vocab.txt<span class="w"> </span>--revision<span class="w"> </span>b6e1de16c983e0f2c70664591ea3f22810072608
 </code></pre></div>
+<p><code>[all]</code> ekstrası yalnız wordfreq'i kurar, BERTurk paketlerini kurmaz. Onlar <code>[berturk]</code>
+ekstrasındadır. Paketler ya da model yoksa <code>berturk_similarity</code> ve <code>kalyoncu_coherence</code> <code>nan</code> olur
+ve <code>MissingDependencyWarning</code> verilir. <code>tfidf_similarity</code> yine ölçülür.</p>
 <p>Akana (Türkçe biçimbirim çözümleyicisi) araçla birlikte kendiliğinden kurulur.</p>
 <div class="admonition note">
 <p class="admonition-title">Türkçe spaCy modeli</p>
@@ -2229,7 +2237,7 @@ adındaki sürüm (<code>1.0</code>) içindeki sürümden (<code>3.4.2</code>) f
 <span class="n">oz</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">analyze</span><span class="p">(</span><span class="n">metin</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"tr"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">oz</span><span class="p">))</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code>240
+<div class="highlight"><pre><span></span><code>244
 </code></pre></div>
 <p>Metnin ilk tümcesi Chomsky'nin <em>Syntactic Structures</em> (1957) kitabındandır.</p>
 <p><code>lang</code> verilmezse varsayılan <code>"tr"</code> olur. İngilizce metin için her zaman <code>lang="en"</code> yazılmalıdır.</p>
@@ -2294,7 +2302,7 @@ sayılardır.</p>
 </code></pre></div>
 <p>Metin 25 sözcük; <code>mattr</code> en az 100 sözcük ister. Araç eksik veriyle
 sayı <strong>uydurmaz</strong>, <code>nan</code> (İng. <em>not a number</em>, "sayı değil") döndürür.</p>
-<p>Metin kısaldıkça <code>nan</code> artar. Üç sözcüklük bir metinde (<code>Kısa bir tümce.</code>) 240 öznitelikten <strong>48'i</strong>
+<p>Metin kısaldıkça <code>nan</code> artar. Üç sözcüklük bir metinde (<code>Kısa bir tümce.</code>) 244 öznitelikten <strong>51'i</strong>
 <code>nan</code> döner. Bu bir hata değildir. Ayrıntı: <strong><a href="../aciklama/nan/">NaN ne demek</a></strong>.</p>
 <h2 id="6-bir-ozniteligin-kaynagn-gormek">6. Bir özniteliğin kaynağını görmek<a class="headerlink" href="#6-bir-ozniteligin-kaynagn-gormek" title="Permanent link">&para;</a></h2>
 <p><code>describe_feature</code> bir özniteliğin kaynağını verir:</p>

@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Türkçe metinden 240, İngilizce metinden 202 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 240 quantitative linguistic features from Turkish text and 202 from English text">
+        <meta name="description" content="Türkçe metinden 244, İngilizce metinden 202 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 244 quantitative linguistic features from Turkish text and 202 from English text">
       
       
       
@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -55,7 +55,7 @@
     
       <link rel="stylesheet" href="../../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -1775,6 +1775,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#the-cohesion-formula-was-built-on-a-small-deliberately-varied-sample" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The cohesion formula was built on a small, deliberately varied sample
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2342,6 +2353,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#the-cohesion-formula-was-built-on-a-small-deliberately-varied-sample" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The cohesion formula was built on a small, deliberately varied sample
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2446,7 +2468,7 @@ care. The accuracy of these analyzers is limited. Errors are not spread evenly a
 categories. Some categories may be counted too low, others too high. More accurate results
 need more comprehensive and more accurate analyzers.</p>
 <h3 id="most-features-have-no-published-example">Most features have no published example<a class="headerlink" href="#most-features-have-no-published-example" title="Permanent link">&para;</a></h3>
-<p>Of the <strong>146 candidate features, 40 were compared with a published example and all matched</strong> (✅). For <strong>106</strong>, no
+<p>Of the <strong>150 candidate features, 42 were compared with a published example and all matched</strong> (✅). For <strong>108</strong>, no
 published example was found in the sources (🔍 open): most sources publish a formula but
 no example of applying it to a text.
 Details: <a href="../verification/">The verification system</a>.</p>
@@ -2498,9 +2520,11 @@ sentence count can differ from the text:</p>
 <li><strong>Blank lines.</strong> A blank line ends the sentence, even when the paragraph ends
   without a mark. Lines of verse separated by blank lines count as separate sentences. When a
   paragraph ends with a semicolon and the sentence goes on in the next one, it is split too.</li>
-<li><strong>A capital after brackets.</strong> When brackets hold only a mark, the sentence does not end. When
-  the writer left out the dot after the brackets, two sentences count as one
-  (<code>öldürdü (!) Ordu da işin içinde…</code>).</li>
+<li><strong>A capital after brackets.</strong> When brackets hold only a mark and a name follows, the sentence
+  does not end. When the writer left out the dot after the brackets and the new sentence begins
+  with a name, two sentences count as one (<code>Bunu Ahmet söyledi (!) Ayşe de duydu.</code>). Where the
+  named-entity recogniser errs, the sentence is split or continued wrongly. In English a capital
+  after the brackets never ends the sentence.</li>
 <li><strong>Long quotations.</strong> In <code>complex</code>, a quotation of several sentences counts as one sentence, so
   a long quotation is measured as one long sentence, together with its introduction when it
   follows a paragraph ending in a colon. To count the sentences inside it
@@ -2625,16 +2649,21 @@ abbreviations read letter by letter (<code>AKP</code> → 3, <code>İTÜ</code> 
 abbreviation that is not on the list can come out short.</p>
 <p>A number followed by a dot is usually read as an ordinal. When a word or a comma follows the
 dot, the number is read as an ordinal (<code>3. kat</code> → üçüncü kat, <code>2. Dünya Savaşı</code> → ikinci).
-A number followed by a capitalized word is not read as an ordinal in three cases:</p>
+A number followed by a capitalized word is not read as an ordinal in four cases:</p>
 <ul>
 <li>it has four digits,</li>
-<li>it comes after one of the words <code>yüzde</code>, <code>bin</code>, <code>milyon</code>, <code>milyar</code>, <code>sayısı</code> or
-  <code>ortalaması</code>,</li>
+<li>it comes after one of the words <code>yüzde</code>, <code>binde</code>, <code>bin</code>, <code>milyon</code>, <code>milyar</code>, <code>sayı</code>, <code>sayısı</code>,
+  <code>toplam</code>, <code>ortalaması</code>, <code>yaşı</code> or <code>yaşım</code>, or after a separate <code>%</code> (<code>% 62. Toplumun</code> → altmış iki),</li>
+<li>it is the last group of a telephone number (<code>0212 230 33 33. Bugün</code> → otuz üç). That group
+  has two digits and comes after a group of two or three digits, which comes after a group of
+  three,</li>
 <li>the word after it cannot come after an ordinal (<code>Saat 9. Şimdi</code> → dokuz; the list and the
   list-item guard of the sentence rule, <a href="../concepts/">Concepts</a>).</li>
 </ul>
 <p><code>Yıl 1953. Bunun</code> is read bin dokuz yüz elli üç, and <code>yüzde 26. Genç</code> is read yüzde yirmi
-altı. <code>Sonuç 3.</code> at the end of a text is read üç.</p>
+altı. <code>Sonuç 3.</code> at the end of a text is read üç. A number with a blank line after its dot is
+not read as an ordinal either, and the sentence ends there (<code>ekle, 20.</code> ↵↵ <code>Öbürleri</code> → yirmi).
+After a single line break it stays an ordinal (<code>3.</code> ↵ <code>kat</code>).</p>
 <p>How a dot inside a number is read depends on the digits. With an hour of 0–24 before the dot
 and two digits of 00–59 after it, the number is read as a time (<code>8.15</code> → sekiz on beş,
 <code>12.30</code> → on iki otuz). Otherwise it is a decimal, read with "nokta" (<code>1.5</code> → bir nokta beş,
@@ -2723,6 +2752,15 @@ versions.</p>
 been tested on Turkish texts. They may hold for Turkish too, but this has not been shown.
 To try a constant on your own corpus:
 <a href="../../how-to/parameters/">Change the thresholds</a>.</p>
+<h3 id="the-cohesion-formula-was-built-on-a-small-deliberately-varied-sample">The cohesion formula was built on a small, deliberately varied sample<a class="headerlink" href="#the-cohesion-formula-was-built-on-a-small-deliberately-varied-sample" title="Permanent link">&para;</a></h3>
+<p>The <code>kalyoncu_coherence</code> formula was built on 25 texts (Kalyoncu et al. 2026a, pp.5–6). Of these,
+10 were taken as they were, 9 had their cohesion and coherence deliberately disrupted, and 6 were
+written to be incoherent from the start. An AI tool helped with the disrupting and the writing.
+The sample was chosen this way to show extreme cases (extreme case sampling, p.5).</p>
+<p>The original computation finds sentences and stems with Zemberek. The tool uses its own sentence
+rule and Akana's lemmas, so its values can differ slightly from the source's. On the 57 TOMA
+texts, with <code>basic</code>, the score differs by 0.26 on average, and 54 of the texts fall in the same
+range as the source.</p>
 
 
 

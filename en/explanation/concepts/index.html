@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Türkçe metinden 240, İngilizce metinden 202 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 240 quantitative linguistic features from Turkish text and 202 from English text">
+        <meta name="description" content="Türkçe metinden 244, İngilizce metinden 202 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 244 quantitative linguistic features from Turkish text and 202 from English text">
       
       
       
@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -55,7 +55,7 @@
     
       <link rel="stylesheet" href="../../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -1652,6 +1652,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#similarity-of-neighbouring-sentences" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Similarity of neighbouring sentences
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2286,6 +2297,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#similarity-of-neighbouring-sentences" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Similarity of neighbouring sentences
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2337,7 +2359,7 @@
 <h2 id="feature">Feature<a class="headerlink" href="#feature" title="Permanent link">&para;</a></h2>
 <p>A <strong>feature</strong> is a measurable property of a text. Mean sentence length (<code>sent_len_mean</code>), the
 type-token ratio (<code>ttr</code>) and the Ateşman readability score (<code>atesman</code>) are features.</p>
-<p>By the kind of source they rest on, the 240 Turkish features fall into five types:</p>
+<p>By the kind of source they rest on, the 244 Turkish features fall into five types:</p>
 <table>
 <thead>
 <tr>
@@ -2350,7 +2372,7 @@ type-token ratio (<code>ttr</code>) and the Ateşman readability score (<code>at
 <tbody>
 <tr>
 <td><strong>Literature measure</strong></td>
-<td style="text-align: right;">146</td>
+<td style="text-align: right;">150</td>
 <td>A measure proposed in the literature; it has a citation</td>
 <td><code>mattr</code>, <code>mtld</code>, <code>atesman</code></td>
 </tr>
@@ -2427,7 +2449,7 @@ mark type's share of all punctuation marks, so together they add up to 1. How ma
 punctuation marks a text has is <code>punct_count</code>; how much punctuation it has for its
 length is <code>punct_char_ratio</code> (punctuation marks / characters).</p>
 <h2 id="group">Group<a class="headerlink" href="#group" title="Permanent link">&para;</a></h2>
-<p>Features are organized into 12 groups (13 with the <code>ngram_*</code> keys created when
+<p>Features are organized into 13 groups (14 with the <code>ngram_*</code> keys created when
 you pass <code>custom_ngrams</code>). A group serves both to organize and to select: you can compute
 only the groups you need.</p>
 <div class="highlight"><pre><span></span><code><span class="n">oz</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">analyze</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"en"</span><span class="p">,</span> <span class="n">groups</span><span class="o">=</span><span class="p">[</span><span class="s2">"readability"</span><span class="p">,</span> <span class="s2">"lexical"</span><span class="p">])</span>
@@ -2683,8 +2705,14 @@ word, the sentences inside stay separate. A quote attached to a word (<code>topl
 quotation. This rule holds in <code>complex</code> only. To count the sentences inside a quotation
 separately, choose <code>basic</code>.</p>
 <p>When brackets hold only a mark (<code>önemli(!)</code>, <code>Postmodern(!?)</code>, <code>bu iş (?)</code>, <code>(...)</code>), the
-sentence does not end, even before a capital on the same line (<code>ses çıkmadı (!) Benim de…</code>).
-The mark shows the writer's surprise or doubt, or a part left out. The three spellings of the
+sentence does not end. In Turkish, a word with a capital after the bracket on the same line,
+after a space, ends the sentence (<code>Ne güzel (!) Aferin size.</code> is two sentences). An opening
+quote may stand before the word. The sentence goes on in two cases. It goes on when the bracket
+begins a quotation or a line, or follows a comma, a semicolon, a colon, a dash or a dot. It also
+goes on when the capitalized word is the name of a person, a place or an organization
+(<code>tüccarı (!) Adnan Kaşıkçı geldi</code> is one sentence). Akana's named-entity recogniser finds the
+names. This rule on capitals holds only in Turkish. In English a capital after the bracket does
+not end the sentence. The mark shows the writer's surprise or doubt, or a part left out. The three spellings of the
 ellipsis (<code>(…)</code>, <code>(...)</code>, <code>(. . .)</code>) and a single dot <code>(.)</code> behave alike. Punctuation after the
 bracket decides by itself. A dot ends the sentence, a comma continues it. When the word after
 the bracket begins a new line, the sentence ends. This rule holds in both sentence rules.</p>
@@ -2721,6 +2749,18 @@ ordinal or an ellipsis (<code>Ford Motor Co., Detroit</code>, <code>name, addres
   (<code>St. Petersburg</code>, <code>St. Joseph Lisesi</code>). Neither do titles: <code>Prof.</code>, <code>Doç.</code>,
   <code>Arş. Gör.</code>, <code>Öğr. Gör.</code>, <code>Yrd. Doç.</code>, <code>Opr.</code> (<code>Arş. Gör. Ali geldi.</code>).</li>
 </ul>
+<p>In the two general rules (<code>basic</code>, <code>complex</code>), four more rules apply to Turkish. The formula
+rules do not use them.</p>
+<ul>
+<li><strong><code>örn.</code> and <code>çev.</code></strong> do not end a sentence even before a capital (<code>(örn. Audi)</code>).</li>
+<li><strong><code>ör.</code></strong> does not end a sentence after an opening bracket, a dash, a comma, a semicolon or a
+  colon (<code>(ör. Windows bilgisayarlar)</code>). <code>ör</code> can also be a verb, so elsewhere it ends the
+  sentence (<code>Saçını ör. Sonra çıkalım.</code> is two sentences).</li>
+<li><strong><code>no.</code></strong> does not end a sentence when <code>lu</code> or <code>lı</code> follows after a space (<code>799 sıra no. lu</code>).</li>
+<li><strong><code>d.</code> and <code>ö.</code></strong> (born, died) do not end a sentence after an opening bracket, a dash, a comma
+  or a semicolon when a digit follows (<code>(d. 26 Kasım 1949 – ö. 2010)</code>). A slash does not count
+  (<code>50/d. 50/d</code> is two sentences).</li>
+</ul>
 <p>A blank line after the dot of an abbreviation ends the sentence.</p>
 <p>In English, abbreviations that spaCy keeps together with their dot (<code>Dr.</code>, <code>Jan.</code>) do not end
 a sentence. Three rules cover the abbreviations spaCy splits from their dot; all are matched
@@ -2734,20 +2774,31 @@ as written (<code>Fig.</code> is an abbreviation, <code>fig.</code> is not):</p>
 <li><strong>Titles and ranks</strong> (<code>Col.</code>, <code>Capt.</code>, <code>Lt.</code>, <code>Sgt.</code>, <code>Maj.</code>, <code>Adm.</code>, <code>Cpl.</code>, <code>Pvt.</code>, <code>Hon.</code>)
   do not end a sentence (<code>Col. Robert McCormick</code>).</li>
 </ul>
+<p>In the two general rules, four more rules apply to English. The formula rules do not use them.</p>
+<ul>
+<li><strong><code>hon.</code>, <code>a.k.a.</code>, <code>cf.</code></strong> do not end a sentence (<code>my hon. Friend</code>).</li>
+<li><strong><code>no.</code>, <code>vol.</code>, <code>ca.</code>, <code>est.</code>, <code>fl.</code></strong> do not end a sentence before a digit (<code>ca. 1500</code>).</li>
+<li><strong><code>vol.</code> and <code>Vol.</code></strong> do not end a sentence before a Roman numeral either (<code>Vol. III</code>). A
+  single <code>I</code> is left out, because it cannot be told from the pronoun (<code>See the second vol. I
+  liked it.</code> is two sentences).</li>
+<li><strong><code>Fr.</code>, <code>Ste.</code>, <code>Sto.</code></strong> do not end a sentence before a capital (<code>Fr. Enraght</code>).</li>
+</ul>
 <p>A number after the dot of an abbreviation is not a list number. <code>See Fig. 3. Next.</code> is two
 sentences.</p>
 <p><strong>Ordinals</strong></p>
 <p>In Turkish, a dot after digits is the dot of an ordinal when a word follows it, and does not
 end a sentence (<code>3. kat</code>). A four-digit number (<code>Yıl 1999. Bitti.</code>) or a number after
-<code>yüzde</code>, <code>bin</code>, <code>milyon</code>, <code>milyar</code>, <code>sayısı</code> or <code>ortalaması</code> (<code>yüzde 26. Genç</code>) ends the sentence before a
-capitalized word. So does a number followed by a word that cannot come after an ordinal, such as a
+<code>yüzde</code>, <code>binde</code>, <code>bin</code>, <code>milyon</code>, <code>milyar</code>, <code>sayı</code>, <code>sayısı</code>, <code>toplam</code>, <code>ortalaması</code>, <code>yaşı</code>, <code>yaşım</code> or a
+separate <code>%</code> (<code>yüzde 26. Genç</code>, <code>% 62. Toplumun</code>) ends the sentence before a capitalized word. So does the last group of a telephone
+number (<code>0212 230 33 33. Bugün</code>). That group has two digits and comes after a group of two or three
+digits, which comes after a group of three. So does a number followed by a word that cannot come after an ordinal, such as a
 conjunction, a sentence adverb or a pronoun (a closed list such as <code>ama</code>, <code>ancak</code>, <code>sonra</code>,
-<code>şimdi</code>, <code>belki</code>, <code>biz</code>, <code>buna</code>). <code>Toplam 3. Sonra geldi.</code> is two sentences, <code>2. Dünya Savaşı</code>
+<code>şimdi</code>, <code>belki</code>, <code>biz</code>, <code>buna</code>). <code>Kalan 3. Sonra geldi.</code> is two sentences, <code>2. Dünya Savaşı</code>
 one. This last rule does not apply when the number is a list item. A number is a list item when the word before it ends
 with <code>.</code>, <code>?</code>, <code>!</code>, <code>…</code>, <code>:</code>, <code>;</code>, a closing bracket or a quote, or the number begins a line or the
 text (<code>Bekledim. 9. Zaten…</code>). Nor does it apply when the next word is all capitals
 (<code>18. BELKİ</code>, a table of contents). Words that can also be names, such as <code>Bugün</code>
-and <code>Yarın</code>, are not in the list. With other capitalized words (<code>Toplam 3. Ali geldi.</code>) the writing
+and <code>Yarın</code>, are not in the list. With other capitalized words (<code>Kalan 3. Ali geldi.</code>) the writing
 has the same form as <code>2. Abdülhamid</code>, and the rule cannot tell them apart.</p>
 <p><strong>List numbers</strong></p>
 <p>A list number after a sentence end or a <code>:</code> does not end a sentence: in English <code>Why? 2. So.</code>
@@ -2822,12 +2873,13 @@ formula is computed the way its source computed it.</p>
 <p>Of the formulas in the table, those with a sentence rule of their own (Çetinkaya-Uzun, Flesch,
 Flesch-Kincaid, RIX) do not use the rules for a lowercase word and for the end of a paragraph.
 RIX's source sets its own rule for direct speech. The abbreviation rules, <code>St.</code>, the dot before
-a comma and the blank line after an abbreviation apply in these formulas too.</p>
+a comma and the blank line after an abbreviation apply in these formulas too, except the
+abbreviation rules that hold only in the general rules (<a href="#sentence">Sentence</a>).</p>
 <p>The word length in letters (<code>word_letter_mean</code>) is computed the same way (Mendenhall 1887,
 p.239). The word length in characters (<code>word_len_mean</code>) counts every word and every
 character.</p>
-<p>The formulas not in the table (Ateşman, Bezirci-Yılmaz, SMOG, LIX) use the
-general rule. Syllables are counted by pronunciation in every formula: <code>1918</code>, "bin dokuz
+<p>The formulas not in the table (Ateşman, Bezirci-Yılmaz, Dağdeviren-Küçüktepe, SMOG, LIX) use
+the general rule. Syllables are counted by pronunciation in every formula: <code>1918</code>, "bin dokuz
 yüz on sekiz", is 7 syllables; <code>%50</code> and <code>TBMM</code> are 4 each. Details:
 <a href="../limitations/">Limitations</a>.</p>
 <h3 id="a-words-tags">A word's tags<a class="headerlink" href="#a-words-tags" title="Permanent link">&para;</a></h3>
@@ -2880,6 +2932,35 @@ and the frequency measures.</p>
 <p>The definition is Lu's (2012), with one difference: Lu (2012, p.192) counts only the adverbs
 derived from adjectives; the tool counts all adverbs.</p>
 <p><code>describe_feature(key)["definitions"]</code> names the rule each feature uses.</p>
+<h3 id="similarity-of-neighbouring-sentences">Similarity of neighbouring sentences<a class="headerlink" href="#similarity-of-neighbouring-sentences" title="Permanent link">&para;</a></h3>
+<p>The <code>cohesion</code> group measures in two ways how closely a sentence connects to the next one. It
+is computed for Turkish only. English output has no such keys.</p>
+<ul>
+<li><code>tfidf_similarity</code> says how many words two neighbouring sentences share. Words are counted as
+  lemmas, so <code>geldi</code> and <code>gelecek</code> are the same <code>gel</code>. A shared word found in few sentences counts
+  more than a word found in almost every sentence (<code>ve</code>, <code>bir</code>). 0 means that no two neighbouring
+  sentences share a word.</li>
+<li><code>berturk_similarity</code> says how alike two neighbouring sentences are for the BERTurk language
+  model. BERTurk is a model trained on a large Turkish corpus. It turns each sentence into a list
+  of numbers. Sentences used in similar contexts get similar lists. So two sentences without a
+  shared word can still come out similar on this measure.</li>
+</ul>
+<p>Both are computed for every pair of neighbouring sentences in the text, and the output is their
+mean. Both are the two inputs of the <code>kalyoncu_coherence</code> formula:</p>
+<div class="highlight"><pre><span></span><code>kalyoncu_coherence = 12.318 + 25.386 × tfidf_similarity − 9.651 × berturk_similarity
+</code></pre></div>
+<p>The formula is the regression of Kalyoncu et al. (2026a, p.17, Table 8). TOMA uses it too
+(Kalyoncu et al. 2026b, p.299, Table 3). As <code>berturk_similarity</code> rises, the score falls. A score
+of 0–5.4 reads as incoherent, 5.4–7.1 as partially coherent, 7.1–10 as coherent (Table 9). The
+source calls the score both coherence and cohesion. At the means of its inputs the formula gives
+the experts' mean coherence rating (6.09), not their mean cohesion rating (6.56) (Tables 4 and 6).
+<code>kalyoncu_coherence</code> rests on a different source from <code>kalyoncu_k1</code>–<code>kalyoncu_k4</code>.</p>
+<p>The sentences come from the tool's sentence rule and follow <code>sentence_rule</code>. On the 57 TOMA texts,
+<code>basic</code> is closer to the source's values. <code>berturk_similarity</code> needs extra packages and a model
+downloaded once (<a href="../../getting-started/">Getting started</a>). Without them, <code>berturk_similarity</code> and
+<code>kalyoncu_coherence</code> are <code>nan</code>, and <code>tfidf_similarity</code> is still measured. Once the packages and the
+model are installed, BERTurk slows down every analysis. <code>FeatureParams(berturk=False)</code> turns it
+off.</p>
 <h2 id="the-pipeline">The pipeline<a class="headerlink" href="#the-pipeline" title="Permanent link">&para;</a></h2>
 <p>When you call <code>analyze</code>, the text goes through four stages:</p>
 <div class="highlight"><pre><span></span><code>raw text
@@ -2890,7 +2971,7 @@ morpheme analysis · Turkish lemmas · proper nouns
    ↓  3. the tool's own rules
 word and sentence boundaries; each word takes its tags from its own token
    ↓  4. feature calculators
-240 numbers (202 in English)
+244 numbers (202 in English)
 </code></pre></div>
 <p>Akana is a Turkish morphological analyzer: a port of Zemberek's rules, written in Rust and
 called from Python. It needs no other environment such as Java. When a word has several

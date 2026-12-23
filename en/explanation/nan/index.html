@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Türkçe metinden 240, İngilizce metinden 202 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 240 quantitative linguistic features from Turkish text and 202 from English text">
+        <meta name="description" content="Türkçe metinden 244, İngilizce metinden 202 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 244 quantitative linguistic features from Turkish text and 202 from English text">
       
       
       
@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -55,7 +55,7 @@
     
       <link rel="stylesheet" href="../../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -2243,10 +2243,19 @@ same word, so a 100-word segment meets a 100-word minimum.</p>
 suffixes. <code>parse_depth_mean</code> cannot produce a value if no
 sentence parses. <code>verb_dist_mean</code> cannot be measured unless the text has at least two verbs. In a text
 with no verbs, the tense and aspect shares of verbs cannot be computed.
-The <code>punct_…_ratio</code> features cannot be computed if the text has no punctuation marks.</p>
+The <code>punct_…_ratio</code> features cannot be computed if the text has no punctuation marks.
+A one-sentence text has no neighbouring sentences, so <code>tfidf_similarity</code>,
+<code>berturk_similarity</code> and <code>kalyoncu_coherence</code> are <code>nan</code>.</p>
 <h3 id="3-an-optional-package-is-missing">3. An optional package is missing<a class="headerlink" href="#3-an-optional-package-is-missing" title="Permanent link">&para;</a></h3>
 <p>Without <code>wordfreq</code>, <code>wordfreq_mean</code> and <code>wordfreq_rare_ratio</code> return <code>nan</code>
 and the tool issues a <code>MissingDependencyWarning</code>.</p>
+<p>Without <code>torch</code> or <code>transformers</code>, <code>berturk_similarity</code> and <code>kalyoncu_coherence</code> return <code>nan</code>,
+with the same warning. When the packages are installed but the BERTurk model has not been
+downloaded, the result and the warning are the same. The warning then shows the command that
+downloads the model. The tool never downloads it by itself
+(<a href="../../getting-started/">Getting started</a>). <code>tfidf_similarity</code> needs no extra package and is
+still measured. When <code>FeatureParams(berturk=False)</code> turns the two features off on purpose, they
+are <code>nan</code> too. Then the packages and the model are not looked for, and no warning is given.</p>
 <div class="highlight"><pre><span></span><code><span class="n">oz</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">analyze</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"en"</span><span class="p">,</span> <span class="n">warn</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 </code></pre></div>
 <p><code>warn=False</code> silences the warning only; the feature is still <code>nan</code>. The same

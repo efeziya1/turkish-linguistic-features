@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Türkçe metinden 240, İngilizce metinden 202 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 240 quantitative linguistic features from Turkish text and 202 from English text">
+        <meta name="description" content="Türkçe metinden 244, İngilizce metinden 202 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 244 quantitative linguistic features from Turkish text and 202 from English text">
       
       
       
@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -53,7 +53,7 @@
     
       <link rel="stylesheet" href="stylesheets/extra.css">
     
-    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -2065,14 +2065,14 @@
 
 
 <h1 id="turkish-linguistic-features">turkish-linguistic-features<a class="headerlink" href="#turkish-linguistic-features" title="Permanent link">&para;</a></h1>
-<p>Türkçe metinden <strong>240</strong>, İngilizce metinden <strong>202 nicel dilbilimsel öznitelik</strong>
-çıkarır. Her özniteliğin formülü yazılıdır; Türkçedeki 240 özniteliğin 223'ü,
+<p>Türkçe metinden <strong>244</strong>, İngilizce metinden <strong>202 nicel dilbilimsel öznitelik</strong>
+çıkarır. Her özniteliğin formülü yazılıdır; Türkçedeki 244 özniteliğin 227'si,
 İngilizcedeki 202 özniteliğin 185'i alanyazında bir kaynağa dayanır, geri
 kalanı yalın tanımdır (örneğin tirenin noktalama işaretleri içindeki payı).
 <a href="dogrulama-raporu/">Doğrulama raporu</a>, hangilerinin kaynağın yayımladığı bir
 sayıyla karşılaştırıldığını gösterir.</p>
-<p>Extracts 240 quantitative linguistic features from Turkish text and 202 from
-English. Every feature has its formula written out; 223 of the Turkish features
+<p>Extracts 244 quantitative linguistic features from Turkish text and 202 from
+English. Every feature has its formula written out; 227 of the Turkish features
 and 185 of the English ones cite a source in the literature, and the rest are
 plain definitions (such as the dash's share of punctuation marks). The
 <a href="verification-report/">verification report</a> shows which ones have been
@@ -2145,12 +2145,12 @@ and citation.</p>
 <tbody>
 <tr>
 <td>Öznitelik · Features</td>
-<td style="text-align: right;">240</td>
+<td style="text-align: right;">244</td>
 <td style="text-align: right;">202</td>
 </tr>
 <tr>
 <td>Künyesi olan öznitelik · With a citation</td>
-<td style="text-align: right;">223</td>
+<td style="text-align: right;">227</td>
 <td style="text-align: right;">185</td>
 </tr>
 <tr>
@@ -2160,12 +2160,12 @@ and citation.</p>
 </tr>
 <tr>
 <td>Yayımlanmış bir örnekle sınanan öznitelik · Tested against a published example</td>
-<td style="text-align: right;">40</td>
+<td style="text-align: right;">42</td>
 <td style="text-align: right;">37</td>
 </tr>
 <tr>
 <td>— örtüşen (✅) · matching</td>
-<td style="text-align: right;">40</td>
+<td style="text-align: right;">42</td>
 <td style="text-align: right;">35</td>
 </tr>
 <tr>
@@ -2175,7 +2175,7 @@ and citation.</p>
 </tr>
 <tr>
 <td>Yayımlanmış örnek bulunamadığı için sınanamayan öznitelik (🔍) · Not tested, no published example found</td>
-<td style="text-align: right;">106</td>
+<td style="text-align: right;">108</td>
 <td style="text-align: right;">98</td>
 </tr>
 <tr>
@@ -2185,13 +2185,13 @@ and citation.</p>
 </tr>
 </tbody>
 </table>
-<p>Bir öznitelik, mümkün olduğunda birden çok yayımlanmış örnekle sınanmıştır. Kaynakçada 68 eser
+<p>Bir öznitelik, mümkün olduğunda birden çok yayımlanmış örnekle sınanmıştır. Kaynakçada 71 eser
 var (iki dil için tek kaynakça). Künye, formülün kaynağını sayfa ve formül numarasıyla verir.
 Doğrulama raporu ise aracın sonucunu, kaynağın aynı girdi için yayımladığı sonuçla karşılaştırır.
 İkisinin farkı ve raporun nasıl okunacağı <a href="tr/aciklama/dogrulama/">Doğrulama sistemi</a>
 sayfasındadır.</p>
 <p>Where possible, a feature was tested against more than one published example. The
-bibliography has 68 works (one bibliography for both languages). A citation gives the source
+bibliography has 71 works (one bibliography for both languages). A citation gives the source
 of a formula, with page and equation number. The verification report compares the tool's
 result with the result the source published for the same input. How the two differ and how
 to read the report is explained in <a href="en/explanation/verification/">The verification system</a>.</p>

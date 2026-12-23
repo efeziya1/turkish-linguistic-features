@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Türkçe metinden 240, İngilizce metinden 202 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 240 quantitative linguistic features from Turkish text and 202 from English text">
+        <meta name="description" content="Türkçe metinden 244, İngilizce metinden 202 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 244 quantitative linguistic features from Turkish text and 202 from English text">
       
       
       
@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -55,7 +55,7 @@
     
       <link rel="stylesheet" href="../../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -2303,17 +2303,17 @@ values are numbers.</p>
 <div class="highlight"><pre><span></span><code><span class="n">tr</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">analyze</span><span class="p">(</span><span class="n">tr_text</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"tr"</span><span class="p">)</span>
 <span class="n">en</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">analyze</span><span class="p">(</span><span class="n">en_text</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"en"</span><span class="p">)</span>
 
-<span class="nb">len</span><span class="p">(</span><span class="n">tr</span><span class="p">)</span>   <span class="c1"># 240</span>
+<span class="nb">len</span><span class="p">(</span><span class="n">tr</span><span class="p">)</span>   <span class="c1"># 244</span>
 <span class="nb">len</span><span class="p">(</span><span class="n">en</span><span class="p">)</span>   <span class="c1"># 202</span>
 </code></pre></div>
-<p>The 38 extra Turkish features come from:</p>
+<p>The 42 extra Turkish features come from:</p>
 <ul>
 <li><strong>+28</strong> Akana morphological analysis: the <code>morphological_akana</code> group (morpheme
   chain, case, mood and tense) — Turkish only.</li>
 <li><strong>+2</strong> front/back harmony (<code>harmony_fronting_ratio</code>) and rounding harmony
   (<code>harmony_rounding_ratio</code>) — a property of Turkish; not produced for English.</li>
-<li><strong>+8</strong> readability: 16 Turkish-only features (the Ateşman, Çetinkaya-Uzun and
-  Bezirci-Yılmaz formulas; the four components of Bezirci-Yılmaz, words of 3, 4, 5
+<li><strong>+9</strong> readability: 17 Turkish-only features (the Ateşman, Çetinkaya-Uzun,
+  Bezirci-Yılmaz and Dağdeviren-Küçüktepe formulas; the four components of Bezirci-Yılmaz, words of 3, 4, 5
   and 6+ syllables per sentence; Kalyoncu's four formulas and five components),
   8 English-only features (the Flesch, Flesch-Kincaid,
   SMOG, ARI, Coleman-Liau, LIX and RIX formulas and the polysyllabic word ratio); the
@@ -2326,10 +2326,10 @@ Flesch is not given for Turkish text, nor Ateşman for English text.</p>
 <p>The <code>phonological</code> group has 17 features in Turkish and 15 in English.</p>
 <p><code>lang</code> accepts only <code>"tr"</code> and <code>"en"</code>. Anything else raises <code>ValueError</code>.</p>
 <h2 id="ask-for-specific-groups">Ask for specific groups<a class="headerlink" href="#ask-for-specific-groups" title="Permanent link">&para;</a></h2>
-<p>If you do not need all 240 features, pick groups; the output then carries
+<p>If you do not need all 244 features, pick groups; the output then carries
 only those groups' keys:</p>
 <div class="highlight"><pre><span></span><code><span class="n">oz</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">analyze</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"tr"</span><span class="p">,</span> <span class="n">groups</span><span class="o">=</span><span class="p">[</span><span class="s2">"readability"</span><span class="p">,</span> <span class="s2">"lexical"</span><span class="p">])</span>
-<span class="nb">len</span><span class="p">(</span><span class="n">oz</span><span class="p">)</span>     <span class="c1"># 55</span>
+<span class="nb">len</span><span class="p">(</span><span class="n">oz</span><span class="p">)</span>     <span class="c1"># 56</span>
 </code></pre></div>
 <p>Picking groups hardly changes the speed: most of the time goes to the spaCy and Akana
 preprocessing, which runs once in any case (on a 1000-word text all groups take about 0.6
@@ -2414,7 +2414,7 @@ to the features you need.</p>
 <td><code>readability</code></td>
 <td>Readability</td>
 <td>readability formulas and their components</td>
-<td>17</td>
+<td>18</td>
 <td>9</td>
 </tr>
 <tr>
@@ -2423,6 +2423,13 @@ to the features you need.</p>
 <td>sentence count, length and question share</td>
 <td>10</td>
 <td>10</td>
+</tr>
+<tr>
+<td><code>cohesion</code></td>
+<td>Cohesion</td>
+<td>similarity of neighbouring sentences and the Kalyoncu et al. formula</td>
+<td>3</td>
+<td>—</td>
 </tr>
 <tr>
 <td><code>paragraph</code></td>
@@ -2667,6 +2674,14 @@ does not come with the tool; it is part of Python):</p>
 <p><code>warn=False</code> <strong>does not change the computation</strong> — it only silences the
 warning. The feature is still <code>nan</code>. The same setting also silences
 <code>ParagraphStructureWarning</code>, issued when a text over 1000 words has no paragraph boundary.</p>
+<p>The same warning is issued when <code>torch</code> or <code>transformers</code> is missing or the BERTurk model has not
+been downloaded. Then <code>berturk_similarity</code> and <code>kalyoncu_coherence</code> stay <code>nan</code>. When the model is
+missing, the warning shows the command that downloads it. If you do not want BERTurk at all,
+turning it off is faster than silencing the warning:</p>
+<div class="highlight"><pre><span></span><code><span class="n">oz</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">analyze</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"tr"</span><span class="p">,</span> <span class="n">params</span><span class="o">=</span><span class="n">tlf</span><span class="o">.</span><span class="n">FeatureParams</span><span class="p">(</span><span class="n">berturk</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+</code></pre></div>
+<p>With this setting the two features are <code>nan</code>, the packages and the model are not looked for, and
+no warning is given.</p>
 <h2 id="use-a-different-spacy-model">Use a different spaCy model<a class="headerlink" href="#use-a-different-spacy-model" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="n">oz</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">analyze</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"en"</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="s2">"en_core_web_trf"</span><span class="p">)</span>
 </code></pre></div>

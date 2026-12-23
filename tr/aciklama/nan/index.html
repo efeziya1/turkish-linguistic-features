@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Türkçe metinden 240, İngilizce metinden 202 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 240 quantitative linguistic features from Turkish text and 202 from English text">
+        <meta name="description" content="Türkçe metinden 244, İngilizce metinden 202 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 244 quantitative linguistic features from Turkish text and 202 from English text">
       
       
       
@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -55,7 +55,7 @@
     
       <link rel="stylesheet" href="../../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -2216,9 +2216,9 @@ olmazdı.</p>
 <span class="n">nan_olan</span> <span class="o">=</span> <span class="p">[</span><span class="n">k</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">kisa</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">math</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">v</span><span class="p">)]</span>
 <span class="nb">len</span><span class="p">(</span><span class="n">kisa</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">nan_olan</span><span class="p">)</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code>(240, 48)
+<div class="highlight"><pre><span></span><code>(244, 51)
 </code></pre></div>
-<p>240 öznitelikten <strong>48'i</strong> <code>nan</code>'dır. Örnekler:</p>
+<p>244 öznitelikten <strong>51'i</strong> <code>nan</code>'dır. Örnekler:</p>
 <div class="highlight"><pre><span></span><code>['aspect_imp_ratio', 'aspect_perf_ratio', 'aspect_prog_ratio', 'dugast_u',
  'hdd', 'heaps_beta', 'honore_r', 'mattr']
 </code></pre></div>
@@ -2243,10 +2243,18 @@ sayar. 100 sözcüklük parça 100 sözcük isteyen bir ölçüye yeter.</p>
 olur. <code>parse_depth_mean</code> tümce ayrıştırılamazsa değer üretemez.
 <code>verb_dist_mean</code> metinde en az iki eylem yoksa ölçülemez. Hiç eylem içermeyen bir metinde
 eylemlerin zaman ve görünüş oranları hesaplanamaz.
-Metinde hiç noktalama işareti yoksa <code>punct_…_ratio</code> öznitelikleri hesaplanamaz.</p>
+Metinde hiç noktalama işareti yoksa <code>punct_…_ratio</code> öznitelikleri hesaplanamaz.
+Tek tümcelik metinde komşu tümce yoktur. <code>tfidf_similarity</code>, <code>berturk_similarity</code> ve
+<code>kalyoncu_coherence</code> bu yüzden <code>nan</code> olur.</p>
 <h3 id="3-istege-bagl-bir-paket-kurulu-degil">3. İsteğe bağlı bir paket kurulu değil<a class="headerlink" href="#3-istege-bagl-bir-paket-kurulu-degil" title="Permanent link">&para;</a></h3>
 <p><code>wordfreq</code> kurulu değilse <code>wordfreq_mean</code> ve <code>wordfreq_rare_ratio</code> <code>nan</code>
 döner ve araç bir <code>MissingDependencyWarning</code> uyarısı verir.</p>
+<p><code>torch</code> ya da <code>transformers</code> kurulu değilse <code>berturk_similarity</code> ve <code>kalyoncu_coherence</code> <code>nan</code>
+döner. Uyarı aynıdır. Paketler kurulu ama BERTurk modeli indirilmemişse sonuç da uyarı da
+aynıdır. Bu durumda uyarı modeli indirecek komutu gösterir. Araç modeli kendiliğinden indirmez
+(<a href="../../baslangic/">Başlangıç</a>). <code>tfidf_similarity</code> ek paket istemez ve yine ölçülür.
+<code>FeatureParams(berturk=False)</code> ile iki öznitelik bilerek kapatılırsa da <code>nan</code> olurlar. Bu
+durumda paket ve model hiç aranmaz, uyarı da verilmez.</p>
 <div class="highlight"><pre><span></span><code><span class="n">oz</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">analyze</span><span class="p">(</span><span class="n">metin</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"tr"</span><span class="p">,</span> <span class="n">warn</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 </code></pre></div>
 <p><code>warn=False</code> yalnız uyarıyı susturur; öznitelik yine <code>nan</code> kalır. Aynı ayar
