@@ -21,7 +21,7 @@ source to check them against.
 ### 2. Source-number verification
 
 An extra check on top of the first layer: the result a source published for a text or an
-input is found and compared with the tool's result. 42 of the 155 candidate features are
+input is found and compared with the tool's result. 42 of the 154 candidate features are
 verified in this layer.
 The rest of this page is about this layer.
 
@@ -40,7 +40,7 @@ By definition, some of the 249 features are **not even candidates** for verifica
 | 🔧 **tool-specific** | The formula comes from a source, but **what it is applied to is the tool's decision**. `sent_len_entropy` is Shannon's entropy, but applying it to sentence lengths is the tool's decision. |
 | 📐 **calibrated** | The threshold comes from the tool's own calibration: `long_sent_ratio`. |
 
-In Turkish, **94 features** are one of these four; the remaining **155 features** are
+In Turkish, **95 features** are one of these four; the remaining **154 features** are
 verification candidates. Where possible, a feature was tested against more than one
 published example.
 
@@ -53,8 +53,8 @@ published example.
 | 🔍 **open** | The source gives the formula but no example of applying it to a text; it can be verified once a published example is found. |
 | ❌ **mismatch** | An **unexplained** difference. **Release gate: a single one blocks a release.** |
 
-Where things stand today: **42 of the 155 candidate features are verified** (✅),
-113 are 🔍 open. Turkish has no 🟡; in English two features are 🟡: `ari` deviates from the
+Where things stand today: **42 of the 154 candidate features are verified** (✅),
+112 are 🔍 open. Turkish has no 🟡; in English two features are 🟡: `ari` deviates from the
 source by 4.0% (0.49 points), `flesch_kincaid_grade` by 3.1% (0.33 points). Both are
 compared with the 18 passages in Kincaid et al. (1975). The source counted these passages by
 hand in 1975, and part of the difference comes from that. The `flesch_kincaid_grade`
@@ -96,7 +96,7 @@ and its coefficients, not the pipeline. Of the 42 verified Turkish features, 28 
 this way only. The ones that match end to end are the Ateşman, Çetinkaya-Uzun and Bezirci-Yılmaz
 formulas and 11 measures on the sample texts of the QUITA manual.
 
-## Why 113 features are still 🔍 open
+## Why 112 features are still 🔍 open
 
 The source published the formula or the feature but never applied it to a text and
 printed the result. In quantitative linguistics this is **common**. With no such
@@ -150,7 +150,7 @@ All fourteen features match the source on both texts.
 
 ## In short: how much could be checked
 
-42 of the 155 Turkish literature measures have a worked example published by their source.
+42 of the 154 Turkish literature measures have a worked example published by their source.
 All 40 match that example. For the rest, the source defines the measure by its formula but
 does not apply it to a text and publish the result. 14 of the 42 are tested end to end,
 that is, together with word, syllable and sentence counting.

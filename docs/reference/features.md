@@ -363,7 +363,7 @@ published is a separate question — see the
 | `entity_person_density` | person names per word |  | `person names / words` | at least 1 word | Lee & Lee (2023) p.6, §3.3.4; p.13, Table 9 (a_n_ent_person_pw) |
 | `entity_place_density` | place names per word |  | `place names / words` | at least 1 word | Lee & Lee (2023) p.6, §3.3.4; p.13, Table 9: a_n_ent_gpe_pw + a_n_ent_loc_pw |
 | `entity_org_density` | organization names per word |  | `organization names / words` | at least 1 word | Lee & Lee (2023) p.6, §3.3.4; p.13, Table 9 (a_n_ent_org_pw) |
-| `entity_variety_window` | how many different names a stretch of text mentions, per word | Higher = a stretch of text brings in more different names. A name repeated within the window counts once. | `mean over each run of entity_window consecutive words of (different names whose first word is in the run) / entity_window; names compared lowercased, type ignored; in English a leading 'the' and a final 's are dropped for the comparison` | at least 200 words (2 x entity_window) | not in Lee & Lee (2023): the tool's adaptation of its entity counts; the moving window comes from Covington & McFall (2010), MATTR; window 100 is the tool's choice |
+| `entity_variety_window` | how many different names a stretch of text mentions, per word | Higher = a stretch of text brings in more different names. A name repeated within the window counts once. | `mean over each run of entity_window consecutive words of (different names whose first word is in the run) / entity_window; names compared lowercased, type ignored; in English a leading 'the' and a final 's are dropped for the comparison` | at least 200 words (2 x entity_window) | not in Lee & Lee (2023): this library's own adaptation of its entity counts; the moving window comes from Covington & McFall (2010), MATTR; window 100 is this library's own choice |
 
 ## `punctuation` — Punctuation & orthography {data-toc-label="Punctuation & orthography"}
 
@@ -375,7 +375,7 @@ published is a separate question — see the
 | `digit_ratio` | share of digit characters |  | `digits / characters` | non-empty text | de Vel et al. (2001) Table 2, p.60 "Total number of digit characters in words/C"; here digits anywhere in the text |
 | `punct_count` | number of punctuation marks |  | `marks of the 10 mark types` | non-empty text | de Vel et al. (2001) Table 2, p.60 "Total number of punctuations/C", here not divided by C |
 | `punct_comma_ratio` | share of comma marks among all marks |  | `marks of this type / all marks` | at least 1 punctuation mark | Zheng et al. (2006) Table 3, p.385, no. 88-95 (frequencies of eight marks, this one among them); here the share among all marks |
-| `punct_period_ratio` | share of full stop marks among all marks |  | `marks of this type / all marks` | at least 1 punctuation mark | Zheng et al. (2006) Table 3, p.385, no. 88-95 (frequencies of eight marks, this one among them); here the share among all marks |
+| `punct_period_ratio` | share of period marks among all marks |  | `marks of this type / all marks` | at least 1 punctuation mark | Zheng et al. (2006) Table 3, p.385, no. 88-95 (frequencies of eight marks, this one among them); here the share among all marks |
 | `punct_semicolon_ratio` | share of semicolon marks among all marks |  | `marks of this type / all marks` | at least 1 punctuation mark | Zheng et al. (2006) Table 3, p.385, no. 88-95 (frequencies of eight marks, this one among them); here the share among all marks |
 | `punct_exclamation_ratio` | share of exclamation marks among all marks |  | `marks of this type / all marks` | at least 1 punctuation mark | Zheng et al. (2006) Table 3, p.385, no. 88-95 (frequencies of eight marks, this one among them); here the share among all marks |
 | `punct_colon_ratio` | share of colon marks among all marks |  | `marks of this type / all marks` | at least 1 punctuation mark | Zheng et al. (2006) Table 3, p.385, no. 88-95 (frequencies of eight marks, this one among them); here the share among all marks |
@@ -527,7 +527,7 @@ Created only when you pass `custom_ngrams` to `analyze()`.
 :   Kincaid, J. P., Fishburne, R. P., Rogers, R. L., & Chissom, B. S. (1975). Derivation of new readability formulas for Navy enlisted personnel. Research Branch Report 8-75. Millington, TN: Naval Air Station Memphis. DOI 10.21236/ADA006655
 
 **Lee & Lee (2023)**
-:   Lee, B. W., & Lee, J. H.-J. (2023). LFTK: Handcrafted features in computational linguistics. In Proceedings of the 18th Workshop on Innovative Use of NLP for Building Educational Applications (BEA 2023), 1–19. Association for Computational Linguistics.
+:   Lee, B. W., & Lee, J. H.-J. (2023). LFTK: Handcrafted features in computational linguistics. In Proceedings of the 18th Workshop on Innovative Use of NLP for Building Educational Applications (BEA 2023), 1–19. Association for Computational Linguistics. DOI 10.18653/v1/2023.bea-1.1
 
 **Liu (2008)**
 :   Liu, H. (2008). Dependency distance as a metric of language comprehension difficulty. Journal of Cognitive Science, 9(2), 159–191. DOI 10.17791/jcs.2008.9.2.159

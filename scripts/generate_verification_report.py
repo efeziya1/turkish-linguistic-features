@@ -125,6 +125,8 @@ ARACA_OZGU_ANAHTARLARI = frozenset({
     "akana_suffix_bigram_entropy",
     # Popescu'nun b'si, pencereleme ve 500'lük pencere bizim (2026-12-08, Efe).
     "brevity_b_window",
+    # Lee & Lee'nin ad sayımları, kayan pencere ve 100'lük pencere bizim (2026-12-23, Efe).
+    "entity_variety_window",
 })
 KALIBRE_ANAHTARLARI = frozenset({
     "short_sent_ratio",         # eşik kendi kalibrasyonumuzdan

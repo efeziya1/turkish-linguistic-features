@@ -81,8 +81,8 @@ oz["atesman"]         # 89.355  (Ateşman 1997 okunabilirlik)
 | Yayımlanmış bir örnekle sınanan öznitelik · Tested against a published example | 42 | 37 |
 | — örtüşen (✅) · matching | 42 | 35 |
 | — tolerans dışında, nedeni açıklanmış (🟡) · outside the tolerance, reason documented | 0 | 2 |
-| Yayımlanmış örnek bulunamadığı için sınanamayan öznitelik (🔍) · Not tested, no published example found | 113 | 103 |
-| Künyesi olan ama doğrulama adayı olmayan öznitelik (⚫ 🔧 📐) · Cited, not a verification candidate | 77 | 50 |
+| Yayımlanmış örnek bulunamadığı için sınanamayan öznitelik (🔍) · Not tested, no published example found | 112 | 102 |
+| Künyesi olan ama doğrulama adayı olmayan öznitelik (⚫ 🔧 📐) · Cited, not a verification candidate | 78 | 51 |
 
 Bir öznitelik, mümkün olduğunda birden çok yayımlanmış örnekle sınanmıştır. Kaynakçada 72 eser
 var (iki dil için tek kaynakça). Künye, formülün kaynağını sayfa ve formül numarasıyla verir.

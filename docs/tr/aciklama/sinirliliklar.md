@@ -70,7 +70,7 @@ daha doğru çözümleyiciler gereklidir.
 
 ### Özniteliklerin çoğu için yayımlanmış örnek yok
 
-**155 aday özniteliğin 42'si** yayımlanmış bir örnekle karşılaştırıldı ve hepsi örtüştü (✅). **113'ü**
+**154 aday özniteliğin 42'si** yayımlanmış bir örnekle karşılaştırıldı ve hepsi örtüştü (✅). **112'si**
 için kaynaklarda yayımlanmış bir örnek bulunamadı (🔍 açık). Kaynakların çoğu formülü yayımlar, ama
 formülü bir metne uyguladığı bir örnek vermez. Ayrıntı:
 [doğrulama sistemi](dogrulama.md).

@@ -21,41 +21,41 @@ edited by hand.
 
 ### Turkish — 249 keys
 
-**Verification candidates — 155 features** (215 comparisons: where possible, a feature was tested against more than one published example)
+**Verification candidates — 154 features** (215 comparisons: where possible, a feature was tested against more than one published example)
 
 | Status | Features |
 |---|---|
 | ✅ match | 42 |
-| 🔍 open — no worked example in source | 113 |
+| 🔍 open — no worked example in source | 112 |
 
 
-**Not verification candidates — 94 features.** There is no published number to look for in these.
+**Not verification candidates — 95 features.** There is no published number to look for in these.
 
 | Status | Features |
 |---|---|
 | ⚪ plain definition — no source | 17 |
 | ⚫ tag ratio — not a measure | 70 |
-| 🔧 tool-specific — the application is this library's | 5 |
+| 🔧 tool-specific — the application is this library's | 6 |
 | 📐 calibrated — threshold from this library's calibration | 2 |
 
 ### English — 207 keys
 
-**Verification candidates — 140 features** (183 comparisons: where possible, a feature was tested against more than one published example)
+**Verification candidates — 139 features** (183 comparisons: where possible, a feature was tested against more than one published example)
 
 | Status | Features |
 |---|---|
 | ✅ match | 35 |
 | 🟡 documented deviation | 2 |
-| 🔍 open — no worked example in source | 103 |
+| 🔍 open — no worked example in source | 102 |
 
 
-**Not verification candidates — 67 features.** There is no published number to look for in these.
+**Not verification candidates — 68 features.** There is no published number to look for in these.
 
 | Status | Features |
 |---|---|
 | ⚪ plain definition — no source | 17 |
 | ⚫ tag ratio — not a measure | 44 |
-| 🔧 tool-specific — the application is this library's | 4 |
+| 🔧 tool-specific — the application is this library's | 5 |
 | 📐 calibrated — threshold from this library's calibration | 2 |
 
 ## The same in both languages — 199 keys
@@ -266,7 +266,7 @@ These rows do not depend on the language and give the same result in both. A key
 
 ### 🔍 Open — verifiable, not yet verified
 
-100 keys. The source published the formula or the feature but did not apply it to a text and print the result.
+99 keys. The source published the formula or the feature but did not apply it to a text and print the result.
 
 | Key | Source | Status |
 |---|---|---|
@@ -325,7 +325,6 @@ These rows do not depend on the language and give the same result in both. A key
 | `entity_person_density` | Lee & Lee (2023) p.6, §3.3.4; p.13, Table 9 (a_n_ent_person_pw) | 🔍 |
 | `entity_place_density` | Lee & Lee (2023) p.6, §3.3.4; p.13, Table 9: a_n_ent_gpe_pw + a_n_ent_loc_pw | 🔍 |
 | `entity_org_density` | Lee & Lee (2023) p.6, §3.3.4; p.13, Table 9 (a_n_ent_org_pw) | 🔍 |
-| `entity_variety_window` | not in Lee & Lee (2023): the tool's adaptation of its entity counts; the moving window comes from Covington & McFall (2010), MATTR; window 100 is the tool's choice | 🔍 |
 | `char_count` | de Vel (2000) Table 2, attribute 8 "Number of characters"; Zheng et al. (2006) Table 3, p.385, no. 1 "Total number of characters (C)" | 🔍 |
 | `digit_ratio` | de Vel et al. (2001) Table 2, p.60 "Total number of digit characters in words/C"; here digits anywhere in the text | 🔍 |
 | `punct_count` | de Vel et al. (2001) Table 2, p.60 "Total number of punctuations/C", here not divided by C | 🔍 |
@@ -373,7 +372,7 @@ These rows do not depend on the language and give the same result in both. A key
 
 ### Not verification candidates
 
-66 keys. There is no published number to look for in these.
+67 keys. There is no published number to look for in these.
 
 | Key | Source | Status |
 |---|---|---|
@@ -432,6 +431,7 @@ These rows do not depend on the language and give the same result in both. A key
 | `consonant_count` | — | ⚪ |
 | `consonant_ratio` | — | ⚪ |
 | `sent_syllable_mean` | — | ⚪ |
+| `entity_variety_window` | not in Lee & Lee (2023): this library's own adaptation of its entity counts; the moving window comes from Covington & McFall (2010), MATTR; window 100 is this library's own choice | 🔧 |
 | `punct_dash_ratio` | — | ⚪ |
 | `punct_ellipsis_ratio` | — | ⚪ |
 | `punct_paren_ratio` | — | ⚪ |

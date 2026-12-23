@@ -270,7 +270,7 @@ FEATURE_DESCRIPTIONS: dict[str, str] = {
     # ── punctuation ─────────────────────────────────────────────
     'digit_ratio': 'share of digit characters',
     'punct_comma_ratio': 'share of comma marks among all marks',
-    'punct_period_ratio': 'share of full stop marks among all marks',
+    'punct_period_ratio': 'share of period marks among all marks',
     'punct_semicolon_ratio': 'share of semicolon marks among all marks',
     'punct_exclamation_ratio': 'share of exclamation marks among all marks',
     'punct_colon_ratio': 'share of colon marks among all marks',
@@ -1272,8 +1272,9 @@ FEATURE_CITATIONS: dict[str, str] = {
         'Lee & Lee (2023) p.6, §3.3.4; p.13, Table 9: a_n_ent_gpe_pw + a_n_ent_loc_pw',
     'entity_org_density': 'Lee & Lee (2023) p.6, §3.3.4; p.13, Table 9 (a_n_ent_org_pw)',
     'entity_variety_window':
-        ("not in Lee & Lee (2023): the tool's adaptation of its entity counts; the moving window "
-         "comes from Covington & McFall (2010), MATTR; window 100 is the tool's choice"),
+        ("not in Lee & Lee (2023): this library's own adaptation of its entity counts; the moving "
+         "window comes from Covington & McFall (2010), MATTR; window 100 is this library's own "
+         "choice"),
     # ── 2026-10-07 citation search (Efe): primary sources read in tlf-kaynaklar ──
     # Dynamic group: every char_* key takes this citation (registry._citation).
     'chars':
@@ -1616,7 +1617,8 @@ BIBLIOGRAPHY: dict[str, str] = {
     'Lee & Lee (2023)':
         'Lee, B. W., & Lee, J. H.-J. (2023). LFTK: Handcrafted features in computational '
         'linguistics. In Proceedings of the 18th Workshop on Innovative Use of NLP for Building '
-        'Educational Applications (BEA 2023), 1–19. Association for Computational Linguistics.',
+        'Educational Applications (BEA 2023), 1–19. Association for Computational Linguistics. '
+        'DOI 10.18653/v1/2023.bea-1.1',
     'Liu (2008)':
         'Liu, H. (2008). Dependency distance as a metric of language comprehension '
         'difficulty. Journal of Cognitive Science, 9(2), 159–191. '

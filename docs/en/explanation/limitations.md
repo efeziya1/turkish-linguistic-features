@@ -76,7 +76,7 @@ need more comprehensive and more accurate analyzers.
 
 ### Most features have no published example
 
-Of the **155 candidate features, 42 were compared with a published example and all matched** (✅). For **113**, no
+Of the **154 candidate features, 42 were compared with a published example and all matched** (✅). For **112**, no
 published example was found in the sources (🔍 open): most sources publish a formula but
 no example of applying it to a text.
 Details: [The verification system](verification.md).

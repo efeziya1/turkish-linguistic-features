@@ -20,41 +20,41 @@ Sayılar testlerin denetlediği karşılaştırma tablosundan üretilir; rapor e
 
 ### Türkçe — 249 anahtar
 
-**Doğrulama adayı — 155 öznitelik** (215 karşılaştırma: bir öznitelik, mümkün olduğunda birden çok yayımlanmış örnekle sınanmıştır)
+**Doğrulama adayı — 154 öznitelik** (215 karşılaştırma: bir öznitelik, mümkün olduğunda birden çok yayımlanmış örnekle sınanmıştır)
 
 | Durum | Öznitelik sayısı |
 |---|---|
 | ✅ örtüşen | 42 |
-| 🔍 açık — kaynakta sayısal örnek yok | 113 |
+| 🔍 açık — kaynakta sayısal örnek yok | 112 |
 
 
-**Doğrulama adayı olmayan — 94 öznitelik.** Bunlarda aranacak yayımlanmış bir sayı yoktur.
+**Doğrulama adayı olmayan — 95 öznitelik.** Bunlarda aranacak yayımlanmış bir sayı yoktur.
 
 | Durum | Öznitelik sayısı |
 |---|---|
 | ⚪ yalın tanım — kaynak yok | 17 |
 | ⚫ etiket oranı — ölçü değil | 70 |
-| 🔧 araca özgü — uygulaması araca ait | 5 |
+| 🔧 araca özgü — uygulaması araca ait | 6 |
 | 📐 kalibre edilmiş — eşiği aracın kalibrasyonundan | 2 |
 
 ### İngilizce — 207 anahtar
 
-**Doğrulama adayı — 140 öznitelik** (183 karşılaştırma: bir öznitelik, mümkün olduğunda birden çok yayımlanmış örnekle sınanmıştır)
+**Doğrulama adayı — 139 öznitelik** (183 karşılaştırma: bir öznitelik, mümkün olduğunda birden çok yayımlanmış örnekle sınanmıştır)
 
 | Durum | Öznitelik sayısı |
 |---|---|
 | ✅ örtüşen | 35 |
 | 🟡 belgelenmiş sapma | 2 |
-| 🔍 açık — kaynakta sayısal örnek yok | 103 |
+| 🔍 açık — kaynakta sayısal örnek yok | 102 |
 
 
-**Doğrulama adayı olmayan — 67 öznitelik.** Bunlarda aranacak yayımlanmış bir sayı yoktur.
+**Doğrulama adayı olmayan — 68 öznitelik.** Bunlarda aranacak yayımlanmış bir sayı yoktur.
 
 | Durum | Öznitelik sayısı |
 |---|---|
 | ⚪ yalın tanım — kaynak yok | 17 |
 | ⚫ etiket oranı — ölçü değil | 44 |
-| 🔧 araca özgü — uygulaması araca ait | 4 |
+| 🔧 araca özgü — uygulaması araca ait | 5 |
 | 📐 kalibre edilmiş — eşiği aracın kalibrasyonundan | 2 |
 
 ## İki dilde aynı — 199 anahtar
@@ -265,7 +265,7 @@ Bu satırlar dile bağlı değildir, iki dilde aynı sonucu verir. Bir anahtarı
 
 ### 🔍 Açık — doğrulanabilir, henüz doğrulanmadı
 
-100 anahtar. Kaynak formülü ya da özniteliği yayımlamış, ama onu bir metne uygulayıp sonucunu vermemiş.
+99 anahtar. Kaynak formülü ya da özniteliği yayımlamış, ama onu bir metne uygulayıp sonucunu vermemiş.
 
 | Anahtar | Kaynak | Durum |
 |---|---|---|
@@ -324,7 +324,6 @@ Bu satırlar dile bağlı değildir, iki dilde aynı sonucu verir. Bir anahtarı
 | `entity_person_density` | Lee & Lee (2023) p.6, §3.3.4; p.13, Table 9 (a_n_ent_person_pw) | 🔍 |
 | `entity_place_density` | Lee & Lee (2023) p.6, §3.3.4; p.13, Table 9: a_n_ent_gpe_pw + a_n_ent_loc_pw | 🔍 |
 | `entity_org_density` | Lee & Lee (2023) p.6, §3.3.4; p.13, Table 9 (a_n_ent_org_pw) | 🔍 |
-| `entity_variety_window` | not in Lee & Lee (2023): the tool's adaptation of its entity counts; the moving window comes from Covington & McFall (2010), MATTR; window 100 is the tool's choice | 🔍 |
 | `char_count` | de Vel (2000) Table 2, attribute 8 "Number of characters"; Zheng et al. (2006) Table 3, p.385, no. 1 "Total number of characters (C)" | 🔍 |
 | `digit_ratio` | de Vel et al. (2001) Table 2, p.60 "Total number of digit characters in words/C"; here digits anywhere in the text | 🔍 |
 | `punct_count` | de Vel et al. (2001) Table 2, p.60 "Total number of punctuations/C", here not divided by C | 🔍 |
@@ -372,7 +371,7 @@ Bu satırlar dile bağlı değildir, iki dilde aynı sonucu verir. Bir anahtarı
 
 ### Doğrulama adayı olmayanlar
 
-66 anahtar. Bunlarda aranacak yayımlanmış bir sayı yoktur.
+67 anahtar. Bunlarda aranacak yayımlanmış bir sayı yoktur.
 
 | Anahtar | Kaynak | Durum |
 |---|---|---|
@@ -431,6 +430,7 @@ Bu satırlar dile bağlı değildir, iki dilde aynı sonucu verir. Bir anahtarı
 | `consonant_count` | — | ⚪ |
 | `consonant_ratio` | — | ⚪ |
 | `sent_syllable_mean` | — | ⚪ |
+| `entity_variety_window` | not in Lee & Lee (2023): this library's own adaptation of its entity counts; the moving window comes from Covington & McFall (2010), MATTR; window 100 is this library's own choice | 🔧 |
 | `punct_dash_ratio` | — | ⚪ |
 | `punct_ellipsis_ratio` | — | ⚪ |
 | `punct_paren_ratio` | — | ⚪ |
