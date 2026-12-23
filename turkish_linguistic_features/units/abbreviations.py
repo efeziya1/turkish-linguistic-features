@@ -33,7 +33,9 @@ Seçimin gerekçeleri satır satır ``kisaltma_inceleme.md``'de (Efe'nin incelem
 
 from __future__ import annotations
 
-__all__ = ["BITIRMEZ", "COK_PARCALI", "EN_BITIRMEZ", "EN_KUCUK_HARF", "EN_RAKAM", "TEK_PARCALI"]
+__all__ = ["BITIRMEZ", "COK_PARCALI", "EK_EN_BITIRMEZ", "EK_EN_BUYUK_HARF", "EK_EN_RAKAM",
+           "EK_EN_ROMA", "EK_TR_BITIRMEZ", "EK_TR_DOGUM_OLUM", "EK_TR_NO_EKI", "EK_TR_OR",
+           "EN_BITIRMEZ", "EN_KUCUK_HARF", "EN_RAKAM", "TEK_PARCALI"]
 
 # TDK Kısaltmalar Dizini.
 _TDK = frozenset({
@@ -129,3 +131,39 @@ EN_BITIRMEZ: frozenset[str] = frozenset({"Col.", "Capt.", "Lt.", "Sgt.", "Maj.",
                                          "Attys.", "Brig.", "Cmdr.", "Det.", "Mssrs.", "Reps.",
                                          "Sens.", "Supt.", "Comdr.", "Drs.", "Mlle.", "Mme.",
                                          "Msgr.", "Pfc.", "Sfc."})
+
+
+# ── Yeni derlemlerden eklenenler (2026-12-23, Efe) ─────────────────────
+#
+# ParlaMint 5.0 (TR ve GB) ile Türkçe ve İngilizce Vikipedi'de 0d53bb7'nin ``basic`` kuralı bu
+# kısaltmalardan sonra tümceyi yanlış yerde bitiriyordu; listeyi Efe onayladı. Parantezdeki sayı
+# taranan metinlerdeki geçiştir. Yalnız ``basic`` ve ``complex``te geçerlidir
+# (``sentences._KISALTMA_EKI``): formül kuralları (Kincaid, Çetinkaya, Anderson) yukarıdaki listelerle
+# sayar, değerleri değişmez.
+#
+# İngilizce. Hiçbir zaman bitirmez: ``hon.`` (14.224; "my hon. Friend"), ``a.k.a.`` (35), ``cf.`` (23).
+EK_EN_BITIRMEZ: frozenset[str] = frozenset({"hon.", "a.k.a.", "cf."})
+# Ardından rakam gelirse bitirmez: ``no.`` (155), ``vol.`` (96), ``ca.`` (28), ``est.`` (23), ``fl.`` (20).
+# Büyük harften önce ``no`` sözcüktür ("The answer was no. They left.").
+EK_EN_RAKAM: frozenset[str] = frozenset({"no.", "vol.", "ca.", "est.", "fl."})
+# Ardından Roma rakamı gelirse de bitirmez ("Vol. III"). Tek ``I`` alınmaz: zamirden ayrılamaz
+# ("See the second vol. I liked it.").
+EK_EN_ROMA: frozenset[str] = frozenset({"vol.", "Vol."})
+# Ardından büyük harfle başlayan sözcük gelirse bitirmez: ``Fr.`` (93; "Fr. Enraght"), ``Ste.`` ve
+# ``Sto.`` (32; "Sto. Niño").
+EK_EN_BUYUK_HARF: frozenset[str] = frozenset({"Fr.", "Ste.", "Sto."})
+#
+# Türkçe. Hiçbir zaman bitirmez: ``örn.`` ve ``çev.`` yukarıdaki listelerde var ama ardından büyük
+# harf gelince tümceyi bitiriyordu ("(örn. Audi)").
+EK_TR_BITIRMEZ: frozenset[str] = frozenset({"örn.", "Örn.", "çev.", "Çev."})
+# ``ör.`` yalnız önünde açılış ayracı, çizgi, virgül, noktalı virgül ya da iki nokta varsa bitirmez
+# ("(ör. Windows bilgisayarlar)"); ``ör`` bir eylem biçimidir ("Saçını ör. Sonra çıkalım." iki
+# tümce). Türkçe derlemlerdeki 627 geçişin 585'i bu koşula uyuyor.
+EK_TR_OR = "ör."
+# ``no.`` ile ``lu``/``lı`` arasında boşluk varsa bitirmez ("799 sıra no. lu"; ParlaMint-TR'de 1.466
+# geçiş). Bitişik ``no.lu`` zaten bölünmüyor (``_BOSLUKTA_BITER``).
+EK_TR_NO_EKI: frozenset[str] = frozenset({"lu", "lı"})
+# ``d.`` ve ``ö.`` (doğum, ölüm) yalnız harften önce açılış ayracı, çizgi, virgül ya da noktalı virgül
+# varsa ve noktadan sonra rakam geliyorsa bitirmez ("(d. 26 Kasım 1949 – ö. 2010)"). Eğik çizgi
+# koşula girmez: mecliste "50/d. 50/d" gibi madde adları var.
+EK_TR_DOGUM_OLUM: frozenset[str] = frozenset({"d.", "ö."})

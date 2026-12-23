@@ -10,11 +10,27 @@ Saf hesap; paket içinden yalnız L0'ı ve ``units``i görür.
 
 from __future__ import annotations
 
+import re
 from bisect import bisect_left, bisect_right
 
 from ..alphabet import _kucuk_harf
 from ..params import DEFAULT_PARAMS
-from .abbreviations import BITIRMEZ, COK_PARCALI, EN_BITIRMEZ, EN_KUCUK_HARF, EN_RAKAM, TEK_PARCALI
+from .abbreviations import (
+    BITIRMEZ,
+    COK_PARCALI,
+    EK_EN_BITIRMEZ,
+    EK_EN_BUYUK_HARF,
+    EK_EN_RAKAM,
+    EK_EN_ROMA,
+    EK_TR_BITIRMEZ,
+    EK_TR_DOGUM_OLUM,
+    EK_TR_NO_EKI,
+    EK_TR_OR,
+    EN_BITIRMEZ,
+    EN_KUCUK_HARF,
+    EN_RAKAM,
+    TEK_PARCALI,
+)
 from .ozel_adlar import ozel_ad_araliklari
 from .spoken_forms import kisaltma_oku, roma_sayi
 from .words import _BOS_SATIR, _MADDE_ONCESI, _sayi_tumce_sonu, strip_word_edges
@@ -113,6 +129,12 @@ _ALINTI_TEK_TUMCE = {"complex": True, "basic": False, "kincaid": False, "cetinka
 # de açık; formül kuralları kaynaklarının işaret tanımında kalır.
 _BOSLUKTA_BITER = {"complex": True, "basic": True, "kincaid": False, "cetinkaya": False,
                    "anderson": False}
+# Yeni derlemlerden eklenen kısaltmalar (2026-12-23, Efe): ``abbreviations``'daki ``EK_`` kümeleri
+# ve ``ör.``, ``no. lu``, ``d.``/``ö.`` bağlam kuralları (``_tr_ek_suruyor``,
+# ``_ingilizce_kisaltma_suruyor``). Yalnız genel kurallarda; formül kuralları kısaltmaları eskisi
+# gibi sayar.
+_KISALTMA_EKI = {"complex": True, "basic": True, "kincaid": False, "cetinkaya": False,
+                 "anderson": False}
 # Kullanıcının seçebildiği genel tümce kuralları (``FeatureParams.sentence_rule``; 2026-12-15, Efe): adı
 # yukarıdaki sözlüklerin anahtarıyla aynı. İkisi temel noktalama ve yazım kurallarını paylaşır: ``. ? ! …``,
 # kısaltma ve sayı korumaları; boş satır tümceyi bitirir (``_PARAGRAF_BITIRIR``), ayraçta yalnız
@@ -583,25 +605,62 @@ def _kisaltma_turu(surface_tokens: list[str], i: int) -> str | None:
     return "tek" if aday in TEK_PARCALI else None
 
 
-def _ingilizce_kisaltma_suruyor(surface_tokens: list[str], i: int) -> bool:
+def _ingilizce_kisaltma_suruyor(surface_tokens: list[str], i: int, ek: bool = False) -> bool:
     """``i``'deki ``.`` İngilizce listedeki bir kısaltmanın noktası ve tümce sürüyor mu (2026-12-15,
     Efe)? ``EN_BITIRMEZ``: her zaman; ``EN_RAKAM``: ardından rakam gelirse; ``EN_KUCUK_HARF``:
     ardından rakam ya da küçük harf gelirse. Araya giren ayraç ve işaret atlanır
-    (``Smith et al. (2020) found``). Harfe duyarlı."""
+    (``Smith et al. (2020) found``). Harfe duyarlı.
+
+    ``ek`` (genel kurallar, ``_KISALTMA_EKI``; 2026-12-23, Efe): ``EK_EN_BITIRMEZ`` her zaman,
+    ``EK_EN_RAKAM`` ardından rakam, ``EK_EN_ROMA`` ardından tek ``I`` dışında bir Roma rakamı,
+    ``EK_EN_BUYUK_HARF`` ardından büyük harf gelirse tümceyi sürdürür."""
     if i == 0 or surface_tokens[i] != ".":
         return False
     aday = surface_tokens[i - 1] + "."
     if aday == "al." and i >= 2 and surface_tokens[i - 2] == "et":
         aday = "et al."
-    if aday in EN_BITIRMEZ:
+    if aday in EN_BITIRMEZ or (ek and aday in EK_EN_BITIRMEZ):
         return True
     sonraki = _sonraki_sozcuk(surface_tokens, i)
     if sonraki is None:
         return False
+    if ek and ((aday in EK_EN_RAKAM and sonraki[0].isdigit())
+               or (aday in EK_EN_ROMA and sonraki != "I" and _ROMA_RAKAMI.fullmatch(sonraki))
+               or (aday in EK_EN_BUYUK_HARF and sonraki[:1].isupper())):
+        return True
     if aday in EN_RAKAM:
         return sonraki[0].isdigit()
     if aday in EN_KUCUK_HARF:
         return sonraki[0].isdigit() or (sonraki[0].isalpha() and sonraki[0].islower())
+    return False
+
+
+# Büyük harfli Roma rakamı (``III``, ``XIV``); tek ``I`` ayrıca dışarıda bırakılır (zamir).
+_ROMA_RAKAMI = re.compile(r"[IVXLCDM]+")
+# ``ör.`` ve ``d.``/``ö.`` önünde tümceyi sürdüren işaretler (2026-12-23, Efe); eğik çizgi yok.
+_OR_ONCESI = frozenset({"(", "-", "–", "—", ",", ";", ":"})
+_DOGUM_OLUM_ONCESI = frozenset({"(", "-", "–", "—", ",", ";"})
+
+
+def _tr_ek_suruyor(surface_tokens: list[str], k: int, nokta: int, aday: str) -> bool:
+    """Yeni derlemlerden eklenen Türkçe kısaltmalardan sonra tümce sürüyor mu (2026-12-23, Efe)?
+
+    ``k`` kısaltmanın tokenı, ``nokta`` noktasını taşıyan token (spaCy noktayı ayırdıysa ``k + 1``,
+    ayırmadıysa ``k``), ``aday`` noktalı kısaltma. ``EK_TR_BITIRMEZ`` (``örn.``, ``çev.``) her zaman;
+    ``ör.`` önünde açılış ayracı, çizgi, virgül, noktalı virgül ya da iki nokta varsa; ``no.``
+    ardından ``lu``/``lı`` gelirse; ``d.`` ve ``ö.`` önünde açılış ayracı, çizgi, virgül ya da
+    noktalı virgül varsa ve ardından rakam gelirse sürdürür. Yalnız genel kurallarda
+    (``_KISALTMA_EKI``)."""
+    if aday in EK_TR_BITIRMEZ:
+        return True
+    once = surface_tokens[k - 1] if k >= 1 else ""
+    if aday == EK_TR_OR:
+        return once in _OR_ONCESI
+    if aday == "no.":
+        return nokta + 1 < len(surface_tokens) and surface_tokens[nokta + 1] in EK_TR_NO_EKI
+    if aday in EK_TR_DOGUM_OLUM and once in _DOGUM_OLUM_ONCESI:
+        sonraki = _sonraki_sozcuk(surface_tokens, nokta)
+        return sonraki is not None and sonraki[0].isdigit()
     return False
 
 
@@ -704,7 +763,8 @@ def _sinirlar(surface_tokens: list[str], isaretler: str, lang: str,
               bitisik: frozenset[int] = frozenset(),
               boslukta_biter: bool = False,
               ayrac_tumcesi: bool = False,
-              adlar: frozenset[int] | None = None) -> tuple[list[int], bool]:
+              adlar: frozenset[int] | None = None,
+              kisaltma_eki: bool = False) -> tuple[list[int], bool]:
     """Cümle bitiren işaret tokenlarının indeksleri ve metnin açık cümleyle bitip bitmediği.
 
     ``dogrudan_konusma``: tırnak içindeki doğrudan konuşma küçük harfle sürüyorsa tümce bitmez
@@ -724,7 +784,8 @@ def _sinirlar(surface_tokens: list[str], isaretler: str, lang: str,
     (``_BOSLUKTA_BITER``, ``_bosluksuz_sinirlar``);
     ``bitisik``: sonraki tokena boşluksuz bitişik tokenların indeksleri (``_metin_bilgisi``).
     ``adlar``: ayraçta tek işaretten sonra gelen büyük harfli sözcüklerden ad olanlar
-    (``_ad_tokenlari``); None ise büyük harf ayraçtan sonra tümceyi bitirmez."""
+    (``_ad_tokenlari``); None ise büyük harf ayraçtan sonra tümceyi bitirmez.
+    ``kisaltma_eki``: yeni derlemlerden eklenen kısaltmalar (``_KISALTMA_EKI``)."""
     sinirlar: list[int] = []
     acik = False
     onceki = ""
@@ -762,7 +823,9 @@ def _sinirlar(surface_tokens: list[str], isaretler: str, lang: str,
                     pass  # virgülden önceki nokta tümce bitirmez (aşağıda)
                 elif lang == "tr" and "." in isaretler and _kucuk_harfli_kisaltma(token):
                     sonraki = _sonraki_sozcuk(surface_tokens, i)
-                    if sonraki is not None and _baslik_harfli(sonraki):
+                    if sonraki is not None and _baslik_harfli(sonraki) and not (
+                            kisaltma_eki and _tr_ek_suruyor(surface_tokens, i, i,
+                                                             token.rsplit("-", 1)[-1])):
                         sinirlar.append(i)
                         acik = False
                 # spaCy keeps "1953." as one token, so its dot never reaches the check below.
@@ -806,6 +869,10 @@ def _sinirlar(surface_tokens: list[str], isaretler: str, lang: str,
                                                            sonraki, daha_onceki=daha_onceki):
                     continue
             paragraf_sonu = i in paragraflar
+            if (kisaltma_eki and lang == "tr" and token == "." and not paragraf_sonu and i >= 1
+                    and _tr_ek_suruyor(surface_tokens, i - 1, i,
+                                       surface_tokens[i - 1].rsplit("-", 1)[-1] + ".")):
+                continue
             if (lang == "tr" and token == "." and not paragraf_sonu
                     and kisaltma_oku(onceki) is not None):
                 sonraki = _sonraki_sozcuk(surface_tokens, i)
@@ -829,7 +896,7 @@ def _sinirlar(surface_tokens: list[str], isaretler: str, lang: str,
                             sonraki[0].isalpha() and sonraki[0].islower())):
                         continue
             if (lang == "en" and token == "." and not paragraf_sonu
-                    and _ingilizce_kisaltma_suruyor(surface_tokens, i)):
+                    and _ingilizce_kisaltma_suruyor(surface_tokens, i, kisaltma_eki)):
                 continue
         elif kosullu and any(c in kosullu for c in token):
             if not _yeni_cumle_basliyor(surface_tokens[i + 1] if i + 1 < len(surface_tokens) else None):
@@ -851,7 +918,8 @@ def cumle_sayisi(surface_tokens: list[str], isaretler: str, lang: str, kosullu: 
                  dogrudan_konusma: bool = False, kucuk_harf_surer: bool = False,
                  metin: str | None = None, paragraf_biter: bool = False,
                  ayrac_isareti: bool = False, alinti_tek_tumce: bool = False,
-                 boslukta_biter: bool = False, ayrac_tumcesi: bool = False) -> int:
+                 boslukta_biter: bool = False, ayrac_tumcesi: bool = False,
+                 kisaltma_eki: bool = False) -> int:
     """``isaretler``den biriyle biten cümle sayısı; işaretsiz biten metin +1.
 
     Ardışık işaret tokenları (``?!``, ``."``) tek sınırdır. spaCy'nin tek token
@@ -884,6 +952,8 @@ def cumle_sayisi(surface_tokens: list[str], isaretler: str, lang: str, kosullu: 
     ``_ALINTI_TEK_TUMCE``); düz tırnaklar için ``metin`` gerekir.
     ``boslukta_biter``: boşluk biriminin içinde tümce bitmez (``basic`` ve ``complex``,
     ``_BOSLUKTA_BITER``); ``metin`` gerekir.
+    ``kisaltma_eki``: yeni derlemlerden eklenen kısaltmalar (``basic`` ve ``complex``,
+    ``_KISALTMA_EKI``).
     """
     acilislar, paragraflar, satirlar, bitisik = (
         _metin_bilgisi(metin, surface_tokens) if metin is not None
@@ -893,7 +963,7 @@ def cumle_sayisi(surface_tokens: list[str], isaretler: str, lang: str, kosullu: 
     sinirlar, acik = _sinirlar(surface_tokens, isaretler, lang, kosullu, dogrudan_konusma,
                                kucuk_harf_surer, acilislar, paragraflar, paragraf_biter, satirlar,
                                ayrac_isareti, alinti_tek_tumce, bitisik, boslukta_biter,
-                               ayrac_tumcesi, adlar)
+                               ayrac_tumcesi, adlar, kisaltma_eki)
     return len(sinirlar) + (1 if acik else 0)
 
 
@@ -921,7 +991,7 @@ def kural_cumleleri(surface_tokens: list[str], lang: str,
                             _KUCUK_HARF_SURER[kume], acilislar, paragraflar,
                             _PARAGRAF_BITIRIR[kume], satirlar, _AYRAC_ISARETI[kume],
                             _ALINTI_TEK_TUMCE[kume], bitisik, _BOSLUKTA_BITER[kume],
-                            _AYRAC_TUMCESI[kume], adlar)
+                            _AYRAC_TUMCESI[kume], adlar, _KISALTMA_EKI[kume])
     n = len(surface_tokens)
     cumleler: list[list[str]] = []
     bas = 0

@@ -532,3 +532,73 @@ def test_ayrac_kurali_uc_yolda_ayni(monkeypatch, kume):
     assert len(cagri) == len(extractor) == _sayim(st, kume, "tr", p.raw_text) == 3
     assert "\u00ad" not in p.raw_text
     assert giden and all(m == p.raw_text for m in giden)
+
+
+# ── Yeni derlemlerden eklenen kısaltmalar (2026-12-23, Efe) ─────────────────────────────
+
+@tr_model
+@pytest.mark.en_model
+@pytest.mark.parametrize("lang, metin, beklenen", [
+    # 1. İngilizce, hiçbir zaman bitirmez
+    ("en", "I thank my hon. Friend for that.", 1),
+    ("en", "Robert Smith a.k.a. The Bull won.", 1),
+    ("en", "See the data (cf. Table 2) for details.", 1),
+    # 2. ardından rakam
+    ("en", "They lived at no. 10 Downing Street.", 1),
+    ("en", "See vol. 3 of the series.", 1),
+    ("en", "It was built ca. 1500 by monks.", 1),
+    ("en", "The club, est. 1890, is old.", 1),
+    ("en", "The poet (fl. 1200) wrote this.", 1),
+    ("en", "The answer was no. They left.", 2),          # olumsuz: büyük harften önce no sözcük
+    # 3. ardından Roma rakamı; tek I zamirdir
+    ("en", "See Vol. III for details.", 1),
+    ("en", "See vol. III for details.", 1),
+    ("en", "See the second vol. I liked it.", 2),       # olumsuz
+    # 4. ardından büyük harf
+    ("en", "We met Fr. Enraght there.", 1),
+    ("en", "The church of Ste. Anne stood.", 1),
+    ("en", "The feast of Sto. Niño began.", 1),
+    ("en", "We met fr. Enraght there.", 2),             # olumsuz: harfe duyarlı
+    ("en", "We paid 5 Fr. 3 more came.", 2),            # olumsuz: yalnız büyük harften önce
+    # 5. Türkçe, hiçbir zaman bitirmez
+    ("tr", "Bazı markalar (örn. Audi) pahalı.", 1),
+    ("tr", "Kitap (çev. Ahmet Cemal) basıldı.", 1),
+    ("tr", "Örn. Ali geldi.", 1),
+    ("tr", "Elma, armut vb. Sonra eve döndük.", 2),     # olumsuz: öbür kısaltmalar değişmez
+    # 6. ör. yalnız ayraç, çizgi, virgül, noktalı virgül ya da iki noktadan sonra
+    ("tr", "Bazı aygıtlar (ör. Windows bilgisayarlar) yavaş.", 1),
+    ("tr", "Bazı aygıtlar, ör. Windows bilgisayarlar, yavaş.", 1),
+    ("tr", "Saçını ör. Sonra çıkalım.", 2),             # olumsuz: eylem
+    # 7. no. lu
+    ("tr", "Karar 799 sıra no. lu yazıdır.", 1),
+    ("tr", "Bu sıra no. Lütfen bekleyin.", 2),          # olumsuz
+    # 8. d. ve ö.: önde ayraç, çizgi, virgül ya da noktalı virgül, ardından rakam
+    ("tr", "Şair (d. 26 Kasım 1949 – ö. 2010) yazdı.", 1),
+    ("tr", "Madde 50/d. 50/d, yüksek lisans.", 2),      # olumsuz: eğik çizgi koşula girmez
+    ("tr", "Ali d. 1950'de doğdu.", 2),                 # olumsuz: önde işaret yok
+    ("tr", "Ve ö. 2010 yılında öldü.", 2),              # olumsuz: önde işaret yok
+])
+def test_yeni_kisaltmalar_iki_kuralda(lang, metin, beklenen):
+    """ParlaMint 5.0 ve Vikipedi'den eklenen kısaltmalar; basic ve complex aynı (2026-12-23, Efe)."""
+    for p in (BASIC, COMPLEX):
+        assert len(tlf.text_units(metin, lang=lang, params=p)["sentences"]) == beklenen, p
+
+
+@tr_model
+def test_dogum_olum_rakam_gelmezse_degismez():
+    """``d.`` ardından rakam gelmezse eski davranış: basic 2, complex ayraçtaki tümceyi ayırmaz."""
+    metin = "Şair (d. Ankara'da) yazdı."
+    assert len(tlf.text_units(metin, params=BASIC)["sentences"]) == 2
+    assert len(tlf.text_units(metin, params=COMPLEX)["sentences"]) == 1
+
+
+@pytest.mark.en_model
+@pytest.mark.parametrize("metin", ["I thank my hon. Friend for that.", "Robert Smith a.k.a. The Bull won."])
+def test_yeni_kisaltmalar_formul_kurallarini_degistirmez(metin):
+    """Kincaid ve Anderson kuralları kısaltmaları eskisi gibi sayar: ikisi de 2 tümce."""
+    import spacy
+
+    from turkish_linguistic_features.features.readability import _sayim
+    tokenlar = [t.text for t in spacy.load("en_core_web_sm").tokenizer(metin)]
+    assert _sayim(tokenlar, "kincaid", "en", metin) == 2
+    assert _sayim(tokenlar, "anderson", "en", metin) == 2

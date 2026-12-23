@@ -133,6 +133,10 @@ against 0.4.0. `FeatureParams(sentence_rule="complex")` is the closest to the ru
 - **A blank line after a number and its dot** ends the sentence in the word rule too (Turkish):
   `ekle, 20.` and a blank line is read `yirmi`, not `yirminci`, as the sentence rule already
   ended the sentence there. A single line break (`3.` ↵ `kat`) still reads an ordinal.
+- **More abbreviations do not end a sentence** (`basic` and `complex`; the formula rules are
+  unchanged): English `hon.`, `a.k.a.`, `cf.`; `no.`, `vol.`, `ca.`, `est.`, `fl.` before a digit;
+  `Vol. III`; `Fr.`, `Ste.`, `Sto.` before a capital. Turkish `örn.`, `çev.`; `(ör. Windows)`;
+  `sıra no. lu`; `(d. 26 Kasım 1949 – ö. 2010)`.
 - The docstrings of `analyze` and `_extract_features` give the current key counts
   (Turkish 240, English 202).
 

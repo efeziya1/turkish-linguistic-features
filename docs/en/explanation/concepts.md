@@ -237,6 +237,18 @@ of the corpus and have a few known errors. The table below gives the result of b
       (`St. Petersburg`, `St. Joseph Lisesi`). Neither do titles: `Prof.`, `Doç.`,
       `Arş. Gör.`, `Öğr. Gör.`, `Yrd. Doç.`, `Opr.` (`Arş. Gör. Ali geldi.`).
 
+    In the two general rules (`basic`, `complex`), four more rules apply to Turkish. The formula
+    rules do not use them.
+
+    - **`örn.` and `çev.`** do not end a sentence even before a capital (`(örn. Audi)`).
+    - **`ör.`** does not end a sentence after an opening bracket, a dash, a comma, a semicolon or a
+      colon (`(ör. Windows bilgisayarlar)`). `ör` can also be a verb, so elsewhere it ends the
+      sentence (`Saçını ör. Sonra çıkalım.` is two sentences).
+    - **`no.`** does not end a sentence when `lu` or `lı` follows after a space (`799 sıra no. lu`).
+    - **`d.` and `ö.`** (born, died) do not end a sentence after an opening bracket, a dash, a comma
+      or a semicolon when a digit follows (`(d. 26 Kasım 1949 – ö. 2010)`). A slash does not count
+      (`50/d. 50/d` is two sentences).
+
     A blank line after the dot of an abbreviation ends the sentence.
 
     In English, abbreviations that spaCy keeps together with their dot (`Dr.`, `Jan.`) do not end
@@ -250,6 +262,15 @@ of the corpus and have a few known errors. The table below gives the result of b
       (`No. 97`); before a capital `no` is a word (`Surprised, no. He left.`).
     - **Titles and ranks** (`Col.`, `Capt.`, `Lt.`, `Sgt.`, `Maj.`, `Adm.`, `Cpl.`, `Pvt.`, `Hon.`)
       do not end a sentence (`Col. Robert McCormick`).
+
+    In the two general rules, four more rules apply to English. The formula rules do not use them.
+
+    - **`hon.`, `a.k.a.`, `cf.`** do not end a sentence (`my hon. Friend`).
+    - **`no.`, `vol.`, `ca.`, `est.`, `fl.`** do not end a sentence before a digit (`ca. 1500`).
+    - **`vol.` and `Vol.`** do not end a sentence before a Roman numeral either (`Vol. III`). A
+      single `I` is left out, because it cannot be told from the pronoun (`See the second vol. I
+      liked it.` is two sentences).
+    - **`Fr.`, `Ste.`, `Sto.`** do not end a sentence before a capital (`Fr. Enraght`).
 
     A number after the dot of an abbreviation is not a list number. `See Fig. 3. Next.` is two
     sentences.
@@ -309,7 +330,8 @@ formula is computed the way its source computed it.
 Of the formulas in the table, those with a sentence rule of their own (Çetinkaya-Uzun, Flesch,
 Flesch-Kincaid, RIX) do not use the rules for a lowercase word and for the end of a paragraph.
 RIX's source sets its own rule for direct speech. The abbreviation rules, `St.`, the dot before
-a comma and the blank line after an abbreviation apply in these formulas too.
+a comma and the blank line after an abbreviation apply in these formulas too, except the
+abbreviation rules that hold only in the general rules ([Sentence](#sentence)).
 
 The word length in letters (`word_letter_mean`) is computed the same way (Mendenhall 1887,
 p.239). The word length in characters (`word_len_mean`) counts every word and every

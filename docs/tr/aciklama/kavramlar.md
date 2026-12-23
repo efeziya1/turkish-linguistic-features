@@ -237,6 +237,18 @@ Aşağıdaki tabloda iki kuralın sonucu yan yana verilmiştir.
       (`St. Petersburg`, `St. Joseph Lisesi`). Unvanlar da öyledir: `Prof.`, `Doç.`,
       `Arş. Gör.`, `Öğr. Gör.`, `Yrd. Doç.`, `Opr.` (`Arş. Gör. Ali geldi.`).
 
+    Genel iki kuralda (`basic`, `complex`) Türkçe için dört kural daha vardır. Formül kuralları
+    bunları uygulamaz.
+
+    - **`örn.` ve `çev.`** ardından büyük harf gelse de tümce bitirmez (`(örn. Audi)`).
+    - **`ör.`** önünde açılış ayracı, çizgi, virgül, noktalı virgül ya da iki nokta varsa tümce
+      bitirmez (`(ör. Windows bilgisayarlar)`). `ör` bir eylem de olabildiği için öbür yerlerde
+      tümce biter (`Saçını ör. Sonra çıkalım.` iki tümcedir).
+    - **`no.`** ardından boşlukla `lu` ya da `lı` gelirse tümce bitirmez (`799 sıra no. lu`).
+    - **`d.` ve `ö.`** (doğum, ölüm) önünde açılış ayracı, çizgi, virgül ya da noktalı virgül varsa
+      ve ardından rakam geliyorsa tümce bitirmez (`(d. 26 Kasım 1949 – ö. 2010)`). Eğik çizgi bu
+      koşula girmez (`50/d. 50/d` iki tümcedir).
+
     Kısaltmanın noktasından sonra boş satır geliyorsa tümce biter.
 
     İngilizcede spaCy'nin noktasıyla birlikte tek parça tuttuğu kısaltmalar (`Dr.`, `Jan.`)
@@ -249,6 +261,14 @@ Aşağıdaki tabloda iki kuralın sonucu yan yana verilmiştir.
       (`No. 97`); büyük harften önce `no` bir sözcüktür (`Surprised, no. He left.`).
     - **Unvan ve rütbeler** (`Col.`, `Capt.`, `Lt.`, `Sgt.`, `Maj.`, `Adm.`, `Cpl.`, `Pvt.`, `Hon.`)
       tümce bitirmez (`Col. Robert McCormick`).
+
+    Genel iki kuralda İngilizce için de dört kural daha vardır. Formül kuralları bunları uygulamaz.
+
+    - **`hon.`, `a.k.a.`, `cf.`** tümce bitirmez (`my hon. Friend`).
+    - **`no.`, `vol.`, `ca.`, `est.`, `fl.`** ardından rakam gelirse tümce bitirmez (`ca. 1500`).
+    - **`vol.` ve `Vol.`** ardından Roma rakamı gelirse de tümce bitirmez (`Vol. III`). Tek `I`
+      zamirden ayrılamadığı için bu kurala girmez (`See the second vol. I liked it.` iki tümcedir).
+    - **`Fr.`, `Ste.`, `Sto.`** ardından büyük harf gelirse tümce bitirmez (`Fr. Enraght`).
 
     Kısaltmanın noktasından sonra gelen sayı liste numarası sayılmaz. `See Fig. 3. Next.` iki
     tümcedir.
@@ -309,7 +329,8 @@ kaynağın hesapladığı biçimde hesaplanır.
 Tablodaki formüllerden kendi tümce kuralı olanlarda (Çetinkaya-Uzun, Flesch, Flesch-Kincaid,
 RIX) küçük harfin tümceyi sürdürmesi ve paragraf sonu kuralları uygulanmaz. RIX'in kaynağı
 doğrudan konuşma için kendi kuralını koyar. Kısaltma kuralları, `St.`, virgülden önceki nokta
-ve kısaltmadan sonraki boş satır bu formüllerde de geçerlidir.
+ve kısaltmadan sonraki boş satır bu formüllerde de geçerlidir. Yalnız genel kurallarda geçerli
+olan kısaltma kuralları bunun dışındadır ([Kısaltmalar](#tumce)).
 
 Harfle ölçülen sözcük uzunluğu (`word_letter_mean`) da aynı biçimde hesaplanır
 (Mendenhall 1887, s.239). Karakterle ölçülen sözcük uzunluğu (`word_len_mean`) ise

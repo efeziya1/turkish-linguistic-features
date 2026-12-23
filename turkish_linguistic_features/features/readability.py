@@ -50,6 +50,7 @@ from ..units.sentences import (
     _CUMLE_KOSULLU,
     _CUMLE_SONU,
     _DOGRUDAN_KONUSMA,
+    _KISALTMA_EKI,
     _KUCUK_HARF_SURER,
     _PARAGRAF_BITIRIR,
     VARSAYILAN_KURAL,
@@ -84,14 +85,15 @@ _DK_HECE_UST = 3              # sözcük başına hece
 def _sayim(surface_tokens: list[str], kume: str, lang: str, metin: str | None = None) -> int:
     """Adlandırılmış kuralla cümle sayısı (``_CUMLE_SONU`` + ``_CUMLE_KOSULLU``,
     ``_DOGRUDAN_KONUSMA``, ``_KUCUK_HARF_SURER``, ``_PARAGRAF_BITIRIR``, ``_AYRAC_ISARETI``,
-    ``_AYRAC_TUMCESI``, ``_ALINTI_TEK_TUMCE``, ``_BOSLUKTA_BITER``). ``metin`` düz tırnakların yönü, paragraf
-    sınırları ve boşluk birimleri için."""
+    ``_AYRAC_TUMCESI``, ``_ALINTI_TEK_TUMCE``, ``_BOSLUKTA_BITER``, ``_KISALTMA_EKI``). ``metin`` düz
+    tırnakların yönü, paragraf sınırları ve boşluk birimleri için."""
     return cumle_sayisi(surface_tokens, _CUMLE_SONU[kume], lang, _CUMLE_KOSULLU[kume],
                         _DOGRUDAN_KONUSMA[kume], _KUCUK_HARF_SURER[kume], metin,
                         _PARAGRAF_BITIRIR[kume], ayrac_isareti=_AYRAC_ISARETI[kume],
                         alinti_tek_tumce=_ALINTI_TEK_TUMCE[kume],
                         boslukta_biter=_BOSLUKTA_BITER[kume],
-                        ayrac_tumcesi=_AYRAC_TUMCESI[kume])
+                        ayrac_tumcesi=_AYRAC_TUMCESI[kume],
+                        kisaltma_eki=_KISALTMA_EKI[kume])
 
 
 def _hecelenen(heceler_sirayla: list[int | None]) -> list[int]:
