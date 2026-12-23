@@ -1,4 +1,4 @@
-"""Öznitelik registry — 220 statik anahtarın tek doğruluk kaynağı (T19).
+"""Öznitelik registry — 225 statik anahtarın tek doğruluk kaynağı (T19).
 
 ``describe_feature(key)`` bir anahtar hakkında bilinen her şeyi tek çağrıda
 döndürür: ne ölçtüğü, nasıl hesaplandığı, hangi ölçekte olduğu, hangi
@@ -6,10 +6,10 @@ döndürür: ne ölçtüğü, nasıl hesaplandığı, hangi ölçekte olduğu, h
 kadar metin gerektirdiği ve künyesi. Kullanıcı üç ayrı sözlüğe bakmak zorunda
 kalmasın diye tek giriş noktası budur.
 
-Taban şema **TR 244 · EN 202**: 220 statik anahtardan dile özgü olanlar (TR 212, EN 170)
+Taban şema **TR 249 · EN 207**: 225 statik anahtardan dile özgü olanlar (TR 217, EN 175)
 + iki dilde aynı 32 ``char_*``.
 ``custom_ngrams`` istenmedikçe anahtar üretmez, bu yüzden toplama girmez.
-14 grup = 12 statik + 2 önekle eşleşen: ``chars`` (her zaman aynı 32 harf) ve
+15 grup = 13 statik + 2 önekle eşleşen: ``chars`` (her zaman aynı 32 harf) ve
 ``custom_ngrams`` (kullanıcının verdiği dizilere göre; tek gerçekten dinamik grup).
 
 Metin tabloları ``_registry_texts.py``'de — orası veri, burası yapı ve mantık
@@ -54,6 +54,7 @@ GROUP_LABELS: dict[str, str] = {
     "phonological": "Phonological features",
     "readability": "Readability",
     "cohesion": "Cohesion",
+    "entities": "Named entities",
     "punctuation": "Punctuation & orthography",
     "chars": "Character frequencies",
     "custom_ngrams": "User-defined n-grams",
@@ -149,6 +150,10 @@ STATIC_GROUP_KEYS: dict[str, tuple[str, ...]] = {
     "cohesion": (
         'tfidf_similarity', 'berturk_similarity', 'kalyoncu_coherence',
     ),
+    "entities": (
+        'entity_density', 'entity_person_density', 'entity_place_density', 'entity_org_density',
+        'entity_variety_window',
+    ),
     "punctuation": (
         'char_count', 'digit_ratio', 'punct_count', 'punct_comma_ratio', 'punct_period_ratio',
         'punct_semicolon_ratio',
@@ -174,7 +179,7 @@ _CUMLE = ("raw_text", "surface_tokens")
 _ETIKET = ("raw_text", "surface_tokens", "pos_data")
 _LEMMA = ("raw_text", "surface_tokens", "lemma_tokens", "pos_data")
 
-# Grubun varsayılanı — 14'ünün hepsi burada olmak zorunda.
+# Grubun varsayılanı — 15'inin hepsi burada olmak zorunda.
 GROUP_INPUTS: dict[str, tuple[str, ...]] = {
     "lexical": _METIN,
     "frequency_structure": _LEMMA,
@@ -187,6 +192,8 @@ GROUP_INPUTS: dict[str, tuple[str, ...]] = {
     "phonological": _METIN,
     "readability": _CUMLE,
     "cohesion": _LEMMA,
+    # adlar: Türkçede Akana, İngilizcede spaCy'nin ``ner``'i; sözcük ham metinden
+    "entities": ("raw_text", "entities"),
     "punctuation": _METIN,
     "chars": _METIN,
     # türev eşleme biçimbirimleri okur
@@ -247,7 +254,7 @@ SCALES: frozenset[str] = frozenset({
     "ratio_0_1", "nats", "length", "count", "score",
 })
 
-# Her grubun varsayılanı — 14'ünün hepsi burada olmak zorunda.
+# Her grubun varsayılanı — 15'inin hepsi burada olmak zorunda.
 GROUP_SCALES: dict[str, str] = {
     "lexical": "ratio_0_1",
     "frequency_structure": "ratio_0_1",
@@ -260,6 +267,7 @@ GROUP_SCALES: dict[str, str] = {
     "phonological": "ratio_0_1",
     "readability": "score",
     "cohesion": "score",
+    "entities": "ratio_0_1",
     "punctuation": "ratio_0_1",
     "chars": "ratio_0_1",
     "custom_ngrams": "count",
@@ -379,6 +387,7 @@ FEATURE_PARAMS: dict[str, tuple[str, ...]] = {
     **dict.fromkeys(("kalyoncu_ttr", "kalyoncu_k1", "kalyoncu_k2", "kalyoncu_k3"),
                     ("kalyoncu_ttr_window",)),
     **dict.fromkeys(("berturk_similarity", "kalyoncu_coherence"), ("berturk",)),
+    "entity_variety_window": ("entity_window",),
 }
 
 

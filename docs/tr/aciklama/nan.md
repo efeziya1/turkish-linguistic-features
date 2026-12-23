@@ -22,10 +22,10 @@ len(kisa), len(nan_olan)
 ```
 
 ```text
-(244, 51)
+(249, 52)
 ```
 
-244 öznitelikten **51'i** `nan`'dır. Örnekler:
+249 öznitelikten **52'si** `nan`'dır. Örnekler:
 
 ```text
 ['aspect_imp_ratio', 'aspect_perf_ratio', 'aspect_prog_ratio', 'dugast_u',
@@ -70,6 +70,9 @@ eylemlerin zaman ve görünüş oranları hesaplanamaz.
 Metinde hiç noktalama işareti yoksa `punct_…_ratio` öznitelikleri hesaplanamaz.
 Tek tümcelik metinde komşu tümce yoktur. `tfidf_similarity`, `berturk_similarity` ve
 `kalyoncu_coherence` bu yüzden `nan` olur.
+Metinde hiç kişi, yer ya da kurum adı yoksa ad yoğunlukları `nan` değil 0'dır. Sayım yapılmış ve
+hiç ad bulunmamıştır. `entity_variety_window` ise pencerenin iki katından (200 sözcük) kısa metinde
+`nan` olur.
 
 ### 3. İsteğe bağlı bir paket kurulu değil
 

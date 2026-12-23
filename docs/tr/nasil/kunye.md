@@ -98,7 +98,7 @@ sözlükbirim sayısı" demektir.
 Bir dış etiket şemasının kategorisini sayan anahtarların künyesi ise `None` değildir.
 Örneğin `case_loc_ratio`'nun künyesi UD'dir, etiketi spaCy verir.
 
-Türkçedeki 244 anahtarın **17'sinin** künyesi yoktur.
+Türkçedeki 249 anahtarın **17'sinin** künyesi yoktur.
 
 ## Kaynakçayı oluşturmak
 
@@ -113,7 +113,7 @@ for r in sorted(kaynaklar):
     print(r)
 ```
 
-Bu yalnız **kullanılan** özniteliklerin kaynakçasını verir — 71
+Bu yalnız **kullanılan** özniteliklerin kaynakçasını verir — 72
 eserin tamamını değil.
 
 ## Sayı gerçekten tutuyor mu

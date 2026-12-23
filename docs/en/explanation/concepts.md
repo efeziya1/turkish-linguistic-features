@@ -5,11 +5,11 @@
 A **feature** is a measurable property of a text. Mean sentence length (`sent_len_mean`), the
 type-token ratio (`ttr`) and the Ateşman readability score (`atesman`) are features.
 
-By the kind of source they rest on, the 244 Turkish features fall into five types:
+By the kind of source they rest on, the 249 Turkish features fall into five types:
 
 | Type | Count | What | Example |
 |---|---:|---|---|
-| **Literature measure** | 150 | A measure proposed in the literature; it has a citation | `mattr`, `mtld`, `atesman` |
+| **Literature measure** | 155 | A measure proposed in the literature; it has a citation | `mattr`, `mtld`, `atesman` |
 | **Tag ratio** | 70 | The share of a tag that spaCy or Akana gives to words; the citation points at the scheme that defines the tag, not at a measure | `pos_noun_ratio` (Universal Dependencies), `akana_case_loc_ratio` (Akana) |
 | **Plain definition** | 17 | Not based on a named measure in the literature; no citation | `question_sent_ratio`: the share of sentences ending in a question mark |
 | **Tool-specific** | 5 | The formula or the concept comes from the literature; the measure and what it is applied to are this tool's decision | `sent_len_entropy`: Shannon entropy applied to sentence lengths; `harmony_rounding_ratio`: the share of words that follow the rounding harmony rule |
@@ -44,7 +44,7 @@ length is `punct_char_ratio` (punctuation marks / characters).
 
 ## Group
 
-Features are organized into 13 groups (14 with the `ngram_*` keys created when
+Features are organized into 14 groups (15 with the `ngram_*` keys created when
 you pass `custom_ngrams`). A group serves both to organize and to select: you can compute
 only the groups you need.
 
@@ -436,6 +436,32 @@ downloaded once ([Getting started](../getting-started.md)). Without them, `bertu
 model are installed, BERTurk slows down every analysis. `FeatureParams(berturk=False)` turns it
 off.
 
+### Person, place and organization names
+
+The `entities` group measures how often a text names people, places and organizations. In
+Turkish the names come from Akana's named-entity recognizer, in English from spaCy's (`ner`). In
+English, places are spaCy's GPE (countries, cities) and LOC (mountains, rivers and the like) taken
+together. Other types, such as dates, money and numbers, are not counted.
+
+- `entity_density` is the number of names per word. `entity_person_density`,
+  `entity_place_density` and `entity_org_density` give the same rate by type. Every mention
+  counts.
+- A name of several words counts once. `Mustafa Kemal Atatürk 1919'da Samsun'a çıktı.` has two
+  names, a person and a place. `Kurtuluş mücadelesi bu kentte başladı.` has none, since "kent"
+  (city) is a common noun.
+- `entity_variety_window` measures how many different names a stretch of the text brings in. A
+  window of 100 words slides through the text one word at a time. In each window the different
+  names are counted and divided by the window size, and the output is the mean of these rates. A
+  name falls in the window of its first word. The same name counts once in a window, even when it
+  is tagged with different types. In English, a leading "the" and a final "'s" are dropped for
+  this comparison. `FeatureParams(entity_window=...)` changes the window size. When the text is
+  shorter than twice the window, the value is `nan`.
+
+The densities rest on the entity counts of Lee and Lee (2023, p.6 and p.13). Their total does not
+filter by type, and their type list also has dates, money and numbers. This tool counts only
+person, place and organization names. `entity_variety_window` is not in the source; it is the
+tool's adaptation. The moving window comes from MATTR (Covington and McFall 2010).
+
 ## The pipeline
 
 When you call `analyze`, the text goes through four stages:
@@ -449,7 +475,7 @@ morpheme analysis · Turkish lemmas · proper nouns
    ↓  3. the tool's own rules
 word and sentence boundaries; each word takes its tags from its own token
    ↓  4. feature calculators
-244 numbers (202 in English)
+249 numbers (207 in English)
 ```
 
 Akana is a Turkish morphological analyzer: a port of Zemberek's rules, written in Rust and

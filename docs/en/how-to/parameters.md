@@ -1,7 +1,7 @@
 # Change the thresholds
 
 Window sizes, thresholds and sample counts live in `FeatureParams`. These are the
-parameters; the tool has 24, and you can change all of them.
+parameters; the tool has 25, and you can change all of them.
 
 ## Usage
 
@@ -55,6 +55,7 @@ columns ([Threshold calibration](../../threshold-calibration.md)).
 | `max_parse_depth` | 20 | `parse_depth_mean` |
 | `sentence_rule` | `basic` | every feature that rests on sentences ([Sentence rule](#sentence-rule)) |
 | `berturk` | `True` | `berturk_similarity`, `kalyoncu_coherence` |
+| `entity_window` | 100 | `entity_variety_window` |
 
 `akana_verb_suffix_diversity` draws 10 verbs at random from the text, counts the different
 morphemes among them, and averages this count over many draws. The three `verb_suffix_*`

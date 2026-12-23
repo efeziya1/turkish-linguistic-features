@@ -6,6 +6,7 @@ from dataclasses import dataclass
 
 Morpheme = tuple[str, str, bool]      # (etiket, yüzey_ek, türetimsel_mi)
 DepToken = tuple[int, str, str, int]  # (index, pos, deprel, head_index)
+Entity = tuple[int, int, str]         # (başlangıç, bitiş, "PER" | "LOC" | "ORG"), ham metinde
 
 # Why bu sıra: etiket POZISYON 0'da. Tüm etiket eşleşmeli öznitelik
 # fonksiyonları `m[0]`dan okuyor (`if m[0] == "A3pl"`). Ters yazılırsa
@@ -39,6 +40,10 @@ class ProcessedText:
     # Türkçe: kalıplaşmış tek parça çözümlenen türcenin çekimli okumalarının kökleri
     # (``içinde`` → ``("iç",)``), ``surface_tokens`` ile hizalı; öteki türcelerde boş demet.
     inflected_roots:     tuple[tuple[str, ...], ...] = ()
+    # Kişi, yer ve kurum adları; konumlar ``raw_text``'te (görünmezler silinmiş metin). Türkçe
+    # Akana'dan, İngilizce spaCy'nin ``ner``'inden, yalnız istenince; istenmediyse None
+    # (2026-12-23, Efe). ``to_dict``'te yok: ``analyze`` ``entities=`` diye ayrıca verir.
+    entities:            tuple[Entity, ...] | None = None
 
     def to_dict(self) -> dict:
         """``_extract_features(**processed.to_dict())`` için kwargs döndürür.

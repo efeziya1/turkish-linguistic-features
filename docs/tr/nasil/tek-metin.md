@@ -19,8 +19,8 @@ oz = tlf.analyze(metin, lang="tr")
 tr = tlf.analyze(tr_metin, lang="tr")
 en = tlf.analyze(en_metin, lang="en")
 
-len(tr)   # 244
-len(en)   # 202
+len(tr)   # 249
+len(en)   # 207
 ```
 
 Türkçedeki 42 fazla öznitelik şunlardan gelir:
@@ -47,7 +47,7 @@ katsayıları Türkçe metinlerden yeniden hesaplamıştır. Bu yüzden Türkçe
 
 ## Yalnız bazı grupları istemek
 
-244 özniteliğin hepsi gerekmiyorsa grup seçilebilir; çıktı yalnız o grupların
+249 özniteliğin hepsi gerekmiyorsa grup seçilebilir; çıktı yalnız o grupların
 anahtarlarını taşır:
 
 ```python
@@ -75,6 +75,7 @@ Gruplar ve her dilde kaç öznitelik içerdikleri:
 | `phonological` | Sesbilimsel öznitelikler | ünlü ve ünsüz dağılımı, ünlü uyumu, seslem sayısı | 17 | 15 |
 | `readability` | Okunabilirlik | okunabilirlik formülleri ve bileşenleri | 18 | 9 |
 | `sentence` | Tümce öznitelikleri | tümce sayısı, uzunluğu ve soru tümcesi oranı | 10 | 10 |
+| `entities` | Kişi, yer ve kurum adları | kişi, yer ve kurum adlarının yoğunluğu ve çeşitliliği | 5 | 5 |
 | `cohesion` | Bağlaşıklık ve bağdaşıklık | komşu tümcelerin benzerliği ve Kalyoncu vd. formülü | 3 | — |
 | `paragraph` | Paragraf yapısı | paragraf sayısı ve uzunluğu | 3 | 3 |
 

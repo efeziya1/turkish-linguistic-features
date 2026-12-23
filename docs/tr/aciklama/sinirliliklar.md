@@ -77,7 +77,7 @@ daha doğru çözümleyiciler gereklidir.
 
 ### Özniteliklerin çoğu için yayımlanmış örnek yok
 
-**150 aday özniteliğin 42'si** yayımlanmış bir örnekle karşılaştırıldı ve hepsi örtüştü (✅). **108'i**
+**155 aday özniteliğin 42'si** yayımlanmış bir örnekle karşılaştırıldı ve hepsi örtüştü (✅). **113'ü**
 için kaynaklarda yayımlanmış bir örnek bulunamadı (🔍 açık). Kaynakların çoğu formülü yayımlar, ama
 formülü bir metne uyguladığı bir örnek vermez. Ayrıntı:
 [doğrulama sistemi](dogrulama.md).
@@ -267,3 +267,11 @@ alındı. Örneklem uç durumları göstermek için böyle seçildi (aykırı du
 sözlükbirimlerini kullanır. Bu yüzden değerler kaynağınkilerden biraz farklı çıkabilir. TOMA'nın
 57 metninde `basic` ile puan farkı ortalama 0,26'dır. Metinlerin 54'ü kaynakla aynı aralığa
 düşer.
+
+### Ad ölçüleri ad tanıyıcıya bağlı
+
+`entities` grubunun değerleri ad tanıyıcının bulduğu adlara dayanır. Aynı kişinin farklı adları
+ayrı adlar sayılır. "Atatürk" ile "Mustafa Kemal" iki farklı addır. Ad tanıyıcı bir adı eksik
+alabilir. Akana "Türkiye Büyük Millet Meclisi'nde" içinden yalnız "Türkiye"yi alır. Kesme işareti
+olmadan yazılan "İstanbula"yı çoğu tümcede bulmaz. Önünde bir kişi adı varsa ikisini tek bir kişi
+adı sayabilir ("Ali İstanbula gitti." tümcesinde "Ali İstanbula").

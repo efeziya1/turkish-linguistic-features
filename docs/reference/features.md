@@ -71,6 +71,7 @@ published is a separate question — see the
 | `phonological` | 17 | Phonological features |
 | `readability` | 26 | Readability |
 | `cohesion` | 3 | Cohesion |
+| `entities` | 5 | Named entities |
 | `punctuation` | 23 | Punctuation & orthography |
 | `chars` | 32 | Character frequencies |
 | `custom_ngrams` | dynamic | User-defined n-grams |
@@ -352,6 +353,18 @@ published is a separate question — see the
 | `berturk_similarity` | how alike neighbouring sentences are for the BERTurk language model: the mean similarity of each sentence to the next; second input of kalyoncu_coherence, which falls as this value rises | Higher = neighbouring sentences are closer for the language model. In kalyoncu_coherence a higher value lowers the score. | `mean of cos(c_i, c_i+1) over neighbouring sentences; c = last-layer [CLS] vector of dbmdz/bert-base-turkish-cased (revision b6e1de1) for the sentence's lemmas with its punctuation in place, at most 512 word pieces` | at least 2 sentences with words; torch and transformers installed and the BERTurk model downloaded once (Getting started); FeatureParams.berturk True | Kalyoncu et al. (2026a) p.9 ([CLS] vector, no mean pooling), p.10 (mean cosine of neighbouring sentences); BERTurk3 = stemmed text, Table 6 note p.16; the model: Schweter (2020) |
 | `kalyoncu_coherence` | Kalyoncu et al. coherence/cohesion score from the two similarities; higher = more coherent; a different source from kalyoncu_k1-k4 | 0-5.4 incoherent, 5.4-7.1 partially coherent (the text should be reviewed), 7.1-10 coherent. The source calls the score coherence/cohesion; at the means of its inputs (0.07 and 0.83) the formula gives the experts' mean coherence rating (6.09), not their cohesion rating (6.56). | `12.318 + 25.386 * tfidf_similarity - 9.651 * berturk_similarity (unrounded inputs)` | both components | Kalyoncu et al. (2026a) p.17, Table 8 (second regression), p.18 (equation; interpretation ranges, Table 9); used by TOMA, Kalyoncu et al. (2026b) p.299, Table 3 |
 
+## `entities` — Named entities {data-toc-label="Named entities"}
+
+5 keys.
+
+| Key | Description | Interpretation | Formula | Requires | Source |
+|---|---|---|---|---|---|
+| `entity_density` | person, place and organization names per word |  | `(person + place + organization names) / words; a name of several words counts once` | at least 1 word | Lee & Lee (2023) p.6, §3.3.4; p.13, Table 9 (a_n_ent_pw); here only person, place and organization names: the LFTK total does not filter by type, and its type list also has dates, money and numbers |
+| `entity_person_density` | person names per word |  | `person names / words` | at least 1 word | Lee & Lee (2023) p.6, §3.3.4; p.13, Table 9 (a_n_ent_person_pw) |
+| `entity_place_density` | place names per word |  | `place names / words` | at least 1 word | Lee & Lee (2023) p.6, §3.3.4; p.13, Table 9: a_n_ent_gpe_pw + a_n_ent_loc_pw |
+| `entity_org_density` | organization names per word |  | `organization names / words` | at least 1 word | Lee & Lee (2023) p.6, §3.3.4; p.13, Table 9 (a_n_ent_org_pw) |
+| `entity_variety_window` | how many different names a stretch of text mentions, per word | Higher = a stretch of text brings in more different names. A name repeated within the window counts once. | `mean over each run of entity_window consecutive words of (different names whose first word is in the run) / entity_window; names compared lowercased, type ignored; in English a leading 'the' and a final 's are dropped for the comparison` | at least 200 words (2 x entity_window) | not in Lee & Lee (2023): the tool's adaptation of its entity counts; the moving window comes from Covington & McFall (2010), MATTR; window 100 is the tool's choice |
+
 ## `punctuation` — Punctuation & orthography {data-toc-label="Punctuation & orthography"}
 
 23 keys.
@@ -400,7 +413,7 @@ Created only when you pass `custom_ngrams` to `analyze()`.
 
 ## Bibliography
 
-71 works. Every citation above names at least one of these verbatim, and every entry here is named by at least one citation or a page of these docs — both directions are tested.
+72 works. Every citation above names at least one of these verbatim, and every entry here is named by at least one citation or a page of these docs — both directions are tested.
 
 **Akana**
 :   Akana — a Rust port of the Zemberek morphological analyzer, with Python bindings (Altai Yapay Zeka Teknolojileri A.Ş.). Version 0.12.0. github.com/altaidevorg/akana
@@ -512,6 +525,9 @@ Created only when you pass `custom_ngrams` to `analyze()`.
 
 **Kincaid et al. (1975)**
 :   Kincaid, J. P., Fishburne, R. P., Rogers, R. L., & Chissom, B. S. (1975). Derivation of new readability formulas for Navy enlisted personnel. Research Branch Report 8-75. Millington, TN: Naval Air Station Memphis. DOI 10.21236/ADA006655
+
+**Lee & Lee (2023)**
+:   Lee, B. W., & Lee, J. H.-J. (2023). LFTK: Handcrafted features in computational linguistics. In Proceedings of the 18th Workshop on Innovative Use of NLP for Building Educational Applications (BEA 2023), 1–19. Association for Computational Linguistics.
 
 **Liu (2008)**
 :   Liu, H. (2008). Dependency distance as a metric of language comprehension difficulty. Journal of Cognitive Science, 9(2), 159–191. DOI 10.17791/jcs.2008.9.2.159

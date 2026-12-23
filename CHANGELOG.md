@@ -8,6 +8,11 @@ against 0.4.0. `FeatureParams(sentence_rule="complex")` is the closest to the ru
 
 ### Added
 
+- **Person, place and organization names:** a new `entities` group with `entity_density`,
+  `entity_person_density`, `entity_place_density`, `entity_org_density` and
+  `entity_variety_window` (different names in a moving window of `entity_window` words,
+  default 100). Names come from Akana in Turkish and from spaCy's `ner` in English.
+  Keys: Turkish 244 → 249, English 202 → 207; parameters: 24 → 25.
 - **Similarity of neighbouring sentences (Turkish):** a new `cohesion` group with
   `tfidf_similarity`, `berturk_similarity` and the Kalyoncu et al. (2026) score
   `kalyoncu_coherence`. The BERTurk value needs `torch` and `transformers` (extra `[berturk]`,

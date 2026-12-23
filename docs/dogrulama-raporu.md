@@ -18,14 +18,14 @@ Sayılar testlerin denetlediği karşılaştırma tablosundan üretilir; rapor e
 
 ## Özet
 
-### Türkçe — 244 anahtar
+### Türkçe — 249 anahtar
 
-**Doğrulama adayı — 150 öznitelik** (215 karşılaştırma: bir öznitelik, mümkün olduğunda birden çok yayımlanmış örnekle sınanmıştır)
+**Doğrulama adayı — 155 öznitelik** (215 karşılaştırma: bir öznitelik, mümkün olduğunda birden çok yayımlanmış örnekle sınanmıştır)
 
 | Durum | Öznitelik sayısı |
 |---|---|
 | ✅ örtüşen | 42 |
-| 🔍 açık — kaynakta sayısal örnek yok | 108 |
+| 🔍 açık — kaynakta sayısal örnek yok | 113 |
 
 
 **Doğrulama adayı olmayan — 94 öznitelik.** Bunlarda aranacak yayımlanmış bir sayı yoktur.
@@ -37,15 +37,15 @@ Sayılar testlerin denetlediği karşılaştırma tablosundan üretilir; rapor e
 | 🔧 araca özgü — uygulaması araca ait | 5 |
 | 📐 kalibre edilmiş — eşiği aracın kalibrasyonundan | 2 |
 
-### İngilizce — 202 anahtar
+### İngilizce — 207 anahtar
 
-**Doğrulama adayı — 135 öznitelik** (183 karşılaştırma: bir öznitelik, mümkün olduğunda birden çok yayımlanmış örnekle sınanmıştır)
+**Doğrulama adayı — 140 öznitelik** (183 karşılaştırma: bir öznitelik, mümkün olduğunda birden çok yayımlanmış örnekle sınanmıştır)
 
 | Durum | Öznitelik sayısı |
 |---|---|
 | ✅ örtüşen | 35 |
 | 🟡 belgelenmiş sapma | 2 |
-| 🔍 açık — kaynakta sayısal örnek yok | 98 |
+| 🔍 açık — kaynakta sayısal örnek yok | 103 |
 
 
 **Doğrulama adayı olmayan — 67 öznitelik.** Bunlarda aranacak yayımlanmış bir sayı yoktur.
@@ -57,7 +57,7 @@ Sayılar testlerin denetlediği karşılaştırma tablosundan üretilir; rapor e
 | 🔧 araca özgü — uygulaması araca ait | 4 |
 | 📐 kalibre edilmiş — eşiği aracın kalibrasyonundan | 2 |
 
-## İki dilde aynı — 194 anahtar
+## İki dilde aynı — 199 anahtar
 
 Bu satırlar dile bağlı değildir, iki dilde aynı sonucu verir. Bir anahtarın birden çok kaynak örneği olabilir; her biri ayrı satırdır.
 
@@ -265,7 +265,7 @@ Bu satırlar dile bağlı değildir, iki dilde aynı sonucu verir. Bir anahtarı
 
 ### 🔍 Açık — doğrulanabilir, henüz doğrulanmadı
 
-95 anahtar. Kaynak formülü ya da özniteliği yayımlamış, ama onu bir metne uygulayıp sonucunu vermemiş.
+100 anahtar. Kaynak formülü ya da özniteliği yayımlamış, ama onu bir metne uygulayıp sonucunu vermemiş.
 
 | Anahtar | Kaynak | Durum |
 |---|---|---|
@@ -320,6 +320,11 @@ Bu satırlar dile bağlı değildir, iki dilde aynı sonucu verir. Bir anahtarı
 | `syllable_5_ratio` | Bezirci & Yılmaz (2010) Table 1-c | 🔍 |
 | `syllable_6plus_ratio` | Bezirci & Yılmaz (2010) Table 1-c | 🔍 |
 | `long_word_ratio` | Anderson (1983) p.491; long word = 7+ letters | 🔍 |
+| `entity_density` | Lee & Lee (2023) p.6, §3.3.4; p.13, Table 9 (a_n_ent_pw); here only person, place and organization names: the LFTK total does not filter by type, and its type list also has dates, money and numbers | 🔍 |
+| `entity_person_density` | Lee & Lee (2023) p.6, §3.3.4; p.13, Table 9 (a_n_ent_person_pw) | 🔍 |
+| `entity_place_density` | Lee & Lee (2023) p.6, §3.3.4; p.13, Table 9: a_n_ent_gpe_pw + a_n_ent_loc_pw | 🔍 |
+| `entity_org_density` | Lee & Lee (2023) p.6, §3.3.4; p.13, Table 9 (a_n_ent_org_pw) | 🔍 |
+| `entity_variety_window` | not in Lee & Lee (2023): the tool's adaptation of its entity counts; the moving window comes from Covington & McFall (2010), MATTR; window 100 is the tool's choice | 🔍 |
 | `char_count` | de Vel (2000) Table 2, attribute 8 "Number of characters"; Zheng et al. (2006) Table 3, p.385, no. 1 "Total number of characters (C)" | 🔍 |
 | `digit_ratio` | de Vel et al. (2001) Table 2, p.60 "Total number of digit characters in words/C"; here digits anywhere in the text | 🔍 |
 | `punct_count` | de Vel et al. (2001) Table 2, p.60 "Total number of punctuations/C", here not divided by C | 🔍 |

@@ -22,10 +22,10 @@ len(short), len(nans)
 ```
 
 ```text
-(202, 41)
+(207, 42)
 ```
 
-**41 of 202** features are `nan`. Examples:
+**42 of 207** features are `nan`. Examples:
 
 ```text
 ['aspect_imp_ratio', 'aspect_perf_ratio', 'aspect_prog_ratio', 'brevity_b',
@@ -70,6 +70,9 @@ with no verbs, the tense and aspect shares of verbs cannot be computed.
 The `punct_…_ratio` features cannot be computed if the text has no punctuation marks.
 A one-sentence text has no neighbouring sentences, so `tfidf_similarity`,
 `berturk_similarity` and `kalyoncu_coherence` are `nan`.
+When a text names no person, place or organization, the name densities are 0, not `nan`. The
+count was made and found no name. `entity_variety_window` is `nan` in a text shorter than twice
+the window (200 words).
 
 ### 3. An optional package is missing
 

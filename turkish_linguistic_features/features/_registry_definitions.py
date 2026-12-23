@@ -16,8 +16,8 @@ Düzen: terim başına bir grup tablosu (grup varsayılanı, yoksa ``None``) ve 
 Terimler: ``sentence``, ``word``, ``type``, ``token``, ``syllable``, ``polysyllable``, ``letter``,
 ``character``, ``long_word``, ``paragraph``, ``mark``, ``noun``, ``verb``, ``lexical_word``,
 ``suffix``, ``stem``, ``verbal``, ``list_word`` (tlf'nin kendi kuralı), ``pos_tag``,
-``morph_feature``, ``dependency``, ``zipf_score``, ``akana_tag`` (bir kütüphanenin çıktısı
-doğrudan kullanılır).
+``morph_feature``, ``dependency``, ``zipf_score``, ``akana_tag``, ``entity`` (bir kütüphanenin
+çıktısı doğrudan kullanılır).
 """
 
 from __future__ import annotations
@@ -58,6 +58,7 @@ TERM_VALUES: dict[str, frozenset[str]] = {
     "dependency": frozenset({"spacy_head"}),
     "zipf_score": frozenset({"wordfreq_zipf"}),
     "akana_tag": frozenset({"akana_tag"}),
+    "entity": frozenset({"akana_ner", "spacy_ner"}),
 }
 
 # Dile göre değişen terimler: öznitelik tablosunda "per_language" yazar, ad buradan çözülür.
@@ -65,6 +66,8 @@ LANGUAGE_NAMES: dict[str, dict[str, str]] = {
     "syllable": {"tr": "vowel_count", "en": "textstat_cmudict"},
     # Türkçe lemma Akana'dan, İngilizce spaCy'den (2026-10-07, Efe).
     "type": {"tr": "akana_lemma", "en": "spacy_lemma"},
+    # Kişi, yer ve kurum adları: Türkçede Akana, İngilizcede spaCy (2026-12-23, Efe).
+    "entity": {"tr": "akana_ner", "en": "spacy_ner"},
 }
 PER_LANGUAGE = "per_language"
 
@@ -167,6 +170,7 @@ GROUP_WORD: dict[str, str | None] = {
     "pos": "space_unit", "morphological": "space_unit",
     "syntactic": "pos_token", "readability": "space_unit", "custom_ngrams": "space_unit",
     "cohesion": "space_unit",
+    "entities": "space_unit",
 }
 FEATURE_WORD: dict[str, str | None] = {
     "sent_len_char_mean": None,
@@ -260,6 +264,7 @@ TERMS: dict[str, tuple[dict[str, str | None], dict[str, str | None]]] = {
                                              "head_final_ratio"))),
     "zipf_score": ({}, _hepsi("wordfreq_zipf", ("wordfreq_mean", "wordfreq_rare_ratio"))),
     "akana_tag": ({}, _hepsi("akana_tag", _AKANA_TAG_KEYS)),
+    "entity": ({"entities": PER_LANGUAGE}, {}),
     "stem": ({}, _hepsi("akana_lemma_derivations", (
         "kalyoncu_kl", "kalyoncu_ttr", "kalyoncu_k1", "kalyoncu_k2", "kalyoncu_k3", "kalyoncu_k4"))),
     "verbal": ({}, _hepsi("akana_verbal_tag", (

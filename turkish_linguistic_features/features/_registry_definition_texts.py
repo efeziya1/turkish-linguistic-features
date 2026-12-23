@@ -129,4 +129,11 @@ DEFINITION_INFO: dict[tuple[str, str], tuple[str, str]] = {
         "wordfreq's Zipf score of the lemma; a lemma not in the list scores 0."),
     ("akana_tag", "akana_tag"): ("akana",
         "A morphological tag in Akana's analysis (A3pl, Acc, Neg, Pass …)."),
+    # ── entity (2026-12-23, Efe) ──
+    ("entity", "akana_ner"): ("akana",
+        "Person, place or organization name from Akana's named-entity recognizer; one name may "
+        "span several words; no suffix (Samsun'a → Samsun)."),
+    ("entity", "spacy_ner"): ("spacy",
+        "A PERSON, ORG, GPE or LOC entity of spaCy's ner (en_core_web_sm); GPE and LOC are places; "
+        "one name may span several words."),
 }

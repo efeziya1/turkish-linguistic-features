@@ -261,6 +261,12 @@ FEATURE_DESCRIPTIONS: dict[str, str] = {
                            'kalyoncu_coherence, which falls as this value rises'),
     'kalyoncu_coherence': ('Kalyoncu et al. coherence/cohesion score from the two similarities; '
                            'higher = more coherent; a different source from kalyoncu_k1-k4'),
+    # ── entities ────────────────────────────────────────────────
+    'entity_density': 'person, place and organization names per word',
+    'entity_person_density': 'person names per word',
+    'entity_place_density': 'place names per word',
+    'entity_org_density': 'organization names per word',
+    'entity_variety_window': 'how many different names a stretch of text mentions, per word',
     # ── punctuation ─────────────────────────────────────────────
     'digit_ratio': 'share of digit characters',
     'punct_comma_ratio': 'share of comma marks among all marks',
@@ -293,7 +299,7 @@ FEATURE_DESCRIPTIONS: dict[str, str] = {
 
 # Anahtar → NASIL hesaplandığı. Anahtarın kendi satırı yoksa describe_feature
 # grup adındaki satıra düşer; bu yalnız anahtarları önekle tanımlanan iki grupta var
-# (chars: 32 sabit harf, custom_ngrams: dinamik). 220 statik anahtarın hepsinin kendi
+# (chars: 32 sabit harf, custom_ngrams: dinamik). 225 statik anahtarın hepsinin kendi
 # satırı var.
 FEATURE_FORMULAS: dict[str, str] = {
     # ── lexical ─────────────────────────────────────────────────
@@ -561,6 +567,16 @@ FEATURE_FORMULAS: dict[str, str] = {
          'punctuation in place, at most 512 word pieces'),
     'kalyoncu_coherence':
         '12.318 + 25.386 * tfidf_similarity - 9.651 * berturk_similarity (unrounded inputs)',
+    # ── entities ────────────────────────────────────────────────
+    'entity_density':
+        '(person + place + organization names) / words; a name of several words counts once',
+    'entity_person_density': 'person names / words',
+    'entity_place_density': 'place names / words',
+    'entity_org_density': 'organization names / words',
+    'entity_variety_window':
+        ('mean over each run of entity_window consecutive words of (different names whose first '
+         'word is in the run) / entity_window; names compared lowercased, type ignored; in '
+         "English a leading 'the' and a final 's are dropped for the comparison"),
     # ── punctuation ─────────────────────────────────────────────
     'digit_ratio': 'digits / characters',
     'punct_comma_ratio': 'marks of this type / all marks',
@@ -807,6 +823,10 @@ FEATURE_REQUIRES: dict[str, str] = {
                            'the BERTurk model downloaded once (Getting started); '
                            'FeatureParams.berturk True'),
     'kalyoncu_coherence': 'both components',
+    # ── entities ────────────────────────────────────────────────
+    **dict.fromkeys(('entity_density', 'entity_person_density', 'entity_place_density',
+                     'entity_org_density'), 'at least 1 word'),
+    'entity_variety_window': 'at least 200 words (2 x entity_window)',
     # ── punctuation ─────────────────────────────────────────────
     'digit_ratio': 'non-empty text',
     'punct_comma_ratio': 'at least 1 punctuation mark',
@@ -1240,6 +1260,19 @@ FEATURE_CITATIONS: dict[str, str] = {
     'kalyoncu_coherence':
         ('Kalyoncu et al. (2026a) p.17, Table 8 (second regression), p.18 (equation; '
          'interpretation ranges, Table 9); used by TOMA, Kalyoncu et al. (2026b) p.299, Table 3'),
+    # entities — LFTK (2026-12-23, Efe). LFTK's total does not filter by type: its type list also has
+    # dates, money and numbers (pp.12-13). Here only person, place and organization names count.
+    'entity_density':
+        ('Lee & Lee (2023) p.6, §3.3.4; p.13, Table 9 (a_n_ent_pw); here only person, place and '
+         'organization names: the LFTK total does not filter by type, and its type list also has '
+         'dates, money and numbers'),
+    'entity_person_density': 'Lee & Lee (2023) p.6, §3.3.4; p.13, Table 9 (a_n_ent_person_pw)',
+    'entity_place_density':
+        'Lee & Lee (2023) p.6, §3.3.4; p.13, Table 9: a_n_ent_gpe_pw + a_n_ent_loc_pw',
+    'entity_org_density': 'Lee & Lee (2023) p.6, §3.3.4; p.13, Table 9 (a_n_ent_org_pw)',
+    'entity_variety_window':
+        ("not in Lee & Lee (2023): the tool's adaptation of its entity counts; the moving window "
+         "comes from Covington & McFall (2010), MATTR; window 100 is the tool's choice"),
     # ── 2026-10-07 citation search (Efe): primary sources read in tlf-kaynaklar ──
     # Dynamic group: every char_* key takes this citation (registry._citation).
     'chars':
@@ -1405,6 +1438,8 @@ FEATURE_INTERPRETATIONS: dict[str, str] = {
                          'shared word between any two neighbours.'),
     'berturk_similarity': ('Higher = neighbouring sentences are closer for the language model. In '
                            'kalyoncu_coherence a higher value lowers the score.'),
+    'entity_variety_window': ('Higher = a stretch of text brings in more different names. A '
+                              'name repeated within the window counts once.'),
     'kalyoncu_coherence': ('0-5.4 incoherent, 5.4-7.1 partially coherent (the text should be '
                            'reviewed), 7.1-10 coherent. The source calls the score coherence/'
                            'cohesion; at the means of its inputs (0.07 and 0.83) the formula gives '
@@ -1569,6 +1604,10 @@ BIBLIOGRAPHY: dict[str, str] = {
         'Derivation of new readability formulas for Navy enlisted personnel. '
         'Research Branch Report 8-75. Millington, TN: Naval Air Station Memphis. '
         'DOI 10.21236/ADA006655',
+    'Lee & Lee (2023)':
+        'Lee, B. W., & Lee, J. H.-J. (2023). LFTK: Handcrafted features in computational '
+        'linguistics. In Proceedings of the 18th Workshop on Innovative Use of NLP for Building '
+        'Educational Applications (BEA 2023), 1–19. Association for Computational Linguistics.',
     'Liu (2008)':
         'Liu, H. (2008). Dependency distance as a metric of language comprehension '
         'difficulty. Journal of Cognitive Science, 9(2), 159–191. '

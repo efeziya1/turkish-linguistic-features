@@ -22,9 +22,10 @@ import spacy
 
 from ..alphabet import _gorunmezleri_sil, _kucuk_harf
 from ..exceptions import ModelNotFoundError
+from ..units.ozel_adlar import ozel_ad_kayitlari
 from ..units.sentences import VARSAYILAN_KURAL, kural_cumleleri
 from ..vocab import NON_WORD_POS
-from .preprocess import Morpheme, ProcessedText
+from .preprocess import Entity, Morpheme, ProcessedText
 
 if TYPE_CHECKING:
     from spacy.tokens import Doc
@@ -40,8 +41,16 @@ _DEFAULT_MODEL = {"tr": "tr_core_news_md", "en": "en_core_web_sm"}
 # produce values that are thrown away; it took about half of spaCy's time (2026-12-05).
 _EXCLUDE = {
     "tr": ["ner", "trainable_lemmatizer", "lemmatizer"],
-    "en": ["ner"],
+    "en": [],
 }
+# İngilizce ``ner`` yüklenir ama kapalı başlar (2026-12-23, Efe): ad öznitelikleri istenince açılır
+# (``enable_pipe``), istenmeyen çağrıda o çağrı için kapatılır. ``exclude`` ile dışarıda bırakılan
+# bileşen sonradan açılamaz; model ``_preprocessor_cache``te paylaşıldığı için önce adsız, sonra
+# adlı bir çağrı gelirse ``ner`` eksik kalırdı. Türkçe adlar Akana'dan (spaCy'nin Türkçe ``ner``'i
+# tümce başındaki "Peki", "Tamam" gibi sözcükleri kişi sayıyor).
+_DISABLE = {"tr": [], "en": ["ner"]}
+# spaCy'nin İngilizce türleri → ad türleri: GPE ve LOC yer (2026-12-23, Efe).
+_EN_ADLAR = {"PERSON": "PER", "GPE": "LOC", "LOC": "LOC", "ORG": "ORG"}
 
 # İç sabit — hiçbir imzada geçmiyor (2026-08-25). Uzun metnin kaç karakterlik
 # parçalara bölüneceği kullanıcının bilmesi gereken bir şey değil.
@@ -144,7 +153,8 @@ class Preprocessor:
             return
         try:
             self._nlp = spacy.load(self.model_name,
-                                   exclude=_EXCLUDE.get(self.lang, _EXCLUDE["en"]))
+                                   exclude=_EXCLUDE.get(self.lang, _EXCLUDE["en"]),
+                                   disable=_DISABLE.get(self.lang, _DISABLE["en"]))
         except OSError:
             raise ModelNotFoundError(
                 f"spaCy model '{self.model_name}' not found.\n\n"
@@ -263,8 +273,20 @@ class Preprocessor:
             i += 1
         return out
 
+    def _parca_adlari(self, doc: Doc, bas: int) -> list[Entity]:
+        """Bir parçanın kişi, yer ve kurum adları, bütün metnin konumlarıyla (2026-12-23, Efe).
+
+        Türkçe: Akana'nın ad tanıyıcısı (``ozel_ad_kayitlari``), parça metniyle; ``_ozel_adlar``
+        hemen önce aynı çağrıyı yapar, sonuç önbellekten gelir, ad tanıyıcı ikinci kez çalışmaz.
+        İngilizce: spaCy'nin ``ner``'i. ``bas`` parçanın ``raw_text``'teki başlangıcıdır."""
+        if self.lang == "tr":
+            return [(bas + a, bas + b, tur) for a, b, tur in ozel_ad_kayitlari(doc.text)]
+        return [(bas + e.start_char, bas + e.end_char, _EN_ADLAR[e.label_])
+                for e in doc.ents if e.label_ in _EN_ADLAR]
+
     def _birlestir(self, raw_text: str, dokumanlar: list,
-                   kume: str = VARSAYILAN_KURAL) -> ProcessedText:
+                   kume: str = VARSAYILAN_KURAL, baslar: list[int] | None = None,
+                   ner: bool = False) -> ProcessedText:
         """Parça ``Doc``'larını tek ``ProcessedText``te toplar."""
         surface: list[str] = []
         pos: list[tuple[str, str]] = []
@@ -272,11 +294,16 @@ class Preprocessor:
         cumleler: list[tuple[str, ...]] = []
         lemma: list[str] = []
         dep: list[tuple] = []
+        adlar: list[Entity] = []
+        baslar = baslar if baslar is not None else [0] * len(dokumanlar)
+        adli = self.lang == "tr" or ner
 
-        for doc in dokumanlar:
+        for doc, bas in zip(dokumanlar, baslar, strict=True):
             s, p, m, c, lm, d = self._tokens_from_doc(doc, self.lang)
             if self.lang == "tr":
                 p = self._ozel_adlar(doc, p)
+            if adli:
+                adlar += self._parca_adlari(doc, bas)
             surface += s
             pos += p
             morph += m
@@ -301,12 +328,14 @@ class Preprocessor:
             lang=self.lang,
             dep_data=tuple(dep),
             inflected_roots=kokler,
+            entities=tuple(adlar) if adli else None,
         )
 
     def process(self, text: str, show_progress: bool = False,
-                kume: str = VARSAYILAN_KURAL) -> ProcessedText:
+                kume: str = VARSAYILAN_KURAL, ner: bool = False) -> ProcessedText:
         """Tek metni işler. ``kume``: Akana'ya giden tümcelerin kuralı
-        (``units.sentences.SENTENCE_RULES``; ``FeatureParams.sentence_rule``).
+        (``units.sentences.SENTENCE_RULES``; ``FeatureParams.sentence_rule``). ``ner``: İngilizcede
+        spaCy'nin ad tanıyıcısı çalışsın mı (ad öznitelikleri; Türkçede adlar her zaman Akana'dan).
 
         Uzun metin ``_DEFAULT_CHUNK_CHARS`` sınırında cümle sınırından
         parçalanır, parçalar ayrı ayrı işlenip tek çıktıda birleştirilir. Önce anlam
@@ -318,10 +347,22 @@ class Preprocessor:
         text = _gorunmezleri_sil(text)
 
         parcalar = _split_chunks(text, _DEFAULT_CHUNK_CHARS) if text.strip() else []
+        # Parçalar metinde sırayla durur (yalnız boşluktan oluşanlar atılır): başlangıçları sırayla
+        # aranarak bulunur; ad konumları bütün metne göre olsun diye (2026-12-23, Efe).
+        baslar, konum = [], 0
+        for parca in parcalar:
+            konum = text.index(parca, konum)
+            baslar.append(konum)
+            konum += len(parca)
+        ner_acik = "ner" in self._nlp.pipe_names
+        if ner and not ner_acik and "ner" in self._nlp.disabled:
+            self._nlp.enable_pipe("ner")
+            ner_acik = True
+        kapali = ["ner"] if ner_acik and not ner else []
         dokumanlar = []
         for i, parca in enumerate(parcalar, 1):
             if show_progress:
                 print(f"  chunk {i}/{len(parcalar)}", flush=True)
-            dokumanlar.append(self._nlp(parca))
+            dokumanlar.append(self._nlp(parca, disable=kapali))
 
-        return self._birlestir(text, dokumanlar, kume)
+        return self._birlestir(text, dokumanlar, kume, baslar, ner)

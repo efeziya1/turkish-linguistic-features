@@ -131,7 +131,7 @@ def analyze(text: str, lang: str = "tr", model: str | None = None,
     Returns
     -------
     dict[str, float]
-        Öznitelik anahtarı → değer. Taban şema Türkçede 244, İngilizcede 202
+        Öznitelik anahtarı → değer. Taban şema Türkçede 249, İngilizcede 207
         anahtar; ``custom_ngrams`` verilirse üstüne sütun eklenir.
 
     Raises
@@ -156,13 +156,16 @@ def analyze(text: str, lang: str = "tr", model: str | None = None,
         custom_ngrams = _as_phrases(custom_ngrams)
         _obekleri_denetle(custom_ngrams, lang)
 
+    # İngilizce ad tanıyıcı yalnız ad öznitelikleri istenince çalışır (2026-12-23, Efe).
+    ner = groups is None or "entities" in groups
     islenmis = _get_preprocessor(lang, model).process(text, show_progress=show_progress,
-                                                      kume=_kume(params))
+                                                      kume=_kume(params), ner=ner)
     with warnings.catch_warnings():
         if not warn:
             warnings.simplefilter("ignore", MissingDependencyWarning)
             warnings.simplefilter("ignore", ParagraphStructureWarning)
-        sonuc = _extract_features(**islenmis.to_dict(), groups=groups, params=params,
+        sonuc = _extract_features(**islenmis.to_dict(), entities=islenmis.entities,
+                                  groups=groups, params=params,
                                   custom_ngrams=custom_ngrams)
     # NumPy numbers in FeatureParams made some values np.float64 (2026-12-03, Efe).
     return {k: float(v) for k, v in sonuc.items()}

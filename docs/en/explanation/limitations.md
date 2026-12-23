@@ -82,7 +82,7 @@ need more comprehensive and more accurate analyzers.
 
 ### Most features have no published example
 
-Of the **150 candidate features, 42 were compared with a published example and all matched** (✅). For **108**, no
+Of the **155 candidate features, 42 were compared with a published example and all matched** (✅). For **113**, no
 published example was found in the sources (🔍 open): most sources publish a formula but
 no example of applying it to a text.
 Details: [The verification system](verification.md).
@@ -282,3 +282,11 @@ The original computation finds sentences and stems with Zemberek. The tool uses 
 rule and Akana's lemmas, so its values can differ slightly from the source's. On the 57 TOMA
 texts, with `basic`, the score differs by 0.26 on average, and 54 of the texts fall in the same
 range as the source.
+
+### Name measures depend on the named-entity recognizer
+
+The values of the `entities` group rest on the names the recognizer finds. Different names of the
+same person count as different names. "Atatürk" and "Mustafa Kemal" are two names. The recognizer
+can take only part of a name. In "Türkiye Büyük Millet Meclisi'nde", Akana takes only "Türkiye".
+It misses "İstanbula" written without an apostrophe in most sentences. After a person's name it
+can take both as one person's name ("Ali İstanbula" in "Ali İstanbula gitti.").

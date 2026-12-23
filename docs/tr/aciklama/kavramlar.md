@@ -6,11 +6,11 @@
 (`sent_len_mean`), tür/türce oranı (`ttr`) ya da Ateşman okunabilirlik puanı (`atesman`) birer
 özniteliktir.
 
-Türkçedeki 244 öznitelik, dayandıkları kaynak bakımından beş türe ayrılır:
+Türkçedeki 249 öznitelik, dayandıkları kaynak bakımından beş türe ayrılır:
 
 | Tür | Sayı | Ne | Örnek |
 |---|---:|---|---|
-| **Alanyazın ölçüsü** (İng. *literature measure*) | 150 | Alanyazında önerilmiş bir ölçü; künyesi vardır | `mattr`, `mtld`, `atesman` |
+| **Alanyazın ölçüsü** (İng. *literature measure*) | 155 | Alanyazında önerilmiş bir ölçü; künyesi vardır | `mattr`, `mtld`, `atesman` |
 | **Etiket oranı** (İng. *tag ratio*) | 70 | spaCy'nin ya da Akana'nın sözcüklere verdiği bir etiketin metindeki payı; künyesi etiketi tanımlayan şemadır, ölçünün kendisi değil | `pos_noun_ratio` (Evrensel Bağımlılıklar), `akana_case_loc_ratio` (Akana) |
 | **Yalın tanım** (İng. *plain definition*) | 17 | Alanyazında adı olan bir ölçüye dayanmaz; künyesi yoktur | `question_sent_ratio`: soru işaretiyle biten tümcelerin payı |
 | **Araca özgü** (İng. *tool-specific*) | 5 | Formülü ya da kavramı alanyazından alınmıştır; ölçüyü ve hangi veriye uygulanacağını araç belirler | `sent_len_entropy`: Shannon entropisinin tümce uzunluklarına uygulanması; `harmony_rounding_ratio`: küçük ünlü uyumu kuralına uyan sözcüklerin payı |
@@ -45,8 +45,8 @@ olduğunu `punct_char_ratio` söyler (noktalama işaretleri / karakterler).
 
 ## Grup
 
-Öznitelikler 13 gruba ayrılır (`custom_ngrams` verilince oluşan `ngram_*`
-anahtarlarıyla 14). Grup hem düzenlemeye hem seçmeye yarar: Yalnız gereken gruplar
+Öznitelikler 14 gruba ayrılır (`custom_ngrams` verilince oluşan `ngram_*`
+anahtarlarıyla 15). Grup hem düzenlemeye hem seçmeye yarar: Yalnız gereken gruplar
 hesaplatılabilir.
 
 ```python
@@ -438,6 +438,30 @@ model ister ([Başlangıç](../baslangic.md)). Bunlar yoksa `berturk_similarity`
 `kalyoncu_coherence` `nan` olur, `tfidf_similarity` yine ölçülür. Paketleri ve modeli kurmuş
 kullanıcıda BERTurk her çözümlemeyi yavaşlatır. `FeatureParams(berturk=False)` onu kapatır.
 
+### Kişi, yer ve kurum adları
+
+`entities` grubu, metinde kişi, yer ve kurum adlarının ne kadar sık geçtiğini ölçer. Adları
+Türkçede Akana'nın ad tanıyıcısı, İngilizcede spaCy'nin ad tanıyıcısı (`ner`) bulur. İngilizcede
+yer adları spaCy'nin GPE (ülke, kent) ve LOC (dağ, ırmak gibi) türlerinin toplamıdır. Tarih, para
+ve sayı gibi öbür türler sayılmaz.
+
+- `entity_density` sözcük başına ad sayısıdır. `entity_person_density`, `entity_place_density` ve
+  `entity_org_density` aynı oranı türe göre verir. Her geçiş sayılır.
+- Birden çok sözcüklü ad bir kez sayılır. `Mustafa Kemal Atatürk 1919'da Samsun'a çıktı.`
+  tümcesinde iki ad vardır, biri kişi biri yer. `Kurtuluş mücadelesi bu kentte başladı.`
+  tümcesinde ad yoktur, "kent" bir tür adıdır.
+- `entity_variety_window`, metnin bir bölümünde kaç farklı adın geçtiğini ölçer. 100 sözcüklük
+  bir pencere metin boyunca birer sözcük kaydırılır. Her pencerede farklı adlar sayılıp pencere
+  boyuna bölünür, çıktı bu oranların ortalamasıdır. Ad, ilk sözcüğünün düştüğü pencereye girer.
+  Aynı ad pencerede bir kez sayılır, türü farklı etiketlense de. İngilizcede bu karşılaştırmada
+  baştaki "the" ve sondaki "'s" atılır. Pencere boyu `FeatureParams(entity_window=...)` ile
+  değişir. Metin pencerenin iki katından kısaysa değer `nan`dır.
+
+Yoğunluklar Lee ve Lee'nin (2023, s.6 ve s.13) ad sayımlarına dayanır. Onların toplamı türe göre
+süzmez, tür listelerinde tarih, para ve sayı da vardır. Bu araç yalnız kişi, yer ve kurum adlarını
+sayar. `entity_variety_window` kaynakta yoktur, aracın uyarlamasıdır. Kayan pencere MATTR'den gelir
+(Covington ve McFall 2010).
+
 ## Çözümleme hattı
 
 `analyze` çağrılınca metin dört aşamadan geçer; bu adımların bütününe çözümleme hattı
@@ -452,7 +476,7 @@ biçimbirim çözümlemesi · Türkçe sözlükbirim · özel adlar
    ↓  3. aracın kuralları
 sözcük ve tümce sınırları; her sözcük etiketini kendi türcesinden alır
    ↓  4. öznitelik hesaplayıcıları
-244 sayı (İngilizcede 202)
+249 sayı (İngilizcede 207)
 ```
 
 Akana, Türkçe biçimbirim çözümleyicisidir: Zemberek'in kurallarını taşıyan, Rust ile yazılmış ve

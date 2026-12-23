@@ -20,8 +20,8 @@ values are numbers.
 tr = tlf.analyze(tr_text, lang="tr")
 en = tlf.analyze(en_text, lang="en")
 
-len(tr)   # 244
-len(en)   # 202
+len(tr)   # 249
+len(en)   # 207
 ```
 
 The 42 extra Turkish features come from:
@@ -48,7 +48,7 @@ The `phonological` group has 17 features in Turkish and 15 in English.
 
 ## Ask for specific groups
 
-If you do not need all 244 features, pick groups; the output then carries
+If you do not need all 249 features, pick groups; the output then carries
 only those groups' keys:
 
 ```python
@@ -76,6 +76,7 @@ The groups and their feature counts in each language:
 | `phonological` | Phonological features | vowel and consonant distribution, vowel harmony, syllable count | 17 | 15 |
 | `readability` | Readability | readability formulas and their components | 18 | 9 |
 | `sentence` | Sentence features | sentence count, length and question share | 10 | 10 |
+| `entities` | Named entities | density and variety of person, place and organization names | 5 | 5 |
 | `cohesion` | Cohesion | similarity of neighbouring sentences and the Kalyoncu et al. formula | 3 | — |
 | `paragraph` | Paragraph structure | paragraph count and length | 3 | 3 |
 

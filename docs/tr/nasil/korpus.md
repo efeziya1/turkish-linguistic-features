@@ -77,8 +77,8 @@ klasör adı da bu klasörde aranır. Başka bir yere kaydetmek için tam yol ya
 
 ## Ne çıkıyor
 
-Her dosya bir satır: 3 satır, 247 sütun. İlk üç sütun satırın hangi metne ait olduğunu
-gösterir. Kalan 244 sütun özniteliklerdir (İng. *feature*):
+Her dosya bir satır: 3 satır, 252 sütun. İlk üç sütun satırın hangi metne ait olduğunu
+gösterir. Kalan 249 sütun özniteliklerdir (İng. *feature*):
 
 ```text
 label=yazar_a  source=metin1     segment_id=0  ttr=1.0

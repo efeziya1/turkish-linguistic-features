@@ -32,6 +32,7 @@ from ..units.stems import govde_fiil_mi, govde_gecmisi
 from ..units.words import cumle_metinleri, sentence_groups, word_units
 from .cohesion import cohesion_features
 from .dependency import dependency_features
+from .entities import entity_features
 from .frequency_structure import (
     _curve_length_unrounded,
     _h_point_unrounded,
@@ -256,6 +257,7 @@ def _extract_features(
     params: FeatureParams | None = None,
     dep_data: Any = None,
     inflected_roots: list[tuple[str, ...]] | None = None,
+    entities: Any = None,
 ) -> dict[str, float]:
     """Registry'de kayıtlı öznitelikleri üretir.
 
@@ -273,7 +275,7 @@ def _extract_features(
     Returns
     -------
     dict[str, float]
-        Anahtar → değer. Türkçe taban 244, İngilizce 202; ``dep_data``
+        Anahtar → değer. Türkçe taban 249, İngilizce 207; ``dep_data``
         verilmezse her ikisinden de 16 eksik.
 
     Raises
@@ -472,6 +474,16 @@ def _extract_features(
         else:
             feats.update(_english_formulas(kelimeler, semboller, heceler, surface_tokens,
                                            raw_text, kume))
+
+    # ── entities (5) — kişi, yer ve kurum adlarının yoğunluğu (2026-12-23, Efe) ──
+    # ``entities`` boru hattından gelir (``ProcessedText.entities``). Türkçede verilmediyse ad
+    # tanıyıcı ham metinde bir kez çalışır; İngilizcede verilmediyse (``ner`` istenmedi) NaN.
+    if istiyor("entities"):
+        if entities is None and lang == "tr":
+            from ..units.ozel_adlar import ozel_ad_kayitlari
+            entities = ozel_ad_kayitlari(raw_text)
+        feats.update(entity_features(raw_text, [b for b in birimler if b[1]], entities, lang,
+                                     params.entity_window))
 
     # ── cohesion (TR 3) — komşu tümcelerin benzerliği; yalnız Türkçe (2026-12-23, Efe) ──
     # İngilizcede anahtar hiç üretilmez, ``kalyoncu_*`` gibi.

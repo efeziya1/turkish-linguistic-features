@@ -19,14 +19,14 @@ edited by hand.
 
 ## Summary
 
-### Turkish — 244 keys
+### Turkish — 249 keys
 
-**Verification candidates — 150 features** (215 comparisons: where possible, a feature was tested against more than one published example)
+**Verification candidates — 155 features** (215 comparisons: where possible, a feature was tested against more than one published example)
 
 | Status | Features |
 |---|---|
 | ✅ match | 42 |
-| 🔍 open — no worked example in source | 108 |
+| 🔍 open — no worked example in source | 113 |
 
 
 **Not verification candidates — 94 features.** There is no published number to look for in these.
@@ -38,15 +38,15 @@ edited by hand.
 | 🔧 tool-specific — the application is this library's | 5 |
 | 📐 calibrated — threshold from this library's calibration | 2 |
 
-### English — 202 keys
+### English — 207 keys
 
-**Verification candidates — 135 features** (183 comparisons: where possible, a feature was tested against more than one published example)
+**Verification candidates — 140 features** (183 comparisons: where possible, a feature was tested against more than one published example)
 
 | Status | Features |
 |---|---|
 | ✅ match | 35 |
 | 🟡 documented deviation | 2 |
-| 🔍 open — no worked example in source | 98 |
+| 🔍 open — no worked example in source | 103 |
 
 
 **Not verification candidates — 67 features.** There is no published number to look for in these.
@@ -58,7 +58,7 @@ edited by hand.
 | 🔧 tool-specific — the application is this library's | 4 |
 | 📐 calibrated — threshold from this library's calibration | 2 |
 
-## The same in both languages — 194 keys
+## The same in both languages — 199 keys
 
 These rows do not depend on the language and give the same result in both. A key may have more than one worked example in its source; each one is its own row.
 
@@ -266,7 +266,7 @@ These rows do not depend on the language and give the same result in both. A key
 
 ### 🔍 Open — verifiable, not yet verified
 
-95 keys. The source published the formula or the feature but did not apply it to a text and print the result.
+100 keys. The source published the formula or the feature but did not apply it to a text and print the result.
 
 | Key | Source | Status |
 |---|---|---|
@@ -321,6 +321,11 @@ These rows do not depend on the language and give the same result in both. A key
 | `syllable_5_ratio` | Bezirci & Yılmaz (2010) Table 1-c | 🔍 |
 | `syllable_6plus_ratio` | Bezirci & Yılmaz (2010) Table 1-c | 🔍 |
 | `long_word_ratio` | Anderson (1983) p.491; long word = 7+ letters | 🔍 |
+| `entity_density` | Lee & Lee (2023) p.6, §3.3.4; p.13, Table 9 (a_n_ent_pw); here only person, place and organization names: the LFTK total does not filter by type, and its type list also has dates, money and numbers | 🔍 |
+| `entity_person_density` | Lee & Lee (2023) p.6, §3.3.4; p.13, Table 9 (a_n_ent_person_pw) | 🔍 |
+| `entity_place_density` | Lee & Lee (2023) p.6, §3.3.4; p.13, Table 9: a_n_ent_gpe_pw + a_n_ent_loc_pw | 🔍 |
+| `entity_org_density` | Lee & Lee (2023) p.6, §3.3.4; p.13, Table 9 (a_n_ent_org_pw) | 🔍 |
+| `entity_variety_window` | not in Lee & Lee (2023): the tool's adaptation of its entity counts; the moving window comes from Covington & McFall (2010), MATTR; window 100 is the tool's choice | 🔍 |
 | `char_count` | de Vel (2000) Table 2, attribute 8 "Number of characters"; Zheng et al. (2006) Table 3, p.385, no. 1 "Total number of characters (C)" | 🔍 |
 | `digit_ratio` | de Vel et al. (2001) Table 2, p.60 "Total number of digit characters in words/C"; here digits anywhere in the text | 🔍 |
 | `punct_count` | de Vel et al. (2001) Table 2, p.60 "Total number of punctuations/C", here not divided by C | 🔍 |

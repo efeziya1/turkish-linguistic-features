@@ -71,6 +71,11 @@ class FeatureParams:
     # uyarısı da çıkmaz. Paketi ve modeli kurmuş kullanıcıda her ``analyze``'ı yavaşlatan tek
     # öbek bu; kapatmak için.
     berturk: bool = True
+    # entity_variety_window pencere boyu (2026-12-23, Efe). Kaynaktan değil, aracın seçimi: 800 sözcükten
+    # uzun 72 köşe yazısında 25–200 denendi; küçük pencere entity_density'yi yineliyor (50'de r 0,98),
+    # büyük pencere metin uzunluğundan etkileniyor (200'de tam metin / ilk 400 sözcük oranı 1,10);
+    # 100'de 0,96 ve 1,03. 2 × pencereden kısa metinde NaN (MATTR'deki kural).
+    entity_window: int = 100
 
     def __post_init__(self) -> None:
         """Every field is checked here, so a wrong value fails at once and names its field
@@ -109,7 +114,7 @@ _AT_LEAST_1 = (
     "mattr_window", "mtld_min_tokens", "hdd_sample_size", "msttr_segment_size",
     "vocd_sample_min", "vocd_sample_max", "vocd_num_samples", "vocd_num_runs", "vocd_min_tokens",
     "brevity_window", "verb_suffix_window", "verb_suffix_num_samples", "kalyoncu_ttr_window",
-    "max_parse_depth",
+    "max_parse_depth", "entity_window",
 )
 
 
