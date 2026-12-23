@@ -189,7 +189,13 @@ Aşağıdaki tabloda iki kuralın sonucu yan yana verilmiştir.
     Alıntının içindeki tümceleri ayrı saymak için `basic` seçilmelidir.
 
     Ayraçta yalnız işaret varsa (`önemli(!)`, `Postmodern(!?)`, `bu iş (?)`, `(...)`) tümce
-    bitmez, ardından aynı satırda büyük harf gelse de (`ses çıkmadı (!) Benim de…`). Bu işaret
+    bitmez. Türkçede ayraçtan sonra aynı satırda, arada boşlukla, büyük harfle başlayan bir sözcük
+    gelirse tümce biter (`Ne güzel (!) Aferin size.` iki tümcedir). Sözcükten önce açılış tırnağı
+    olabilir. İki durumda tümce sürer. Ayraç alıntının ya da satırın başındaysa ya da hemen önünde
+    virgül, noktalı virgül, iki nokta, çizgi ya da nokta varsa sürer. Büyük harfli sözcük kişi, yer
+    ya da kurum adıysa da sürer (`tüccarı (!) Adnan Kaşıkçı geldi` tek tümcedir). Adları Akana'nın
+    ad tanıyıcısı bulur. Bu büyük harf kuralı yalnız Türkçede geçerlidir. İngilizcede ayraçtan
+    sonraki büyük harf tümceyi bitirmez. Bu işaret
     yazarın şaşkınlığını, kuşkusunu ya da atlanan bir bölümü gösterir. Üç noktanın üç yazımı
     (`(…)`, `(...)`, `(. . .)`) ve tek nokta `(.)` aynı davranır. Ayraçtan sonra noktalama gelirse
     karar o işaretindir. Nokta bitirir, virgül sürdürür. Ayraçtan sonraki sözcük yeni bir satırın

@@ -102,8 +102,8 @@ def test_ayrac_icindeki_isaret_tumce_bitirmez(toks, beklenen):
 
 @pytest.mark.parametrize("metin, beklenen", [
     # ayraçta yalnız işaret: ardından tırnak ve büyük harf gelse de tümce bitmez (2026-12-17, Efe)
-    ('Ses çıkmadı (!) "Benim de."', 1),
-    ("Ses çıkmadı (!) “Benim de.”", 1),
+    ('Ses çıkmadı (!) "Benim de."', 2),
+    ("Ses çıkmadı (!) “Benim de.”", 2),
     ('Sözde (!) "barış" planı.', 1),
     # kapanış tırnağı atlanır, tümce sürer; ardından gelen işaret kendi kararını verir
     ('"Önemli (!)" dedi.', 1),
@@ -157,7 +157,7 @@ def test_ayractaki_tumce(metin, complex_, basic):
     ("Bir (satır\nöbür satır.) Son. Bitti.", 3),          # başka satırda kapanan ayraç etkisiz
     ("Bir (satır\nöbür (!) satır. Son.", 2),              # aynı satırdaki iç ayraç geçerli
     ("Liste: 1) elma. 2) armut. Sonra geldi.", 3),        # eşi olmayan kapanış ayraç değil
-    ("Metinde (.) Devam etti.", 1),                       # tek nokta da yalnız işarettir
+    ("Metinde (.) devam etti.", 1),                       # tek nokta da yalnız işarettir
 ])
 def test_ayrac_yalniz_ayni_satirda(metin, beklenen, kume):
     """Ayraç kuralları yalnız aynı satırda kapanan ayraçta uygulanır (2026-12-17, Efe)."""
@@ -466,3 +466,69 @@ def test_complex_iki_noktayla_biten_paragrafta_tumce_surer(metin):
     (2026-12-16, Efe)."""
     toks = _alinti_toklari(metin)
     assert len(kural_cumleleri(toks, "tr", metin=metin, kume="complex")) == 1
+
+
+# ── Ayraçta tek işaretten sonra büyük harf (2026-12-23, Efe) ──────────────────────────────
+
+@tr_model
+@pytest.mark.parametrize("metin, beklenen", [
+    ("Bu önemli(!) adamlar geldi.", 1),
+    ("Ne güzel (!) Aferin size.", 2),
+    ("Ünlü silah tüccarı (!) Adnan Kaşıkçı geldi.", 1),        # ad tanıyıcı adı buluyor
+    ('Ali dedi ki "(…) Biz çözümden yanayız."', 1),            # alıntının başındaki ayraç
+    ("Ne güzel (?) “Aferin” dediler.", 2),                      # sözcükten önce açılış tırnağı
+    ("Ne güzel (...) Aferin size.", 2),
+    ("Ne güzel (?!) Aferin size.", 2),
+    # değişmeyenler: küçük harf, rakam, satır sonu, bitişik yazım, istisnalar
+    ("Ne güzel (!) aferin size.", 1),
+    ("Ne güzel (!) 3 kişi geldi.", 1),
+    ("Ne güzel (!)\nAferin size.", 2),
+    ("Ne güzel (!)Aferin size.", 1),
+    ("Ne güzel, (!) Aferin size.", 1),
+    ("Ne güzel; (!) Aferin size.", 1),
+    ("Ne güzel - (!) Aferin size.", 1),
+    ("(!) Aferin size.", 1),
+    ("Önce\n(!) Aferin size.", 1),
+])
+def test_ayracta_tek_isaretten_sonra_buyuk_harf(metin, beklenen):
+    """Türkçede ayraçta tek işaretten sonra aynı satırda, arada boşlukla gelen, ad olmayan büyük
+    harfli sözcük tümceyi bitirir; iki kuralda da (2026-12-23, Efe)."""
+    for p in (BASIC, COMPLEX):
+        assert len(tlf.text_units(metin, params=p)["sentences"]) == beklenen
+
+
+@pytest.mark.en_model
+@pytest.mark.parametrize("metin", ["What a deal (!) Mary laughed.", "It works (!) Really it does."])
+def test_ayrac_buyuk_harf_kurali_ingilizcede_yok(metin):
+    """İngilizcede davranış değişmez: ayraçta tek işaretten sonra büyük harf tümceyi bitirmez."""
+    for p in (BASIC, COMPLEX):
+        assert len(tlf.text_units(metin, lang="en", params=p)["sentences"]) == 1
+
+
+@tr_model
+@pytest.mark.parametrize("kume", ["basic", "complex"])
+def test_ayrac_kurali_uc_yolda_ayni(monkeypatch, kume):
+    """extractor, readability ve spacy_pipeline aynı tümce sayısını verir; ad tanıyıcıya üçü de
+    tümce kuralının baktığı temizlenmiş metni verir (yumuşak tire silinince konum kaymaz)."""
+    from turkish_linguistic_features._analyze import _get_preprocessor
+    from turkish_linguistic_features.features.extractor import _sentences_and_words
+    from turkish_linguistic_features.features.readability import _sayim
+    from turkish_linguistic_features.pipeline.akana_backend import AkanaBackend
+    from turkish_linguistic_features.units import sentences as S
+
+    metin = "Ünlü\u00ad silah tüccarı (!) Adnan Kaşıkçı geldi. Ne güzel (!) Aferin size."
+    giden: list[str] = []
+    asil_ad = S.ozel_ad_araliklari
+    monkeypatch.setattr(S, "ozel_ad_araliklari", lambda m: (giden.append(m), asil_ad(m))[1])
+    cagri: list[list[str]] = []
+    asil_analiz = AkanaBackend.analyze_sentence
+    monkeypatch.setattr(AkanaBackend, "analyze_sentence",
+                        lambda self, t: (cagri.append(t), asil_analiz(self, t))[1])
+
+    p = _get_preprocessor("tr", None).process(metin, kume=kume)
+    st = list(p.surface_tokens)
+    extractor = _sentences_and_words(p.raw_text, st, list(p.lemma_tokens), list(p.pos_data), "tr",
+                                     list(p.morph_tags), list(p.morpheme_lists), kume)[0]
+    assert len(cagri) == len(extractor) == _sayim(st, kume, "tr", p.raw_text) == 3
+    assert "\u00ad" not in p.raw_text
+    assert giden and all(m == p.raw_text for m in giden)

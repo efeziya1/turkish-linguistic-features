@@ -187,8 +187,14 @@ of the corpus and have a few known errors. The table below gives the result of b
     separately, choose `basic`.
 
     When brackets hold only a mark (`önemli(!)`, `Postmodern(!?)`, `bu iş (?)`, `(...)`), the
-    sentence does not end, even before a capital on the same line (`ses çıkmadı (!) Benim de…`).
-    The mark shows the writer's surprise or doubt, or a part left out. The three spellings of the
+    sentence does not end. In Turkish, a word with a capital after the bracket on the same line,
+    after a space, ends the sentence (`Ne güzel (!) Aferin size.` is two sentences). An opening
+    quote may stand before the word. The sentence goes on in two cases. It goes on when the bracket
+    begins a quotation or a line, or follows a comma, a semicolon, a colon, a dash or a dot. It also
+    goes on when the capitalized word is the name of a person, a place or an organization
+    (`tüccarı (!) Adnan Kaşıkçı geldi` is one sentence). Akana's named-entity recogniser finds the
+    names. This rule on capitals holds only in Turkish. In English a capital after the bracket does
+    not end the sentence. The mark shows the writer's surprise or doubt, or a part left out. The three spellings of the
     ellipsis (`(…)`, `(...)`, `(. . .)`) and a single dot `(.)` behave alike. Punctuation after the
     bracket decides by itself. A dot ends the sentence, a comma continues it. When the word after
     the bracket begins a new line, the sentence ends. This rule holds in both sentence rules.

@@ -15,6 +15,7 @@ from bisect import bisect_left, bisect_right
 from ..alphabet import _kucuk_harf
 from ..params import DEFAULT_PARAMS
 from .abbreviations import BITIRMEZ, COK_PARCALI, EN_BITIRMEZ, EN_KUCUK_HARF, EN_RAKAM, TEK_PARCALI
+from .ozel_adlar import ozel_ad_araliklari
 from .spoken_forms import kisaltma_oku, roma_sayi
 from .words import _BOS_SATIR, _MADDE_ONCESI, _sayi_tumce_sonu, strip_word_edges
 
@@ -73,12 +74,18 @@ _PARAGRAF_BITIRIR = {"complex": True, "basic": True, "kincaid": False, "cetinkay
                      "anderson": False}
 # Ayraçta yalnız işaret varsa tümce bitmez (2026-12-15; 2026-12-17, Efe): ``önemli(!) adamları``,
 # ``Postmodern(!?) bir yorum``, ``bu iş (?) bitti``, ``(...)``; yazarın şaşkınlığını, kuşkusunu ya da
-# atlanan bir bölümü gösterir; tek nokta ``(.)`` da (2026-12-17, Efe). Ardından aynı satırda büyük harf
-# gelse de bitmez; satır sonu gelirse biter. Ayraçtan sonra işaret gelirse
-# karar o işaretindir (nokta bitirir, virgül sürdürür). Yalnız aynı satırda ve en çok 80 sözcük
-# içinde kapanan ayraç sayılır; kapanmayan ayraç hiçbir şeyi etkilemez (``_ayrac_haritasi``). İki
-# genel kuralda; formül kuralları işareti işaret olarak sayar (Çetinkaya'da ayraç zaten tümce
-# bitirir).
+# atlanan bir bölümü gösterir; tek nokta ``(.)`` da (2026-12-17, Efe). Ardından satır sonu gelirse
+# biter. Türkçede ardından aynı satırda, arada boşlukla, büyük harfle başlayan bir sözcük gelirse de
+# biter (``Ne güzel (!) Aferin size.`` → 2; sözcükten önce açılış tırnağı olabilir; 2026-12-23,
+# Efe). İki istisnada sürer: ayraç alıntının ya da satırın başındaysa ya da hemen önünde virgül,
+# noktalı virgül, iki nokta, çizgi ya da nokta varsa; büyük harfli sözcük Akana'nın ad tanıyıcısına
+# göre kişi, yer ya da kurum adıysa (``tüccarı (!) Adnan Kaşıkçı geldi`` → 1; ``ozel_adlar``). Beş
+# derlemden okunan 463 yerde araçla ölçülen doğru sayısı eski kuralda 149, bu kuralla ``basic``te
+# 339, ``complex``te 309. İngilizcede ardından gelen büyük harf tümceyi bitirmez (Akana Türkçe
+# bir model). Ayraçtan sonra işaret gelirse karar o işaretindir (nokta bitirir, virgül sürdürür).
+# Yalnız aynı satırda ve en çok 80 sözcük içinde kapanan ayraç sayılır; kapanmayan ayraç hiçbir
+# şeyi etkilemez (``_ayrac_haritasi``). İki genel kuralda; formül kuralları işareti işaret olarak
+# sayar (Çetinkaya'da ayraç zaten tümce bitirir).
 _AYRAC_ISARETI = {"complex": True, "basic": True, "kincaid": False, "cetinkaya": False,
                   "anderson": False}
 # Ayraçta sözcük varsa içindeki hiçbir işaret tümce bitirmez (2026-12-17, Efe). Ayraç tümce bitiren
@@ -246,6 +253,20 @@ def duz_tirnak_acilislari(metin: str, surface_tokens: list[str]) -> frozenset[in
     return _metin_bilgisi(metin, surface_tokens)[0]
 
 
+def _token_baslari(metin: str, surface_tokens: list[str]) -> list[int] | None:
+    """Her tokenın ``metin`` içindeki başlangıcı; tokenlar sırayla aranır. Bulunamayan token
+    varsa None. ``_metin_bilgisi`` ve ad aralıkları (``_ad_tokenlari``) aynı konumları kullanır."""
+    baslar: list[int] = []
+    konum = 0
+    for token in surface_tokens:
+        bas = metin.find(token, konum)
+        if bas < 0:
+            return None
+        baslar.append(bas)
+        konum = bas + len(token)
+    return baslar
+
+
 def _metin_bilgisi(metin: str, surface_tokens: list[str]
                    ) -> tuple[frozenset[int], frozenset[int], frozenset[int], frozenset[int]]:
     """Tokenların metindeki yerinden dört bilgi: açılış tırnağı olan düz tırnakların indeksleri,
@@ -256,14 +277,12 @@ def _metin_bilgisi(metin: str, surface_tokens: list[str]
     paragraf: list[int] = []
     satir: list[int] = []
     bitisik: list[int] = []
-    konum = 0
+    baslar = _token_baslari(metin, surface_tokens)
+    if baslar is None:
+        return frozenset(), frozenset(), frozenset(), frozenset()
     onceki_son = None
-    for i, token in enumerate(surface_tokens):
-        bas = metin.find(token, konum)
-        if bas < 0:
-            return frozenset(), frozenset(), frozenset(), frozenset()
+    for i, (token, bas) in enumerate(zip(surface_tokens, baslar, strict=True)):
         son = bas + len(token)
-        konum = son
         if onceki_son is not None and _BOS_SATIR.search(metin, onceki_son, bas):
             paragraf.append(i - 1)
         if onceki_son is not None and "\n" in metin[onceki_son:bas]:
@@ -328,14 +347,78 @@ def _ayrac_haritasi(surface_tokens: list[str], satirlar: frozenset[int],
     return harita
 
 
+def _isaret_ayraci(surface_tokens: list[str], k: int, j: int) -> bool:
+    """``k``–``j`` ayracının içinde tümce bitiren işaret var mı (``(!)``, ``(...)``, ``(.)``)."""
+    return any(c in ".?!…" for c in "".join(surface_tokens[k + 1:j]))
+
+
+def _acilis_tirnagi(surface_tokens: list[str], i: int, acilislar: frozenset[int]) -> bool:
+    """``i``'deki token açılış tırnağı mı: eğri açılış tırnağı ya da yönü açılış olan düz tırnak."""
+    t = surface_tokens[i]
+    return bool(t) and (all(c in "“‘«‹" for c in t) or i in acilislar)
+
+
+def _ayrac_sonu_sozcugu(surface_tokens: list[str], k: int, j: int, satirlar: frozenset[int],
+                        bitisik: frozenset[int], acilislar: frozenset[int]) -> int | None:
+    """Ayraçta tek işaretten sonra tümceyi bitirecek büyük harfli sözcüğün indeksi; yoksa None
+    (2026-12-23, Efe). Ad koşuluna bakılmaz (``_ad_tokenlari``).
+
+    Sözcük ayraçla aynı satırdadır, ayraçla arasında boşluk vardır (``bitti(!)Sonra`` değil) ve
+    büyük harfle başlar; önünde açılış tırnağı olabilir. Ayraç alıntının ya da satırın başındaysa
+    ya da hemen önünde virgül, noktalı virgül, iki nokta, çizgi ya da nokta varsa None."""
+    if k == 0 or k - 1 in satirlar or _acilis_tirnagi(surface_tokens, k - 1, acilislar):
+        return None
+    if surface_tokens[k - 1][-1:] in ",;:.-–—" or j in bitisik:
+        return None
+    m = j + 1
+    while m < len(surface_tokens) and _acilis_tirnagi(surface_tokens, m, acilislar):
+        m += 1
+    if m >= len(surface_tokens) or any(x in satirlar for x in range(j, m)):
+        return None
+    sozcuk = surface_tokens[m]
+    return m if sozcuk[:1].isalpha() and sozcuk[:1].isupper() else None
+
+
+def _ad_tokenlari(metin: str | None, surface_tokens: list[str], lang: str, ayrac_isareti: bool,
+                  acilislar: frozenset[int], paragraflar: frozenset[int], satirlar: frozenset[int],
+                  bitisik: frozenset[int]) -> frozenset[int] | None:
+    """Ayraçta tek işaretten sonra gelen büyük harfli sözcüklerden ad olanların indeksleri
+    (2026-12-23, Efe). None: büyük harf kuralı kapalı (Türkçe değil, ``ayrac_isareti`` kapalı ya da
+    ``metin`` yok); ayraç eski kuralla tümceyi sürdürür.
+
+    Ad tanıyıcı (``ozel_ad_araliklari``) yalnız metinde böyle bir sözcük varsa çalışır, bütün
+    metne bir kez; konumlar ``_metin_bilgisi``nin baktığı ``metin`` içindedir (``_token_baslari``).
+    Sözcüğün başı bir ad aralığının içindeyse sözcük addır."""
+    if metin is None or lang != "tr" or not ayrac_isareti:
+        return None
+    if "(" not in metin:
+        return frozenset()
+    harita = _ayrac_haritasi(surface_tokens, satirlar, paragraflar)
+    adaylar = set()
+    for k, j, sozlu in set(harita.values()):
+        if not sozlu and _isaret_ayraci(surface_tokens, k, j):
+            m = _ayrac_sonu_sozcugu(surface_tokens, k, j, satirlar, bitisik, acilislar)
+            if m is not None:
+                adaylar.add(m)
+    baslar = _token_baslari(metin, surface_tokens) if adaylar else None
+    if baslar is None:
+        return frozenset()
+    araliklar = ozel_ad_araliklari(metin)
+    return frozenset(m for m in adaylar if any(a <= baslar[m] < b for a, b in araliklar))
+
+
 def _ayracta_surer(surface_tokens: list[str], i: int, harita: dict[int, tuple[int, int, bool]],
                    ayrac_isareti: bool, ayrac_tumcesi: bool,
-                   satirlar: frozenset[int] = frozenset()) -> bool:
+                   satirlar: frozenset[int] = frozenset(),
+                   adlar: frozenset[int] | None = None, bitisik: frozenset[int] = frozenset(),
+                   acilislar: frozenset[int] = frozenset()) -> bool:
     """``i``'deki token ayraç içinde olduğu için tümceyi bitirmiyor mu (2026-12-17, Efe)?
 
     ``ayrac_isareti``: ayraçta yalnız işaret varsa (``(!)``, ``(?)``, ``(!?)``, ``(...)``, ``(.)``)
-    içindeki işaret tümce bitirmez, ardından aynı satırda büyük harf gelse de. Ayraçtan sonra (araya
-    giren tırnaklar atlanarak) satır sonu gelirse tümce biter.
+    içindeki işaret tümce bitirmez. Ayraçtan sonra (araya giren tırnaklar atlanarak) satır sonu
+    gelirse tümce biter. ``adlar`` None değilse (Türkçe, ``_ad_tokenlari``) ardından aynı satırda
+    büyük harfle başlayan, ad olmayan bir sözcük gelince de biter (``_ayrac_sonu_sozcugu``;
+    2026-12-23, Efe).
     ``ayrac_tumcesi``: ayraçta sözcük varsa içindeki hiçbir işaret tümce bitirmez. Ayraç tümce
     bitiren işaretle kapanıp ardından büyük harfle başlayan bir sözcük geliyorsa tümce ayraçtan
     sonra biter. Dayanak TDK Yazım Kuralları, Noktalama İşaretleri (Açıklamalar) sayfasındaki iki örnek:
@@ -352,7 +435,13 @@ def _ayracta_surer(surface_tokens: list[str], i: int, harita: dict[int, tuple[in
         while m < len(surface_tokens) and surface_tokens[m] and all(
                 c in _TIRNAKLAR for c in surface_tokens[m]):
             m += 1
-        return not (m < len(surface_tokens) and m - 1 in satirlar)
+        if m < len(surface_tokens) and m - 1 in satirlar:
+            return False
+        if adlar is not None:
+            sozcuk = _ayrac_sonu_sozcugu(surface_tokens, k, j, satirlar, bitisik, acilislar)
+            if sozcuk is not None and sozcuk not in adlar:
+                return False
+        return True
     if not ayrac_tumcesi:
         return False
     kapanista = all(not any(c.isalnum() for c in t) for t in surface_tokens[i + 1:j])
@@ -614,7 +703,8 @@ def _sinirlar(surface_tokens: list[str], isaretler: str, lang: str,
               alinti_tek_tumce: bool = False,
               bitisik: frozenset[int] = frozenset(),
               boslukta_biter: bool = False,
-              ayrac_tumcesi: bool = False) -> tuple[list[int], bool]:
+              ayrac_tumcesi: bool = False,
+              adlar: frozenset[int] | None = None) -> tuple[list[int], bool]:
     """Cümle bitiren işaret tokenlarının indeksleri ve metnin açık cümleyle bitip bitmediği.
 
     ``dogrudan_konusma``: tırnak içindeki doğrudan konuşma küçük harfle sürüyorsa tümce bitmez
@@ -632,7 +722,9 @@ def _sinirlar(surface_tokens: list[str], isaretler: str, lang: str,
     ``alinti_tek_tumce``: çok tümceli alıntı tek tümcedir (``_ALINTI_TEK_TUMCE``,
     ``_alinti_ici_sinirlar``). ``boslukta_biter``: boşluk biriminin içine düşen sınır kalkar
     (``_BOSLUKTA_BITER``, ``_bosluksuz_sinirlar``);
-    ``bitisik``: sonraki tokena boşluksuz bitişik tokenların indeksleri (``_metin_bilgisi``)."""
+    ``bitisik``: sonraki tokena boşluksuz bitişik tokenların indeksleri (``_metin_bilgisi``).
+    ``adlar``: ayraçta tek işaretten sonra gelen büyük harfli sözcüklerden ad olanlar
+    (``_ad_tokenlari``); None ise büyük harf ayraçtan sonra tümceyi bitirmez."""
     sinirlar: list[int] = []
     acik = False
     onceki = ""
@@ -655,7 +747,8 @@ def _sinirlar(surface_tokens: list[str], isaretler: str, lang: str,
                 sayi_oncesi = (sayi_oncesi + [token])[-3:]
                 onceki = token
                 if ayraclar and _ayracta_surer(surface_tokens, i, ayraclar, ayrac_isareti,
-                                               ayrac_tumcesi, satirlar):
+                                               ayrac_tumcesi, satirlar, adlar, bitisik,
+                                               acilislar):
                     continue
                 virgul_ardinda = (i + 1 < len(surface_tokens)
                                   and surface_tokens[i + 1].startswith(","))
@@ -685,7 +778,7 @@ def _sinirlar(surface_tokens: list[str], isaretler: str, lang: str,
         if not acik:
             continue
         if ayraclar and _ayracta_surer(surface_tokens, i, ayraclar, ayrac_isareti, ayrac_tumcesi,
-                                       satirlar):
+                                       satirlar, adlar, bitisik, acilislar):
             continue
         if any(c in isaretler for c in token):
             if dogrudan_konusma and _dogrudan_konusma_suruyor(surface_tokens, i):
@@ -783,7 +876,9 @@ def cumle_sayisi(surface_tokens: list[str], isaretler: str, lang: str, kosullu: 
     ``metin`` gerekir. Paragraf iki nokta ya da virgülle bitiyorsa ya da harfle bitip sonraki
     paragraf küçük harfle başlıyorsa tümce sürer.
     ``ayrac_isareti``: ayraçta yalnız işaret varsa tümce bitmez (``basic`` ve ``complex``,
-    ``_AYRAC_ISARETI``). ``ayrac_tumcesi``: ayraçta sözcük varsa içindeki işaret tümce bitirmez
+    ``_AYRAC_ISARETI``); Türkçede ``metin`` verildiyse ardından aynı satırda ad olmayan büyük harfli
+    sözcük gelince biter (``_ad_tokenlari``).
+    ``ayrac_tumcesi``: ayraçta sözcük varsa içindeki işaret tümce bitirmez
     (yalnız ``complex``, ``_AYRAC_TUMCESI``). İkisinde de yalnız aynı satırda kapanan ayraç sayılır.
     ``alinti_tek_tumce``: çok tümceli alıntı tek tümcedir (yalnız ``complex``,
     ``_ALINTI_TEK_TUMCE``); düz tırnaklar için ``metin`` gerekir.
@@ -793,10 +888,12 @@ def cumle_sayisi(surface_tokens: list[str], isaretler: str, lang: str, kosullu: 
     acilislar, paragraflar, satirlar, bitisik = (
         _metin_bilgisi(metin, surface_tokens) if metin is not None
         else (frozenset(), frozenset(), frozenset(), frozenset()))
+    adlar = _ad_tokenlari(metin, surface_tokens, lang, ayrac_isareti, acilislar, paragraflar,
+                          satirlar, bitisik)
     sinirlar, acik = _sinirlar(surface_tokens, isaretler, lang, kosullu, dogrudan_konusma,
                                kucuk_harf_surer, acilislar, paragraflar, paragraf_biter, satirlar,
                                ayrac_isareti, alinti_tek_tumce, bitisik, boslukta_biter,
-                               ayrac_tumcesi)
+                               ayrac_tumcesi, adlar)
     return len(sinirlar) + (1 if acik else 0)
 
 
@@ -817,12 +914,14 @@ def kural_cumleleri(surface_tokens: list[str], lang: str,
     acilislar, paragraflar, satirlar, bitisik = (
         _metin_bilgisi(metin, surface_tokens) if metin is not None
         else (frozenset(), frozenset(), frozenset(), frozenset()))
+    adlar = _ad_tokenlari(metin, surface_tokens, lang, _AYRAC_ISARETI[kume], acilislar,
+                          paragraflar, satirlar, bitisik)
     sinirlar, _ = _sinirlar(surface_tokens, _CUMLE_SONU[kume], lang,
                             _CUMLE_KOSULLU[kume], _DOGRUDAN_KONUSMA[kume],
                             _KUCUK_HARF_SURER[kume], acilislar, paragraflar,
                             _PARAGRAF_BITIRIR[kume], satirlar, _AYRAC_ISARETI[kume],
                             _ALINTI_TEK_TUMCE[kume], bitisik, _BOSLUKTA_BITER[kume],
-                            _AYRAC_TUMCESI[kume])
+                            _AYRAC_TUMCESI[kume], adlar)
     n = len(surface_tokens)
     cumleler: list[list[str]] = []
     bas = 0

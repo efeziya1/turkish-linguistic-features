@@ -27,15 +27,13 @@ import akana
 
 from ..alphabet import _kucuk_harf
 from ..exceptions import LinguisticFeaturesError
+from ..units.ozel_adlar import ozel_ad_araliklari
 from ..units.stems import govde as _govde
 from .preprocess import Morpheme
 
 Analysis = tuple[tuple[Morpheme, ...], str]       # (morfemler, sözlükbirim)
 
 __all__ = ["AkanaBackend"]
-
-# Özel ad sayılan ad türleri (Akana NER): kişi, yer, kurum. Tarih, para ve yüzde sayılmaz.
-_OZEL_AD_TURLERI = frozenset({"PER", "LOC", "ORG"})
 
 # Çözümsüz sözcüğün lemma yedeği kesmeden önceki kısım; düz ve eğri kesme. Akana eğri
 # kesmeyi düz kesmeyle aynı çözümlüyor, sözcük ona çevrilmeden verilir.
@@ -186,12 +184,7 @@ class AkanaBackend:
     def proper_noun_spans(self, text: str) -> list[tuple[int, int]]:
         """Kişi, yer ve kurum adlarının ``text`` içindeki karakter aralıkları (0.4.0, Efe).
 
-        Akana'nın ad tanıyıcısından (``akana.extract_entities``). UD Türkçe ağaç bankalarının
-        sınama bölümlerinde (10 banka, 85.629 sözcük) spaCy'nin ``PROPN`` etiketine eklenince
-        özel ad F1 75,6 → 84,5; büyük harf kuralı 79,3, spaCy'nin kendi NER'i 79,4 kaldı
-        (2026-11-25; ölçüm ``akana/sonuclar/ozel-ad``).
+        Tanım ``units.ozel_adlar.ozel_ad_araliklari``ta; tümce kuralı da onu kullanır
+        (2026-12-23, Efe).
         """
-        if not text:
-            return []
-        return [(e.start, e.end) for e in akana.extract_entities(text)
-                if e.label in _OZEL_AD_TURLERI]
+        return list(ozel_ad_araliklari(text))

@@ -143,9 +143,11 @@ sentence count can differ from the text:
 - **Blank lines.** A blank line ends the sentence, even when the paragraph ends
   without a mark. Lines of verse separated by blank lines count as separate sentences. When a
   paragraph ends with a semicolon and the sentence goes on in the next one, it is split too.
-- **A capital after brackets.** When brackets hold only a mark, the sentence does not end. When
-  the writer left out the dot after the brackets, two sentences count as one
-  (`öldürdü (!) Ordu da işin içinde…`).
+- **A capital after brackets.** When brackets hold only a mark and a name follows, the sentence
+  does not end. When the writer left out the dot after the brackets and the new sentence begins
+  with a name, two sentences count as one (`Bunu Ahmet söyledi (!) Ayşe de duydu.`). Where the
+  named-entity recogniser errs, the sentence is split or continued wrongly. In English a capital
+  after the brackets never ends the sentence.
 - **Long quotations.** In `complex`, a quotation of several sentences counts as one sentence, so
   a long quotation is measured as one long sentence, together with its introduction when it
   follows a paragraph ending in a colon. To count the sentences inside it

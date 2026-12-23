@@ -49,9 +49,12 @@ against 0.4.0. `FeatureParams(sentence_rule="complex")` is the closest to the ru
   (verbs only, no auxiliaries) say where the tool departs from QUITA.
 - **A mark alone in brackets does not end a sentence** (both rules): `önemli(!) adamları`,
   `Postmodern(!?) bir yorum`, `bu iş (?) bitti`, `(.)` and the three spellings of the ellipsis
-  (`(…)`, `(...)`, `(. . .)`) are one sentence each, even before a capital on the same line
-  (`ses çıkmadı (!) Benim de…`). A line break after the bracket ends the sentence; punctuation
-  after it decides by itself.
+  (`(…)`, `(...)`, `(. . .)`) are one sentence each. A line break after the bracket ends the
+  sentence; punctuation after it decides by itself.
+- **A capital after a mark alone in brackets ends the sentence** (Turkish, both rules):
+  `Ne güzel (!) Aferin size.` is two sentences. It goes on after a comma, a colon or a dash, at
+  the start of a quotation or line, and before a name (`tüccarı (!) Adnan Kaşıkçı`). English is
+  not affected.
 - **A sentence in brackets** (`complex` rule): no mark inside the brackets ends the sentence.
   When the brackets close after `.` `?` `!` or `…` and a word with a capital follows, the
   sentence ends after the brackets (`İhtiyar – (Yavaş yavaş Kaymakam'a yaklaşır.) Ne oluyor

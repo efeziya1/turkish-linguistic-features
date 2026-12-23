@@ -134,8 +134,10 @@ farklı çıkabilir:
 - **Boş satır.** Boş satır, paragraf işaretsiz bitse de tümceyi bitirir. Boş satırla
   ayrılmış şiir dizeleri ayrı tümce sayılır. Paragraf noktalı virgülle bitip tümce sonraki
   paragrafta sürüyorsa da tümce bölünür.
-- **Ayraçtan sonra büyük harf.** Ayraçta yalnız işaret varsa tümce bitmez. Yazar ayraçtan sonra
-  noktayı unutmuşsa iki tümce bir sayılır (`öldürdü (!) Ordu da işin içinde…`).
+- **Ayraçtan sonra büyük harf.** Ayraçta yalnız işaret varsa ve ardından bir ad geliyorsa tümce
+  bitmez. Yazar ayraçtan sonra noktayı unutmuşsa ve yeni tümce bir adla başlıyorsa iki tümce bir
+  sayılır (`Bunu Ahmet söyledi (!) Ayşe de duydu.`). Ad tanıyıcının yanıldığı yerde tümce yanlış
+  bölünür ya da yanlış sürer. İngilizcede ayraçtan sonraki büyük harf tümceyi hiç bitirmez.
 - **Uzun alıntı.** `complex`te birden çok tümceli alıntı tek tümce sayılır. Uzun bir alıntı bu
   yüzden tek ve uzun bir tümce olarak ölçülür, iki noktayla biten bir paragraftan sonra geliyorsa
   girişiyle birlikte. Alıntının içindeki tümceleri ayrı saymak için
