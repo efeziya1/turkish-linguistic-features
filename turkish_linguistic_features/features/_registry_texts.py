@@ -893,7 +893,7 @@ FEATURE_CITATIONS: dict[str, str] = {
     'mtld':
         ('McCarthy (2005), the dissertation that introduced the measure (abstract, p.vii; '
          'the body could not be obtained); procedure as in McCarthy & Jarvis (2010) '
-         'pp.383–385'),
+         'pp.384–385'),
     'dugast_u':
         'Dugast (1978) p.32, note 3, U = n² / (n − v) with n = log N, v = log V; the division sign '
         'is missing in print ("U = n²(n − v)"), the next line, v = n − n²/U, gives it',
@@ -983,16 +983,16 @@ FEATURE_CITATIONS: dict[str, str] = {
     'gini_coef': 'QUITA §6.1.8',
     'curve_length': 'QUITA §6.1.10',
     'curve_length_r': 'QUITA §6.1.11',
-    'lambda_pa': ('QUITA §6.1.7, eq. (6.13); Popescu, Čech & Altmann (2011); QUITA uses log₁₀, '
-                  'this library uses the natural logarithm'),
+    'lambda_pa': ('QUITA §6.1.7, eq. (6.13); Popescu, Čech & Altmann (2011); both sources use '
+                  'log₁₀, this library uses the natural logarithm'),
     'adjusted_modulus': ('QUITA §6.1.13, eq. (6.29); the source uses log₁₀, this library uses '
                          'the natural logarithm'),
     'writers_view_alpha': 'Popescu, Mačutek & Altmann (2009) eq. 4.5',
     # Lemma, kendi h-point'iyle (2026-12-17, Efe): QUITA'nın örnekleri sözcük biçimiyle, bilinçli ayrılma.
     'thematic_concentration': 'QUITA §6.2.5; thematic words = lexical words (NOUN, PROPN, VERB, ADJ, '
                               'ADV), QUITA pp.50-51 leaves the choice to the researcher. Counted on '
-                              'lemmas with their own h-point, as Čech, Popescu & Altmann (2013) p.5 '
-                              '(word forms give TC = 0, p.8) and Čech, Garabík & Altmann (2015) '
+                              'lemmas with their own h-point, as Čech, Popescu & Altmann (2013) p.4 '
+                              '(word forms give TC = 0, p.7) and Čech, Garabík & Altmann (2015) '
                               'p.218 advise; QUITA\'s examples use word forms',
     'secondary_thematic_concentration': 'QUITA §6.2.6; thematic words and lemmas as in '
                                         'thematic_concentration',
@@ -1282,7 +1282,7 @@ FEATURE_CITATIONS: dict[str, str] = {
     'kalyoncu_ocu': 'Kalyoncu (2025) p.77; numbers read aloud, p.xiii',
     'kalyoncu_k1': 'Kalyoncu (2025) p.97, Table 31; grade levels p.102',
     'kalyoncu_k2': 'Kalyoncu (2025) p.98, Table 32; grade levels p.103',
-    'kalyoncu_k3': 'Kalyoncu (2025) p.98, Table 33; grade levels p.104',
+    'kalyoncu_k3': 'Kalyoncu (2025) pp.98–99, Table 33; grade levels p.104',
     'kalyoncu_k4': 'Kalyoncu (2025) p.99, Table 34; grade levels p.105',
     # cohesion — Glottometrics 61 (2026-12-23, Efe). The method section (p.9) numbers the text
     # versions differently from the Table 6 note (p.16); the note's versions match the TOMA values.
@@ -1455,7 +1455,7 @@ FEATURE_INTERPRETATIONS: dict[str, str] = {
     # readability — Ateşman (1997) p.74; Bezirci & Yılmaz (2010) p.371; Çetinkaya (2010) p.88,
     # Table 13; Bağcı Dağdeviren (2024) p.54, Table 3.6; Kalyoncu (2025) pp.102-105, Tables 36-39;
     # Flesch (1948) p.230, Table 5; Kincaid et al. (1975); McLaughlin (1969) p.639; Smith & Senter
-    # (1967); Coleman & Liau (1975) p.284; Anderson (1983) p.493, Table 3
+    # (1967); Coleman & Liau (1975) p.284; Anderson (1983) p.494, Table 3
     'atesman': '90-100 very easy, 70-89 easy, 50-69 medium, 30-49 difficult, 1-29 very difficult.',
     'bezirci_yilmaz': 'Roughly the Turkish school grade the text suits: 7.34 means a 7th-8th '
                       'grade reader.',
@@ -1561,7 +1561,7 @@ BIBLIOGRAPHY: dict[str, str] = {
         'for machine scoring. Journal of Applied Psychology, 60(2), 283–284. '
         'DOI 10.1037/h0076540',
     'Čech, Popescu & Altmann (2013)':
-        'Čech, R., Popescu, I.-I., & Altmann, G. (2013). Methods of analysis of a thematic '
+        'Čech, R., Popescu, I.-I., & Altmann, G. (2013). Methods of analysis of the thematic '
         'concentration of the text. Czech and Slovak Linguistic Review, 1/2013, 4–21.',
     'Čech, Garabík & Altmann (2015)':
         'Čech, R., Garabík, R., & Altmann, G. (2015). Testing the thematic concentration of '

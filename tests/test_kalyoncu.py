@@ -428,7 +428,7 @@ def test_pencere_parametresi_dogrulanir():
 def test_kayit_yalniz_turkce_ve_readability_grubunda():
     assert set(KALYONCU_KEYS) <= set(STATIC_GROUP_KEYS["readability"])
     for k in KALYONCU_KEYS:
-        assert describe_feature(k)["citation"].startswith("Kalyoncu (2025) p.")
+        assert describe_feature(k)["citation"].startswith(("Kalyoncu (2025) p.", "Kalyoncu (2025) pp."))
     assert describe_feature("kalyoncu_ttr")["params"] == ("kalyoncu_ttr_window",)
 
 

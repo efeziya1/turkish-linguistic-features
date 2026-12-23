@@ -557,7 +557,7 @@ def pos_lexical_variation(lemma_tokens: list[str],
 
 # ── T06: örneklemeli çeşitlilik ───────────────────────────────────────
 #
-# Kaynak: McCarthy & Jarvis (2010), Behavior Research Methods 42(2), s. 383–385
+# Kaynak: McCarthy & Jarvis (2010), Behavior Research Methods 42(2), s. 384–385
 # (Kademe A; tlf-kaynaklar/2010-BRM-42__McCarthy-Jarvis__MTLD-vocd-HDD__BIRINCIL.pdf).
 # Girdi: küçük harfli, noktalamasız yüzey biçimler (2026-09-15, Efe).
 

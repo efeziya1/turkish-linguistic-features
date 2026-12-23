@@ -20,7 +20,7 @@ DEFINITION_INFO: dict[tuple[str, str], tuple[str, str]] = {
     ("sentence", "kincaid"): ("tlf",
         "Like default, but ';' also ends a sentence (Kincaid et al. 1975)."),
     ("sentence", "cetinkaya"): ("tlf",
-        ". ? ! : ( ) … all end a sentence, ':' without condition (Çetinkaya & Uzun 2010)."),
+        ". ? ! : ( ) … all end a sentence, ':' without condition (Çetinkaya 2010)."),
     ("sentence", "anderson"): ("tlf",
         ". ? ! : ; end a sentence; lowercase direct speech after a closing quote "
         "(\"Where?\" he asked.) does not (Anderson 1983)."),

@@ -372,7 +372,7 @@ def _extract_features(
     # (Popescu & Altmann 2006; Popescu vd. 2009; Popescu, Čech & Altmann 2011; QUITA). Zipf ölçüleri
     # (2026-10-26) ve kısalık yasası (Popescu et al. 2009 s.199 "word forms") da sözcük biçimi
     # sayar; hece, hece anahtarlarıyla aynı yoldan (2026-12-02, Efe). Konu yoğunlaşması (TC, STC)
-    # lemma sayar ve h-point'ini lemma dağılımından alır (Čech, Popescu & Altmann 2013 s.5; Čech,
+    # lemma sayar ve h-point'ini lemma dağılımından alır (Čech, Popescu & Altmann 2013 s.4–5; Čech,
     # Garabík & Altmann 2015 s.218).
     if istiyor("frequency_structure"):
         feats.update(zipf(freqs))

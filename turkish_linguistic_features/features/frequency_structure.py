@@ -22,9 +22,9 @@ Mačutek & Altmann (2009) tabloları sözcük biçimiyle; Popescu, Čech & Altma
 bilerek sözcük biçimiyle sayar; QUITA'nın bütün örnekleri sözcük biçimiyle.
 
 Konu yoğunlaşması (TC, STC) lemma sayar ve h-point'ini kendi lemma dağılımından alır;
-``h_point`` özniteliğinden bağımsızdır. Kaynak: Čech, Popescu & Altmann (2013, s.5) "lemmatization
+``h_point`` özniteliğinden bağımsızdır. Kaynak: Čech, Popescu & Altmann (2013, s.4) "lemmatization
 is a more adequately focused approach eliminating the effect of synthetic morphology"; sözcük
-biçimiyle Slovakça şiirde TC = 0 çıkıyor (s.8). Čech,
+biçimiyle Slovakça şiirde TC = 0 çıkıyor (s.7). Čech,
 Garabík & Altmann (2015, s.218) sözcük biçimlerini bu amaç için "scarcely relevant" buluyor.
 QUITA'nın örnekleri sözcük biçimiyle; bu kaynaktan bilinçli bir ayrılmadır. TC/STC'ye verilen
 ``pos_data`` bu yüzden **lemma → POS** eşlemesi olmalıdır: ``items``'taki kelimeler lemma,
