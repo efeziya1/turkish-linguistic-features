@@ -578,3 +578,12 @@ def test_sayidan_sonra_ayri_birim_ve_tek_harf(birimler, lang, heceler):
 def test_unlulu_kisaltma_listesi(kelime, beklenen):
     """Ünlülü ama harf harf okunan kısaltmalar listeden (2026-12-15, Efe)."""
     assert hece_say(kelime, "tr") == beklenen
+
+
+@pytest.mark.parametrize("kelime,beklenen", [
+    ("ÖTV", 3), ("İETT", 4), ("AP", 2), ("ÖTV'nin", 4),
+    ("AŞK", 1), ("İLK", 1),           # genel kural yok: sözcük gibi okunur
+])
+def test_unlulu_kisaltma_listesi_2026_12_23(kelime, beklenen):
+    """Listeye eklenen 24 kısaltma (2026-12-23, Efe)."""
+    assert hece_say(kelime, "tr") == beklenen

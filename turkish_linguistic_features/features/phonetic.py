@@ -241,19 +241,26 @@ def _unlu_sayisi(metin: str) -> int:
 _NUMBER_LETTERS = re.compile(r"(\d+(?:,\d+)?)([^\W\d_]+)")
 
 
-# Ünlülü ama sözcük gibi okunmayan kısaltmaların hecesi (2026-12-15, Efe). Ünlülü büyük harfli
-# biçim sözcük gibi okunur (NATO, YÖK doğru), ama AKP a-ke-pe okunur; yazımdan ayırt edilemediği
-# için yalnız KEMİK köşe yazılarında sık geçenler, okunuşu Efe'nin onayıyla, büyük-küçük harfe duyarlı.
+# Ünlülü ama sözcük gibi okunmayan kısaltmaların hecesi (2026-12-15; 2026-12-23, Efe). Ünlülü büyük
+# harfli biçim sözcük gibi okunur (NATO, YÖK doğru), ama AKP a-ke-pe okunur; yazımdan ayırt
+# edilemediği için liste: haber, Meclis, öğrenci yazısı, köşe yazısı ve roman derlemlerinde geçen
+# kısaltmalar, okunuşu Efe'nin onayıyla, büyük-küçük harfe duyarlı.
 # ``units.spoken_forms.KISALTMALAR``a eklenmedi: o liste tümce kuralında da kullanılır (listedeki
 # kısaltmanın noktası küçük harften önce tümce bitirmez); bu sözlük yalnız seslemi değiştirir.
-# ABD orada (``abd``: "a be de"). Not (Efe: değerli tespit, uygulanmadı): köşe yazılarında üç
-# harfli büyük harfli biçimde ünlü başta (AKP) ya da sondaysa (DNA) kısaltma çoğunlukla harf harf
-# okunuyor (~2.650 geçişin ~45'i sözcük: AŞK, İLK); tek derlemden çıktığı için genel kural yapılmadı.
+# ABD orada (``abd``: "a be de"). Genel kural yapılmadı: köşe yazılarında üç harfli büyük harfli
+# biçimde ünlü başta (AKP) ya da sondaysa (DNA) kısaltma çoğunlukla harf harf okunuyor (~2.650
+# geçişin ~45'i sözcük: AŞK, İLK), ama öğrenci yazılarında bu kural AŞK, İLK gibi sözcüklerde
+# bozduğu yeri düzelttiğinden çok verdi (2026-12-23, Efe).
 _KISALTMA_HECESI = {
     "AB": 2, "AKP": 3, "IMF": 3, "AİHM": 4, "AVM": 3, "CIA": 3, "GSYİH": 5,
     "OECD": 4, "ÖSYM": 4, "AKM": 3, "İTÜ": 2, "ÖSS": 3, "İMKB": 4, "DNA": 3, "NBA": 3,
     "DHMİ": 4, "AKB": 3, "AYM": 3, "GDO": 3, "FBI": 3, "CEO": 3, "OGS": 3, "AŞ": 2,
     "İTB": 3, "RTÜK": 2, "TEGV": 2,
+    # 2026-12-23 (Efe): haber, Meclis, öğrenci yazısı, köşe yazısı ve roman derlemlerinden
+    "AP": 2, "ID": 2,
+    "DHA": 3, "ÖTV": 3, "DSİ": 3, "USB": 3, "OKS": 3, "ATV": 3, "İBB": 3, "SMA": 3, "OSB": 3,
+    "TMO": 3, "EGM": 3, "İHD": 3, "IOC": 3, "ÖDP": 3, "ALS": 3, "EYT": 3, "TMMOB": 3,
+    "TPAO": 4, "TİHK": 4, "İETT": 4, "EPDK": 4, "CSKA": 4,
 }
 
 

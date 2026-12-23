@@ -101,6 +101,8 @@ against 0.4.0. `FeatureParams(sentence_rule="complex")` is the closest to the ru
 - **Abbreviations read letter by letter:** frequent capitalized abbreviations with a vowel that
   are spelled out (`AKP`, `İTÜ`, `RTÜK`) get their syllables from a list (`AKP` → 3). Other
   capitalized forms with a vowel are still read as words (`NATO` → 2).
+- **24 more abbreviations read letter by letter** (Turkish syllable count), from news,
+  parliament, student, column and novel corpora: `ÖTV` → 3, `İETT` → 4, `AP` → 2 and others.
 - **The Turkish spaCy model is pinned:** the install command and the automatic download use a
   fixed commit of `tr_core_news_md` on Hugging Face, so a new upload cannot change results.
 - **Upper bounds on every dependency:** `numpy<3`, `pandas<4`, `nltk<4`, `regex<2027`,
