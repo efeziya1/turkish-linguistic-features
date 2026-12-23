@@ -19,6 +19,8 @@
 | `definitions` | How the terms in `formula` (word, type, syllable…) are defined and who defines them (`tlf`, `spacy`, `akana`, `textstat`, `wordfreq`). For terms defined differently by language, choose the language with `describe_feature(key, lang="tr")` |
 
 If a value is used in a publication, its citation and bibliography entry can be taken from here.
+The measures themselves come from the literature, so credit their authors as well as the tool.
+A study that reports `flesch_reading_ease`, for instance, also refers to Flesch (1948).
 
 ## Example: `mattr`
 

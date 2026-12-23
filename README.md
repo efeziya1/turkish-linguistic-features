@@ -126,8 +126,10 @@ Zenodo. https://doi.org/10.5281/zenodo.23009540
 ```
 
 The DOI covers every version. The same record is in `CITATION.cff`, and GitHub offers it
-under "Cite this repository". The source of each feature you report is given by
-`tlf.describe_feature(key)["references"]`.
+under "Cite this repository". The measures themselves come from the literature, so please credit
+their authors as well. A study that reports Flesch Reading Ease, for instance, should refer to
+Flesch (1948) in addition to the tool. To find the source of a feature, use
+`tlf.describe_feature("flesch_reading_ease")["references"]`.
 
 ## License
 

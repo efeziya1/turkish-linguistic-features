@@ -18,7 +18,10 @@
 | `references` | **Kaynakça kaydı** (İng. *reference*): eserin tam kaydı, kaynakçaya kopyalanacak olan |
 | `definitions` | `formula`daki terimlerin (sözcük, tür, seslem…) nasıl tanımlandığı ve tanımın kimden geldiği (`tlf`, `spacy`, `akana`, `textstat`, `wordfreq`). Tanımı dile göre değişen terimlerde dil `describe_feature(key, lang="tr")` ile seçilir |
 
-Bir değer yayında kullanılacaksa künye ve kaynakça kaydı buradan alınabilir.
+Bir değer yayında kullanılacaksa künye ve kaynakça kaydı buradan alınabilir. Ölçülerin kendisi
+alanyazından gelir, bu yüzden yayında aracın yanında ölçünün yazarları da anılmalıdır. Örneğin
+`flesch_reading_ease` değerini bildiren bir çalışma, aracın yanında Flesch'i (1948) de kaynak
+gösterir.
 
 ## Örnek: `mattr`
 
