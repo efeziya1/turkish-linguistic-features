@@ -28,8 +28,9 @@ import akana
 from ..alphabet import _kucuk_harf
 from ..exceptions import LinguisticFeaturesError
 from ..units.ozel_adlar import ozel_ad_araliklari
+from ..units.pekistirme import pekistirme_tabani
 from ..units.stems import govde as _govde
-from ..units.stems import govde_turleri
+from ..units.stems import govde_turleri, govde_turu
 from .preprocess import Morpheme
 
 Analysis = tuple[tuple[Morpheme, ...], str]       # (morfemler, sözlükbirim)
@@ -96,6 +97,8 @@ def _cevir(cozumleme: dict) -> Analysis:
 
 # Kalıplaşmış tek parça çözümleme türleri: Akana ``içinde``'yi ``içinde:Adv`` diye verir.
 _KALIPLASMIS = frozenset({"Adv", "Postp", "Det", "Pron", "Conj"})
+# Yalnız sıfat ve belirteç pekişir (Stachowski 2014 s.134; KL, 6. kural).
+_PEKISEN = frozenset({"Adj", "Adv"})
 # Kalıplaşmış biçimin çekimli okuması bu türlerden birinin kökünde aranır.
 _CEKIMLI_KOK_TURU = frozenset({"Noun", "Adj", "Pron", "Adv"})
 
@@ -221,6 +224,48 @@ class AkanaBackend:
             if len(self._govde_onbellek) < 100_000:
                 self._govde_onbellek[tok] = bulunan
         return bulunan
+
+    def reduplication_bases(self, tokens: list[str],
+                            analyses: list[tuple[tuple[Morpheme, ...], str]]
+                            ) -> list[tuple[str, ...]]:
+        """Pekiştirilmiş türcenin listede aranacak asıl sözcükleri (``büsbüyük`` → ``büyük``).
+
+        Kalyoncu'nun 6. kuralı (s.72; 2026-12-24, Efe); biçim ``units.pekistirme``'den.
+        Akana'nın çözümlediği türcede seçilen çözümlemenin lemmasına bakılır. Lemma sıfat ya da
+        belirteç olmalı, asıl sözcüğün de Akana'da sıfat ya da belirteç çözümlemesi bulunmalı
+        (``tertemizdi`` → ``tertemiz`` → ``temiz``). Akana'nın hiç çözümleyemediği türcede baş
+        kısım atılır, kalan parçanın sıfat ya da belirteç olan lemmaları döner (``yapyakınımda``
+        → ``yakın``). Öteki türcelerde boş demet. ``analyses`` ``analyze_sentence``'in çıktısıdır.
+        """
+        self._ensure_loaded()
+        if self._morfoloji is None:
+            self._morfoloji = akana.Morphology()
+        out: list[tuple[str, ...]] = []
+        for tok, (morfemler, lemma) in zip(tokens, analyses, strict=True):
+            tabanlar: tuple[str, ...] = ()
+            if not any(c.isalpha() for c in tok):
+                pass
+            elif morfemler[0][0] != "Unk":
+                taban = (pekistirme_tabani(lemma) if govde_turu(morfemler) in _PEKISEN
+                         else None)
+                if taban is not None and any(g == taban for g in self._pekisen_govdeler(taban)):
+                    tabanlar = (taban,)
+            elif not self._morfoloji.analyze(tok):
+                kalan = pekistirme_tabani(tok)
+                if kalan is not None:
+                    tabanlar = tuple(dict.fromkeys(self._pekisen_govdeler(kalan)))
+            out.append(tabanlar)
+        return out
+
+    def _pekisen_govdeler(self, sozcuk: str) -> list[str]:
+        """``sozcuk``'ün sıfat ya da belirteç olan gövdeleri, bütün çözümlemelerinden."""
+        assert self._morfoloji is not None
+        govdeler = []
+        for okuma in self._morfoloji.analyze(sozcuk):
+            morfemler, govde = _cevir(okuma)
+            if govde_turu(morfemler) in _PEKISEN:
+                govdeler.append(_kucuk_harf(govde, "tr"))
+        return govdeler
 
     def proper_noun_spans(self, text: str) -> list[tuple[int, int]]:
         """Kişi, yer ve kurum adlarının ``text`` içindeki karakter aralıkları (0.4.0, Efe).

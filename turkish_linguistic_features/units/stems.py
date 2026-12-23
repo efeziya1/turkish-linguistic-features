@@ -16,7 +16,7 @@ from typing import Any
 from ..alphabet import _kucuk_harf
 
 __all__ = ["FIILIMSI", "SERTLESME", "TURLER", "govde", "govde_fiil_mi", "govde_gecmisi",
-           "govde_turleri", "govde_zinciri", "mastar"]
+           "govde_turleri", "govde_turu", "govde_zinciri", "mastar"]
 
 # Akana'nın sözcük türü etiketleri: türetmeden sonra yeni tür ayrı bir öge olarak gelir.
 TURLER = frozenset({
@@ -95,6 +95,13 @@ def govde_turleri(morfemler: Any, govde: str) -> tuple[tuple[str, bool], ...]:
     if not madde:
         return ((govde, turler[-1] == "Verb"),)
     return tuple(zip(govde_zinciri(madde, ekler), (t == "Verb" for t in turler), strict=True))
+
+
+def govde_turu(morfemler: Any) -> str:
+    """Gövdenin Akana türü (``tertemizdi`` → ``Adj``); çözümlenemeyen sözcükte ``Unk``."""
+    if not morfemler or morfemler[0][0] == "Unk":
+        return "Unk"
+    return _yapim_adimlari(morfemler)[1][-1]
 
 
 def govde_fiil_mi(morfemler: Any) -> bool:

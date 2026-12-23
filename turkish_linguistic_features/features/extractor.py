@@ -259,6 +259,7 @@ def _extract_features(
     inflected_roots: list[tuple[str, ...]] | None = None,
     entities: Any = None,
     analysis_stems: Any = None,
+    reduplication_bases: Any = None,
 ) -> dict[str, float]:
     """Registry'de kayıtlı öznitelikleri üretir.
 
@@ -473,8 +474,14 @@ def _extract_features(
                 if analysis_stems:
                     govdeler = [analysis_stems[i] if i is not None else ()
                                 for i in wv.token_indices]
+                # Pekiştirilmiş biçimin asıl sözcükleri (KL, 6. kural; 2026-12-24, Efe).
+                tabanlar = None
+                if reduplication_bases:
+                    tabanlar = [reduplication_bases[i] if i is not None else ()
+                                for i in wv.token_indices]
                 feats.update(kalyoncu_features(wv.words, wv.pos, wv.lemmas, wv.morphemes,
-                                               wv.sentences, params, kokler, govdeler))
+                                               wv.sentences, params, kokler, govdeler,
+                                               tabanlar))
             else:
                 feats.update(dict.fromkeys(KALYONCU_KEYS, math.nan))
         else:

@@ -114,8 +114,8 @@ DEFINITION_INFO: dict[tuple[str, str], tuple[str, str]] = {
         "A word whose Akana analysis has an infinitive, participle or converb tag; noun + -ken "
         "(öğrenciyken) included."),
     ("list_word", "kalyoncu_list"): ("tlf",
-        "A word whose form, stem, infinitive or frozen-form root (içinde → iç) is in "
-        "Kalyoncu's (2025) 4,600-word list, or begins with a listed stem (simitçi)."),
+        "A word in Kalyoncu's (2025) 4,600-word list by its form, stem, infinitive or "
+        "frozen-form root, by a listed stem it begins with, or reduplicated (büsbüyük)."),
     # ── model outputs used directly ──
     ("pos_tag", "spacy_upos"): ("spacy",
         "The universal POS tag the spaCy model gives the word's first non-punctuation token."),

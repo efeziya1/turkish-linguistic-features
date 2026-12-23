@@ -44,6 +44,10 @@ class ProcessedText:
     # (``gazetecilik`` → gazete, gazeteci, gazetecilik), ``surface_tokens`` ile hizalı. Yalnız KL'nin
     # liste denetimi için (2026-12-23, Efe). ``to_dict``'te yok: ``analyze`` ayrıca verir.
     analysis_stems:      tuple[tuple[tuple[str, bool], ...], ...] = ()
+    # Türkçe: pekiştirilmiş türcenin listede aranacak asıl sözcükleri (``büsbüyük`` → büyük),
+    # ``surface_tokens`` ile hizalı; öteki türcelerde boş demet. Yalnız KL'nin liste denetimi
+    # için (2026-12-24, Efe). ``to_dict``'te yok: ``analyze`` ayrıca verir.
+    reduplication_bases: tuple[tuple[str, ...], ...] = ()
     # Kişi, yer ve kurum adları; konumlar ``raw_text``'te (görünmezler silinmiş metin). Türkçe
     # Akana'dan, İngilizce spaCy'nin ``ner``'inden, yalnız istenince; istenmediyse None
     # (2026-12-23, Efe). ``to_dict``'te yok: ``analyze`` ``entities=`` diye ayrıca verir.

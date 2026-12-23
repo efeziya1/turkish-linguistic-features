@@ -542,9 +542,10 @@ FEATURE_FORMULAS: dict[str, str] = {
     'long_word_ratio': 'long words / words',
     'kalyoncu_kl':
         ("100 * words not in Kalyoncu's list / words; a word is in the list if its form, "
-         'stem or infinitive is, or if it begins with a listed stem of any of its Akana '
-         'analyses (simitçi → simit); circumflexes ignored; proper nouns and numbers count as '
-         'in the list'),
+         'stem or infinitive is, if it begins with a listed stem of any of its Akana '
+         'analyses (simitçi → simit), or if it is the reduplicated form of a listed adjective '
+         'or adverb (büsbüyük → büyük); circumflexes ignored; proper nouns and numbers count '
+         'as in the list'),
     'kalyoncu_ttr':
         '100 * stems occurring once / words; texts longer than kalyoncu_ttr_window: mean over '
         'moving windows (step 1)',
@@ -1238,8 +1239,12 @@ FEATURE_CITATIONS: dict[str, str] = {
     'long_word_ratio': 'Anderson (1983) p.491; long word = 7+ letters',
     'kalyoncu_kl':
         'Kalyoncu (2025) p.71-72, nine counting rules; word list Appendix 1, pp.129-160; '
-        'rules 5, 6 and 8 are not applied; the source does not list the common derivational '
-        "suffixes of rule 3, so every one Akana recognizes counts (this library's own decision)",
+        'rules 5 and 8 are not applied; the source does not list the common derivational '
+        "suffixes of rule 3, so every one Akana recognizes counts (this library's own "
+        'decision); rule 6, reduplication: linking consonants p, m, s, r (Stachowski 2014, '
+        'p.148; Göksel & Kerslake 2005, §9.1, pp.90–91), only p before a vowel (Stachowski '
+        '2014, §3.1.23, p.215), only adjectives and adverbs (Stachowski 2014, p.134); a base '
+        "of at least three letters and -a/-e only after p are this library's own decision",
     'kalyoncu_ttr': 'Kalyoncu (2025) p.73; not the type-token ratio but the share of stems '
                     'occurring once',
     'kalyoncu_kco': 'Kalyoncu (2025) p.73; "judgment" counted as verb or verbal, as in his '
@@ -1717,6 +1722,9 @@ BIBLIOGRAPHY: dict[str, str] = {
         'reference list of Torruella & Capsada (2013), which names the editor Leeds; editor, '
         'title and series were verified from library catalogues. The primary source could not '
         'be obtained.',
+    'Stachowski (2014)':
+        'Stachowski, K. (2014). Standard Turkic C-type reduplications (Studia Turcologica '
+        'Cracoviensia 14). Kraków: Jagiellonian University Press. ISBN 978-83-233-3790-4.',
     'Torruella & Capsada (2013)':
         'Torruella, J., & Capsada, R. (2013). Lexical statistics and tipological structures: '
         'A measure of lexical richness. Procedia - Social and Behavioral Sciences, 95, '

@@ -19,6 +19,7 @@ from turkish_linguistic_features.features.kalyoncu import (
 from turkish_linguistic_features.features.phonetic import birim_hecesi
 from turkish_linguistic_features.features.registry import STATIC_GROUP_KEYS, describe_feature
 from turkish_linguistic_features.params import FeatureParams
+from turkish_linguistic_features.units.pekistirme import pekistirme_tabani
 from turkish_linguistic_features.units.stems import (
     govde,
     govde_gecmisi,
@@ -320,6 +321,50 @@ def test_kl_turev_ve_emir_uctan_uca(metin):
     """Gerçek Akana çözümlemesiyle liste içi (2026-12-23, Efe)."""
     import turkish_linguistic_features as tlf
     assert tlf.analyze(metin, lang="tr", groups=["readability"])["kalyoncu_kl"] == 0.0
+
+
+PEKISEN = [("büsbüyük", "büyük"), ("bembeyaz", "beyaz"), ("tertemiz", "temiz"),
+           ("koskocaman", "kocaman"), ("sapasağlam", "sağlam"), ("çırılçıplak", "çıplak"),
+           ("apaçık", "açık"), ("güpegündüz", "gündüz"), ("düpedüz", "düz")]
+PEKISMEYEN = ["serseri", "araba", "aralık", "birebir", "esen", "asabi", "tıpatıp", "emel",
+              "paspas"]
+
+
+@pytest.mark.parametrize(("sozcuk", "taban"), PEKISEN)
+def test_pekistirme_tabani(sozcuk, taban):
+    """6. kural (2026-12-24, Efe): baş + p/m/s/r + (ara ses) + asıl sözcük."""
+    assert pekistirme_tabani(sozcuk) == taban
+
+
+@pytest.mark.parametrize("sozcuk", PEKISMEYEN)
+def test_pekistirme_olmayan_bicim(sozcuk):
+    """Ünlüyle başlayan sözcükte yalnız p (araba, esen, emel); bağlayıcı asıl sözcüğün ilk iki
+    ünsüzünden biri olamaz (serseri, tıpatıp, paspas); r'den sonra -e ara sesi yok (birebir)."""
+    assert pekistirme_tabani(sozcuk) is None
+
+
+def test_kl_pekistirmenin_asil_sozcugu_listedeyse_liste_ici():
+    """Ön işlemenin verdiği asıl sözcük listedeyse liste içi, değilse liste dışı."""
+    girdi = _girdi([("büsbüyük", "NOUN", "büsbüyük", (("Unk", "büsbüyük", False),))])
+    assert kalyoncu_features(*girdi)["kalyoncu_kl"] == 100.0
+    assert kalyoncu_features(*girdi, None, None, None, [("büyük",)])["kalyoncu_kl"] == 0.0
+    assert kalyoncu_features(*girdi, None, None, None, [("xqzt",)])["kalyoncu_kl"] == 100.0
+
+
+@pytest.mark.tr_model
+@pytest.mark.parametrize("sozcuk", [s for s, _ in PEKISEN] + ["tertemizdi", "yapyakınımda"])
+def test_kl_pekistirme_uctan_uca(sozcuk):
+    """Gerçek Akana çözümlemesiyle liste içi: çözümlenen sözcükte lemmadan (tertemizdi →
+    tertemiz → temiz), çözümlenemeyende kalan parçadan (yapyakınımda → yakın)."""
+    import turkish_linguistic_features as tlf
+    assert tlf.analyze(f"{sozcuk}.", lang="tr", groups=["readability"])["kalyoncu_kl"] == 0.0
+
+
+@pytest.mark.tr_model
+def test_pekismeyen_sozcuge_taban_verilmez():
+    from turkish_linguistic_features._analyze import _get_preprocessor
+    p = _get_preprocessor("tr", None).process(" ".join(PEKISMEYEN) + ".")
+    assert all(not t for t in p.reduplication_bases)
 
 
 def test_kco_fiilimsi_ya_da_iki_fiil():

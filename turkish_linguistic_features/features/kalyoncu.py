@@ -32,6 +32,14 @@ sınıf düzeyi tabloları s.101–105. Kararlar 2026-10-27 (Efe, S1–S10):
   şapka iki tarafta da silinir. Kaynak "yaygın" yapım eklerini saymaz; araç Akana'nın gövdeye
   aldığı bütün yapım eklerini kabul eder, ek ya da istisna listesi yoktur (aracın kararı).
   Bağlama bakılmadığı için bazı sözcükler yanlış köke bağlanır (``süreç`` → ``süre``).
+- **KL, pekiştirme (6. kural, s.72; 2026-12-24, Efe):** öbür denemelerin hiçbiri tutmazsa
+  sözcüğün pekiştirilmiş biçim olup olmadığına bakılır (``büsbüyük`` → ``büyük``). Yapı ve
+  bağlayıcı ünsüzler (p, m, s, r) ``units.pekistirme``'de, Stachowski (2014) ve Göksel &
+  Kerslake (2005) §9.1'e göre. Akana'nın çözümlediği sözcükte lemmaya bakılır; lemma ve asıl
+  sözcük sıfat ya da belirteç olmalı (Stachowski 2014 s.134), asıl sözcük listede olmalı.
+  Akana'nın hiç çözümleyemediği sözcükte baş kısım atılır, kalan parçanın sıfat ya da belirteç
+  olan lemması listedeyse sözcük liste içidir (``yapyakınımda`` → ``yakın``). Asıl sözcüğün en
+  az üç harfli olması ve -a/-e ara sesinin yalnız p'den sonra aranması aracın kararıdır.
 - **Özel ad:** ``PROPN`` etiketli sözcük. Türkçede ön işleme Akana'nın ad tanıyıcısının kişi, yer,
   kurum dediği sözcükleri ``PROPN`` yapar (0.4.0, Efe, 2026-11-25); 0.3.0'daki büyük harf kuralı
   kalktı (UD sınamasında NER'den belirgin biçimde daha az doğru).
@@ -50,8 +58,8 @@ sınıf düzeyi tabloları s.101–105. Kararlar 2026-10-27 (Efe, S1–S10):
   tümce × 100. Kalyoncu "yargı"yı CYargı'da fiil + fiilimsi olarak sayar (s.73).
 - **YCO:** fiilimsi / tümce × 10. **OCU:** sözcük / tümce.
 
-Uygulanmayan kurallar: yansıma (5.), pekiştirme (6.), uzak anlam (8.), anlama dayalı tümce
-sınırı. KL'nin türev denetimi dışında seçilen çözümlemedeki hatalar düzeltilmez.
+Uygulanmayan kurallar: yansıma (5.), uzak anlam (8.), anlama dayalı tümce sınırı. KL'nin türev
+denetimi dışında seçilen çözümlemedeki hatalar düzeltilmez.
 """
 
 from __future__ import annotations
@@ -269,6 +277,7 @@ def kalyoncu_features(words: list[str], pos: list[tuple[str, str]], lemmas: list
                       params: FeatureParams | None = None,
                       inflected_roots: list[tuple[str, ...]] | None = None,
                       analysis_stems: list[tuple[tuple[str, bool], ...]] | None = None,
+                      reduplication_bases: list[tuple[str, ...]] | None = None,
                       ) -> dict[str, float]:
     """KL, TTR, KCO, YCO, OCU ve K1–K4 (Kalyoncu 2025).
 
@@ -278,7 +287,8 @@ def kalyoncu_features(words: list[str], pos: list[tuple[str, str]], lemmas: list
     kalıplaşmış biçimin çekimli kökleridir (``içinde`` → ``iç``); biri listedeyse sözcük liste
     içidir (2. kural, 2026-12-01, Efe). ``analysis_stems`` sözcük başına Akana'nın bütün
     çözümlemelerinin gövdeleridir; seçilen çözümlemenin gövdeleriyle birlikte türev denetimine
-    girer (2. ve 3. kural, 2026-12-23, Efe).
+    girer (2. ve 3. kural, 2026-12-23, Efe). ``reduplication_bases`` sözcük başına pekiştirilmiş
+    biçimin asıl sözcükleridir; biri listedeyse sözcük liste içidir (6. kural, 2026-12-24, Efe).
     """
     if params is None:
         params = DEFAULT_PARAMS
@@ -310,7 +320,9 @@ def kalyoncu_features(words: list[str], pos: list[tuple[str, str]], lemmas: list
             if (not (sayi or ozel_ad_mi(etiket)) and not _listede(w, gov, fiil)
                     and not any(_listede(k, k, False) for k in kokler)
                     and not _turevi_listede(w, (() if bilinmiyor else govde_turleri(m, gov))
-                                            + (analysis_stems[i - 1] if analysis_stems else ()))):
+                                            + (analysis_stems[i - 1] if analysis_stems else ()))
+                    and not any(_listede(t, t, False) for t in
+                                (reduplication_bases[i - 1] if reduplication_bases else ()))):
                 liste_disi += 1
             if fiilimsi_mi(m):
                 c_fiilimsi += 1

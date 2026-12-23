@@ -333,7 +333,7 @@ published is a separate question — see the
 | `rix` | Anderson's RIX (EN) | Below 0.2 grade 1, from 0.2 grade 2, 0.5 grade 3, 0.8 grade 4, 1.3 grade 5, 1.8 grade 6, 2.4 grade 7, 3.0 grade 8, 3.7 grade 9, 4.5 grade 10, 5.3 grade 11, 6.2 grade 12, 7.2 and above college (English texts). | `long words / sentences, long = 7+ characters without hyphens, punctuation and brackets; 2 decimals` | at least 1 word | Anderson (1983) pp.495–496, Figure; . ? ! : ; end a sentence, and direct speech such as "Where?" he asked. is one sentence. Not applied: samples (the whole text is counted), leaving out headings and captions, and direct speech going on with a capital ("Where?" Tom asked.) |
 | `polysyllabic_word_ratio` | share of 3+ syllable words (EN) |  | `3+ syllable words / syllabifiable words` | at least 1 syllabifiable word | McLaughlin (1969) p.641; polysyllabic = 3+ syllables — the ratio form of SMOG's input, not the source's own measure |
 | `long_word_ratio` | share of 7+ letter words |  | `long words / words` | at least 1 word | Anderson (1983) p.491; long word = 7+ letters |
-| `kalyoncu_kl` | share of words not in Kalyoncu's familiarity word list (%) |  | `100 * words not in Kalyoncu's list / words; a word is in the list if its form, stem or infinitive is, or if it begins with a listed stem of any of its Akana analyses (simitçi → simit); circumflexes ignored; proper nouns and numbers count as in the list` | at least 1 word; Akana | Kalyoncu (2025) p.71-72, nine counting rules; word list Appendix 1, pp.129-160; rules 5, 6 and 8 are not applied; the source does not list the common derivational suffixes of rule 3, so every one Akana recognizes counts (this library's own decision) |
+| `kalyoncu_kl` | share of words not in Kalyoncu's familiarity word list (%) |  | `100 * words not in Kalyoncu's list / words; a word is in the list if its form, stem or infinitive is, if it begins with a listed stem of any of its Akana analyses (simitçi → simit), or if it is the reduplicated form of a listed adjective or adverb (büsbüyük → büyük); circumflexes ignored; proper nouns and numbers count as in the list` | at least 1 word; Akana | Kalyoncu (2025) p.71-72, nine counting rules; word list Appendix 1, pp.129-160; rules 5 and 8 are not applied; the source does not list the common derivational suffixes of rule 3, so every one Akana recognizes counts (this library's own decision); rule 6, reduplication: linking consonants p, m, s, r (Stachowski 2014, p.148; Göksel & Kerslake 2005, §9.1, pp.90–91), only p before a vowel (Stachowski 2014, §3.1.23, p.215), only adjectives and adverbs (Stachowski 2014, p.134); a base of at least three letters and -a/-e only after p are this library's own decision |
 | `kalyoncu_ttr` | Kalyoncu TTR: share of stems occurring once (%) |  | `100 * stems occurring once / words; texts longer than kalyoncu_ttr_window: mean over moving windows (step 1)` | at least 1 word; Akana | Kalyoncu (2025) p.73; not the type-token ratio but the share of stems occurring once |
 | `kalyoncu_kco` | share of complex sentences (%) |  | `100 * sentences with a verbal or with 2+ verbs / sentences` | at least 1 sentence; Akana | Kalyoncu (2025) p.73; "judgment" counted as verb or verbal, as in his CYargi (p.73) |
 | `kalyoncu_yco` | verbals per sentence, times 10 |  | `10 * verbals / sentences` | at least 1 sentence; Akana | Kalyoncu (2025) p.74 |
@@ -413,7 +413,7 @@ Created only when you pass `custom_ngrams` to `analyze()`.
 
 ## Bibliography
 
-72 works. Every citation above names at least one of these verbatim, and every entry here is named by at least one citation or a page of these docs — both directions are tested.
+73 works. Every citation above names at least one of these verbatim, and every entry here is named by at least one citation or a page of these docs — both directions are tested.
 
 **Akana**
 :   Akana — a Rust port of the Zemberek morphological analyzer, with Python bindings (Altai Yapay Zeka Teknolojileri A.Ş.). Version 0.12.0. github.com/altaidevorg/akana
@@ -600,6 +600,9 @@ Created only when you pass `custom_ngrams` to `analyze()`.
 
 **Somers (1966)**
 :   Somers, H. H. (1966). Statistical methods in literary analysis. In J. Leed (Ed.), The Computer and Literary Style: Introductory Essays and Studies (Kent Studies in English 2, pp. 128–140). Kent, OH: Kent State University Press. The pages are from the reference list of Torruella & Capsada (2013), which names the editor Leeds; editor, title and series were verified from library catalogues. The primary source could not be obtained.
+
+**Stachowski (2014)**
+:   Stachowski, K. (2014). Standard Turkic C-type reduplications (Studia Turcologica Cracoviensia 14). Kraków: Jagiellonian University Press. ISBN 978-83-233-3790-4.
 
 **This library's threshold calibration**
 :   This library's own measurement, not a published source. In each language the 15th and 85th percentiles of sentence length were taken in three genres, under the default sentence and word rules; a threshold is the mean of the three, rounded to the nearest whole number. TR: columns 4,321 texts / 200,503 sentences, parliament (ParlaMint 5.0, TBMM, 2015-2022) 111,446 speeches / 1,979,263 sentences, Wikipedia (November 2023) 234,126 articles / 4,832,253 sentences; EN: columns 1,485 / 52,896, parliament (House of Commons) 340,594 / 2,851,815, Wikipedia 390,332 / 10,385,913. Method and tables: docs/threshold-calibration.md.
