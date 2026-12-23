@@ -983,8 +983,10 @@ FEATURE_CITATIONS: dict[str, str] = {
     'gini_coef': 'QUITA §6.1.8',
     'curve_length': 'QUITA §6.1.10',
     'curve_length_r': 'QUITA §6.1.11',
-    'lambda_pa': 'QUITA §6.1.7; Popescu, Čech & Altmann (2011)',
-    'adjusted_modulus': 'QUITA §6.1.13',
+    'lambda_pa': ('QUITA §6.1.7, eq. (6.13); Popescu, Čech & Altmann (2011); QUITA uses log₁₀, '
+                  'this library uses the natural logarithm'),
+    'adjusted_modulus': ('QUITA §6.1.13, eq. (6.29); the source uses log₁₀, this library uses '
+                         'the natural logarithm'),
     'writers_view_alpha': 'Popescu, Mačutek & Altmann (2009) eq. 4.5',
     # Lemma, kendi h-point'iyle (2026-12-17, Efe): QUITA'nın örnekleri sözcük biçimiyle, bilinçli ayrılma.
     'thematic_concentration': 'QUITA §6.2.5; thematic words = lexical words (NOUN, PROPN, VERB, ADJ, '
