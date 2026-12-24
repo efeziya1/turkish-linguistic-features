@@ -1,5 +1,5 @@
 """2 dil x 3 tür: yüzdelikler, çapraz eşik tablosu, dil/tür kayması, belirsizlik, sağlamlık (deney tasarımı).
-Ölçülen metinlerin hepsi kullanılır (Efe, 2026-12-23). Ortak eşik: dildeki üç türün eşiklerinin ortalaması, en yakın tam sayıya yuvarlanır (Efe, 2026-12-23).
+Ölçülen metinlerin hepsi kullanılır (Efe, 2026-12-23); yalnız vikipedi-en'den, elemeden sonra vikipedi-tr'de kalan madde sayısı kadar madde rastgele çekilir (tohum 42; Efe, 2026-12-24). Ortak eşik: dildeki üç türün eşiklerinin ortalaması, en yakın tam sayıya yuvarlanır (Efe, 2026-12-23).
 Kayma: A hücresinin eşikleri B'de uygulanınca kısa ve uzun payının B'nin kendi eşiğindeki paydan mutlak farkı (yüzde puanı).
 Girdi: measure.py'nin <corpora>/olcum/<hücre>.npz çıktıları (yalnız okunur). Çıktı: --output'taki JSON (altı hücre de varsa).
 Kullanım: python scripts/threshold_calibration/analyze.py --corpora <klasör> [--output tumce_turler.json]"""
@@ -32,6 +32,9 @@ def sec(c,baskan=True,ceviri=False,alt=0):
     v=V[c];m=v["sozcuk"]>=alt
     if c.startswith("meclis") and not baskan: m&=v["isaret"]==0
     if c.startswith("vik") and not ceviri: m&=v["isaret"]==0
+    if c=="vikipedi-en" and "vikipedi-tr" in V:   # elemeden sonra Türkçedeki madde sayısı kadar (Efe, 2026-12-24)
+        n=int(sec("vikipedi-tr",ceviri=ceviri,alt=alt).sum());i=np.flatnonzero(m)
+        if len(i)>n: m=np.zeros_like(m);m[np.random.default_rng(42).choice(i,n,replace=False)]=True
     return m
 def topla(v,m,q): return v[q][np.repeat(m,v[q+"_n"])]
 def ortak_esik(E): return {d:tuple(float(np.floor(np.mean([E[c][i] for c in E if c.endswith(d)])+.5)) for i in(0,1)) for d in("tr","en")}
