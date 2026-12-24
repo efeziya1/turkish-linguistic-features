@@ -73,7 +73,8 @@ with what `describe_feature()` returns.
 | `R^2` | Coefficient of determination of a fit |
 
 A symbol used in one formula only is defined at the end of that formula. Another
-feature's value is written with its key (`gini_coef`). Every logarithm is natural (`ln`).
+feature's value is written with its key (`gini_coef`). Every logarithm is natural (`ln`),
+except where `log10` is written.
 What counts as a word and as a type for a feature is given by
 `describe_feature(key)["definitions"]`. Some features count types as lemmas:
 [which ones and why](../en/explanation/concepts.md#counting-unit-of-the-diversity-measures).

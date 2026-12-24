@@ -98,7 +98,7 @@ FEATURE_DESCRIPTIONS: dict[str, str] = {
     'curve_length_r': 'share of the curve length below the h-point',
     'lambda_pa': 'length-normalized curve length',
     'adjusted_modulus': ('vocabulary size and top word frequency relative to the h-point, '
-                         'combined and divided by ln N'),
+                         'combined and divided by log10(N)'),
     'writers_view_alpha': 'angle at the h-point, in radians',
     'thematic_concentration': 'weight of lexical words above the h-point',
     'secondary_thematic_concentration': 'weight of lexical words up to rank 2h',
@@ -367,8 +367,8 @@ FEATURE_FORMULAS: dict[str, str] = {
     'gini_coef': '(V + 1 - 2 * sum(r * f(r)) / N) / V',
     'curve_length': 'sum(sqrt((f(r) - f(r + 1))^2 + 1)), r = 1 … V - 1',
     'curve_length_r': '1 - L(h) / L, L(h) = sum over r = 1 … ceil(h) of sqrt((f(r) - f(r + 1))^2 + 1)',
-    'lambda_pa': 'L * ln(N) / N',
-    'adjusted_modulus': 'sqrt((f(1) / h)^2 + (V / h)^2) / ln(N)',
+    'lambda_pa': 'L * log10(N) / N',
+    'adjusted_modulus': 'sqrt((f(1) / h)^2 + (V / h)^2) / log10(N)',
     'writers_view_alpha':
         'arccos(-((h - 1) * (f(1) - h) + (h - 1) * (V - h)) / (sqrt((h - 1)^2 + (f(1) - h)^2) * '
         'sqrt((h - 1)^2 + (V - h)^2))), in radians',
@@ -909,8 +909,7 @@ FEATURE_CITATIONS: dict[str, str] = {
         'choice',
     'maas_a2':
         'Maas (1972), as cited in Tweedie & Baayen (1998) p.327, eq. (7); natural logarithm, '
-        'which reproduces the values in Torruella & Capsada (2013) Table 1; all logarithms in '
-        'this library are natural',
+        'which reproduces the values in Torruella & Capsada (2013) Table 1',
     'herdan_vm': 'Herdan (1955), as cited in Tweedie & Baayen (1998) p.330, eq. (18)',
     'honore_r': 'Honoré (1979), as cited in Tweedie & Baayen (1998) p.329, eq. (11)',
     'heaps_beta':
@@ -983,10 +982,8 @@ FEATURE_CITATIONS: dict[str, str] = {
     'gini_coef': 'QUITA §6.1.8',
     'curve_length': 'QUITA §6.1.10',
     'curve_length_r': 'QUITA §6.1.11',
-    'lambda_pa': ('QUITA §6.1.7, eq. (6.13); Popescu, Čech & Altmann (2011); both sources use '
-                  'log₁₀, this library uses the natural logarithm'),
-    'adjusted_modulus': ('QUITA §6.1.13, eq. (6.29); the source uses log₁₀, this library uses '
-                         'the natural logarithm'),
+    'lambda_pa': 'QUITA §6.1.7, eq. (6.13); Popescu, Čech & Altmann (2011) p.13',
+    'adjusted_modulus': 'QUITA §6.1.13, eq. (6.29); Popescu, Čech & Altmann (2011) p.4, eq. (1.6)',
     'writers_view_alpha': 'Popescu, Mačutek & Altmann (2009) eq. 4.5',
     # Lemma, kendi h-point'iyle (2026-12-17, Efe): QUITA'nın örnekleri sözcük biçimiyle, bilinçli ayrılma.
     'thematic_concentration': 'QUITA §6.2.5; thematic words = lexical words (NOUN, PROPN, VERB, ADJ, '

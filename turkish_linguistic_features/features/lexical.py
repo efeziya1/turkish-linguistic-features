@@ -102,7 +102,7 @@ def type_token_ratio(N: int, V: int) -> dict[str, float]:
 def shannon_entropy(freqs: np.ndarray) -> float:
     """Frekans dağılımının Shannon entropisi, nat cinsinden: ``-Σ p·ln(p)``. Boşsa NaN.
 
-    Doğal logaritma (2026-10-06, Efe: kütüphanenin bütün logaritmaları ln); bit = nat / ln 2.
+    Doğal logaritma (2026-10-06, Efe); bit = nat / ln 2.
     """
     N = freqs.sum()
     if N == 0:
@@ -426,7 +426,7 @@ def mtld(tokens: list[str], threshold: float = DEFAULT_PARAMS.mtld_threshold,
 def dugast_u(tokens: list[str]) -> dict[str, float]:
     """Dugast'ın Uber indeksi ``U = (ln N)² / (ln N − ln V)``.
 
-    Doğal logaritma (2026-10-06, Efe: kütüphanenin bütün logaritmaları ln; 2026-09-15'ten beri
+    Doğal logaritma (2026-10-06, Efe; 2026-09-15'ten beri
     taban 10'du, quanteda ve koRpus gibi). Taban sonucu ölçekler (ln değeri = log₁₀ değeri ×
     ln 10), sıralamayı değiştirmez; ``maas_a2`` ile tam ``U = 1 / a²``. ``N < 2`` ya da
     ``N == V`` (payda 0) → NaN. ``V = 1`` tanımlıdır: ``U = ln N``.

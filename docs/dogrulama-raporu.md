@@ -211,14 +211,14 @@ Bu satırlar dile bağlı değildir, iki dilde aynı sonucu verir. Bir anahtarı
 | `curve_length_r` | QUITA §6.1.11 | Text 2 · Lh=18.03607 | formül | 0.866 | 0.866 | +0.000 | ✅ |
 | `curve_length_r` | QUITA §6.1.11 | Text 1 | uçtan uca | 0.889 | 0.888 | -0.002 | ✅ |
 | `curve_length_r` | QUITA §6.1.11 | Text 2 | uçtan uca | 0.866 | 0.863 | -0.003 | ✅ |
-| `lambda_pa` | QUITA §6.1.7 | Text 1 · L·ln N/N, L=129.3559482; kaynak log₁₀ ile 1.628 → × ln 10 | formül | 3.749 | 3.749 | +0.000 | ✅ |
-| `lambda_pa` | QUITA §6.1.7 | Text 2 · L·ln N/N, L=134.2787065; kaynak log₁₀ ile 1.5325 → × ln 10 | formül | 3.529 | 3.529 | +0.000 | ✅ |
-| `lambda_pa` | QUITA §6.1.7 | Text 1 | uçtan uca | 3.749 | 3.741 | -0.007 | ✅ |
-| `lambda_pa` | QUITA §6.1.7 | Text 2 | uçtan uca | 3.529 | 3.492 | -0.037 | 🟡 |
-| `adjusted_modulus` | QUITA §6.1.13 | Text 1 · M=24.01416249; kaynak log₁₀ ile 10.6594 → / ln 10 | formül | 4.629 | 4.629 | +0.000 | ✅ |
-| `adjusted_modulus` | QUITA §6.1.13 | Text 2 · M=25.81931678; kaynak log₁₀ ile 11.19973 → / ln 10 | formül | 4.864 | 4.864 | +0.000 | ✅ |
-| `adjusted_modulus` | QUITA §6.1.13 | Text 1 | uçtan uca | 4.629 | 4.568 | -0.062 | 🟡 |
-| `adjusted_modulus` | QUITA §6.1.13 | Text 2 | uçtan uca | 4.864 | 4.760 | -0.104 | 🟡 |
+| `lambda_pa` | QUITA §6.1.7 | Text 1 · L·log₁₀ N/N, L=129.3559482 | formül | 1.628 | 1.628 | +0.000 | ✅ |
+| `lambda_pa` | QUITA §6.1.7 | Text 2 · L·log₁₀ N/N, L=134.2787065 | formül | 1.532 | 1.532 | +0.000 | ✅ |
+| `lambda_pa` | QUITA §6.1.7 | Text 1 | uçtan uca | 1.628 | 1.625 | -0.003 | ✅ |
+| `lambda_pa` | QUITA §6.1.7 | Text 2 | uçtan uca | 1.532 | 1.516 | -0.016 | 🟡 |
+| `adjusted_modulus` | QUITA §6.1.13 | Text 1 · M=24.01416249 | formül | 10.659 | 10.659 | +0.000 | ✅ |
+| `adjusted_modulus` | QUITA §6.1.13 | Text 2 · M=25.81931678 | formül | 11.200 | 11.200 | +0.000 | ✅ |
+| `adjusted_modulus` | QUITA §6.1.13 | Text 1 | uçtan uca | 10.659 | 10.518 | -0.142 | 🟡 |
+| `adjusted_modulus` | QUITA §6.1.13 | Text 2 | uçtan uca | 11.200 | 10.960 | -0.239 | 🟡 |
 | `writers_view_alpha` | QUITA §6.2.3 | Text 1 · arccos(−0.374487816) | formül | 1.955 | 1.955 | +0.000 | ✅ |
 | `writers_view_alpha` | QUITA §6.2.3 | Text 2 · arccos(−0.269972586) | formül | 1.844 | 1.844 | +0.000 | ✅ |
 | `writers_view_alpha` | QUITA §6.2.3 | Text 1 | uçtan uca | 1.955 | 1.955 | +0.001 | ✅ |

@@ -47,7 +47,8 @@ with what `describe_feature()` returns.
 | `R^2` | Coefficient of determination of a fit |
 
 A symbol used in one formula only is defined at the end of that formula. Another
-feature's value is written with its key (`gini_coef`). Every logarithm is natural (`ln`).
+feature's value is written with its key (`gini_coef`). Every logarithm is natural (`ln`),
+except where `log10` is written.
 What counts as a word and as a type for a feature is given by
 `describe_feature(key)["definitions"]`. Some features count types as lemmas:
 [which ones and why](../en/explanation/concepts.md#counting-unit-of-the-diversity-measures).
@@ -101,7 +102,7 @@ published is a separate question — see the
 | `guiraud_r` | Guiraud's root TTR | Higher = a more varied vocabulary. | `V / sqrt(N)` | at least 1 word | Guiraud (1954) p.53, alternative form (all word types), as cited in Daller (2010); his actual law is V/√(2N), content words only |
 | `cttr` | Carroll's corrected TTR | Higher = a more varied vocabulary. | `V / sqrt(2 * N)` | at least 1 word | Carroll (1964) p.54, the number of different words divided by the square root of twice the number of words |
 | `summer_s` | Somers' S, log-log type-token ratio | Higher = a more varied vocabulary. | `ln(ln V) / ln(ln N)` | at least 3 words and 2 distinct words | Somers (1966), as cited in Torruella & Capsada (2013) p.448, where it is named "Summer"; the source gives no logarithm base, the natural logarithm is this library's choice |
-| `maas_a2` | Maas' a²; higher = more repetitive |  | `(ln N - ln V) / (ln N)^2` | at least 2 words | Maas (1972), as cited in Tweedie & Baayen (1998) p.327, eq. (7); natural logarithm, which reproduces the values in Torruella & Capsada (2013) Table 1; all logarithms in this library are natural |
+| `maas_a2` | Maas' a²; higher = more repetitive |  | `(ln N - ln V) / (ln N)^2` | at least 2 words | Maas (1972), as cited in Tweedie & Baayen (1998) p.327, eq. (7); natural logarithm, which reproduces the values in Torruella & Capsada (2013) Table 1 |
 | `herdan_vm` | Herdan's Vm; higher = more repetitive |  | `sqrt(sum(f^2) / N^2 - 1 / V)` | at least 1 word | Herdan (1955), as cited in Tweedie & Baayen (1998) p.330, eq. (18) |
 | `honore_r` | Honoré's R; higher = more words used once, richer vocabulary |  | `100 * ln N / (1 - V1 / V)` | at least 1 word occurring more than once | Honoré (1979), as cited in Tweedie & Baayen (1998) p.329, eq. (11) |
 | `heaps_beta` | vocabulary growth rate | Higher = new words keep appearing as the text goes on; near 1, almost every word is new. | `slope of ln V against ln N, fitted by least squares at heaps_points equal steps through the text` | at least 20 words (heaps_points) | Heaps (1978) p.207, eq. (7.12)–(7.13); measured at 20 equally spaced points through the text as in Tweedie & Baayen (1998) p.333 |
@@ -138,8 +139,8 @@ published is a separate question — see the
 | `gini_coef` | inequality of word use | 0 when every word occurs once (the richest vocabulary); higher = word use concentrated on fewer words. | `(V + 1 - 2 * sum(r * f(r)) / N) / V` | at least 1 word | QUITA §6.1.8 |
 | `curve_length` | arc length of the rank-frequency curve |  | `sum(sqrt((f(r) - f(r + 1))^2 + 1)), r = 1 … V - 1` | at least 1 word | QUITA §6.1.10 |
 | `curve_length_r` | share of the curve length below the h-point |  | `1 - L(h) / L, L(h) = sum over r = 1 … ceil(h) of sqrt((f(r) - f(r + 1))^2 + 1)` | at least 2 types | QUITA §6.1.11 |
-| `lambda_pa` | length-normalized curve length | Higher = a richer vocabulary; it also reflects how neighboring frequencies relate, so texts with the same TTR can differ. | `L * ln(N) / N` | at least 1 word | QUITA §6.1.7, eq. (6.13); Popescu, Čech & Altmann (2011); both sources use log₁₀, this library uses the natural logarithm |
-| `adjusted_modulus` | vocabulary size and top word frequency relative to the h-point, combined and divided by ln N |  | `sqrt((f(1) / h)^2 + (V / h)^2) / ln(N)` | at least 2 words | QUITA §6.1.13, eq. (6.29); the source uses log₁₀, this library uses the natural logarithm |
+| `lambda_pa` | length-normalized curve length | Higher = a richer vocabulary; it also reflects how neighboring frequencies relate, so texts with the same TTR can differ. | `L * log10(N) / N` | at least 1 word | QUITA §6.1.7, eq. (6.13); Popescu, Čech & Altmann (2011) p.13 |
+| `adjusted_modulus` | vocabulary size and top word frequency relative to the h-point, combined and divided by log10(N) |  | `sqrt((f(1) / h)^2 + (V / h)^2) / log10(N)` | at least 2 words | QUITA §6.1.13, eq. (6.29); Popescu, Čech & Altmann (2011) p.4, eq. (1.6) |
 | `writers_view_alpha` | angle at the h-point, in radians |  | `arccos(-((h - 1) * (f(1) - h) + (h - 1) * (V - h)) / (sqrt((h - 1)^2 + (f(1) - h)^2) * sqrt((h - 1)^2 + (V - h)^2))), in radians` | at least 1 word; undefined when the h-point meets a curve end | Popescu, Mačutek & Altmann (2009) eq. 4.5 |
 | `thematic_concentration` | weight of lexical words above the h-point | Higher = the text is more focused on its topic: some content words are used as often as the most common function words. | `sum(2 * (h - r') * f(r')) / (h * (h - 1) * f(1)), r' < h; h = h-point of the lemma distribution` | at least 2 types, one of them repeated | QUITA §6.2.5; thematic words = lexical words (NOUN, PROPN, VERB, ADJ, ADV), QUITA pp.50-51 leaves the choice to the researcher. Counted on lemmas with their own h-point, as Čech, Popescu & Altmann (2013) p.4 (word forms give TC = 0, p.7) and Čech, Garabík & Altmann (2015) p.218 advise; QUITA's examples use word forms |
 | `secondary_thematic_concentration` | weight of lexical words up to rank 2h |  | `sum((2 * h - r') * f(r')) / (h * (2 * h - 1) * f(1)), r' <= 2 * h; h as in thematic_concentration` | at least 1 word | QUITA §6.2.6; thematic words and lemmas as in thematic_concentration |

@@ -1,7 +1,7 @@
 {
  "text1": {
   "ttr": 0.664773,
-  "lambda_pa": 3.7414,
+  "lambda_pa": 1.6249,
   "writers_view_alpha": 1.9553,
   "h_point": 5.0,
   "vocab_richness_r1": 0.832386,
@@ -13,12 +13,12 @@
   "curve_length": 127.3559,
   "curve_length_r": 0.887783,
   "entropy": 4.441131,
-  "adjusted_modulus": 4.5678,
+  "adjusted_modulus": 10.5178,
   "activity_ratio": 0.48485
  },
  "text2": {
   "ttr": 0.592965,
-  "lambda_pa": 3.492,
+  "lambda_pa": 1.5165,
   "writers_view_alpha": 1.845,
   "h_point": 4.75,
   "vocab_richness_r1": 0.835584,
@@ -30,7 +30,7 @@
   "curve_length": 131.2787,
   "curve_length_r": 0.862612,
   "entropy": 4.404583,
-  "adjusted_modulus": 4.7601,
+  "adjusted_modulus": 10.9604,
   "activity_ratio": 0.70588
  },
  "text3": {
