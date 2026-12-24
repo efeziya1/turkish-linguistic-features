@@ -69,8 +69,9 @@ hf download dbmdz/bert-base-turkish-cased config.json dbmdz_bert-base-turkish-ca
 
 The `[all]` extra installs wordfreq only, not the BERTurk packages; they are in `[berturk]`.
 
-If something is missing, `analyze()` stops with an error that shows the
-command to run.
+If a required model is missing, `analyze()` stops with an error that shows the
+command to run. If one of the optional packages or models is missing, it gives a
+warning with the command, and the features that need it are `nan`.
 
 Works with spaCy 3.8 and later 3.x versions.
 The Turkish wheel says `1.0` in its filename but `3.4.2` in its metadata, and
