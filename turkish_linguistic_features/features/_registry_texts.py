@@ -495,14 +495,17 @@ FEATURE_FORMULAS: dict[str, str] = {
     'akana_full_reduplication_ratio':
         ('pairs of neighbouring words in a sentence, with only a space between, that have the '
          'same lowercased form (yavaş yavaş) or where the second adds suffixes to the first and '
-         'Akana gives both the first as a noun, adjective, adverb, pronoun or Dup lemma (el ele) '
-         '/ words; words of length 1 and numbers excluded, a run of the same word counted once; '
+         'Akana gives both the first as a noun, adjective, adverb, pronoun or Dup lemma (el ele); '
+         'in this second case the last consonant of the first may soften in the second (soluk '
+         'soluğa), and the pair is not counted when Akana gives the first word a conjunction '
+         'analysis, or a number analysis but no noun analysis (de deniz, bir birim) / words; '
+         'words of length 1 and numbers excluded, a run of the same word counted once; '
          'not counted: both words suffixed (günden güne), written as one word (birbiri), '
          'güzel mi güzel, kitap mitap, çatır çutur'),
     'akana_partial_reduplication_ratio':
-        ('words of the form first consonant + first vowel + p, m, s or r (+ a/e after p, ıl/am '
-         'after r) + base, where Akana analyzes the base as an underived adjective or adverb '
-         '(bembeyaz, sapasağlam) / words'),
+        ('words of the form first consonant (if any) + first vowel + p, m, s or r (+ a/e after '
+         'p, ıl/am after r) + base, where Akana analyzes the base as an underived adjective or '
+         'adverb (bembeyaz, upuzun, sapasağlam) / words'),
     'akana_possessive_ratio': 'words with P1sg, P2sg, P3sg, P1pl, P2pl or P3pl / analyzed words',
     'akana_mood_imp_ratio': 'verbs with Imp / verbs',
     'akana_mood_opt_ratio': 'verbs with Opt / verbs',
