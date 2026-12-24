@@ -11,21 +11,15 @@ from turkish_linguistic_features import FeatureParams, MissingDependencyWarning
 from turkish_linguistic_features.features import cohesion as C
 from turkish_linguistic_features.units.words import word_units
 
+from .conftest import berturk_kurulu
+
 tr_model = pytest.mark.tr_model
 METIN = "Kedi eve geldi. Kedi süt içti. Sonra bahçede uyudu."
 ANAHTARLAR = {"tfidf_similarity", "berturk_similarity", "kalyoncu_coherence"}
 
 
-def _model_var() -> bool:
-    try:
-        from huggingface_hub import try_to_load_from_cache
-    except ImportError:
-        return False
-    yol = try_to_load_from_cache(C.BERTURK_MODEL, "model.safetensors", revision=C.BERTURK_REVISION)
-    return isinstance(yol, str)
-
-
-model_gerekli = pytest.mark.skipif(not _model_var(), reason="BERTurk model not downloaded")
+model_gerekli = pytest.mark.skipif(
+    not berturk_kurulu(), reason="torch, transformers or the BERTurk model not installed")
 
 
 # ── TF-IDF: elle hesaplanan örnek ─────────────────────────────────────

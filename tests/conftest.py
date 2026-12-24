@@ -12,11 +12,15 @@ bildirir; kontrol yalnız burada yapılır.
 
 Kontrol ``pytest_runtest_setup``'ta, fixture'lardan önce yapılır: modeli
 yükleyen bir fixture (``test_kaynak_esligi.ozellikler``) hiç çalışmaz.
+
+BERTurk bu kuralın dışında: isteğe bağlı ``berturk`` ekstrası, CI kurmuyor. Var olup
+olmadığını ``berturk_kurulu`` söyler.
 """
 
 from __future__ import annotations
 
 import functools
+import importlib.util
 import os
 
 import pytest
@@ -43,6 +47,20 @@ def _kurulu(isaret: str) -> bool:
         return True
     import spacy.util
     return _KURULUM[isaret][0] in spacy.util.get_installed_models()
+
+
+@functools.cache
+def berturk_kurulu() -> bool:
+    """torch, transformers ve indirilmiş BERTurk modeli var mı? Paketleri yüklemez, ağa çıkmaz."""
+    from turkish_linguistic_features.features.cohesion import BERTURK_MODEL, BERTURK_REVISION
+    try:
+        if not all(importlib.util.find_spec(p) for p in ("torch", "transformers")):
+            return False
+        from huggingface_hub import try_to_load_from_cache
+    except ImportError:
+        return False
+    return isinstance(
+        try_to_load_from_cache(BERTURK_MODEL, "model.safetensors", revision=BERTURK_REVISION), str)
 
 
 def pytest_configure(config: pytest.Config) -> None:
