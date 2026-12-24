@@ -77,8 +77,8 @@ this folder too. To save it elsewhere, give the full path:
 
 ## What comes out
 
-One row per file: 3 rows, 252 columns. The first three columns say which text the row
-belongs to. The other 249 are the features:
+One row per file: 3 rows, 254 columns. The first three columns say which text the row
+belongs to. The other 251 are the features:
 
 ```text
 label=author_a  source=text1     segment_id=0  ttr=1.0

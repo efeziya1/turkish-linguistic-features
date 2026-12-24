@@ -6,14 +6,14 @@
 (`sent_len_mean`), tür/türce oranı (`ttr`) ya da Ateşman okunabilirlik puanı (`atesman`) birer
 özniteliktir.
 
-Türkçedeki 249 öznitelik, dayandıkları kaynak bakımından beş türe ayrılır:
+Türkçedeki 251 öznitelik, dayandıkları kaynak bakımından beş türe ayrılır:
 
 | Tür | Sayı | Ne | Örnek |
 |---|---:|---|---|
 | **Alanyazın ölçüsü** (İng. *literature measure*) | 154 | Alanyazında önerilmiş bir ölçü; künyesi vardır | `mattr`, `mtld`, `atesman` |
 | **Etiket oranı** (İng. *tag ratio*) | 70 | spaCy'nin ya da Akana'nın sözcüklere verdiği bir etiketin metindeki payı; künyesi etiketi tanımlayan şemadır, ölçünün kendisi değil | `pos_noun_ratio` (Evrensel Bağımlılıklar), `akana_case_loc_ratio` (Akana) |
 | **Yalın tanım** (İng. *plain definition*) | 17 | Alanyazında adı olan bir ölçüye dayanmaz; künyesi yoktur | `question_sent_ratio`: soru işaretiyle biten tümcelerin payı |
-| **Araca özgü** (İng. *tool-specific*) | 6 | Formülü ya da kavramı alanyazından alınmıştır; ölçüyü ve hangi veriye uygulanacağını araç belirler | `sent_len_entropy`: Shannon entropisinin tümce uzunluklarına uygulanması; `harmony_rounding_ratio`: küçük ünlü uyumu kuralına uyan sözcüklerin payı |
+| **Araca özgü** (İng. *tool-specific*) | 8 | Formülü ya da kavramı alanyazından alınmıştır; ölçüyü ve hangi veriye uygulanacağını araç belirler | `sent_len_entropy`: Shannon entropisinin tümce uzunluklarına uygulanması; `harmony_rounding_ratio`: küçük ünlü uyumu kuralına uyan sözcüklerin payı |
 | **Kalibre edilmiş** (İng. *calibrated*) | 2 | Eşiği bu aracın derlemlerde yaptığı ölçümden gelir | `short_sent_ratio`, `long_sent_ratio` |
 
 Araç bir okunabilirlik formülünün yalnız sonucunu vermez; formüle giren ölçüleri, sözgelimi
@@ -476,7 +476,7 @@ biçimbirim çözümlemesi · Türkçe sözlükbirim · özel adlar
    ↓  3. aracın kuralları
 sözcük ve tümce sınırları; her sözcük etiketini kendi türcesinden alır
    ↓  4. öznitelik hesaplayıcıları
-249 sayı (İngilizcede 207)
+251 sayı (İngilizcede 207)
 ```
 
 Akana, Türkçe biçimbirim çözümleyicisidir: Zemberek'in kurallarını taşıyan, Rust ile yazılmış ve

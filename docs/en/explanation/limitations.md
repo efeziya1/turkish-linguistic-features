@@ -62,7 +62,7 @@ token.
 
 ### Turkish morphology depends on Akana
 
-The 28 features in the `morphological_akana` group, the Turkish lemmas and proper nouns come
+The 30 features in the `morphological_akana` group, the Turkish lemmas and proper nouns come
 from Akana. When a word has several analyses, Akana picks one by looking at the sentence; the
 choice is sometimes wrong: in *Bakan dün geldi* 'the minister came yesterday' `bakan` counts
 as a verbal (bak-an). The named entity recognizer that finds proper nouns also misses some

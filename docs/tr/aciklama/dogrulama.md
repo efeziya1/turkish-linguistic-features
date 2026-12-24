@@ -30,7 +30,7 @@ sonuç bulunur ve aracın sonucuyla karşılaştırılır. Doğrulama adayı ola
 
 ## Önce: her öznitelik doğrulanamaz
 
-249 özniteliğin bir kısmı, tanımı gereği
+251 özniteliğin bir kısmı, tanımı gereği
 **doğrulama adayı bile değildir**:
 
 | | Neden aday değil |
@@ -40,7 +40,7 @@ sonuç bulunur ve aracın sonucuyla karşılaştırılır. Doğrulama adayı ola
 | 🔧 **araca özgü** (İng. *tool-specific*) | Formül bir kaynaktandır, **nereye uygulanacağını araç belirler**. `sent_len_entropy` Shannon'ın entropisidir, ama tümce uzunluklarına uygulanması aracın kararıdır. |
 | 📐 **kalibre edilmiş** (İng. *calibrated*) | Eşik aracın kendi kalibrasyonundan gelir: `long_sent_ratio`. |
 
-Türkçede **95 öznitelik** bu dört türden biridir; kalan **154 öznitelik** doğrulama adayıdır.
+Türkçede **97 öznitelik** bu dört türden biridir; kalan **154 öznitelik** doğrulama adayıdır.
 Bir öznitelik, mümkün olduğunda birden çok yayımlanmış örnekle sınanmıştır.
 
 ## Adayların dört durumu

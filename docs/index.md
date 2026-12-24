@@ -1,14 +1,14 @@
 # turkish-linguistic-features
 
-Türkçe metinden **249**, İngilizce metinden **207 nicel dilbilimsel öznitelik**
-çıkarır. Her özniteliğin formülü yazılıdır; Türkçedeki 249 özniteliğin 232'si,
+Türkçe metinden **251**, İngilizce metinden **207 nicel dilbilimsel öznitelik**
+çıkarır. Her özniteliğin formülü yazılıdır; Türkçedeki 251 özniteliğin 234'ü,
 İngilizcedeki 207 özniteliğin 190'ı alanyazında bir kaynağa dayanır, geri
 kalanı yalın tanımdır (örneğin tirenin noktalama işaretleri içindeki payı).
 [Doğrulama raporu](dogrulama-raporu.md), hangilerinin kaynağın yayımladığı bir
 sayıyla karşılaştırıldığını gösterir.
 
-Extracts 249 quantitative linguistic features from Turkish text and 207 from
-English. Every feature has its formula written out; 232 of the Turkish features
+Extracts 251 quantitative linguistic features from Turkish text and 207 from
+English. Every feature has its formula written out; 234 of the Turkish features
 and 190 of the English ones cite a source in the literature, and the rest are
 plain definitions (such as the dash's share of punctuation marks). The
 [verification report](verification-report.md) shows which ones have been
@@ -75,23 +75,23 @@ oz["atesman"]         # 89.355  (Ateşman 1997 okunabilirlik)
 
 | | Türkçe · Turkish (TR) | İngilizce · English (EN) |
 |---|---:|---:|
-| Öznitelik · Features | 249 | 207 |
-| Künyesi olan öznitelik · With a citation | 232 | 190 |
+| Öznitelik · Features | 251 | 207 |
+| Künyesi olan öznitelik · With a citation | 234 | 190 |
 | Künyesi olmayan, yalın tanım · Plain definition, no citation | 17 | 17 |
 | Yayımlanmış bir örnekle sınanan öznitelik · Tested against a published example | 42 | 37 |
 | — örtüşen (✅) · matching | 42 | 35 |
 | — tolerans dışında, nedeni açıklanmış (🟡) · outside the tolerance, reason documented | 0 | 2 |
 | Yayımlanmış örnek bulunamadığı için sınanamayan öznitelik (🔍) · Not tested, no published example found | 112 | 102 |
-| Künyesi olan ama doğrulama adayı olmayan öznitelik (⚫ 🔧 📐) · Cited, not a verification candidate | 78 | 51 |
+| Künyesi olan ama doğrulama adayı olmayan öznitelik (⚫ 🔧 📐) · Cited, not a verification candidate | 80 | 51 |
 
-Bir öznitelik, mümkün olduğunda birden çok yayımlanmış örnekle sınanmıştır. Kaynakçada 72 eser
+Bir öznitelik, mümkün olduğunda birden çok yayımlanmış örnekle sınanmıştır. Kaynakçada 74 eser
 var (iki dil için tek kaynakça). Künye, formülün kaynağını sayfa ve formül numarasıyla verir.
 Doğrulama raporu ise aracın sonucunu, kaynağın aynı girdi için yayımladığı sonuçla karşılaştırır.
 İkisinin farkı ve raporun nasıl okunacağı [Doğrulama sistemi](tr/aciklama/dogrulama.md)
 sayfasındadır.
 
 Where possible, a feature was tested against more than one published example. The
-bibliography has 72 works (one bibliography for both languages). A citation gives the source
+bibliography has 74 works (one bibliography for both languages). A citation gives the source
 of a formula, with page and equation number. The verification report compares the tool's
 result with the result the source published for the same input. How the two differ and how
 to read the report is explained in [The verification system](en/explanation/verification.md).

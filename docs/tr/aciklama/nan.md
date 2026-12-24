@@ -22,10 +22,10 @@ len(kisa), len(nan_olan)
 ```
 
 ```text
-(249, 52)
+(251, 52)
 ```
 
-249 öznitelikten **52'si** `nan`'dır. Örnekler:
+251 öznitelikten **52'si** `nan`'dır. Örnekler:
 
 ```text
 ['aspect_imp_ratio', 'aspect_perf_ratio', 'aspect_prog_ratio', 'dugast_u',

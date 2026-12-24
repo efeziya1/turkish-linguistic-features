@@ -1,7 +1,7 @@
 # Change the thresholds
 
 Window sizes, thresholds and sample counts live in `FeatureParams`. These are the
-parameters; the tool has 25, and you can change all of them.
+parameters; the tool has 27, and you can change all of them.
 
 ## Usage
 
@@ -50,6 +50,8 @@ columns, parliamentary speeches and Wikipedia articles ([Threshold calibration](
 | `verb_suffix_num_samples` | 100 | `akana_verb_suffix_diversity` |
 | `verb_suffix_random_seed` | 42 | `akana_verb_suffix_diversity` |
 | `kalyoncu_ttr_window` | 500 | `kalyoncu_ttr`, `kalyoncu_k1`–`kalyoncu_k3` |
+| `long_word_min_letters` | 7 | `long_word_ratio` |
+| `rare_word_max_zipf` | 3.0 | `wordfreq_rare_ratio` |
 | `short_sent_threshold` | TR **5** · EN **9** | `short_sent_ratio` |
 | `long_sent_threshold` | TR **21** · EN **33** | `long_sent_ratio` |
 | `max_parse_depth` | 20 | `parse_depth_mean` |
@@ -65,10 +67,11 @@ fields set the size of a draw, the number of draws and the random seed.
 
     The values are checked when `FeatureParams(...)` is created. The rules are:
 
-    - Window and sample sizes and `max_parse_depth` must be at least 1.
+    - Window and sample sizes, `max_parse_depth` and `long_word_min_letters` must be at least 1.
     - `heaps_points` must be at least 2.
     - `brunet_w_a` must be above 0, and `brunet_w_b` a whole number of at least 0.
     - `mtld_threshold` must be between 0 and 1.
+    - `rare_word_max_zipf` must be at least 0 and not infinite.
     - `vocd_sample_min` must not exceed `vocd_sample_max`.
     - The short sentence threshold must not exceed the long one.
     - `sentence_rule` must be `basic` or `complex`.

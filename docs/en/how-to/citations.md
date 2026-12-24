@@ -102,7 +102,7 @@ A `citation` of `None` means the feature rests on no source; it is **a plain def
 have a citation. For example, the citation of `case_loc_ratio` is UD, and its tags come from
 spaCy.
 
-**17 of the 249** Turkish keys have no citation.
+**17 of the 251** Turkish keys have no citation.
 
 ## Building a bibliography for your methods section
 
@@ -117,7 +117,7 @@ for r in sorted(refs):
     print(r)
 ```
 
-This gives you the bibliography for the features **you actually used**, not all 72 works.
+This gives you the bibliography for the features **you actually used**, not all 74 works.
 
 ## Does the number actually match?
 

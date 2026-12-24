@@ -5,14 +5,14 @@
 A **feature** is a measurable property of a text. Mean sentence length (`sent_len_mean`), the
 type-token ratio (`ttr`) and the Ateşman readability score (`atesman`) are features.
 
-By the kind of source they rest on, the 249 Turkish features fall into five types:
+By the kind of source they rest on, the 251 Turkish features fall into five types:
 
 | Type | Count | What | Example |
 |---|---:|---|---|
 | **Literature measure** | 154 | A measure proposed in the literature; it has a citation | `mattr`, `mtld`, `atesman` |
 | **Tag ratio** | 70 | The share of a tag that spaCy or Akana gives to words; the citation points at the scheme that defines the tag, not at a measure | `pos_noun_ratio` (Universal Dependencies), `akana_case_loc_ratio` (Akana) |
 | **Plain definition** | 17 | Not based on a named measure in the literature; no citation | `question_sent_ratio`: the share of sentences ending in a question mark |
-| **Tool-specific** | 6 | The formula or the concept comes from the literature; the measure and what it is applied to are this tool's decision | `sent_len_entropy`: Shannon entropy applied to sentence lengths; `harmony_rounding_ratio`: the share of words that follow the rounding harmony rule |
+| **Tool-specific** | 8 | The formula or the concept comes from the literature; the measure and what it is applied to are this tool's decision | `sent_len_entropy`: Shannon entropy applied to sentence lengths; `harmony_rounding_ratio`: the share of words that follow the rounding harmony rule |
 | **Calibrated** | 2 | The threshold comes from this tool's corpus measurement | `short_sent_ratio`, `long_sent_ratio` |
 
 The tool does not give only the result of a readability formula; it also gives the measures
@@ -475,7 +475,7 @@ morpheme analysis · Turkish lemmas · proper nouns
    ↓  3. the tool's own rules
 word and sentence boundaries; each word takes its tags from its own token
    ↓  4. feature calculators
-249 numbers (207 in English)
+251 numbers (207 in English)
 ```
 
 Akana is a Turkish morphological analyzer: a port of Zemberek's rules, written in Rust and

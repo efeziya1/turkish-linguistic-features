@@ -19,13 +19,13 @@ oz = tlf.analyze(metin, lang="tr")
 tr = tlf.analyze(tr_metin, lang="tr")
 en = tlf.analyze(en_metin, lang="en")
 
-len(tr)   # 249
+len(tr)   # 251
 len(en)   # 207
 ```
 
-Türkçedeki 42 fazla öznitelik şunlardan gelir:
+Türkçedeki 44 fazla öznitelik şunlardan gelir:
 
-- **+28** Akana biçimbirim (İng. *morpheme*) çözümlemesi (`morphological_akana` grubu). Biçimbirim
+- **+30** Akana biçimbirim (İng. *morpheme*) çözümlemesi (`morphological_akana` grubu). Biçimbirim
   zinciri, durum, kip ve zamanı ölçer. Anahtarlar yalnız Türkçede üretilir.
 - **+2** büyük ünlü uyumu (`harmony_fronting_ratio`) ve küçük ünlü uyumu (`harmony_rounding_ratio`).
   Türkçenin özelliğidir, İngilizcede üretilmez.
@@ -47,7 +47,7 @@ katsayıları Türkçe metinlerden yeniden hesaplamıştır. Bu yüzden Türkçe
 
 ## Yalnız bazı grupları istemek
 
-249 özniteliğin hepsi gerekmiyorsa grup seçilebilir; çıktı yalnız o grupların
+251 özniteliğin hepsi gerekmiyorsa grup seçilebilir; çıktı yalnız o grupların
 anahtarlarını taşır:
 
 ```python
@@ -66,7 +66,7 @@ Gruplar ve her dilde kaç öznitelik içerdikleri:
 |---|---|---|---|---|
 | `lexical` | Sözcüksel zenginlik ve sıklık | sözcüksel çeşitlilik (İng. *lexical diversity*), sözcük sıklığı ve sözcüksel yoğunluk | 38 | 38 |
 | `chars` | Karakter sıklıkları | her harfin oranı | 32 | 32 |
-| `morphological_akana` | Biçimbilimsel öznitelikler (Akana) | biçimbirim çözümlemesine dayalı oranlar | 28 | — |
+| `morphological_akana` | Biçimbilimsel öznitelikler (Akana) | biçimbirim çözümlemesine dayalı oranlar | 30 | — |
 | `punctuation` | Noktalama ve yazım | noktalama, büyük harf, rakam, emoji | 23 | 23 |
 | `morphological` | Biçimbilimsel öznitelikler (spaCy) | durum, zaman, kişi, görünüş, çatı | 19 | 19 |
 | `frequency_structure` | Sıklık yapısı | h-noktasına, Zipf yasasına ve kısalık yasasına dayalı sıklık yapısı ölçüleri | 19 | 19 |

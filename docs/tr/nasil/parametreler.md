@@ -1,7 +1,7 @@
 # Eşikleri değiştirmek
 
 Pencere boyları, eşikler (İng. *thresholds*) ve örneklem sayıları `FeatureParams` içinde
-durur. Bunlara parametre (İng. *parameter*) denir; araçta 25 parametre var ve hepsi
+durur. Bunlara parametre (İng. *parameter*) denir; araçta 27 parametre var ve hepsi
 değiştirilebilir.
 
 ## Kullanım
@@ -51,6 +51,8 @@ uzunluklarına göre belirlenmiştir
 | `verb_suffix_num_samples` | 100 | `akana_verb_suffix_diversity` |
 | `verb_suffix_random_seed` | 42 | `akana_verb_suffix_diversity` |
 | `kalyoncu_ttr_window` | 500 | `kalyoncu_ttr`, `kalyoncu_k1`–`kalyoncu_k3` |
+| `long_word_min_letters` | 7 | `long_word_ratio` |
+| `rare_word_max_zipf` | 3.0 | `wordfreq_rare_ratio` |
 | `short_sent_threshold` | TR **5** · EN **9** | `short_sent_ratio` |
 | `long_sent_threshold` | TR **21** · EN **33** | `long_sent_ratio` |
 | `max_parse_depth` | 20 | `parse_depth_mean` |
@@ -66,10 +68,11 @@ seçimin boyunu, sayısını ve rastgeleliğin tohumunu belirler.
 
     Değerler `FeatureParams(...)` oluşturulduğu anda denetlenir. Kurallar şunlardır:
 
-    - Pencere ve örneklem boyları ile `max_parse_depth` en az 1 olmalı.
+    - Pencere ve örneklem boyları ile `max_parse_depth` ve `long_word_min_letters` en az 1 olmalı.
     - `heaps_points` en az 2 olmalı.
     - `brunet_w_a` 0'dan büyük, `brunet_w_b` 0 ya da daha büyük bir tam sayı olmalı.
     - `mtld_threshold` 0 ile 1 arasında olmalı.
+    - `rare_word_max_zipf` 0 ya da daha büyük olmalı, sonsuz olamaz.
     - `vocd_sample_min`, `vocd_sample_max`'tan büyük olmamalı.
     - Kısa tümce eşiği uzun tümce eşiğinden büyük olmamalı.
     - `sentence_rule` `basic` ya da `complex` olmalı.

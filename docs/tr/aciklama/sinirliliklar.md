@@ -57,7 +57,7 @@ sayımlarına ve okunabilirlik formüllerine dokunmaz. Köşe yazılarında söz
 
 ### Türkçe biçimbilim Akana'ya bağlı
 
-`morphological_akana` grubundaki 28 öznitelik, Türkçe sözlükbirimler ve özel adlar Akana'dan
+`morphological_akana` grubundaki 30 öznitelik, Türkçe sözlükbirimler ve özel adlar Akana'dan
 gelir. Bir sözcüğün birden çok çözümlemesi varsa Akana tümceye bakarak birini seçer. Bu seçim bazen
 yanlıştır. Örneğin *Bakan dün geldi* tümcesinde `bakan` eylemsi (bak-an) sayılır. Özel adları bulan
 ad tanıyıcı da aynı zamanda sözcük olan bazı adları kaçırır. Örneğin *Kitabı Sevgi bana verdi*

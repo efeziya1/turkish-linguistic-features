@@ -31,7 +31,7 @@ it against.
 
 ## First: not every feature can be verified
 
-By definition, some of the 249 features are **not even candidates** for verification:
+By definition, some of the 251 features are **not even candidates** for verification:
 
 | | Why not a candidate |
 |---|---|
@@ -40,7 +40,7 @@ By definition, some of the 249 features are **not even candidates** for verifica
 | 🔧 **tool-specific** | The formula comes from a source, but **what it is applied to is the tool's decision**. `sent_len_entropy` is Shannon's entropy, but applying it to sentence lengths is the tool's decision. |
 | 📐 **calibrated** | The threshold comes from the tool's own calibration: `long_sent_ratio`. |
 
-In Turkish, **95 features** are one of these four; the remaining **154 features** are
+In Turkish, **97 features** are one of these four; the remaining **154 features** are
 verification candidates. Where possible, a feature was tested against more than one
 published example.
 

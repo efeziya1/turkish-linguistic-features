@@ -20,13 +20,13 @@ values are numbers.
 tr = tlf.analyze(tr_text, lang="tr")
 en = tlf.analyze(en_text, lang="en")
 
-len(tr)   # 249
+len(tr)   # 251
 len(en)   # 207
 ```
 
-The 42 extra Turkish features come from:
+The 44 extra Turkish features come from:
 
-- **+28** Akana morphological analysis: the `morphological_akana` group (morpheme
+- **+30** Akana morphological analysis: the `morphological_akana` group (morpheme
   chain, case, mood and tense) — Turkish only.
 - **+2** front/back harmony (`harmony_fronting_ratio`) and rounding harmony
   (`harmony_rounding_ratio`) — a property of Turkish; not produced for English.
@@ -48,7 +48,7 @@ The `phonological` group has 17 features in Turkish and 15 in English.
 
 ## Ask for specific groups
 
-If you do not need all 249 features, pick groups; the output then carries
+If you do not need all 251 features, pick groups; the output then carries
 only those groups' keys:
 
 ```python
@@ -67,7 +67,7 @@ The groups and their feature counts in each language:
 |---|---|---|---|---|
 | `lexical` | Lexical richness & frequency | lexical diversity, word frequency and lexical density | 38 | 38 |
 | `chars` | Character frequencies | the share of each letter | 32 | 32 |
-| `morphological_akana` | Morphological features (Akana) | ratios from morpheme analysis | 28 | — |
+| `morphological_akana` | Morphological features (Akana) | ratios from morpheme analysis | 30 | — |
 | `punctuation` | Punctuation & orthography | punctuation, capitals, digits, emoji | 23 | 23 |
 | `morphological` | Morphological features (spaCy) | case, tense, person, aspect, voice | 19 | 19 |
 | `frequency_structure` | Frequency structure | frequency-structure measures based on the h-point, Zipf's law and the law of abbreviation | 19 | 19 |

@@ -290,7 +290,7 @@ These rows do not depend on the language and give the same result in both. A key
 | `adj_variation` | Lu (2012) Table 2 | 🔍 |
 | `adv_variation` | Lu (2012) Table 2 | 🔍 |
 | `wordfreq_mean` | van Heuven et al. (2014) p.1179 (Zipf scale) | 🔍 |
-| `wordfreq_rare_ratio` | van Heuven et al. (2014) Table 1 (Zipf ≤ 3 = low frequency) | 🔍 |
+| `wordfreq_rare_ratio` | van Heuven et al. (2014) Table 1 (Zipf ≤ 3 = low frequency; the default of rare_word_max_zipf) | 🔍 |
 | `vocd_d` | Malvern et al. (2004) pp.56–57; procedure from McCarthy & Jarvis (2010) p.383 | 🔍 |
 | `hdd` | McCarthy & Jarvis (2007) pp.465–466 (ATTR-42, p.472); name and 42-word sample from McCarthy & Jarvis (2010) p.383, which reports the sum (0–42); divided by 42 here | 🔍 |
 | `msttr` | Johnson (1944) p.2, the mean segmental TTR: segments of, say, 100 words, the TTR of each segment averaged | 🔍 |
@@ -320,7 +320,7 @@ These rows do not depend on the language and give the same result in both. A key
 | `syllable_4_ratio` | Bezirci & Yılmaz (2010) Table 1-c | 🔍 |
 | `syllable_5_ratio` | Bezirci & Yılmaz (2010) Table 1-c | 🔍 |
 | `syllable_6plus_ratio` | Bezirci & Yılmaz (2010) Table 1-c | 🔍 |
-| `long_word_ratio` | Anderson (1983) p.491; long word = 7+ letters | 🔍 |
+| `long_word_ratio` | Anderson (1983) p.491; long word = 7+ letters (the default of long_word_min_letters) | 🔍 |
 | `entity_density` | Lee & Lee (2023) p.6, §3.3.4; p.13, Table 9 (a_n_ent_pw); here only person, place and organization names: the LFTK total does not filter by type, and its type list also has dates, money and numbers | 🔍 |
 | `entity_person_density` | Lee & Lee (2023) p.6, §3.3.4; p.13, Table 9 (a_n_ent_person_pw) | 🔍 |
 | `entity_place_density` | Lee & Lee (2023) p.6, §3.3.4; p.13, Table 9: a_n_ent_gpe_pw + a_n_ent_loc_pw | 🔍 |
