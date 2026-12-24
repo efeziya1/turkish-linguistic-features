@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Türkçe metinden 249, İngilizce metinden 207 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 249 quantitative linguistic features from Turkish text and 207 from English text">
+        <meta name="description" content="Türkçe metinden 251, İngilizce metinden 207 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 251 quantitative linguistic features from Turkish text and 207 from English text">
       
       
       
@@ -2303,12 +2303,12 @@ values are numbers.</p>
 <div class="highlight"><pre><span></span><code><span class="n">tr</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">analyze</span><span class="p">(</span><span class="n">tr_text</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"tr"</span><span class="p">)</span>
 <span class="n">en</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">analyze</span><span class="p">(</span><span class="n">en_text</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"en"</span><span class="p">)</span>
 
-<span class="nb">len</span><span class="p">(</span><span class="n">tr</span><span class="p">)</span>   <span class="c1"># 249</span>
+<span class="nb">len</span><span class="p">(</span><span class="n">tr</span><span class="p">)</span>   <span class="c1"># 251</span>
 <span class="nb">len</span><span class="p">(</span><span class="n">en</span><span class="p">)</span>   <span class="c1"># 207</span>
 </code></pre></div>
-<p>The 42 extra Turkish features come from:</p>
+<p>The 44 extra Turkish features come from:</p>
 <ul>
-<li><strong>+28</strong> Akana morphological analysis: the <code>morphological_akana</code> group (morpheme
+<li><strong>+30</strong> Akana morphological analysis: the <code>morphological_akana</code> group (morpheme
   chain, case, mood and tense) — Turkish only.</li>
 <li><strong>+2</strong> front/back harmony (<code>harmony_fronting_ratio</code>) and rounding harmony
   (<code>harmony_rounding_ratio</code>) — a property of Turkish; not produced for English.</li>
@@ -2326,7 +2326,7 @@ Flesch is not given for Turkish text, nor Ateşman for English text.</p>
 <p>The <code>phonological</code> group has 17 features in Turkish and 15 in English.</p>
 <p><code>lang</code> accepts only <code>"tr"</code> and <code>"en"</code>. Anything else raises <code>ValueError</code>.</p>
 <h2 id="ask-for-specific-groups">Ask for specific groups<a class="headerlink" href="#ask-for-specific-groups" title="Permanent link">&para;</a></h2>
-<p>If you do not need all 249 features, pick groups; the output then carries
+<p>If you do not need all 251 features, pick groups; the output then carries
 only those groups' keys:</p>
 <div class="highlight"><pre><span></span><code><span class="n">oz</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">analyze</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"tr"</span><span class="p">,</span> <span class="n">groups</span><span class="o">=</span><span class="p">[</span><span class="s2">"readability"</span><span class="p">,</span> <span class="s2">"lexical"</span><span class="p">])</span>
 <span class="nb">len</span><span class="p">(</span><span class="n">oz</span><span class="p">)</span>     <span class="c1"># 56</span>
@@ -2365,7 +2365,7 @@ to the features you need.</p>
 <td><code>morphological_akana</code></td>
 <td>Morphological features (Akana)</td>
 <td>ratios from morpheme analysis</td>
-<td>28</td>
+<td>30</td>
 <td>—</td>
 </tr>
 <tr>

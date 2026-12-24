@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Türkçe metinden 249, İngilizce metinden 207 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 249 quantitative linguistic features from Turkish text and 207 from English text">
+        <meta name="description" content="Türkçe metinden 251, İngilizce metinden 207 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 251 quantitative linguistic features from Turkish text and 207 from English text">
       
       
       
@@ -2900,11 +2900,11 @@ published is a separate question — see the
 </tr>
 <tr>
 <td><code>wordfreq_rare_ratio</code></td>
-<td>share of rare lexical words</td>
+<td>share of rare lexical words (Zipf score &lt;= rare_word_max_zipf, 3 by default)</td>
 <td></td>
-<td><code>lexical-word lemmas with Zipf score &lt;= 3 / lexical words; Turkish verbs are looked up as infinitives (gel → gelmek)</code></td>
+<td><code>lexical-word lemmas with Zipf score &lt;= rare_word_max_zipf (3 by default) / lexical words; Turkish verbs are looked up as infinitives (gel → gelmek)</code></td>
 <td>at least 1 lexical word; wordfreq installed</td>
-<td>van Heuven et al. (2014) Table 1 (Zipf ≤ 3 = low frequency)</td>
+<td>van Heuven et al. (2014) Table 1 (Zipf ≤ 3 = low frequency; the default of rare_word_max_zipf)</td>
 </tr>
 <tr>
 <td><code>lexical_density</code></td>
@@ -4244,11 +4244,11 @@ published is a separate question — see the
 </tr>
 <tr>
 <td><code>long_word_ratio</code></td>
-<td>share of 7+ letter words</td>
+<td>share of words with long_word_min_letters+ letters (7 by default)</td>
 <td></td>
-<td><code>long words / words</code></td>
+<td><code>long words / words, long = long_word_min_letters+ letters (7 by default)</code></td>
 <td>at least 1 word</td>
-<td>Anderson (1983) p.491; long word = 7+ letters</td>
+<td>Anderson (1983) p.491; long word = 7+ letters (the default of long_word_min_letters)</td>
 </tr>
 <tr>
 <td><code>kalyoncu_kl</code></td>

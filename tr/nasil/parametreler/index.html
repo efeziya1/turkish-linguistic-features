@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Türkçe metinden 249, İngilizce metinden 207 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 249 quantitative linguistic features from Turkish text and 207 from English text">
+        <meta name="description" content="Türkçe metinden 251, İngilizce metinden 207 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 251 quantitative linguistic features from Turkish text and 207 from English text">
       
       
       
@@ -2103,7 +2103,7 @@
 
 <h1 id="esikleri-degistirmek">Eşikleri değiştirmek<a class="headerlink" href="#esikleri-degistirmek" title="Permanent link">&para;</a></h1>
 <p>Pencere boyları, eşikler (İng. <em>thresholds</em>) ve örneklem sayıları <code>FeatureParams</code> içinde
-durur. Bunlara parametre (İng. <em>parameter</em>) denir; araçta 25 parametre var ve hepsi
+durur. Bunlara parametre (İng. <em>parameter</em>) denir; araçta 27 parametre var ve hepsi
 değiştirilebilir.</p>
 <h2 id="kullanm">Kullanım<a class="headerlink" href="#kullanm" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">turkish_linguistic_features</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">tlf</span>
@@ -2228,6 +2228,16 @@ uzunluklarına göre belirlenmiştir
 <td><code>kalyoncu_ttr</code>, <code>kalyoncu_k1</code>–<code>kalyoncu_k3</code></td>
 </tr>
 <tr>
+<td><code>long_word_min_letters</code></td>
+<td>7</td>
+<td><code>long_word_ratio</code></td>
+</tr>
+<tr>
+<td><code>rare_word_max_zipf</code></td>
+<td>3.0</td>
+<td><code>wordfreq_rare_ratio</code></td>
+</tr>
+<tr>
 <td><code>short_sent_threshold</code></td>
 <td>TR <strong>5</strong> · EN <strong>9</strong></td>
 <td><code>short_sent_ratio</code></td>
@@ -2266,10 +2276,11 @@ seçimin boyunu, sayısını ve rastgeleliğin tohumunu belirler.</p>
 <summary>Değerlerin uyması gereken kurallar</summary>
 <p>Değerler <code>FeatureParams(...)</code> oluşturulduğu anda denetlenir. Kurallar şunlardır:</p>
 <ul>
-<li>Pencere ve örneklem boyları ile <code>max_parse_depth</code> en az 1 olmalı.</li>
+<li>Pencere ve örneklem boyları ile <code>max_parse_depth</code> ve <code>long_word_min_letters</code> en az 1 olmalı.</li>
 <li><code>heaps_points</code> en az 2 olmalı.</li>
 <li><code>brunet_w_a</code> 0'dan büyük, <code>brunet_w_b</code> 0 ya da daha büyük bir tam sayı olmalı.</li>
 <li><code>mtld_threshold</code> 0 ile 1 arasında olmalı.</li>
+<li><code>rare_word_max_zipf</code> 0 ya da daha büyük olmalı, sonsuz olamaz.</li>
 <li><code>vocd_sample_min</code>, <code>vocd_sample_max</code>'tan büyük olmamalı.</li>
 <li>Kısa tümce eşiği uzun tümce eşiğinden büyük olmamalı.</li>
 <li><code>sentence_rule</code> <code>basic</code> ya da <code>complex</code> olmalı.</li>

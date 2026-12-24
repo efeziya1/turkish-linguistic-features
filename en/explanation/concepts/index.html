@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Türkçe metinden 249, İngilizce metinden 207 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 249 quantitative linguistic features from Turkish text and 207 from English text">
+        <meta name="description" content="Türkçe metinden 251, İngilizce metinden 207 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 251 quantitative linguistic features from Turkish text and 207 from English text">
       
       
       
@@ -2381,7 +2381,7 @@
 <h2 id="feature">Feature<a class="headerlink" href="#feature" title="Permanent link">&para;</a></h2>
 <p>A <strong>feature</strong> is a measurable property of a text. Mean sentence length (<code>sent_len_mean</code>), the
 type-token ratio (<code>ttr</code>) and the Ateşman readability score (<code>atesman</code>) are features.</p>
-<p>By the kind of source they rest on, the 249 Turkish features fall into five types:</p>
+<p>By the kind of source they rest on, the 251 Turkish features fall into five types:</p>
 <table>
 <thead>
 <tr>
@@ -2412,7 +2412,7 @@ type-token ratio (<code>ttr</code>) and the Ateşman readability score (<code>at
 </tr>
 <tr>
 <td><strong>Tool-specific</strong></td>
-<td style="text-align: right;">6</td>
+<td style="text-align: right;">8</td>
 <td>The formula or the concept comes from the literature; the measure and what it is applied to are this tool's decision</td>
 <td><code>sent_len_entropy</code>: Shannon entropy applied to sentence lengths; <code>harmony_rounding_ratio</code>: the share of words that follow the rounding harmony rule</td>
 </tr>
@@ -3017,7 +3017,7 @@ morpheme analysis · Turkish lemmas · proper nouns
    ↓  3. the tool's own rules
 word and sentence boundaries; each word takes its tags from its own token
    ↓  4. feature calculators
-249 numbers (207 in English)
+251 numbers (207 in English)
 </code></pre></div>
 <p>Akana is a Turkish morphological analyzer: a port of Zemberek's rules, written in Rust and
 called from Python. It needs no other environment such as Java. When a word has several

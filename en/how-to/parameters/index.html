@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Türkçe metinden 249, İngilizce metinden 207 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 249 quantitative linguistic features from Turkish text and 207 from English text">
+        <meta name="description" content="Türkçe metinden 251, İngilizce metinden 207 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 251 quantitative linguistic features from Turkish text and 207 from English text">
       
       
       
@@ -2103,7 +2103,7 @@
 
 <h1 id="change-the-thresholds">Change the thresholds<a class="headerlink" href="#change-the-thresholds" title="Permanent link">&para;</a></h1>
 <p>Window sizes, thresholds and sample counts live in <code>FeatureParams</code>. These are the
-parameters; the tool has 25, and you can change all of them.</p>
+parameters; the tool has 27, and you can change all of them.</p>
 <h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">turkish_linguistic_features</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">tlf</span>
 
@@ -2227,6 +2227,16 @@ columns, parliamentary speeches and Wikipedia articles (<a href="../../../thresh
 <td><code>kalyoncu_ttr</code>, <code>kalyoncu_k1</code>–<code>kalyoncu_k3</code></td>
 </tr>
 <tr>
+<td><code>long_word_min_letters</code></td>
+<td>7</td>
+<td><code>long_word_ratio</code></td>
+</tr>
+<tr>
+<td><code>rare_word_max_zipf</code></td>
+<td>3.0</td>
+<td><code>wordfreq_rare_ratio</code></td>
+</tr>
+<tr>
 <td><code>short_sent_threshold</code></td>
 <td>TR <strong>5</strong> · EN <strong>9</strong></td>
 <td><code>short_sent_ratio</code></td>
@@ -2265,10 +2275,11 @@ fields set the size of a draw, the number of draws and the random seed.</p>
 <summary>Rules the values must follow</summary>
 <p>The values are checked when <code>FeatureParams(...)</code> is created. The rules are:</p>
 <ul>
-<li>Window and sample sizes and <code>max_parse_depth</code> must be at least 1.</li>
+<li>Window and sample sizes, <code>max_parse_depth</code> and <code>long_word_min_letters</code> must be at least 1.</li>
 <li><code>heaps_points</code> must be at least 2.</li>
 <li><code>brunet_w_a</code> must be above 0, and <code>brunet_w_b</code> a whole number of at least 0.</li>
 <li><code>mtld_threshold</code> must be between 0 and 1.</li>
+<li><code>rare_word_max_zipf</code> must be at least 0 and not infinite.</li>
 <li><code>vocd_sample_min</code> must not exceed <code>vocd_sample_max</code>.</li>
 <li>The short sentence threshold must not exceed the long one.</li>
 <li><code>sentence_rule</code> must be <code>basic</code> or <code>complex</code>.</li>
