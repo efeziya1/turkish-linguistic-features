@@ -359,7 +359,8 @@ def _extract_features(
         feats.update(pos_lexical_variation(wv.lemmas, wv.pos))
         fiiller = ([govde_fiil_mi(m) for m in wv.morphemes]
                    if lang == "tr" and wv.morphemes is not None else None)
-        feats.update(reference_frequency_sophistication(wv.lemmas, wv.pos, lang, fiiller))
+        feats.update(reference_frequency_sophistication(wv.lemmas, wv.pos, lang, fiiller,
+                                                        params.rare_word_max_zipf))
         feats.update(vocd_d(kucuk_kelimeler, params.vocd_sample_min, params.vocd_sample_max,
                             params.vocd_num_samples, params.vocd_num_runs,
                             params.vocd_min_tokens, params.vocd_random_seed))
@@ -464,7 +465,7 @@ def _extract_features(
     # ── readability (TR 18 · EN 9) — dil ayrımı burada ────────────────
     if istiyor("readability"):
         feats.update(_general_formulas(raw_text, kelimeler, semboller, surface_tokens, lang,
-                                       kume))
+                                       kume, params.long_word_min_letters))
         if lang == "tr":
             feats.update(_turkish_formulas(kelimeler, semboller, heceler, surface_tokens,
                                            raw_text, kume))

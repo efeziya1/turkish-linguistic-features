@@ -85,7 +85,7 @@ FEATURE_DESCRIPTIONS: dict[str, str] = {
     'adj_variation': 'adjective variation AdjV',
     'adv_variation': 'adverb variation AdvV',
     'wordfreq_mean': 'how common the lexical words are in general language',
-    'wordfreq_rare_ratio': 'share of rare lexical words',
+    'wordfreq_rare_ratio': 'share of rare lexical words (Zipf score <= rare_word_max_zipf, 3 by default)',
     'lexical_density': 'share of lexical words',
     # ── frequency_structure ─────────────────────────────────────
     'h_point': 'rank where frequency equals rank',
@@ -245,7 +245,7 @@ FEATURE_DESCRIPTIONS: dict[str, str] = {
     'lix': "Björnsson's LIX (EN)",
     'rix': "Anderson's RIX (EN)",
     'polysyllabic_word_ratio': 'share of 3+ syllable words (EN)',
-    'long_word_ratio': 'share of 7+ letter words',
+    'long_word_ratio': 'share of words with long_word_min_letters+ letters (7 by default)',
     'kalyoncu_kl': "share of words not in Kalyoncu's familiarity word list (%)",
     'kalyoncu_ttr': 'Kalyoncu TTR: share of stems occurring once (%)',
     'kalyoncu_kco': 'share of complex sentences (%)',
@@ -353,8 +353,8 @@ FEATURE_FORMULAS: dict[str, str] = {
         'mean wordfreq Zipf score of lexical-word lemmas (unlisted = 0); Turkish verbs are looked '
         'up as infinitives (gel → gelmek)',
     'wordfreq_rare_ratio':
-        'lexical-word lemmas with Zipf score <= 3 / lexical words; Turkish verbs are looked up as '
-        'infinitives (gel → gelmek)',
+        'lexical-word lemmas with Zipf score <= rare_word_max_zipf (3 by default) / lexical words; '
+        'Turkish verbs are looked up as infinitives (gel → gelmek)',
     'lexical_density': '(NOUN + PROPN + VERB + ADJ + ADV) / all words, PUNCT and SYM excluded',
     # ── frequency_structure ─────────────────────────────────────
     'h_point':
@@ -556,7 +556,7 @@ FEATURE_FORMULAS: dict[str, str] = {
     'rix': 'long words / sentences, long = 7+ characters without hyphens, punctuation and '
            'brackets; 2 decimals',
     'polysyllabic_word_ratio': '3+ syllable words / syllabifiable words',
-    'long_word_ratio': 'long words / words',
+    'long_word_ratio': 'long words / words, long = long_word_min_letters+ letters (7 by default)',
     'kalyoncu_kl':
         ("100 * words not in Kalyoncu's list / words; a word is in the list if its form, "
          'stem or infinitive is, if it begins with a listed stem of any of its Akana '
@@ -972,7 +972,8 @@ FEATURE_CITATIONS: dict[str, str] = {
     'adv_variation': 'Lu (2012) Table 2',
     'wordfreq_mean': 'van Heuven et al. (2014) p.1179 (Zipf scale)',
     'wordfreq_rare_ratio':
-        'van Heuven et al. (2014) Table 1 (Zipf ≤ 3 = low frequency)',
+        'van Heuven et al. (2014) Table 1 (Zipf ≤ 3 = low frequency; the default of '
+        'rare_word_max_zipf)',
     'lexical_density':
         'Lu (2012) p.192; definition in the broad Hallidayan sense — all open-class words; '
         'Lu counts only adverbs derived from adjectives, the tool counts all adverbs',
@@ -1265,7 +1266,8 @@ FEATURE_CITATIONS: dict[str, str] = {
          'such as "Where?" he asked. is one sentence. Not applied: samples (the whole text '
          'is counted), leaving out headings and captions, and direct speech going on with '
          'a capital ("Where?" Tom asked.)'),
-    'long_word_ratio': 'Anderson (1983) p.491; long word = 7+ letters',
+    'long_word_ratio': 'Anderson (1983) p.491; long word = 7+ letters (the default of '
+                       'long_word_min_letters)',
     'kalyoncu_kl':
         'Kalyoncu (2025) p.71-72, nine counting rules; word list Appendix 1, pp.129-160; '
         'rules 5 and 8 are not applied; the source does not list the common derivational '

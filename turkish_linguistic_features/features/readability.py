@@ -42,6 +42,7 @@ import math
 import unicodedata
 
 from ..alphabet import _kucuk_harf
+from ..params import DEFAULT_PARAMS
 from ..units.sentences import (
     _ALINTI_TEK_TUMCE,
     _AYRAC_ISARETI,
@@ -60,7 +61,8 @@ from ..units.words import kelime_birimleri
 from .lexical import _harf_sayilabilir
 from .phonetic import birim_heceleri, birim_heceleri_sirayla
 
-# Björnsson: "6 harften uzun" kelime (Anderson 1983 s.491: seven or more letters).
+# Björnsson: "6 harften uzun" kelime (Anderson 1983 s.491: seven or more letters). Yalnız lix;
+# long_word_ratio'nun sınırı ``FeatureParams.long_word_min_letters`` (varsayılan 7; 2026-12-24, Efe).
 _UZUN_KELIME_HARF = 7
 
 # McLaughlin (1969): formül 30 cümlelik örnek üzerine kurulu.
@@ -267,6 +269,7 @@ def _english_formulas(kelimeler: list[str], semboller: list[str],
 
 def general_readability_formulas(
     raw_text: str, surface_tokens: list[str], lang: str, kume: str = VARSAYILAN_KURAL,
+    long_word_min_letters: int = DEFAULT_PARAMS.long_word_min_letters,
 ) -> dict[str, float]:
     """ARI (Smith & Senter 1967), Coleman-Liau (1975), LIX (Björnsson 1968), RIX (Anderson 1983);
     yalnız İngilizce.
@@ -283,7 +286,8 @@ def general_readability_formulas(
       tanımları: parça boşlukla sınırlanır, tire, noktalama ve parantez atılınca 7+ karakterse
       uzundur; tümce . ? ! : ; ile biter, ``"Where?" he asked.`` tek tümcedir
       (``_CUMLE_SONU["anderson"]``)
-    - long_word_ratio = uzun kelime / kelime (LIX'in tanımı)
+    - long_word_ratio = uzun kelime / kelime; uzun = ``long_word_min_letters`` (varsayılan 7,
+      LIX'in tanımı) veya daha fazla harf. Sınır değişince lix ve rix değişmez (2026-12-24, Efe)
 
     Cümle sayan üçünde (ARI, Coleman-Liau, LIX) cümle varsayılan kuraldan
     (``units.sentences.kural_cumleleri``; Kavramlar sayfası).
@@ -292,12 +296,15 @@ def general_readability_formulas(
     dilde hesaplanır (ilke D, modül başı).
     """
     kelimeler, semboller = kelime_birimleri(raw_text, lang)
-    return _general_formulas(raw_text, kelimeler, semboller, surface_tokens, lang, kume)
+    return _general_formulas(raw_text, kelimeler, semboller, surface_tokens, lang, kume,
+                             long_word_min_letters)
 
 
 def _general_formulas(raw_text: str, kelimeler: list[str], semboller: list[str],
                       surface_tokens: list[str], lang: str,
-                      kume: str = VARSAYILAN_KURAL) -> dict[str, float]:
+                      kume: str = VARSAYILAN_KURAL,
+                      long_word_min_letters: int = DEFAULT_PARAMS.long_word_min_letters,
+                      ) -> dict[str, float]:
     """``general_readability_formulas`` on words and symbols already counted."""
     cumle = _sayim(surface_tokens, kume, lang, raw_text)
     sonuc = {"long_word_ratio": math.nan}
@@ -307,8 +314,10 @@ def _general_formulas(raw_text: str, kelimeler: list[str], semboller: list[str],
     if not kelimeler:
         return sonuc
 
-    uzun = sum(1 for k in kelimeler if _harf_sayisi(k) >= _UZUN_KELIME_HARF)
-    sonuc["long_word_ratio"] = round(uzun / len(kelimeler), 5)
+    harf_sayilari = [_harf_sayisi(k) for k in kelimeler]
+    uzun_oran = sum(1 for h in harf_sayilari if h >= long_word_min_letters)
+    sonuc["long_word_ratio"] = round(uzun_oran / len(kelimeler), 5)
+    uzun = sum(1 for h in harf_sayilari if h >= _UZUN_KELIME_HARF)    # lix: always 7
     if lang != "en":
         return sonuc
     harfler = [_harf_sayisi(k) for k in kelimeler if _harf_sayilabilir(k)]

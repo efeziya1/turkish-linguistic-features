@@ -727,16 +727,12 @@ def zipf_mandelbrot(freqs: np.ndarray) -> dict[str, float]:
     return {"zipf_mandelbrot_q": round(en_iyi[1], 4), "zipf_mandelbrot_s": round(en_iyi[2], 4)}
 
 
-# Düşük sıklık sınırı — van Heuven ve ark. (2014), QJEP 67(6), Tablo 1 notu:
-# "Words with Zipf values of 3 or lower are low-frequency words". Zipf 3 =
-# milyon kelimede bir geçiş. Kademe A.
-_NADIR_ESIK = 3.0
-
-
 def reference_frequency_sophistication(lemma_tokens: list[str],
                                        pos_data: list[tuple[str, str]],
                                        lang: str = "tr",
-                                       verbs: list[bool] | None = None) -> dict[str, float]:
+                                       verbs: list[bool] | None = None,
+                                       rare_word_max_zipf: float = DEFAULT_PARAMS.rare_word_max_zipf,
+                                       ) -> dict[str, float]:
     """Sözcük seçkinliği — metnin kelimeleri genel dilde ne kadar yaygın.
 
     Kararlar (2026-09-16, Efe):
@@ -753,7 +749,9 @@ def reference_frequency_sophistication(lemma_tokens: list[str],
       olmayan kelime **0 puan** alır (wordfreq'in kendi kuralı).
     - ``wordfreq_rare_ratio`` — Zipf puanı **≤ 3** olan (milyonda bir ya da
       daha seyrek) anlamlı kelime tokeni oranı; van Heuven ve ark. (2014)
-      Tablo 1'in düşük sıklık tanımı (2026-09-16, Efe). "En sık 2000 dışı"
+      Tablo 1'in düşük sıklık tanımı (2026-09-16, Efe). Sınır ``rare_word_max_zipf``
+      (``FeatureParams``'ta da aynı ad; varsayılan 3, sınır dahil; 2026-12-24, Efe);
+      ``wordfreq_mean``'i değiştirmez. "En sık 2000 dışı"
       (Lu 2012) Türkçe listesi çekimli biçimlerle dolu olduğu için seçilmedi.
 
     Hizalama ``pos_lexical_variation`` ile aynı (hizasız → ``ValueError``).
@@ -776,6 +774,6 @@ def reference_frequency_sophistication(lemma_tokens: list[str],
     if not anlamli:
         return olculemedi
     puanlar = [zipf_frequency(lem, lang) for lem in anlamli]
-    nadir = sum(1 for puan in puanlar if puan <= _NADIR_ESIK)
+    nadir = sum(1 for puan in puanlar if puan <= rare_word_max_zipf)
     return {"wordfreq_mean": round(sum(puanlar) / len(puanlar), 4),
             "wordfreq_rare_ratio": round(nadir / len(anlamli), 5)}

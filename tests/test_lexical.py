@@ -801,6 +801,17 @@ def test_wordfreq_nadir_esigi_dahil(sahte_wordfreq):
     assert sonuc["wordfreq_rare_ratio"] == 0.5
 
 
+@pytest.mark.parametrize(("sinir", "oran"), [(2.9, 0.0), (3.0, 0.5), (4.9, 0.5), (5.0, 1.0)])
+def test_wordfreq_nadir_siniri_parametre(sahte_wordfreq, sinir, oran):
+    """rare_word_max_zipf (2026-12-24, Efe): sınıra eşit puan nadir sayılır; ortalama değişmez.
+    sınır 3, kitap 5."""
+    sonuc = reference_frequency_sophistication(["sınır", "kitap"],
+                                               [("sınır", "NOUN"), ("kitap", "NOUN")], "tr",
+                                               rare_word_max_zipf=sinir)
+    assert sonuc["wordfreq_rare_ratio"] == oran
+    assert sonuc["wordfreq_mean"] == 4.0
+
+
 def test_wordfreq_anlamli_kelime_yoksa_nan(sahte_wordfreq):
     assert _hepsi_nan(reference_frequency_sophistication(["ve"], [("ve", "CCONJ")], "tr"))
     assert _hepsi_nan(reference_frequency_sophistication([], [], "tr"))

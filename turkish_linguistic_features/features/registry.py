@@ -397,6 +397,8 @@ FEATURE_PARAMS: dict[str, tuple[str, ...]] = {
                     ("kalyoncu_ttr_window",)),
     **dict.fromkeys(("berturk_similarity", "kalyoncu_coherence"), ("berturk",)),
     "entity_variety_window": ("entity_window",),
+    "long_word_ratio": ("long_word_min_letters",),
+    "wordfreq_rare_ratio": ("rare_word_max_zipf",),
 }
 
 

@@ -82,6 +82,45 @@ def test_brunet_sabiti_parametre_olarak_gorunur():
     assert FeatureParams(brunet_w_b=0).brunet_w_b == 0
 
 
+def test_uzun_ve_nadir_sozcuk_sinirlari_varsayilan():
+    """Kodda gömülü iki sınır parametre oldu, varsayılanlar aynı (2026-12-24, Efe)."""
+    assert DEFAULT_PARAMS.long_word_min_letters == 7          # Anderson (1983) s.491
+    assert DEFAULT_PARAMS.rare_word_max_zipf == 3.0           # van Heuven ve ark. (2014) Tablo 1
+    assert FeatureParams(long_word_min_letters=1, rare_word_max_zipf=0).rare_word_max_zipf == 0
+    assert FeatureParams(rare_word_max_zipf=4).rare_word_max_zipf == 4
+
+
+def test_uzun_ve_nadir_sozcuk_sinirlari_kayitta():
+    from turkish_linguistic_features import describe_feature
+    assert describe_feature("long_word_ratio")["params"] == ("long_word_min_letters",)
+    assert describe_feature("wordfreq_rare_ratio")["params"] == ("rare_word_max_zipf",)
+    for anahtar in ("lix", "rix", "wordfreq_mean"):
+        assert describe_feature(anahtar)["params"] == ()
+
+
+@pytest.mark.parametrize(("lang", "metin"), [
+    ("tr", "Kitaplarımızı dikkatlice okuduk. Öğretmenimiz epistemoloji anlattı, biz dinledik."),
+    ("en", "We carefully read the remarkable manuscripts. The professor explained "
+           "epistemology, and everybody listened."),
+])
+def test_sinir_degisince_yalniz_ilgili_oznitelik_degisir(lang, metin):
+    """analyze() üzerinden: lix, rix ve wordfreq_mean aynı kalır."""
+    import math
+
+    pytest.importorskip("wordfreq")
+    from turkish_linguistic_features import analyze
+
+    def farklar(p):
+        taban, yeni = analyze(metin, lang=lang, warn=False), analyze(metin, lang=lang,
+                                                                    params=p, warn=False)
+        assert set(taban) == set(yeni)
+        return {k for k in taban if not (taban[k] == yeni[k]
+                                         or (math.isnan(taban[k]) and math.isnan(yeni[k])))}
+
+    assert farklar(FeatureParams(long_word_min_letters=3)) == {"long_word_ratio"}
+    assert farklar(FeatureParams(rare_word_max_zipf=7.5)) == {"wordfreq_rare_ratio"}
+
+
 def test_bilinmeyen_dil_notr_yedege_duser():
     """`analyze()` dili tr/en ile sınırlıyor; yedek yine de patlamamalı."""
     assert resolve_sent_thresholds(DEFAULT_PARAMS, "de") == (5, 30)
@@ -131,6 +170,14 @@ def test_kisa_esik_uzundan_buyukse_hata():
     ({"long_sent_threshold": 0}, ValueError),
     ({"vocd_sample_min": 60}, ValueError),
     ({"short_sent_threshold": 30, "long_sent_threshold": 5}, ValueError),
+    ({"long_word_min_letters": 0}, ValueError),
+    ({"long_word_min_letters": 7.0}, TypeError),
+    ({"long_word_min_letters": "7"}, TypeError),
+    ({"rare_word_max_zipf": -0.1}, ValueError),
+    ({"rare_word_max_zipf": float("inf")}, ValueError),
+    ({"rare_word_max_zipf": float("nan")}, ValueError),
+    ({"rare_word_max_zipf": "3"}, TypeError),
+    ({"rare_word_max_zipf": True}, TypeError),
 ])
 def test_wrong_field_fails_when_created(kw, hata):
     with pytest.raises(hata):

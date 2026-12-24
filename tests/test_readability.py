@@ -621,6 +621,25 @@ def test_uzun_kelime_esigi_ve_harf_sayimi():
     assert sonuc["long_word_ratio"] == pytest.approx(1 / 3, abs=1e-4)
 
 
+@pytest.mark.parametrize(("sinir", "oran"), [(6, 1.0), (7, 0.33333), (8, 0.0)])
+def test_uzun_kelime_siniri_parametre(sinir, oran):
+    """long_word_min_letters (2026-12-24, Efe): sınıra eşit harf sayısı uzun sayılır."""
+    metin = "kalemi kitapçı Türk'ün"                  # 6 · 7 · 6 harf
+    sonuc = general_readability_formulas(metin, _tok(metin, "tr"), "tr",
+                                         long_word_min_letters=sinir)
+    assert sonuc["long_word_ratio"] == oran
+
+
+def test_uzun_kelime_siniri_lix_ve_rixi_degistirmez():
+    """lix ve rix tanımlarındaki 7 sınırıyla kalır; yalnız long_word_ratio değişir."""
+    metin = "Uzunkelime kısa. A b c."
+    taban = general_readability_formulas(metin, _tok(metin, "en"), "en")
+    yeni = general_readability_formulas(metin, _tok(metin, "en"), "en", long_word_min_letters=11)
+    assert yeni["long_word_ratio"] == 0.0 and taban["long_word_ratio"] == pytest.approx(1 / 5)
+    assert {k: v for k, v in yeni.items() if k != "long_word_ratio"} == \
+        {k: v for k, v in taban.items() if k != "long_word_ratio"}
+
+
 # ── boş girdi (K4) ────────────────────────────────────────────────────
 
 

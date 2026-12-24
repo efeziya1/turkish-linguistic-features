@@ -7,6 +7,7 @@ değer kullanamıyor ve kullanıcı istediğinde tek yerden değiştirebiliyor.
 
 from __future__ import annotations
 
+import math
 from collections.abc import Callable
 from dataclasses import dataclass
 from numbers import Integral, Real
@@ -48,6 +49,15 @@ class FeatureParams:
     # okunabilirlik — kalyoncu_ttr: bundan uzun metinde kayan pencere (MATTR, adım 1);
     # Kalyoncu (2025) s.73: 500 sözcük (2026-10-27, Efe).
     kalyoncu_ttr_window: int = 500
+    # okunabilirlik — long_word_ratio: uzun sayılan sözcüğün en az harf sayısı (2026-12-24, Efe).
+    # Björnsson: "6 harften uzun" sözcük (Anderson 1983 s.491: seven or more letters). Yalnız
+    # long_word_ratio'yu değiştirir; lix ve rix tanımlarındaki 7 sınırıyla hesaplanır.
+    long_word_min_letters: int = 7
+    # sözcük seçkinliği — wordfreq_rare_ratio: nadir sayılan sözcüğün en yüksek Zipf puanı, sınır
+    # dahil (2026-12-24, Efe). van Heuven ve ark. (2014), QJEP 67(6), Tablo 1 notu: "Words with
+    # Zipf values of 3 or lower are low-frequency words"; Zipf 3 = milyon sözcükte bir geçiş.
+    # wordfreq_mean'i değiştirmez.
+    rare_word_max_zipf: float = 3.0
     # Cümle uzunluğu dağılımı. `None` = "dile göre çözümle" (2026-09-24, Efe).
     # Why sentinel: eskiden bu iki alan 5 ve 30 diye sabit yazıyordu ve dile
     # özgü değerler ayrı bir `FeatureParams` nesnesinde tutuluyordu. O düzende
@@ -100,6 +110,8 @@ class FeatureParams:
         _number(self, "mtld_threshold", "between 0 and 1, exclusive",
                 lambda x: 0 < x < 1)
         _number(self, "brunet_w_a", "above 0", lambda x: x > 0)
+        _number(self, "rare_word_max_zipf", "of at least 0, not infinite",
+                lambda x: math.isfinite(x) and x >= 0)
         if self.vocd_sample_min > self.vocd_sample_max:
             raise ValueError(f"vocd_sample_min ({self.vocd_sample_min}) must not exceed "
                              f"vocd_sample_max ({self.vocd_sample_max})")
@@ -114,7 +126,7 @@ _AT_LEAST_1 = (
     "mattr_window", "mtld_min_tokens", "hdd_sample_size", "msttr_segment_size",
     "vocd_sample_min", "vocd_sample_max", "vocd_num_samples", "vocd_num_runs", "vocd_min_tokens",
     "brevity_window", "verb_suffix_window", "verb_suffix_num_samples", "kalyoncu_ttr_window",
-    "max_parse_depth", "entity_window",
+    "max_parse_depth", "entity_window", "long_word_min_letters",
 )
 
 
