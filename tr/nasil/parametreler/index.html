@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Türkçe metinden 244, İngilizce metinden 202 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 244 quantitative linguistic features from Turkish text and 202 from English text">
+        <meta name="description" content="Türkçe metinden 249, İngilizce metinden 207 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 249 quantitative linguistic features from Turkish text and 207 from English text">
       
       
       
@@ -2103,7 +2103,7 @@
 
 <h1 id="esikleri-degistirmek">Eşikleri değiştirmek<a class="headerlink" href="#esikleri-degistirmek" title="Permanent link">&para;</a></h1>
 <p>Pencere boyları, eşikler (İng. <em>thresholds</em>) ve örneklem sayıları <code>FeatureParams</code> içinde
-durur. Bunlara parametre (İng. <em>parameter</em>) denir; araçta 24 parametre var ve hepsi
+durur. Bunlara parametre (İng. <em>parameter</em>) denir; araçta 25 parametre var ve hepsi
 değiştirilebilir.</p>
 <h2 id="kullanm">Kullanım<a class="headerlink" href="#kullanm" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">turkish_linguistic_features</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">tlf</span>
@@ -2116,10 +2116,11 @@ değiştirilebilir.</p>
 <div class="highlight"><pre><span></span><code>1.0
 </code></pre></div>
 <p>Metnin tümceleri 2, 2 ve 7 sözcüktür. Kısa tümce, eşikten az sözcüklü tümcedir. Varsayılan eşik
-4 olduğu için iki tümce kısa sayılır ve <code>short_sent_ratio</code> 0.666667 çıkar. Eşik 10 yapılınca 7
+5 olduğu için iki tümce kısa sayılır ve <code>short_sent_ratio</code> 0.666667 çıkar. Eşik 10 yapılınca 7
 sözcüklük tümce de kısa sayılır. Üç tümcenin üçü de kısadır, değer 1.0 olur.</p>
 <p>Verilmeyen alanlar varsayılan değerinde kalır. Yalnızca tümce eşiklerinin varsayılanı dile göre
-değişir. Bu iki eşik, köşe yazılarındaki tümce uzunluklarına göre belirlenmiştir
+değişir. Bu iki eşik, köşe yazıları, meclis konuşmaları ve Vikipedi maddelerindeki tümce
+uzunluklarına göre belirlenmiştir
 (<a href="../../../esik-kalibrasyonu/">Eşik kalibrasyonu</a>).</p>
 <h2 id="butun-alanlar">Bütün alanlar<a class="headerlink" href="#butun-alanlar" title="Permanent link">&para;</a></h2>
 <table>
@@ -2228,12 +2229,12 @@ değişir. Bu iki eşik, köşe yazılarındaki tümce uzunluklarına göre beli
 </tr>
 <tr>
 <td><code>short_sent_threshold</code></td>
-<td>TR <strong>4</strong> · EN <strong>8</strong></td>
+<td>TR <strong>5</strong> · EN <strong>9</strong></td>
 <td><code>short_sent_ratio</code></td>
 </tr>
 <tr>
 <td><code>long_sent_threshold</code></td>
-<td>TR <strong>17</strong> · EN <strong>32</strong></td>
+<td>TR <strong>21</strong> · EN <strong>33</strong></td>
 <td><code>long_sent_ratio</code></td>
 </tr>
 <tr>
@@ -2250,6 +2251,11 @@ değişir. Bu iki eşik, köşe yazılarındaki tümce uzunluklarına göre beli
 <td><code>berturk</code></td>
 <td><code>True</code></td>
 <td><code>berturk_similarity</code>, <code>kalyoncu_coherence</code></td>
+</tr>
+<tr>
+<td><code>entity_window</code></td>
+<td>100</td>
+<td><code>entity_variety_window</code></td>
 </tr>
 </tbody>
 </table>

@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Türkçe metinden 244, İngilizce metinden 202 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 244 quantitative linguistic features from Turkish text and 202 from English text">
+        <meta name="description" content="Türkçe metinden 249, İngilizce metinden 207 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 249 quantitative linguistic features from Turkish text and 207 from English text">
       
       
       
@@ -2216,9 +2216,9 @@ to tell.</p>
 <span class="n">nans</span> <span class="o">=</span> <span class="p">[</span><span class="n">k</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">short</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">math</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">v</span><span class="p">)]</span>
 <span class="nb">len</span><span class="p">(</span><span class="n">short</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">nans</span><span class="p">)</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code>(202, 41)
+<div class="highlight"><pre><span></span><code>(207, 42)
 </code></pre></div>
-<p><strong>41 of 202</strong> features are <code>nan</code>. Examples:</p>
+<p><strong>42 of 207</strong> features are <code>nan</code>. Examples:</p>
 <div class="highlight"><pre><span></span><code>['aspect_imp_ratio', 'aspect_perf_ratio', 'aspect_prog_ratio', 'brevity_b',
  'brevity_b_window', 'brunet_w', 'case_abl_ratio', 'case_acc_ratio']
 </code></pre></div>
@@ -2245,7 +2245,10 @@ sentence parses. <code>verb_dist_mean</code> cannot be measured unless the text 
 with no verbs, the tense and aspect shares of verbs cannot be computed.
 The <code>punct_…_ratio</code> features cannot be computed if the text has no punctuation marks.
 A one-sentence text has no neighbouring sentences, so <code>tfidf_similarity</code>,
-<code>berturk_similarity</code> and <code>kalyoncu_coherence</code> are <code>nan</code>.</p>
+<code>berturk_similarity</code> and <code>kalyoncu_coherence</code> are <code>nan</code>.
+When a text names no person, place or organization, the name densities are 0, not <code>nan</code>. The
+count was made and found no name. <code>entity_variety_window</code> is <code>nan</code> in a text shorter than twice
+the window (200 words).</p>
 <h3 id="3-an-optional-package-is-missing">3. An optional package is missing<a class="headerlink" href="#3-an-optional-package-is-missing" title="Permanent link">&para;</a></h3>
 <p>Without <code>wordfreq</code>, <code>wordfreq_mean</code> and <code>wordfreq_rare_ratio</code> return <code>nan</code>
 and the tool issues a <code>MissingDependencyWarning</code>.</p>

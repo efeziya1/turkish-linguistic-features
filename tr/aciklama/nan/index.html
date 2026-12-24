@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Türkçe metinden 244, İngilizce metinden 202 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 244 quantitative linguistic features from Turkish text and 202 from English text">
+        <meta name="description" content="Türkçe metinden 249, İngilizce metinden 207 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 249 quantitative linguistic features from Turkish text and 207 from English text">
       
       
       
@@ -2216,9 +2216,9 @@ olmazdı.</p>
 <span class="n">nan_olan</span> <span class="o">=</span> <span class="p">[</span><span class="n">k</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">kisa</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">math</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">v</span><span class="p">)]</span>
 <span class="nb">len</span><span class="p">(</span><span class="n">kisa</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">nan_olan</span><span class="p">)</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code>(244, 51)
+<div class="highlight"><pre><span></span><code>(249, 52)
 </code></pre></div>
-<p>244 öznitelikten <strong>51'i</strong> <code>nan</code>'dır. Örnekler:</p>
+<p>249 öznitelikten <strong>52'si</strong> <code>nan</code>'dır. Örnekler:</p>
 <div class="highlight"><pre><span></span><code>['aspect_imp_ratio', 'aspect_perf_ratio', 'aspect_prog_ratio', 'dugast_u',
  'hdd', 'heaps_beta', 'honore_r', 'mattr']
 </code></pre></div>
@@ -2245,7 +2245,10 @@ olur. <code>parse_depth_mean</code> tümce ayrıştırılamazsa değer üretemez
 eylemlerin zaman ve görünüş oranları hesaplanamaz.
 Metinde hiç noktalama işareti yoksa <code>punct_…_ratio</code> öznitelikleri hesaplanamaz.
 Tek tümcelik metinde komşu tümce yoktur. <code>tfidf_similarity</code>, <code>berturk_similarity</code> ve
-<code>kalyoncu_coherence</code> bu yüzden <code>nan</code> olur.</p>
+<code>kalyoncu_coherence</code> bu yüzden <code>nan</code> olur.
+Metinde hiç kişi, yer ya da kurum adı yoksa ad yoğunlukları <code>nan</code> değil 0'dır. Sayım yapılmış ve
+hiç ad bulunmamıştır. <code>entity_variety_window</code> ise pencerenin iki katından (200 sözcük) kısa metinde
+<code>nan</code> olur.</p>
 <h3 id="3-istege-bagl-bir-paket-kurulu-degil">3. İsteğe bağlı bir paket kurulu değil<a class="headerlink" href="#3-istege-bagl-bir-paket-kurulu-degil" title="Permanent link">&para;</a></h3>
 <p><code>wordfreq</code> kurulu değilse <code>wordfreq_mean</code> ve <code>wordfreq_rare_ratio</code> <code>nan</code>
 döner ve araç bir <code>MissingDependencyWarning</code> uyarısı verir.</p>

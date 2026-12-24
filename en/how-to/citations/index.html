@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Türkçe metinden 244, İngilizce metinden 202 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 244 quantitative linguistic features from Turkish text and 202 from English text">
+        <meta name="description" content="Türkçe metinden 249, İngilizce metinden 207 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 249 quantitative linguistic features from Turkish text and 207 from English text">
       
       
       
@@ -2187,7 +2187,9 @@
 </tr>
 </tbody>
 </table>
-<p>If a value is used in a publication, its citation and bibliography entry can be taken from here.</p>
+<p>If a value is used in a publication, its citation and bibliography entry can be taken from here.
+The measures themselves come from the literature, so credit their authors as well as the tool.
+A study that reports <code>flesch_reading_ease</code>, for instance, also refers to Flesch (1948).</p>
 <h2 id="example-mattr">Example: <code>mattr</code><a class="headerlink" href="#example-mattr" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="n">tlf</span><span class="o">.</span><span class="n">describe_feature</span><span class="p">(</span><span class="s2">"mattr"</span><span class="p">)</span>
 </code></pre></div>
@@ -2254,7 +2256,7 @@ you can find the formula in its source and compare it with the tool's implementa
 <code>lemma_type_count</code> ("number of distinct lemmas"). Keys that count the categories of an external tag scheme do
 have a citation. For example, the citation of <code>case_loc_ratio</code> is UD, and its tags come from
 spaCy.</p>
-<p><strong>17 of the 244</strong> Turkish keys have no citation.</p>
+<p><strong>17 of the 249</strong> Turkish keys have no citation.</p>
 <h2 id="building-a-bibliography-for-your-methods-section">Building a bibliography for your methods section<a class="headerlink" href="#building-a-bibliography-for-your-methods-section" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="n">used</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"mattr"</span><span class="p">,</span> <span class="s2">"flesch_reading_ease"</span><span class="p">,</span> <span class="s2">"sent_len_mean"</span><span class="p">]</span>
 
@@ -2265,7 +2267,7 @@ spaCy.</p>
 <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">refs</span><span class="p">):</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">r</span><span class="p">)</span>
 </code></pre></div>
-<p>This gives you the bibliography for the features <strong>you actually used</strong>, not all 71 works.</p>
+<p>This gives you the bibliography for the features <strong>you actually used</strong>, not all 72 works.</p>
 <h2 id="does-the-number-actually-match">Does the number actually match?<a class="headerlink" href="#does-the-number-actually-match" title="Permanent link">&para;</a></h2>
 <p>The citation tells you the measure's source; it does not tell you that the tool's result
 <strong>agrees</strong> with the source. There is a separate document for that:</p>

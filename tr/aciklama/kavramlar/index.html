@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Türkçe metinden 244, İngilizce metinden 202 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 244 quantitative linguistic features from Turkish text and 202 from English text">
+        <meta name="description" content="Türkçe metinden 249, İngilizce metinden 207 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 249 quantitative linguistic features from Turkish text and 207 from English text">
       
       
       
@@ -1069,6 +1069,17 @@
     <span class="md-ellipsis">
       
         Komşu tümcelerin benzerliği
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kisi-yer-ve-kurum-adlar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kişi, yer ve kurum adları
       
     </span>
   </a>
@@ -2308,6 +2319,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#kisi-yer-ve-kurum-adlar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kişi, yer ve kurum adları
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2360,7 +2382,7 @@
 <p><strong>Öznitelik</strong> (İng. <em>feature</em>), metnin ölçülebilir bir özelliğidir. Ortalama tümce uzunluğu
 (<code>sent_len_mean</code>), tür/türce oranı (<code>ttr</code>) ya da Ateşman okunabilirlik puanı (<code>atesman</code>) birer
 özniteliktir.</p>
-<p>Türkçedeki 244 öznitelik, dayandıkları kaynak bakımından beş türe ayrılır:</p>
+<p>Türkçedeki 249 öznitelik, dayandıkları kaynak bakımından beş türe ayrılır:</p>
 <table>
 <thead>
 <tr>
@@ -2373,7 +2395,7 @@
 <tbody>
 <tr>
 <td><strong>Alanyazın ölçüsü</strong> (İng. <em>literature measure</em>)</td>
-<td style="text-align: right;">150</td>
+<td style="text-align: right;">154</td>
 <td>Alanyazında önerilmiş bir ölçü; künyesi vardır</td>
 <td><code>mattr</code>, <code>mtld</code>, <code>atesman</code></td>
 </tr>
@@ -2391,7 +2413,7 @@
 </tr>
 <tr>
 <td><strong>Araca özgü</strong> (İng. <em>tool-specific</em>)</td>
-<td style="text-align: right;">5</td>
+<td style="text-align: right;">6</td>
 <td>Formülü ya da kavramı alanyazından alınmıştır; ölçüyü ve hangi veriye uygulanacağını araç belirler</td>
 <td><code>sent_len_entropy</code>: Shannon entropisinin tümce uzunluklarına uygulanması; <code>harmony_rounding_ratio</code>: küçük ünlü uyumu kuralına uyan sözcüklerin payı</td>
 </tr>
@@ -2450,8 +2472,8 @@ türünün bütün noktalama işaretleri içindeki payıdır; toplamları 1 eder
 noktalama işareti olduğunu <code>punct_count</code>, metnin uzunluğuna göre ne kadar noktalama
 olduğunu <code>punct_char_ratio</code> söyler (noktalama işaretleri / karakterler).</p>
 <h2 id="grup">Grup<a class="headerlink" href="#grup" title="Permanent link">&para;</a></h2>
-<p>Öznitelikler 13 gruba ayrılır (<code>custom_ngrams</code> verilince oluşan <code>ngram_*</code>
-anahtarlarıyla 14). Grup hem düzenlemeye hem seçmeye yarar: Yalnız gereken gruplar
+<p>Öznitelikler 14 gruba ayrılır (<code>custom_ngrams</code> verilince oluşan <code>ngram_*</code>
+anahtarlarıyla 15). Grup hem düzenlemeye hem seçmeye yarar: Yalnız gereken gruplar
 hesaplatılabilir.</p>
 <div class="highlight"><pre><span></span><code><span class="n">oz</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">analyze</span><span class="p">(</span><span class="n">metin</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"tr"</span><span class="p">,</span> <span class="n">groups</span><span class="o">=</span><span class="p">[</span><span class="s2">"readability"</span><span class="p">,</span> <span class="s2">"lexical"</span><span class="p">])</span>
 </code></pre></div>
@@ -2877,9 +2899,9 @@ kaynağın hesapladığı biçimde hesaplanır.</p>
 </tr>
 <tr>
 <td>Kalyoncu'nun dört formülü ve bileşenleri</td>
-<td>Sayı, okunuşundaki sözcüklerle sayılır: <code>1968</code>, "bin dokuz yüz altmış sekiz" olarak 5 sözcüktür</td>
+<td>Sayı, okunuşundaki sözcüklerle sayılır: <code>1968</code>, "bin dokuz yüz altmış sekiz" olarak 5 sözcüktür. Listedeki sözcüğün çekimli ve yapım ekli biçimleri de liste içidir (<code>simit</code>, <code>simitçi</code>). Kaynak yaygın yapım eklerini saymaz. Araç Akana'nın tanıdığı bütün yapım eklerini kabul eder</td>
 <td>Genel kural</td>
-<td>Kalyoncu (2025) s.xiii</td>
+<td>Kalyoncu (2025) s.xiii, s.71–72</td>
 </tr>
 <tr>
 <td>Coleman-Liau</td>
@@ -2983,6 +3005,28 @@ değerlerine <code>basic</code> daha yakındır. <code>berturk_similarity</code>
 model ister (<a href="../../baslangic/">Başlangıç</a>). Bunlar yoksa <code>berturk_similarity</code> ve
 <code>kalyoncu_coherence</code> <code>nan</code> olur, <code>tfidf_similarity</code> yine ölçülür. Paketleri ve modeli kurmuş
 kullanıcıda BERTurk her çözümlemeyi yavaşlatır. <code>FeatureParams(berturk=False)</code> onu kapatır.</p>
+<h3 id="kisi-yer-ve-kurum-adlar">Kişi, yer ve kurum adları<a class="headerlink" href="#kisi-yer-ve-kurum-adlar" title="Permanent link">&para;</a></h3>
+<p><code>entities</code> grubu, metinde kişi, yer ve kurum adlarının ne kadar sık geçtiğini ölçer. Adları
+Türkçede Akana'nın ad tanıyıcısı, İngilizcede spaCy'nin ad tanıyıcısı (<code>ner</code>) bulur. İngilizcede
+yer adları spaCy'nin GPE (ülke, kent) ve LOC (dağ, ırmak gibi) türlerinin toplamıdır. Tarih, para
+ve sayı gibi öbür türler sayılmaz.</p>
+<ul>
+<li><code>entity_density</code> sözcük başına ad sayısıdır. <code>entity_person_density</code>, <code>entity_place_density</code> ve
+  <code>entity_org_density</code> aynı oranı türe göre verir. Her geçiş sayılır.</li>
+<li>Birden çok sözcüklü ad bir kez sayılır. <code>Mustafa Kemal Atatürk 1919'da Samsun'a çıktı.</code>
+  tümcesinde iki ad vardır, biri kişi biri yer. <code>Kurtuluş mücadelesi bu kentte başladı.</code>
+  tümcesinde ad yoktur, "kent" bir tür adıdır.</li>
+<li><code>entity_variety_window</code>, metnin bir bölümünde kaç farklı adın geçtiğini ölçer. 100 sözcüklük
+  bir pencere metin boyunca birer sözcük kaydırılır. Her pencerede farklı adlar sayılıp pencere
+  boyuna bölünür, çıktı bu oranların ortalamasıdır. Ad, ilk sözcüğünün düştüğü pencereye girer.
+  Aynı ad pencerede bir kez sayılır, türü farklı etiketlense de. İngilizcede bu karşılaştırmada
+  baştaki "the" ve sondaki "'s" atılır. Pencere boyu <code>FeatureParams(entity_window=...)</code> ile
+  değişir. Metin pencerenin iki katından kısaysa değer <code>nan</code>dır.</li>
+</ul>
+<p>Yoğunluklar Lee ve Lee'nin (2023, s.6 ve s.13) ad sayımlarına dayanır. Onların toplamı türe göre
+süzmez, tür listelerinde tarih, para ve sayı da vardır. Bu araç yalnız kişi, yer ve kurum adlarını
+sayar. <code>entity_variety_window</code> kaynakta yoktur, aracın uyarlamasıdır. Kayan pencere MATTR'den gelir
+(Covington ve McFall 2010).</p>
 <h2 id="cozumleme-hatt">Çözümleme hattı<a class="headerlink" href="#cozumleme-hatt" title="Permanent link">&para;</a></h2>
 <p><code>analyze</code> çağrılınca metin dört aşamadan geçer; bu adımların bütününe çözümleme hattı
 (İng. <em>pipeline</em>) denir:</p>
@@ -2994,7 +3038,7 @@ biçimbirim çözümlemesi · Türkçe sözlükbirim · özel adlar
    ↓  3. aracın kuralları
 sözcük ve tümce sınırları; her sözcük etiketini kendi türcesinden alır
    ↓  4. öznitelik hesaplayıcıları
-244 sayı (İngilizcede 202)
+249 sayı (İngilizcede 207)
 </code></pre></div>
 <p>Akana, Türkçe biçimbirim çözümleyicisidir: Zemberek'in kurallarını taşıyan, Rust ile yazılmış ve
 Python'dan çağrılan bir pakettir. Java gibi ek bir ortam gerektirmez. Bir sözcüğün birden çok

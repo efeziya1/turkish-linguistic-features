@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Türkçe metinden 244, İngilizce metinden 202 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 244 quantitative linguistic features from Turkish text and 202 from English text">
+        <meta name="description" content="Türkçe metinden 249, İngilizce metinden 207 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 249 quantitative linguistic features from Turkish text and 207 from English text">
       
       
       
@@ -1796,6 +1796,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#entities-named-entities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Named entities
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#punctuation-punctuation-orthography" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2293,6 +2304,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#entities-named-entities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Named entities
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#punctuation-punctuation-orthography" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2478,7 +2500,8 @@ with what <code>describe_feature()</code> returns.</p>
 </tbody>
 </table>
 <p>A symbol used in one formula only is defined at the end of that formula. Another
-feature's value is written with its key (<code>gini_coef</code>). Every logarithm is natural (<code>ln</code>).
+feature's value is written with its key (<code>gini_coef</code>). Every logarithm is natural (<code>ln</code>),
+except where <code>log10</code> is written.
 What counts as a word and as a type for a feature is given by
 <code>describe_feature(key)["definitions"]</code>. Some features count types as lemmas:
 <a href="../../en/explanation/concepts/#counting-unit-of-the-diversity-measures">which ones and why</a>.</p>
@@ -2532,7 +2555,7 @@ published is a separate question — see the
 </tr>
 <tr>
 <td><code>morphological_akana</code></td>
-<td>28</td>
+<td>30</td>
 <td>Morphological features (Akana)</td>
 </tr>
 <tr>
@@ -2549,6 +2572,11 @@ published is a separate question — see the
 <td><code>cohesion</code></td>
 <td>3</td>
 <td>Cohesion</td>
+</tr>
+<tr>
+<td><code>entities</code></td>
+<td>5</td>
+<td>Named entities</td>
 </tr>
 <tr>
 <td><code>punctuation</code></td>
@@ -2676,7 +2704,7 @@ published is a separate question — see the
 <td>Higher = a more varied vocabulary. In McCarthy &amp; Jarvis's tests it was the only diversity index that did not vary with text length.</td>
 <td><code>mean of N / k over a forward and a backward pass; k = factors: a factor ends where the running ttr falls to mtld_threshold, the remainder adds (1 - its ttr) / (1 - mtld_threshold)</code></td>
 <td>at least 100 words (mtld_min_tokens) with some repetition</td>
-<td>McCarthy (2005), the dissertation that introduced the measure (abstract, p.vii; the body could not be obtained); procedure as in McCarthy &amp; Jarvis (2010) pp.383–385</td>
+<td>McCarthy (2005), the dissertation that introduced the measure (abstract, p.vii; the body could not be obtained); procedure as in McCarthy &amp; Jarvis (2010) pp.384–385</td>
 </tr>
 <tr>
 <td><code>dugast_u</code></td>
@@ -2704,7 +2732,7 @@ published is a separate question — see the
 </tr>
 <tr>
 <td><code>summer_s</code></td>
-<td>Summer's S, log-log type-token ratio</td>
+<td>Somers' S, log-log type-token ratio</td>
 <td>Higher = a more varied vocabulary.</td>
 <td><code>ln(ln V) / ln(ln N)</code></td>
 <td>at least 3 words and 2 distinct words</td>
@@ -2716,7 +2744,7 @@ published is a separate question — see the
 <td></td>
 <td><code>(ln N - ln V) / (ln N)^2</code></td>
 <td>at least 2 words</td>
-<td>Maas (1972), as cited in Tweedie &amp; Baayen (1998) p.327, eq. (7); natural logarithm, which reproduces the values in Torruella &amp; Capsada (2013) Table 1; all logarithms in this library are natural</td>
+<td>Maas (1972), as cited in Tweedie &amp; Baayen (1998) p.327, eq. (7); natural logarithm, which reproduces the values in Torruella &amp; Capsada (2013) Table 1</td>
 </tr>
 <tr>
 <td><code>herdan_vm</code></td>
@@ -2970,17 +2998,17 @@ published is a separate question — see the
 <td><code>lambda_pa</code></td>
 <td>length-normalized curve length</td>
 <td>Higher = a richer vocabulary; it also reflects how neighboring frequencies relate, so texts with the same TTR can differ.</td>
-<td><code>L * ln(N) / N</code></td>
+<td><code>L * log10(N) / N</code></td>
 <td>at least 1 word</td>
-<td>QUITA §6.1.7; Popescu, Čech &amp; Altmann (2011)</td>
+<td>QUITA §6.1.7, eq. (6.13); Popescu, Čech &amp; Altmann (2011) p.13</td>
 </tr>
 <tr>
 <td><code>adjusted_modulus</code></td>
-<td>distance from the h-point to the curve ends</td>
+<td>vocabulary size and top word frequency relative to the h-point, combined and divided by log10(N)</td>
 <td></td>
-<td><code>sqrt((f(1) / h)^2 + (V / h)^2) / ln(N)</code></td>
+<td><code>sqrt((f(1) / h)^2 + (V / h)^2) / log10(N)</code></td>
 <td>at least 2 words</td>
-<td>QUITA §6.1.13</td>
+<td>QUITA §6.1.13, eq. (6.29); Popescu, Čech &amp; Altmann (2011) p.4, eq. (1.6)</td>
 </tr>
 <tr>
 <td><code>writers_view_alpha</code></td>
@@ -2996,7 +3024,7 @@ published is a separate question — see the
 <td>Higher = the text is more focused on its topic: some content words are used as often as the most common function words.</td>
 <td><code>sum(2 * (h - r') * f(r')) / (h * (h - 1) * f(1)), r' &lt; h; h = h-point of the lemma distribution</code></td>
 <td>at least 2 types, one of them repeated</td>
-<td>QUITA §6.2.5; thematic words = lexical words (NOUN, PROPN, VERB, ADJ, ADV), QUITA pp.50-51 leaves the choice to the researcher. Counted on lemmas with their own h-point, as Čech, Popescu &amp; Altmann (2013) p.5 (word forms give TC = 0, p.8) and Čech, Garabík &amp; Altmann (2015) p.218 advise; QUITA's examples use word forms</td>
+<td>QUITA §6.2.5; thematic words = lexical words (NOUN, PROPN, VERB, ADJ, ADV), QUITA pp.50-51 leaves the choice to the researcher. Counted on lemmas with their own h-point, as Čech, Popescu &amp; Altmann (2013) p.4 (word forms give TC = 0, p.7) and Čech, Garabík &amp; Altmann (2015) p.218 advise; QUITA's examples use word forms</td>
 </tr>
 <tr>
 <td><code>secondary_thematic_concentration</code></td>
@@ -3097,18 +3125,18 @@ published is a separate question — see the
 <tr>
 <td><code>short_sent_ratio</code></td>
 <td>share of short sentences</td>
-<td></td>
+<td>Higher = more very short sentences. No threshold gives the same share in every genre; set your own with short_sent_threshold.</td>
 <td><code>sentences with fewer than short_sent_threshold words / sentences</code></td>
 <td>at least 1 sentence</td>
-<td>This library's threshold calibration (docs/threshold-calibration.md): TR 4, EN 8, the 15th percentile of sentence length in newspaper columns. Ateşman's 4 words is a text mean, not a threshold</td>
+<td>This library's threshold calibration (docs/threshold-calibration.md): TR 5, EN 9, the mean of the 15th percentiles of sentence length in columns, parliamentary speeches and Wikipedia articles, rounded. Ateşman's 4 words is a text mean, not a threshold</td>
 </tr>
 <tr>
 <td><code>long_sent_ratio</code></td>
 <td>share of long sentences</td>
-<td></td>
+<td>Higher = more very long sentences. No threshold gives the same share in every genre (Turkish long sentences: columns 8.0%, parliament 17.6%, Wikipedia 15.3%); set your own with long_sent_threshold.</td>
 <td><code>sentences with more than long_sent_threshold words / sentences</code></td>
 <td>at least 1 sentence</td>
-<td>This library's threshold calibration (docs/threshold-calibration.md): TR 17, EN 32, the 85th percentile of sentence length in newspaper columns. Ateşman's 30 is a text mean, not a sentence threshold</td>
+<td>This library's threshold calibration (docs/threshold-calibration.md): TR 21, EN 33, the mean of the 85th percentiles of sentence length in columns, parliamentary speeches and Wikipedia articles, rounded. Ateşman's 30 is a text mean, not a sentence threshold</td>
 </tr>
 <tr>
 <td><code>sent_len_median</code></td>
@@ -3665,7 +3693,7 @@ published is a separate question — see the
 </tbody>
 </table>
 <h2 id="morphological_akana-morphological-features-akana"><code>morphological_akana</code> — Morphological features (Akana)<a class="headerlink" href="#morphological_akana-morphological-features-akana" title="Permanent link">&para;</a></h2>
-<p>28 keys.</p>
+<p>30 keys.</p>
 <table>
 <thead>
 <tr>
@@ -3901,6 +3929,22 @@ published is a separate question — see the
 <td><code>words with root Ques / analyzed words</code></td>
 <td>at least 1 analyzed word</td>
 <td>Akana (a Rust port of Zemberek's morphotactics); tag set from Akın &amp; Akın (2007)</td>
+</tr>
+<tr>
+<td><code>akana_full_reduplication_ratio</code></td>
+<td>share of full reduplications (yavaş yavaş, el ele)</td>
+<td></td>
+<td><code>pairs of neighbouring words in a sentence, with only a space between, that have the same lowercased form (yavaş yavaş) or where the second adds suffixes to the first and Akana gives both the first as a noun, adjective, adverb, pronoun or Dup lemma (el ele); in this second case the last consonant of the first may soften in the second (soluk soluğa), and the pair is not counted when Akana gives the first word a conjunction analysis, or a number analysis but no noun analysis (de deniz, bir birim) / words; words of length 1 and numbers excluded, a run of the same word counted once; not counted: both words suffixed (günden güne), written as one word (birbiri), güzel mi güzel, kitap mitap, çatır çutur</code></td>
+<td>at least 1 word; Akana</td>
+<td>this library's own measure; what counts as full reduplication follows the definition of Rubino (2013), WALS Online chapter 27: the repetition of an entire word, word stem or root; lemmas and word classes from Akana</td>
+</tr>
+<tr>
+<td><code>akana_partial_reduplication_ratio</code></td>
+<td>share of partially reduplicated words (bembeyaz)</td>
+<td></td>
+<td><code>words of the form first consonant (if any) + first vowel + p, m, s or r (+ a/e after p, ıl/am after r) + base, where Akana analyzes the base as an underived adjective or adverb (bembeyaz, upuzun, sapasağlam) / words</code></td>
+<td>at least 1 word; Akana</td>
+<td>this library's own measure; only the recognition rule rests on sources: Göksel &amp; Kerslake (2005) §9.1, pp.90–91 (p before a vowel, the a/e, ıl and am segments, the linking consonant not among the first two consonants of the base) and Stachowski (2014) (linking consonants p, m, s, r, p.148; only adjectives and adverbs, p.134); a base of at least three letters and a/e only after p are this library's own decision; word classes from Akana</td>
 </tr>
 </tbody>
 </table>
@@ -4210,9 +4254,9 @@ published is a separate question — see the
 <td><code>kalyoncu_kl</code></td>
 <td>share of words not in Kalyoncu's familiarity word list (%)</td>
 <td></td>
-<td><code>100 * words not in Kalyoncu's list / words; a word is in the list if its form, stem or infinitive is (circumflexes ignored); proper nouns and numbers count as in the list</code></td>
+<td><code>100 * words not in Kalyoncu's list / words; a word is in the list if its form, stem or infinitive is, if it begins with a listed stem of any of its Akana analyses (simitçi → simit), or if it is the reduplicated form of a listed adjective or adverb (büsbüyük → büyük); circumflexes ignored; proper nouns and numbers count as in the list</code></td>
 <td>at least 1 word; Akana</td>
-<td>Kalyoncu (2025) p.71-72, nine counting rules; word list Appendix 1, pp.129-160; rules 3, 5, 6 and 8 are not applied</td>
+<td>Kalyoncu (2025) p.71-72, nine counting rules; word list Appendix 1, pp.129-160; rules 5 and 8 are not applied; the source does not list the common derivational suffixes of rule 3, so every one Akana recognizes counts (this library's own decision); rule 6, reduplication: linking consonants p, m, s, r (Stachowski 2014, p.148; Göksel &amp; Kerslake 2005, §9.1, pp.90–91), only p before a vowel (Stachowski 2014, §3.1.23, p.215), only adjectives and adverbs (Stachowski 2014, p.134); a base of at least three letters and -a/-e only after p are this library's own decision</td>
 </tr>
 <tr>
 <td><code>kalyoncu_ttr</code></td>
@@ -4268,7 +4312,7 @@ published is a separate question — see the
 <td>&lt;35 below grade 3, 35-45 grades 3-4, 45-55 grades 5-6, 55-60 grades 7-8, 60-65 grades 9-10, 65-70 grades 11-12, 70-85 undergraduate, &gt;85 graduate.</td>
 <td><code>25.153 + 0.834 * kalyoncu_kl + 0.686 * kalyoncu_ttr + 0.226 * kalyoncu_yco</code></td>
 <td>all three components</td>
-<td>Kalyoncu (2025) p.98, Table 33; grade levels p.104</td>
+<td>Kalyoncu (2025) pp.98–99, Table 33; grade levels p.104</td>
 </tr>
 <tr>
 <td><code>kalyoncu_k4</code></td>
@@ -4320,6 +4364,62 @@ published is a separate question — see the
 </tr>
 </tbody>
 </table>
+<h2 id="entities-named-entities"><code>entities</code> — Named entities<a class="headerlink" href="#entities-named-entities" title="Permanent link">&para;</a></h2>
+<p>5 keys.</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Description</th>
+<th>Interpretation</th>
+<th>Formula</th>
+<th>Requires</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>entity_density</code></td>
+<td>person, place and organization names per word</td>
+<td></td>
+<td><code>(person + place + organization names) / words; a name of several words counts once</code></td>
+<td>at least 1 word</td>
+<td>Lee &amp; Lee (2023) p.6, §3.3.4; p.13, Table 9 (a_n_ent_pw); here only person, place and organization names: the LFTK total does not filter by type, and its type list also has dates, money and numbers</td>
+</tr>
+<tr>
+<td><code>entity_person_density</code></td>
+<td>person names per word</td>
+<td></td>
+<td><code>person names / words</code></td>
+<td>at least 1 word</td>
+<td>Lee &amp; Lee (2023) p.6, §3.3.4; p.13, Table 9 (a_n_ent_person_pw)</td>
+</tr>
+<tr>
+<td><code>entity_place_density</code></td>
+<td>place names per word</td>
+<td></td>
+<td><code>place names / words</code></td>
+<td>at least 1 word</td>
+<td>Lee &amp; Lee (2023) p.6, §3.3.4; p.13, Table 9: a_n_ent_gpe_pw + a_n_ent_loc_pw</td>
+</tr>
+<tr>
+<td><code>entity_org_density</code></td>
+<td>organization names per word</td>
+<td></td>
+<td><code>organization names / words</code></td>
+<td>at least 1 word</td>
+<td>Lee &amp; Lee (2023) p.6, §3.3.4; p.13, Table 9 (a_n_ent_org_pw)</td>
+</tr>
+<tr>
+<td><code>entity_variety_window</code></td>
+<td>how many different names a stretch of text mentions, per word</td>
+<td>Higher = a stretch of text brings in more different names. A name repeated within the window counts once.</td>
+<td><code>mean over each run of entity_window consecutive words of (different names whose first word is in the run) / entity_window; names compared lowercased, type ignored; in English a leading 'the' and a final 's are dropped for the comparison</code></td>
+<td>at least 200 words (2 x entity_window)</td>
+<td>not in Lee &amp; Lee (2023): this library's own adaptation of its entity counts; the moving window comes from Covington &amp; McFall (2010), MATTR; window 100 is this library's own choice</td>
+</tr>
+</tbody>
+</table>
 <h2 id="punctuation-punctuation-orthography"><code>punctuation</code> — Punctuation &amp; orthography<a class="headerlink" href="#punctuation-punctuation-orthography" title="Permanent link">&para;</a></h2>
 <p>23 keys.</p>
 <table>
@@ -4368,7 +4468,7 @@ published is a separate question — see the
 </tr>
 <tr>
 <td><code>punct_period_ratio</code></td>
-<td>share of full stop marks among all marks</td>
+<td>share of period marks among all marks</td>
 <td></td>
 <td><code>marks of this type / all marks</code></td>
 <td>at least 1 punctuation mark</td>
@@ -4548,7 +4648,7 @@ published is a separate question — see the
 <p>Dynamic group: keys are generated with the prefix <code>ngram_</code>. The description, formula and requirement below are stated at the group level, not per key.</p>
 <p>Created only when you pass <code>custom_ngrams</code> to <code>analyze()</code>.</p>
 <h2 id="bibliography">Bibliography<a class="headerlink" href="#bibliography" title="Permanent link">&para;</a></h2>
-<p>71 works. Every citation above names at least one of these verbatim, and every entry here is named by at least one citation or a page of these docs — both directions are tested.</p>
+<p>74 works. Every citation above names at least one of these verbatim, and every entry here is named by at least one citation or a page of these docs — both directions are tested.</p>
 <dl>
 <dt><strong>Akana</strong></dt>
 <dd>Akana — a Rust port of the Zemberek morphological analyzer, with Python bindings (Altai Yapay Zeka Teknolojileri A.Ş.). Version 0.12.0. github.com/altaidevorg/akana</dd>
@@ -4575,7 +4675,7 @@ published is a separate question — see the
 <dt><strong>Čech, Garabík &amp; Altmann (2015)</strong></dt>
 <dd>Čech, R., Garabík, R., &amp; Altmann, G. (2015). Testing the thematic concentration of text. Journal of Quantitative Linguistics, 22(3), 215–232. DOI 10.1080/09296174.2015.1037157</dd>
 <dt><strong>Čech, Popescu &amp; Altmann (2013)</strong></dt>
-<dd>Čech, R., Popescu, I.-I., &amp; Altmann, G. (2013). Methods of analysis of a thematic concentration of the text. Czech and Slovak Linguistic Review, 1/2013, 4–21.</dd>
+<dd>Čech, R., Popescu, I.-I., &amp; Altmann, G. (2013). Methods of analysis of the thematic concentration of the text. Czech and Slovak Linguistic Review, 1/2013, 4–21.</dd>
 <dt><strong>Çetinkaya (2010)</strong></dt>
 <dd>Çetinkaya, G. (2010). Türkçe metinlerin okunabilirlik düzeylerinin tanımlanması ve sınıflandırılması [Unpublished doctoral dissertation]. Ankara Üniversitesi, Sosyal Bilimler Enstitüsü. Advisor: Leylâ Uzun. 252 pp. hdl:20.500.12812/519962</dd>
 <dt><strong>Coleman &amp; Liau (1975)</strong></dt>
@@ -4624,6 +4724,8 @@ published is a separate question — see the
 <dd>Kalyoncu, M. R., Memiş, M., Kurudayıoğlu, M., &amp; Doğan, S. (2026). TOMA: Türkçe Okunabilirlik ve Metin Analizi Programı'nın geliştirilmesi. International Journal of Languages' Education and Teaching, 14, 294–309. DOI 10.71084/ijlet.1991409</dd>
 <dt><strong>Kincaid et al. (1975)</strong></dt>
 <dd>Kincaid, J. P., Fishburne, R. P., Rogers, R. L., &amp; Chissom, B. S. (1975). Derivation of new readability formulas for Navy enlisted personnel. Research Branch Report 8-75. Millington, TN: Naval Air Station Memphis. DOI 10.21236/ADA006655</dd>
+<dt><strong>Lee &amp; Lee (2023)</strong></dt>
+<dd>Lee, B. W., &amp; Lee, J. H.-J. (2023). LFTK: Handcrafted features in computational linguistics. In Proceedings of the 18th Workshop on Innovative Use of NLP for Building Educational Applications (BEA 2023), 1–19. Association for Computational Linguistics. DOI 10.18653/v1/2023.bea-1.1</dd>
 <dt><strong>Liu (2008)</strong></dt>
 <dd>Liu, H. (2008). Dependency distance as a metric of language comprehension difficulty. Journal of Cognitive Science, 9(2), 159–191. DOI 10.17791/jcs.2008.9.2.159</dd>
 <dt><strong>Liu (2010)</strong></dt>
@@ -4660,6 +4762,8 @@ published is a separate question — see the
 <dd>Kubát, M., Matlach, V., &amp; Čech, R. (2014). QUITA — Quantitative Index Text Analyzer. Lüdenscheid: RAM-Verlag. ISBN 978-3-942303-28-6.</dd>
 <dt><strong>Robinson (1970)</strong></dt>
 <dd>Robinson, J. J. (1970). Dependency structures and transformational rules. Language, 46(2), 259–285. JSTOR 412278</dd>
+<dt><strong>Rubino (2013)</strong></dt>
+<dd>Rubino, C. (2013). Reduplication. In M. S. Dryer &amp; M. Haspelmath (Eds.), WALS Online (v2020.6) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.23010827 (https://wals.info/chapter/27)</dd>
 <dt><strong>Schweter (2020)</strong></dt>
 <dd>Schweter, S. (2020). BERTurk - BERT models for Turkish (Version 1.0.0) [Software]. Zenodo. DOI 10.5281/zenodo.3770924. Used as dbmdz/bert-base-turkish-cased on Hugging Face, revision b6e1de16c983e0f2c70664591ea3f22810072608.</dd>
 <dt><strong>Shannon (1948)</strong></dt>
@@ -4672,8 +4776,10 @@ published is a separate question — see the
 <dd>Smith, E. A., &amp; Senter, R. J. (1967). Automated readability index. AMRL-TR-66-220. Wright-Patterson AFB, OH: Aerospace Medical Research Laboratories. 22 pp.</dd>
 <dt><strong>Somers (1966)</strong></dt>
 <dd>Somers, H. H. (1966). Statistical methods in literary analysis. In J. Leed (Ed.), The Computer and Literary Style: Introductory Essays and Studies (Kent Studies in English 2, pp. 128–140). Kent, OH: Kent State University Press. The pages are from the reference list of Torruella &amp; Capsada (2013), which names the editor Leeds; editor, title and series were verified from library catalogues. The primary source could not be obtained.</dd>
+<dt><strong>Stachowski (2014)</strong></dt>
+<dd>Stachowski, K. (2014). Standard Turkic C-type reduplications (Studia Turcologica Cracoviensia 14). Kraków: Jagiellonian University Press. ISBN 978-83-233-3790-4.</dd>
 <dt><strong>This library's threshold calibration</strong></dt>
-<dd>This library's own measurement, not a published source. short_sent_threshold and long_sent_threshold were derived from the 15th and 85th percentiles of the sentence-length distribution of newspaper columns under the default sentence and word rules: TR 137 columnists / 4,321 articles / 200,481 sentences, EN 30 columnists / 1,485 articles / 52,896 sentences. Method and raw percentile table: docs/threshold-calibration.md.</dd>
+<dd>This library's own measurement, not a published source. In each language the 15th and 85th percentiles of sentence length were taken in three genres, under the default sentence and word rules; a threshold is the mean of the three, rounded to the nearest whole number. TR: columns 4,321 texts / 200,503 sentences, parliament (ParlaMint 5.0, TBMM, 2015-2022) 111,446 speeches / 1,979,263 sentences, Wikipedia (November 2023) 234,126 articles / 4,832,253 sentences; EN: columns 1,485 / 52,896, parliament (House of Commons) 340,594 / 2,851,815, Wikipedia 390,332 / 10,385,913. Method and tables: docs/threshold-calibration.md.</dd>
 <dt><strong>Torruella &amp; Capsada (2013)</strong></dt>
 <dd>Torruella, J., &amp; Capsada, R. (2013). Lexical statistics and tipological structures: A measure of lexical richness. Procedia - Social and Behavioral Sciences, 95, 447–454. DOI 10.1016/j.sbspro.2013.10.668</dd>
 <dt><strong>Tweedie &amp; Baayen (1998)</strong></dt>

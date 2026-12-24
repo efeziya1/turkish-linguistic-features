@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Türkçe metinden 244, İngilizce metinden 202 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 244 quantitative linguistic features from Turkish text and 202 from English text">
+        <meta name="description" content="Türkçe metinden 249, İngilizce metinden 207 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 249 quantitative linguistic features from Turkish text and 207 from English text">
       
       
       
@@ -1028,10 +1028,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#tumce-esikleri-yalnz-gazete-kose-yazlarndan-olculdu" class="md-nav__link">
+  <a href="#tumce-esikleri-her-turde-ayn-pay-ayrmaz" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Tümce eşikleri yalnız gazete köşe yazılarından ölçüldü
+        Tümce eşikleri her türde aynı payı ayırmaz
       
     </span>
   </a>
@@ -1192,6 +1192,17 @@
     <span class="md-ellipsis">
       
         Bağlaşıklık ve bağdaşıklık formülü küçük ve bilerek çeşitlendirilmiş bir örneklemle kuruldu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ad-olculeri-ad-tanycya-bagl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ad ölçüleri ad tanıyıcıya bağlı
       
     </span>
   </a>
@@ -2194,10 +2205,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#tumce-esikleri-yalnz-gazete-kose-yazlarndan-olculdu" class="md-nav__link">
+  <a href="#tumce-esikleri-her-turde-ayn-pay-ayrmaz" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Tümce eşikleri yalnız gazete köşe yazılarından ölçüldü
+        Tümce eşikleri her türde aynı payı ayırmaz
       
     </span>
   </a>
@@ -2364,6 +2375,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#ad-olculeri-ad-tanycya-bagl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ad ölçüleri ad tanıyıcıya bağlı
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2394,38 +2416,16 @@
 ikincisi aracın zayıflığı olmayan ama sonuçlar yorumlanırken bilinmesi
 gereken noktaları.</p>
 <h2 id="aracn-snrllklar">Aracın sınırlılıkları<a class="headerlink" href="#aracn-snrllklar" title="Permanent link">&para;</a></h2>
-<h3 id="tumce-esikleri-yalnz-gazete-kose-yazlarndan-olculdu">Tümce eşikleri yalnız gazete köşe yazılarından ölçüldü<a class="headerlink" href="#tumce-esikleri-yalnz-gazete-kose-yazlarndan-olculdu" title="Permanent link">&para;</a></h3>
-<p><code>short_sent_ratio</code> ve <code>long_sent_ratio</code> eşikleri (İng. <em>thresholds</em>; TR 4/17, EN 8/32)
-gazete köşe yazılarında, varsayılan tümce kuralı ve varsayılan sözcükle ölçülen
-tümce uzunluğu dağılımının 15. ve 85. yüzdeliğinden türetildi:</p>
-<table>
-<thead>
-<tr>
-<th>Dil</th>
-<th style="text-align: right;">Yazar</th>
-<th style="text-align: right;">Tümce</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Türkçe</td>
-<td style="text-align: right;">137</td>
-<td style="text-align: right;">200.481</td>
-</tr>
-<tr>
-<td>İngilizce</td>
-<td style="text-align: right;">30</td>
-<td style="text-align: right;">52.896</td>
-</tr>
-</tbody>
-</table>
-<p>Köşe yazısı <strong>tek bir tür</strong>. Tümce uzunluğu metin türüne göre de değişir. Zhou vd. (2025,
-s.14) İngilizce ve Çince metinlerde ortalama tümce uzunluğunu türün dilden daha çok
-belirlediğini bulmuştur. Yazarlar bunu iki dil ve üç türle yapılmış bir ön inceleme olarak
-sunar (s.5). Bu yüzden roman, teknik metin, konuşma dökümü, şiir ya da çocuk kitabında eşikler
-farklı çıkabilir.</p>
-<p>İki derlem de sınırlı sayıda yazarın yazılarından oluşur. Özellikle 30 yazarlık İngilizce
-derlemde eşikler bu yazarların üslubundan etkilenmiş olabilir.</p>
+<h3 id="tumce-esikleri-her-turde-ayn-pay-ayrmaz">Tümce eşikleri her türde aynı payı ayırmaz<a class="headerlink" href="#tumce-esikleri-her-turde-ayn-pay-ayrmaz" title="Permanent link">&para;</a></h3>
+<p><code>short_sent_ratio</code> ve <code>long_sent_ratio</code> eşikleri (İng. <em>thresholds</em>; TR 5/21, EN 9/33) üç türün
+ortalamasıdır. Her dilde köşe yazısı, meclis konuşması ve Vikipedi maddesi ölçüldü. Her türde tümce
+uzunluğunun 15. ve 85. yüzdeliği alındı ve üçünün ortalaması en yakın tam sayıya yuvarlandı.</p>
+<p>Hiçbir eşik her türde aynı payı ayırmaz. Türkçede uzun tümcelerin payı köşe yazılarında %8,0,
+mecliste %17,6, Vikipedi'de %15,3'tür. Tümce uzunluğu türe göre değişir. Zhou vd. (2025, s.14)
+İngilizce ve Çince metinlerde ortalama tümce uzunluğunu türün dilden daha çok belirlediğini
+bulmuştur. Yazarlar bunu iki dil ve üç türle yapılmış bir ön inceleme olarak sunar (s.5). Roman,
+teknik metin, şiir ya da çocuk kitabında paylar daha da farklı çıkabilir. Kullanıcı kendi eşiğini
+<code>short_sent_threshold</code> ve <code>long_sent_threshold</code> ile verebilir.</p>
 <p>Eşikler bir tümcenin derlemdeki yerini gösterir. Okurların o tümceyi gerçekten kısa ya da uzun
 bulup bulmadığını göstermez. Yöntem: <a href="../../../esik-kalibrasyonu/">Eşik kalibrasyonu</a>.</p>
 <h3 id="alt-kunye-ikincil-kaynaktan">Altı künye ikincil kaynaktan<a class="headerlink" href="#alt-kunye-ikincil-kaynaktan" title="Permanent link">&para;</a></h3>
@@ -2458,12 +2458,15 @@ gelir. Bir sözcüğün birden çok çözümlemesi varsa Akana tümceye bakarak 
 yanlıştır. Örneğin <em>Bakan dün geldi</em> tümcesinde <code>bakan</code> eylemsi (bak-an) sayılır. Özel adları bulan
 ad tanıyıcı da aynı zamanda sözcük olan bazı adları kaçırır. Örneğin <em>Kitabı Sevgi bana verdi</em>
 tümcesinde <code>Sevgi</code> ad (<code>NOUN</code>) sayılır.</p>
+<p><code>kalyoncu_kl</code> bir sözcüğün listede olup olmadığına bakarken sözcüğün Akana'daki bütün
+çözümlemelerini dener. Bu denetim bağlama bakmaz. Bu yüzden bazı sözcükler yanlış köke bağlanır.
+Örneğin <code>süreci</code> <code>süre</code>den, <code>kuramlar</code> <code>kura</code>dan türemiş sayılabilir.</p>
 <p>Biçimbilimsel çözümleyicilerin (spaCy ve Akana) ürettiği öznitelikler dikkatle yorumlanmalıdır.
 Bu çözümleyicilerin doğruluğu sınırlıdır. Hatalar bütün ulamlara eşit dağılmaz. Bazı ulamlar
 olduğundan az, bazıları olduğundan çok sayılabilir. Daha doğru sonuçlar için daha kapsamlı ve
 daha doğru çözümleyiciler gereklidir.</p>
 <h3 id="ozniteliklerin-cogu-icin-yaymlanms-ornek-yok">Özniteliklerin çoğu için yayımlanmış örnek yok<a class="headerlink" href="#ozniteliklerin-cogu-icin-yaymlanms-ornek-yok" title="Permanent link">&para;</a></h3>
-<p><strong>150 aday özniteliğin 42'si</strong> yayımlanmış bir örnekle karşılaştırıldı ve hepsi örtüştü (✅). <strong>108'i</strong>
+<p><strong>154 aday özniteliğin 42'si</strong> yayımlanmış bir örnekle karşılaştırıldı ve hepsi örtüştü (✅). <strong>112'si</strong>
 için kaynaklarda yayımlanmış bir örnek bulunamadı (🔍 açık). Kaynakların çoğu formülü yayımlar, ama
 formülü bir metne uyguladığı bir örnek vermez. Ayrıntı:
 <a href="../dogrulama/">doğrulama sistemi</a>.</p>
@@ -2746,6 +2749,12 @@ alındı. Örneklem uç durumları göstermek için böyle seçildi (aykırı du
 sözlükbirimlerini kullanır. Bu yüzden değerler kaynağınkilerden biraz farklı çıkabilir. TOMA'nın
 57 metninde <code>basic</code> ile puan farkı ortalama 0,26'dır. Metinlerin 54'ü kaynakla aynı aralığa
 düşer.</p>
+<h3 id="ad-olculeri-ad-tanycya-bagl">Ad ölçüleri ad tanıyıcıya bağlı<a class="headerlink" href="#ad-olculeri-ad-tanycya-bagl" title="Permanent link">&para;</a></h3>
+<p><code>entities</code> grubunun değerleri ad tanıyıcının bulduğu adlara dayanır. Aynı kişinin farklı adları
+ayrı adlar sayılır. "Atatürk" ile "Mustafa Kemal" iki farklı addır. Ad tanıyıcı bir adı eksik
+alabilir. Akana "Türkiye Büyük Millet Meclisi'nde" içinden yalnız "Türkiye"yi alır. Kesme işareti
+olmadan yazılan "İstanbula"yı çoğu tümcede bulmaz. Önünde bir kişi adı varsa ikisini tek bir kişi
+adı sayabilir ("Ali İstanbula gitti." tümcesinde "Ali İstanbula").</p>
 
 
 

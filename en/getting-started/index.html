@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Türkçe metinden 244, İngilizce metinden 202 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 244 quantitative linguistic features from Turkish text and 202 from English text">
+        <meta name="description" content="Türkçe metinden 249, İngilizce metinden 207 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 249 quantitative linguistic features from Turkish text and 207 from English text">
       
       
       
@@ -2237,7 +2237,7 @@ the package file's name (<code>1.0</code>) differs from the one inside it (<code
 <span class="n">oz</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">analyze</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"en"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">oz</span><span class="p">))</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code>202
+<div class="highlight"><pre><span></span><code>207
 </code></pre></div>
 <p>The first sentence is from Chomsky's <em>Syntactic Structures</em> (1957).</p>
 <p><code>lang</code> defaults to <code>"tr"</code>. Always pass <code>lang="en"</code> for English text.</p>
@@ -2308,8 +2308,8 @@ you used, and do not average them.</p>
 </code></pre></div>
 <p>The text has 26 words; <code>mattr</code> requires at least 100. The library does not
 invent a number from insufficient data — it returns <code>nan</code>.</p>
-<p>The shorter the text, the more <code>nan</code>: in a three-word text (<code>A short sentence.</code>) <strong>41 of
-202</strong> features return <code>nan</code>. That is not an error. See <strong><a href="../explanation/nan/">What NaN means</a></strong>.</p>
+<p>The shorter the text, the more <code>nan</code>: in a three-word text (<code>A short sentence.</code>) <strong>42 of
+207</strong> features return <code>nan</code>. That is not an error. See <strong><a href="../explanation/nan/">What NaN means</a></strong>.</p>
 <h2 id="6-see-where-a-feature-comes-from">6. See where a feature comes from<a class="headerlink" href="#6-see-where-a-feature-comes-from" title="Permanent link">&para;</a></h2>
 <p><code>describe_feature</code> gives a feature's source:</p>
 <div class="highlight"><pre><span></span><code><span class="n">d</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">describe_feature</span><span class="p">(</span><span class="s2">"mattr"</span><span class="p">)</span>

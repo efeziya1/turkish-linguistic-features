@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Türkçe metinden 244, İngilizce metinden 202 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 244 quantitative linguistic features from Turkish text and 202 from English text">
+        <meta name="description" content="Türkçe metinden 249, İngilizce metinden 207 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 249 quantitative linguistic features from Turkish text and 207 from English text">
       
       
       
@@ -2103,7 +2103,7 @@
 
 <h1 id="change-the-thresholds">Change the thresholds<a class="headerlink" href="#change-the-thresholds" title="Permanent link">&para;</a></h1>
 <p>Window sizes, thresholds and sample counts live in <code>FeatureParams</code>. These are the
-parameters; the tool has 24, and you can change all of them.</p>
+parameters; the tool has 25, and you can change all of them.</p>
 <h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">turkish_linguistic_features</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">tlf</span>
 
@@ -2115,12 +2115,12 @@ parameters; the tool has 24, and you can change all of them.</p>
 <div class="highlight"><pre><span></span><code>1.0
 </code></pre></div>
 <p>The sentences of the text have 2, 2 and 7 words. A short sentence has fewer words than the
-threshold. The default threshold is 4, so two sentences are short and <code>short_sent_ratio</code> is
+threshold. The default threshold is 5, so two sentences are short and <code>short_sent_ratio</code> is
 0.666667. With a threshold of 10 the 7-word sentence is short too. All three sentences are
 short, and the value is 1.0.</p>
 <p>Fields you leave out keep their default values. Only the sentence thresholds have a default that
 depends on the language. These two thresholds were set from sentence lengths in newspaper
-columns (<a href="../../../threshold-calibration/">Threshold calibration</a>).</p>
+columns, parliamentary speeches and Wikipedia articles (<a href="../../../threshold-calibration/">Threshold calibration</a>).</p>
 <h2 id="every-field">Every field<a class="headerlink" href="#every-field" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -2228,12 +2228,12 @@ columns (<a href="../../../threshold-calibration/">Threshold calibration</a>).</
 </tr>
 <tr>
 <td><code>short_sent_threshold</code></td>
-<td>TR <strong>4</strong> · EN <strong>8</strong></td>
+<td>TR <strong>5</strong> · EN <strong>9</strong></td>
 <td><code>short_sent_ratio</code></td>
 </tr>
 <tr>
 <td><code>long_sent_threshold</code></td>
-<td>TR <strong>17</strong> · EN <strong>32</strong></td>
+<td>TR <strong>21</strong> · EN <strong>33</strong></td>
 <td><code>long_sent_ratio</code></td>
 </tr>
 <tr>
@@ -2250,6 +2250,11 @@ columns (<a href="../../../threshold-calibration/">Threshold calibration</a>).</
 <td><code>berturk</code></td>
 <td><code>True</code></td>
 <td><code>berturk_similarity</code>, <code>kalyoncu_coherence</code></td>
+</tr>
+<tr>
+<td><code>entity_window</code></td>
+<td>100</td>
+<td><code>entity_variety_window</code></td>
 </tr>
 </tbody>
 </table>

@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Türkçe metinden 244, İngilizce metinden 202 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 244 quantitative linguistic features from Turkish text and 202 from English text">
+        <meta name="description" content="Türkçe metinden 249, İngilizce metinden 207 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 249 quantitative linguistic features from Turkish text and 207 from English text">
       
       
       
@@ -1663,6 +1663,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#person-place-and-organization-names" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Person, place and organization names
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2308,6 +2319,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#person-place-and-organization-names" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Person, place and organization names
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2359,7 +2381,7 @@
 <h2 id="feature">Feature<a class="headerlink" href="#feature" title="Permanent link">&para;</a></h2>
 <p>A <strong>feature</strong> is a measurable property of a text. Mean sentence length (<code>sent_len_mean</code>), the
 type-token ratio (<code>ttr</code>) and the Ateşman readability score (<code>atesman</code>) are features.</p>
-<p>By the kind of source they rest on, the 244 Turkish features fall into five types:</p>
+<p>By the kind of source they rest on, the 249 Turkish features fall into five types:</p>
 <table>
 <thead>
 <tr>
@@ -2372,7 +2394,7 @@ type-token ratio (<code>ttr</code>) and the Ateşman readability score (<code>at
 <tbody>
 <tr>
 <td><strong>Literature measure</strong></td>
-<td style="text-align: right;">150</td>
+<td style="text-align: right;">154</td>
 <td>A measure proposed in the literature; it has a citation</td>
 <td><code>mattr</code>, <code>mtld</code>, <code>atesman</code></td>
 </tr>
@@ -2390,7 +2412,7 @@ type-token ratio (<code>ttr</code>) and the Ateşman readability score (<code>at
 </tr>
 <tr>
 <td><strong>Tool-specific</strong></td>
-<td style="text-align: right;">5</td>
+<td style="text-align: right;">6</td>
 <td>The formula or the concept comes from the literature; the measure and what it is applied to are this tool's decision</td>
 <td><code>sent_len_entropy</code>: Shannon entropy applied to sentence lengths; <code>harmony_rounding_ratio</code>: the share of words that follow the rounding harmony rule</td>
 </tr>
@@ -2449,7 +2471,7 @@ mark type's share of all punctuation marks, so together they add up to 1. How ma
 punctuation marks a text has is <code>punct_count</code>; how much punctuation it has for its
 length is <code>punct_char_ratio</code> (punctuation marks / characters).</p>
 <h2 id="group">Group<a class="headerlink" href="#group" title="Permanent link">&para;</a></h2>
-<p>Features are organized into 13 groups (14 with the <code>ngram_*</code> keys created when
+<p>Features are organized into 14 groups (15 with the <code>ngram_*</code> keys created when
 you pass <code>custom_ngrams</code>). A group serves both to organize and to select: you can compute
 only the groups you need.</p>
 <div class="highlight"><pre><span></span><code><span class="n">oz</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">analyze</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"en"</span><span class="p">,</span> <span class="n">groups</span><span class="o">=</span><span class="p">[</span><span class="s2">"readability"</span><span class="p">,</span> <span class="s2">"lexical"</span><span class="p">])</span>
@@ -2522,7 +2544,7 @@ contains at least one letter or digit</strong>.</p>
 <tbody>
 <tr>
 <td><code>He read it.</code></td>
-<td><code>He</code>, <code>read</code>, <code>it</code>: the full stop is not part of the word</td>
+<td><code>He</code>, <code>read</code>, <code>it</code>: the period is not part of the word</td>
 </tr>
 <tr>
 <td><code>e-mail</code>, <code>it's</code>, <code>50%</code></td>
@@ -2858,9 +2880,9 @@ formula is computed the way its source computed it.</p>
 </tr>
 <tr>
 <td>Kalyoncu's four formulas and their components</td>
-<td>A number counts as the words of its reading: <code>1968</code>, "bin dokuz yüz altmış sekiz", is 5 words</td>
+<td>A number counts as the words of its reading: <code>1968</code>, "bin dokuz yüz altmış sekiz", is 5 words. Inflected and derived forms of a listed word are in the list too (<code>simit</code>, <code>simitçi</code>). The source does not list the common derivational suffixes, so the tool accepts every derivational suffix Akana recognizes</td>
 <td>General rule</td>
-<td>Kalyoncu (2025) p.xiii</td>
+<td>Kalyoncu (2025) p.xiii, pp.71–72</td>
 </tr>
 <tr>
 <td>Coleman-Liau</td>
@@ -2961,6 +2983,30 @@ downloaded once (<a href="../../getting-started/">Getting started</a>). Without 
 <code>kalyoncu_coherence</code> are <code>nan</code>, and <code>tfidf_similarity</code> is still measured. Once the packages and the
 model are installed, BERTurk slows down every analysis. <code>FeatureParams(berturk=False)</code> turns it
 off.</p>
+<h3 id="person-place-and-organization-names">Person, place and organization names<a class="headerlink" href="#person-place-and-organization-names" title="Permanent link">&para;</a></h3>
+<p>The <code>entities</code> group measures how often a text names people, places and organizations. In
+Turkish the names come from Akana's named-entity recognizer, in English from spaCy's (<code>ner</code>). In
+English, places are spaCy's GPE (countries, cities) and LOC (mountains, rivers and the like) taken
+together. Other types, such as dates, money and numbers, are not counted.</p>
+<ul>
+<li><code>entity_density</code> is the number of names per word. <code>entity_person_density</code>,
+  <code>entity_place_density</code> and <code>entity_org_density</code> give the same rate by type. Every mention
+  counts.</li>
+<li>A name of several words counts once. <code>Mustafa Kemal Atatürk 1919'da Samsun'a çıktı.</code> has two
+  names, a person and a place. <code>Kurtuluş mücadelesi bu kentte başladı.</code> has none, since "kent"
+  (city) is a common noun.</li>
+<li><code>entity_variety_window</code> measures how many different names a stretch of the text brings in. A
+  window of 100 words slides through the text one word at a time. In each window the different
+  names are counted and divided by the window size, and the output is the mean of these rates. A
+  name falls in the window of its first word. The same name counts once in a window, even when it
+  is tagged with different types. In English, a leading "the" and a final "'s" are dropped for
+  this comparison. <code>FeatureParams(entity_window=...)</code> changes the window size. When the text is
+  shorter than twice the window, the value is <code>nan</code>.</li>
+</ul>
+<p>The densities rest on the entity counts of Lee and Lee (2023, p.6 and p.13). Their total does not
+filter by type, and their type list also has dates, money and numbers. This tool counts only
+person, place and organization names. <code>entity_variety_window</code> is not in the source; it is the
+tool's adaptation. The moving window comes from MATTR (Covington and McFall 2010).</p>
 <h2 id="the-pipeline">The pipeline<a class="headerlink" href="#the-pipeline" title="Permanent link">&para;</a></h2>
 <p>When you call <code>analyze</code>, the text goes through four stages:</p>
 <div class="highlight"><pre><span></span><code>raw text
@@ -2971,7 +3017,7 @@ morpheme analysis · Turkish lemmas · proper nouns
    ↓  3. the tool's own rules
 word and sentence boundaries; each word takes its tags from its own token
    ↓  4. feature calculators
-244 numbers (202 in English)
+249 numbers (207 in English)
 </code></pre></div>
 <p>Akana is a Turkish morphological analyzer: a port of Zemberek's rules, written in Rust and
 called from Python. It needs no other environment such as Java. When a word has several

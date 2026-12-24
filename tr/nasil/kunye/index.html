@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Türkçe metinden 244, İngilizce metinden 202 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 244 quantitative linguistic features from Turkish text and 202 from English text">
+        <meta name="description" content="Türkçe metinden 249, İngilizce metinden 207 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 249 quantitative linguistic features from Turkish text and 207 from English text">
       
       
       
@@ -2187,7 +2187,10 @@
 </tr>
 </tbody>
 </table>
-<p>Bir değer yayında kullanılacaksa künye ve kaynakça kaydı buradan alınabilir.</p>
+<p>Bir değer yayında kullanılacaksa künye ve kaynakça kaydı buradan alınabilir. Ölçülerin kendisi
+alanyazından gelir, bu yüzden yayında aracın yanında ölçünün yazarları da anılmalıdır. Örneğin
+<code>flesch_reading_ease</code> değerini bildiren bir çalışma, aracın yanında Flesch'i (1948) de kaynak
+gösterir.</p>
 <h2 id="ornek-mattr">Örnek: <code>mattr</code><a class="headerlink" href="#ornek-mattr" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="n">tlf</span><span class="o">.</span><span class="n">describe_feature</span><span class="p">(</span><span class="s2">"mattr"</span><span class="p">)</span>
 </code></pre></div>
@@ -2252,7 +2255,7 @@ işaretleri", <code>uppercase_ratio</code> "büyük harfle başlayan sözcükler
 sözlükbirim sayısı" demektir.
 Bir dış etiket şemasının kategorisini sayan anahtarların künyesi ise <code>None</code> değildir.
 Örneğin <code>case_loc_ratio</code>'nun künyesi UD'dir, etiketi spaCy verir.</p>
-<p>Türkçedeki 244 anahtarın <strong>17'sinin</strong> künyesi yoktur.</p>
+<p>Türkçedeki 249 anahtarın <strong>17'sinin</strong> künyesi yoktur.</p>
 <h2 id="kaynakcay-olusturmak">Kaynakçayı oluşturmak<a class="headerlink" href="#kaynakcay-olusturmak" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="n">kullandiklarim</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"mattr"</span><span class="p">,</span> <span class="s2">"atesman"</span><span class="p">,</span> <span class="s2">"sent_len_mean"</span><span class="p">]</span>
 
@@ -2263,7 +2266,7 @@ Bir dış etiket şemasının kategorisini sayan anahtarların künyesi ise <cod
 <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">kaynaklar</span><span class="p">):</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">r</span><span class="p">)</span>
 </code></pre></div>
-<p>Bu yalnız <strong>kullanılan</strong> özniteliklerin kaynakçasını verir — 71
+<p>Bu yalnız <strong>kullanılan</strong> özniteliklerin kaynakçasını verir — 72
 eserin tamamını değil.</p>
 <h2 id="say-gercekten-tutuyor-mu">Sayı gerçekten tutuyor mu<a class="headerlink" href="#say-gercekten-tutuyor-mu" title="Permanent link">&para;</a></h2>
 <p>Künye ölçünün kaynağını söyler; aracın sonucunun kaynakla <strong>örtüştüğünü</strong> söylemez. Onun
