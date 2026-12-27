@@ -39,8 +39,9 @@ pip install "torch>=2.15" "transformers>=5.26"
 hf download dbmdz/bert-base-turkish-cased config.json dbmdz_bert-base-turkish-cased.json model.safetensors tokenizer_config.json vocab.txt --revision b6e1de16c983e0f2c70664591ea3f22810072608
 ```
 
-`[all]` ekstrası yalnız wordfreq'i kurar, BERTurk paketlerini kurmaz. Onlar `[berturk]`
-ekstrasındadır. Paketler ya da model yoksa `berturk_similarity` ve `kalyoncu_coherence` `nan` olur
+Ekstralar: `[lexical_freq]` wordfreq'i, `[berturk]` torch ile transformers'ı (yaklaşık 750 MB),
+`[all]` ikisini birden kurar. BERTurk modeli yine yukarıdaki gibi ayrıca indirilir.
+Paketler ya da model yoksa `berturk_similarity` ve `kalyoncu_coherence` `nan` olur
 ve `MissingDependencyWarning` verilir. `tfidf_similarity` yine ölçülür.
 
 Akana (Türkçe biçimbirim çözümleyicisi) araçla birlikte kendiliğinden kurulur.

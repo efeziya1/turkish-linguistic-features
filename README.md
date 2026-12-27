@@ -67,7 +67,9 @@ pip install "torch>=2.15" "transformers>=5.26"
 hf download dbmdz/bert-base-turkish-cased config.json dbmdz_bert-base-turkish-cased.json model.safetensors tokenizer_config.json vocab.txt --revision b6e1de16c983e0f2c70664591ea3f22810072608
 ```
 
-The `[all]` extra installs wordfreq only, not the BERTurk packages; they are in `[berturk]`.
+Extras: `[lexical_freq]` installs wordfreq, `[berturk]` installs torch and transformers
+(about 750 MB), and `[all]` installs both. The BERTurk model is still downloaded separately,
+as shown above.
 
 If a required model is missing, `analyze()` stops with an error that shows the
 command to run. If one of the optional packages or models is missing, it gives a

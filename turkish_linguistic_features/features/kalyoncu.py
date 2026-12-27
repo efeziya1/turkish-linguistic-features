@@ -31,7 +31,7 @@ sınıf düzeyi tabloları s.101–105. Kararlar 2026-10-27 (Efe, S1–S10):
   ``simit``). Başlama denetiminde son ünsüzün yumuşaması kabul edilir (p→b, ç→c, t→d, k→ğ/g),
   şapka iki tarafta da silinir. Kaynak "yaygın" yapım eklerini saymaz; araç Akana'nın gövdeye
   aldığı bütün yapım eklerini kabul eder, ek ya da istisna listesi yoktur (aracın kararı).
-  Bağlama bakılmadığı için bazı sözcükler yanlış köke bağlanır (``süreç`` → ``süre``).
+  Bağlama bakılmadığı için bazı sözcükler yanlış köke bağlanır (``sitem`` → ``site``).
 - **KL, pekiştirme (6. kural, s.72; 2026-12-24, Efe):** öbür denemelerin hiçbiri tutmazsa
   sözcüğün pekiştirilmiş biçim olup olmadığına bakılır (``büsbüyük`` → ``büyük``). Yapı ve
   bağlayıcı ünsüzler (p, m, s, r) ``units.pekistirme``'de, Stachowski (2014) ve Göksel &

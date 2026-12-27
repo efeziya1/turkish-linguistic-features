@@ -16,7 +16,7 @@ against 0.4.0. `FeatureParams(sentence_rule="complex")` is the closest to the ru
 - **Similarity of neighbouring sentences (Turkish):** a new `cohesion` group with
   `tfidf_similarity`, `berturk_similarity` and the Kalyoncu et al. (2026) score
   `kalyoncu_coherence`. The BERTurk value needs `torch` and `transformers` (extra `[berturk]`,
-  not part of `[all]`) and a model downloaded once; `analyze` never downloads it.
+  also in `[all]`) and a model downloaded once; `analyze` never downloads it.
   `FeatureParams(berturk=False)` turns it off. Turkish keys: 241 → 244; parameters: 23 → 24.
 - **Sentence rule as a parameter:** `FeatureParams(sentence_rule=...)`, `"basic"` (the default)
   or `"complex"`. Both share `.` `?` `!` `…` and the rules for abbreviations and numbers.
@@ -50,6 +50,8 @@ against 0.4.0. `FeatureParams(sentence_rule="complex")` is the closest to the ru
 
 ### Changed
 
+- **`[all]` installs every optional package:** it now also installs `torch` and `transformers`
+  (about 750 MB). For wordfreq alone, use `[lexical_freq]`.
 - **Kalyoncu's list counts derived words** (`kalyoncu_kl`, so K1–K4 too): rules 2 and 3
   of Kalyoncu (2025) now apply. A word that begins with a listed stem of any of its Akana
   analyses is in the list (`simitçi` from `simit`); before, derived words were not checked.
