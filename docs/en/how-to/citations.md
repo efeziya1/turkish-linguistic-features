@@ -1,5 +1,24 @@
 # Find a feature's source
 
+`describe_feature` gives the information needed to check a measure. For `mtld` it is the following:
+
+- **Definition.** What the feature shows about the text. `mtld` shows the lexical diversity of the
+  text.
+- **Formula.** How the value is computed. `mtld` scans the text from beginning to end and from end
+  to beginning. It takes the mean length of the stretches in which the ratio of different words
+  does not fall below a threshold.
+- **Parameters.** The constants you can change. For `mtld` these are the threshold (0.72) and the
+  length of the shortest text that can be measured (100 words).
+- **Units.** How the units in the formula are determined. `mtld` uses the tool's default word.
+  Inflected forms count as different words.
+- **Citation.** The publication the feature rests on, with the page. `mtld` rests on McCarthy
+  (2005), who proposed the measure, and McCarthy and Jarvis (2010, pp.384–385), who give the
+  procedure.
+- **Interpretation.** What the value says about the text. For `mtld` a high value shows a more
+  varied use of words.
+
+## Every field
+
 `describe_feature` gives the following fields for a feature:
 
 | Field | Use |
@@ -117,7 +136,7 @@ for r in sorted(refs):
     print(r)
 ```
 
-This gives you the bibliography for the features **you actually used**, not all 74 works.
+This gives you the bibliography for the features **you actually used**, not all 75 works.
 
 ## Does the number actually match?
 

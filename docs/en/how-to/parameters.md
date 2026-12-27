@@ -1,7 +1,13 @@
 # Change the thresholds
 
-Window sizes, thresholds and sample counts live in `FeatureParams`. These are the
-parameters; the tool has 27, and you can change all of them.
+Some measures use a window size, a threshold or a sample count. These are the parameters. Their
+values affect the result, and no single value suits every text. For MATTR, for example, Covington
+and McFall (2010, p.97) recommend a window of 500 words for stylometric analysis. Short texts
+cannot be measured with such a large window. The tool's default is 50 words, the usual value in
+research on language learning (Bestgen 2023, p.5). If you work with long texts, you can make the
+window larger.
+
+Parameters are set with `FeatureParams`; the tool has 27, and you can change all of them.
 
 ## Usage
 
@@ -85,15 +91,9 @@ fields set the size of a draw, the number of draws and the random seed.
 
 ## Sentence rule
 
-`sentence_rule` sets where a sentence ends. Both rules share `.` `?` `!` `…` and the rules for
-abbreviations and numbers. In both, a blank line ends a sentence, and a mark alone in brackets
-(`önemli(!)`) does not. `basic` (the default) follows the sentence of the readability sources. A
-`:` followed by a capital, a quote, a dash or an opening bracket ends one too. `complex` follows
-the grammatical sentence. `:` does not end a sentence. `complex` also adds three rules that read
-the context. A word starting with a lowercase letter after `?`, `!` or `…` continues the
-sentence. A sentence in brackets is not a sentence of its own. A quotation of several sentences
-(`"Geldim. Gördüm." dedi.`) counts as one sentence
-([Sentence](../explanation/concepts.md#sentence)).
+`sentence_rule` sets where a sentence ends. `basic` (the default) is close to the sentence of the
+readability sources, `complex` to the grammatical sentence. What the two rules share and where they
+differ is shown with examples in [Concepts](../explanation/concepts.md#sentence).
 
 ```python
 metin = '"Gel!" dedi. Geliyor musun? diye sordu.'
@@ -106,6 +106,8 @@ for kural in ("complex", "basic"):
 complex 2.0
 basic 4.0
 ```
+
+`complex` counts the speech and the words that report it as one sentence. `basic` separates them.
 
 The choice affects every result that rests on sentences. These include the sentence count and
 lengths, the

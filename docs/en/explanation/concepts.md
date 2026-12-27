@@ -10,10 +10,10 @@ By the kind of source they rest on, the 251 Turkish features fall into five type
 | Type | Count | What | Example |
 |---|---:|---|---|
 | **Literature measure** | 154 | A measure proposed in the literature; it has a citation | `mattr`, `mtld`, `atesman` |
-| **Tag ratio** | 70 | The share of a tag that spaCy or Akana gives to words; the citation points at the scheme that defines the tag, not at a measure | `pos_noun_ratio` (Universal Dependencies), `akana_case_loc_ratio` (Akana) |
+| **Tag ratio** | 70 | The share of a tag that spaCy or Akana gives to words; the citation points at the scheme that defines the tag | `pos_noun_ratio` (Universal Dependencies), `akana_case_loc_ratio` (Akana) |
 | **Plain definition** | 17 | Not based on a named measure in the literature; no citation | `question_sent_ratio`: the share of sentences ending in a question mark |
-| **Tool-specific** | 8 | The formula or the concept comes from the literature; the measure and what it is applied to are this tool's decision | `sent_len_entropy`: Shannon entropy applied to sentence lengths; `harmony_rounding_ratio`: the share of words that follow the rounding harmony rule |
-| **Calibrated** | 2 | The threshold comes from this tool's corpus measurement | `short_sent_ratio`, `long_sent_ratio` |
+| **Tool-specific** | 8 | The formula or the concept comes from the literature, but the measure in this form is this tool's decision | `sent_len_entropy`: Shannon entropy applied to sentence lengths; `harmony_rounding_ratio`: the share of words that follow the rounding harmony rule |
+| **Calibrated** | 2 | The threshold was measured from corpora for this tool | `short_sent_ratio`, `long_sent_ratio` |
 
 The tool does not give only the result of a readability formula; it also gives the measures
 that go into the formula, such as mean sentence length and syllables per word, as separate
@@ -75,7 +75,7 @@ Every feature has a scale:
 | `ratio_0_1` | A share between 0 and 1 | `ttr`, `mattr` |
 | `score` | A formula score with no fixed range | `atesman`, `yule_k`, `mtld` |
 | `length` | A mean length in letters, characters, words or sentences | `word_len_mean`, `sent_len_mean` |
-| `nats` | Entropy in nats (natural logarithm; every logarithm in the tool is ln) | `entropy`, `punct_entropy` |
+| `nats` | Entropy in nats (computed with the natural logarithm) | `entropy`, `punct_entropy` |
 | `count` | A count | `lemma_type_count` |
 
 ## Word and sentence
@@ -98,7 +98,6 @@ contains at least one letter or digit**.
 | `This — is a test ...` | `This`, `is`, `a`, `test`: `—` and `...` on their own are not words |
 | `So nice😀`, `1️⃣ item` | `So`, `nice`; `item`: emoji at a word's edge is removed. A unit of only emoji (a keycap too) is not counted as a word. |
 | `3. kat` | `3.`, `kat`: in Turkish, the dot of an ordinal stays in the word. |
-| `came.Then`, `Node.js` | one word each: a unit not separated by spaces is not split. No sentence ends inside it either. Misspellings are not corrected. |
 
 The ordinal rule is Turkish only because Turkish writes ordinals as a digit followed by a dot;
 English writes `3rd`, so it needs no such rule.
@@ -110,108 +109,101 @@ words Akana can analyze.
 
 ### Sentence
 
-A sentence ends at:
+Where a sentence ends, especially after a colon and in reported speech, is decided differently in
+grammar and in the readability literature. So the tool has two sentence rules:
 
-- **`.` `?` `!` `…`**: end a sentence. The ellipsis can also be written `...`. When a word
-  starting with a lowercase letter follows, they may not in `complex` (below).
-- **Marks in a row** (`?!`, `!!!`) count as one sentence end.
-- **A mark written without a space** does not end a sentence. When the mark stands between two
-  words with no space (`came.Then`), the unit is one word and the sentence does not end there.
-- **`:`** (`basic` only): ends a sentence when a word starting with a capital, a quote, a dash
-  or an opening bracket follows. When a lowercase word or a number follows (a list, an
-  explanation, `10:30`), it does not. In `complex`, `:` works like a comma and does not end a
-  sentence.
-- **the end of a paragraph**: the sentence ends before a blank line even when
-  the paragraph ends without a mark (a heading, a signature). There are three exceptions. When the paragraph
-  ends with `:`, the sentence goes on, because an introduction ending in a colon waits for its
-  complement (in `basic`, the `:` rule ends the sentence when a capital follows). When it ends with a comma, the sentence goes on. When
-  it ends with a letter and the next paragraph begins in lowercase, the sentence goes on too.
-- **the end of the text**, even without a mark.
+- **`basic`** (the default) is close to the way the readability literature counts.
+- **`complex`** is close to the grammatical sentence. Choose it with
+  `FeatureParams(sentence_rule="complex")`
+  ([Change the thresholds](../how-to/parameters.md#sentence-rule)).
 
-A sentence begins with a capital. So in the `complex` rule a word starting with a lowercase letter
-after `?`, `!` or `…` does not begin a new sentence (`Are you coming? he asked.`).
+#### What the two rules share
 
-The tool has two sentence rules: `basic` (the default) and `complex`
-(`FeatureParams(sentence_rule="complex")`, [Change the thresholds](../how-to/parameters.md)). Both
-share `.` `?` `!` `…` and the rules for abbreviations and numbers. In both, a blank line ends a
-sentence, and a mark alone in brackets (`önemli(!)`) does not. `basic` follows the sentence
-of the readability sources, and `:` ends a sentence under a condition. `complex` follows the
-grammatical sentence. `:` does not end a sentence, because what follows it is what the main
-clause explains or quotes. `complex` also adds three rules that read the context. A lowercase
-word continues the sentence, a sentence in brackets is not a sentence of its own, and a
-quotation of several sentences counts as one sentence. All three give the right result in most
-of the corpus and have a few known errors. The table below gives the result of both rules.
+- **Sentence-ending marks:** `.` `?` `!` `…` end a sentence. Marks in a row (`?!`, `!!!`) are one
+  sentence end.
+- **Abbreviations:** The dot after a title (`Dr.`, `Arş. Gör.`) does not end a sentence. The dot after
+  an abbreviation such as `etc.` or `vb.` ends it when a capital follows.
+- **Numbers:** In Turkish, a dot after digits can mark an ordinal or the end of a sentence. The tool
+  tells them apart by the number of digits and the words around the number.
+- **A mark alone in brackets:** A mark that shows the writer's doubt or surprise (`önemli(!)`) does not
+  end a sentence.
+- **A blank line** ends the sentence even if the paragraph has no closing mark (a subheading, a
+  signature). The sentence continues if the paragraph ends with a comma, or if it has no closing
+  mark and the next paragraph starts in lowercase. A blank line after a colon does not end the
+  sentence; the colon rule below applies.
+- **The end of the text** ends the sentence even without a mark.
 
-| Text | `complex` | `basic` |
-|---|---|---|
-| `He came. He left!` | 2 | 2 |
-| `What?! I don't know.` | 2 | 2 |
-| `She said: We leave tomorrow.` | 1: `:` does not end a sentence | 2: a capital after `:` |
-| `He bought three things: bread, milk and cheese.` | 1 | 1: lowercase after `:` |
-| `The meeting began at 10:30.` | 1 | 1 |
-| `Dr. Smith arrived.` | 1 | 1 |
-| `Elma, armut vb. Sonra eve döndük.` | 2: a capital after `vb.` | 2 |
-| `"Where?" he asked.` | 1: lowercase after `?` | 2 |
-| `"Where?" Tom asked.` | 2: a capital after a closing quote | 2 |
-| `"Go!", Tom said.` | 1: a comma after a closing quote | 2 |
-| `"I came. I saw. I conquered." he said.` | 1: a quotation of several sentences, then lowercase | 4 |
-| `He said: "I came. I saw."` | 1: the introduction and a quotation opened after `:` are one sentence | 3 |
-| `It was (sadly!) true.` | 1: a mark in a bracket with words | 2 |
-| `Önemli(!) adamlar geldi.` | 1: a mark alone in brackets | 1: a mark alone in brackets |
-| `Ford Motor Co., Detroit, grew.` | 1: a dot before a comma | 1 |
-| `A heading`, a blank line, `The text begins.` | 2: the end of a paragraph | 2: the end of a paragraph |
-| `He came and went` | 1: no mark; the text ends | 1 |
+| Text | Sentences |
+|---|---:|
+| `What happened? I don't know.` | 2 |
+| `What?! I don't know.` | 2 |
+| `Dr. Smith arrived.` | 1 |
+| `We bought apples, pears, etc. for the trip.` | 1 |
+| `We bought apples, pears, etc. Then we left.` | 2 |
+| `Ligde 3. Beşiktaş oldu.` ("Third in the league was Beşiktaş.") | 1 |
+| `Saat 9. Şimdi haberler.` ("It is nine o'clock. Now the news.") | 2 |
+| `The important(!) men came.` | 1 |
+| `A heading`, a blank line, `The text begins.` | 2 |
+| `He came home and`, a blank line, `slept at once.` | 1 |
+
+#### Where the two rules differ
+
+- **A sentence that continues in lowercase:** When a word starting with a lowercase letter follows
+  `?`, `!` or `…`, the sentence ends in `basic` and continues in `complex`.
+- **Speech in quotes:** `basic` counts the sentences in quotes separately. In `complex`, the whole
+  quotation is part of the sentence if the sentence goes on after it or if it comes right after a
+  colon. This also holds when the quotation has several sentences.
+- **Colon:** In `basic`, it ends the sentence when a capital letter, a quote, a dash or an opening
+  bracket follows. In `complex`, it never does.
+- **A sentence in brackets:** `basic` counts it separately. In `complex`, it is part of the sentence
+  when the sentence continues in lowercase after the brackets. When a capital follows, the sentence
+  ends after the brackets.
+
+| Text | Structure | `basic` | `complex` |
+|---|---|---:|---:|
+| `Are you coming? he asked.` | continues in lowercase | 2 | 1 |
+| `"I will come tomorrow." he said.` | speech in quotes | 2 | 1 |
+| `"I came. I saw." he said.` | speech in quotes | 3 | 1 |
+| `He said: "I came. I saw."` | quotation after a colon | 3 | 1 |
+| `He said: I came.` | colon, then a capital | 2 | 1 |
+| `He bought three things: bread, milk and cheese.` | colon, then lowercase | 1 | 1 |
+| `He took the book (It was cheap.) and left.` | sentence in brackets | 2 | 1 |
+| `He took the book (It was cheap.) Then he left.` | a capital after the brackets | 2 | 2 |
+
+Known cases where the rules go wrong are in [Limitations](limitations.md).
 
 ??? note "Detailed sentence rules (quotes, abbreviations, ordinals, lists)"
 
-    **Quotes and brackets**
+    **Quotes**
 
-    A closing quote or a closing bracket may come between `?`, `!` or `…` and the lowercase word
-    (`"Go!" he said.`,
-    `The collapse (or is it indifference?) is such that…`). A dash is not skipped, because it can also open a new turn in a
-    dialogue. A spaced ellipsis (`. . .`) is an ellipsis too. After a dot, a lowercase word continues
-    the sentence only when a closing quote comes between (`"I'll come tomorrow." he said.`). A comma
-    after a closing quote continues the sentence, even before a capital (`"Go!", Tom said.`). A capital
-    after a closing quote ends the sentence. So does a lowercase word at the start of a new
-    line. In an interview the question may end a line and the answer begin the next one in
-    lowercase. A line break between the mark and a closing quote does not end the sentence. In
-    `basic`, a lowercase word does not continue the sentence.
+    - In `complex`, a comma after a closing quote continues the sentence, even before a capital
+      (`"Go!", Tom said.`).
+    - A capital after a closing quote ends the sentence in both rules (`"Where?" Tom asked.`).
+    - A lowercase word at the start of a new line ends the sentence in `complex` too. In an interview
+      the question may end a line and the answer begin the next one in lowercase.
+    - A dash between the mark and the lowercase word ends the sentence in `complex` too, because a
+      dash can open a new turn in a dialogue.
+    - After a dot, a lowercase word continues the sentence only when a closing quote comes between.
+    - A closing quote stays in the sentence before it, an opening quote moves to the sentence after
+      it. A straight quote (`"`, `'`) can open or close. A straight quote with a space before it and
+      none after it counts as opening. A quote attached to a word (`toplum"la`) closes the quotation.
 
-    A quotation of several sentences counts as one sentence. When a lowercase word or a comma
-    follows the closing quote, the sentences inside the quotation are not split
-    (`"I came. I saw. I conquered." he said.` is one sentence). A quotation opened right after a
-    colon is one sentence too, together with its introduction. `He said: "I came. I saw."` counts
-    as one sentence. When a line break comes between the quotation and the next
-    word, the sentences inside stay separate. A quote attached to a word (`toplum"la`) closes the
-    quotation. This rule holds in `complex` only. To count the sentences inside a quotation
-    separately, choose `basic`.
+    **A mark alone in brackets**
 
-    When brackets hold only a mark (`önemli(!)`, `Postmodern(!?)`, `bu iş (?)`, `(...)`), the
-    sentence does not end. In Turkish, a word with a capital after the bracket on the same line,
-    after a space, ends the sentence (`Ne güzel (!) Aferin size.` is two sentences). An opening
-    quote may stand before the word. The sentence goes on in two cases. It goes on when the bracket
-    begins a quotation or a line, or follows a comma, a semicolon, a colon, a dash or a dot. It also
-    goes on when the capitalized word is the name of a person, a place or an organization
-    (`tüccarı (!) Adnan Kaşıkçı geldi` is one sentence). Akana's named-entity recogniser finds the
-    names. This rule on capitals holds only in Turkish. In English a capital after the bracket does
-    not end the sentence. The mark shows the writer's surprise or doubt, or a part left out. The three spellings of the
-    ellipsis (`(…)`, `(...)`, `(. . .)`) and a single dot `(.)` behave alike. Punctuation after the
-    bracket decides by itself. A dot ends the sentence, a comma continues it. When the word after
-    the bracket begins a new line, the sentence ends. This rule holds in both sentence rules.
-
-    When brackets hold a sentence, `basic` counts it as a sentence of its own. Kalyoncu (2025,
-    p.xii) also counts a parenthetical sentence separately. In `complex`, no mark inside the
-    brackets ends the sentence. When the brackets close after a sentence-ending mark and a word
-    with a capital follows, the sentence ends after the brackets. Two examples from the TDK
-    spelling rules show this. `köylerini (Köy sözünü de çekinerek yazıyorum.) gezsek bile…` is one
-    sentence. `İhtiyar – (Yavaş yavaş Kaymakam'a yaklaşır.) Ne oluyor beyefendi?` is two.
+    - `(!)`, `(?)`, `(!?)`, `(.)` and the three spellings of the ellipsis (`(…)`, `(...)`, `(. . .)`)
+      behave alike.
+    - In Turkish, a capital after the bracket ends the sentence (`Ne güzel (!) Aferin size.` is two
+      sentences). When the capitalized word is the name of a person, a place or an organization, the
+      sentence goes on (`tüccarı (!) Adnan Kaşıkçı geldi` is one sentence). Akana's named-entity
+      recognizer finds the names.
+    - The sentence also goes on when the bracket begins a quotation or a line, or follows a comma, a
+      semicolon, a colon, a dash or a dot.
+    - In English, a capital after the bracket does not end the sentence.
+    - Punctuation after the bracket decides by itself. A dot ends the sentence, a comma continues it.
+      When the word after the bracket begins a new line, the sentence ends.
 
     The bracket rules apply only to brackets that close on the same line and within 80 words. A
     bracket that never closes changes nothing. List markers such as `1)` are not brackets.
-
-    A closing quote stays in the sentence before it, an opening quote moves to the sentence
-    after it. A straight quote (`"`, `'`) can open or close. A straight quote with a space before
-    it and none after it counts as opening.
 
     **Abbreviations**
 
@@ -312,6 +304,32 @@ Two kinds of feature do not use this rule:
   sentence of the tool can be two trees for the parser
   (`Kalabalık dağıldı... ama kimse eve gitmedi.`).
 
+### Syllable
+
+Syllables are counted from the spoken form of the word. In Turkish a word has as many syllables as
+vowels (`kitap` → 2). Numbers, symbols and abbreviations are also counted as they are read aloud:
+
+| Text | Reading | Syllables |
+|---|---|---:|
+| `1918` | bin dokuz yüz on sekiz | 7 |
+| `XVI.` | on altıncı | 4 |
+| `12.30` | on iki otuz | 5 |
+| `1.5` | bir nokta beş | 4 |
+| `%50` | yüzde elli | 4 |
+| `m/s` | metre bölü saniye | 7 |
+| `TBMM` | te-be-me-me | 4 |
+| `NATO` | nato | 2 |
+| `DNA` | de-ne-a | 3 |
+
+Abbreviations with a vowel are read as words (`NATO`). Some have a vowel but are spelled out letter
+by letter (`DNA`). Their syllables come from a list of abbreviations frequent in corpora.
+
+In English, the `textstat` library counts the syllables of words. Numbers and abbreviations are
+counted as they are read aloud, as in Turkish (`1918`, *nineteen eighteen*, 4 syllables).
+
+The forms whose reading cannot be determined and the full list of rules are in
+[Limitations](limitations.md).
+
 ### Counting in the readability formulas
 
 For some readability formulas, the source itself says how words or sentences are counted.
@@ -324,23 +342,44 @@ formula is computed the way its source computed it.
 | Flesch, Flesch-Kincaid | Symbols standing alone are words too | A semicolon also ends a sentence | Kincaid et al. (1975) p.38 |
 | ARI | Symbols standing alone are words too | General rule | Kincaid et al. (1975) p.33 |
 | RIX | Any piece bounded by white space is a word; a word is long with 7 or more characters once hyphens, punctuation and brackets are left out | A colon and a semicolon also end a sentence; `"Where?" he asked.` is one sentence | Anderson (1983) p.495 |
-| Kalyoncu's four formulas and their components | A number counts as the words of its reading: `1968`, "bin dokuz yüz altmış sekiz", is 5 words. Inflected and derived forms of a listed word are in the list too (`simit`, `simitçi`). The source does not list the common derivational suffixes, so the tool accepts every derivational suffix Akana recognizes | General rule | Kalyoncu (2025) p.xiii, pp.71–72 |
+| Kalyoncu's four formulas and their components | A number counts as the words of its reading ([below](#the-word-in-kalyoncus-formulas)) | General rule | Kalyoncu (2025) p.xiii, pp.71–72 |
 | Coleman-Liau | Length is counted in letters. Only words with a letter and no digit enter the letter average. `1999` and `1962'de` are left out of it but count as words in the sentence rate | General rule | Coleman & Liau (1975) p.284 |
 
-Of the formulas in the table, those with a sentence rule of their own (Çetinkaya-Uzun, Flesch,
-Flesch-Kincaid, RIX) do not use the rules for a lowercase word and for the end of a paragraph.
-RIX's source sets its own rule for direct speech. The abbreviation rules, `St.`, the dot before
-a comma and the blank line after an abbreviation apply in these formulas too, except the
-abbreviation rules that hold only in the general rules ([Sentence](#sentence)).
+#### The word in Kalyoncu's formulas
+
+In Kalyoncu's formulas a number counts as many words as its reading has. `1968` is read "bin dokuz
+yüz altmış sekiz" and is 5 words.
+
+`kalyoncu_kl` is the percentage of words that are not in the source's word list. These forms of a
+listed word count as listed too:
+
+- inflected and derived forms (`simit` is in the list, so `simitçi` counts as listed)
+- emphatic forms (`büyük`, `büsbüyük`)
+
+The source does not list the common derivational suffixes. The tool accepts every derivational
+suffix Akana recognizes.
+
+#### Formulas with a sentence rule of their own
+
+Çetinkaya-Uzun, Flesch, Flesch-Kincaid and RIX split sentences by the rule of their own source. They
+use only some of the `basic` and `complex` rules.
+
+- **Rules that apply.** The dot of abbreviations such as `Dr.`, `etc.`, `No.` and `St.` is handled as
+  in the general rules. A dot before a comma does not end a sentence. A blank line after an
+  abbreviation does.
+- **Rules that do not apply.** A lowercase word does not continue the sentence, and the rule for the
+  end of a paragraph is not used. Nor are the additional rules for `hon.`, `a.k.a.`, `cf.`, `ca.` and
+  similar abbreviations, or in Turkish for `örn.`, `çev.`, `ör.`, `no.`, `d.` and `ö.`.
+
+RIX's source also sets its own rule for direct speech. All the abbreviation rules are in the detailed
+note of the [Sentence](#sentence) section.
 
 The word length in letters (`word_letter_mean`) is computed the same way (Mendenhall 1887,
 p.239). The word length in characters (`word_len_mean`) counts every word and every
 character.
 
 The formulas not in the table (Ateşman, Bezirci-Yılmaz, Dağdeviren-Küçüktepe, SMOG, LIX) use
-the general rule. Syllables are counted by pronunciation in every formula: `1918`, "bin dokuz
-yüz on sekiz", is 7 syllables; `%50` and `TBMM` are 4 each. Details:
-[Limitations](limitations.md).
+the general rule. Syllables are counted by the same rule in every formula ([Syllable](#syllable)).
 
 ### A word's tags
 
@@ -373,13 +412,20 @@ another unit (`brunet_w`, `herdan_c`, `yule_k`), the citation says so.
 
 Some features count types as lemmas. For them, `book` and `books` are one type.
 
-- **Thematic concentration.** `thematic_concentration` and `secondary_thematic_concentration`
-  count lemmas and take their h-point from the lemma distribution. Counted as surface forms,
-  the word a text is about would split into its inflected forms. Each form would stay rare,
-  and the measure would miss the topic. The source, too, finds word forms of little use for
-  this purpose (Čech, Garabík & Altmann 2015, p.218). The other measures of the
-  `frequency_structure` group (`h_point`, `gini_coef`, the Zipf and brevity law measures)
-  count surface forms, as their sources do.
+- **Thematic concentration.** `thematic_concentration` and `secondary_thematic_concentration` show
+  how far a text gathers around a few topic words. If `book` and `books` were counted separately,
+  each would be less frequent, and it would not show that the text is about books. The source, too,
+  finds word forms of little use for this purpose (Čech, Garabík & Altmann 2015, p.218).
+
+    The two measures use an h-point. This h-point is also computed from the frequencies of lemmas,
+    and it can differ from the value of the `h_point` feature. `h_point` is computed from surface
+    forms, as in its source. The other measures of the `frequency_structure` group count surface
+    forms too.
+
+    Because `h_point` is computed from surface forms, it also depends on the structure of the
+    language. It is smaller in languages that use many affixes (Popescu et al. 2009, p.23). So the
+    values of Turkish and English texts should not be compared directly.
+
 - **The `*_variation` measures.** Their source defines them on lemmas (Lu 2012).
 - **`wordfreq_mean` and `wordfreq_rare_ratio`.** The frequency list has only some Turkish
   inflected forms (`kitaplar` is in it, `kitaplarımızdan` is not). Words are looked up by lemma

@@ -10,7 +10,7 @@ documentation.
 |---|---|---|
 | **feature** | öznitelik | A measurable property of a text (`ttr`, `atesman`) |
 | **key** | anahtar | A feature's name; a key in the dictionary `analyze` returns |
-| **group** | grup | One of the 12 sets features belong to (`lexical`, `readability`…; 13 with `custom_ngrams`) |
+| **group** | grup | One of the 14 sets features belong to (`lexical`, `readability`…; 15 with `custom_ngrams`) |
 | **citation** | künye | The short source pointer; the parenthetical in a methods section |
 | **reference** | kaynakça kaydı | The full bibliographic record; what goes in a bibliography |
 | **registry** | öznitelik dizini | The single place each feature's definition, formula and citation live |
@@ -49,7 +49,7 @@ documentation.
 | Term | Turkish | Meaning |
 |---|---|---|
 | **word** | sözcük | A whitespace-separated piece with edge punctuation stripped, containing a letter or digit; the word the tool counts |
-| **sentence** | tümce | A unit ending in `. ? ! …` or at a paragraph end; `:` when a capital follows |
+| **sentence** | tümce | A unit that ends by the tool's sentence rule (`basic` or `complex`) |
 | **corpus** | derlem | Texts selected and brought together for a purpose |
 | **measure** | ölçü | A calculation proposed in the literature (MTLD, the Ateşman formula) |
 | **lexical diversity** | sözcüksel çeşitlilik | How many different words a text uses (TTR, MATTR, MTLD) |

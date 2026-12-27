@@ -33,7 +33,7 @@ number:
 |---|---:|---:|---:|---:|
 | Columns (KEMİK) | 4,321 | 200,503 | 1,485 | 52,896 |
 | Parliament (ParlaMint 5.0, 2015-01 – 2022-07; Grand National Assembly and House of Commons) | 111,446 | 1,979,263 | 340,594 | 2,851,815 |
-| Wikipedia (dump 2023-11) | 234,126 | 4,832,253 | 390,332 | 10,385,913 |
+| Wikipedia (dump 2023-11) | 234,126 | 4,832,253 | 234,126 | 6,221,991 |
 
 A parliamentary text is one speech, and a Wikipedia text is one article. Texts shorter than 50
 words and exact duplicates were left out. Transcribers' notes were removed from the speeches. In
@@ -76,7 +76,7 @@ and long sentences changes with the genre:
 |---|---:|---:|---:|---:|
 | Columns | 20.0% | 8.0% | 15.5% | 13.2% |
 | Parliament | 19.9% | 17.6% | 9.7% | 20.6% |
-| Wikipedia | 7.8% | 15.3% | 12.9% | 10.4% |
+| Wikipedia | 7.8% | 15.3% | 13.0% | 10.3% |
 
 So a threshold can be chosen for the genre of the texts being compared. You can pass your own
 with `FeatureParams(short_sent_threshold=..., long_sent_threshold=...)`.

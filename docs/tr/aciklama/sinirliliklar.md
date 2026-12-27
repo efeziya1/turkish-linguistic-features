@@ -13,11 +13,16 @@ ortalamasıdır. Her dilde köşe yazısı, meclis konuşması ve Vikipedi madde
 uzunluğunun 15. ve 85. yüzdeliği alındı ve üçünün ortalaması en yakın tam sayıya yuvarlandı.
 
 Hiçbir eşik her türde aynı payı ayırmaz. Türkçede uzun tümcelerin payı köşe yazılarında %8,0,
-mecliste %17,6, Vikipedi'de %15,3'tür. Tümce uzunluğu türe göre değişir. Zhou vd. (2025, s.14)
-İngilizce ve Çince metinlerde ortalama tümce uzunluğunu türün dilden daha çok belirlediğini
-bulmuştur. Yazarlar bunu iki dil ve üç türle yapılmış bir ön inceleme olarak sunar (s.5). Roman,
-teknik metin, şiir ya da çocuk kitabında paylar daha da farklı çıkabilir. Kullanıcı kendi eşiğini
-`short_sent_threshold` ve `long_sent_threshold` ile verebilir.
+mecliste %17,6, Vikipedi'de %15,3'tür. Roman, teknik metin, şiir ya da çocuk kitabında paylar
+daha da farklı çıkabilir. Kullanıcı kendi eşiğini `short_sent_threshold` ve `long_sent_threshold`
+ile verebilir.
+
+Eşikler üzerinde dilin etkisi türün etkisinden büyüktür. Kısa ya da uzun sayılan tümcelerin
+yüzdesi, aynı türde öbür dilin eşiği kullanılınca ortalama 19,2 puan, aynı dilde başka bir türün
+eşiği kullanılınca ortalama 6,6 puan değişir. Bu yüzden bir dilin eşiği öbür dilde
+kullanılmamalıdır. Zhou vd. (2025, s.14) ise İngilizce ve Çince metinlerde ortalama tümce
+uzunluğunu türün dilden daha çok belirlediğini bulmuştur. İki çalışmanın dilleri, türleri ve
+ölçüleri farklı olduğundan sonuçlar doğrudan karşılaştırılamaz.
 
 Eşikler bir tümcenin derlemdeki yerini gösterir. Okurların o tümceyi gerçekten kısa ya da uzun
 bulup bulmadığını göstermez. Yöntem: [Eşik kalibrasyonu](../../esik-kalibrasyonu.md).
@@ -35,6 +40,10 @@ kendisiyle** karşılaştırılamadı.
 Sözcük türü etiketleri, biçimbilimsel etiketler ve bağımlılık öznitelikleri iki dilde de
 spaCy modelinden gelir; Türkçe sözlükbirimler ve özel adlar Akana'dan (aşağıda). Model
 değişirse bu sayılar değişir.
+
+Türkçe modeli geliştiren Altınok (2023, s.13747), kendi sınama verisinde modelin sözcük türünü %90
+oranında doğru bulduğunu bildirir. Bağımlılıkta bu oran, bağın türüyle birlikte %63'tür. Bu yüzden
+özellikle bağımlılık öznitelikleri dikkatle yorumlanmalıdır.
 
 spaCy'nin Türkçe modeli resmî yazılı metinlerle eğitilmiştir; başka türden metinlerde
 etiketler daha az doğru olabilir.

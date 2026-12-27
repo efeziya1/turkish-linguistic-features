@@ -40,7 +40,11 @@ def _durumlar(lang: str) -> tuple[Counter, dict[str, set[str]], dict[str, str], 
     turler: dict[str, set[str]] = {}
     for s in satirlar:
         durumlar.setdefault(s["anahtar"], set()).add(s["durum"])
-        if s["durum"] == G.BIREBIR:
+        # The sample texts of the QUITA manual are English: running them end to end does not test
+        # the Turkish pipeline, so they are no end-to-end evidence for a Turkish feature.
+        yabanci_metin = (lang == "tr" and s["tur"] == G.UCTAN_UCA
+                         and str(s["kaynak"]).startswith("QUITA"))
+        if s["durum"] == G.BIREBIR and not yabanci_metin:
             turler.setdefault(s["anahtar"], set()).add(s["tur"])
     oncelik = (G.UYUSMAZLIK, G.BIREBIR, G.SAPMA, G.ACIK)
     durum = {k: next((d for d in oncelik if d in ds), next(iter(ds)))
@@ -101,9 +105,6 @@ def facts() -> dict[str, float]:
                 + sayim[G.KALIBRE],
                 f"{lang}_matched_by_formula": sum(1 for t in turler.values() if t == {G.FORMUL}),
                 f"{lang}_matched_end_to_end": sum(1 for t in turler.values() if G.UCTAN_UCA in t),
-                f"{lang}_matched_end_to_end_quita": len({
-                    s["anahtar"] for s in rapor if s["durum"] == G.BIREBIR
-                    and s["tur"] == G.UCTAN_UCA and str(s["kaynak"]).startswith("QUITA")}),
                 f"{lang}_readability": len(okunabilirlik),
                 **{f"{lang}_group_{g}": n for g, n in gruplar.items()},
             })
@@ -310,13 +311,9 @@ CLAIMS = [
     ("docs/en/explanation/verification.md", r"(?P<tr_matched>\d+) of the (?P<tr_candidates>\d+) "
                                             r"Turkish literature measures have"),
     ("docs/tr/aciklama/dogrulama.md", r"Örtüşen (?P<tr_matched>\d+) öznitelikten "
-                                      r"(?P<tr_matched_end_to_end>\d+)'ü uçtan uca"),
+                                      r"(?P<tr_matched_end_to_end>\d+)'ü Türkçe metinlerle uçtan uca"),
     ("docs/en/explanation/verification.md", r"(?P<tr_matched_end_to_end>\d+) of the "
                                             r"(?P<tr_matched>\d+) are tested end to end"),
-    ("docs/tr/aciklama/dogrulama.md", r"QUITA kılavuzunun örnek\s+metinlerindeki "
-                                      r"(?P<tr_matched_end_to_end_quita>\d+) ölçüdür"),
-    ("docs/en/explanation/verification.md", r"formulas and (?P<tr_matched_end_to_end_quita>\d+) "
-                                            r"measures on the sample texts"),
     ("docs/tr/aciklama/sinirliliklar.md", r"`morphological_akana` grubundaki "
                                           r"(?P<tr_group_morphological_akana>\d+) öznitelik"),
     ("docs/en/explanation/limitations.md", r"The (?P<tr_group_morphological_akana>\d+) features "

@@ -1,5 +1,23 @@
 # Bir özniteliğin kaynağını bulmak
 
+Bir ölçünün denetlenebilmesi için gereken bilgileri `describe_feature` verir. `mtld` için bu
+bilgiler şunlardır:
+
+- **Tanım.** Özniteliğin metin hakkında neyi gösterdiğidir. `mtld` metnin sözcüksel çeşitliliğini
+  gösterir.
+- **Formül.** Değerin nasıl hesaplandığıdır. `mtld` metni baştan sona ve sondan başa tarar. Farklı
+  sözcük oranının bir eşiğin altına düşmeden sürdüğü bölümlerin ortalama uzunluğunu alır.
+- **Parametreler.** Kullanıcının değiştirebildiği sabitlerdir. `mtld` için bunlar eşik (0,72) ve
+  ölçülebilecek en kısa metnin uzunluğudur (100 sözcük).
+- **Birimler.** Formüle giren birimlerin nasıl belirlendiğidir. `mtld` aracın varsayılan sözcüğünü
+  kullanır. Çekimli biçimler farklı sözcük sayılır.
+- **Künye.** Özniteliğin hangi yayına, yayının hangi sayfasına dayandığıdır. `mtld`, ölçüyü öneren
+  McCarthy (2005) ile hesaplama yolunu veren McCarthy ve Jarvis'e (2010, s.384–385) dayanır.
+- **Yorum.** Değerin metin hakkında ne söylediğidir. `mtld` için yüksek değer daha çeşitli bir
+  sözcük kullanımını gösterir.
+
+## Bütün alanlar
+
 `describe_feature` bir öznitelik için şu alanları verir:
 
 | Alan | Ne için |
@@ -116,7 +134,7 @@ for r in sorted(kaynaklar):
     print(r)
 ```
 
-Bu yalnız **kullanılan** özniteliklerin kaynakçasını verir — 74
+Bu yalnız **kullanılan** özniteliklerin kaynakçasını verir — 75
 eserin tamamını değil.
 
 ## Sayı gerçekten tutuyor mu

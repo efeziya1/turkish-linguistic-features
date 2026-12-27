@@ -31,7 +31,7 @@ ortalamasıdır. Ortalama en yakın tam sayıya yuvarlanır:
 |---|---:|---:|---:|---:|
 | Köşe yazısı (KEMİK) | 4.321 | 200.503 | 1.485 | 52.896 |
 | Meclis (ParlaMint 5.0, 2015-01 – 2022-07; TBMM ve Avam Kamarası) | 111.446 | 1.979.263 | 340.594 | 2.851.815 |
-| Vikipedi (döküm 2023-11) | 234.126 | 4.832.253 | 390.332 | 10.385.913 |
+| Vikipedi (döküm 2023-11) | 234.126 | 4.832.253 | 234.126 | 6.221.991 |
 
 Meclisin metni bir konuşmadır, Vikipedi'ninki bir maddedir. 50 sözcükten kısa metinler ve birebir
 yinelenen metinler alınmadı. Meclis konuşmalarındaki yazman notları silindi. Vikipedi'de çeviri
@@ -72,7 +72,7 @@ payı türe göre değişir:
 |---|---:|---:|---:|---:|
 | Köşe yazısı | %20,0 | %8,0 | %15,5 | %13,2 |
 | Meclis | %19,9 | %17,6 | %9,7 | %20,6 |
-| Vikipedi | %7,8 | %15,3 | %12,9 | %10,4 |
+| Vikipedi | %7,8 | %15,3 | %13,0 | %10,3 |
 
 Bu yüzden eşik, karşılaştırılan metinlerin türüne göre seçilebilir. Kullanıcı kendi eşiğini
 `FeatureParams(short_sent_threshold=..., long_sent_threshold=...)` ile verebilir.

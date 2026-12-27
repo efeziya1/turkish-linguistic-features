@@ -1,65 +1,51 @@
 # Doğrulama sistemi
 
-## Sorun
-
-Araç **kaynağın yayımladığı sonucu** alır, aynı girdiyi kendi koduna verir ve iki sonucu
-yan yana gösterir. Bu eşleştirmenin her birine
-karşılaştırma (İng. *comparison*) denir.
-
-Sonuç: [doğrulama raporu](../../dogrulama-raporu.md)
+Araç bir özniteliği doğrulamak için **kaynağın yayımladığı sonucu** alır, aynı girdiyi kendi
+koduna verir ve iki sonucu yan yana koyar. Bu eşleştirmenin her birine karşılaştırma
+(İng. *comparison*) denir. Karşılaştırmaların hepsi [doğrulama raporundadır](../../dogrulama-raporu.md)
 ([English](../../verification-report.md)).
 
-## Doğrulamanın iki katmanı
+## Ne denetlenir
 
-### 1. Formül eşdeğerliği
+Denetimin iki katmanı vardır.
 
-Künyesi olan bütün özniteliklerin formülü kaynağıyla karşılaştırılarak kontrol
-edildi; kaynak çoğunlukla birincil, Türkçede 5 künyede ikincildir (aktaran, İng. *as cited in*).
-Her künye, formülün kaynakta geçtiği sayfayı ve numarasını gösterir (örneğin
-`p.327, eq. (5)`). Testler formülü ve sınır durumlarını sınar.
-Künyesi olmayan 17 öznitelik yalın tanımdır; karşılaştırılacak bir kaynakları yoktur.
+**Formül.** Künyesi olan bütün özniteliklerin formülü kaynağından kontrol edildi. Kaynak
+çoğunlukla birincildir. Türkçede 5 künyede ikincildir (aktaran, İng. *as cited in*). Künye, formülün
+kaynakta geçtiği sayfayı ve numarasını gösterir (örneğin `p.327, eq. (5)`). Formül ve sınır
+durumları testlerle de sınanır. Künyesi olmayan 17 öznitelik yalın tanımdır; karşılaştırılacak bir
+kaynakları yoktur.
 
-### 2. Kaynak sayısı doğrulaması
-
-Birinci katmanın üstüne eklenen ek bir kontroldür. Kaynağın bir metin ya da girdi için yayımladığı
-sonuç bulunur ve aracın sonucuyla karşılaştırılır. Doğrulama adayı olan 154
+**Yayımlanmış sonuç.** Kaynak formülü bir metne ya da girdiye uygulayıp sonucunu yayımlamışsa,
+aracın sonucu bu sayıyla karşılaştırılır. Doğrulama adayı olan 154
 özniteliğin 42'si bu katmanda doğrulanmıştır. Bu sayfanın geri kalanı bu katmanı anlatır.
 
-İkinci katman birincinin koşulu değildir. 🔍 açık işaretli bir özniteliğin formülü
-şüpheli değildir; yalnız karşılaştırılacak yayımlanmış bir örnek bulunamamıştır.
+## Hangi öznitelikler doğrulama adayıdır
 
-## Önce: her öznitelik doğrulanamaz
-
-251 özniteliğin bir kısmı, tanımı gereği
-**doğrulama adayı bile değildir**:
+Yalnız alanyazın ölçüleri doğrulama adayıdır. 251 özniteliğin bir kısmı için kaynaklarda
+karşılaştırılacak bir sayı aranamaz:
 
 | | Neden aday değil |
 |---|---|
-| ⚪ **yalın tanım** (İng. *plain definition*) | Kaynağı yoktur. `punct_dash_ratio` "tire / bütün noktalama işaretleri" demektir; alanyazında aranacak bir sayı yoktur. |
-| ⚫ **etiket oranı** (İng. *tag ratio*) | Ölçü değildir, dış bir şemanın kategorisini sayar. `pos_noun_ratio` → UD, `akana_case_loc_ratio` → Akana. **Şema kategori tanımlar, ölçüm yayımlamaz.** |
-| 🔧 **araca özgü** (İng. *tool-specific*) | Formül bir kaynaktandır, **nereye uygulanacağını araç belirler**. `sent_len_entropy` Shannon'ın entropisidir, ama tümce uzunluklarına uygulanması aracın kararıdır. |
-| 📐 **kalibre edilmiş** (İng. *calibrated*) | Eşik aracın kendi kalibrasyonundan gelir: `long_sent_ratio`. |
+| ⚪ **yalın tanım** (İng. *plain definition*) | Alanyazında adı olan bir ölçü değildir. `punct_dash_ratio` tirelerin bütün noktalama işaretleri içindeki payıdır. |
+| ⚫ **etiket oranı** (İng. *tag ratio*) | Çözümleyicinin verdiği etiketin payıdır. Künyedeki şema etiketi tanımlar, ölçüm yayımlamaz. `pos_noun_ratio` için bu şema UD'dir. |
+| 🔧 **araca özgü** (İng. *tool-specific*) | Ölçünün bu biçimi aracın kararıdır. `sent_len_entropy`, Shannon'ın entropi formülünün tümce uzunluklarına uygulanmasıdır. |
+| 📐 **kalibre edilmiş** (İng. *calibrated*) | Eşik bu araç için derlemlerden ölçülmüştür (`long_sent_ratio`). |
 
 Türkçede **97 öznitelik** bu dört türden biridir; kalan **154 öznitelik** doğrulama adayıdır.
 Bir öznitelik, mümkün olduğunda birden çok yayımlanmış örnekle sınanmıştır.
 
-## Adayların dört durumu
+## Karşılaştırmanın sonucu
 
 | | Anlamı |
 |---|---|
-| ✅ **örtüşen** (İng. *match*) | Kaynağın yayımladığı sayıyla tolerans içinde aynıdır. Küçük bir farkın nedeni biliniyorsa karşılaştırmanın altında not olarak yazılır. |
-| 🟡 **belgelenmiş sapma** (İng. *documented deviation*) | Fark **toleransın dışındadır** ve **nedeni yazılıdır**. Örneğin kaynak ara değeri yuvarlamıştır ya da sayılarını elle üretmiştir. |
-| 🔍 **açık** (İng. *open*) | Kaynak formülü verir ama formülü bir metne uyguladığı bir örnek vermez; yayımlanmış bir örnek bulunursa doğrulanabilir. |
-| ❌ **uyuşmazlık** (İng. *mismatch*) | **Açıklanmamış** fark. **Yayın kapısı (İng. *release gate*): bir tane bile varsa sürüm çıkmaz.** |
+| ✅ **örtüşen** (İng. *match*) | Aracın sonucu kaynağınkiyle tolerans içinde aynıdır. |
+| 🟡 **belgelenmiş sapma** (İng. *documented deviation*) | Fark toleransı aşar, ama nedeni bilinir ve raporda yazılır. Örneğin araçla kaynak sözcükleri farklı sayar ya da kaynakta bir hata vardır. |
+| ❌ **uyuşmazlık** (İng. *mismatch*) | Farkın nedeni bilinmez. Uyuşmazlık varken yeni sürüm yayımlanmaz. |
+| 🔍 **açık** (İng. *open*) | Karşılaştırılacak yayımlanmış bir örnek bulunamamıştır. Özniteliğin formülü kaynağından kontrol edilmiştir. |
 
 Bugünkü durum: **154 aday özniteliğin 42'si doğrulanmış** (✅), 112'si 🔍 açıktır. Türkçede 🟡 yoktur.
-İngilizcede iki öznitelik 🟡 durumundadır. `ari` kaynaktan %4,0 (0,49 puan), `flesch_kincaid_grade`
-%3,1 (0,33 puan) sapar. Bu iki öznitelik Kincaid vd. (1975) kaynağındaki 18 pasajla karşılaştırılır. Kaynak bu pasajları
-1975'te elle saymıştır, farkın bir bölümü buradan gelir. `flesch_kincaid_grade` farkının bir
-nedeni daha vardır. Kincaid vd. noktalı virgülün genellikle bağımsız bir tümceciği ayırdığını
-yazar (s.38). Araç ise sıralamayı ayıranlar da dahil her noktalı virgülü tümce sonu sayar
-([Kavramlar](kavramlar.md)). En büyük farklar noktalı virgülle sıralama içeren
-pasajlardadır. Pasaj başına sayılar [doğrulama raporunun](../../dogrulama-raporu.md) ekindedir.
+
+### Ne zaman örtüşen sayılır
 
 Bir karşılaştırma şu üç koşuldan biri tutarsa ✅ sayılır:
 
@@ -77,19 +63,30 @@ Bir karşılaştırma şu üç koşuldan biri tutarsa ✅ sayılır:
 
 Toleransı aşan farkın nedeni ölçülüp yazılmışsa karşılaştırma 🟡 sayılır.
 
-## İki kanıt türü
+### İngilizcedeki iki sapma
 
-Bu ayrım önemli ve raporda ayrı sütunda durur.
+İngilizcede iki öznitelik 🟡 durumundadır. `ari` kaynaktan %4,0 (0,49 puan), `flesch_kincaid_grade`
+%3,1 (0,33 puan) sapar. Bu iki öznitelik Kincaid vd. (1975) kaynağındaki 18 pasajla karşılaştırılır. Kaynak bu pasajları
+1975'te elle saymıştır, farkın bir bölümü buradan gelir. `flesch_kincaid_grade` farkının bir
+nedeni daha vardır. Kincaid vd. noktalı virgülün genellikle bağımsız bir tümceciği ayırdığını
+yazar (s.38). Araç ise sıralamayı ayıranlar da dahil her noktalı virgülü tümce sonu sayar
+([Kavramlar](kavramlar.md)). En büyük farklar noktalı virgülle sıralama içeren
+pasajlardadır. Pasaj başına sayılar [doğrulama raporunun](../../dogrulama-raporu.md) ekindedir.
 
-**Uçtan uca karşılaştırma** (İng. *end-to-end comparison*), kaynağın **kendi metnini** çözümleme hattından geçirir. Yani
-türceleme, seslem sayımı ve tümce bölme de sınanır. En güçlü kanıttır: bir
-sayı tutuyorsa yalnız formül değil, ona giden bütün adımlar doğrudur.
+## Formül karşılaştırması ve uçtan uca karşılaştırma
 
-**Formül karşılaştırması** (İng. *formula comparison*), fonksiyona girdileri doğrudan verir — örneğin "seslem/sözcük 2,2
-ve sözcük/tümce 4". Formülü ve katsayıları doğrular, çözümleme hattını
-doğrulamaz. Türkçede doğrulanan 42 özniteliğin 28'i yalnız bu yolla sınanmıştır. Uçtan uca
-örtüşenler Ateşman, Çetinkaya-Uzun ve Bezirci-Yılmaz formülleri ile QUITA kılavuzunun örnek
-metinlerindeki 11 ölçüdür.
+Karşılaştırmalar iki türlüdür. Tür, raporda ayrı sütunda yazar.
+
+**Formül karşılaştırması** (İng. *formula comparison*), kaynağın verdiği ara sayıları doğrudan
+formüle koyar. Örneğin sözcük başına 2,2 seslem ve tümce başına 4 sözcük formüle girilir. Bu
+karşılaştırma yalnız formülün doğru yazıldığını gösterir.
+
+**Uçtan uca karşılaştırma** (İng. *end-to-end comparison*) kaynağın metniyle yapılır. Araç metni
+baştan sona kendisi işler. Bu karşılaştırma sözcük, seslem ve tümce sayımını da sınar.
+
+Türkçede doğrulanan 42 özniteliğin 39'u yalnız formül karşılaştırmasıyla sınanmıştır. Ateşman,
+Çetinkaya-Uzun ve Bezirci-Yılmaz formülleri ise Türkçe metinlerle uçtan uca sınanmıştır. QUITA
+kılavuzunun örnek metinleri İngilizce olduğu için bu sayıma girmez.
 
 ## Neden 112 öznitelik hâlâ 🔍 açık
 
@@ -144,8 +141,8 @@ On dört özniteliğin hepsi iki metinde de kaynakla örtüşür.
 ## Kısaca: ne kadarı sınanabildi
 
 Türkçedeki 154 alanyazın ölçüsünün 42'si için kaynağın yayımladığı bir hesaplama örneği vardır.
-Bu 40 özniteliğin hepsi o örnekle örtüşür. Kalanların kaynağı ölçüyü formülüyle tanımlar, ama
-formülü bir metne uygulayıp sonucunu yayımlamaz. Örtüşen 42 öznitelikten 14'ü uçtan uca, yani
+Bu 42 özniteliğin hepsi o örnekle örtüşür. Kalanların kaynağı ölçüyü formülüyle tanımlar, ama
+formülü bir metne uygulayıp sonucunu yayımlamaz. Örtüşen 42 öznitelikten 3'ü Türkçe metinlerle uçtan uca, yani
 sözcük, seslem ve tümce sayımıyla birlikte sınanır.
 
 ## ⚪, 🔧 ve 📐 için tanımı araç verir

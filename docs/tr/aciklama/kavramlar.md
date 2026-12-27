@@ -10,11 +10,11 @@ Türkçedeki 251 öznitelik, dayandıkları kaynak bakımından beş türe ayrı
 
 | Tür | Sayı | Ne | Örnek |
 |---|---:|---|---|
-| **Alanyazın ölçüsü** (İng. *literature measure*) | 154 | Alanyazında önerilmiş bir ölçü; künyesi vardır | `mattr`, `mtld`, `atesman` |
-| **Etiket oranı** (İng. *tag ratio*) | 70 | spaCy'nin ya da Akana'nın sözcüklere verdiği bir etiketin metindeki payı; künyesi etiketi tanımlayan şemadır, ölçünün kendisi değil | `pos_noun_ratio` (Evrensel Bağımlılıklar), `akana_case_loc_ratio` (Akana) |
-| **Yalın tanım** (İng. *plain definition*) | 17 | Alanyazında adı olan bir ölçüye dayanmaz; künyesi yoktur | `question_sent_ratio`: soru işaretiyle biten tümcelerin payı |
-| **Araca özgü** (İng. *tool-specific*) | 8 | Formülü ya da kavramı alanyazından alınmıştır; ölçüyü ve hangi veriye uygulanacağını araç belirler | `sent_len_entropy`: Shannon entropisinin tümce uzunluklarına uygulanması; `harmony_rounding_ratio`: küçük ünlü uyumu kuralına uyan sözcüklerin payı |
-| **Kalibre edilmiş** (İng. *calibrated*) | 2 | Eşiği bu aracın derlemlerde yaptığı ölçümden gelir | `short_sent_ratio`, `long_sent_ratio` |
+| **Alanyazın ölçüsü** (İng. *literature measure*) | 154 | Alanyazında önerilmiş bir ölçüdür ve künyesi vardır | `mattr`, `mtld`, `atesman` |
+| **Etiket oranı** (İng. *tag ratio*) | 70 | spaCy'nin ya da Akana'nın sözcüklere verdiği bir etiketin metindeki payıdır. Künyesi etiketi tanımlayan şemayı gösterir | `pos_noun_ratio` (Evrensel Bağımlılıklar), `akana_case_loc_ratio` (Akana) |
+| **Yalın tanım** (İng. *plain definition*) | 17 | Alanyazında adı olan bir ölçüye dayanmaz, künyesi yoktur | `question_sent_ratio`: soru işaretiyle biten tümcelerin payı |
+| **Araca özgü** (İng. *tool-specific*) | 8 | Formülü ya da kavramı alanyazından alınır, ancak ölçünün bu biçimi aracın kararıdır | `sent_len_entropy`: Shannon entropisinin tümce uzunluklarına uygulanması; `harmony_rounding_ratio`: küçük ünlü uyumu kuralına uyan sözcüklerin payı |
+| **Kalibre edilmiş** (İng. *calibrated*) | 2 | Eşiği bu araç için derlemlerden ölçülmüştür | `short_sent_ratio`, `long_sent_ratio` |
 
 Araç bir okunabilirlik formülünün yalnız sonucunu vermez; formüle giren ölçüleri, sözgelimi
 ortalama tümce uzunluğunu ve sözcük başına seslem sayısını, ayrı öznitelikler olarak da
@@ -74,7 +74,7 @@ Her özniteliğin bir ölçeği (İng. *scale*) vardır:
 | `ratio_0_1` | 0 ile 1 arası pay | `ttr`, `mattr` |
 | `score` | Formülün ürettiği puan; sabit bir aralığı yok | `atesman`, `yule_k`, `mtld` |
 | `length` | Birimi harf, karakter, sözcük ya da tümce olan ortalama uzunluk | `word_len_mean`, `sent_len_mean` |
-| `nats` | Nat cinsinden entropi (doğal logaritma; araçtaki bütün logaritmalar ln) | `entropy`, `punct_entropy` |
+| `nats` | Nat cinsinden entropi (doğal logaritmayla hesaplanır) | `entropy`, `punct_entropy` |
 | `count` | Sayım | `lemma_type_count` |
 
 ## Sözcük ve tümce
@@ -98,7 +98,6 @@ içeriyorsa sözcüktür** (İng. *word*).
 | `Bu — bir deneme ...` | `Bu`, `bir`, `deneme`: tek başına duran `—` ve `...` sözcük değil |
 | `Çok güzel😀`, `1️⃣ madde` | `Çok`, `güzel`; `madde`: sözcüğün kenarındaki emoji atılır. Yalnız emojiden oluşan birim (rakam emojisi de) sözcük olarak sayılmaz. |
 | `3. kat` | `3.`, `kat`: Türkçede sıra sayısının noktası sözcükte kalır. |
-| `geldi.Sonra`, `Node.js` | her biri bir sözcük: boşlukla ayrılmayan birim bölünmez. Tümce de bu birimin içinde bitmez. Yazım yanlışı düzeltilmez. |
 
 Sıra sayısı kuralı Türkçeye özgüdür, çünkü Türkçede sıra sayısı rakamdan sonra nokta konarak
 yazılır; İngilizcede `3rd` yazıldığı için bu kurala gerek yoktur.
@@ -110,109 +109,99 @@ formülleri kendi kaynaklarının kuralını (aşağıda), `morphological_akana`
 
 ### Tümce
 
-Tümceyi (İng. *sentence*) bitirenler:
+Tümcenin (İng. *sentence*) nerede bittiği, özellikle iki noktadan sonra ve aktarılan sözde,
+dilbilgisinde ve okunabilirlik alanyazınında farklı belirlenir. Bu yüzden aracın iki tümce kuralı
+vardır:
 
-- **`.` `?` `!` `…`**: tümce bitirir. Üç nokta `...` diye de yazılabilir. Ardından küçük
-  harfle başlayan bir sözcük geliyorsa `complex`te bitirmeyebilir (aşağıda).
-- **Art arda gelen işaretler** (`?!`, `!!!`) tek bir tümce sonu sayılır.
-- **Boşluksuz yazılan işaret** tümce bitirmez. İşaret iki sözcüğün arasına boşluk bırakılmadan
-  yazılmışsa (`geldi.Sonra`) birim tek sözcüktür, tümce de orada bitmez.
-- **`:`** (yalnız `basic`): ardından büyük harfle başlayan bir sözcük, tırnak, çizgi ya da
-  açılış ayracı geliyorsa tümce bitirir. Küçük harf ya da sayı geliyorsa (liste, açıklama,
-  `10:30`) bitirmez. `complex`te `:` virgül gibidir, tümce bitirmez.
-- **paragraf sonu**: boş satırdan önceki paragraf işaretsiz bitse de (ara
-  başlık, imza) tümce orada biter. Üç istisnası var. Paragraf `:` ile bitiyorsa tümce sürer, çünkü
-  iki noktayla biten giriş tümlecini bekler (`basic`te ardından büyük harf gelirse `:` kuralı
-  tümceyi bitirir). Paragraf virgülle bitiyorsa tümce sürer. Paragraf harfle bitip sonraki paragraf küçük harfle
-  başlıyorsa da tümce sürer.
-- **metnin sonu**: işaret olmasa da.
+- **`basic`** (varsayılan) okunabilirlik alanyazınındaki sayıma yakındır.
+- **`complex`** dilbilgisel tümceye yakındır. `FeatureParams(sentence_rule="complex")` ile seçilir
+  ([Eşikleri değiştirmek](../nasil/parametreler.md#tumce-kural)).
 
-Tümce büyük harfle başlar. Bu yüzden `complex` kuralında `?`, `!` ya da `…`'dan sonra küçük harfle
-başlayan bir sözcük gelirse tümce bitmez (`Geliyor musun? diye sordu.`).
+#### İki kuralın ortak yanları
 
-Aracın iki tümce kuralı var: `basic` (varsayılan) ve `complex`
-(`FeatureParams(sentence_rule="complex")`, [Eşikleri değiştirmek](../nasil/parametreler.md)). İkisi
-`.` `?` `!` `…` işaretlerini, kısaltma ve sayı kurallarını paylaşır. İkisinde de boş satır tümceyi
-bitirir, ayraçta yalnız işaret varsa (`önemli(!)`) tümce bitmez. `basic` okunabilirlik
-kaynaklarının tümcesini izler. `:` de koşullu olarak tümce bitirir. `complex` dilbilgisel tümceyi
-izler. `:` tümce bitirmez, çünkü ardından gelen bölüm ana tümcenin açıkladığı ya da aktardığı
-sözdür. `complex` bunlara üç bağlamsal kural da ekler. Küçük harf tümceyi sürdürür, ayraçtaki tümce
-ayrı tümce sayılmaz ve çok tümceli alıntı tek tümce sayılır. Üçü de derlemde çoğunlukla doğru sonuç
-verir. Az sayıda bilinen yanlışları vardır.
-Aşağıdaki tabloda iki kuralın sonucu yan yana verilmiştir.
+- **Bitiren işaretler:** `.` `?` `!` `…` tümceyi bitirir. Art arda gelen işaretler (`?!`, `!!!`) tek
+  bir tümce sonudur.
+- **Kısaltmalar:** Unvanlardan (`Dr.`, `Arş. Gör.`) ve `bkz.`'dan sonraki nokta tümceyi bitirmez.
+  `vb.`, `dk.` gibi kısaltmalardan sonraki nokta, ardından büyük harf gelirse bitirir.
+- **Sayılar:** Türkçede rakamdan sonraki nokta sıra sayısını da tümce sonunu da gösterebilir. Araç
+  ikisini sayının basamak sayısına ve çevresindeki sözcüklere bakarak ayırır.
+- **Ayraçta tek başına işaret:** Yazarın kuşkusunu ya da şaşkınlığını gösteren işaret (`önemli(!)`)
+  tümceyi bitirmez.
+- **Boş satır:** Paragraf işaretsiz bitse de (ara başlık, imza) tümceyi bitirir. Paragraf virgülle
+  bitiyorsa ya da işaretsiz bitip sonraki paragraf küçük harfle başlıyorsa tümce sürer. İki
+  noktadan sonraki boş satır tümceyi bitirmez, aşağıdaki iki nokta kuralı geçerlidir.
+- **Metnin sonu:** İşaret olmasa da tümceyi bitirir.
 
-| Metin | `complex` | `basic` |
-|---|---|---|
-| `Geldi. Gitti!` | 2 | 2 |
-| `Ne dedin?! Bilmiyorum.` | 2 | 2 |
-| `Şunu söyledi: Yarın geliyorum.` | 1: `:` tümce bitirmez | 2: `:` sonrası büyük harf |
-| `Üç şey aldı: ekmek, süt ve peynir.` | 1 | 1: `:` sonrası küçük harf |
-| `Toplantı 10:30'da başladı.` | 1 | 1 |
-| `Dr. Ayşe geldi.` | 1 | 1 |
-| `Elma, armut vb. Sonra eve döndük.` | 2: `vb.` sonrası büyük harf | 2 |
-| `Ayrıntı için bkz. Ek 2.` | 1: `bkz.` tümce bitirmez | 1 |
-| `"Gel!" dedi ve gitti.` | 1: `!` sonrası küçük harf | 2 |
-| `Geliyor musun? diye sordu.` | 1: `?` sonrası küçük harf | 2 |
-| `"Nereye?" Ali sordu.` | 2: kapanış tırnağından sonra büyük harf | 2 |
-| `Kapı No. 5 açık.` | 1: listedeki kısaltmadan sonra rakam | 1 |
-| `Bu önemli(!) adamları zapt eder.` | 1: ayraçta yalnız işaret | 1: ayraçta yalnız işaret |
-| `Anadolu kentlerini, köylerini (Köy sözünü de çekinerek yazıyorum.) gezsek bile…` | 1: ayraçtaki tümceden sonra küçük harf | 2 |
-| `"Gel!", Ali dedi.` | 1: kapanış tırnağından sonra virgül | 2 |
-| `"Geldim. Gördüm. Yendim." dedi.` | 1: çok tümceli alıntı, ardından küçük harf | 4 |
-| `Ali şöyle dedi: "Geldim. Gördüm."` | 1: giriş ve `:` sonrası açılan alıntı tek tümce | 3 |
-| `St. Joseph Lisesi'ne girdi.` | 1: `St.` tümce bitirmez | 1 |
-| `Arş. Gör. Ali geldi.` | 1: unvan tümce bitirmez | 1 |
-| `Ford Motor Co., Detroit'te kuruldu.` | 1: virgülden önceki nokta | 1 |
-| `Ara başlık`, boş satır, `Metin başlıyor.` | 2: paragraf sonu | 2: paragraf sonu |
-| `Geldi ve gitti` | 1: işaret yok, metin bitiyor | 1 |
+| Metin | Tümce |
+|---|---:|
+| `Ne oldu? Bilmiyorum.` | 2 |
+| `Ne dedin?! Bilmiyorum.` | 2 |
+| `Arş. Gör. Ali geldi.` | 1 |
+| `Ayrıntı için bkz. Ek 2.` | 1 |
+| `Elma, armut vb. aldık.` | 1 |
+| `Elma, armut vb. Sonra eve döndük.` | 2 |
+| `Ligde 3. Beşiktaş oldu.` | 1 |
+| `Saat 9. Şimdi haberler.` | 2 |
+| `Bu önemli(!) adamları zapt eder.` | 1 |
+| `Ara başlık`, boş satır, `Metin başlıyor.` | 2 |
+| `Eve geldi ve`, boş satır, `hemen uyudu.` | 1 |
+
+#### İki kuralın ayrıldığı yerler
+
+- **Küçük harfle süren tümce:** `?`, `!` ya da `…`'dan sonra küçük harfle başlayan bir sözcük gelirse
+  `basic`te tümce biter, `complex`te sürer.
+- **Tırnak içindeki söz:** `basic` tırnak içindeki tümceleri ayrı sayar. `complex`te alıntıdan sonra
+  tümce sürüyorsa ya da alıntı iki noktadan hemen sonra geliyorsa alıntının tamamı tümcenin
+  parçasıdır. Alıntıda birden çok tümce olsa da sonuç değişmez.
+- **İki nokta:** `basic`te ardından büyük harf, tırnak, çizgi ya da açılış ayracı gelirse tümceyi
+  bitirir. `complex`te hiç bitirmez.
+- **Ayraç içindeki tümce:** `basic` ayraç içindeki tümceyi ayrı sayar. `complex`te ayraçtan sonra
+  tümce küçük harfle sürüyorsa ayraçtaki söz tümcenin parçasıdır. Büyük harf geliyorsa tümce
+  ayraçtan sonra biter.
+
+| Metin | Yapı | `basic` | `complex` |
+|---|---|---:|---:|
+| `Geliyor musun? diye sordu.` | küçük harfle süren tümce | 2 | 1 |
+| `"Yarın gelirim." dedi.` | tırnak içindeki söz | 2 | 1 |
+| `"Geldim. Gördüm." dedi.` | tırnak içindeki söz | 3 | 1 |
+| `Ali şöyle dedi: "Geldim. Gördüm."` | iki noktadan sonra alıntı | 3 | 1 |
+| `Ali şöyle dedi: Geldim.` | iki nokta, sonra büyük harf | 2 | 1 |
+| `Üç şey aldı: ekmek, süt ve peynir.` | iki nokta, sonra küçük harf | 1 | 1 |
+| `köylerini (Köy sözünü de çekinerek yazıyorum.) gezsek bile…` | ayraç içindeki tümce | 2 | 1 |
+| `Kitabı aldı (Çok pahalıydı.) Sonra gitti.` | ayraçtan sonra büyük harf | 2 | 2 |
+
+Kuralların yanıldığı bilinen durumlar [Sınırlılıklar](sinirliliklar.md) sayfasındadır.
 
 ??? note "Ayrıntılı tümce kuralları (tırnak, kısaltma, sıra sayısı, liste)"
 
-    **Tırnaklar ve ayraçlar**
+    **Tırnaklar**
 
-    `?`, `!` ya da `…` ile küçük harf arasına kapanış tırnağı ya da kapanan ayraç girebilir
-    (`"Gel!" dedi.`,
-    `Bu önemli(!) adamları zapt eder.`). Çizgi atlanmaz, çünkü yeni bir konuşma sırası da açabilir. Boşluklu üç nokta (`. . .`) da
-    üç noktadır. Noktadan sonra küçük harfli sözcük, ancak araya kapanış tırnağı girmişse tümceyi
-    sürdürür (`"Yarın gelirim." dedi.`). Kapanış tırnağından sonra virgül gelirse tümce sürer, ardından
-    büyük harf gelse de (`"Gel!", Ali dedi.`). Kapanış tırnağından sonra büyük harf gelirse tümce biter.
-    Küçük harfli sözcük yeni bir satırın başındaysa da biter. Söyleşide soru bir satırda, küçük
-    harfle başlayan yanıt alt satırda olabilir. Satır sonu işaretle kapanış tırnağı arasındaysa
-    tümce sürer. `basic`te küçük harf tümceyi sürdürmez.
+    - `complex`te kapanış tırnağından sonra virgül gelirse tümce sürer, ardından büyük harf gelse de
+      (`"Gel!", Ali dedi.`).
+    - Kapanış tırnağından sonra büyük harf gelirse iki kuralda da tümce biter (`"Nereye?" Ali sordu.`).
+    - Küçük harfli sözcük yeni bir satırın başındaysa tümce `complex`te de biter. Söyleşide soru bir
+      satırda, küçük harfle başlayan yanıt alt satırda olabilir.
+    - İşaretle küçük harf arasına çizgi girerse tümce `complex`te de biter, çünkü çizgi yeni bir
+      konuşma sırası açabilir.
+    - Noktadan sonra küçük harf, yalnız araya kapanış tırnağı girmişse tümceyi sürdürür.
+    - Kapanış tırnağı önceki tümcede kalır, açılış tırnağı sonraki tümceye geçer. Düz tırnak (`"`,
+      `'`) hem açar hem kapar. Önünde boşluk olup arkasında olmayan düz tırnak açılış sayılır.
+      Sözcüğe bitişik tırnak (`toplum"la`) alıntıyı kapatır.
 
-    Birden çok tümceli alıntı tek tümce sayılır. Alıntı kapandıktan sonra küçük harfle başlayan
-    bir sözcük ya da virgül geliyorsa alıntının içindeki tümce sonları sayılmaz
-    (`"Geldim. Gördüm. Yendim." dedi.` tek tümcedir). İki noktadan hemen sonra açılan alıntı da
-    girişiyle birlikte tek tümcedir. `Ali şöyle dedi: "Geldim. Gördüm."` tek tümce sayılır.
-    Alıntıyla ardındaki sözcük arasında satır sonu varsa alıntının içi ayrı tümceler olarak kalır.
-    Sözcüğe bitişik tırnak (`toplum"la`) alıntıyı kapatır. Bu kural yalnız `complex`te geçerlidir.
-    Alıntının içindeki tümceleri ayrı saymak için `basic` seçilmelidir.
+    **Ayraçta tek başına işaret**
 
-    Ayraçta yalnız işaret varsa (`önemli(!)`, `Postmodern(!?)`, `bu iş (?)`, `(...)`) tümce
-    bitmez. Türkçede ayraçtan sonra aynı satırda, arada boşlukla, büyük harfle başlayan bir sözcük
-    gelirse tümce biter (`Ne güzel (!) Aferin size.` iki tümcedir). Sözcükten önce açılış tırnağı
-    olabilir. İki durumda tümce sürer. Ayraç alıntının ya da satırın başındaysa ya da hemen önünde
-    virgül, noktalı virgül, iki nokta, çizgi ya da nokta varsa sürer. Büyük harfli sözcük kişi, yer
-    ya da kurum adıysa da sürer (`tüccarı (!) Adnan Kaşıkçı geldi` tek tümcedir). Adları Akana'nın
-    ad tanıyıcısı bulur. Bu büyük harf kuralı yalnız Türkçede geçerlidir. İngilizcede ayraçtan
-    sonraki büyük harf tümceyi bitirmez. Bu işaret
-    yazarın şaşkınlığını, kuşkusunu ya da atlanan bir bölümü gösterir. Üç noktanın üç yazımı
-    (`(…)`, `(...)`, `(. . .)`) ve tek nokta `(.)` aynı davranır. Ayraçtan sonra noktalama gelirse
-    karar o işaretindir. Nokta bitirir, virgül sürdürür. Ayraçtan sonraki sözcük yeni bir satırın
-    başındaysa tümce biter. Bu kural iki tümce kuralında da geçerlidir.
-
-    Ayraçta tümce varsa `basic` onu ayrı tümce sayar. Kalyoncu (2025, s.xii) da ara cümleyi ayrı
-    tümce sayar. `complex`te ayracın içindeki hiçbir işaret tümceyi bitirmez. Ayraç tümce bitiren
-    bir işaretle kapanıp ardından büyük harfle başlayan bir sözcük gelirse tümce ayraçtan sonra
-    biter. TDK Yazım Kuralları'ndaki iki örnek bunu gösterir.
-    `köylerini (Köy sözünü de çekinerek yazıyorum.) gezsek bile…` tek tümcedir.
-    `İhtiyar – (Yavaş yavaş Kaymakam'a yaklaşır.) Ne oluyor beyefendi?` iki tümcedir.
+    - `(!)`, `(?)`, `(!?)`, `(.)` ve üç noktanın üç yazımı (`(…)`, `(...)`, `(. . .)`) aynı davranır.
+    - Türkçede ayraçtan sonra büyük harf gelirse tümce biter (`Ne güzel (!) Aferin size.` iki
+      tümcedir). Büyük harfli sözcük kişi, yer ya da kurum adıysa tümce sürer
+      (`tüccarı (!) Adnan Kaşıkçı geldi` tek tümcedir). Adları Akana'nın ad tanıyıcısı bulur.
+    - Ayraç alıntının ya da satırın başındaysa ya da hemen önünde virgül, noktalı virgül, iki nokta,
+      çizgi ya da nokta varsa da tümce sürer.
+    - İngilizcede ayraçtan sonraki büyük harf tümceyi bitirmez.
+    - Ayraçtan sonra noktalama gelirse karar o işaretindir. Nokta bitirir, virgül sürdürür. Ayraçtan
+      sonraki sözcük yeni bir satırın başındaysa tümce biter.
 
     Ayraç kuralları yalnız aynı satırda ve en çok 80 sözcük içinde kapanan ayraçta uygulanır.
     Kapanmayan ayraç hiçbir şeyi etkilemez. `1)` gibi liste işaretleri ayraç sayılmaz.
-
-    Kapanış tırnağı önceki tümcede kalır, açılış tırnağı sonraki tümceye geçer. Düz tırnak (`"`,
-    `'`) hem açar hem kapar. Önünde boşluk olup arkasında olmayan düz tırnak açılış sayılır.
 
     **Kısaltmalar**
 
@@ -311,6 +300,33 @@ biçimde sayar.
   (Robinson 1970 s.260). Bu yüzden aracın bir tümcesi ayrıştırıcıda iki ağaç olabilir
   (`Kalabalık dağıldı... ama kimse eve gitmedi.`).
 
+### Seslem
+
+Seslemler (İng. *syllables*) sözcüğün okunuşundan sayılır. Türkçede sözcüğün seslem sayısı ünlü
+sayısıdır (`kitap` → 2). Rakam, simge ve kısaltmalar da okunuşlarına göre sayılır:
+
+| Metin | Okunuşu | Seslem |
+|---|---|---:|
+| `1918` | bin dokuz yüz on sekiz | 7 |
+| `XVI.` | on altıncı | 4 |
+| `12.30` | on iki otuz | 5 |
+| `1.5` | bir nokta beş | 4 |
+| `%50` | yüzde elli | 4 |
+| `m/s` | metre bölü saniye | 7 |
+| `TBMM` | te-be-me-me | 4 |
+| `NATO` | nato | 2 |
+| `DNA` | de-ne-a | 3 |
+
+Ünlü içeren kısaltmalar sözcük gibi okunur (`NATO`). Ünlü içerdiği halde harf harf okunan
+kısaltmaların seslemi bir listeden alınır (`DNA`). Liste, derlemlerde sık geçen kısaltmalardan
+derlenmiştir.
+
+İngilizcede sözcüklerin seslemini `textstat` kütüphanesi sayar. Sayılar ve kısaltmalar
+Türkçedeki gibi okunuşlarına göre sayılır (`1918`, *nineteen eighteen*, 4 seslem).
+
+Okunuşu belirlenemeyen biçimler ve kuralların tam listesi
+[Sınırlılıklar](sinirliliklar.md) sayfasındadır.
+
 ### Okunabilirlik formüllerinde sayım
 
 Bazı okunabilirlik formüllerinin kaynağı sözcüğün ya da tümcenin nasıl sayılacağını kendisi
@@ -323,23 +339,43 @@ kaynağın hesapladığı biçimde hesaplanır.
 | Flesch, Flesch-Kincaid | Tek başına duran simgeler de sözcüktür | Noktalı virgül de tümce bitirir | Kincaid vd. (1975) s.38 |
 | ARI | Tek başına duran simgeler de sözcüktür | Genel kural | Kincaid vd. (1975) s.33 |
 | RIX | Boşlukla sınırlanan her parça sözcüktür; tire, noktalama ve ayraç atılınca 7 ya da daha fazla karakteri olan sözcük uzundur | İki nokta ve noktalı virgül de tümce bitirir; `"Where?" he asked.` tek tümcedir | Anderson (1983) s.495 |
-| Kalyoncu'nun dört formülü ve bileşenleri | Sayı, okunuşundaki sözcüklerle sayılır: `1968`, "bin dokuz yüz altmış sekiz" olarak 5 sözcüktür. Listedeki sözcüğün çekimli ve yapım ekli biçimleri de liste içidir (`simit`, `simitçi`). Kaynak yaygın yapım eklerini saymaz. Araç Akana'nın tanıdığı bütün yapım eklerini kabul eder | Genel kural | Kalyoncu (2025) s.xiii, s.71–72 |
+| Kalyoncu'nun dört formülü ve bileşenleri | Sayı, okunuşundaki sözcüklerle sayılır ([aşağıda](#kalyoncu-formullerinde-sozcuk)) | Genel kural | Kalyoncu (2025) s.xiii, s.71–72 |
 | Coleman-Liau | Uzunluk harfle sayılır. Harf ortalamasına yalnız harfi olan ve rakamı olmayan sözcükler girer. `1999` ve `1962'de` bu ortalamaya girmez, tümce oranında sözcük sayılır | Genel kural | Coleman & Liau (1975) s.284 |
 
-Tablodaki formüllerden kendi tümce kuralı olanlarda (Çetinkaya-Uzun, Flesch, Flesch-Kincaid,
-RIX) küçük harfin tümceyi sürdürmesi ve paragraf sonu kuralları uygulanmaz. RIX'in kaynağı
-doğrudan konuşma için kendi kuralını koyar. Kısaltma kuralları, `St.`, virgülden önceki nokta
-ve kısaltmadan sonraki boş satır bu formüllerde de geçerlidir. Yalnız genel kurallarda geçerli
-olan kısaltma kuralları bunun dışındadır ([Kısaltmalar](#tumce)).
+#### Kalyoncu formüllerinde sözcük
+
+Kalyoncu'nun formüllerinde sayı, okunuşundaki sözcük kadar sayılır. `1968` "bin dokuz yüz altmış
+sekiz" diye okunur ve 5 sözcüktür.
+
+`kalyoncu_kl`, kaynağın sözcük listesinde bulunmayan sözcüklerin yüzdesidir. Bir sözcüğün şu
+biçimleri de listede sayılır:
+
+- çekimli ve yapım ekli biçimler (`simit` listededir, `simitçi` de listede sayılır)
+- pekiştirilmiş biçimler (`büyük`, `büsbüyük`)
+
+Kaynak, saydığı yaygın yapım eklerinin hangileri olduğunu belirtmez. Araç Akana'nın tanıdığı
+bütün yapım eklerini kabul eder.
+
+#### Tümce kuralı kaynağından gelen formüller
+
+Çetinkaya-Uzun, Flesch, Flesch-Kincaid ve RIX tümceyi kendi kaynaklarının kuralıyla böler. Bu
+formüller `basic` ve `complex` kurallarından yalnız bir kısmını kullanır.
+
+- **Geçerli olanlar.** `Dr.`, `vb.`, `bkz.`, `St.` gibi kısaltmaların kuralları aynıdır.
+  Virgülden önceki nokta tümce bitirmez. Kısaltmadan sonra boş satır gelirse tümce biter.
+- **Geçerli olmayanlar.** Küçük harf tümceyi sürdürmez, paragraf sonu kuralı uygulanmaz. `örn.`,
+  `çev.`, `ör.`, `no.`, `d.` ve `ö.` için yazılmış ek kurallar da uygulanmaz. İngilizcede bunların
+  karşılığı `hon.`, `a.k.a.`, `cf.`, `ca.` gibi kısaltmaların ek kurallarıdır.
+
+RIX'in kaynağı doğrudan konuşma için de kendi kuralını koyar. Kısaltma kurallarının hepsi
+[Tümce](#tumce) bölümündeki ayrıntı notundadır.
 
 Harfle ölçülen sözcük uzunluğu (`word_letter_mean`) da aynı biçimde hesaplanır
 (Mendenhall 1887, s.239). Karakterle ölçülen sözcük uzunluğu (`word_len_mean`) ise
 bütün sözcükleri ve bütün karakterleri sayar.
 
 Tabloda olmayan formüller (Ateşman, Bezirci-Yılmaz, Dağdeviren-Küçüktepe, SMOG, LIX) genel
-kuralı kullanır. Seslemler (İng. *syllables*) bütün formüllerde okunuşa göre sayılır. `1918` "bin dokuz yüz
-on sekiz" olarak 7 seslemdir. `%50` ve `TBMM` 4'er seslemdir. Ayrıntı:
-[Sınırlılıklar](sinirliliklar.md).
+kuralı kullanır. Seslemler bütün formüllerde aynı kuralla sayılır ([Seslem](#seslem)).
 
 ### Sözcüğün etiketi
 
@@ -373,12 +409,19 @@ ayrı türdür. Bu, aracın tasarım kararıdır. Kaynağı başka birim kullana
 Bazı öznitelikler türü sözlükbirimle (İng. *lemma*) sayar. Bunlarda `kitap` ile `kitaplar`
 tek türdür.
 
-- **Konu yoğunlaşması.** `thematic_concentration` ve `secondary_thematic_concentration`
-  sözlükbirim sayar ve h-noktasını sözlükbirimlerin dağılımından alır. Yüzey biçimle sayılsa
-  metnin konusu olan sözcük çekimli biçimlerine bölünürdü. Her biçimin sıklığı düşük kalır, ölçü
-  de konuyu göremezdi. Kaynak da bu amaçla yüzey biçimleri saymayı uygun bulmaz
-  (Čech, Garabík & Altmann 2015, s.218). `frequency_structure` grubunun öteki ölçüleri
-  (`h_point`, `gini_coef`, Zipf ve kısalık yasası ölçüleri) kaynakları gibi yüzey biçim sayar.
+- **Tematik yoğunlaşma.** `thematic_concentration` ve `secondary_thematic_concentration`, metnin
+  birkaç konu sözcüğünde ne kadar toplandığını gösterir. `kitap`, `kitabı` ve `kitaplar` ayrı
+  sayılsaydı her birinin sıklığı düşük kalır, metnin konusunun kitap olduğu görülmezdi. Kaynak da
+  bu amaçla yüzey biçimleri saymayı uygun bulmaz (Čech, Garabík & Altmann 2015, s.218).
+
+    İki ölçü bir h-noktası kullanır. Bu h-noktası da sözlükbirimlerin sıklığından hesaplanır ve
+    `h_point` özniteliğinin değerinden farklı olabilir. `h_point`, kaynağındaki gibi yüzey
+    biçimlerden hesaplanır. `frequency_structure` grubunun öteki ölçüleri de yüzey biçim sayar.
+
+    `h_point` yüzey biçimlerden hesaplandığı için dilin yapısından da etkilenir. Ekli dillerde daha
+    küçük çıkar (Popescu vd. 2009, s.23). Bu yüzden Türkçe ve İngilizce metinlerin değerleri
+    doğrudan karşılaştırılmamalıdır.
+
 - **`*_variation` ölçüleri.** Kaynakları bu ölçüleri sözlükbirimle tanımlar (Lu 2012).
 - **`wordfreq_mean` ve `wordfreq_rare_ratio`.** Sıklık listesinde Türkçe çekimli biçimlerin
   yalnız bir kısmı vardır (`kitaplar` var, `kitaplarımızdan` yok). Her sözcük listede aynı

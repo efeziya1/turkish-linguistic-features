@@ -1,8 +1,13 @@
 # Eşikleri değiştirmek
 
-Pencere boyları, eşikler (İng. *thresholds*) ve örneklem sayıları `FeatureParams` içinde
-durur. Bunlara parametre (İng. *parameter*) denir; araçta 27 parametre var ve hepsi
-değiştirilebilir.
+Bazı ölçüler bir pencere boyu, eşik (İng. *threshold*) ya da örneklem sayısı kullanır. Bunlara
+parametre (İng. *parameter*) denir. Değerleri sonucu etkiler ve her metne aynı değer uymaz.
+Sözgelimi MATTR için Covington ve McFall (2010, s.97) biçem çözümlemelerinde 500 sözcüklük bir
+pencere önerir. Bu kadar büyük bir pencereyle kısa metinler ölçülemez. Araçta varsayılan pencere,
+dil öğrenimi araştırmalarında yaygın olan 50 sözcüktür (Bestgen 2023, s.5). Uzun metinlerle
+çalışan kullanıcı pencereyi büyütebilir.
+
+Parametreler `FeatureParams` ile verilir; araçta 27 parametre var ve hepsi değiştirilebilir.
 
 ## Kullanım
 
@@ -56,7 +61,7 @@ uzunluklarına göre belirlenmiştir
 | `short_sent_threshold` | TR **5** · EN **9** | `short_sent_ratio` |
 | `long_sent_threshold` | TR **21** · EN **33** | `long_sent_ratio` |
 | `max_parse_depth` | 20 | `parse_depth_mean` |
-| `sentence_rule` | `basic` | tümceye dayanan bütün öznitelikler ([Tümce kuralı](#tumce-kurali)) |
+| `sentence_rule` | `basic` | tümceye dayanan bütün öznitelikler ([Tümce kuralı](#tumce-kural)) |
 | `berturk` | `True` | `berturk_similarity`, `kalyoncu_coherence` |
 | `entity_window` | 100 | `entity_variety_window` |
 
@@ -86,14 +91,9 @@ seçimin boyunu, sayısını ve rastgeleliğin tohumunu belirler.
 
 ## Tümce kuralı
 
-`sentence_rule` tümcenin nerede bittiğini belirler. İki kural `.` `?` `!` `…` işaretlerini,
-kısaltma ve sayı kurallarını paylaşır. İkisinde de boş satır tümceyi bitirir, ayraçta yalnız işaret
-varsa (`önemli(!)`) tümce bitmez. `basic` (varsayılan) okunabilirlik kaynaklarının tümcesini
-izler. Büyük harf, tırnak, çizgi ya da açılış ayracıyla süren `:` da tümce bitirir. `complex`
-dilbilgisel tümceyi izler. `:` tümce bitirmez. `complex` bunlara üç bağlamsal kural da ekler.
-`?`, `!` ya da `…`'dan sonra küçük harfle başlayan sözcük tümcenin devamıdır. Ayraçtaki tümce ayrı
-tümce sayılmaz. Çok tümceli alıntı (`"Geldim. Gördüm." dedi.`) tek tümce sayılır
-([Tümce](../aciklama/kavramlar.md#tumce)).
+`sentence_rule` tümcenin nerede bittiğini belirler. `basic` (varsayılan) okunabilirlik
+formüllerinin kaynaklarındaki tümceye, `complex` dilbilgisel tümceye yakındır. İki kuralın ortak
+yanları ve ayrıldığı yerler örneklerle [Kavramlar](../aciklama/kavramlar.md#tumce) sayfasındadır.
 
 ```python
 metin = '"Gel!" dedi. Geliyor musun? diye sordu.'
@@ -106,6 +106,8 @@ for kural in ("complex", "basic"):
 complex 2.0
 basic 4.0
 ```
+
+`complex` konuşmayı onu aktaran sözle birlikte tek tümce sayar, `basic` ikisini ayırır.
 
 Seçim tümceye dayanan bütün sonuçları etkiler. Tümce sayısı ve uzunlukları, genel kuralı kullanan
 okunabilirlik formülleri, Kalyoncu'nun formülleri ve Türkçede Akana'nın çözümlemesi bunlardandır. Tümceyi
@@ -125,4 +127,4 @@ tlf.describe_feature("mattr")["params"]
 
 Boş bir değer (`()`) dönerse o öznitelik bu listedeki parametrelerin hiçbirine bağlı değildir.
 `sentence_rule` bu listede yer almaz, çünkü tümceye dayanan bütün öznitelikleri etkiler
-([Tümce kuralı](#tumce-kurali)).
+([Tümce kuralı](#tumce-kural)).

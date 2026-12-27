@@ -1,68 +1,53 @@
 # The verification system
 
-## The problem
-
-The tool takes **the number the source published**, gives the same input to its own code,
-and prints the two side by side. Each such pairing is called a comparison.
-
-The result: [verification report](../../verification-report.md)
+To verify a feature, the tool takes **the result the source published**, gives the same input to its
+own code and puts the two results side by side. Each such pairing is called a comparison. All
+comparisons are in the [verification report](../../verification-report.md)
 ([Turkish](../../dogrulama-raporu.md)).
 
-## The two layers of verification
+## What is checked
 
-### 1. Formula equivalence
+The check has two layers.
 
-The formula of every feature with a citation was checked against its
-source; the source is mostly primary, secondary in 5 Turkish citations (`as cited in`). Each
-citation shows the page and number of the formula in the source (e.g.
-`p.327, eq. (5)`). Tests exercise the formula and its edge cases. The 17 features without a citation are plain definitions; there is no
+**The formula.** The formula of every feature with a citation was checked against its source. The
+source is mostly primary. It is secondary in 5 Turkish citations (`as cited in`). The citation shows
+the page and number of the formula in the source (e.g. `p.327, eq. (5)`). Tests also exercise the
+formula and its edge cases. The 17 features without a citation are plain definitions; there is no
 source to check them against.
 
-### 2. Source-number verification
+**The published result.** When the source applied the formula to a text or an input and published
+the result, the tool's result is compared with that number. 42 of the 154 candidate features are
+verified in this layer. The rest of this page is about this layer.
 
-An extra check on top of the first layer: the result a source published for a text or an
-input is found and compared with the tool's result. 42 of the 154 candidate features are
-verified in this layer.
-The rest of this page is about this layer.
+## Which features are candidates for verification
 
-The second layer is not a precondition for the first. A feature marked 🔍 open does
-not have a questionable formula; it only means that no published example was found to compare
-it against.
-
-## First: not every feature can be verified
-
-By definition, some of the 251 features are **not even candidates** for verification:
+Only literature measures are candidates. For some of the 251 features there is no number to look for
+in the sources:
 
 | | Why not a candidate |
 |---|---|
-| ⚪ **plain definition** | No source. `punct_dash_ratio` means "dashes / all punctuation marks"; there is no number in the literature to look for. |
-| ⚫ **tag ratio** | Not a measure but a count of an external scheme's categories. `pos_noun_ratio` → UD, `akana_case_loc_ratio` → Akana. **A scheme defines categories; it does not publish measurements**. |
-| 🔧 **tool-specific** | The formula comes from a source, but **what it is applied to is the tool's decision**. `sent_len_entropy` is Shannon's entropy, but applying it to sentence lengths is the tool's decision. |
-| 📐 **calibrated** | The threshold comes from the tool's own calibration: `long_sent_ratio`. |
+| ⚪ **plain definition** | Not a named measure in the literature. `punct_dash_ratio` is the share of dashes among all punctuation marks. |
+| ⚫ **tag ratio** | The share of a tag given by an analyzer. The scheme in the citation defines the tag; it does not publish measurements. For `pos_noun_ratio` the scheme is UD. |
+| 🔧 **tool-specific** | The measure in this form is this tool's decision. `sent_len_entropy` applies Shannon's entropy formula to sentence lengths. |
+| 📐 **calibrated** | The threshold was measured from corpora for this tool (`long_sent_ratio`). |
 
 In Turkish, **97 features** are one of these four; the remaining **154 features** are
 verification candidates. Where possible, a feature was tested against more than one
 published example.
 
-## The four statuses a candidate can have
+## The result of a comparison
 
 | | Meaning |
 |---|---|
-| ✅ **match** | Within tolerance of the number the source published. If the cause of a small difference is known, it is noted under the row. |
-| 🟡 **documented deviation** | The difference is **beyond the tolerance** and **the reason is written down** — the source rounded an intermediate value, the source's own numbers were produced by hand, and so on. |
-| 🔍 **open** | The source gives the formula but no example of applying it to a text; it can be verified once a published example is found. |
-| ❌ **mismatch** | An **unexplained** difference. **Release gate: a single one blocks a release.** |
+| ✅ **match** | The tool's result equals the source's within tolerance. |
+| 🟡 **documented deviation** | The difference exceeds the tolerance, but its cause is known and stated in the report. For example, the tool and the source count words differently, or the source contains an error. |
+| ❌ **mismatch** | The cause of the difference is unknown. No new version is released while there is a mismatch. |
+| 🔍 **open** | No published example was found to compare with. The feature's formula was checked against its source. |
 
 Where things stand today: **42 of the 154 candidate features are verified** (✅),
-112 are 🔍 open. Turkish has no 🟡; in English two features are 🟡: `ari` deviates from the
-source by 4.0% (0.49 points), `flesch_kincaid_grade` by 3.1% (0.33 points). Both are
-compared with the 18 passages in Kincaid et al. (1975). The source counted these passages by
-hand in 1975, and part of the difference comes from that. The `flesch_kincaid_grade`
-difference has one more cause. Kincaid et al. write that a semicolon usually separates an
-independent clause (p.38). The tool counts every semicolon as a sentence end, including those
-that separate list items ([Concepts](concepts.md)). The largest differences are in
-passages with semicolon lists. The passage-by-passage numbers are in the appendix of the
-[verification report](../../verification-report.md).
+112 are 🔍 open. Turkish has no 🟡.
+
+### When a comparison is a match
 
 A comparison is ✅ when one of three conditions holds:
 
@@ -81,20 +66,32 @@ A comparison is ✅ when one of three conditions holds:
 A difference beyond the tolerance counts as 🟡 when its cause has been measured and written
 down.
 
-## Two kinds of evidence
+### The two deviations in English
 
-This distinction matters and has its own column in the report.
+In English two features are 🟡. `ari` deviates from the
+source by 4.0% (0.49 points), `flesch_kincaid_grade` by 3.1% (0.33 points). Both are
+compared with the 18 passages in Kincaid et al. (1975). The source counted these passages by
+hand in 1975, and part of the difference comes from that. The `flesch_kincaid_grade`
+difference has one more cause. Kincaid et al. write that a semicolon usually separates an
+independent clause (p.38). The tool counts every semicolon as a sentence end, including those
+that separate list items ([Concepts](concepts.md)). The largest differences are in
+passages with semicolon lists. The passage-by-passage numbers are in the appendix of the
+[verification report](../../verification-report.md).
 
-**End-to-end** pushes the source's **own text** through the pipeline, so
-tokenization, syllabification and sentence splitting are tested too. It is
-the strongest evidence: if a number matches, not just the formula but every
-step leading to it is correct.
+## Formula and end-to-end comparisons
 
-**Formula** feeds the inputs to the function directly — for example
-"syllables per word 2.2 and words per sentence 4". It verifies the formula
-and its coefficients, not the pipeline. Of the 42 verified Turkish features, 28 were tested
-this way only. The ones that match end to end are the Ateşman, Çetinkaya-Uzun and Bezirci-Yılmaz
-formulas and 11 measures on the sample texts of the QUITA manual.
+There are two kinds of comparison. The report gives the kind in its own column.
+
+A **formula comparison** puts the intermediate numbers given by the source directly into the formula,
+for example 2.2 syllables per word and 4 words per sentence. It shows only that the formula is
+written correctly.
+
+An **end-to-end comparison** uses the source's own text. The tool processes the text itself from
+start to finish. This comparison also tests how words, syllables and sentences are counted.
+
+Of the 42 verified Turkish features, 39 were tested by formula comparison only. The Ateşman,
+Çetinkaya-Uzun and Bezirci-Yılmaz formulas were tested end to end with Turkish texts. The sample
+texts of the QUITA manual are in English, so they are not counted here.
 
 ## Why 112 features are still 🔍 open
 
@@ -151,8 +148,8 @@ All fourteen features match the source on both texts.
 ## In short: how much could be checked
 
 42 of the 154 Turkish literature measures have a worked example published by their source.
-All 40 match that example. For the rest, the source defines the measure by its formula but
-does not apply it to a text and publish the result. 14 of the 42 are tested end to end,
+All 42 match that example. For the rest, the source defines the measure by its formula but
+does not apply it to a text and publish the result. 3 of the 42 are tested end to end with Turkish texts,
 that is, together with word, syllable and sentence counting.
 
 ## For ⚪, 🔧 and 📐 the tool gives the definition

@@ -9,7 +9,7 @@ Belgeler boyunca bu karşılıklar kullanılır. Her sayfada bir terim ilk geçt
 |---|---|---|
 | **öznitelik** | feature | Metnin ölçülebilir bir özelliği (`ttr`, `atesman`) |
 | **anahtar** | key | Özniteliğin adı; `analyze`'ın döndürdüğü sözlükteki anahtar |
-| **grup** | group | Özniteliklerin 12 kümesinden biri (`lexical`, `readability`…; `custom_ngrams` ile 13) |
+| **grup** | group | Özniteliklerin 14 kümesinden biri (`lexical`, `readability`…; `custom_ngrams` ile 15) |
 | **künye** | citation | Kısa kaynak gösterimi; yöntem bölümünde ayraç içinde verilen |
 | **kaynakça kaydı** | reference | Eserin tam kaydı; kaynakçaya kopyalanan |
 | **öznitelik dizini** | registry | Her özniteliğin tanımının, formülünün ve künyesinin durduğu tek yer |
@@ -48,7 +48,7 @@ Belgeler boyunca bu karşılıklar kullanılır. Her sayfada bir terim ilk geçt
 | Türkçe | İngilizce | Ne |
 |---|---|---|
 | **sözcük** | word | Boşlukla ayrılan, kenar noktalaması atılan, harf ya da rakam içeren birim; aracın saydığı sözcük |
-| **tümce** | sentence | `. ? ! …` ile ya da paragraf sonunda biten birim; `:` ardından büyük harf gelirse |
+| **tümce** | sentence | Aracın tümce kuralına göre biten birim (`basic` ya da `complex`) |
 | **derlem** | corpus | Belli bir amaçla seçilip bir araya getirilmiş metinler |
 | **ölçü** | measure | Alanyazında önerilmiş bir hesaplama (MTLD, Ateşman formülü) |
 | **sözcüksel çeşitlilik** | lexical diversity | Metinde ne kadar farklı sözcük kullanıldığı (TTR, MATTR, MTLD) |

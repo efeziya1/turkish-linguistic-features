@@ -14,12 +14,17 @@ measured. In each genre the 15th and 85th percentiles of sentence length were ta
 of the three was rounded to the nearest whole number.
 
 No threshold gives the same share in every genre. In Turkish, long sentences make 8.0% of columns,
-17.6% of parliamentary speech and 15.3% of Wikipedia. Sentence length varies with genre. Zhou et
-al. (2025, p.14) found that in English and Chinese texts, genre explains more of the variance in
-mean sentence length than language does. The authors present this as a preliminary study of two
-languages and three genres (p.5). In novels, technical writing, poetry or children's books the
-shares may differ even more. You can set your own thresholds with `short_sent_threshold` and
-`long_sent_threshold`.
+17.6% of parliamentary speech and 15.3% of Wikipedia. In novels, technical writing, poetry or
+children's books the shares may differ even more. You can set your own thresholds with
+`short_sent_threshold` and `long_sent_threshold`.
+
+Language affects the thresholds more than genre does. The share of sentences counted as short or
+long changes by 19.2 percentage points on average when the other language's threshold is used in the
+same genre, and by 6.6 when another genre's threshold is used in the same language. So a threshold
+from one language should not be used in the other. Zhou et al. (2025, p.14), however, found that in
+English and Chinese texts genre explains more of the variance in mean sentence length than language
+does. As the two studies differ in languages, genres and measures, the results cannot be compared
+directly.
 
 The thresholds show where a sentence falls in the corpus. They do not show whether readers
 actually find such sentences short or long. Method:
@@ -38,6 +43,10 @@ could not be checked against the **primary source itself**.
 POS tags, morphological tags and the dependency features come from the spaCy model in both
 languages; Turkish lemmas and proper nouns come from Akana (below). If the model changes,
 these numbers change.
+
+Altınok (2023, p.13747), who developed the Turkish model, reports that on their own test data it
+tags parts of speech correctly 90% of the time. For dependencies with relation labels the rate is
+63%. Dependency features in particular should therefore be interpreted with care.
 
 The Turkish spaCy model was trained on formal written texts; on other kinds of text its
 tags may be less accurate.
