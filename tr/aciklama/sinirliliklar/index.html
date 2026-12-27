@@ -2421,11 +2421,15 @@ gereken noktaları.</p>
 ortalamasıdır. Her dilde köşe yazısı, meclis konuşması ve Vikipedi maddesi ölçüldü. Her türde tümce
 uzunluğunun 15. ve 85. yüzdeliği alındı ve üçünün ortalaması en yakın tam sayıya yuvarlandı.</p>
 <p>Hiçbir eşik her türde aynı payı ayırmaz. Türkçede uzun tümcelerin payı köşe yazılarında %8,0,
-mecliste %17,6, Vikipedi'de %15,3'tür. Tümce uzunluğu türe göre değişir. Zhou vd. (2025, s.14)
-İngilizce ve Çince metinlerde ortalama tümce uzunluğunu türün dilden daha çok belirlediğini
-bulmuştur. Yazarlar bunu iki dil ve üç türle yapılmış bir ön inceleme olarak sunar (s.5). Roman,
-teknik metin, şiir ya da çocuk kitabında paylar daha da farklı çıkabilir. Kullanıcı kendi eşiğini
-<code>short_sent_threshold</code> ve <code>long_sent_threshold</code> ile verebilir.</p>
+mecliste %17,6, Vikipedi'de %15,3'tür. Roman, teknik metin, şiir ya da çocuk kitabında paylar
+daha da farklı çıkabilir. Kullanıcı kendi eşiğini <code>short_sent_threshold</code> ve <code>long_sent_threshold</code>
+ile verebilir.</p>
+<p>Eşikler üzerinde dilin etkisi türün etkisinden büyüktür. Kısa ya da uzun sayılan tümcelerin
+yüzdesi, aynı türde öbür dilin eşiği kullanılınca ortalama 19,2 puan, aynı dilde başka bir türün
+eşiği kullanılınca ortalama 6,6 puan değişir. Bu yüzden bir dilin eşiği öbür dilde
+kullanılmamalıdır. Zhou vd. (2025, s.14) ise İngilizce ve Çince metinlerde ortalama tümce
+uzunluğunu türün dilden daha çok belirlediğini bulmuştur. İki çalışmanın dilleri, türleri ve
+ölçüleri farklı olduğundan sonuçlar doğrudan karşılaştırılamaz.</p>
 <p>Eşikler bir tümcenin derlemdeki yerini gösterir. Okurların o tümceyi gerçekten kısa ya da uzun
 bulup bulmadığını göstermez. Yöntem: <a href="../../../esik-kalibrasyonu/">Eşik kalibrasyonu</a>.</p>
 <h3 id="alt-kunye-ikincil-kaynaktan">Altı künye ikincil kaynaktan<a class="headerlink" href="#alt-kunye-ikincil-kaynaktan" title="Permanent link">&para;</a></h3>
@@ -2438,6 +2442,9 @@ kendisiyle</strong> karşılaştırılamadı.</p>
 <p>Sözcük türü etiketleri, biçimbilimsel etiketler ve bağımlılık öznitelikleri iki dilde de
 spaCy modelinden gelir; Türkçe sözlükbirimler ve özel adlar Akana'dan (aşağıda). Model
 değişirse bu sayılar değişir.</p>
+<p>Türkçe modeli geliştiren Altınok (2023, s.13747), kendi sınama verisinde modelin sözcük türünü %90
+oranında doğru bulduğunu bildirir. Bağımlılıkta bu oran, bağın türüyle birlikte %63'tür. Bu yüzden
+özellikle bağımlılık öznitelikleri dikkatle yorumlanmalıdır.</p>
 <p>spaCy'nin Türkçe modeli resmî yazılı metinlerle eğitilmiştir; başka türden metinlerde
 etiketler daha az doğru olabilir.</p>
 <p>Bağımlılık ağaçları da modelden gelir. UD'nin elle işaretlenmiş Türkçe ağaçlarında (BOUN ve

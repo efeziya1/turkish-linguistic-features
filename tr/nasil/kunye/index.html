@@ -790,6 +790,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#butun-alanlar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bütün alanlar
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#ornek-mattr" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2049,6 +2060,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#butun-alanlar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bütün alanlar
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#ornek-mattr" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2124,6 +2146,23 @@
 
 
 <h1 id="bir-ozniteligin-kaynagn-bulmak">Bir özniteliğin kaynağını bulmak<a class="headerlink" href="#bir-ozniteligin-kaynagn-bulmak" title="Permanent link">&para;</a></h1>
+<p>Bir ölçünün denetlenebilmesi için gereken bilgileri <code>describe_feature</code> verir. <code>mtld</code> için bu
+bilgiler şunlardır:</p>
+<ul>
+<li><strong>Tanım.</strong> Özniteliğin metin hakkında neyi gösterdiğidir. <code>mtld</code> metnin sözcüksel çeşitliliğini
+  gösterir.</li>
+<li><strong>Formül.</strong> Değerin nasıl hesaplandığıdır. <code>mtld</code> metni baştan sona ve sondan başa tarar. Farklı
+  sözcük oranının bir eşiğin altına düşmeden sürdüğü bölümlerin ortalama uzunluğunu alır.</li>
+<li><strong>Parametreler.</strong> Kullanıcının değiştirebildiği sabitlerdir. <code>mtld</code> için bunlar eşik (0,72) ve
+  ölçülebilecek en kısa metnin uzunluğudur (100 sözcük).</li>
+<li><strong>Birimler.</strong> Formüle giren birimlerin nasıl belirlendiğidir. <code>mtld</code> aracın varsayılan sözcüğünü
+  kullanır. Çekimli biçimler farklı sözcük sayılır.</li>
+<li><strong>Künye.</strong> Özniteliğin hangi yayına, yayının hangi sayfasına dayandığıdır. <code>mtld</code>, ölçüyü öneren
+  McCarthy (2005) ile hesaplama yolunu veren McCarthy ve Jarvis'e (2010, s.384–385) dayanır.</li>
+<li><strong>Yorum.</strong> Değerin metin hakkında ne söylediğidir. <code>mtld</code> için yüksek değer daha çeşitli bir
+  sözcük kullanımını gösterir.</li>
+</ul>
+<h2 id="butun-alanlar">Bütün alanlar<a class="headerlink" href="#butun-alanlar" title="Permanent link">&para;</a></h2>
 <p><code>describe_feature</code> bir öznitelik için şu alanları verir:</p>
 <table>
 <thead>
@@ -2266,7 +2305,7 @@ Bir dış etiket şemasının kategorisini sayan anahtarların künyesi ise <cod
 <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">kaynaklar</span><span class="p">):</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">r</span><span class="p">)</span>
 </code></pre></div>
-<p>Bu yalnız <strong>kullanılan</strong> özniteliklerin kaynakçasını verir — 74
+<p>Bu yalnız <strong>kullanılan</strong> özniteliklerin kaynakçasını verir — 75
 eserin tamamını değil.</p>
 <h2 id="say-gercekten-tutuyor-mu">Sayı gerçekten tutuyor mu<a class="headerlink" href="#say-gercekten-tutuyor-mu" title="Permanent link">&para;</a></h2>
 <p>Künye ölçünün kaynağını söyler; aracın sonucunun kaynakla <strong>örtüştüğünü</strong> söylemez. Onun

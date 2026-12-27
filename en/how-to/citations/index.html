@@ -1378,6 +1378,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#every-field" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Every field
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#example-mattr" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2049,6 +2060,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#every-field" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Every field
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#example-mattr" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2124,6 +2146,24 @@
 
 
 <h1 id="find-a-features-source">Find a feature's source<a class="headerlink" href="#find-a-features-source" title="Permanent link">&para;</a></h1>
+<p><code>describe_feature</code> gives the information needed to check a measure. For <code>mtld</code> it is the following:</p>
+<ul>
+<li><strong>Definition.</strong> What the feature shows about the text. <code>mtld</code> shows the lexical diversity of the
+  text.</li>
+<li><strong>Formula.</strong> How the value is computed. <code>mtld</code> scans the text from beginning to end and from end
+  to beginning. It takes the mean length of the stretches in which the ratio of different words
+  does not fall below a threshold.</li>
+<li><strong>Parameters.</strong> The constants you can change. For <code>mtld</code> these are the threshold (0.72) and the
+  length of the shortest text that can be measured (100 words).</li>
+<li><strong>Units.</strong> How the units in the formula are determined. <code>mtld</code> uses the tool's default word.
+  Inflected forms count as different words.</li>
+<li><strong>Citation.</strong> The publication the feature rests on, with the page. <code>mtld</code> rests on McCarthy
+  (2005), who proposed the measure, and McCarthy and Jarvis (2010, pp.384–385), who give the
+  procedure.</li>
+<li><strong>Interpretation.</strong> What the value says about the text. For <code>mtld</code> a high value shows a more
+  varied use of words.</li>
+</ul>
+<h2 id="every-field">Every field<a class="headerlink" href="#every-field" title="Permanent link">&para;</a></h2>
 <p><code>describe_feature</code> gives the following fields for a feature:</p>
 <table>
 <thead>
@@ -2267,7 +2307,7 @@ spaCy.</p>
 <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">refs</span><span class="p">):</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">r</span><span class="p">)</span>
 </code></pre></div>
-<p>This gives you the bibliography for the features <strong>you actually used</strong>, not all 74 works.</p>
+<p>This gives you the bibliography for the features <strong>you actually used</strong>, not all 75 works.</p>
 <h2 id="does-the-number-actually-match">Does the number actually match?<a class="headerlink" href="#does-the-number-actually-match" title="Permanent link">&para;</a></h2>
 <p>The citation tells you the measure's source; it does not tell you that the tool's result
 <strong>agrees</strong> with the source. There is a separate document for that:</p>

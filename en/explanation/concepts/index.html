@@ -1606,6 +1606,45 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Sentence">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-the-two-rules-share" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the two rules share
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#where-the-two-rules-differ" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where the two rules differ
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#syllable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Syllable
+      
+    </span>
+  </a>
+  
 </li>
         
           <li class="md-nav__item">
@@ -1616,6 +1655,34 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Counting in the readability formulas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-word-in-kalyoncus-formulas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The word in Kalyoncu's formulas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#formulas-with-a-sentence-rule-of-their-own" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Formulas with a sentence rule of their own
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
         
@@ -2262,6 +2329,45 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Sentence">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-the-two-rules-share" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the two rules share
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#where-the-two-rules-differ" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where the two rules differ
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#syllable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Syllable
+      
+    </span>
+  </a>
+  
 </li>
         
           <li class="md-nav__item">
@@ -2272,6 +2378,34 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Counting in the readability formulas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-word-in-kalyoncus-formulas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The word in Kalyoncu's formulas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#formulas-with-a-sentence-rule-of-their-own" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Formulas with a sentence rule of their own
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
         
@@ -2401,7 +2535,7 @@ type-token ratio (<code>ttr</code>) and the Ateşman readability score (<code>at
 <tr>
 <td><strong>Tag ratio</strong></td>
 <td style="text-align: right;">70</td>
-<td>The share of a tag that spaCy or Akana gives to words; the citation points at the scheme that defines the tag, not at a measure</td>
+<td>The share of a tag that spaCy or Akana gives to words; the citation points at the scheme that defines the tag</td>
 <td><code>pos_noun_ratio</code> (Universal Dependencies), <code>akana_case_loc_ratio</code> (Akana)</td>
 </tr>
 <tr>
@@ -2413,13 +2547,13 @@ type-token ratio (<code>ttr</code>) and the Ateşman readability score (<code>at
 <tr>
 <td><strong>Tool-specific</strong></td>
 <td style="text-align: right;">8</td>
-<td>The formula or the concept comes from the literature; the measure and what it is applied to are this tool's decision</td>
+<td>The formula or the concept comes from the literature, but the measure in this form is this tool's decision</td>
 <td><code>sent_len_entropy</code>: Shannon entropy applied to sentence lengths; <code>harmony_rounding_ratio</code>: the share of words that follow the rounding harmony rule</td>
 </tr>
 <tr>
 <td><strong>Calibrated</strong></td>
 <td style="text-align: right;">2</td>
-<td>The threshold comes from this tool's corpus measurement</td>
+<td>The threshold was measured from corpora for this tool</td>
 <td><code>short_sent_ratio</code>, <code>long_sent_ratio</code></td>
 </tr>
 </tbody>
@@ -2516,7 +2650,7 @@ pattern:</p>
 </tr>
 <tr>
 <td><code>nats</code></td>
-<td>Entropy in nats (natural logarithm; every logarithm in the tool is ln)</td>
+<td>Entropy in nats (computed with the natural logarithm)</td>
 <td><code>entropy</code>, <code>punct_entropy</code></td>
 </tr>
 <tr>
@@ -2566,10 +2700,6 @@ contains at least one letter or digit</strong>.</p>
 <td><code>3. kat</code></td>
 <td><code>3.</code>, <code>kat</code>: in Turkish, the dot of an ordinal stays in the word.</td>
 </tr>
-<tr>
-<td><code>came.Then</code>, <code>Node.js</code></td>
-<td>one word each: a unit not separated by spaces is not split. No sentence ends inside it either. Misspellings are not corrected.</td>
-</tr>
 </tbody>
 </table>
 <p>The ordinal rule is Turkish only because Turkish writes ordinals as a digit followed by a dot;
@@ -2579,176 +2709,186 @@ word, not by looking at tags. Most features count this word; the <code>syntactic
 formulas follow their source's rule (below), and the <code>morphological_akana</code> group counts the
 words Akana can analyze.</p>
 <h3 id="sentence">Sentence<a class="headerlink" href="#sentence" title="Permanent link">&para;</a></h3>
-<p>A sentence ends at:</p>
+<p>Where a sentence ends, especially after a colon and in reported speech, is decided differently in
+grammar and in the readability literature. So the tool has two sentence rules:</p>
 <ul>
-<li><strong><code>.</code> <code>?</code> <code>!</code> <code>…</code></strong>: end a sentence. The ellipsis can also be written <code>...</code>. When a word
-  starting with a lowercase letter follows, they may not in <code>complex</code> (below).</li>
-<li><strong>Marks in a row</strong> (<code>?!</code>, <code>!!!</code>) count as one sentence end.</li>
-<li><strong>A mark written without a space</strong> does not end a sentence. When the mark stands between two
-  words with no space (<code>came.Then</code>), the unit is one word and the sentence does not end there.</li>
-<li><strong><code>:</code></strong> (<code>basic</code> only): ends a sentence when a word starting with a capital, a quote, a dash
-  or an opening bracket follows. When a lowercase word or a number follows (a list, an
-  explanation, <code>10:30</code>), it does not. In <code>complex</code>, <code>:</code> works like a comma and does not end a
-  sentence.</li>
-<li><strong>the end of a paragraph</strong>: the sentence ends before a blank line even when
-  the paragraph ends without a mark (a heading, a signature). There are three exceptions. When the paragraph
-  ends with <code>:</code>, the sentence goes on, because an introduction ending in a colon waits for its
-  complement (in <code>basic</code>, the <code>:</code> rule ends the sentence when a capital follows). When it ends with a comma, the sentence goes on. When
-  it ends with a letter and the next paragraph begins in lowercase, the sentence goes on too.</li>
-<li><strong>the end of the text</strong>, even without a mark.</li>
+<li><strong><code>basic</code></strong> (the default) is close to the way the readability literature counts.</li>
+<li><strong><code>complex</code></strong> is close to the grammatical sentence. Choose it with
+  <code>FeatureParams(sentence_rule="complex")</code>
+  (<a href="../../how-to/parameters/#sentence-rule">Change the thresholds</a>).</li>
 </ul>
-<p>A sentence begins with a capital. So in the <code>complex</code> rule a word starting with a lowercase letter
-after <code>?</code>, <code>!</code> or <code>…</code> does not begin a new sentence (<code>Are you coming? he asked.</code>).</p>
-<p>The tool has two sentence rules: <code>basic</code> (the default) and <code>complex</code>
-(<code>FeatureParams(sentence_rule="complex")</code>, <a href="../../how-to/parameters/">Change the thresholds</a>). Both
-share <code>.</code> <code>?</code> <code>!</code> <code>…</code> and the rules for abbreviations and numbers. In both, a blank line ends a
-sentence, and a mark alone in brackets (<code>önemli(!)</code>) does not. <code>basic</code> follows the sentence
-of the readability sources, and <code>:</code> ends a sentence under a condition. <code>complex</code> follows the
-grammatical sentence. <code>:</code> does not end a sentence, because what follows it is what the main
-clause explains or quotes. <code>complex</code> also adds three rules that read the context. A lowercase
-word continues the sentence, a sentence in brackets is not a sentence of its own, and a
-quotation of several sentences counts as one sentence. All three give the right result in most
-of the corpus and have a few known errors. The table below gives the result of both rules.</p>
+<h4 id="what-the-two-rules-share">What the two rules share<a class="headerlink" href="#what-the-two-rules-share" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>Sentence-ending marks:</strong> <code>.</code> <code>?</code> <code>!</code> <code>…</code> end a sentence. Marks in a row (<code>?!</code>, <code>!!!</code>) are one
+  sentence end.</li>
+<li><strong>Abbreviations:</strong> The dot after a title (<code>Dr.</code>, <code>Arş. Gör.</code>) does not end a sentence. The dot after
+  an abbreviation such as <code>etc.</code> or <code>vb.</code> ends it when a capital follows.</li>
+<li><strong>Numbers:</strong> In Turkish, a dot after digits can mark an ordinal or the end of a sentence. The tool
+  tells them apart by the number of digits and the words around the number.</li>
+<li><strong>A mark alone in brackets:</strong> A mark that shows the writer's doubt or surprise (<code>önemli(!)</code>) does not
+  end a sentence.</li>
+<li><strong>A blank line</strong> ends the sentence even if the paragraph has no closing mark (a subheading, a
+  signature). The sentence continues if the paragraph ends with a comma, or if it has no closing
+  mark and the next paragraph starts in lowercase. A blank line after a colon does not end the
+  sentence; the colon rule below applies.</li>
+<li><strong>The end of the text</strong> ends the sentence even without a mark.</li>
+</ul>
 <table>
 <thead>
 <tr>
 <th>Text</th>
-<th><code>complex</code></th>
-<th><code>basic</code></th>
+<th style="text-align: right;">Sentences</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>He came. He left!</code></td>
-<td>2</td>
-<td>2</td>
+<td><code>What happened? I don't know.</code></td>
+<td style="text-align: right;">2</td>
 </tr>
 <tr>
 <td><code>What?! I don't know.</code></td>
-<td>2</td>
-<td>2</td>
-</tr>
-<tr>
-<td><code>She said: We leave tomorrow.</code></td>
-<td>1: <code>:</code> does not end a sentence</td>
-<td>2: a capital after <code>:</code></td>
-</tr>
-<tr>
-<td><code>He bought three things: bread, milk and cheese.</code></td>
-<td>1</td>
-<td>1: lowercase after <code>:</code></td>
-</tr>
-<tr>
-<td><code>The meeting began at 10:30.</code></td>
-<td>1</td>
-<td>1</td>
+<td style="text-align: right;">2</td>
 </tr>
 <tr>
 <td><code>Dr. Smith arrived.</code></td>
-<td>1</td>
-<td>1</td>
+<td style="text-align: right;">1</td>
 </tr>
 <tr>
-<td><code>Elma, armut vb. Sonra eve döndük.</code></td>
-<td>2: a capital after <code>vb.</code></td>
-<td>2</td>
+<td><code>We bought apples, pears, etc. for the trip.</code></td>
+<td style="text-align: right;">1</td>
 </tr>
 <tr>
-<td><code>"Where?" he asked.</code></td>
-<td>1: lowercase after <code>?</code></td>
-<td>2</td>
+<td><code>We bought apples, pears, etc. Then we left.</code></td>
+<td style="text-align: right;">2</td>
 </tr>
 <tr>
-<td><code>"Where?" Tom asked.</code></td>
-<td>2: a capital after a closing quote</td>
-<td>2</td>
+<td><code>Ligde 3. Beşiktaş oldu.</code> ("Third in the league was Beşiktaş.")</td>
+<td style="text-align: right;">1</td>
 </tr>
 <tr>
-<td><code>"Go!", Tom said.</code></td>
-<td>1: a comma after a closing quote</td>
-<td>2</td>
+<td><code>Saat 9. Şimdi haberler.</code> ("It is nine o'clock. Now the news.")</td>
+<td style="text-align: right;">2</td>
 </tr>
 <tr>
-<td><code>"I came. I saw. I conquered." he said.</code></td>
-<td>1: a quotation of several sentences, then lowercase</td>
-<td>4</td>
-</tr>
-<tr>
-<td><code>He said: "I came. I saw."</code></td>
-<td>1: the introduction and a quotation opened after <code>:</code> are one sentence</td>
-<td>3</td>
-</tr>
-<tr>
-<td><code>It was (sadly!) true.</code></td>
-<td>1: a mark in a bracket with words</td>
-<td>2</td>
-</tr>
-<tr>
-<td><code>Önemli(!) adamlar geldi.</code></td>
-<td>1: a mark alone in brackets</td>
-<td>1: a mark alone in brackets</td>
-</tr>
-<tr>
-<td><code>Ford Motor Co., Detroit, grew.</code></td>
-<td>1: a dot before a comma</td>
-<td>1</td>
+<td><code>The important(!) men came.</code></td>
+<td style="text-align: right;">1</td>
 </tr>
 <tr>
 <td><code>A heading</code>, a blank line, <code>The text begins.</code></td>
-<td>2: the end of a paragraph</td>
-<td>2: the end of a paragraph</td>
+<td style="text-align: right;">2</td>
 </tr>
 <tr>
-<td><code>He came and went</code></td>
-<td>1: no mark; the text ends</td>
-<td>1</td>
+<td><code>He came home and</code>, a blank line, <code>slept at once.</code></td>
+<td style="text-align: right;">1</td>
 </tr>
 </tbody>
 </table>
+<h4 id="where-the-two-rules-differ">Where the two rules differ<a class="headerlink" href="#where-the-two-rules-differ" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>A sentence that continues in lowercase:</strong> When a word starting with a lowercase letter follows
+  <code>?</code>, <code>!</code> or <code>…</code>, the sentence ends in <code>basic</code> and continues in <code>complex</code>.</li>
+<li><strong>Speech in quotes:</strong> <code>basic</code> counts the sentences in quotes separately. In <code>complex</code>, the whole
+  quotation is part of the sentence if the sentence goes on after it or if it comes right after a
+  colon. This also holds when the quotation has several sentences.</li>
+<li><strong>Colon:</strong> In <code>basic</code>, it ends the sentence when a capital letter, a quote, a dash or an opening
+  bracket follows. In <code>complex</code>, it never does.</li>
+<li><strong>A sentence in brackets:</strong> <code>basic</code> counts it separately. In <code>complex</code>, it is part of the sentence
+  when the sentence continues in lowercase after the brackets. When a capital follows, the sentence
+  ends after the brackets.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Text</th>
+<th>Structure</th>
+<th style="text-align: right;"><code>basic</code></th>
+<th style="text-align: right;"><code>complex</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Are you coming? he asked.</code></td>
+<td>continues in lowercase</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td><code>"I will come tomorrow." he said.</code></td>
+<td>speech in quotes</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td><code>"I came. I saw." he said.</code></td>
+<td>speech in quotes</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td><code>He said: "I came. I saw."</code></td>
+<td>quotation after a colon</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td><code>He said: I came.</code></td>
+<td>colon, then a capital</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td><code>He bought three things: bread, milk and cheese.</code></td>
+<td>colon, then lowercase</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td><code>He took the book (It was cheap.) and left.</code></td>
+<td>sentence in brackets</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td><code>He took the book (It was cheap.) Then he left.</code></td>
+<td>a capital after the brackets</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+</tbody>
+</table>
+<p>Known cases where the rules go wrong are in <a href="../limitations/">Limitations</a>.</p>
 <details class="note">
 <summary>Detailed sentence rules (quotes, abbreviations, ordinals, lists)</summary>
-<p><strong>Quotes and brackets</strong></p>
-<p>A closing quote or a closing bracket may come between <code>?</code>, <code>!</code> or <code>…</code> and the lowercase word
-(<code>"Go!" he said.</code>,
-<code>The collapse (or is it indifference?) is such that…</code>). A dash is not skipped, because it can also open a new turn in a
-dialogue. A spaced ellipsis (<code>. . .</code>) is an ellipsis too. After a dot, a lowercase word continues
-the sentence only when a closing quote comes between (<code>"I'll come tomorrow." he said.</code>). A comma
-after a closing quote continues the sentence, even before a capital (<code>"Go!", Tom said.</code>). A capital
-after a closing quote ends the sentence. So does a lowercase word at the start of a new
-line. In an interview the question may end a line and the answer begin the next one in
-lowercase. A line break between the mark and a closing quote does not end the sentence. In
-<code>basic</code>, a lowercase word does not continue the sentence.</p>
-<p>A quotation of several sentences counts as one sentence. When a lowercase word or a comma
-follows the closing quote, the sentences inside the quotation are not split
-(<code>"I came. I saw. I conquered." he said.</code> is one sentence). A quotation opened right after a
-colon is one sentence too, together with its introduction. <code>He said: "I came. I saw."</code> counts
-as one sentence. When a line break comes between the quotation and the next
-word, the sentences inside stay separate. A quote attached to a word (<code>toplum"la</code>) closes the
-quotation. This rule holds in <code>complex</code> only. To count the sentences inside a quotation
-separately, choose <code>basic</code>.</p>
-<p>When brackets hold only a mark (<code>önemli(!)</code>, <code>Postmodern(!?)</code>, <code>bu iş (?)</code>, <code>(...)</code>), the
-sentence does not end. In Turkish, a word with a capital after the bracket on the same line,
-after a space, ends the sentence (<code>Ne güzel (!) Aferin size.</code> is two sentences). An opening
-quote may stand before the word. The sentence goes on in two cases. It goes on when the bracket
-begins a quotation or a line, or follows a comma, a semicolon, a colon, a dash or a dot. It also
-goes on when the capitalized word is the name of a person, a place or an organization
-(<code>tüccarı (!) Adnan Kaşıkçı geldi</code> is one sentence). Akana's named-entity recogniser finds the
-names. This rule on capitals holds only in Turkish. In English a capital after the bracket does
-not end the sentence. The mark shows the writer's surprise or doubt, or a part left out. The three spellings of the
-ellipsis (<code>(…)</code>, <code>(...)</code>, <code>(. . .)</code>) and a single dot <code>(.)</code> behave alike. Punctuation after the
-bracket decides by itself. A dot ends the sentence, a comma continues it. When the word after
-the bracket begins a new line, the sentence ends. This rule holds in both sentence rules.</p>
-<p>When brackets hold a sentence, <code>basic</code> counts it as a sentence of its own. Kalyoncu (2025,
-p.xii) also counts a parenthetical sentence separately. In <code>complex</code>, no mark inside the
-brackets ends the sentence. When the brackets close after a sentence-ending mark and a word
-with a capital follows, the sentence ends after the brackets. Two examples from the TDK
-spelling rules show this. <code>köylerini (Köy sözünü de çekinerek yazıyorum.) gezsek bile…</code> is one
-sentence. <code>İhtiyar – (Yavaş yavaş Kaymakam'a yaklaşır.) Ne oluyor beyefendi?</code> is two.</p>
+<p><strong>Quotes</strong></p>
+<ul>
+<li>In <code>complex</code>, a comma after a closing quote continues the sentence, even before a capital
+  (<code>"Go!", Tom said.</code>).</li>
+<li>A capital after a closing quote ends the sentence in both rules (<code>"Where?" Tom asked.</code>).</li>
+<li>A lowercase word at the start of a new line ends the sentence in <code>complex</code> too. In an interview
+  the question may end a line and the answer begin the next one in lowercase.</li>
+<li>A dash between the mark and the lowercase word ends the sentence in <code>complex</code> too, because a
+  dash can open a new turn in a dialogue.</li>
+<li>After a dot, a lowercase word continues the sentence only when a closing quote comes between.</li>
+<li>A closing quote stays in the sentence before it, an opening quote moves to the sentence after
+  it. A straight quote (<code>"</code>, <code>'</code>) can open or close. A straight quote with a space before it and
+  none after it counts as opening. A quote attached to a word (<code>toplum"la</code>) closes the quotation.</li>
+</ul>
+<p><strong>A mark alone in brackets</strong></p>
+<ul>
+<li><code>(!)</code>, <code>(?)</code>, <code>(!?)</code>, <code>(.)</code> and the three spellings of the ellipsis (<code>(…)</code>, <code>(...)</code>, <code>(. . .)</code>)
+  behave alike.</li>
+<li>In Turkish, a capital after the bracket ends the sentence (<code>Ne güzel (!) Aferin size.</code> is two
+  sentences). When the capitalized word is the name of a person, a place or an organization, the
+  sentence goes on (<code>tüccarı (!) Adnan Kaşıkçı geldi</code> is one sentence). Akana's named-entity
+  recognizer finds the names.</li>
+<li>The sentence also goes on when the bracket begins a quotation or a line, or follows a comma, a
+  semicolon, a colon, a dash or a dot.</li>
+<li>In English, a capital after the bracket does not end the sentence.</li>
+<li>Punctuation after the bracket decides by itself. A dot ends the sentence, a comma continues it.
+  When the word after the bracket begins a new line, the sentence ends.</li>
+</ul>
 <p>The bracket rules apply only to brackets that close on the same line and within 80 words. A
 bracket that never closes changes nothing. List markers such as <code>1)</code> are not brackets.</p>
-<p>A closing quote stays in the sentence before it, an opening quote moves to the sentence
-after it. A straight quote (<code>"</code>, <code>'</code>) can open or close. A straight quote with a space before
-it and none after it counts as opening.</p>
 <p><strong>Abbreviations</strong></p>
 <p>A dot before a comma does not end a sentence, because it is the dot of an abbreviation, an
 ordinal or an ellipsis (<code>Ford Motor Co., Detroit</code>, <code>name, address, etc., are required</code>).</p>
@@ -2840,6 +2980,71 @@ count sentences the same way.</p>
   sentence of the tool can be two trees for the parser
   (<code>Kalabalık dağıldı... ama kimse eve gitmedi.</code>).</li>
 </ul>
+<h3 id="syllable">Syllable<a class="headerlink" href="#syllable" title="Permanent link">&para;</a></h3>
+<p>Syllables are counted from the spoken form of the word. In Turkish a word has as many syllables as
+vowels (<code>kitap</code> → 2). Numbers, symbols and abbreviations are also counted as they are read aloud:</p>
+<table>
+<thead>
+<tr>
+<th>Text</th>
+<th>Reading</th>
+<th style="text-align: right;">Syllables</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>1918</code></td>
+<td>bin dokuz yüz on sekiz</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr>
+<td><code>XVI.</code></td>
+<td>on altıncı</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td><code>12.30</code></td>
+<td>on iki otuz</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td><code>1.5</code></td>
+<td>bir nokta beş</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td><code>%50</code></td>
+<td>yüzde elli</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td><code>m/s</code></td>
+<td>metre bölü saniye</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr>
+<td><code>TBMM</code></td>
+<td>te-be-me-me</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td><code>NATO</code></td>
+<td>nato</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td><code>DNA</code></td>
+<td>de-ne-a</td>
+<td style="text-align: right;">3</td>
+</tr>
+</tbody>
+</table>
+<p>Abbreviations with a vowel are read as words (<code>NATO</code>). Some have a vowel but are spelled out letter
+by letter (<code>DNA</code>). Their syllables come from a list of abbreviations frequent in corpora.</p>
+<p>In English, the <code>textstat</code> library counts the syllables of words. Numbers and abbreviations are
+counted as they are read aloud, as in Turkish (<code>1918</code>, <em>nineteen eighteen</em>, 4 syllables).</p>
+<p>The forms whose reading cannot be determined and the full list of rules are in
+<a href="../limitations/">Limitations</a>.</p>
 <h3 id="counting-in-the-readability-formulas">Counting in the readability formulas<a class="headerlink" href="#counting-in-the-readability-formulas" title="Permanent link">&para;</a></h3>
 <p>For some readability formulas, the source itself says how words or sentences are counted.
 In these formulas the tool follows the source's rule instead of the general one, so the
@@ -2880,7 +3085,7 @@ formula is computed the way its source computed it.</p>
 </tr>
 <tr>
 <td>Kalyoncu's four formulas and their components</td>
-<td>A number counts as the words of its reading: <code>1968</code>, "bin dokuz yüz altmış sekiz", is 5 words. Inflected and derived forms of a listed word are in the list too (<code>simit</code>, <code>simitçi</code>). The source does not list the common derivational suffixes, so the tool accepts every derivational suffix Akana recognizes</td>
+<td>A number counts as the words of its reading (<a href="#the-word-in-kalyoncus-formulas">below</a>)</td>
 <td>General rule</td>
 <td>Kalyoncu (2025) p.xiii, pp.71–72</td>
 </tr>
@@ -2892,18 +3097,35 @@ formula is computed the way its source computed it.</p>
 </tr>
 </tbody>
 </table>
-<p>Of the formulas in the table, those with a sentence rule of their own (Çetinkaya-Uzun, Flesch,
-Flesch-Kincaid, RIX) do not use the rules for a lowercase word and for the end of a paragraph.
-RIX's source sets its own rule for direct speech. The abbreviation rules, <code>St.</code>, the dot before
-a comma and the blank line after an abbreviation apply in these formulas too, except the
-abbreviation rules that hold only in the general rules (<a href="#sentence">Sentence</a>).</p>
+<h4 id="the-word-in-kalyoncus-formulas">The word in Kalyoncu's formulas<a class="headerlink" href="#the-word-in-kalyoncus-formulas" title="Permanent link">&para;</a></h4>
+<p>In Kalyoncu's formulas a number counts as many words as its reading has. <code>1968</code> is read "bin dokuz
+yüz altmış sekiz" and is 5 words.</p>
+<p><code>kalyoncu_kl</code> is the percentage of words that are not in the source's word list. These forms of a
+listed word count as listed too:</p>
+<ul>
+<li>inflected and derived forms (<code>simit</code> is in the list, so <code>simitçi</code> counts as listed)</li>
+<li>emphatic forms (<code>büyük</code>, <code>büsbüyük</code>)</li>
+</ul>
+<p>The source does not list the common derivational suffixes. The tool accepts every derivational
+suffix Akana recognizes.</p>
+<h4 id="formulas-with-a-sentence-rule-of-their-own">Formulas with a sentence rule of their own<a class="headerlink" href="#formulas-with-a-sentence-rule-of-their-own" title="Permanent link">&para;</a></h4>
+<p>Çetinkaya-Uzun, Flesch, Flesch-Kincaid and RIX split sentences by the rule of their own source. They
+use only some of the <code>basic</code> and <code>complex</code> rules.</p>
+<ul>
+<li><strong>Rules that apply.</strong> The dot of abbreviations such as <code>Dr.</code>, <code>etc.</code>, <code>No.</code> and <code>St.</code> is handled as
+  in the general rules. A dot before a comma does not end a sentence. A blank line after an
+  abbreviation does.</li>
+<li><strong>Rules that do not apply.</strong> A lowercase word does not continue the sentence, and the rule for the
+  end of a paragraph is not used. Nor are the additional rules for <code>hon.</code>, <code>a.k.a.</code>, <code>cf.</code>, <code>ca.</code> and
+  similar abbreviations, or in Turkish for <code>örn.</code>, <code>çev.</code>, <code>ör.</code>, <code>no.</code>, <code>d.</code> and <code>ö.</code>.</li>
+</ul>
+<p>RIX's source also sets its own rule for direct speech. All the abbreviation rules are in the detailed
+note of the <a href="#sentence">Sentence</a> section.</p>
 <p>The word length in letters (<code>word_letter_mean</code>) is computed the same way (Mendenhall 1887,
 p.239). The word length in characters (<code>word_len_mean</code>) counts every word and every
 character.</p>
 <p>The formulas not in the table (Ateşman, Bezirci-Yılmaz, Dağdeviren-Küçüktepe, SMOG, LIX) use
-the general rule. Syllables are counted by pronunciation in every formula: <code>1918</code>, "bin dokuz
-yüz on sekiz", is 7 syllables; <code>%50</code> and <code>TBMM</code> are 4 each. Details:
-<a href="../limitations/">Limitations</a>.</p>
+the general rule. Syllables are counted by the same rule in every formula (<a href="#syllable">Syllable</a>).</p>
 <h3 id="a-words-tags">A word's tags<a class="headerlink" href="#a-words-tags" title="Permanent link">&para;</a></h3>
 <p>Each word has a part of speech (POS tag), morphological tags and a lemma. These are set by
 three rules.</p>
@@ -2931,14 +3153,22 @@ this is handled separately.</p>
 another unit (<code>brunet_w</code>, <code>herdan_c</code>, <code>yule_k</code>), the citation says so.</p>
 <p>Some features count types as lemmas. For them, <code>book</code> and <code>books</code> are one type.</p>
 <ul>
-<li><strong>Thematic concentration.</strong> <code>thematic_concentration</code> and <code>secondary_thematic_concentration</code>
-  count lemmas and take their h-point from the lemma distribution. Counted as surface forms,
-  the word a text is about would split into its inflected forms. Each form would stay rare,
-  and the measure would miss the topic. The source, too, finds word forms of little use for
-  this purpose (Čech, Garabík &amp; Altmann 2015, p.218). The other measures of the
-  <code>frequency_structure</code> group (<code>h_point</code>, <code>gini_coef</code>, the Zipf and brevity law measures)
-  count surface forms, as their sources do.</li>
-<li><strong>The <code>*_variation</code> measures.</strong> Their source defines them on lemmas (Lu 2012).</li>
+<li>
+<p><strong>Thematic concentration.</strong> <code>thematic_concentration</code> and <code>secondary_thematic_concentration</code> show
+  how far a text gathers around a few topic words. If <code>book</code> and <code>books</code> were counted separately,
+  each would be less frequent, and it would not show that the text is about books. The source, too,
+  finds word forms of little use for this purpose (Čech, Garabík &amp; Altmann 2015, p.218).</p>
+<p>The two measures use an h-point. This h-point is also computed from the frequencies of lemmas,
+and it can differ from the value of the <code>h_point</code> feature. <code>h_point</code> is computed from surface
+forms, as in its source. The other measures of the <code>frequency_structure</code> group count surface
+forms too.</p>
+<p>Because <code>h_point</code> is computed from surface forms, it also depends on the structure of the
+language. It is smaller in languages that use many affixes (Popescu et al. 2009, p.23). So the
+values of Turkish and English texts should not be compared directly.</p>
+</li>
+<li>
+<p><strong>The <code>*_variation</code> measures.</strong> Their source defines them on lemmas (Lu 2012).</p>
+</li>
 <li><strong><code>wordfreq_mean</code> and <code>wordfreq_rare_ratio</code>.</strong> The frequency list has only some Turkish
   inflected forms (<code>kitaplar</code> is in it, <code>kitaplarımızdan</code> is not). Words are looked up by lemma
   so that every word is matched the same way.</li>
