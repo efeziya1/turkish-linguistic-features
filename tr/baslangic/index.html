@@ -2216,8 +2216,9 @@ pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"torc
 <span class="c1"># sonra model bir kez indirilir (yaklaşık 425 MB); analyze modeli hiç indirmez</span>
 hf<span class="w"> </span>download<span class="w"> </span>dbmdz/bert-base-turkish-cased<span class="w"> </span>config.json<span class="w"> </span>dbmdz_bert-base-turkish-cased.json<span class="w"> </span>model.safetensors<span class="w"> </span>tokenizer_config.json<span class="w"> </span>vocab.txt<span class="w"> </span>--revision<span class="w"> </span>b6e1de16c983e0f2c70664591ea3f22810072608
 </code></pre></div>
-<p><code>[all]</code> ekstrası yalnız wordfreq'i kurar, BERTurk paketlerini kurmaz. Onlar <code>[berturk]</code>
-ekstrasındadır. Paketler ya da model yoksa <code>berturk_similarity</code> ve <code>kalyoncu_coherence</code> <code>nan</code> olur
+<p>Ekstralar: <code>[lexical_freq]</code> wordfreq'i, <code>[berturk]</code> torch ile transformers'ı (yaklaşık 750 MB),
+<code>[all]</code> ikisini birden kurar. BERTurk modeli yine yukarıdaki gibi ayrıca indirilir.
+Paketler ya da model yoksa <code>berturk_similarity</code> ve <code>kalyoncu_coherence</code> <code>nan</code> olur
 ve <code>MissingDependencyWarning</code> verilir. <code>tfidf_similarity</code> yine ölçülür.</p>
 <p>Akana (Türkçe biçimbirim çözümleyicisi) araçla birlikte kendiliğinden kurulur.</p>
 <div class="admonition note">

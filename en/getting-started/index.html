@@ -2216,7 +2216,9 @@ pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"torc
 <span class="c1"># then download the model once (about 425 MB); analyze never downloads it</span>
 hf<span class="w"> </span>download<span class="w"> </span>dbmdz/bert-base-turkish-cased<span class="w"> </span>config.json<span class="w"> </span>dbmdz_bert-base-turkish-cased.json<span class="w"> </span>model.safetensors<span class="w"> </span>tokenizer_config.json<span class="w"> </span>vocab.txt<span class="w"> </span>--revision<span class="w"> </span>b6e1de16c983e0f2c70664591ea3f22810072608
 </code></pre></div>
-<p>The <code>[all]</code> extra installs wordfreq only, not the BERTurk packages; they are in <code>[berturk]</code>.
+<p>Extras: <code>[lexical_freq]</code> installs wordfreq, <code>[berturk]</code> installs torch and transformers
+(about 750 MB), and <code>[all]</code> installs both. The BERTurk model is still downloaded separately,
+as shown above.
 Without the packages or the model, <code>berturk_similarity</code> and <code>kalyoncu_coherence</code> are <code>nan</code> with a
 <code>MissingDependencyWarning</code>, and <code>tfidf_similarity</code> is still measured.</p>
 <p>Akana (the Turkish morphological analyzer) is installed automatically with the tool.</p>
