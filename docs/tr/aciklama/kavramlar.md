@@ -296,7 +296,8 @@ biçimde sayar.
   (aşağıdaki tablo);
 - **sözdizimsel öznitelikler** (`syntactic`) spaCy'nin türcelerini ve ayrıştırıcısının (İng.
   *parser*) bulduğu tümceleri kullanır. Bağımlılık ölçüleri (`arc_len_mean`, `parse_depth_mean`,
-  `head_final_ratio`) bağımlılık ağacından hesaplanır. Her ağacın yalnız bir kökü vardır
+  `head_final_ratio`, `ov_ratio`, `subordinate_clauses_per_sent`, `coordinate_clauses_per_sent`)
+  bağımlılık ağacından hesaplanır. Her ağacın yalnız bir kökü vardır
   (Robinson 1970 s.260). Bu yüzden aracın bir tümcesi ayrıştırıcıda iki ağaç olabilir
   (`Kalabalık dağıldı... ama kimse eve gitmedi.`).
 

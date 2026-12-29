@@ -299,7 +299,8 @@ Two kinds of feature do not use this rule:
 - some **readability formulas** follow the counting their own source prescribes
   (table below);
 - the **syntactic features** (`syntactic`) use spaCy's tokens and the sentences its parser
-  finds. The dependency measures (`arc_len_mean`, `parse_depth_mean`, `head_final_ratio`) are
+  finds. The dependency measures (`arc_len_mean`, `parse_depth_mean`, `head_final_ratio`,
+  `ov_ratio`, `subordinate_clauses_per_sent`, `coordinate_clauses_per_sent`) are
   computed on the dependency tree. Each tree has only one root (Robinson 1970 p.260). So one
   sentence of the tool can be two trees for the parser
   (`Kalabalık dağıldı... ama kimse eve gitmedi.`).
