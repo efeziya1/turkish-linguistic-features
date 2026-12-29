@@ -37,18 +37,15 @@ hide:
 # Feature reference
 
 Every feature the library can produce, grouped as it is grouped in the code.
-This page is **generated from the registry**, so it cannot fall out of step
-with what `describe_feature()` returns.
+The information is always the same as what `describe_feature()` returns.
 
 **Reading the columns**
 
 | Column | Meaning |
 |---|---|
 | Key | The `dict` key `analyze()` returns |
-| Description | One-sentence definition |
-| Interpretation | What a value says about the text, from the source; empty where the description already says it |
-| Formula | The computation, written with the symbols below |
-| Requires | Minimum data needed; below it the feature returns `nan`. A "word" is the library's default word ([Concepts](../en/explanation/concepts.md#word)) |
+| Description | One-sentence definition. The lighter text below it says what a value tells about the text, where the source gives this |
+| Formula | The computation, written with the symbols below. "Requires" is the minimum data needed; below it the feature returns `nan`. Longer rules open under "Counting rules" and "Also requires". A "word" is the library's default word ([Concepts](../en/units/words.md)) |
 | Source | Short citation. `—` means it is not a named measure from the literature |
 
 **Symbols in formulas**
@@ -76,8 +73,8 @@ A symbol used in one formula only is defined at the end of that formula. Another
 feature's value is written with its key (`gini_coef`). Every logarithm is natural (`ln`),
 except where `log10` is written.
 What counts as a word and as a type for a feature is given by
-`describe_feature(key)["definitions"]`. Some features count types as lemmas:
-[which ones and why](../en/explanation/concepts.md#counting-unit-of-the-diversity-measures).
+`describe_feature(key)["definitions"]`. Some features count `book` and `books` as one word
+([which ones and why](../en/units/words.md#counting-unit-of-the-diversity-measures)).
 
 Whether a feature's number has been checked against the number its source
 published is a separate question — see the
@@ -111,11 +108,53 @@ def _siralama(ad: str) -> tuple[str, str]:
     return _sade(ad.split(" ")[0].rstrip(",")), _sade(BIBLIOGRAPHY[ad])
 
 
+def _alt_satir(metin: str) -> str:
+    """Hücrenin altına, daha açık renkle yazılan bilgi (``extra.css``, ``.cell-note``)."""
+    return f'<br><span class="cell-note">{metin}</span>'
+
+
+# Bu uzunluğu (karakter) aşan metnin yalnız ilk parçası hücrede kalır, gerisi kutuya girer.
+UZUN_FORMUL, UZUN_SART = 200, 100
+
+
+def _bol(metin: str, sinir: int) -> tuple[str, list[str]]:
+    """Uzun metni ``"; "`` ayracından böler: (hücrede kalan ilk parça, kutunun maddeleri)."""
+    if len(metin) <= sinir:
+        return metin, []
+    ilk, *kalan = metin.split("; ")
+    return ilk, kalan
+
+
+def _kutu(baslik: str, maddeler: list[str]) -> str:
+    """Tıklayınca açılan madde listesi (``extra.css``, ``.cell-more``); madde yoksa boş."""
+    if not maddeler:
+        return ""
+    liste = "".join(f"<li>{m}</li>" for m in maddeler)
+    return f'<details class="cell-more"><summary>{baslik}</summary><ul>{liste}</ul></details>'
+
+
+def _yorum(metin: str | None) -> str:
+    """Açıklamanın altındaki yorum; sınıf düzeylerinin listesi (LIX, RIX) kutuya girer."""
+    if not metin:
+        return ""
+    if metin.count(" grade ") > 5:
+        return _kutu("Grade levels", metin.split(", "))
+    return _alt_satir(metin)
+
+
 def _satir(anahtar: str) -> str:
+    """Dört sütun: yorum açıklamanın, gereken en az veri formülün altında."""
     d = describe_feature(anahtar)
     kunye = d["citation"] or "—"
-    return (f"| `{d['key']}` | {d['description']} | {d['interpretation'] or ''} "
-            f"| `{d['formula']}` | {d['requires']} | {kunye} |\n")
+    yorum = _yorum(d["interpretation"])
+    formul, kurallar = _bol(d["formula"], UZUN_FORMUL)
+    sart, ek_sartlar = _bol(d["requires"], UZUN_SART)
+    kural_kutusu = _kutu("Counting rules", kurallar)
+    sart_satiri = f'<span class="cell-note">Requires: {sart}</span>'
+    kapali = " (off by default)" if any("off by default" in e for e in ek_sartlar) else ""
+    return (f"| `{d['key']}` | {d['description']}{yorum} "
+            f"| `{formul}`{kural_kutusu or '<br>'}{sart_satiri}"
+            f"{_kutu('Also requires' + kapali, ek_sartlar)} | {kunye} |\n")
 
 
 def _dil_notu() -> str:
@@ -144,7 +183,7 @@ def uret() -> str:
         else:
             sayi = str(n)
         p.append(f"| `{g}` | {sayi} | {etiket} |\n")
-    p.append("\n`morphological_akana` and `cohesion` are produced for Turkish only. " + _dil_notu() + "\n\n")
+    p.append("\n`morphological_akana` and `cohesion` are produced for Turkish only, and so are `berturk_unpredictability` and `gpt2_surprisal` in `lexical`. " + _dil_notu() + "\n\n")
 
     for g, etiket in GROUP_LABELS.items():
         anahtarlar = STATIC_GROUP_KEYS.get(g, ())
@@ -161,8 +200,8 @@ def uret() -> str:
                          f"`{onek}`. The description, formula and requirement "
                          f"below are stated at the group level, not per key.\n\n")
             if ornek:
-                p.append("| Key | Description | Interpretation | Formula | Requires | Source |\n")
-                p.append("|---|---|---|---|---|---|\n")
+                p.append("| Key | Description | Formula | Source |\n")
+                p.append("|---|---|---|---|\n")
                 p.append(_satir(ornek).replace(f"`{ornek}`",
                                                f"`{onek}…`"))
                 p.append("\n")
@@ -174,8 +213,8 @@ def uret() -> str:
             continue
         p.append(_baslik(g, etiket))
         p.append(f"{len(anahtarlar)} keys.\n\n")
-        p.append("| Key | Description | Interpretation | Formula | Requires | Source |\n")
-        p.append("|---|---|---|---|---|---|\n")
+        p.append("| Key | Description | Formula | Source |\n")
+        p.append("|---|---|---|---|\n")
         for k in anahtarlar:
             p.append(_satir(k))
 

@@ -80,7 +80,8 @@ _COHESION = ("tfidf_similarity", "berturk_similarity", "kalyoncu_coherence")
 
 ONLY_LANGUAGE: dict[str, str] = {
     **dict.fromkeys(("atesman", "bezirci_yilmaz", "cetinkaya_uzun", "dagdeviren_kucuktepe")
-                    + _BEZIRCI_H + _KALYONCU + _COHESION, "tr"),
+                    + _BEZIRCI_H + _KALYONCU + _COHESION
+                    + ("berturk_unpredictability", "gpt2_surprisal"), "tr"),
     **dict.fromkeys(("flesch_reading_ease", "flesch_kincaid_grade", "smog",
                      "polysyllabic_word_ratio", "ari", "coleman_liau", "lix", "rix"), "en"),
 }
@@ -154,6 +155,8 @@ GROUP_SENTENCE: dict[str, str | None] = {"sentence": "default", "syntactic": "sp
 FEATURE_SENTENCE: dict[str, str | None] = {
     "sents_per_para_mean": "default",
     "posdiv": "default",
+    "berturk_unpredictability": "default",
+    "gpt2_surprisal": "default",
     "sent_syllable_mean": "default",
     "atesman": "default", "bezirci_yilmaz": "default", "cetinkaya_uzun": "cetinkaya",
     "dagdeviren_kucuktepe": "default",
@@ -218,6 +221,7 @@ TERMS: dict[str, tuple[dict[str, str | None], dict[str, str | None]]] = {
          "cohesion": PER_LANGUAGE},
         {**_hepsi(PER_LANGUAGE, _TYPE_LEMMA), "word_len_mean": None, "word_letter_mean": None,
          "word_count": None, "lexical_density": None,
+         "berturk_unpredictability": None, "gpt2_surprisal": None,
          # Zipf ölçüleri frequency_structure'da ama sözcük biçimi sayar (2026-10-26, Efe).
          **_hepsi("lowercase_surface", ("zipf_exponent", "zipf_r2", "zipf_mandelbrot_q",
                                         "zipf_mandelbrot_s", "brevity_b", "brevity_b_window")),

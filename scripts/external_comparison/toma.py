@@ -315,7 +315,8 @@ def main() -> None:
     bag: dict[str, dict[str, float]] = {}
     if a.cohesion:
         import numpy as np
-        X = [tlf.analyze(m, lang="tr", groups=["cohesion"], warn=False) for m in metinler]
+        X = [tlf.analyze(m, lang="tr", groups=["cohesion"], warn=False,
+                         params=tlf.FeatureParams(berturk=True)) for m in metinler]
         for anahtar, sutun in (("tfidf_similarity", "TFIDF"), ("berturk_similarity", "BERT"),
                                ("kalyoncu_coherence", "BAG_TUT")):
             tam = [(u, x) for u, x in ((sayi(k[sutun]), sayi(x[anahtar]))

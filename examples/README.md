@@ -9,13 +9,13 @@ scripts are in Turkish.
 |---|---|---|
 | `01_hizli_baslangic.py` | How do I get the numbers for a single text? | [Tutorial](../docs/en/getting-started.md) |
 | `02_korpus_analizi.py` | How do I turn a folder into a CSV file? | [Export a corpus to CSV](../docs/en/how-to/corpus.md) |
-| `03_duzenleme_oncesi_sonrasi.py` | What did editing change? | [Compare two versions](../docs/en/how-to/comparison.md) |
-| `04_matrisi_sakla.py` | How do I run the expensive step only once? | [Split a text into segments](../docs/en/how-to/segmenting.md) |
-| `05_cumle_ritmi.py` | Do the labels differ in how their sentence lengths are distributed? | [Export a corpus to CSV](../docs/en/how-to/corpus.md) |
+| `03_duzenleme_oncesi_sonrasi.py` | What did editing change? | [Usage examples](../docs/en/examples.md) |
+| `04_matrisi_sakla.py` | How do I run the long analysis only once? | [Split a text into segments](../docs/en/how-to/segmenting.md) |
+| `05_cumle_ritmi.py` | Do the authors or genres differ in sentence length? | [Usage examples](../docs/en/examples.md) |
 | `06_esik_kalibrasyonu.py` | How do I derive the short/long sentence threshold from my own corpus? | [Threshold calibration](../docs/threshold-calibration.md) |
 | `07_nan_haritasi.py` | How short can my text be? | [What NaN means](../docs/en/explanation/nan.md) |
 | `08_tekrarlanabilirlik.py` | Will the same text give the same numbers tomorrow? | [Change the thresholds](../docs/en/how-to/parameters.md) |
-| `09_uzunluk_duyarliligi.py` | Which richness measure does not depend on text length? | [Limitations](../docs/en/explanation/limitations.md) |
+| `09_uzunluk_duyarliligi.py` | Which richness measure does not depend on text length? | [Usage examples](../docs/en/examples.md) |
 | `10_kelime_oruntuleri.py` | How do I count a pattern of my own and see what it matched? | [Analyze a single text](../docs/en/how-to/single-text.md) |
 
 ## Running

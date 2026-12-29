@@ -2,74 +2,46 @@
 
 ## Neden gerekli
 
-Sözcüksel zenginlik (İng. *lexical richness*) öznitelikleri **metin uzunluğundan
-etkilenir.** TTR ve `hapax_ratio` metin uzadıkça düşme eğilimindedir. 50.000
-sözcüklük bir romanla 800 sözcüklük bir köşe yazısı aynı tabloda karşılaştırılırsa
-ölçülen şey üslup değil, uzunluk olur. `mattr`, `hdd` ve `msttr` TTR'den
-daha az etkilenir
+Sözcüksel zenginlik (İng. *lexical richness*) öznitelikleri metin uzunluğundan etkilenir. Örneğin tür/türce
+oranı metin uzadıkça düşer. Uzun bir romanla kısa bir köşe yazısı karşılaştırılırsa görülen fark
+üsluptan değil, uzunluktan gelebilir
 ([ölçüm örneği](https://github.com/efeziya1/turkish-linguistic-features/blob/main/examples/09_uzunluk_duyarliligi.py)).
 
-Çözüm: hepsini aynı boya getirmek.
+Çözüm, metinleri aynı boyda parçalara (İng. *segments*) bölmektir:
 
 ```python
 parcalar = tlf.segment_text(metin, segment_size=1000, lang="tr")
 ```
 
-## Parça boyu sözcükle ölçülür
-
-`segment_size`, `analyze`'ın saydığı sözcüğü (İng. *word*) sayar. Bu birim boşlukla ayrılır, kenar
-noktalaması atılır ve en az bir harf ya da rakam içerir. Noktalama sözcük değildir
-([tam tanım](../aciklama/kavramlar.md#sozcuk)). Bu yüzden her parça (İng. *segment*)
-`analyze`'da tam `segment_size` sözcük eder.
+`segment_size` parçadaki sözcük sayısıdır. `unit="char"` verilirse karakter sayısı olur. `lang` metnin
+diliyle aynı olmalıdır. Sözcükler `analyze`'daki gibi sayılır
+([sözcüğün tanımı](../birimler/sozcuk.md)). Parçalar ham metindir. Noktalama, boşluk ve
+satır sonları olduğu gibi kalır.
 
 ## Son parça: `min_fill`
 
-Varsayılan `min_fill=1.0` yalnız **tam** parçaları tutar. Eksik kalan son
-parça atılır. Örneğin 375 sözcüklük bir `metin` 100'lük parçalara bölünürse:
+Metnin sonunda kalan eksik parça atılır. `min_fill` ile tutulabilir. Örneğin 375 sözcüklük bir metin
+100'lük parçalara bölünürse:
 
 ```python
 tlf.segment_text(metin, segment_size=100, lang="tr")                # 3 parça
 tlf.segment_text(metin, segment_size=100, min_fill=0.5, lang="tr")  # 4 parça
 ```
 
-Artık 75 sözcük, yani parçanın %75'i: `1.0` eşiğinin altında, `0.5`'in
-üstündedir.
-
 | `min_fill` | Anlamı |
 |---|---|
-| `1.0` (varsayılan) | Yalnız tam parçalar. En temiz karşılaştırma. |
-| `0.5` | En az yarısı dolu son parça da tutulur. |
-| `0.0` | Kalan son parça ne olursa olsun tutulur. **Uzunluk karşılaştırmasını bozar.** |
+| `1.0` (varsayılan) | Yalnız tam parçalar tutulur |
+| `0.5` | En az yarısı dolu son parça da tutulur |
+| `0.0` | Son parça her durumda tutulur. Uzunluklar eşit olmaz |
 
-!!! warning "Atılan veri sessizce atılır"
+!!! warning "Araç atılan parçayı bildirmez"
 
-    Araç kaç parça attığını söylemez. `min_fill=1.0` ile 1400
-    sözcüklük bir dosyadan `segment_size=1000` ile **tek** parça çıkar; kalan 400
-    sözcük gider. Derlemdeki kısa dosyalar hiç parça
-    üretmeyebilir.
+    Metin `segment_size`'dan kısaysa hiç parça çıkmaz. Böyle metinler tabloda görünmez.
 
-## Derlemde doğrudan kullanmak
+## Derlemde kullanmak
 
-Bir derlemi parçalamak için `analyze_corpus`'a `segment_size` vermek yeter:
-[Derlemi CSV'ye çıkarmak](korpus.md#dosyalar-parcalara-bolerek-cozumlemek).
-
-## Tam imza
+`analyze_corpus`'a `segment_size` verilirse her dosya ayrı ayrı bölünür. Her parça tabloda bir satır olur:
 
 ```python
-segment_text(
-    text: str,
-    segment_size: int = 1000,
-    min_fill: float = 1.0,
-    unit: str = "word",
-    lang: str = "tr",
-) -> list[str]
+satirlar = tlf.analyze_corpus("derlem/", lang="tr", segment_size=1000)
 ```
-
-`lang` metnin diliyle aynı olmalıdır. Varsayılan `"tr"`'dir. Sözcük kuralı iki dilde aynıdır; tek
-fark Türkçedeki sıra sayısıdır. `3. kat`'taki `3.` tek sözcüktür. İngilizce sıra
-sayısını `3rd` diye yazdığı için bu kurala gerek duymaz.
-
-Parça içeriği **ham metin dilimidir**, yeniden birleştirilmiş sözcük listesi
-değildir. Yani noktalama, boşluk ve satır sonları olduğu gibi kalır.
-
-`unit="char"` parça boyunu ham karakterle ölçer.

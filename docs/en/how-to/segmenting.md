@@ -2,73 +2,46 @@
 
 ## Why it matters
 
-Lexical richness features are **sensitive to text length**. TTR and
-`hapax_ratio` tend to fall as a text gets longer. Put a 50,000-word novel
-and an 800-word column in the same table, and what you measure is not style but length. `mattr`, `hdd` and `msttr` are less
-sensitive than TTR
+Lexical richness features depend on text length. The type-token ratio, for example, falls as a text gets
+longer. When a long novel is compared with a short column, the difference may come from length, not
+style
 ([measured example](https://github.com/efeziya1/turkish-linguistic-features/blob/main/examples/09_uzunluk_duyarliligi.py)).
 
-The fix is to bring everything to the same size.
+The fix is to split the texts into segments of the same size:
 
 ```python
 segments = tlf.segment_text(text, segment_size=1000, lang="en")
 ```
 
-## Segment size is measured in words
-
-`segment_size` counts the word `analyze` counts: a whitespace-separated piece with
-edge punctuation stripped, containing a letter or digit. Punctuation is not a
-word ([full definition](../explanation/concepts.md#word)). So each segment is exactly
-`segment_size` words in `analyze`.
+`segment_size` is the number of words in a segment, or the number of characters with `unit="char"`. `lang`
+must match the language of the text. Words are counted as in `analyze`
+([the word definition](../units/words.md)). Segments are raw text. Punctuation, whitespace
+and line breaks stay as they are.
 
 ## The last segment: `min_fill`
 
-The default `min_fill=1.0` keeps only **full** segments. A short remainder
-is discarded. For example, a 375-word `text` split into segments of 100 words:
+An incomplete segment at the end of the text is dropped. `min_fill` can keep it. For example, when a
+375-word text is split into segments of 100 words:
 
 ```python
-tlf.segment_text(text, segment_size=100, lang="en")                # 3
-tlf.segment_text(text, segment_size=100, min_fill=0.5, lang="en")  # 4
+tlf.segment_text(text, segment_size=100, lang="en")                # 3 segments
+tlf.segment_text(text, segment_size=100, min_fill=0.5, lang="en")  # 4 segments
 ```
-
-The remainder is 75 words, 75% of a segment: below the `1.0` threshold,
-above `0.5`.
 
 | `min_fill` | Meaning |
 |---|---|
-| `1.0` (default) | Full segments only. The cleanest comparison. |
-| `0.5` | Also keep a last segment that is at least half full. |
-| `0.0` | Keep whatever is left. **Breaks length comparability.** |
+| `1.0` (default) | Only full segments are kept |
+| `0.5` | A last segment that is at least half full is kept too |
+| `0.0` | The last segment is always kept. Lengths are then not equal |
 
-!!! warning "Discarded data is discarded silently"
+!!! warning "The tool does not report dropped segments"
 
-    The library does not tell you how many segments it dropped. With
-    `min_fill=1.0` and `segment_size=1000`, a 1400-word file yields **one**
-    segment and the remaining 400 words are gone. Short files in your corpus may
-    produce no segments at all.
+    A text shorter than `segment_size` gives no segment at all. Such texts do not appear in the table.
 
-## Use it directly on a corpus
+## Use it on a corpus
 
-To segment a corpus, just pass `segment_size` to `analyze_corpus`:
-[Export a corpus to CSV](corpus.md#split-files-into-segments).
-
-## Full signature
+With `segment_size`, `analyze_corpus` splits each file separately. Each segment becomes a row of the table:
 
 ```python
-segment_text(
-    text: str,
-    segment_size: int = 1000,
-    min_fill: float = 1.0,
-    unit: str = "word",
-    lang: str = "tr",
-) -> list[str]
+rows = tlf.analyze_corpus("corpus/", lang="en", segment_size=1000)
 ```
-
-`lang` must match the text. It defaults to `"tr"`. The word rule is the same in both
-languages; the only difference is the Turkish ordinal: the `3.` of `3. kat` is one word.
-English writes ordinals as `3rd`, so it needs no such rule.
-
-A segment's content is a **slice of the raw text**, not a re-joined word
-list. Punctuation, whitespace and line breaks survive unchanged.
-
-`unit="char"` measures the segment size in raw characters.

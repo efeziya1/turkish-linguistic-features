@@ -6,7 +6,7 @@ döndürür: ne ölçtüğü, nasıl hesaplandığı, hangi ölçekte olduğu, h
 kadar metin gerektirdiği ve künyesi. Kullanıcı üç ayrı sözlüğe bakmak zorunda
 kalmasın diye tek giriş noktası budur.
 
-Taban şema **TR 263 · EN 210**: 239 statik anahtardan dile özgü olanlar (TR 231, EN 178)
+Taban şema **TR 265 · EN 210**: 241 statik anahtardan dile özgü olanlar (TR 233, EN 178)
 + iki dilde aynı 32 ``char_*``.
 ``custom_ngrams`` istenmedikçe anahtar üretmez, bu yüzden toplama girmez.
 15 grup = 13 statik + 2 önekle eşleşen: ``chars`` (her zaman aynı 32 harf) ve
@@ -80,6 +80,7 @@ STATIC_GROUP_KEYS: dict[str, tuple[str, ...]] = {
         'entropy', 'yule_k', 'simpson_d', 'brunet_w', 'hapax_ratio', 'hapax_token_ratio',
         'vocd_d', 'hdd', 'msttr', 'noun_variation', 'verb_variation', 'adj_variation',
         'adv_variation', 'wordfreq_mean', 'wordfreq_rare_ratio', 'lexical_density',
+        'berturk_unpredictability', 'gpt2_surprisal',
     ),
     "frequency_structure": (
         'h_point', 'vocab_richness_r1', 'vocab_richness_r4', 'repeat_rate', 'rr_mcintosh',
@@ -217,6 +218,8 @@ FEATURE_INPUTS: dict[str, tuple[str, ...]] = {
     "wordfreq_mean": _LEMMA + ("morpheme_lists",),
     "wordfreq_rare_ratio": _LEMMA + ("morpheme_lists",),
     "lexical_density": _ETIKET,
+    "berturk_unpredictability": _CUMLE,
+    "gpt2_surprisal": _CUMLE,
     # frequency_structure: Zipf ölçüleri sözcük biçimi sıklığından (lemma değil)
     "zipf_exponent": _METIN,
     "zipf_r2": _METIN,
@@ -326,6 +329,8 @@ FEATURE_SCALES: dict[str, str] = {
     "heaps_beta": "score",            # kırpılmıyor, 1'i aşabilir (2026-09-17)
     "heaps_k": "score",               # üst sınırı yok (2026-11-27)
     "wordfreq_mean": "score",
+    "berturk_unpredictability": "nats",
+    "gpt2_surprisal": "nats",
     # frequency_structure
     "zipf_exponent": "score",
     "zipf_mandelbrot_q": "score",
@@ -381,8 +386,9 @@ FEATURE_SCALES: dict[str, str] = {
 
 # ── ayarlar ───────────────────────────────────────────────────────────
 
-# Anahtar → değeri değiştiren ``FeatureParams`` alanları. Listede olmayan
-# anahtar için ``describe_feature`` boş tuple döndürür: ayarlanamaz demektir.
+# Anahtar → değeri değiştiren ``FeatureParams`` alanları. ``sentence_rule`` burada yazılmaz:
+# ``_params`` onu tümce tanımından türetir (2026-12-29, Efe). ``describe_feature`` boş tuple
+# döndürürse öznitelik ayarlanamaz demektir.
 FEATURE_PARAMS: dict[str, tuple[str, ...]] = {
     "mattr": ("mattr_window",),
     "mtld": ("mtld_threshold", "mtld_min_tokens"),
@@ -404,10 +410,20 @@ FEATURE_PARAMS: dict[str, tuple[str, ...]] = {
     **dict.fromkeys(("kalyoncu_ttr", "kalyoncu_k1", "kalyoncu_k2", "kalyoncu_k3"),
                     ("kalyoncu_ttr_window",)),
     **dict.fromkeys(("berturk_similarity", "kalyoncu_coherence"), ("berturk",)),
+    "berturk_unpredictability": ("berturk_unpredictability",),
+    "gpt2_surprisal": ("gpt2_surprisal",),
     "entity_variety_window": ("entity_window",),
     "long_word_ratio": ("long_word_min_letters",),
     "wordfreq_rare_ratio": ("rare_word_max_zipf",),
 }
+
+
+def _params(key: str, definitions: dict[str, Any]) -> tuple[str, ...]:
+    """Özniteliği değiştiren parametreler: tablodakiler ve tümceyi genel kuralla sayan
+    özniteliklerde ``sentence_rule``. Kendi tümce kuralı olanlar (Flesch, RIX, ``syntactic``)
+    ondan etkilenmez."""
+    genel_kural = definitions.get("sentence", {}).get("name") == "default"
+    return FEATURE_PARAMS.get(key, ()) + (("sentence_rule",) if genel_kural else ())
 
 
 # ── künye ─────────────────────────────────────────────────────────────
@@ -531,7 +547,7 @@ def describe_feature(key: str, lang: str | None = None) -> FeatureDescription:
         ``references``, ``definitions``.
         ``interpretation`` says what a value means for the text (higher = …, score levels,
         grade levels), from the cited source; ``None`` where the description already says it
-        or the source gives no reading (2026-12-03, Efe).
+        or the source gives no reading.
         ``definitions`` = ``{terim: {"name", "source", "description"}}``: formülün
         kullandığı terimlerin (``sentence``, ``word``, ``syllable``…) tlf'deki tanımı,
         kuralı kimin koyduğu (``tlf``, ``spacy``, ``akana``, ``textstat``,
@@ -566,6 +582,7 @@ def describe_feature(key: str, lang: str | None = None) -> FeatureDescription:
     True
     """
     grup = get_group(key)                      # KeyError'ı o fırlatır
+    definitions = definitions_of(key, grup, lang)
     return {
         "key": key,
         "group": grup,
@@ -580,9 +597,9 @@ def describe_feature(key: str, lang: str | None = None) -> FeatureDescription:
         # `scale` makine tarafından okunuyor.
         "scale": FEATURE_SCALES.get(key) or GROUP_SCALES[grup],
         "inputs": FEATURE_INPUTS.get(key) or GROUP_INPUTS[grup],
-        "params": FEATURE_PARAMS.get(key, ()),
+        "params": _params(key, definitions),
         "requires": FEATURE_REQUIRES.get(key) or FEATURE_REQUIRES[grup],
         "citation": _citation(key),
         "references": _references(_citation(key)),
-        "definitions": definitions_of(key, grup, lang),
+        "definitions": definitions,
     }

@@ -20,8 +20,6 @@ import pytest
 
 import turkish_linguistic_features as tlf
 
-from .conftest import berturk_kurulu
-
 # ── texts ─────────────────────────────────────────────────────────────
 
 TR_TUMCELER = [
@@ -191,11 +189,9 @@ def test_long_text_fills_most_keys():
     ``dagdeviren_kucuktepe`` is NaN above 275 words by design (Bağcı Dağdeviren 2024 p.53;
     2026-12-22, Efe); the medium text (243 words) checks its range.
 
-    ``berturk_similarity`` and ``kalyoncu_coherence`` need the optional ``berturk`` extra and
-    the downloaded model. CI installs neither, so there exactly these two are NaN as well."""
-    beklenen = {"dagdeviren_kucuktepe"}
-    if not berturk_kurulu():
-        beklenen |= {"berturk_similarity", "kalyoncu_coherence"}
+    The four features that need a language model are off by default (2026-12-29, Efe)."""
+    beklenen = {"dagdeviren_kucuktepe", "berturk_similarity", "kalyoncu_coherence",
+                "berturk_unpredictability", "gpt2_surprisal"}
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
         oz = tlf.analyze(TR_METINLER["uzun"])

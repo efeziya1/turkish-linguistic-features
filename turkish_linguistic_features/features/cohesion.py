@@ -117,26 +117,21 @@ def berturk_girdileri(raw_text: str, birimler: Sequence[tuple[str, bool, int, in
     return [" ".join(p) for p in parcalar]
 
 
-_MODEL: tuple[Any, Any] | None = None
+def model_yukle(sinif: str, ad: str, surum: str, atlanan: str,
+                indirme: str) -> tuple[Any, Any] | None:
+    """(tokenizer, model) ya da None; paket ya da model yoksa ``atlanan``ın adıyla uyarır.
 
-
-def _berturk() -> tuple[Any, Any] | None:
-    """(tokenizer, model) ya da None; yoksa uyarır. Model süreç başına bir kez yüklenir.
-
-    Bulunamayan paket ya da model önbelleğe alınmaz: kullanıcı kurup indirdikten sonra aynı
-    süreçte de çalışır. Ağa çıkılmaz (``local_files_only``).
+    ``sinif`` transformers'ın model sınıfı (``AutoModelForMaskedLM``). Ağa çıkılmaz
+    (``local_files_only``); model kendiliğinden inmez, uyarı ``indirme`` komutunu gösterir.
     """
-    global _MODEL
-    if _MODEL is not None:
-        return _MODEL
     try:
         import torch  # noqa: F401
         import transformers
     except ImportError as hata:
         paket = "torch" if hata.name == "torch" else "transformers"
-        uyar_eksik_bagimlilik(paket, "berturk_similarity and kalyoncu_coherence")
+        uyar_eksik_bagimlilik(paket, atlanan)
         return None
-    # Yükleme sessiz: kullanılmayan MLM ağırlıkları uyarısı ve "Loading weights" çubuğu
+    # Yükleme sessiz: kullanılmayan ağırlıkların uyarısı ve "Loading weights" çubuğu
     # basılmaz; kullanıcının transformers ayarları sonra geri konur.
     gunluk = transformers.utils.logging
     seviye, cubuk = gunluk.get_verbosity(), gunluk.is_progress_bar_enabled()
@@ -144,18 +139,34 @@ def _berturk() -> tuple[Any, Any] | None:
     gunluk.disable_progress_bar()
     try:
         tok = transformers.AutoTokenizer.from_pretrained(
-            BERTURK_MODEL, revision=BERTURK_REVISION, local_files_only=True)
-        model = transformers.AutoModel.from_pretrained(
-            BERTURK_MODEL, revision=BERTURK_REVISION, local_files_only=True).eval()
+            ad, revision=surum, local_files_only=True)
+        model = getattr(transformers, sinif).from_pretrained(
+            ad, revision=surum, local_files_only=True).eval()
     except OSError:
-        uyar_eksik_model(BERTURK_MODEL, "berturk_similarity and kalyoncu_coherence",
-                         BERTURK_INDIRME)
+        uyar_eksik_model(ad, atlanan, indirme)
         return None
     finally:
         gunluk.set_verbosity(seviye)
         if cubuk:
             gunluk.enable_progress_bar()
-    _MODEL = (tok, model)
+    return tok, model
+
+
+_MODEL: tuple[Any, Any] | None = None
+
+
+def _berturk(atlanan: str = "berturk_similarity and kalyoncu_coherence"
+             ) -> tuple[Any, Any] | None:
+    """BERTurk'ün (tokenizer, model) ikilisi ya da None (``model_yukle``). Süreç başına bir kez yüklenir.
+
+    Bulunamayan paket ya da model önbelleğe alınmaz: kullanıcı kurup indirdikten sonra aynı
+    süreçte de çalışır. Maskeli dil modelidir: benzerlik gövdesini (``model.bert``),
+    ``berturk_unpredictability`` sözcük olasılıklarını veren başını da kullanır.
+    """
+    global _MODEL
+    if _MODEL is None:
+        _MODEL = model_yukle("AutoModelForMaskedLM", BERTURK_MODEL, BERTURK_REVISION, atlanan,
+                             BERTURK_INDIRME)
     return _MODEL
 
 
@@ -182,7 +193,7 @@ def berturk_benzerligi(girdiler: Sequence[str]) -> float:
             yigin = sira[a:a + _YIGIN]
             kodlu = tok([girdiler[i] for i in yigin], padding=True, truncation=True,
                         max_length=_EN_COK_PARCA, return_tensors="pt")
-            for i, vektor in zip(yigin, model(**kodlu).last_hidden_state[:, 0], strict=True):
+            for i, vektor in zip(yigin, model.bert(**kodlu).last_hidden_state[:, 0], strict=True):
                 vektorler[i] = vektor
     v = torch.nn.functional.normalize(torch.stack(vektorler), dim=1)
     return float((v[:-1] * v[1:]).sum(dim=1).mean())
@@ -190,13 +201,13 @@ def berturk_benzerligi(girdiler: Sequence[str]) -> float:
 
 def cohesion_features(raw_text: str, birimler: Sequence[tuple[str, bool, int, int]],
                       sentences: list[list[str]], lemmas: list[str],
-                      berturk: bool = True) -> dict[str, float]:
+                      berturk: bool = False) -> dict[str, float]:
     """Üç anahtar; değerler 4 basamağa yuvarlanır, puan yuvarlanmamış benzerliklerden.
 
     ``sentences`` tümce başına sözcükler (``WordView.sentences``), ``lemmas`` sözcük başına
     sözlükbirim (``WordView.lemmas``), ``birimler`` ``word_units``'in sözcükleri; üçü aynı
     sözcük sırasındadır. Sözcüksüz tümce (yalnız ``?`` ya da ``...``) sayılmaz, ``sent_count``
-    gibi. İkiden az tümce varsa üçü de NaN. ``berturk`` False ise (``FeatureParams.berturk``)
+    gibi. İkiden az tümce varsa üçü de NaN. ``berturk`` False ise (varsayılan)
     BERTurk ve puan NaN, paket ve model hiç aranmaz, uyarı da çıkmaz.
     """
     sozcuklu = [len(t) for t in sentences if t]

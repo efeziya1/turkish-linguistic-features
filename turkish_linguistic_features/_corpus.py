@@ -70,7 +70,7 @@ def analyze_corpus(path: str | Path, lang: str = "tr",
     show_progress
         Parça sayacı yazdırılsın mı: ``[12/87] Başlık #3`` (kaynak adı, uzantısız;
         ``#`` parça numarası). ``segment_size`` verilmediyse parça numarası yazılmaz:
-        ``[12/87] Başlık`` (2026-12-10, Efe).
+        ``[12/87] Başlık``.
         Varsayılan ``False`` — kütüphane kendiliğinden ekrana yazmaz.
 
         ``analyze()``'a **her zaman** ``show_progress=False`` geçilir:

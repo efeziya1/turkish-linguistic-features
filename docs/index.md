@@ -1,14 +1,14 @@
 # turkish-linguistic-features
 
-Türkçe metinden **263**, İngilizce metinden **210 nicel dilbilimsel öznitelik**
-çıkarır. Her özniteliğin formülü yazılıdır; Türkçedeki 263 özniteliğin 246'sı,
+Türkçe metinden **265**, İngilizce metinden **210 nicel dilbilimsel öznitelik**
+çıkarır. Her özniteliğin formülü yazılıdır; Türkçedeki 265 özniteliğin 248'i,
 İngilizcedeki 210 özniteliğin 193'ü alanyazında bir kaynağa dayanır, geri
 kalanı yalın tanımdır (örneğin tirenin noktalama işaretleri içindeki payı).
 [Doğrulama raporu](dogrulama-raporu.md), hangilerinin kaynağın yayımladığı bir
 sayıyla karşılaştırıldığını gösterir.
 
-Extracts 263 quantitative linguistic features from Turkish text and 210 from
-English. Every feature has its formula written out; 246 of the Turkish features
+Extracts 265 quantitative linguistic features from Turkish text and 210 from
+English. Every feature has its formula written out; 248 of the Turkish features
 and 193 of the English ones cite a source in the literature, and the rest are
 plain definitions (such as the dash's share of punctuation marks). The
 [verification report](verification-report.md) shows which ones have been
@@ -40,9 +40,10 @@ oz["atesman"]         # 89.355  (Ateşman 1997 okunabilirlik)
 
     Installation, tutorial, how-to guides, concepts and limitations.
 
-- **[Başvuru · Reference →](reference/index.md)**
+- **[Python API →](reference/api.md)**
 
-    İki dilin bütün özniteliklerinin tam listesi ve Python'dan çağrılan adlar (İngilizce).
+    Python'dan çağrılan işlevler, parametreleri ve hataları (İngilizce). · Functions, parameters and
+    errors.
 
 - **[Doğrulama · Verification →](dogrulama-raporu.md)**
 
@@ -70,28 +71,3 @@ oz["atesman"]         # 89.355  (Ateşman 1997 okunabilirlik)
     - **It does not identify authors.** It produces *input* for authorship attribution and does
       not make the decision.
     - **It works only for Turkish and English.** `lang` takes only `"tr"` and `"en"`.
-
-## Sayılar · Numbers
-
-| | Türkçe · Turkish (TR) | İngilizce · English (EN) |
-|---|---:|---:|
-| Öznitelik · Features | 263 | 210 |
-| Künyesi olan öznitelik · With a citation | 246 | 193 |
-| Künyesi olmayan, yalın tanım · Plain definition, no citation | 17 | 17 |
-| Yayımlanmış bir örnekle sınanan öznitelik · Tested against a published example | 43 | 38 |
-| — örtüşen (✅) · matching | 43 | 36 |
-| — tolerans dışında, nedeni açıklanmış (🟡) · outside the tolerance, reason documented | 0 | 2 |
-| Yayımlanmış örnek bulunamadığı için sınanamayan öznitelik (🔍) · Not tested, no published example found | 112 | 102 |
-| Künyesi olan ama doğrulama adayı olmayan öznitelik (⚫ 🔧 📐) · Cited, not a verification candidate | 91 | 53 |
-
-Bir öznitelik, mümkün olduğunda birden çok yayımlanmış örnekle sınanmıştır. Kaynakçada 75 eser
-var (iki dil için tek kaynakça). Künye, formülün kaynağını sayfa ve formül numarasıyla verir.
-Doğrulama raporu ise aracın sonucunu, kaynağın aynı girdi için yayımladığı sonuçla karşılaştırır.
-İkisinin farkı ve raporun nasıl okunacağı [Doğrulama sistemi](tr/aciklama/dogrulama.md)
-sayfasındadır.
-
-Where possible, a feature was tested against more than one published example. The
-bibliography has 75 works (one bibliography for both languages). A citation gives the source
-of a formula, with page and equation number. The verification report compares the tool's
-result with the result the source published for the same input. How the two differ and how
-to read the report is explained in [The verification system](en/explanation/verification.md).

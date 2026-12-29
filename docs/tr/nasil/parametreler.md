@@ -2,12 +2,8 @@
 
 Bazı ölçüler bir pencere boyu, eşik (İng. *threshold*) ya da örneklem sayısı kullanır. Bunlara
 parametre (İng. *parameter*) denir. Değerleri sonucu etkiler ve her metne aynı değer uymaz.
-Sözgelimi MATTR için Covington ve McFall (2010, s.97) biçem çözümlemelerinde 500 sözcüklük bir
-pencere önerir. Bu kadar büyük bir pencereyle kısa metinler ölçülemez. Araçta varsayılan pencere,
-dil öğrenimi araştırmalarında yaygın olan 50 sözcüktür (Bestgen 2023, s.5). Uzun metinlerle
-çalışan kullanıcı pencereyi büyütebilir.
 
-Parametreler `FeatureParams` ile verilir; araçta 27 parametre var ve hepsi değiştirilebilir.
+Parametreler `FeatureParams` ile verilir; araçta 29 parametre var ve hepsi değiştirilebilir.
 
 ## Kullanım
 
@@ -24,96 +20,82 @@ print(oz["short_sent_ratio"])
 1.0
 ```
 
-Metnin tümceleri 2, 2 ve 7 sözcüktür. Kısa tümce, eşikten az sözcüklü tümcedir. Varsayılan eşik
-5 olduğu için iki tümce kısa sayılır ve `short_sent_ratio` 0.666667 çıkar. Eşik 10 yapılınca 7
-sözcüklük tümce de kısa sayılır. Üç tümcenin üçü de kısadır, değer 1.0 olur.
+Metnin tümceleri 2, 2 ve 7 sözcüktür. Varsayılan eşik 5 olduğu için ilk iki tümce kısa sayılır. Eşik 10
+yapılınca üçü de kısa sayılır ve değer 1.0 olur.
 
-Verilmeyen alanlar varsayılan değerinde kalır. Yalnızca tümce eşiklerinin varsayılanı dile göre
-değişir. Bu iki eşik, köşe yazıları, meclis konuşmaları ve Vikipedi maddelerindeki tümce
-uzunluklarına göre belirlenmiştir
-([Eşik kalibrasyonu](../../esik-kalibrasyonu.md)).
+Verilmeyen parametreler varsayılan değerinde kalır. Tümce eşiklerinin varsayılanı verilen dil
+parametresine (`lang`) göre değişir ([Eşik kalibrasyonu](../../esik-kalibrasyonu.md)).
 
 ## Bütün alanlar
 
-| Alan | Varsayılan | Etkilediği |
-|---|---|---|
-| `mattr_window` | 50 | `mattr` |
-| `mtld_threshold` | 0.72 | `mtld` |
-| `mtld_min_tokens` | 100 | `mtld` |
-| `hdd_sample_size` | 42 | `hdd` |
-| `msttr_segment_size` | 100 | `msttr` |
-| `vocd_sample_min` | 35 | `vocd_d` |
-| `vocd_sample_max` | 50 | `vocd_d` |
-| `vocd_num_samples` | 100 | `vocd_d` |
-| `vocd_num_runs` | 3 | `vocd_d` |
-| `vocd_min_tokens` | 50 | `vocd_d` |
-| `vocd_random_seed` | 42 | `vocd_d` |
-| `heaps_points` | 20 | `heaps_beta`, `heaps_k`, `heaps_r2` |
-| `brevity_window` | 500 | `brevity_b`, `brevity_b_window` |
-| `brunet_w_a` | 0.172 | `brunet_w` |
-| `brunet_w_b` | 20 | `brunet_w` |
-| `verb_suffix_window` | 10 | `akana_verb_suffix_diversity` |
-| `verb_suffix_num_samples` | 100 | `akana_verb_suffix_diversity` |
-| `verb_suffix_random_seed` | 42 | `akana_verb_suffix_diversity` |
-| `kalyoncu_ttr_window` | 500 | `kalyoncu_ttr`, `kalyoncu_k1`–`kalyoncu_k3` |
-| `long_word_min_letters` | 7 | `long_word_ratio` |
-| `rare_word_max_zipf` | 3.0 | `wordfreq_rare_ratio` |
-| `short_sent_threshold` | TR **5** · EN **9** | `short_sent_ratio` |
-| `long_sent_threshold` | TR **21** · EN **33** | `long_sent_ratio` |
-| `max_parse_depth` | 20 | `parse_depth_mean` |
-| `sentence_rule` | `basic` | tümceye dayanan bütün öznitelikler ([Tümce kuralı](#tumce-kural)) |
-| `berturk` | `True` | `berturk_similarity`, `kalyoncu_coherence` |
-| `entity_window` | 100 | `entity_variety_window` |
+<div class="param-tables" markdown>
 
-`akana_verb_suffix_diversity`, metnin eylemlerinden rastgele 10'ar eylem seçip her seçimde
-kaç farklı biçimbirim görüldüğünü sayar ve bunun ortalamasını verir. Üç `verb_suffix_*` alanı bu
-seçimin boyunu, sayısını ve rastgeleliğin tohumunu belirler.
+### Sözcüksel çeşitlilik
 
-??? warning "Değerlerin uyması gereken kurallar"
+| Alan | Varsayılan | Ne belirler | Etkilediği |
+|---|---|---|---|
+| `mattr_window` | 50 | Kayan pencerenin sözcük sayısı | `mattr` |
+| `mtld_threshold` | 0.72 | Tür/türce oranı bu değere inince yeni bölüm başlar | `mtld` |
+| `mtld_min_tokens` | 100 | Gereken en az sözcük | `mtld` |
+| `hdd_sample_size` | 42 | Örneklemdeki sözcük sayısı | `hdd` |
+| `msttr_segment_size` | 100 | Metnin bölündüğü parçaların sözcük sayısı | `msttr` |
+| `brunet_w_a` | 0.172 | Formüldeki üs | `brunet_w` |
+| `brunet_w_b` | 20 | Tür sayısından çıkarılan sabit | `brunet_w` |
 
-    Değerler `FeatureParams(...)` oluşturulduğu anda denetlenir. Kurallar şunlardır:
+### Rastgele örneklem alan `vocd_d`
 
-    - Pencere ve örneklem boyları ile `max_parse_depth` ve `long_word_min_letters` en az 1 olmalı.
-    - `heaps_points` en az 2 olmalı.
-    - `brunet_w_a` 0'dan büyük, `brunet_w_b` 0 ya da daha büyük bir tam sayı olmalı.
-    - `mtld_threshold` 0 ile 1 arasında olmalı.
-    - `rare_word_max_zipf` 0 ya da daha büyük olmalı, sonsuz olamaz.
-    - `vocd_sample_min`, `vocd_sample_max`'tan büyük olmamalı.
-    - Kısa tümce eşiği uzun tümce eşiğinden büyük olmamalı.
-    - `sentence_rule` `basic` ya da `complex` olmalı.
-    - `berturk` `True` ya da `False` olmalı.
+| Alan | Varsayılan | Ne belirler | Etkilediği |
+|---|---|---|---|
+| `vocd_sample_min` | 35 | En küçük örneklemin sözcük sayısı | `vocd_d` |
+| `vocd_sample_max` | 50 | En büyük örneklemin sözcük sayısı | `vocd_d` |
+| `vocd_num_samples` | 100 | Her boyda kaç örneklem alındığı | `vocd_d` |
+| `vocd_num_runs` | 3 | İşlemin kaç kez yinelenip ortalandığı | `vocd_d` |
+| `vocd_min_tokens` | 50 | Gereken en az sözcük | `vocd_d` |
+| `vocd_random_seed` | 42 | Rastgele seçimin başlangıç sayısı. Aynı sayı aynı sonucu verir | `vocd_d` |
 
-    Bir kural tutmazsa hata verilir. İleti alanın adını ve varsayılan değerini söyler:
+### Sıklık ve sözcük uzunluğu
 
-    ```text
-    ValueError: mattr_window must be a whole number of at least 1 (default 50), not 0
-    ```
+| Alan | Varsayılan | Ne belirler | Etkilediği |
+|---|---|---|---|
+| `heaps_points` | 20 | Tür sayısının metin boyunca kaç noktada ölçüldüğü | `heaps_beta`, `heaps_k`, `heaps_r2` |
+| `brevity_window` | 500 | Kayan pencerenin sözcük sayısı. Daha kısa metinde iki öznitelik de hesaplanmaz | `brevity_b`, `brevity_b_window` |
+| `rare_word_max_zipf` | 3.0 | Nadir sayılan sözcüğün en yüksek Zipf puanı | `wordfreq_rare_ratio` |
+| `long_word_min_letters` | 7 | Uzun sayılan sözcüğün en az harf sayısı | `long_word_ratio` |
 
-## Tümce kuralı
+### Tümce
 
-`sentence_rule` tümcenin nerede bittiğini belirler. `basic` (varsayılan) okunabilirlik
-formüllerinin kaynaklarındaki tümceye, `complex` dilbilgisel tümceye yakındır. İki kuralın ortak
-yanları ve ayrıldığı yerler örneklerle [Kavramlar](../aciklama/kavramlar.md#tumce) sayfasındadır.
+| Alan | Varsayılan | Ne belirler | Etkilediği |
+|---|---|---|---|
+| `sentence_rule` | `basic` | Tümcenin nerede bittiğini belirleyen kural | tümceye dayanan özniteliklerin çoğu ([Tümce](../aciklama/tumce-kurallari.md)) |
+| `short_sent_threshold` | TR **5** · EN **9** | Bundan az sözcüklü tümce kısa sayılır | `short_sent_ratio` |
+| `long_sent_threshold` | TR **21** · EN **33** | Bundan çok sözcüklü tümce uzun sayılır | `long_sent_ratio` |
+| `max_parse_depth` | 20 | Bir sözcüğün köke uzaklığı en çok bu kadar sayılır | `parse_depth_mean` |
 
-```python
-metin = '"Gel!" dedi. Geliyor musun? diye sordu.'
-for kural in ("complex", "basic"):
-    oz = tlf.analyze(metin, lang="tr", params=tlf.FeatureParams(sentence_rule=kural))
-    print(kural, oz["sent_count"])
-```
+### Yalnız Türkçe
+
+| Alan | Varsayılan | Ne belirler | Etkilediği |
+|---|---|---|---|
+| `verb_suffix_window` | 10 | Örneklemdeki eylem sayısı | `akana_verb_suffix_diversity` |
+| `verb_suffix_num_samples` | 100 | Kaç örneklem alındığı | `akana_verb_suffix_diversity` |
+| `verb_suffix_random_seed` | 42 | Rastgele seçimin başlangıç sayısı | `akana_verb_suffix_diversity` |
+| `kalyoncu_ttr_window` | 500 | Daha uzun metinlerde kayan pencerenin sözcük sayısı | `kalyoncu_ttr`, `kalyoncu_k1`–`kalyoncu_k3` |
+| `berturk` | `False` | True verilirse öznitelikler açılır | `berturk_similarity`, `kalyoncu_coherence` |
+| `berturk_unpredictability` | `False` | True verilirse öznitelik açılır | `berturk_unpredictability` |
+| `gpt2_surprisal` | `False` | True verilirse öznitelik açılır | `gpt2_surprisal` |
+
+### Özel adlar
+
+| Alan | Varsayılan | Ne belirler | Etkilediği |
+|---|---|---|---|
+| `entity_window` | 100 | Kayan pencerenin sözcük sayısı | `entity_variety_window` |
+
+</div>
+
+Geçersiz bir değer verilirse araç hata verir. İleti parametrenin adını ve varsayılan değerini söyler:
 
 ```text
-complex 2.0
-basic 4.0
+ValueError: mattr_window must be a whole number of at least 1 (default 50), not 0
 ```
-
-`complex` konuşmayı onu aktaran sözle birlikte tek tümce sayar, `basic` ikisini ayırır.
-
-Seçim tümceye dayanan bütün sonuçları etkiler. Tümce sayısı ve uzunlukları, genel kuralı kullanan
-okunabilirlik formülleri, Kalyoncu'nun formülleri ve Türkçede Akana'nın çözümlemesi bunlardandır. Tümceyi
-kendi kaynağı tanımlayan formüller (Flesch, Flesch-Kincaid, Çetinkaya-Uzun, RIX) bu seçimden
-etkilenmez. `text_units`, `ngram_matches` ve `analyze_corpus` de `params` alır,
-böylece aynı tümceleri kullanır.
 
 ## Hangi öznitelik hangi parametreden etkilenir
 
@@ -125,6 +107,4 @@ tlf.describe_feature("mattr")["params"]
 ('mattr_window',)
 ```
 
-Boş bir değer (`()`) dönerse o öznitelik bu listedeki parametrelerin hiçbirine bağlı değildir.
-`sentence_rule` bu listede yer almaz, çünkü tümceye dayanan bütün öznitelikleri etkiler
-([Tümce kuralı](#tumce-kural)).
+Boş değer (`()`), özniteliğin değiştirilebilir herhangi bir parametreye bağlı olmadığını gösterir.

@@ -14,6 +14,7 @@ from turkish_linguistic_features.units.words import word_units
 from .conftest import berturk_kurulu
 
 tr_model = pytest.mark.tr_model
+ACIK = FeatureParams(berturk=True)
 METIN = "Kedi eve geldi. Kedi süt içti. Sonra bahçede uyudu."
 ANAHTARLAR = {"tfidf_similarity", "berturk_similarity", "kalyoncu_coherence"}
 
@@ -80,7 +81,7 @@ def test_ingilizcede_anahtar_yok():
 
 
 def test_berturk_bool_olmali():
-    with pytest.raises(TypeError, match=r"berturk must be True or False \(default True\)"):
+    with pytest.raises(TypeError, match=r"berturk must be True or False \(default False\)"):
         FeatureParams(berturk=1)
 
 
@@ -101,7 +102,7 @@ def _paket_yok(monkeypatch):
 def test_paket_yokken_uyari_ve_nan(monkeypatch):
     _paket_yok(monkeypatch)
     with pytest.warns(MissingDependencyWarning, match=r"'torch' is not installed.*transformers>=5\.26"):
-        sonuc = tlf.analyze(METIN, groups=["cohesion"])
+        sonuc = tlf.analyze(METIN, groups=["cohesion"], params=ACIK)
     assert math.isnan(sonuc["berturk_similarity"]) and math.isnan(sonuc["kalyoncu_coherence"])
     assert 0 <= sonuc["tfidf_similarity"] <= 1          # TF-IDF ek paket istemez
 
@@ -111,7 +112,7 @@ def test_paket_yokken_warn_false_sessiz(monkeypatch):
     _paket_yok(monkeypatch)
     with warnings.catch_warnings():
         warnings.simplefilter("error", MissingDependencyWarning)
-        sonuc = tlf.analyze(METIN, groups=["cohesion"], warn=False)
+        sonuc = tlf.analyze(METIN, groups=["cohesion"], params=ACIK, warn=False)
     assert math.isnan(sonuc["kalyoncu_coherence"])
 
 
@@ -126,19 +127,19 @@ def test_model_yokken_uyari_indirme_komutunu_gosterir(monkeypatch):
 
     monkeypatch.setattr(transformers.AutoTokenizer, "from_pretrained", yok)
     with pytest.warns(MissingDependencyWarning, match=r"hf download dbmdz/bert-base-turkish-cased"):
-        sonuc = tlf.analyze(METIN, groups=["cohesion"])
+        sonuc = tlf.analyze(METIN, groups=["cohesion"], params=ACIK)
     assert math.isnan(sonuc["berturk_similarity"]) and math.isnan(sonuc["kalyoncu_coherence"])
 
 
 @tr_model
-def test_berturk_false_paket_ve_model_aranmaz_uyari_yok(monkeypatch):
+def test_varsayilanda_kapali_paket_ve_model_aranmaz_uyari_yok(monkeypatch):
     def cagrilmamali():
-        raise AssertionError("berturk=False must not load torch or the model")
+        raise AssertionError("off by default: torch and the model must not be loaded")
 
     monkeypatch.setattr(C, "_berturk", cagrilmamali)
     with warnings.catch_warnings():
         warnings.simplefilter("error", MissingDependencyWarning)
-        sonuc = tlf.analyze(METIN, groups=["cohesion"], params=FeatureParams(berturk=False))
+        sonuc = tlf.analyze(METIN, groups=["cohesion"])
     assert math.isnan(sonuc["berturk_similarity"]) and math.isnan(sonuc["kalyoncu_coherence"])
     assert not math.isnan(sonuc["tfidf_similarity"])
 
@@ -161,7 +162,7 @@ def test_model_uzunluk_sirasi_tumce_sirasini_bozmaz():
                 for i in range(C._YIGIN * 2 + 3)]
     tok, model = C._berturk()
     with torch.inference_mode():
-        v = torch.cat([model(**tok([g], return_tensors="pt")).last_hidden_state[:, 0] for g in girdiler])
+        v = torch.cat([model.bert(**tok([g], return_tensors="pt")).last_hidden_state[:, 0] for g in girdiler])
     v = torch.nn.functional.normalize(v, dim=1)
     beklenen = float((v[:-1] * v[1:]).sum(dim=1).mean())
     assert C.berturk_benzerligi(girdiler) == pytest.approx(beklenen, abs=1e-5)
@@ -171,7 +172,7 @@ def test_model_uzunluk_sirasi_tumce_sirasini_bozmaz():
 @model_gerekli
 def test_model_ile_puan_yuvarlanmamis_girdilerden():
     """Puan formülün kendisi; girdiler 4 basamağa yuvarlandığı için fark en çok ~0,002."""
-    s = tlf.analyze(METIN, groups=["cohesion"])
+    s = tlf.analyze(METIN, groups=["cohesion"], params=ACIK)
     assert -1 <= s["berturk_similarity"] <= 1
     beklenen = 12.318 + 25.386 * s["tfidf_similarity"] - 9.651 * s["berturk_similarity"]
     assert s["kalyoncu_coherence"] == pytest.approx(beklenen, abs=0.002)
@@ -186,6 +187,6 @@ def test_model_bir_kez_yuklenir(monkeypatch):
     def ikinci_kez(*a, **k):
         raise AssertionError("the model must be loaded once per process")
 
-    monkeypatch.setattr(transformers.AutoModel, "from_pretrained", ikinci_kez)
+    monkeypatch.setattr(transformers.AutoModelForMaskedLM, "from_pretrained", ikinci_kez)
     for _ in range(2):
-        assert not math.isnan(tlf.analyze(METIN, groups=["cohesion"])["berturk_similarity"])
+        assert not math.isnan(tlf.analyze(METIN, groups=["cohesion"], params=ACIK)["berturk_similarity"])

@@ -1,10 +1,7 @@
 # Tutorial — from nothing to a first measurement
 
-This page is a single path: it starts at installation and ends with a
-readable table of numbers. No branching; the options live in
-[How-to](how-to/index.md).
-
-Time: about 15 minutes, most of it downloading models.
+This page starts at installation and ends with a feature table. It takes about 15 minutes, most of it
+downloading models.
 
 ## 1. Install the library
 
@@ -28,28 +25,42 @@ pip install https://huggingface.co/turkish-nlp-suite/tr_core_news_md/resolve/51b
 # dictionary for syllable counts (1 MB)
 python -m spacy download en_core_web_sm
 python -m nltk.downloader cmudict
-
-# Optional — for the two wordfreq_* features
-pip install "wordfreq>=3.0"
-
-# Optional — for the two BERTurk-based cohesion features
-pip install "torch>=2.15" "transformers>=5.26"
-# then download the model once (about 425 MB); analyze never downloads it
-hf download dbmdz/bert-base-turkish-cased config.json dbmdz_bert-base-turkish-cased.json model.safetensors tokenizer_config.json vocab.txt --revision b6e1de16c983e0f2c70664591ea3f22810072608
 ```
-
-Extras: `[lexical_freq]` installs wordfreq, `[berturk]` installs torch and transformers
-(about 750 MB), and `[all]` installs both. The BERTurk model is still downloaded separately,
-as shown above.
-Without the packages or the model, `berturk_similarity` and `kalyoncu_coherence` are `nan` with a
-`MissingDependencyWarning`, and `tfidf_similarity` is still measured.
 
 Akana (the Turkish morphological analyzer) is installed automatically with the tool.
 
+### Features that need extra packages
+
+Six features need extra packages. If you will not use them, skip this part; the tool works without them.
+
+| Feature | Package | Model | How to turn it on |
+|---|---|---|---|
+| `wordfreq_mean`, `wordfreq_rare_ratio` | `wordfreq` (60 MB) | — | computed once the package is installed |
+| `berturk_similarity`, `kalyoncu_coherence` | `torch`, `transformers` (750 MB) | BERTurk (425 MB) | `FeatureParams(berturk=True)` |
+| `berturk_unpredictability` | `torch`, `transformers` | BERTurk | `FeatureParams(berturk_unpredictability=True)` |
+| `gpt2_surprisal` | `torch`, `transformers` | GPT-2 (500 MB) | `FeatureParams(gpt2_surprisal=True)` |
+
+The four features that need a model are for Turkish only. They slow down the analysis, so they are off by
+default and stay `nan` until they are turned on.
+
+```bash
+# wordfreq
+pip install "wordfreq>=3.0"
+
+# shared packages for the BERTurk and GPT-2 features
+pip install "torch>=2.15" "transformers>=5.26"
+
+# download each model once; analyze never downloads a model
+hf download dbmdz/bert-base-turkish-cased config.json dbmdz_bert-base-turkish-cased.json model.safetensors tokenizer_config.json vocab.txt --revision b6e1de16c983e0f2c70664591ea3f22810072608
+hf download ytu-ce-cosmos/turkish-gpt2 config.json model.safetensors tokenizer.json tokenizer_config.json special_tokens_map.json --revision 683453f58f3615e597c2608c710b82ed96b74f90
+```
+
+All extra packages can also be installed together with the tool:
+`pip install "turkish-linguistic-features[all]"`. The models are always downloaded separately.
+
 !!! note "The Turkish spaCy model"
 
-    Loading `tr_core_news_md` makes spaCy show a `W094` warning; it is harmless. The version in
-    the package file's name (`1.0`) differs from the one inside it (`3.4.2`); `pip` does not mind.
+    Loading `tr_core_news_md` makes spaCy show a `W094` warning. It is harmless.
 
 ## 3. Your first measurement
 
@@ -72,9 +83,9 @@ print(len(oz))
 
 The first sentence is from Chomsky's *Syntactic Structures* (1957).
 
-`lang` defaults to `"tr"`. Always pass `lang="en"` for English text.
+Without `lang`, the text is treated as Turkish. Pass `lang="en"` for English text.
 
-`analyze` returns a **flat dictionary**. Keys are feature names, values are numbers.
+`analyze` returns a Python dictionary (`dict`). Keys are feature names, values are numbers.
 
 ## 4. Read the output
 
@@ -90,9 +101,9 @@ print(oz["flesch_reading_ease"])
 51.6153
 ```
 
-What a few features say:
+The values of a few features and what they mean:
 
-| Key | Value | Reading |
+| Key | Value | Meaning |
 |---|---|---|
 | `ttr` | 0.923 | Type-token ratio. The number of distinct words is divided by the number of all words. It depends on text length and falls as the text grows. |
 | `word_len_mean` | 5.54 | 5.54 characters per word. |
@@ -101,8 +112,8 @@ What a few features say:
 | `ari` | 10.08 | Automated Readability Index, also a grade level. |
 | `coleman_liau` | 13.35 | Another grade level, from letters and sentences per 100 words. |
 
-Where the source gives a reading of the value, it is in the `interpretation` field of `describe_feature`.
-For example `tlf.describe_feature("flesch_reading_ease")["interpretation"]`.
+If the source says how to interpret a value, `describe_feature` gives that too. For example
+`tlf.describe_feature("flesch_reading_ease")["interpretation"]`.
 
 !!! note "Three grade levels, three different numbers"
 
@@ -124,8 +135,7 @@ nan
 The text has 26 words; `mattr` requires at least 100. The library does not
 invent a number from insufficient data — it returns `nan`.
 
-The shorter the text, the more `nan`: in a three-word text (`A short sentence.`) **43 of
-210** features return `nan`. That is not an error. See **[What NaN means](explanation/nan.md)**.
+Short texts give more `nan`. That is not an error. Details: **[What NaN means](explanation/nan.md)**.
 
 ## 6. See where a feature comes from
 
@@ -138,19 +148,16 @@ print(d["references"][0])
 ```
 
 ```text
-Covington & McFall (2010); default window 50 — C&M recommend a window of 500 (p.97); 50 is used here so that texts of 100+ words can be measured (mattr needs 2 × window)
+Covington & McFall (2010), who recommend a window of 500 (p.97); the default here is 50, so that texts of 100+ words can be measured
 Covington, M. A., & McFall, J. D. (2010). Cutting the Gordian knot: The moving-average type–token ratio (MATTR). Journal of Quantitative Linguistics, 17(2), 94–100. DOI 10.1080/09296171003643098
 ```
 
-`references` is what you copy into your bibliography. `citation` is the short pointer,
-and it **also says what is not known** — in this case
-it says outright that the default window size does not come from the source. The
-other fields `describe_feature` returns (formula, scale, minimum data…): [Find a feature's
-source](how-to/citations.md).
+`citation` is the short pointer to the source. `references` is what you copy into your bibliography.
+Details: [Find a feature's source](how-to/citations.md).
 
 ## 7. Turn a corpus into a table
 
-One text is rarely enough. Lay out your directory like this:
+All the texts in a folder can be analyzed together. The folders of a sample corpus:
 
 ```text
 corpus/
@@ -171,9 +178,10 @@ saved: [Export a corpus to CSV](how-to/corpus.md).
 
 ## Done — what next
 
-You now have a working install and a feature table. From here:
+The tool is installed and the first feature table is ready. Pages to look at next:
 
 - A specific job to do → **[How-to](how-to/index.md)**
+- A feature to find → **[How to find a feature](index.md#how-to-find-a-feature)**
 - Long texts to split →
   **[Split a text into segments](how-to/segmenting.md)**
 - How far to trust the numbers →

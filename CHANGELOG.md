@@ -8,6 +8,14 @@ against 0.4.0. `FeatureParams(sentence_rule="complex")` is the closest to the ru
 
 ### Added
 
+- **Surprisal (Turkish):** `gpt2_surprisal` in the `lexical` group, the mean surprisal of the words from a
+  Turkish GPT-2 model (Keleş & Dinçtopal Deniz 2025). Off by default;
+  `FeatureParams(gpt2_surprisal=True)` turns it on. Extra `[gpt2]`, also in `[all]`. Keys: Turkish
+  264 → 265; parameters: 28 → 29.
+- **How hard the words are to predict (Turkish):** `berturk_unpredictability` in the `lexical` group, from the
+  BERTurk model (Salazar et al. 2020; Kauf & Ivanova 2023). It is slow, so it is off by default;
+  `FeatureParams(berturk_unpredictability=True)` turns it on. Keys: Turkish 263 → 264; parameters:
+  27 → 28.
 - **Affix load of words (Turkish):** six new ratios in the `morphological_akana` group.
   `akana_no_derivation_ratio` and `akana_no_inflection_ratio` give the share of words without
   a derivational or an inflectional suffix. `akana_suffix_0_ratio`, `akana_suffix_1_ratio`,
@@ -37,7 +45,7 @@ against 0.4.0. `FeatureParams(sentence_rule="complex")` is the closest to the ru
   `tfidf_similarity`, `berturk_similarity` and the Kalyoncu et al. (2026) score
   `kalyoncu_coherence`. The BERTurk value needs `torch` and `transformers` (extra `[berturk]`,
   also in `[all]`) and a model downloaded once; `analyze` never downloads it.
-  `FeatureParams(berturk=False)` turns it off. Turkish keys: 241 → 244; parameters: 23 → 24.
+  It is off by default; `FeatureParams(berturk=True)` turns it on. Turkish keys: 241 → 244; parameters: 23 → 24.
 - **Sentence rule as a parameter:** `FeatureParams(sentence_rule=...)`, `"basic"` (the default)
   or `"complex"`. Both share `.` `?` `!` `…` and the rules for abbreviations and numbers.
   In both, a blank line ends a sentence and a mark alone in brackets (`önemli(!)`) does not.
@@ -70,8 +78,10 @@ against 0.4.0. `FeatureParams(sentence_rule="complex")` is the closest to the ru
 
 ### Changed
 
-- **BERTurk similarity is faster:** about a third less time, more on long texts. In rare cases the
-  last decimal of `kalyoncu_coherence` differs.
+- **`describe_feature` lists `sentence_rule`:** `params` now includes it for every feature that
+  follows the chosen sentence rule.
+- **Documentation reorganized:** five top tabs, a menu in sections, and new pages for counted
+  units, feature explanations and phrase counting.
 - **`[all]` installs every optional package:** it now also installs `torch` and `transformers`
   (about 750 MB). For wordfreq alone, use `[lexical_freq]`.
 - **Kalyoncu's list counts derived words** (`kalyoncu_kl`, so K1–K4 too): rules 2 and 3

@@ -76,11 +76,12 @@ class FeatureParams:
     # kuralı kullanan okunabilirlik formülleri. Kaynağın kendi kuralını izleyen formüller (Flesch,
     # Çetinkaya-Uzun, Rix) etkilenmez. Ayrıntı ``units.sentences.SENTENCE_RULES``.
     sentence_rule: str = "basic"
-    # BERTurk benzerliği (2026-12-23, Efe): False ise ``berturk_similarity`` ve
-    # ``kalyoncu_coherence`` NaN, torch ve transformers hiç yüklenmez, eksik paket ya da model
-    # uyarısı da çıkmaz. Paketi ve modeli kurmuş kullanıcıda her ``analyze``'ı yavaşlatan tek
-    # öbek bu; kapatmak için.
-    berturk: bool = True
+    # Dil modeli isteyen öznitelikler (2026-12-29, Efe): ek paket ve indirilen model ister, çözümlemeyi
+    # yavaşlatır, bu yüzden hepsi varsayılanda kapalıdır. Kapalıyken değer NaN, paket ve model
+    # aranmaz, uyarı çıkmaz. Açıkken eksik olan uyarıyla söylenir. Üçü birbirinden bağımsızdır.
+    berturk: bool = False                    # berturk_similarity, kalyoncu_coherence
+    berturk_unpredictability: bool = False
+    gpt2_surprisal: bool = False
     # entity_variety_window pencere boyu (2026-12-23, Efe). Kaynaktan değil, aracın seçimi: 800 sözcükten
     # uzun 72 köşe yazısında 25–200 denendi; küçük pencere entity_density'yi yineliyor (50'de r 0,98),
     # büyük pencere metin uzunluğundan etkileniyor (200'de tam metin / ilk 400 sözcük oranı 1,10);
@@ -105,8 +106,10 @@ class FeatureParams:
             raise TypeError(mesaj)
         if self.sentence_rule not in ("basic", "complex"):
             raise ValueError(mesaj)
-        if not isinstance(self.berturk, bool):
-            raise TypeError(f"berturk must be True or False (default True), not {self.berturk!r}")
+        for ad in ("berturk", "berturk_unpredictability", "gpt2_surprisal"):
+            if not isinstance(getattr(self, ad), bool):
+                raise TypeError(f"{ad} must be True or False (default False), "
+                                f"not {getattr(self, ad)!r}")
         _number(self, "mtld_threshold", "between 0 and 1, exclusive",
                 lambda x: 0 < x < 1)
         _number(self, "brunet_w_a", "above 0", lambda x: x > 0)

@@ -108,12 +108,6 @@ def facts() -> dict[str, float]:
                 f"{lang}_readability": len(okunabilirlik),
                 **{f"{lang}_group_{g}": n for g, n in gruplar.items()},
             })
-            # ✅ and 🔍 per group, for the table in the verification pages.
-            for k, d in durum.items():
-                for ad, aranan in (("matched_in", G.BIREBIR), ("open_in", G.ACIK)):
-                    if d == aranan:
-                        olgu = f"{lang}_{ad}_{tlf.describe_feature(k)['group']}"
-                        f[olgu] = f.get(olgu, 0) + 1
             # 🟡 rows: how far the tool is from the published value (% of it, and points).
             for s in rapor:
                 if s["durum"] == G.SAPMA:
@@ -134,9 +128,7 @@ def facts() -> dict[str, float]:
         f["groups"] = sum(1 for k in f if k.startswith("tr_group_"))
         f["params"] = len(dataclasses.fields(tlf.FeatureParams))
         from turkish_linguistic_features.features._registry_texts import BIBLIOGRAPHY
-        from turkish_linguistic_features.features.registry import STATIC_GROUP_KEYS
         f["bibliography"] = len(BIBLIOGRAPHY)
-        f["static_keys"] = len({k for ks in STATIC_GROUP_KEYS.values() for k in ks})
         f["public_names"] = len(tlf.__all__)
         f["readability_lexical"] = len(tlf.analyze("Kısa bir tümce. " * 5,
                                                    groups=["readability", "lexical"]))
@@ -166,19 +158,6 @@ CLAIMS = [
                       r"text and (?P<en_keys>\d+) from\s+English"),
     ("docs/index.md", r"(?P<tr_cited>\d+) of the Turkish features\s+and (?P<en_cited>\d+) of the "
                       r"English ones"),
-    # Table rows are labelled in both languages ("Öznitelik · Features"); [^|]* skips the label.
-    ("docs/index.md", r"\| Öznitelik · Features \| (?P<tr_keys>\d+) \| (?P<en_keys>\d+) \|"),
-    ("docs/index.md", r"\| Künyesi olan öznitelik[^|]*\| (?P<tr_cited>\d+) \| (?P<en_cited>\d+) \|"),
-    ("docs/index.md", r"\| Künyesi olmayan, yalın tanım[^|]*\| (?P<tr_uncited>\d+) \| "
-                      r"(?P<en_uncited>\d+) \|"),
-    ("docs/index.md", r"sınanan öznitelik[^|]*\| (?P<tr_tested>\d+) \| (?P<en_tested>\d+) \|"),
-    ("docs/index.md", r"örtüşen \(✅\)[^|]*\| (?P<tr_matched>\d+) \| (?P<en_matched>\d+) \|"),
-    ("docs/index.md", r"\(🟡\)[^|]*\| (?P<tr_deviation>\d+) \| (?P<en_deviation>\d+) \|"),
-    ("docs/index.md", r"\(🔍\)[^|]*\| (?P<tr_open>\d+) \| (?P<en_open>\d+) \|"),
-    ("docs/index.md", r"\(⚫ 🔧 📐\)[^|]*\| (?P<tr_cited_non_candidates>\d+) \| "
-                      r"(?P<en_cited_non_candidates>\d+) \|"),
-    ("docs/index.md", r"Kaynakçada (?P<bibliography>\d+) eser"),
-    ("docs/index.md", r"bibliography has (?P<bibliography>\d+) works"),
     ("mkdocs.yml", r"Türkçe metinden (?P<tr_keys>\d+), İngilizce metinden (?P<en_keys>\d+) nicel"),
     ("mkdocs.yml", r"extracts (?P<tr_keys>\d+) quantitative\s+linguistic features from Turkish "
                    r"text and (?P<en_keys>\d+) from English"),
@@ -189,17 +168,11 @@ CLAIMS = [
     ("docs/en/index.md", r"The library has \*\*(?P<public_names>[a-z]+)\*\* public names"),
     ("docs/tr/index.md", r"çağrılan \*\*(?P<public_names>[a-zçğıöşü ]+)\*\* adı var"),
     ("docs/reference/api.md", r"(?m)^(?P<public_names>[A-Z][a-z]+) names\. Everything else"),
-    ("docs/reference/index.md", r"The (?P<public_names>[a-z]+) public names"),
     # ── reference ──────────────────────────────────────────────────────
-    ("docs/reference/index.md", r"\((?P<static_keys>\d+) keys written out one by one, the 32 `char_`"),
     ("docs/reference/api.md", r"Changes the feature set \((?P<tr_keys>\d+) vs (?P<en_keys>\d+)\)"),
     # ── getting started ────────────────────────────────────────────────
     ("docs/tr/baslangic.md", r"```text\n(?P<tr_keys>\d+)\n```"),
-    ("docs/tr/baslangic.md", r"\(`Kısa bir tümce\.`\) (?P<tr_keys>\d+)\s+öznitelikten "
-                             r"\*\*(?P<tr_short_nan>\d+)'\w+\*\*"),
     ("docs/en/getting-started.md", r"```text\n(?P<en_keys>\d+)\n```"),
-    ("docs/en/getting-started.md", r"\(`A short sentence\.`\) \*\*(?P<en_short_nan>\d+) of\s+"
-                                   r"(?P<en_keys>\d+)\*\*"),
     # ── how-to ─────────────────────────────────────────────────────────
     ("docs/tr/nasil/tek-metin.md", r"len\(tr\)\s+# (?P<tr_keys>\d+)\nlen\(en\)\s+# "
                                    r"(?P<en_keys>\d+)"),
@@ -207,39 +180,22 @@ CLAIMS = [
                                       r"(?P<en_keys>\d+)"),
     ("docs/tr/nasil/tek-metin.md", r"Türkçedeki (?P<tr_extra_keys>\d+) fazla öznitelik"),
     ("docs/en/how-to/single-text.md", r"The (?P<tr_extra_keys>\d+) extra Turkish features"),
-    ("docs/tr/nasil/tek-metin.md", r"\*\*\+(?P<tr_group_morphological_akana>\d+)\*\* Akana"),
-    ("docs/en/how-to/single-text.md", r"\*\*\+(?P<tr_group_morphological_akana>\d+)\*\* Akana"),
-    ("docs/tr/nasil/tek-metin.md", r"\*\*\+(?P<tr_extra_readability>\d+)\*\* okunabilirlik\.\s+"
-                                   r"Türkçeye özgü (?P<tr_only_readability>\d+) öznitelik"),
-    ("docs/tr/nasil/tek-metin.md", r"İngilizceye özgü (?P<en_only_readability>\d+) öznitelik"),
-    ("docs/en/how-to/single-text.md", r"\*\*\+(?P<tr_extra_readability>\d+)\*\* readability: "
-                                      r"(?P<tr_only_readability>\d+) Turkish-only"),
-    ("docs/en/how-to/single-text.md", r"(?P<en_only_readability>\d+) English-only features"),
-    ("docs/tr/nasil/tek-metin.md", r"`phonological` grubu Türkçede (?P<tr_group_phonological>\d+), "
-                                   r"İngilizcede (?P<en_group_phonological>\d+) öznitelik"),
-    ("docs/en/how-to/single-text.md", r"`phonological` group has (?P<tr_group_phonological>\d+) "
-                                      r"features in Turkish and (?P<en_group_phonological>\d+) "
-                                      r"in English"),
     ("docs/tr/nasil/tek-metin.md", r"(?P<tr_keys>\d+) özniteliğin hepsi gerekmiyorsa"),
     ("docs/en/how-to/single-text.md", r"all (?P<en_keys>\d+) features, pick groups"),
     ("docs/tr/nasil/tek-metin.md", r"\"lexical\"\]\)\nlen\(oz\)\s+# (?P<readability_lexical>\d+)"),
     ("docs/en/how-to/single-text.md", r"\"lexical\"\]\)\nlen\(oz\)\s+# "
                                       r"(?P<en_readability_lexical>\d+)"),
-    ("docs/tr/nasil/korpus.md", r"(?P<tr_csv_columns>\d+) sütun\. İlk üç sütun[^.]*\.\s+Kalan\s+"
+    ("docs/tr/nasil/korpus.md", r"(?P<tr_csv_columns>\d+) sütundur\. İlk üç sütun[^.]*\.\s+Kalan\s+"
                                 r"(?P<tr_keys>\d+) sütun"),
     ("docs/en/how-to/corpus.md", r"(?P<en_csv_columns>\d+) columns\. The first three[^.]*\.\s+"
                                  r"The other (?P<en_keys>\d+) are"),
     ("docs/tr/nasil/kunye.md", r"Türkçedeki (?P<tr_keys>\d+) anahtarın \*\*(?P<tr_uncited>\d+)'"),
     ("docs/en/how-to/citations.md", r"\*\*(?P<tr_uncited>\d+) of the (?P<tr_keys>\d+)\*\* Turkish "
                                     r"keys"),
-    ("docs/tr/nasil/kunye.md", r"İki dilde \*\*(?P<secondary>\d+)\*\* künye böyledir \(Türkçede "
-                               r"(?P<tr_secondary>\d+);"),
-    ("docs/en/how-to/citations.md", r"\*\*(?P<secondary>\d+)\*\* citations are like this across "
-                                    r"both languages \((?P<tr_secondary>\d+) in"),
     ("docs/tr/aciklama/sinirliliklar.md", r"\*\*(?P<secondary>\d+)\*\* künye \(Türkçede "
-                                          r"(?P<tr_secondary>\d+)\) `as cited in`"),
+                                          r"(?P<tr_secondary>\d+)\) böyledir"),
     ("docs/en/explanation/limitations.md", r"\*\*(?P<secondary>\d+)\*\* citations \("
-                                           r"(?P<tr_secondary>\d+) in Turkish\) carry"),
+                                           r"(?P<tr_secondary>\d+) in Turkish\) are like this"),
     ("docs/tr/nasil/kunye.md", r"kaynakçasını verir — (?P<bibliography>\d+)"),
     ("docs/en/how-to/citations.md", r"not all (?P<bibliography>\d+) works"),
     ("docs/tr/nasil/parametreler.md", r"araçta (?P<params>\d+) parametre var"),
@@ -262,34 +218,10 @@ CLAIMS = [
     ("docs/tr/aciklama/kavramlar.md", r"\*\*Kalibre edilmiş\*\* \(İng\. \*calibrated\*\) "
                                       r"\| (?P<tr_calibrated>\d+) \|"),
     ("docs/en/explanation/concepts.md", r"\*\*Calibrated\*\* \| (?P<tr_calibrated>\d+) \|"),
-    ("docs/tr/aciklama/kavramlar.md", r"Öznitelikler (?P<groups>\d+) gruba ayrılır"),
-    ("docs/en/explanation/concepts.md", r"organized into (?P<groups>\d+) groups"),
+    ("docs/tr/sozluk.md", r"Özniteliklerin (?P<groups>\d+) kümesinden biri"),
+    ("docs/en/glossary.md", r"One of the (?P<groups>\d+) sets features"),
     ("docs/tr/aciklama/kavramlar.md", r"(?P<tr_keys>\d+) sayı \(İngilizcede (?P<en_keys>\d+)\)"),
     ("docs/en/explanation/concepts.md", r"(?P<tr_keys>\d+) numbers \((?P<en_keys>\d+) in English\)"),
-    ("docs/tr/aciklama/dogrulama.md", r"Türkçede (?P<tr_secondary>\d+) künyede ikincildir"),
-    ("docs/en/explanation/verification.md", r"secondary in (?P<tr_secondary>\d+) Turkish "
-                                            r"citations"),
-    ("docs/tr/aciklama/dogrulama.md", r"Künyesi olmayan (?P<tr_uncited>\d+) öznitelik yalın"),
-    ("docs/en/explanation/verification.md", r"The (?P<tr_uncited>\d+) features without a "
-                                            r"citation"),
-    ("docs/tr/aciklama/dogrulama.md", r"Doğrulama adayı olan (?P<tr_candidates>\d+)\s+özniteliğin "
-                                      r"(?P<tr_matched>\d+)'\w+"),
-    ("docs/en/explanation/verification.md", r"(?P<tr_matched>\d+) of the (?P<tr_candidates>\d+) "
-                                            r"candidate features are\s+verified in this layer"),
-    ("docs/tr/aciklama/dogrulama.md", r"(?P<tr_keys>\d+) özniteliğin bir kısmı"),
-    ("docs/en/explanation/verification.md", r"some of the (?P<tr_keys>\d+) features"),
-    ("docs/tr/aciklama/dogrulama.md", r"Türkçede \*\*(?P<tr_non_candidates>\d+) öznitelik\*\* bu "
-                                      r"dört türden biridir; kalan \*\*(?P<tr_candidates>\d+) "
-                                      r"öznitelik\*\*"),
-    ("docs/en/explanation/verification.md", r"In Turkish, \*\*(?P<tr_non_candidates>\d+) "
-                                            r"features\*\* are one of these four; the remaining "
-                                            r"\*\*(?P<tr_candidates>\d+) features\*\*"),
-    ("docs/tr/aciklama/dogrulama.md", r"\*\*(?P<tr_candidates>\d+) aday özniteliğin "
-                                      r"(?P<tr_matched>\d+)'\w+ doğrulanmış\*\* \(✅\), "
-                                      r"(?P<tr_open>\d+)'\w+ 🔍"),
-    ("docs/en/explanation/verification.md", r"\*\*(?P<tr_matched>\d+) of the (?P<tr_candidates>\d+) "
-                                            r"candidate features are verified\*\* \(✅\),\s+"
-                                            r"(?P<tr_open>\d+) are 🔍"),
     ("docs/tr/aciklama/dogrulama.md", r"`ari` kaynaktan %(?P<en_ari_dev_pct>[\d,]+) "
                                       r"\((?P<en_ari_dev_points>[\d,]+) puan\), "
                                       r"`flesch_kincaid_grade`\s+%(?P<en_flesch_kincaid_grade_dev_pct>"
@@ -302,32 +234,10 @@ CLAIMS = [
                                             r"(?P<en_flesch_kincaid_grade_dev_pct>[\d.]+)% "
                                             r"\((?P<en_flesch_kincaid_grade_dev_points>[\d.]+) "
                                             r"points\)"),
-    ("docs/tr/aciklama/dogrulama.md", r"Türkçede doğrulanan (?P<tr_matched>\d+) özniteliğin "
-                                      r"(?P<tr_matched_by_formula>\d+)'"),
-    ("docs/en/explanation/verification.md", r"Of the (?P<tr_matched>\d+) verified Turkish features, "
-                                            r"(?P<tr_matched_by_formula>\d+) were tested"),
-    ("docs/tr/aciklama/dogrulama.md", r"## Neden (?P<tr_open>\d+) öznitelik"),
-    ("docs/en/explanation/verification.md", r"## Why (?P<tr_open>\d+) features"),
-    ("docs/tr/aciklama/dogrulama.md", r"Türkçedeki (?P<tr_candidates>\d+) alanyazın ölçüsünün "
-                                      r"(?P<tr_matched>\d+)'\w+ için"),
-    ("docs/en/explanation/verification.md", r"(?P<tr_matched>\d+) of the (?P<tr_candidates>\d+) "
-                                            r"Turkish literature measures have"),
-    ("docs/tr/aciklama/dogrulama.md", r"Örtüşen (?P<tr_matched>\d+) öznitelikten "
-                                      r"(?P<tr_matched_end_to_end>\d+)'ü Türkçe metinlerle uçtan uca"),
-    ("docs/en/explanation/verification.md", r"(?P<tr_matched_end_to_end>\d+) of the "
-                                            r"(?P<tr_matched>\d+) are tested end to end"),
     ("docs/tr/aciklama/sinirliliklar.md", r"`morphological_akana` grubundaki "
                                           r"(?P<tr_group_morphological_akana>\d+) öznitelik"),
     ("docs/en/explanation/limitations.md", r"The (?P<tr_group_morphological_akana>\d+) features "
                                            r"in the `morphological_akana` group"),
-    ("docs/tr/aciklama/sinirliliklar.md", r"\*\*(?P<tr_candidates>\d+) aday özniteliğin "
-                                          r"(?P<tr_matched>\d+)'\w+\*\* yayımlanmış bir örnekle "
-                                          r"karşılaştırıldı ve hepsi örtüştü \(✅\)\. "
-                                          r"\*\*(?P<tr_open>\d+)'\w+\*\*"),
-    ("docs/en/explanation/limitations.md", r"\*\*(?P<tr_candidates>\d+) candidate features, "
-                                           r"(?P<tr_matched>\d+) were compared with a published "
-                                           r"example and all matched\*\* \(✅\)\. For "
-                                           r"\*\*(?P<tr_open>\d+)\*\*"),
     ("docs/tr/aciklama/nan.md", r"\((?P<tr_keys>\d+), (?P<tr_short_nan>\d+)\)"),
     ("docs/tr/aciklama/nan.md", r"(?P<tr_keys>\d+) öznitelikten \*\*(?P<tr_short_nan>\d+)'\w+\*\*"),
     ("docs/en/explanation/nan.md", r"\((?P<en_keys>\d+), (?P<en_short_nan>\d+)\)"),
@@ -368,28 +278,6 @@ def test_group_table_counts(facts, dosya):
               for lang, n in zip(("tr", "en"), sayilar, strict=True)
               if (None if n == "—" else int(n)) != facts.get(f"{lang}_group_{g}")]
     assert not yanlis, f"{dosya}: " + "; ".join(yanlis)
-
-
-# The ✅/🔍 table by group in both verification pages (Turkish features).
-DOGRULAMA_GRUP_TABLOSU = ["docs/tr/aciklama/dogrulama.md", "docs/en/explanation/verification.md"]
-
-
-@pytest.mark.parametrize("dosya", DOGRULAMA_GRUP_TABLOSU)
-def test_verification_group_table(facts, dosya):
-    """Each row gives the group's ✅ and 🔍 as the report counts them, and every group with a
-    ✅ has a row, so the ✅ column adds up to the verified count."""
-    metin = (KOK / dosya).read_text(encoding="utf-8")
-    tablo = re.search(r"^\| (?:Group|Grup) \| ✅ \| 🔍 \|\n\|[-:| ]+\|\n((?:\|.*\|\n)+)", metin,
-                      flags=re.M)
-    assert tablo, f"{dosya}: the ✅/🔍 table by group not found"
-    satirlar = re.findall(r"^\| `(\w+)` \| (\d+) \| (\d+) \|$", tablo.group(1), flags=re.M)
-    yanlis = [f"{g}: {ok}/{acik} ≠ {facts.get(f'tr_matched_in_{g}', 0)}/"
-              f"{facts.get(f'tr_open_in_{g}', 0)}" for g, ok, acik in satirlar
-              if (int(ok), int(acik)) != (facts.get(f"tr_matched_in_{g}", 0),
-                                          facts.get(f"tr_open_in_{g}", 0))]
-    eksik = sorted({k.removeprefix("tr_matched_in_") for k in facts
-                    if k.startswith("tr_matched_in_")} - {g for g, _, _ in satirlar})
-    assert not yanlis and not eksik, f"{dosya}: wrong {yanlis}; groups with a ✅ missing {eksik}"
 
 
 def test_every_count_in_the_docs_is_claimed():

@@ -1,4 +1,4 @@
-# Public API
+# Python API
 
 Twelve names. Everything else in the package is private and may change
 without notice.
@@ -42,11 +42,11 @@ Extracts every feature from one text. Returns a flat `dict`; values are
 | Parameter | Meaning |
 |---|---|
 | `text` | The text to analyze |
-| `lang` | `"tr"` (default) or `"en"`. Anything else raises `ValueError`. Changes the feature set (263 vs 210) |
+| `lang` | `"tr"` (default) or `"en"`. Anything else raises `ValueError`. Changes the feature set (265 vs 210) |
 | `model` | spaCy model name. Defaults: `tr_core_news_md`, `en_core_web_sm` |
 | `groups` | Restrict to these groups; `None` means all |
 | `params` | Thresholds and window sizes. **`None` selects language-calibrated values** |
-| `custom_ngrams` | Sequences of words, lemmas (`UPPERCASE`; in Turkish `GAZETE+` also finds derived words) or UD tags to count within sentences, one `ngram_{...}_count` key each. Two phrases that make the same key raise `ValueError` ([matching rules](../en/how-to/single-text.md#what-an-item-matches)) |
+| `custom_ngrams` | Sequences of words, lemmas (`UPPERCASE`; in Turkish `GAZETE+` also finds derived words) or UD tags to count within sentences, one `ngram_{...}_count` key each. Two phrases that make the same key raise `ValueError` ([matching rules](../en/how-to/phrases.md#what-an-item-matches)) |
 | `show_progress` | Print progress to stdout |
 | `warn` | `False` silences `MissingDependencyWarning` and `ParagraphStructureWarning`; does not change the result |
 
@@ -67,44 +67,23 @@ ngram_matches(
     lang: str = "tr",
     model: str | None = None,
     top: int | None = None,
+    params: FeatureParams | None = None,
 ) -> dict[str, int]
 ```
 
-What one `custom_ngrams` phrase matched in a text, most frequent first. The
-matching is the same as in `analyze` (words, lemmas and UD tags; see the
-[matching rules](../en/how-to/single-text.md#what-an-item-matches)), so the values add up to the phrase's
-`ngram_{...}_count`.
+Lists what one phrase matched in a text, most frequent first. Matches with the same count
+keep the order of first occurrence.
 
-```python
-tlf.ngram_matches("Eve gittim. Evden çıktık. Evdeki kedi uyudu.", ["EV", "VERB"])
-# {'eve gittim': 1, 'evden çıktık': 1}
-```
+| Parameter | Meaning |
+|---|---|
+| `phrase` | One phrase, written as in `custom_ngrams`; or a whole number `n`, for every run of `n` words |
+| `top` | Return only this many entries; `None` means all |
 
-```python
-tlf.ngram_matches("Eski ev yıkıldı. Büyük bahçe kaldı.", ["ADJ", "NOUN"])
-```
+`lang`, `model` and `params` are as in `analyze`.
 
-```text
-{'eski ev': 1, 'büyük bahçe': 1}
-```
+Raises `ValueError` if `n` or `top` is below 1, `TypeError` if it is not a whole number.
 
-Given a whole number `n` instead of a phrase, every run of `n` words in the
-text is listed with its count, by lowercased written form, counted the same way
-(within a sentence, overlaps included). `top=N` keeps only the N most frequent
-entries, with a phrase or a number; ties keep the order of first occurrence.
-
-```python
-tlf.ngram_matches("Bir gün geldi. Bir gün gitti. Bir gün döndü.", 2, top=2)
-# {'bir gün': 3, 'gün geldi': 1}
-```
-
-`n` and `top` may be NumPy whole numbers too (`np.arange`, a pandas column).
-Below 1 raises `ValueError`; a value that is not a whole number raises
-`TypeError`.
-
-Sentence and position are not returned. For several texts, add the results up
-(`collections.Counter`). The text goes through the spaCy pipeline, as in
-`analyze`.
+See: [TR](../tr/nasil/sozcuk-dizileri.md#eslesmeleri-gormek) · [EN](../en/how-to/phrases.md#see-the-matches)
 
 ---
 
@@ -115,33 +94,17 @@ text_units(
     text: str,
     lang: str = "tr",
     model: str | None = None,
+    params: FeatureParams | None = None,
 ) -> dict[str, list]
 ```
 
-The words, lemmas, POS tags, syllable counts and sentences of a text, as separate lists.
-They are the units `analyze` counts: `len(units["words"])` equals `word_count`,
-`len(units["sentences"])` equals `sent_count` and the syllables add up to `syllable_count`.
+Returns the units `analyze` counts, as five lists: `words`, `lemmas`, `pos`, `syllables` and
+`sentences`. An empty text returns five empty lists.
 
-```python
-units = tlf.text_units("Ali kitapları okudu. Yarın İstanbul'a gidecek.")
-```
+The parameters are as in `analyze`. Raises `ModelNotFoundError` if the spaCy model or, for English,
+NLTK's `cmudict` is not installed.
 
-```text
-{'words':     ['Ali', 'kitapları', 'okudu', 'Yarın', "İstanbul'a", 'gidecek'],
- 'lemmas':    ['ali', 'kitap', 'oku', 'yarın', 'istanbul', 'git'],
- 'pos':       ['PROPN', 'NOUN', 'VERB', 'NOUN', 'PROPN', 'VERB'],
- 'syllables': [2.0, 4.0, 3.0, 2.0, 4.0, 3.0],
- 'sentences': [['Ali', 'kitapları', 'okudu'], ['Yarın', "İstanbul'a", 'gidecek']]}
-```
-
-`lemmas[i]`, `pos[i]` and `syllables[i]` belong to `words[i]`. Lemmas are lowercase; in Turkish
-they come from Akana, in English from spaCy. Tags come from spaCy, except that
-Turkish proper nouns come from Akana's named entity recognizer. `sentences`
-joined together give `words`. A word whose reading cannot be determined from the text (an e-mail or web
-address) has `nan` syllables. English syllables need the CMU dictionary, as in
-`analyze`. An empty text returns five empty lists.
-
-See: [TR](../tr/nasil/tek-metin.md) · [EN](../en/how-to/single-text.md)
+See: [TR](../tr/nasil/tek-metin.md#saylan-birimleri-gormek) · [EN](../en/how-to/single-text.md#see-the-units-that-are-counted)
 
 ---
 
@@ -164,23 +127,21 @@ analyze_corpus(
 ) -> list[dict[str, object]]
 ```
 
-Runs `analyze` over every text in a corpus. Three layouts are recognized:
-subfolders (`corpus/label/file.txt`), `Label_Title.txt` files at the root
-(the part before the first underscore is the label), or a single CSV/TSV
-file with a text column. Each row carries `label`, `source` and
-`segment_id` alongside the features. Details and accepted CSV headers:
-[TR](../tr/nasil/korpus.md) · [EN](../en/how-to/corpus.md).
+Runs `analyze` over every text in a corpus. Returns one row per text or segment: `label`, `source`,
+`segment_id` and the features.
 
-`segment_size` applies **per file**, not across the corpus. Leave it
-`None` to analyze each file whole.
+| Parameter | Meaning |
+|---|---|
+| `path` | A folder of `.txt` files, or one CSV/TSV file |
+| `segment_size` | Split each file into segments of this size; `None` analyzes each file whole |
+| `min_fill`, `unit` | As in `segment_text` |
 
-Files must be UTF-8 (a leading BOM is ignored). Otherwise
-`LinguisticFeaturesError` is raised before any analysis, naming every file
-that could not be decoded.
+The other parameters are as in `analyze`.
 
-If analyzing a segment raises `ValueError`, the run stops at that segment. The
-message names its `label`, `source` and `segment_id`; the original error is
-its `__cause__`.
+| Raises | When |
+|---|---|
+| `LinguisticFeaturesError` | A file is not UTF-8. Raised before any analysis, naming every such file |
+| `ValueError` | A segment cannot be analyzed. The run stops there; the message names its `label`, `source` and `segment_id`, and the original error is its `__cause__` |
 
 See: [TR](../tr/nasil/korpus.md) · [EN](../en/how-to/corpus.md)
 
@@ -198,15 +159,17 @@ segment_text(
 ) -> list[str]
 ```
 
-Splits a text into fixed-size pieces. `segment_size` counts **words** — the word
-`analyze` counts (`unit="word"`) — or raw characters (`unit="char"`). A trailing piece shorter
-than `min_fill × segment_size` is discarded.
+Splits a text into pieces of a fixed size. The pieces are slices of the raw text.
 
-Returned pieces are slices of the raw text, not re-joined words.
+| Parameter | Meaning |
+|---|---|
+| `segment_size` | Words per piece, or characters with `unit="char"` |
+| `min_fill` | A last piece shorter than `min_fill × segment_size` is dropped |
+| `unit` | `"word"` or `"char"` |
+| `lang` | The language of the text; the word rule differs slightly |
 
-Pass the text's language; the word rule differs slightly (Turkish ordinals
-such as `3.` are one word). Counting by words needs the language's spaCy model. Without
-it, `ModelNotFoundError` is raised.
+Raises `ValueError` for an invalid value, and `ModelNotFoundError` if words are counted and the
+language's spaCy model is not installed.
 
 See: [TR](../tr/nasil/segmentleme.md) · [EN](../en/how-to/segmenting.md)
 
@@ -221,9 +184,10 @@ save_csv(
 ) -> None
 ```
 
-Writes rows to CSV, UTF-8. The column order follows the first record's key
-order, so `label`, `source` and `segment_id` come first. An empty list writes
-no file and issues a `UserWarning`.
+Writes rows to a UTF-8 CSV file. The columns follow the key order of the first row. An empty list
+writes no file and gives a `UserWarning`.
+
+See: [TR](../tr/nasil/korpus.md#cozumlemek-ve-kaydetmek) · [EN](../en/how-to/corpus.md#analyze-and-save)
 
 ---
 
@@ -233,50 +197,32 @@ no file and issues a `UserWarning`.
 describe_feature(key: str, lang: str | None = None) -> dict
 ```
 
-Returns everything known about one key:
+Returns the definition, formula, citation and other information of one feature.
 
-```text
-key · group · group_label · description · formula · interpretation ·
-scale · inputs · params · requires · citation · references · definitions
-```
+| Parameter | Meaning |
+|---|---|
+| `key` | The feature's key. `char_…` and `ngram_…` keys are accepted too |
+| `lang` | `"tr"` or `"en"` gives that language's `definitions`; `None` gives both where they differ |
 
-`interpretation` says what a value means for the text (what a higher value means,
-score levels, grade levels), from the cited source; it is `None` where the
-description already says it or the source gives no reading.
+Raises `KeyError` for an unknown key.
 
-`citation` is the short pointer; `references` holds the full bibliographic
-records to copy into a bibliography. `citation is None` means the key is
-not a literature measure.
-
-`definitions` explains the terms the `formula` uses (`sentence`, `word`, `syllable`,
-`letter`, `type`…). Each term is a dict with three keys: `name` is the rule tlf counts it
-with, `source` is who defines that rule (`tlf`, `spacy`, `akana`, `textstat`, `wordfreq`),
-and `description` says in one sentence how it is counted. A term the formula does not use is
-absent.
-Where the definition differs by language (`syllable`, `type`), `describe_feature(key, lang="tr")` returns
-that language's entry; without `lang` you get `{"tr": ..., "en": ...}`.
-
-Dynamic keys (`char_a_ratio`, `ngram_*_count`) are accepted; for them `formula` and
-`requires` are stated at the group level.
-
-See: [TR](../tr/nasil/kunye.md) · [EN](../en/how-to/citations.md)
+See every field: [TR](../tr/nasil/kunye.md#butun-alanlar) · [EN](../en/how-to/citations.md#every-field)
 
 ---
 
 ## `FeatureParams`
 
-A frozen dataclass (`frozen=True`) holding thresholds, window sizes and
-sample counts. Twenty-two fields; the full table is in
-[TR](../tr/nasil/parametreler.md) · [EN](../en/how-to/parameters.md).
+```python
+FeatureParams(mattr_window=100, short_sent_threshold=10)
+```
 
-!!! note
+Holds the thresholds, window sizes and sample counts. It has twenty-nine fields. A field that is
+not given keeps its default, and an object cannot be changed after it is created.
 
-    `short_sent_threshold` and `long_sent_threshold` default to `None`,
-    which means "use the calibrated value for `lang`" (TR 5/21, EN 9/33).
+Raises `TypeError` for a wrong type (`mattr_window="50"`) and `ValueError` for a value out of range
+(`mattr_window=0`). The message names the field and its default.
 
-Every field is checked when the object is created: a wrong type (`"50"`, `2.0` for a
-whole number) raises `TypeError`, a value out of range (`mattr_window=0`,
-`mtld_threshold=2.0`) `ValueError`. The message names the field and its default.
+See every field: [TR](../tr/nasil/parametreler.md#butun-alanlar) · [EN](../en/how-to/parameters.md#every-field)
 
 ---
 
@@ -286,7 +232,7 @@ whole number) raises `TypeError`, a value out of range (`mattr_window=0`,
 |---|---|
 | `LinguisticFeaturesError` | Base class for the library's own errors: missing language data, corpus files that are not UTF-8, an incompatible Akana version |
 | `ModelNotFoundError` | Required language data is not installed: a spaCy model, or NLTK's `cmudict` for English syllable counts. The message contains the install command, or the known models for a spaCy model name that is not one of them |
-| `MissingDependencyWarning` | The optional `wordfreq` package is missing; the two `wordfreq_*` features return `nan` |
+| `MissingDependencyWarning` | An extra package or a language model (BERTurk, GPT-2) is missing; the features that need it return `nan` |
 | `ParagraphStructureWarning` | A text over 1000 words has no blank-line paragraph boundary; the three `paragraph` features (`para_count`, `para_len_mean`, `sents_per_para_mean`) describe the whole text as one paragraph |
 
 Catching `LinguisticFeaturesError` also catches `ModelNotFoundError`, which is a subclass of

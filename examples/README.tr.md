@@ -8,13 +8,13 @@ Türkçe · [English](README.md)
 |---|---|---|
 | `01_hizli_baslangic.py` | Tek metinden sayıları nasıl alırım? | [Öğretici](../docs/tr/baslangic.md) |
 | `02_korpus_analizi.py` | Bir klasörü nasıl CSV'ye çeviririm? | [Derlemi CSV'ye çıkarmak](../docs/tr/nasil/korpus.md) |
-| `03_duzenleme_oncesi_sonrasi.py` | Düzenleme neyi değiştirdi? | [İki sürümü karşılaştırmak](../docs/tr/nasil/karsilastirma.md) |
-| `04_matrisi_sakla.py` | Pahalı adımı nasıl yalnız bir kez çalıştırırım? | [Metni parçalara bölmek](../docs/tr/nasil/segmentleme.md) |
-| `05_cumle_ritmi.py` | Etiketler tümce uzunluğunun dağılımıyla ayrışıyor mu? | [Derlemi CSV'ye çıkarmak](../docs/tr/nasil/korpus.md) |
+| `03_duzenleme_oncesi_sonrasi.py` | Düzenleme neyi değiştirdi? | [Kullanım örnekleri](../docs/tr/ornekler.md) |
+| `04_matrisi_sakla.py` | Uzun süren çözümlemeyi nasıl yalnız bir kez çalıştırırım? | [Metni parçalara bölmek](../docs/tr/nasil/segmentleme.md) |
+| `05_cumle_ritmi.py` | Yazarların ya da türlerin tümce uzunlukları birbirinden farklı mı? | [Kullanım örnekleri](../docs/tr/ornekler.md) |
 | `06_esik_kalibrasyonu.py` | Kısa/uzun tümce eşiğini kendi derlemimden nasıl türetirim? | [Eşik kalibrasyonu](../docs/esik-kalibrasyonu.md) |
 | `07_nan_haritasi.py` | Metnim ne kadar kısa olabilir? | [NaN ne demek](../docs/tr/aciklama/nan.md) |
 | `08_tekrarlanabilirlik.py` | Aynı metin yarın da aynı sayıları verir mi? | [Eşikleri değiştirmek](../docs/tr/nasil/parametreler.md) |
-| `09_uzunluk_duyarliligi.py` | Hangi zenginlik ölçüsü metin boyundan bağımsız? | [Sınırlılıklar](../docs/tr/aciklama/sinirliliklar.md) |
+| `09_uzunluk_duyarliligi.py` | Hangi zenginlik ölçüsü metin boyundan bağımsız? | [Kullanım örnekleri](../docs/tr/ornekler.md) |
 | `10_kelime_oruntuleri.py` | Kendi aradığım kalıbı nasıl sayarım, neyle eşleştiğini nasıl görürüm? | [Tek metni çözümlemek](../docs/tr/nasil/tek-metin.md) |
 
 ## Çalıştırma

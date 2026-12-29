@@ -1,8 +1,6 @@
 # Glossary
 
-These terms are used consistently throughout the documentation, so that the same thing
-never gets two names on two pages. The Turkish column gives the term used in the Turkish
-documentation.
+This page gives the terms used in the documentation, their Turkish equivalents and their meanings.
 
 ## The tool's concepts
 
@@ -11,16 +9,14 @@ documentation.
 | **feature** | öznitelik | Any number the tool computes for a text (`ttr`, `atesman`) |
 | **key** | anahtar | A feature's name; a key in the dictionary `analyze` returns |
 | **group** | grup | One of the 14 sets features belong to (`lexical`, `readability`…; 15 with `custom_ngrams`) |
-| **citation** | künye | The short source pointer; the parenthetical in a methods section |
-| **reference** | kaynakça kaydı | The full bibliographic record; what goes in a bibliography |
-| **registry** | öznitelik dizini | The single place each feature's definition, formula and citation live |
+| **citation** | künye | A short pointer to the source, for example `Ateşman (1997)` |
+| **reference** | kaynakça kaydı | The full information about a publication, as written in a bibliography |
 | **pipeline** | çözümleme hattı | The steps from raw text to numbers: spaCy, Akana and the tool's own rules |
 | **scale** | ölçek | The kind of value: `ratio_0_1`, `score`, `count`… |
 | **segment** | parça | A slice of text produced by `segment_text` |
-| **label** | etiket | The name a text gets in a corpus, from its folder or from its file name up to the first underscore, or from the label column of a CSV; author, class or experimental arm |
+| **label** | etiket | A name for a text in a corpus, such as its author or genre. Taken from the folder name, the file name or the CSV |
 | **parameter** | parametre | A window size, threshold or sample count you can change (`FeatureParams`) |
-| **constant** | sabit | A number the source fixes in a formula (readability coefficients, MTLD's 0.72). Some can be changed with `FeatureParams` |
-| **n-gram** | sözcük dizisi | A sequence of adjacent words, lemmas or part-of-speech tags you give; counted with `custom_ngrams` |
+| **n-gram** | sözcük dizisi | Adjacent words, lemmas or part-of-speech tags; counted with `custom_ngrams` |
 
 ## Language processing
 
@@ -30,19 +26,19 @@ documentation.
 | **type** | tür | One of the distinct words in a text; `house` occurring three times is one type |
 | **type-token ratio (TTR)** | tür/türce oranı | Number of types ÷ number of tokens |
 | **lemma** | sözlükbirim | A word's form with inflection dropped. In Turkish it is the stem. Derivational suffixes stay, verbs are written without -mak/-mek (`gazetecilerin` → `gazeteci`, `geldi` → `gel`). From Akana. In English it is spaCy's lemma (`went` → `go`) |
-| **morpheme** | biçimbirim | A root or suffix in Akana's analysis |
-| **part of speech** | sözcük türü | Noun, verb, adjective… |
+| **morpheme** | biçimbirim | The smallest meaningful unit of a language, a root or a suffix. Turkish `kitaplar` has two (`kitap` + `-lar`) |
+| **part of speech** | sözcük türü | The grammatical class of a word: noun, verb, adjective, adverb… |
 | **POS tag** | sözcük türü etiketi | One of the 17 Universal Dependencies part-of-speech tags (`NOUN`, `VERB`, `ADJ`…) |
 | **dependency** | bağımlılık | The link the parser draws between two words of a sentence |
 | **parser** | ayrıştırıcı | The component that derives a sentence's dependency structure (spaCy) |
 | **analyzer** | çözümleyici | A component that gives a text tags, lemmas or morphemes; in this tool spaCy and Akana |
-| **disambiguation** | belirsizlik giderme | Choosing, from several analyses of a word, the one that fits the sentence; Akana's disambiguator in this tool |
 | **named entity recognizer** | ad tanıyıcı | The component that finds person, place and organization names in a text; in this tool, Akana's for Turkish and spaCy's for English |
 | **sentence boundary** | tümce sınırı | Where a sentence ends; found with the tool's own rule |
-| **content word** | içeriksel sözcük | A noun, proper noun, verb, adjective or adverb |
-| **phoneme** | sesbirim | A sound unit that distinguishes meaning; the tool works with letters, not phonemes |
-| **syllable** | seslem | The unit counted by the readability formulas and the syllable features |
-| **transcription** | çevriyazı | Writing sounds down in a script such as IPA |
+| **content word** | içeriksel sözcük | A word that carries meaning on its own. In the tool: nouns, proper nouns, verbs, adjectives and adverbs |
+| **phoneme** | sesbirim | The smallest sound unit of a language that distinguishes meaning. The tool works with letters, not phonemes |
+| **syllable** | seslem | A sound or group of sounds said in one go. Turkish `dilbilim` has three (`dil-bi-lim`) |
+| **cohesion** | bağlaşıklık | The links between language elements on the surface of a text, for example through pronouns and repeated words |
+| **coherence** | bağdaşıklık | The unity of a text in its concepts and the links between them |
 
 ## Measurement
 
@@ -55,22 +51,20 @@ documentation.
 | **lexical diversity** | sözcüksel çeşitlilik | How many different words a text uses (TTR, MATTR, MTLD) |
 | **lexical richness** | sözcüksel zenginlik | The breadth of the vocabulary; covers the diversity and frequency measures |
 | **lexical density** | sözcüksel yoğunluk | The share of content words among all words |
-| **syntactic complexity** | sözdizimsel karmaşıklık | How complex sentence structure is |
 | **dependency distance** | bağımlılık uzaklığı | The difference between the positions of two linked words |
 | **hierarchical distance** | hiyerarşik uzaklık | A word's distance from the root of the dependency tree |
 | **readability** | okunabilirlik | How easy or hard a text is to read |
 | **readability formula** | okunabilirlik formülü | A formula that estimates readability from word and sentence properties |
-| **h-point** | h-noktası | The point in the rank–frequency distribution where rank equals frequency |
-| **rank–frequency** | sıra–sıklık | The distribution of words ordered by frequency rank |
+| **h-point** | h-noktası | When words are ordered by frequency, the place where the rank equals the frequency |
 | **thematic concentration** | tematik yoğunlaşma | How much a text concentrates on a few content words |
 | **hapax legomenon** | hapax | A word occurring exactly once in the text |
 | **stroke** | vuruş | Every non-space character (the input to ARI) |
 | **window** | pencere | A run of consecutive words measured at a time |
-| **threshold** | eşik | The boundary value that triggers a rule or a classification |
-| **percentile** | yüzdelik | nth percentile: n% of the values are equal to it or smaller |
+| **threshold** | eşik | The boundary value between two cases. For example, an English sentence shorter than 9 words counts as short |
+| **percentile** | yüzdelik | The boundary with a given percentage of the values below it. For example, 85% of the sentences are not longer than the 85th percentile |
 | **median** | ortanca | The middle value of ordered values (the 50th percentile) |
 | **calibration** | kalibrasyon | Setting a threshold by measuring it in a corpus |
-| **not a number (NaN)** | sayı değil | "This number cannot be computed for this text" |
+| **not a number (NaN)** | sayı değil | The mark for a value that cannot be computed for this text |
 
 ## Verification
 
@@ -78,19 +72,18 @@ documentation.
 |---|---|---|
 | **literature** | alanyazın | The body of publications on a subject |
 | **literature measure** | alanyazın ölçüsü | A measure with a name in the literature; it has a citation |
-| **tag ratio** | etiket oranı | The share of one category of an external tag scheme (⚫) |
-| **plain definition** | yalın tanım | A definition without a source (⚪) |
-| **tool-specific** | araca özgü | Formula or concept from a source; the measure and what it is applied to, from this tool (🔧) |
-| **calibrated** | kalibre edilmiş | Threshold from this tool's own corpus measurement (📐) |
+| **tag ratio** | etiket oranı | The share in the text of a tag given by an analyzer (⚫) |
+| **plain definition** | yalın tanım | A feature without a source in the literature (⚪) |
+| **tool-specific** | araca özgü | A feature whose formula or concept comes from the literature but whose form is this tool's decision (🔧) |
+| **calibrated** | kalibre edilmiş | A feature whose threshold was found by measuring corpora for this tool (📐) |
 | **primary source** | birincil kaynak | The publication that proposed the measure |
 | **secondary source** | ikincil kaynak | A source that reports the measure from another publication |
-| **as cited in** | aktaran (akt.) | The primary source could not be obtained; taken from a secondary one |
-| **comparison** | karşılaştırma | Comparing the tool's result for a feature with the result its source published for the same input |
-| **match** | örtüşen | Within tolerance of the source's number (✅) |
-| **documented deviation** | belgelenmiş sapma | A difference beyond the tolerance, with its reason written down (🟡) |
-| **open** | açık | No published example applying the formula to a text was found in the source (🔍) |
-| **mismatch** | uyuşmazlık | A difference beyond the tolerance with no explanation (❌) |
-| **relative tolerance** | göreli tolerans | The allowed difference as a share of the published value (1%) |
-| **end-to-end comparison** | uçtan uca karşılaştırma | Tested by pushing the source's own text through the pipeline |
-| **formula comparison** | formül karşılaştırması | Tested by feeding inputs directly to the formula |
-| **release gate** | yayın kapısı | A condition that blocks a release if unmet |
+| **as cited in** | aktaran (akt.) | Shows the secondary source used when the primary source could not be obtained |
+| **comparison** | karşılaştırma | Putting the tool's result next to the result the source published for the same text or numbers |
+| **match** | örtüşen | The tool's result equals the source's; a difference of up to 1% is accepted (✅) |
+| **documented deviation** | belgelenmiş sapma | The difference is over 1%, its cause is known and stated in the report (🟡) |
+| **open** | açık | No published example was found to compare with (🔍) |
+| **mismatch** | uyuşmazlık | The difference is over 1% and its cause is unknown (❌) |
+| **relative tolerance** | göreli tolerans | The largest difference accepted: 1% of the published value |
+| **end-to-end comparison** | uçtan uca karşılaştırma | A comparison in which the tool processes the source's text from start to finish |
+| **formula comparison** | formül karşılaştırması | A comparison in which the numbers given by the source are put directly into the formula |

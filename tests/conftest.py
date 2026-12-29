@@ -49,18 +49,27 @@ def _kurulu(isaret: str) -> bool:
     return _KURULUM[isaret][0] in spacy.util.get_installed_models()
 
 
-@functools.cache
-def berturk_kurulu() -> bool:
-    """torch, transformers ve indirilmiş BERTurk modeli var mı? Paketleri yüklemez, ağa çıkmaz."""
-    from turkish_linguistic_features.features.cohesion import BERTURK_MODEL, BERTURK_REVISION
+def _model_kurulu(ad: str, surum: str) -> bool:
+    """torch, transformers ve indirilmiş model var mı? Paketleri yüklemez, ağa çıkmaz."""
     try:
         if not all(importlib.util.find_spec(p) for p in ("torch", "transformers")):
             return False
         from huggingface_hub import try_to_load_from_cache
     except ImportError:
         return False
-    return isinstance(
-        try_to_load_from_cache(BERTURK_MODEL, "model.safetensors", revision=BERTURK_REVISION), str)
+    return isinstance(try_to_load_from_cache(ad, "model.safetensors", revision=surum), str)
+
+
+@functools.cache
+def berturk_kurulu() -> bool:
+    from turkish_linguistic_features.features.cohesion import BERTURK_MODEL, BERTURK_REVISION
+    return _model_kurulu(BERTURK_MODEL, BERTURK_REVISION)
+
+
+@functools.cache
+def gpt2_kurulu() -> bool:
+    from turkish_linguistic_features.features.predictability import GPT2_MODEL, GPT2_REVISION
+    return _model_kurulu(GPT2_MODEL, GPT2_REVISION)
 
 
 def pytest_configure(config: pytest.Config) -> None:

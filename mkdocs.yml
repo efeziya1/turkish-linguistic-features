@@ -1,8 +1,8 @@
 site_name: turkish-linguistic-features
 site_url: https://efeziya1.github.io/turkish-linguistic-features/
 site_description: >-
-  Türkçe metinden 263, İngilizce metinden 210 nicel dilbilimsel öznitelik
-  çıkaran Python kütüphanesi · A Python library that extracts 263 quantitative
+  Türkçe metinden 265, İngilizce metinden 210 nicel dilbilimsel öznitelik
+  çıkaran Python kütüphanesi · A Python library that extracts 265 quantitative
   linguistic features from Turkish text and 210 from English text
 repo_url: https://github.com/efeziya1/turkish-linguistic-features
 repo_name: efeziya1/turkish-linguistic-features
@@ -38,6 +38,9 @@ theme:
 extra_css:
   - stylesheets/extra.css
 
+extra_javascript:
+  - javascripts/menu.js
+
 markdown_extensions:
   - admonition
   - attr_list
@@ -60,49 +63,66 @@ plugins:
         - en
 
 nav:
-  - Başlangıç / Start: index.md
+  - Ana sayfa · Home: index.md
   - Türkçe:
-      - tr/index.md
-      - Öğretici: tr/baslangic.md
+      - Başlangıç:
+          - tr/index.md
+          - Öğretici: tr/baslangic.md
+          - Kullanım örnekleri: tr/ornekler.md
       - Nasıl yapılır:
           - tr/nasil/index.md
           - Tek metni çözümlemek: tr/nasil/tek-metin.md
+          - Kendi sözcük dizilerini saymak: tr/nasil/sozcuk-dizileri.md
           - Derlemi CSV'ye çıkarmak: tr/nasil/korpus.md
           - Metni parçalara bölmek: tr/nasil/segmentleme.md
-          - İki sürümü karşılaştırmak: tr/nasil/karsilastirma.md
           - Bir özniteliğin kaynağını bulmak: tr/nasil/kunye.md
           - Eşikleri değiştirmek: tr/nasil/parametreler.md
       - Açıklama:
           - tr/aciklama/index.md
           - Kavramlar: tr/aciklama/kavramlar.md
+          - Öznitelik açıklamaları: tr/aciklama/oznitelik-aciklamalari.md
           - NaN ne demek: tr/aciklama/nan.md
-          - Doğrulama sistemi: tr/aciklama/dogrulama.md
           - Sınırlılıklar: tr/aciklama/sinirliliklar.md
-      - Terim sözlüğü: tr/sozluk.md
+          - Terim sözlüğü: tr/sozluk.md
+      - Sayılan birimler:
+          - tr/birimler/index.md
+          - Sözcük: tr/birimler/sozcuk.md
+          - Tümce: tr/aciklama/tumce-kurallari.md
+          - Seslem: tr/birimler/seslem.md
+      - Doğrulama:
+          - tr/dogrulama/index.md
+          - Doğrulama sistemi: tr/aciklama/dogrulama.md
+          - Doğrulama raporu: dogrulama-raporu.md
+          - Eşik kalibrasyonu: esik-kalibrasyonu.md
   - English:
-      - en/index.md
-      - Tutorial: en/getting-started.md
+      - Getting started:
+          - en/index.md
+          - Tutorial: en/getting-started.md
+          - Usage examples: en/examples.md
       - How-to:
           - en/how-to/index.md
           - Analyze a single text: en/how-to/single-text.md
+          - Count your own phrases: en/how-to/phrases.md
           - Export a corpus to CSV: en/how-to/corpus.md
           - Split a text into segments: en/how-to/segmenting.md
-          - Compare two versions: en/how-to/comparison.md
           - Find a feature's source: en/how-to/citations.md
           - Change the thresholds: en/how-to/parameters.md
       - Explanation:
           - en/explanation/index.md
           - Concepts: en/explanation/concepts.md
+          - Feature explanations: en/explanation/feature-explanations.md
           - What NaN means: en/explanation/nan.md
-          - The verification system: en/explanation/verification.md
           - Limitations: en/explanation/limitations.md
-      - Glossary: en/glossary.md
+          - Glossary: en/glossary.md
+      - Units that are counted:
+          - en/units/index.md
+          - Word: en/units/words.md
+          - Sentence: en/explanation/sentence-rules.md
+          - Syllable: en/units/syllables.md
+      - Verification:
+          - en/verification/index.md
+          - The verification system: en/explanation/verification.md
+          - Verification report: verification-report.md
+          - Threshold calibration: threshold-calibration.md
   - Öznitelikler · Features: reference/features.md
-  - Başvuru · Reference:
-      - reference/index.md
-      - Public API: reference/api.md
-  - Doğrulama · Verification:
-      - Doğrulama raporu (TR): dogrulama-raporu.md
-      - Verification report (EN): verification-report.md
-      - Eşik kalibrasyonu (TR): esik-kalibrasyonu.md
-      - Threshold calibration (EN): threshold-calibration.md
+  - Python API: reference/api.md

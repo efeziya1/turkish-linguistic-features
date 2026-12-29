@@ -52,9 +52,53 @@
 
 /* keys in the first column are not broken in the middle (feature reference) */
 .md-typeset table:not([class]) td:first-child code { white-space: nowrap; }
+/* parameter tables: names are not split in the middle; narrower cells make room */
+.md-typeset .param-tables td code { word-break: normal; }
+.md-typeset .param-tables table:not([class]) :is(th, td) { padding-left: .8em; padding-right: .8em; }
+
+/* second line of a table cell: interpretation, minimum data (feature reference) */
+.md-typeset .cell-note { color: var(--md-default-fg-color--light); }
+
+/* long counting rules and requirements in a table cell: opened by a click (feature reference) */
+.md-typeset details.cell-more {
+  margin: .15rem 0; padding: 0; border: 0; box-shadow: none; background: none;
+  font-size: inherit; color: var(--md-default-fg-color--light);
+}
+.md-typeset details.cell-more:focus-within { box-shadow: none; }
+.md-typeset details.cell-more > summary {
+  display: list-item; list-style: disclosure-closed inside; min-height: 0; margin: 0; padding: 0;
+  border: 0; background: none; font-weight: 400; color: var(--md-typeset-a-color);
+}
+.md-typeset details.cell-more[open] > summary { list-style-type: disclosure-open; }
+.md-typeset details.cell-more > summary::before,
+.md-typeset details.cell-more > summary::after { display: none; }
+.md-typeset details.cell-more > ul { margin: .2rem 0 .3rem; }
+.md-typeset details.cell-more > ul > li { margin: 0 0 .2rem .9rem; }
+
+/* left menu: section headings larger than the pages below them, with a line between sections */
+@media screen and (min-width: 76.25em) {
+  .md-nav--primary .md-nav__item--section .md-nav__item--section > .md-nav__link {
+    font-size: .82rem; font-weight: 700; color: var(--md-typeset-color);
+  }
+  .md-nav--primary .md-nav__item--section .md-nav__item--section {
+    margin: 0 0 .65rem;
+    border-bottom: 1px solid var(--md-default-fg-color--lightest);
+  }
+  .md-nav--primary .md-nav__item--section .md-nav__item--section > .md-nav { padding-bottom: .55rem; }
+  .md-nav--primary .md-nav__item--section .md-nav__item--section:last-child { margin: 0; border-bottom: 0; }
+  .md-nav--primary .md-nav__item--section .md-nav__item--section:last-child > .md-nav { padding-bottom: 0; }
+  /* the language name above the headings: the tab already shows it */
+  .md-nav--lifted > .md-nav__list > .md-nav__item--active.md-nav__item--nested > .md-nav__link { display: none; }
+}
 
 /* table of contents (right): shown whole, scrolls with the page instead of in its own box */
 @media screen and (min-width: 76.25em) {
   .md-sidebar--secondary { position: relative; top: 0; height: auto; align-self: flex-start; }
   .md-sidebar--secondary .md-sidebar__scrollwrap { overflow: visible; max-height: none; height: auto; }
+}
+
+/* left menu: no scrollbar of its own; menu.js sets --menu-top */
+@media screen and (min-width: 76.25em) {
+  .md-sidebar--primary { height: auto; padding-bottom: .4rem; top: var(--menu-top, 2.4rem) !important; }
+  .md-sidebar--primary .md-sidebar__scrollwrap { overflow: visible; max-height: none; height: auto !important; }
 }

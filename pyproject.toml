@@ -62,6 +62,8 @@ lexical_freq = ["wordfreq>=3.0,<4"]
 # BERTurk benzerliği (berturk_similarity, kalyoncu_coherence; 2026-12-23, Efe). Alt sınır 57 TOMA
 # metninde çalıştırılan sürüm. Kurulum yaklaşık 750 MB, model ayrıca 425 MB.
 berturk = ["torch>=2.15,<3", "transformers>=5.26,<6"]
+# GPT-2 surprisal (gpt2_surprisal) aynı paketleri ister; model ayrıca 500 MB.
+gpt2 = ["torch>=2.15,<3", "transformers>=5.26,<6"]
 # `all` isteğe bağlı paketlerin hepsini kurar; yukarıdaki listelerle birlikte güncellenir.
 all = ["wordfreq>=3.0,<4", "torch>=2.15,<3", "transformers>=5.26,<6"]
 # `dev` ekstrası 2026-09-21'de kaldırıldı: geliştirme bağımlılıkları

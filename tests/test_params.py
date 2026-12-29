@@ -94,8 +94,25 @@ def test_uzun_ve_nadir_sozcuk_sinirlari_kayitta():
     from turkish_linguistic_features import describe_feature
     assert describe_feature("long_word_ratio")["params"] == ("long_word_min_letters",)
     assert describe_feature("wordfreq_rare_ratio")["params"] == ("rare_word_max_zipf",)
-    for anahtar in ("lix", "rix", "wordfreq_mean"):
+    assert describe_feature("lix")["params"] == ("sentence_rule",)
+    for anahtar in ("rix", "wordfreq_mean"):
         assert describe_feature(anahtar)["params"] == ()
+
+
+def test_sentence_rule_kayitta():
+    """Tümce kuralının değiştirdiği her öznitelik bunu ``params``'ta söyler (2026-12-29, Efe)."""
+    import turkish_linguistic_features as tlf
+    metin = ('Kapı açıldı. "Gel! Otur." dedi Ali. Geliyor musun? diye sordu. Üç şey aldı: Ekmek, '
+             'süt ve peynir. Köylerini (Köy sözünü de çekinerek yazıyorum.) gezsek bile bunu bir '
+             'daha göremeyeceğiz. Okul kapandı mı? kapandı.')
+    temel, karma = (tlf.analyze(metin, params=FeatureParams(sentence_rule=k))
+                    for k in ("basic", "complex"))
+    degisen = {k for k in temel if repr(temel[k]) != repr(karma[k])}
+    assert "sent_count" in degisen
+    kayitsiz = {k for k in degisen if "sentence_rule" not in tlf.describe_feature(k)["params"]}
+    assert not kayitsiz
+    for anahtar in ("flesch_reading_ease", "cetinkaya_uzun", "arc_len_mean", "ttr"):
+        assert "sentence_rule" not in tlf.describe_feature(anahtar)["params"]
 
 
 @pytest.mark.parametrize(("lang", "metin"), [

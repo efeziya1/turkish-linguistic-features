@@ -50,8 +50,8 @@ def test_grup_sayilari():
 
 
 def test_statik_anahtar_sayisi():
-    """Statik anahtar sayısı (taban şema TR 263, EN 210, 32 `char_*` ile)."""
-    assert len(TUM_STATIK) == 239
+    """Statik anahtar sayısı (taban şema TR 265, EN 210, 32 `char_*` ile)."""
+    assert len(TUM_STATIK) == 241
 
 
 def test_anahtarlar_gruplar_arasi_tekrarlanmaz():
@@ -370,7 +370,8 @@ def test_kaynakcadaki_her_eser_en_az_bir_kunyede_kullaniliyor():
 # "Göksel & Kerslake'tendir (2005)", "(Čech, Garabík & Altmann 2015, s.218)".
 # Soyadından önceki büyük harfli sözcük ayrı yakalanır: iki sözcüklü soyadı ("Bağcı Dağdeviren")
 # kaynakçada varsa öyle okunur, yoksa sözcük atılır ("Örneğin Ateşman (1997)").
-_AD = r"(?:de |van )?[A-ZÇĞİÖŞÜČ][\w\-]*(?:['’]\w+)?"
+# İkinci sıradaki iki sözcüklü soyadı ("Keleş & Dinçtopal Deniz") burada adıyla yazılır.
+_AD = r"(?:Dinçtopal Deniz|(?:de |van )?[A-ZÇĞİÖŞÜČ][\w\-]*)(?:['’]\w+)?"
 _BAG = r"(?:,\s+|\s+&\s+|\s+ve\s+|\s+and\s+)"
 _ANILAN_ESER = re.compile(
     r"(?<![\w.])(?:([A-ZÇĞİÖŞÜČ][\w\-]*) )?"
@@ -430,6 +431,7 @@ def test_belgede_anilan_her_eser_kaynakcada():
     ("`Yıl 1953. Bunun` okunur", set()),
     # İki sözcüklü soyadı kaynakçada varsa bütün okunur; yoksa önceki sözcük atılır.
     ("Bağcı Dağdeviren (2024) Table 3.7", {"Bağcı Dağdeviren (2024)"}),
+    ("Keleş ve Dinçtopal Deniz (2025, s.221)", {"Keleş & Dinçtopal Deniz (2025)"}),
     ("Örneğin Ateşman (1997) der.", {"Ateşman (1997)"}),
     ("Yalnız Dağdeviren (2024) yazılırsa", {"Dağdeviren (2024)"}),
 ])

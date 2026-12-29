@@ -1,8 +1,8 @@
 """Eşik kalibrasyonu — kısa/uzun tümce eşiğini bir derlemden türetmek.
 
-Varsayılan eşikler (Türkçe kısa < 4, uzun > 17) gazete köşe yazılarında tümce
-uzunluğu dağılımının 15. ve 85. yüzdeliğinden gelir ([belge](../docs/esik-kalibrasyonu.md)).
-Başka bir türle — roman, akademik metin, transkript — çalışılıyorsa aynı
+Varsayılan eşikler (Türkçe kısa < 5, uzun > 21) üç metin türündeki tümce uzunluklarının
+15. ve 85. yüzdeliğinden gelir ([belge](../docs/esik-kalibrasyonu.md)). Başka bir türle —
+roman, akademik metin, transkript — çalışılıyorsa aynı
 yöntem o türün derlemine uygulanabilir.
 
     python examples/06_esik_kalibrasyonu.py derlem/

@@ -19,6 +19,9 @@ doğrudan okunabilir ama taahhüt değildir.
   bir/iki kez geçen tür, ``f`` sıklık, ``r`` sıra, ``h`` h noktası. Kaynak başka simge
   kullansa da bu düzen kullanılır; simge tablosu öznitelik başvurusunun başında
   (``scripts/generate_feature_reference.py``; 2026-12-08, Efe).
+- Uzun formülde önce kısa formül, sonra her sayım kuralı ``"; "`` ile ayrılmış olarak yazılır;
+  başvuru sayfası kuralları bu ayraçtan bölüp açılır kutuya koyar. Uzun ``requires`` da
+  böyle bölünür (2026-12-29, Efe).
 - ``requires`` olumlu şart: önce sayı, sonra parantezde ``FeatureParams``
   alan adı — ``"at least 100 words (mtld_min_tokens)"``. Noktalamanın
   sayıldığı yerde "tokens", sayılmadığı yerde "words".
@@ -86,6 +89,11 @@ FEATURE_DESCRIPTIONS: dict[str, str] = {
     'adv_variation': 'adverb variation AdvV',
     'wordfreq_mean': 'how common the lexical words are in general language',
     'wordfreq_rare_ratio': 'share of rare lexical words (Zipf score <= rare_word_max_zipf, 3 by default)',
+    'gpt2_surprisal': ('mean surprisal of the words: how unexpected each word is after the words '
+                       'before it in its sentence, for a Turkish GPT-2 language model'),
+    'berturk_unpredictability': ('how hard it is for the BERTurk language model to guess each word '
+                                 'from the rest of its sentence; not surprisal, because the model '
+                                 'sees the words on both sides'),
     'lexical_density': 'share of lexical words',
     # ── frequency_structure ─────────────────────────────────────
     'h_point': 'rank where frequency equals rank',
@@ -361,6 +369,16 @@ FEATURE_FORMULAS: dict[str, str] = {
     'verb_variation': 'distinct verb lemmas / verbs',
     'adj_variation': 'distinct adjective lemmas / lexical words',
     'adv_variation': 'distinct adverb lemmas / lexical words',
+    'gpt2_surprisal':
+        ('mean over words of -ln p(word | the words before it in the sentence), p from a Turkish '
+         'GPT-2; model: ytu-ce-cosmos/turkish-gpt2 (revision 683453f); a word of several '
+         'pieces = the sum over its pieces; each sentence starts after a line break; punctuation is '
+         'seen by the model but not averaged'),
+    'berturk_unpredictability':
+        ('mean over words of -ln p(word | the rest of its sentence), p from BERTurk; model: '
+         'dbmdz/bert-base-turkish-cased (revision b6e1de1); a word of several pieces = the sum over '
+         'its pieces, each predicted with itself and the later pieces of the word hidden; '
+         'punctuation is seen by the model but not averaged'),
     'wordfreq_mean':
         'mean wordfreq Zipf score of lexical-word lemmas (unlisted = 0); Turkish verbs are looked '
         'up as infinitives (gel → gelmek)',
@@ -517,26 +535,35 @@ FEATURE_FORMULAS: dict[str, str] = {
     'akana_modal_necessity_ratio': 'verbs with Neces / verbs',
     'akana_question_particle_ratio': 'words with root Ques / analyzed words',
     'akana_full_reduplication_ratio':
-        ('pairs of neighbouring words in a sentence, with only a space between, that have the '
-         'same lowercased form (yavaş yavaş) or where the second adds suffixes to the first and '
-         'Akana gives both the first as a noun, adjective, adverb, pronoun or Dup lemma (el ele); '
-         'in this second case the last consonant of the first may soften in the second (soluk '
-         'soluğa), and the pair is not counted when Akana gives the first word a conjunction '
-         'analysis, or a number analysis but no noun analysis (de deniz, bir birim) / words; '
-         'words of length 1 and numbers excluded, a run of the same word counted once; '
+        ('full reduplications / words; '
+         'the two words are neighbours in a sentence with only a space between them; '
+         'counted: both words have the same lowercased form (yavaş yavaş); '
+         'counted: the second word adds suffixes to the first (el ele) and Akana gives both the '
+         'first as a noun, adjective, adverb, pronoun or Dup lemma. The last consonant of the '
+         'first may soften in the second (soluk soluğa). Such a pair is left out when Akana gives '
+         'the first word a conjunction analysis, or a number analysis but no noun analysis '
+         '(de deniz, bir birim); '
+         'a run of the same word counts once; '
+         'not counted: pairs with a word of length 1 or a number; '
          'not counted: both words suffixed (günden güne), written as one word (birbiri), '
          'güzel mi güzel, çatır çutur'),
     'akana_m_reduplication_ratio':
-        ('pairs of neighbouring words in a sentence, with only a space between, where the second is '
-         'the first with m in place of its first consonant (kitap mitap) or with m added before '
-         'its first vowel (ev mev) / words; not counted: the first word begins with m, the second '
-         'is of length 1 or 2 (bu mu), Akana analyzes the second as the question particle '
-         '(duydu muydu), or the second begins with a capital (Çetin Metin) unless both words are '
+        ('m-reduplications / words; '
+         'the two words are neighbours in a sentence with only a space between them; '
+         'counted: the second word is the first with m in place of its first consonant '
+         '(kitap mitap) or with m added before its first vowel (ev mev); '
+         'not counted: the first word begins with m; '
+         'not counted: the second word is of length 1 or 2 (bu mu); '
+         'not counted: Akana analyzes the second word as the question particle (duydu muydu); '
+         'not counted: the second word begins with a capital (Çetin Metin), unless both words are '
          'all capitals'),
     'akana_partial_reduplication_ratio':
-        ('words of the form first consonant (if any) + first vowel + p, m, s or r (+ a/e after '
-         'p; ıl/il/ul/ül or am/em after r) + base, where Akana analyzes the base as an underived '
-         'adjective or adverb (bembeyaz, upuzun, sapasağlam) / words'),
+        ('partially reduplicated words / words; '
+         'form of the word: first consonant (if any) + first vowel + p, m, s or r + base '
+         '(bembeyaz, upuzun); '
+         'before the base, p may be followed by a/e (sapasağlam) and r by ıl/il/ul/ül or am/em '
+         '(çırılçıplak); '
+         'Akana analyzes the base as an underived adjective or adverb'),
     'akana_possessive_ratio': 'words with P1sg, P2sg, P3sg, P1pl, P2pl or P3pl / analyzed words',
     'akana_mood_imp_ratio': 'verbs with Imp / verbs',
     'akana_mood_opt_ratio': 'verbs with Opt / verbs',
@@ -591,11 +618,13 @@ FEATURE_FORMULAS: dict[str, str] = {
     'polysyllabic_word_ratio': '3+ syllable words / syllabifiable words',
     'long_word_ratio': 'long words / words, long = long_word_min_letters+ letters (7 by default)',
     'kalyoncu_kl':
-        ("100 * words not in Kalyoncu's list / words; a word is in the list if its form, "
-         'stem or infinitive is, if it begins with a listed stem of any of its Akana '
-         'analyses (simitçi → simit), or if it is the reduplicated form of a listed adjective '
-         'or adverb (büsbüyük → büyük); circumflexes ignored; proper nouns and numbers count '
-         'as in the list'),
+        ("100 * words not in Kalyoncu's list / words; "
+         'a word is in the list if its form, stem or infinitive is; '
+         'also in the list: a word that begins with a listed stem of any of its Akana analyses '
+         '(simitçi → simit); '
+         'also in the list: the reduplicated form of a listed adjective or adverb '
+         '(büsbüyük → büyük); '
+         'proper nouns and numbers count as in the list; circumflexes ignored'),
     'kalyoncu_ttr':
         '100 * stems occurring once / words; texts longer than kalyoncu_ttr_window: mean over '
         'moving windows (step 1)',
@@ -610,13 +639,14 @@ FEATURE_FORMULAS: dict[str, str] = {
     'kalyoncu_k4': '43.368 + 1.008 * kalyoncu_kl + 0.624 * kalyoncu_ocu',
     # ── cohesion ────────────────────────────────────────────────
     'tfidf_similarity':
-        ('mean of cos(v_i, v_i+1) over neighbouring sentences; v = TF-IDF vector of the '
-         "sentence's lemmas (lowercase, 2 or more characters, stop words kept), each sentence a "
-         'document: tf = count, idf = ln((1 + n) / (1 + df)) + 1, L2-normalised'),
+        ("mean of cos(v_i, v_i+1) over neighbouring sentences, v = TF-IDF vector of a sentence's "
+         'lemmas; lemmas are lowercase, of 2 or more characters, stop words kept; each sentence is '
+         'a document: tf = count, idf = ln((1 + n) / (1 + df)) + 1, where n = number of sentences '
+         'and df = number of sentences with the lemma; vectors are L2-normalised'),
     'berturk_similarity':
-        ('mean of cos(c_i, c_i+1) over neighbouring sentences; c = last-layer [CLS] vector of '
-         "dbmdz/bert-base-turkish-cased (revision b6e1de1) for the sentence's lemmas with its "
-         'punctuation in place, at most 512 word pieces'),
+        ('mean of cos(c_i, c_i+1) over neighbouring sentences, c = BERTurk [CLS] vector of a '
+         'sentence; model: dbmdz/bert-base-turkish-cased (revision b6e1de1), last layer; input: '
+         "the sentence's lemmas with its punctuation in place, at most 512 word pieces"),
     'kalyoncu_coherence':
         '12.318 + 25.386 * tfidf_similarity - 9.651 * berturk_similarity (unrounded inputs)',
     # ── entities ────────────────────────────────────────────────
@@ -626,8 +656,9 @@ FEATURE_FORMULAS: dict[str, str] = {
     'entity_place_density': 'place names / words',
     'entity_org_density': 'organization names / words',
     'entity_variety_window':
-        ('mean over each run of entity_window consecutive words of (different names whose first '
-         'word is in the run) / entity_window; names compared lowercased, type ignored; in '
+        ('mean over windows of (different names in the window / entity_window); a window is '
+         'entity_window consecutive words and moves one word at a time; a name is in the window '
+         'that has its first word; names are compared lowercased, type ignored; in '
          "English a leading 'the' and a final 's are dropped for the comparison"),
     # ── punctuation ─────────────────────────────────────────────
     'digit_ratio': 'digits / characters',
@@ -701,6 +732,12 @@ FEATURE_REQUIRES: dict[str, str] = {
     'adj_variation': 'at least 1 lexical word',
     'adv_variation': 'at least 1 lexical word',
     'wordfreq_mean': 'at least 1 lexical word; wordfreq installed',
+    'gpt2_surprisal': ('at least 1 word; FeatureParams.gpt2_surprisal True (off by default because it '
+                       'is slow); torch and transformers installed and the GPT-2 model downloaded '
+                       'once (Getting started)'),
+    'berturk_unpredictability': ('at least 1 word; FeatureParams.berturk_unpredictability True (off '
+                                 'by default because it is slow); torch and transformers installed '
+                                 'and the BERTurk model downloaded once (Getting started)'),
     'wordfreq_rare_ratio': 'at least 1 lexical word; wordfreq installed',
     'lexical_density': 'at least 1 word',
     # ── frequency_structure ─────────────────────────────────────
@@ -887,7 +924,7 @@ FEATURE_REQUIRES: dict[str, str] = {
     'tfidf_similarity': 'at least 2 sentences with words',
     'berturk_similarity': ('at least 2 sentences with words; torch and transformers installed and '
                            'the BERTurk model downloaded once (Getting started); '
-                           'FeatureParams.berturk True'),
+                           'FeatureParams.berturk True (off by default)'),
     'kalyoncu_coherence': 'both components',
     # ── entities ────────────────────────────────────────────────
     **dict.fromkeys(('entity_density', 'entity_person_density', 'entity_place_density',
@@ -1008,6 +1045,13 @@ FEATURE_CITATIONS: dict[str, str] = {
     'adj_variation': 'Lu (2012) Table 2',
     'adv_variation': 'Lu (2012) Table 2',
     'wordfreq_mean': 'van Heuven et al. (2014) p.1179 (Zipf scale)',
+    'gpt2_surprisal':
+        ('Keleş & Dinçtopal Deniz (2025) p.221, eqs. (1)-(2); here the mean over the words of the '
+         'text; model: Kesgin et al. (2024), GPT-2-Base of the source'),
+    'berturk_unpredictability':
+        ('Salazar et al. (2020) p.2700 (pseudo-log-likelihood); Kauf & Ivanova (2023) pp.2-3 '
+         '(PLL-word-l2r, words of several pieces); here the negative mean per word; as a '
+         'readability measure: Martinc et al. (2021) pp.163-164; model: Schweter (2020)'),
     'wordfreq_rare_ratio':
         'van Heuven et al. (2014) Table 1 (Zipf ≤ 3 = low frequency; the default of '
         'rare_word_max_zipf)',
@@ -1522,6 +1566,14 @@ FEATURE_INTERPRETATIONS: dict[str, str] = {
                    '60-65 grades 9-10, 65-70 grades 11-12, 70-85 undergraduate, >85 graduate.',
     'kalyoncu_k4': '<40 below grade 3, 40-50 grades 3-4, 50-55 grades 5-6, 55-59 grades 7-8, '
                    '59-65 grades 9-10, 65-72 grades 11-12, 72-85 undergraduate, >85 graduate.',
+    'gpt2_surprisal': ('Higher = the words are less expected after the words before them. In the '
+                       'source, adding surprisal improved the model of reading times (p.224); for '
+                       'this model alone the effect at the verb was not significant (p = .09).'),
+    # Martinc et al. (2021) p.163, Table 3; p.164 (2026-12-29, Efe).
+    'berturk_unpredictability': ('Higher = the words are less expected in their sentences. Not a '
+                                 'difficulty score: in Martinc et al. (2021, p.164) BERT found texts '
+                                 'for younger readers less expected, probably because it was trained '
+                                 'mostly on texts for adults.'),
     # cohesion — Kalyoncu et al. (2026a) pp.13-18, Tables 4-6, 8 and 9 (2026-12-23, Efe).
     'tfidf_similarity': ('Higher = neighbouring sentences repeat more of the same words. 0 = no '
                          'shared word between any two neighbours.'),
@@ -1570,9 +1622,9 @@ BIBLIOGRAPHY: dict[str, str] = {
         "This library's own measurement, not a published source. In each language the 15th "
         'and 85th percentiles of sentence length were taken in three genres, under the default '
         'sentence and word rules; a threshold is the mean of the three, rounded to the nearest '
-        'whole number. TR: columns 4,321 texts / 200,503 sentences, parliament (ParlaMint 5.0, '
-        'TBMM, 2015-2022) 111,446 speeches / 1,979,263 sentences, Wikipedia (November 2023) '
-        '234,126 articles / 4,832,253 sentences; EN: columns 1,485 / 52,896, parliament (House '
+        'whole number. TR: columns 4,321 texts / 200,506 sentences, parliament (ParlaMint 5.0, '
+        'TBMM, 2015-2022) 111,446 speeches / 1,979,270 sentences, Wikipedia (November 2023) '
+        '234,126 articles / 4,832,273 sentences; EN: columns 1,485 / 52,896, parliament (House '
         'of Commons) 340,594 / 2,851,815, Wikipedia 234,126 / 6,221,991. Method and tables: '
         'docs/threshold-calibration.md.',
     'Ateşman (1997)':
@@ -1694,6 +1746,18 @@ BIBLIOGRAPHY: dict[str, str] = {
         'Kalyoncu, M. R., Memiş, M., Kurudayıoğlu, M., & Doğan, S. (2026). TOMA: Türkçe '
         "Okunabilirlik ve Metin Analizi Programı'nın geliştirilmesi. International Journal "
         "of Languages' Education and Teaching, 14, 294–309. DOI 10.71084/ijlet.1991409",
+    'Kauf & Ivanova (2023)':
+        'Kauf, C., & Ivanova, A. A. (2023). A better way to do masked language model scoring. '
+        'arXiv:2305.10588.',
+    'Keleş & Dinçtopal Deniz (2025)':
+        'Keleş, O., & Dinçtopal Deniz, N. (2025). When men bite dogs: Testing good-enough parsing in '
+        'Turkish with humans and large language models. Proceedings of the Workshop on Cognitive '
+        'Modeling and Computational Linguistics, 219–231.',
+    'Kesgin et al. (2024)':
+        'Kesgin, H. T., Yuce, M. K., Dogan, E., Uzun, M. E., Uz, A., Seyrek, H. E., Zeer, A., & '
+        'Amasyali, M. F. (2024). Introducing cosmosGPT: Monolingual training for Turkish language '
+        'models. arXiv:2404.17336. Used as ytu-ce-cosmos/turkish-gpt2 on Hugging Face, revision '
+        '683453f58f3615e597c2608c710b82ed96b74f90.',
     'Kincaid et al. (1975)':
         'Kincaid, J. P., Fishburne, R. P., Rogers, R. L., & Chissom, B. S. (1975). '
         'Derivation of new readability formulas for Navy enlisted personnel. '
@@ -1730,6 +1794,9 @@ BIBLIOGRAPHY: dict[str, str] = {
         'Mayer, T., Rohrdantz, C., Butt, M., Plank, F., & Keim, D. A. (2010). Visualizing '
         'vowel harmony. Linguistic Issues in Language Technology, 4(2). '
         'DOI 10.33011/lilt.v4i.1223',
+    'Martinc et al. (2021)':
+        'Martinc, M., Pollak, S., & Robnik-Šikonja, M. (2021). Supervised and unsupervised neural '
+        'approaches to text readability. Computational Linguistics, 47(1), 141–179.',
     'McCarthy & Jarvis (2007)':
         'McCarthy, P. M., & Jarvis, S. (2007). vocd: A theoretical and empirical '
         'evaluation. Language Testing, 24(4), 459–488. DOI 10.1177/0265532207080767',
@@ -1769,15 +1836,16 @@ BIBLIOGRAPHY: dict[str, str] = {
     'QUITA':
         'Kubát, M., Matlach, V., & Čech, R. (2014). QUITA — Quantitative Index Text '
         'Analyzer. Lüdenscheid: RAM-Verlag. ISBN 978-3-942303-28-6.',
-    'Robinson (1970)':
-        'Robinson, J. J. (1970). Dependency structures and transformational rules. Language, '
-        '46(2), 259–285. JSTOR 412278',
     # The model behind berturk_similarity, not the formula's source (2026-12-23, Efe): Zenodo
     # version 1.0.0; the Hugging Face weights date from 2020 (revision b6e1de1 adds an AIBOM file).
     'Rubino (2013)':
         'Rubino, C. (2013). Reduplication. In M. S. Dryer & M. Haspelmath (Eds.), WALS Online '
         '(v2020.6) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.23010827 '
         '(https://wals.info/chapter/27)',
+    'Salazar et al. (2020)':
+        'Salazar, J., Liang, D., Nguyen, T. Q., & Kirchhoff, K. (2020). Masked language model '
+        'scoring. Proceedings of the 58th Annual Meeting of the Association for Computational '
+        'Linguistics, 2699–2712.',
     'Schweter (2020)':
         'Schweter, S. (2020). BERTurk - BERT models for Turkish (Version 1.0.0) [Software]. '
         'Zenodo. DOI 10.5281/zenodo.3770924. Used as dbmdz/bert-base-turkish-cased on Hugging '
@@ -1830,10 +1898,6 @@ BIBLIOGRAPHY: dict[str, str] = {
     'Yule (1944)':
         'Yule, G. U. (1944). The Statistical Study of Literary Vocabulary. '
         'Cambridge University Press.',
-    'Zhou et al. (2025)':
-        'Zhou, Y., Jiang, J., & Liu, H. (2025). Language universals in sentence length: '
-        'Comparing sentence length distributions of 10 languages. Cognitive Science, 49(9), '
-        'e70115. DOI 10.1111/cogs.70115',
     'Akana':
         'Akana — a Rust port of the Zemberek morphological analyzer, with Python '
         'bindings (Altai Yapay Zeka Teknolojileri A.Ş.). Version 0.12.0. '

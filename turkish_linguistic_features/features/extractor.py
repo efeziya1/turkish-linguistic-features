@@ -96,6 +96,7 @@ from .phonetic import (
     vowel_harmony_ratios,
     vowel_ratios,
 )
+from .predictability import predictability_features
 from .punctuation import (
     all_caps_word_ratio,
     char_count,
@@ -281,7 +282,7 @@ def _extract_features(
     Returns
     -------
     dict[str, float]
-        Anahtar → değer. Türkçe taban 263, İngilizce 210; ``dep_data``
+        Anahtar → değer. Türkçe taban 265, İngilizce 210; ``dep_data``
         verilmezse her ikisinden de 20 eksik.
 
     Raises
@@ -323,7 +324,7 @@ def _extract_features(
     if istiyor("lexical") or istiyor("frequency_structure"):
         freqs, N, V, items = rank_word_freq_table(kucuk_kelimeler, lang)
 
-    # ── lexical (38) — yüzey biçim sayar ──────────────────────────────
+    # ── lexical (TR 40, EN 38) — yüzey biçim sayar ──────────────────────────────
     if istiyor("lexical"):
         feats.update({
             # `lemma_tokens` zaten noktalamasız (T21). Lemma yoksa
@@ -368,6 +369,10 @@ def _extract_features(
         feats.update(hdd(kucuk_kelimeler, params.hdd_sample_size))
         feats.update(msttr(kucuk_kelimeler, params.msttr_segment_size))
         feats.update(lexical_density(wv.pos))
+        if lang == "tr":            # İngilizcede anahtar hiç üretilmez, ``cohesion`` gibi
+            feats.update(predictability_features(raw_text, [b for b in birimler if b[1]],
+                                                 wv.sentences, params.berturk_unpredictability,
+                                                 params.gpt2_surprisal))
 
     # ── frequency_structure (19) ──────────────────────────────────────
     # Sözcük biçimi sıklıkları (2026-12-17, Efe): h-point ailesinin 11 ölçüsü, kaynakları gibi
