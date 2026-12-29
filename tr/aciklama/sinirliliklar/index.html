@@ -3013,9 +3013,9 @@ notlarında duyurulur.</p>
 <p>Bu özniteliklerin son biçimi aracın kararıdır. Listesi <a href="../oznitelik-aciklamalari/#araca-ozgu-oznitelikler">Öznitelik açıklamaları</a>
 sayfasındadır.</p>
 <h3 id="paragraflar-bos-satrdan-bulunur">Paragraflar boş satırdan bulunur<a class="headerlink" href="#paragraflar-bos-satrdan-bulunur" title="Permanent link">&para;</a></h3>
-<p>Paragrafları boş satır ayırır. Tek satır sonu yeni paragraf başlatmaz. Boş satırı olmayan metin tek
-paragraf sayılır. PDF ve EPUB'dan alınan metinlerde bu sık olur. 1000 sözcüğü geçen bir metinde hiç
-boş satır yoksa araç <code>ParagraphStructureWarning</code> uyarısı verir.</p>
+<p>Paragrafları boş satır ayırır. Tek satır sonu yeni paragraf başlatmaz. İçinde sözcük olmayan
+satır (<code>* * *</code>) paragraf sayılmaz. Boş satırı olmayan metin tek paragraf sayılır. PDF ve EPUB'dan alınan metinlerde bu sık olur. 1000 sözcüğü geçen bir metinde hiç
+boş satır yoksa araç <a href="../../nasil/tek-metin/#uyarlar-gormek"><code>warn=True</code></a> ile uyarı verir.</p>
 <h3 id="tumceler-yazma-gore-ayrlr">Tümceler yazıma göre ayrılır<a class="headerlink" href="#tumceler-yazma-gore-ayrlr" title="Permanent link">&para;</a></h3>
 <p>Tümce kuralı yalnız yazıma bakar. Şu durumlarda sayı beklenenden farklı çıkabilir:</p>
 <table>

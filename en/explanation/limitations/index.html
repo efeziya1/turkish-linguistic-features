@@ -3017,9 +3017,10 @@ in the release notes.</p>
 <p>The final form of these features is the tool's decision. They are listed on the
 <a href="../feature-explanations/#tool-specific-features">Feature explanations</a> page.</p>
 <h3 id="paragraphs-are-found-from-blank-lines">Paragraphs are found from blank lines<a class="headerlink" href="#paragraphs-are-found-from-blank-lines" title="Permanent link">&para;</a></h3>
-<p>Blank lines separate paragraphs. A single line break does not start a new paragraph. A text without
-blank lines counts as one paragraph. This is common in texts taken from PDF and EPUB. If a text
-longer than 1000 words has no blank line at all, the tool issues a <code>ParagraphStructureWarning</code>.</p>
+<p>Blank lines separate paragraphs. A single line break does not start a new paragraph. A line
+with no word in it (<code>* * *</code>) is not a paragraph. A text without blank lines counts as one paragraph. This is common in texts taken from PDF and EPUB. If a text
+longer than 1000 words has no blank line at all, the tool gives a warning with
+<a href="../../how-to/single-text/#see-the-warnings"><code>warn=True</code></a>.</p>
 <h3 id="sentences-are-split-by-the-writing">Sentences are split by the writing<a class="headerlink" href="#sentences-are-split-by-the-writing" title="Permanent link">&para;</a></h3>
 <p>The sentence rule looks only at the writing. In these cases the count can differ from what is
 expected:</p>

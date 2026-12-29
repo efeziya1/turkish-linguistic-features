@@ -2077,10 +2077,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#similarity-of-neighbouring-sentences" class="md-nav__link">
+  <a href="#similarity-of-neighboring-sentences" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Similarity of neighbouring sentences
+        Similarity of neighboring sentences
       
     </span>
   </a>
@@ -2618,10 +2618,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#similarity-of-neighbouring-sentences" class="md-nav__link">
+  <a href="#similarity-of-neighboring-sentences" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Similarity of neighbouring sentences
+        Similarity of neighboring sentences
       
     </span>
   </a>
@@ -2660,7 +2660,7 @@
 
 
 <h1 id="feature-explanations">Feature explanations<a class="headerlink" href="#feature-explanations" title="Permanent link">&para;</a></h1>
-<p>This page explains the tool-specific features and the features that rest on a language model, on neighbouring
+<p>This page explains the tool-specific features and the features that rest on a language model, on neighboring
 sentences or on names.</p>
 <h2 id="tool-specific-features">Tool-specific features<a class="headerlink" href="#tool-specific-features" title="Permanent link">&para;</a></h2>
 <p>The formula or the idea behind these features comes from the literature. Their final form is the
@@ -2792,7 +2792,7 @@ count as surprisal.</p>
 harder for BERT to predict (Martinc et al. 2021, p.164).</p>
 <p>Both features are off by default. How to install them and turn them on:
 <a href="../../getting-started/#features-that-need-extra-packages">Tutorial</a>.</p>
-<h2 id="similarity-of-neighbouring-sentences">Similarity of neighbouring sentences<a class="headerlink" href="#similarity-of-neighbouring-sentences" title="Permanent link">&para;</a></h2>
+<h2 id="similarity-of-neighboring-sentences">Similarity of neighboring sentences<a class="headerlink" href="#similarity-of-neighboring-sentences" title="Permanent link">&para;</a></h2>
 <p>The <code>cohesion</code> group measures how closely a sentence connects to the next one. It is computed for
 Turkish only.</p>
 <table>
@@ -2806,12 +2806,12 @@ Turkish only.</p>
 <tbody>
 <tr>
 <td><code>tfidf_similarity</code></td>
-<td>How many words two neighbouring sentences share</td>
+<td>How many words two neighboring sentences share</td>
 <td>Words are counted as lemmas. A shared word found in few sentences counts more than one found in almost every sentence (<code>ve</code>, <code>bir</code>)</td>
 </tr>
 <tr>
 <td><code>berturk_similarity</code></td>
-<td>How alike two neighbouring sentences are for the BERTurk language model</td>
+<td>How alike two neighboring sentences are for the BERTurk language model</td>
 <td>Two sentences without a shared word can still come out similar</td>
 </tr>
 <tr>

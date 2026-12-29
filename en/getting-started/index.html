@@ -2787,7 +2787,7 @@ downloading models.</p>
 <h2 id="1-install-the-library">1. Install the library<a class="headerlink" href="#1-install-the-library" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>turkish-linguistic-features
 </code></pre></div>
-<p>Requires Python 3.10 or later.</p>
+<p>Requires Python 3.11 or later.</p>
 <h2 id="2-install-the-language-data">2. Install the language data<a class="headerlink" href="#2-install-the-language-data" title="Permanent link">&para;</a></h2>
 <p><code>pip install</code> sets up the Python dependencies but not the language data.
 Install the data for each language you use, once:</p>
@@ -2821,7 +2821,7 @@ python<span class="w"> </span>-m<span class="w"> </span>nltk.downloader<span cla
 </tr>
 <tr>
 <td><code>berturk_similarity</code>, <code>kalyoncu_coherence</code></td>
-<td><code>torch</code>, <code>transformers</code> (750 MB)</td>
+<td><code>torch</code>, <code>transformers</code> (750 MB, larger on Linux)</td>
 <td>BERTurk (425 MB)</td>
 <td><code>FeatureParams(berturk=True)</code></td>
 </tr>
@@ -2840,12 +2840,14 @@ python<span class="w"> </span>-m<span class="w"> </span>nltk.downloader<span cla
 </tbody>
 </table>
 <p>The four features that need a model are for Turkish only. They slow down the analysis, so they are off by
-default and stay <code>nan</code> until they are turned on.</p>
+default and stay <code>nan</code> until they are turned on. If a feature is turned on and its package or model is
+missing, the tool stops with an error that shows the command to run. The model-based features do not work
+on Intel Macs, because the required version of <code>torch</code> cannot be installed there.</p>
 <div class="highlight"><pre><span></span><code><span class="c1"># wordfreq</span>
 pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"wordfreq&gt;=3.0"</span>
 
 <span class="c1"># shared packages for the BERTurk and GPT-2 features</span>
-pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"torch&gt;=2.15"</span><span class="w"> </span><span class="s2">"transformers&gt;=5.26"</span>
+pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"torch&gt;=2.11"</span><span class="w"> </span><span class="s2">"transformers&gt;=5.26"</span>
 
 <span class="c1"># download each model once; analyze never downloads a model</span>
 hf<span class="w"> </span>download<span class="w"> </span>dbmdz/bert-base-turkish-cased<span class="w"> </span>config.json<span class="w"> </span>dbmdz_bert-base-turkish-cased.json<span class="w"> </span>model.safetensors<span class="w"> </span>tokenizer_config.json<span class="w"> </span>vocab.txt<span class="w"> </span>--revision<span class="w"> </span>b6e1de16c983e0f2c70664591ea3f22810072608
@@ -2853,10 +2855,6 @@ hf<span class="w"> </span>download<span class="w"> </span>ytu-ce-cosmos/turkish-
 </code></pre></div>
 <p>All extra packages can also be installed together with the tool:
 <code>pip install "turkish-linguistic-features[all]"</code>. The models are always downloaded separately.</p>
-<div class="admonition note">
-<p class="admonition-title">The Turkish spaCy model</p>
-<p>Loading <code>tr_core_news_md</code> makes spaCy show a <code>W094</code> warning. It is harmless.</p>
-</div>
 <h2 id="3-your-first-measurement">3. Your first measurement<a class="headerlink" href="#3-your-first-measurement" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">turkish_linguistic_features</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">tlf</span>
 

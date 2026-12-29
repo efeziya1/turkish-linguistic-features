@@ -2683,13 +2683,13 @@ ise her uzunlukta hesaplanır.</p>
 <td><a href="../../baslangic/#ek-paket-isteyen-oznitelikler">Öznitelik açılır</a></td>
 </tr>
 <tr>
-<td>Ek paket ya da model eksik</td>
+<td>Ek paket eksik</td>
 <td><code>wordfreq</code> kurulu değilse <code>wordfreq_mean</code> ve <code>wordfreq_rare_ratio</code></td>
 <td><a href="../../baslangic/#ek-paket-isteyen-oznitelikler">Eksik olan kurulur</a></td>
 </tr>
 </tbody>
 </table>
-<p>Araç yalnız son durumda uyarı verir. Uyarı <a href="../../nasil/tek-metin/#uyarlar-susturmak">susturulabilir</a>.</p>
+<p>Son durumda eksik paketin adını <a href="../../nasil/tek-metin/#uyarlar-gormek"><code>warn=True</code></a> gösterir.</p>
 <p>Bir özniteliğin en az ne istediği <code>describe_feature</code> ile görülür:</p>
 <div class="highlight"><pre><span></span><code><span class="n">tlf</span><span class="o">.</span><span class="n">describe_feature</span><span class="p">(</span><span class="s2">"mattr"</span><span class="p">)[</span><span class="s2">"requires"</span><span class="p">]</span>
 </code></pre></div>

@@ -799,10 +799,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#uyarlar-susturmak" class="md-nav__link">
+  <a href="#uyarlar-gormek" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Uyarıları susturmak
+        Uyarıları görmek
       
     </span>
   </a>
@@ -2662,10 +2662,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#uyarlar-susturmak" class="md-nav__link">
+  <a href="#uyarlar-gormek" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Uyarıları susturmak
+        Uyarıları görmek
       
     </span>
   </a>
@@ -2860,10 +2860,13 @@ sözcükleri (<a href="../../birimler/sozcuk/">sözcüğün tanımı</a>), sözl
 eşittir. Sözlükbirim, etiket ve seslem listeleri sözcüklerle aynı sıradadır. Okunuşu belli olmayan sözcüğün
 (e-posta ya da web adresi) seslemi <code>nan</code>'dır
 (<a href="../../birimler/seslem/">Seslem</a>).</p>
-<h2 id="uyarlar-susturmak">Uyarıları susturmak<a class="headerlink" href="#uyarlar-susturmak" title="Permanent link">&para;</a></h2>
-<p>Bir özniteliğin istediği <a href="../../baslangic/#ek-paket-isteyen-oznitelikler">ek paket ya da model</a> kurulu
-değilse araç uyarı verir ve özniteliği <code>nan</code> bırakır. Uyarı susturulabilir. Öznitelik yine <code>nan</code> kalır:</p>
-<div class="highlight"><pre><span></span><code><span class="n">oz</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">analyze</span><span class="p">(</span><span class="n">metin</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"tr"</span><span class="p">,</span> <span class="n">warn</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<h2 id="uyarlar-gormek">Uyarıları görmek<a class="headerlink" href="#uyarlar-gormek" title="Permanent link">&para;</a></h2>
+<p>Araç kendi uyarılarını göstermez. <code>warn=True</code> verilirse iki durumda uyarı verir:</p>
+<ul>
+<li><code>wordfreq</code> paketi kurulu değildir. <code>wordfreq_mean</code> ve <code>wordfreq_rare_ratio</code> <code>nan</code> kalır.</li>
+<li>1000 sözcüğü geçen metinde hiç boş satır yoktur. Araç bütün metni tek paragraf sayar.</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="n">oz</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">analyze</span><span class="p">(</span><span class="n">metin</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"tr"</span><span class="p">,</span> <span class="n">warn</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 </code></pre></div>
 <h2 id="farkl-bir-spacy-modeli-kullanmak">Farklı bir spaCy modeli kullanmak<a class="headerlink" href="#farkl-bir-spacy-modeli-kullanmak" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="n">oz</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">analyze</span><span class="p">(</span><span class="n">metin</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"tr"</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="s2">"tr_core_news_lg"</span><span class="p">)</span>

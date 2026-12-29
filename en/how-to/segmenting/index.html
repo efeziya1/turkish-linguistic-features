@@ -2680,7 +2680,8 @@ and line breaks stay as they are.</p>
 </table>
 <div class="admonition warning">
 <p class="admonition-title">The tool does not report dropped segments</p>
-<p>A text shorter than <code>segment_size</code> gives no segment at all. Such texts do not appear in the table.</p>
+<p>With the default <code>min_fill=1.0</code>, a text shorter than <code>segment_size</code> gives no segment at all. Such texts
+do not appear in the table.</p>
 </div>
 <h2 id="use-it-on-a-corpus">Use it on a corpus<a class="headerlink" href="#use-it-on-a-corpus" title="Permanent link">&para;</a></h2>
 <p>With <code>segment_size</code>, <code>analyze_corpus</code> splits each file separately. Each segment becomes a row of the table:</p>

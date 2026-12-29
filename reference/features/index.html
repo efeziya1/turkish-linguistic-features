@@ -2952,7 +2952,7 @@ The information is always the same as what <code>describe_feature()</code> retur
 </tr>
 <tr>
 <td>Formula</td>
-<td>The computation, written with the symbols below. "Requires" is the minimum data needed; below it the feature returns <code>nan</code>. Longer rules open under "Counting rules" and "Also requires". A "word" is the library's default word (<a href="../../en/units/words/">Concepts</a>)</td>
+<td>The computation, written with the symbols below. "Requires" is the minimum data needed; below it the feature returns <code>nan</code>. Longer rules open under "Counting rules" and "Also requires". A "word" is the library's default word (<a href="../../en/units/words/">Words</a>)</td>
 </tr>
 <tr>
 <td>Source</td>
@@ -3424,7 +3424,7 @@ published is a separate question — see the
 </tr>
 <tr>
 <td><code>rr_mcintosh</code></td>
-<td>McIntosh relative repeat rate</td>
+<td>McIntosh relative repeat rate<br><span class="cell-note">Higher = less repetition.</span></td>
 <td><code>(1 - sqrt(repeat_rate)) / (1 - 1 / sqrt(V))</code><br><span class="cell-note">Requires: at least 2 types</span></td>
 <td>QUITA §6.1.5</td>
 </tr>
@@ -3603,13 +3603,13 @@ published is a separate question — see the
 <tr>
 <td><code>para_count</code></td>
 <td>number of paragraphs</td>
-<td><code>paragraphs (blank line = boundary)</code><br><span class="cell-note">Requires: at least 1 paragraph</span></td>
+<td><code>paragraphs with at least 1 word (blank line = boundary)</code><br><span class="cell-note">Requires: at least 1 paragraph with a word</span></td>
 <td>Zheng et al. (2006) Table 3, p.385, no. 248 "Total number of paragraphs"</td>
 </tr>
 <tr>
 <td><code>para_len_mean</code></td>
 <td>mean paragraph length</td>
-<td><code>mean words per paragraph (blank line = boundary)</code><br><span class="cell-note">Requires: at least 1 paragraph</span></td>
+<td><code>mean words per paragraph (blank line = boundary)</code><br><span class="cell-note">Requires: at least 1 paragraph with a word</span></td>
 <td>Zheng et al. (2006) Table 3, p.385, no. 251 "Number of words per paragraph"</td>
 </tr>
 <tr>
@@ -4217,7 +4217,7 @@ published is a separate question — see the
 <tr>
 <td><code>akana_full_reduplication_ratio</code></td>
 <td>share of full reduplications (yavaş yavaş, el ele)</td>
-<td><code>full reduplications / words</code><details class="cell-more"><summary>Counting rules</summary><ul><li>the two words are neighbours in a sentence with only a space between them</li><li>counted: both words have the same lowercased form (yavaş yavaş)</li><li>counted: the second word adds suffixes to the first (el ele) and Akana gives both the first as a noun, adjective, adverb, pronoun or Dup lemma. The last consonant of the first may soften in the second (soluk soluğa). Such a pair is left out when Akana gives the first word a conjunction analysis, or a number analysis but no noun analysis (de deniz, bir birim)</li><li>a run of the same word counts once</li><li>not counted: pairs with a word of length 1 or a number</li><li>not counted: both words suffixed (günden güne), written as one word (birbiri), güzel mi güzel, çatır çutur</li></ul></details><span class="cell-note">Requires: at least 1 word; Akana</span></td>
+<td><code>full reduplications / words</code><details class="cell-more"><summary>Counting rules</summary><ul><li>the two words are neighbors in a sentence with only a space between them</li><li>counted: both words have the same lowercased form (yavaş yavaş)</li><li>counted: the second word adds suffixes to the first (el ele) and Akana gives both the first as a noun, adjective, adverb, pronoun or Dup lemma. The last consonant of the first may soften in the second (soluk soluğa). Such a pair is left out when Akana gives the first word a conjunction analysis, or a number analysis but no noun analysis (de deniz, bir birim)</li><li>a run of the same word counts once</li><li>not counted: pairs with a word of length 1 or a number</li><li>not counted: both words suffixed (günden güne), written as one word (birbiri), güzel mi güzel, çatır çutur</li></ul></details><span class="cell-note">Requires: at least 1 word; Akana</span></td>
 <td>this library's own measure; full reduplication as defined by Rubino (2013), WALS Online chapter 27; lemmas and word classes from Akana</td>
 </tr>
 <tr>
@@ -4229,7 +4229,7 @@ published is a separate question — see the
 <tr>
 <td><code>akana_m_reduplication_ratio</code></td>
 <td>share of m-reduplications (kitap mitap)</td>
-<td><code>m-reduplications / words</code><details class="cell-more"><summary>Counting rules</summary><ul><li>the two words are neighbours in a sentence with only a space between them</li><li>counted: the second word is the first with m in place of its first consonant (kitap mitap) or with m added before its first vowel (ev mev)</li><li>not counted: the first word begins with m</li><li>not counted: the second word is of length 1 or 2 (bu mu)</li><li>not counted: Akana analyzes the second word as the question particle (duydu muydu)</li><li>not counted: the second word begins with a capital (Çetin Metin), unless both words are all capitals</li></ul></details><span class="cell-note">Requires: at least 1 word; Akana</span></td>
+<td><code>m-reduplications / words</code><details class="cell-more"><summary>Counting rules</summary><ul><li>the two words are neighbors in a sentence with only a space between them</li><li>counted: the second word is the first with m in place of its first consonant (kitap mitap) or with m added before its first vowel (ev mev)</li><li>not counted: the first word begins with m</li><li>not counted: the second word is of length 1 or 2 (bu mu)</li><li>not counted: Akana analyzes the second word as the question particle (duydu muydu)</li><li>not counted: the second word begins with a capital (Çetin Metin), unless both words are all capitals</li></ul></details><span class="cell-note">Requires: at least 1 word; Akana</span></td>
 <td>this library's own measure; m-reduplication as described by Göksel &amp; Kerslake (2005) §9.2, pp.91–92</td>
 </tr>
 </tbody>
@@ -4546,15 +4546,15 @@ published is a separate question — see the
 <tbody>
 <tr>
 <td><code>tfidf_similarity</code></td>
-<td>how many of their words (lemmas) neighbouring sentences share: the mean similarity of each sentence to the next; first input of kalyoncu_coherence<br><span class="cell-note">Higher = neighbouring sentences repeat more of the same words. 0 = no shared word between any two neighbours.</span></td>
-<td><code>mean of cos(v_i, v_i+1) over neighbouring sentences, v = TF-IDF vector of a sentence's lemmas</code><details class="cell-more"><summary>Counting rules</summary><ul><li>lemmas are lowercase, of 2 or more characters, stop words kept</li><li>each sentence is a document: tf = count, idf = ln((1 + n) / (1 + df)) + 1, where n = number of sentences and df = number of sentences with the lemma</li><li>vectors are L2-normalised</li></ul></details><span class="cell-note">Requires: at least 2 sentences with words</span></td>
-<td>Kalyoncu et al. (2026a) p.9 (scikit-learn TfidfVectorizer), p.10 (mean cosine of neighbouring sentences); TF-IDF4 in Table 6, p.16</td>
+<td>how many of their words (lemmas) neighboring sentences share: the mean similarity of each sentence to the next; first input of kalyoncu_coherence<br><span class="cell-note">Higher = neighboring sentences repeat more of the same words. 0 = no shared word between any two neighbors.</span></td>
+<td><code>mean of cos(v_i, v_i+1) over neighboring sentences, v = TF-IDF vector of a sentence's lemmas</code><details class="cell-more"><summary>Counting rules</summary><ul><li>lemmas are lowercase, of 2 or more characters, stop words kept</li><li>each sentence is a document: tf = count, idf = ln((1 + n) / (1 + df)) + 1, where n = number of sentences and df = number of sentences with the lemma</li><li>vectors are L2-normalised</li></ul></details><span class="cell-note">Requires: at least 2 sentences with words</span></td>
+<td>Kalyoncu et al. (2026a) p.9 (scikit-learn TfidfVectorizer), p.10 (mean cosine of neighboring sentences); TF-IDF4 in Table 6, p.16</td>
 </tr>
 <tr>
 <td><code>berturk_similarity</code></td>
-<td>how alike neighbouring sentences are for the BERTurk language model: the mean similarity of each sentence to the next; second input of kalyoncu_coherence, which falls as this value rises<br><span class="cell-note">Higher = neighbouring sentences are closer for the language model. In kalyoncu_coherence a higher value lowers the score.</span></td>
-<td><code>mean of cos(c_i, c_i+1) over neighbouring sentences, c = BERTurk [CLS] vector of a sentence</code><details class="cell-more"><summary>Counting rules</summary><ul><li>model: dbmdz/bert-base-turkish-cased (revision b6e1de1), last layer</li><li>input: the sentence's lemmas with its punctuation in place, at most 512 word pieces</li></ul></details><span class="cell-note">Requires: at least 2 sentences with words</span><details class="cell-more"><summary>Also requires (off by default)</summary><ul><li>torch and transformers installed and the BERTurk model downloaded once (Getting started)</li><li>FeatureParams.berturk True (off by default)</li></ul></details></td>
-<td>Kalyoncu et al. (2026a) p.9 ([CLS] vector), p.10 (mean cosine of neighbouring sentences); BERTurk3 in Table 6, p.16; model: Schweter (2020)</td>
+<td>how alike neighboring sentences are for the BERTurk language model: the mean similarity of each sentence to the next; second input of kalyoncu_coherence, which falls as this value rises<br><span class="cell-note">Higher = neighboring sentences are closer for the language model. In kalyoncu_coherence a higher value lowers the score.</span></td>
+<td><code>mean of cos(c_i, c_i+1) over neighboring sentences, c = BERTurk [CLS] vector of a sentence</code><details class="cell-more"><summary>Counting rules</summary><ul><li>model: dbmdz/bert-base-turkish-cased (revision b6e1de1), last layer</li><li>input: the sentence's lemmas with its punctuation in place, at most 512 word pieces</li></ul></details><span class="cell-note">Requires: at least 2 sentences with words</span><details class="cell-more"><summary>Also requires (off by default)</summary><ul><li>torch and transformers installed and the BERTurk model downloaded once (Getting started)</li><li>FeatureParams.berturk True (off by default)</li></ul></details></td>
+<td>Kalyoncu et al. (2026a) p.9 ([CLS] vector), p.10 (mean cosine of neighboring sentences); BERTurk3 in Table 6, p.16; model: Schweter (2020)</td>
 </tr>
 <tr>
 <td><code>kalyoncu_coherence</code></td>

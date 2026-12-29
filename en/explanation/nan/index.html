@@ -2669,7 +2669,7 @@ marks missing data. The tool does not invent a number from insufficient data.</p
 </tr>
 <tr>
 <td>The text does not have what is measured</td>
-<td>The tense shares of verbs in a text with no verbs; the similarity of neighbouring sentences in a text of one sentence</td>
+<td>The tense shares of verbs in a text with no verbs; the similarity of neighboring sentences in a text of one sentence</td>
 <td>It cannot be measured in this text</td>
 </tr>
 <tr>
@@ -2683,14 +2683,14 @@ marks missing data. The tool does not invent a number from insufficient data.</p
 <td><a href="../../getting-started/#features-that-need-extra-packages">Turn it on</a></td>
 </tr>
 <tr>
-<td>An extra package or model is missing</td>
+<td>An extra package is missing</td>
 <td><code>wordfreq_mean</code> and <code>wordfreq_rare_ratio</code> when <code>wordfreq</code> is not installed</td>
 <td><a href="../../getting-started/#features-that-need-extra-packages">Install what is missing</a></td>
 </tr>
 </tbody>
 </table>
-<p>The tool gives a warning only in the last case. The warning
-<a href="../../how-to/single-text/#silence-the-warnings">can be silenced</a>.</p>
+<p>In the last case <a href="../../how-to/single-text/#see-the-warnings"><code>warn=True</code></a> shows the name of the missing
+package.</p>
 <p><code>describe_feature</code> shows the minimum a feature needs:</p>
 <div class="highlight"><pre><span></span><code><span class="n">tlf</span><span class="o">.</span><span class="n">describe_feature</span><span class="p">(</span><span class="s2">"mattr"</span><span class="p">)[</span><span class="s2">"requires"</span><span class="p">]</span>
 </code></pre></div>

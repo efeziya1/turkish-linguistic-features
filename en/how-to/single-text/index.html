@@ -1815,10 +1815,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#silence-the-warnings" class="md-nav__link">
+  <a href="#see-the-warnings" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Silence the warnings
+        See the warnings
       
     </span>
   </a>
@@ -2662,10 +2662,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#silence-the-warnings" class="md-nav__link">
+  <a href="#see-the-warnings" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Silence the warnings
+        See the warnings
       
     </span>
   </a>
@@ -2720,7 +2720,7 @@
 <span class="nb">len</span><span class="p">(</span><span class="n">en</span><span class="p">)</span>   <span class="c1"># 210</span>
 </code></pre></div>
 <p>The 55 extra Turkish features come mostly from Akana's morpheme analysis. Vowel harmony and the similarity
-of neighbouring sentences are also measured for Turkish only.</p>
+of neighboring sentences are also measured for Turkish only.</p>
 <p>A readability formula is computed only in the language it was built for, because its coefficients were
 found from texts in that language. Flesch is not given for Turkish text, nor Ateşman for English text.</p>
 <p><code>lang</code> accepts only <code>"tr"</code> and <code>"en"</code>.</p>
@@ -2829,7 +2829,7 @@ found from texts in that language. Flesch is not given for Turkish text, nor Ate
 <tr>
 <td><code>cohesion</code></td>
 <td>Cohesion</td>
-<td><a href="../../explanation/feature-explanations/#similarity-of-neighbouring-sentences">similarity of neighbouring sentences</a> and the Kalyoncu et al. formula</td>
+<td><a href="../../explanation/feature-explanations/#similarity-of-neighboring-sentences">similarity of neighboring sentences</a> and the Kalyoncu et al. formula</td>
 <td>3</td>
 <td>—</td>
 </tr>
@@ -2858,11 +2858,13 @@ counts and sentences, as separate lists:</p>
 <code>syllable_count</code>. The lemma, tag and syllable lists are in the same order as the words. A word without a clear reading (an
 e-mail or web address) has <code>nan</code> syllables
 (<a href="../../units/syllables/">Syllable</a>).</p>
-<h2 id="silence-the-warnings">Silence the warnings<a class="headerlink" href="#silence-the-warnings" title="Permanent link">&para;</a></h2>
-<p>When the <a href="../../getting-started/#features-that-need-extra-packages">extra package or model</a> that a feature
-needs is not installed, the tool gives a warning and leaves the feature as <code>nan</code>. The warning can be
-silenced. The feature is still <code>nan</code>:</p>
-<div class="highlight"><pre><span></span><code><span class="n">oz</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">analyze</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"en"</span><span class="p">,</span> <span class="n">warn</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<h2 id="see-the-warnings">See the warnings<a class="headerlink" href="#see-the-warnings" title="Permanent link">&para;</a></h2>
+<p>The tool does not show its own warnings. With <code>warn=True</code> it gives a warning in two cases:</p>
+<ul>
+<li>The <code>wordfreq</code> package is not installed. <code>wordfreq_mean</code> and <code>wordfreq_rare_ratio</code> stay <code>nan</code>.</li>
+<li>A text longer than 1000 words has no blank line. The tool counts the whole text as one paragraph.</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="n">oz</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">analyze</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"en"</span><span class="p">,</span> <span class="n">warn</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 </code></pre></div>
 <h2 id="use-a-different-spacy-model">Use a different spaCy model<a class="headerlink" href="#use-a-different-spacy-model" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="n">oz</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">analyze</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"en"</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="s2">"en_core_web_lg"</span><span class="p">)</span>

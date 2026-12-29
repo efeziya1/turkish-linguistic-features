@@ -2788,7 +2788,7 @@ model indirmekle geçer.</p>
 <p>Araç bir Python kütüphanesi olarak dağıtılır:</p>
 <div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>turkish-linguistic-features
 </code></pre></div>
-<p>Araç Python 3.10 ve sonrasını ister.</p>
+<p>Araç Python 3.11 ve sonrasını ister.</p>
 <h2 id="2-dil-verisini-kurmak">2. Dil verisini kurmak<a class="headerlink" href="#2-dil-verisini-kurmak" title="Permanent link">&para;</a></h2>
 <p><code>pip install</code> Python bağımlılıklarını kurar, dil verisini kurmaz.
 Kullanılacak dilin verisi bir kez kurulur:</p>
@@ -2822,7 +2822,7 @@ python<span class="w"> </span>-m<span class="w"> </span>nltk.downloader<span cla
 </tr>
 <tr>
 <td><code>berturk_similarity</code>, <code>kalyoncu_coherence</code></td>
-<td><code>torch</code>, <code>transformers</code> (750 MB)</td>
+<td><code>torch</code>, <code>transformers</code> (750 MB, Linux'ta daha büyük)</td>
 <td>BERTurk (425 MB)</td>
 <td><code>FeatureParams(berturk=True)</code></td>
 </tr>
@@ -2841,12 +2841,14 @@ python<span class="w"> </span>-m<span class="w"> </span>nltk.downloader<span cla
 </tbody>
 </table>
 <p>Model isteyen dört öznitelik yalnız Türkçededir. Çözümlemeyi yavaşlattıkları için kapalı gelir ve
-açılmadıkça <code>nan</code> kalır.</p>
+açılmadıkça <code>nan</code> kalır. Paketi ya da modeli eksik olan bir öznitelik açılırsa araç hata verip durur ve
+gereken komutu gösterir. Model isteyen öznitelikler Intel işlemcili Mac'lerde çalışmaz, çünkü <code>torch</code>
+paketinin gerekli sürümü bu bilgisayarlara kurulamaz.</p>
 <div class="highlight"><pre><span></span><code><span class="c1"># wordfreq</span>
 pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"wordfreq&gt;=3.0"</span>
 
 <span class="c1"># BERTurk ve GPT-2 öznitelikleri için ortak paketler</span>
-pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"torch&gt;=2.15"</span><span class="w"> </span><span class="s2">"transformers&gt;=5.26"</span>
+pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"torch&gt;=2.11"</span><span class="w"> </span><span class="s2">"transformers&gt;=5.26"</span>
 
 <span class="c1"># modeller bir kez indirilir; analyze modeli kendisi indirmez</span>
 hf<span class="w"> </span>download<span class="w"> </span>dbmdz/bert-base-turkish-cased<span class="w"> </span>config.json<span class="w"> </span>dbmdz_bert-base-turkish-cased.json<span class="w"> </span>model.safetensors<span class="w"> </span>tokenizer_config.json<span class="w"> </span>vocab.txt<span class="w"> </span>--revision<span class="w"> </span>b6e1de16c983e0f2c70664591ea3f22810072608
@@ -2854,10 +2856,6 @@ hf<span class="w"> </span>download<span class="w"> </span>ytu-ce-cosmos/turkish-
 </code></pre></div>
 <p>Bütün ek paketler araçla birlikte de kurulabilir: <code>pip install "turkish-linguistic-features[all]"</code>.
 Modeller her durumda ayrıca indirilir.</p>
-<div class="admonition note">
-<p class="admonition-title">Türkçe spaCy modeli</p>
-<p><code>tr_core_news_md</code> yüklenirken spaCy <code>W094</code> uyarısı verir. Zararsızdır.</p>
-</div>
 <h2 id="3-ilk-olcum">3. İlk ölçüm<a class="headerlink" href="#3-ilk-olcum" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">turkish_linguistic_features</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">tlf</span>
 

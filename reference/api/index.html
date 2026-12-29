@@ -2618,7 +2618,7 @@ without notice.</p>
     <span class="n">params</span><span class="p">:</span> <span class="n">FeatureParams</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">custom_ngrams</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">show_progress</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
-    <span class="n">warn</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="n">warn</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span>
 </code></pre></div>
 <p>Extracts every feature from one text. Returns a flat <code>dict</code>; values are
@@ -2661,13 +2661,14 @@ without notice.</p>
 </tr>
 <tr>
 <td><code>warn</code></td>
-<td><code>False</code> silences <code>MissingDependencyWarning</code> and <code>ParagraphStructureWarning</code>; does not change the result</td>
+<td><code>True</code> shows <code>MissingDependencyWarning</code> and <code>ParagraphStructureWarning</code>; does not change the result</td>
 </tr>
 </tbody>
 </table>
 <p>Raises <code>ModelNotFoundError</code> if the spaCy model is not installed, or — for
 English, when <code>phonological</code> or <code>readability</code> is requested — if NLTK's <code>cmudict</code>
-corpus is not. The check runs before any model is loaded.</p>
+corpus is not. It is also raised if <code>params</code> turns on a model-based feature and its package or
+model is missing. These two checks run before the text is processed.</p>
 <p>See: <a href="../../tr/nasil/tek-metin/">TR</a> · <a href="../../en/how-to/single-text/">EN</a></p>
 <hr />
 <h2 id="ngram_matches"><code>ngram_matches</code><a class="headerlink" href="#ngram_matches" title="Permanent link">&para;</a></h2>
@@ -2731,7 +2732,7 @@ NLTK's <code>cmudict</code> is not installed.</p>
     <span class="n">params</span><span class="p">:</span> <span class="n">FeatureParams</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">custom_ngrams</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">show_progress</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
-    <span class="n">warn</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="n">warn</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">]]</span>
 </code></pre></div>
 <p>Runs <code>analyze</code> over every text in a corpus. Returns one row per text or segment: <code>label</code>, <code>source</code>,
@@ -2815,8 +2816,7 @@ NLTK's <code>cmudict</code> is not installed.</p>
 </tr>
 </tbody>
 </table>
-<p>Raises <code>ValueError</code> for an invalid value, and <code>ModelNotFoundError</code> if words are counted and the
-language's spaCy model is not installed.</p>
+<p>Raises <code>ValueError</code> for an invalid value.</p>
 <p>See: <a href="../../tr/nasil/segmentleme/">TR</a> · <a href="../../en/how-to/segmenting/">EN</a></p>
 <hr />
 <h2 id="save_csv"><code>save_csv</code><a class="headerlink" href="#save_csv" title="Permanent link">&para;</a></h2>
@@ -2878,15 +2878,15 @@ not given keeps its default, and an object cannot be changed after it is created
 </tr>
 <tr>
 <td><code>ModelNotFoundError</code></td>
-<td>Required language data is not installed: a spaCy model, or NLTK's <code>cmudict</code> for English syllable counts. The message contains the install command, or the known models for a spaCy model name that is not one of them</td>
+<td>Required language data is not installed: a spaCy model, or NLTK's <code>cmudict</code> for English syllable counts, or the package or model of a feature turned on with <code>FeatureParams</code> (BERTurk, GPT-2). The message contains the install command, or the known models for a spaCy model name that is not one of them</td>
 </tr>
 <tr>
 <td><code>MissingDependencyWarning</code></td>
-<td>An extra package or a language model (BERTurk, GPT-2) is missing; the features that need it return <code>nan</code></td>
+<td><code>wordfreq</code> is not installed; its two features return <code>nan</code>. Shown only with <code>warn=True</code></td>
 </tr>
 <tr>
 <td><code>ParagraphStructureWarning</code></td>
-<td>A text over 1000 words has no blank-line paragraph boundary; the three <code>paragraph</code> features (<code>para_count</code>, <code>para_len_mean</code>, <code>sents_per_para_mean</code>) describe the whole text as one paragraph</td>
+<td>A text over 1000 words has no blank-line paragraph boundary; the three <code>paragraph</code> features (<code>para_count</code>, <code>para_len_mean</code>, <code>sents_per_para_mean</code>) describe the whole text as one paragraph. Shown only with <code>warn=True</code></td>
 </tr>
 </tbody>
 </table>
