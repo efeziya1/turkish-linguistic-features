@@ -28,13 +28,14 @@ from __future__ import annotations
 import math
 import re
 from collections import Counter
-from collections.abc import Sequence
+from collections.abc import Callable, Iterator, Sequence
+from contextlib import contextmanager
 from json import JSONDecodeError
 from typing import Any
 
 from .._warnings import kurulum_ipucu
 from ..alphabet import _kucuk_harf
-from ..exceptions import ModelNotFoundError
+from ..exceptions import LinguisticFeaturesError, ModelNotFoundError
 
 __all__ = ["BERTURK_MODEL", "BERTURK_REVISION", "COHESION_KEYS", "cohesion_features"]
 
@@ -126,12 +127,18 @@ def model_yukle(sinif: str, ad: str, surum: str, acilan: str, indirme: str) -> t
     ``sinif`` transformers'ın model sınıfı (``AutoModelForMaskedLM``). Ağa çıkılmaz
     (``local_files_only``); model kendiliğinden inmez. Model eksikse komuta
     ``--force-download`` eklenir: onsuz, önbellekte duran bozuk dosya yenilenmez.
+    Kurulu paket açılamıyorsa (eksik bir bileşeni, ad çakışması) hata asıl nedeni yazar.
     """
     try:
         import torch  # noqa: F401
         import transformers
         from safetensors import SafetensorError
-    except ImportError as hata:
+    except (ImportError, OSError) as hata:
+        if not (isinstance(hata, ModuleNotFoundError)
+                and hata.name in ("torch", "transformers", "safetensors")):
+            raise LinguisticFeaturesError(
+                f"{acilan}: turned on, but torch or transformers could not be loaded.\n"
+                f"Cause: {type(hata).__name__}: {hata}") from hata
         paket = "torch" if hata.name == "torch" else "transformers"
         raise ModelNotFoundError(
             f"{acilan}: turned on, but '{paket}' is not installed.\n"
@@ -164,10 +171,78 @@ def model_yukle(sinif: str, ad: str, surum: str, acilan: str, indirme: str) -> t
     return tok, model
 
 
+def _kart_hatasi(acilan: str, neden: str) -> LinguisticFeaturesError:
+    return LinguisticFeaturesError(
+        f"{acilan}: gpu=True, but the graphics card cannot be used: {neden}\n"
+        "Set gpu=False to run on the processor.")
+
+
+@contextmanager
+def kart_bellegi(acilan: str) -> Iterator[None]:
+    """Kartın belleği yetmezse ``LinguisticFeaturesError`` (2026-12-29, Efe)."""
+    import torch
+
+    try:
+        yield
+    except torch.cuda.OutOfMemoryError:
+        torch.cuda.empty_cache()
+        raise _kart_hatasi(acilan, "it does not have enough free memory. Closing other programs "
+                                   "that use the card may help.") from None
+
+
+def cihaza_tasi(model: Any, gpu: bool, acilan: str) -> None:
+    """Modeli karta (``gpu``) ya da işlemciye taşır; aynı oturumda ikisi arasında geçilebilir.
+
+    Kart yoksa, ``torch`` onu desteklemiyorsa ya da belleği yetmezse sessizce işlemciye geçilmez,
+    ``LinguisticFeaturesError`` nedeni yazar (2026-12-29, Efe).
+    """
+    if model.device.type == ("cuda" if gpu else "cpu"):
+        return
+    import torch
+
+    if not gpu:
+        model.to("cpu")
+        torch.cuda.empty_cache()
+        return
+    if not torch.cuda.is_available():
+        raise _kart_hatasi(acilan, (
+            f"the installed torch ({torch.__version__}) has no NVIDIA support. "
+            "Install the NVIDIA build: https://pytorch.org/get-started/locally/")
+            if torch.version.cuda is None else "torch found no NVIDIA card or driver.")
+    try:
+        with kart_bellegi(acilan):
+            torch.ones(2, device="cuda").sum().item()       # torch eski kartı görür ama çalıştıramaz
+            model.to("cuda")
+    except RuntimeError as hata:
+        model.to("cpu")
+        raise _kart_hatasi(acilan, str(hata)) from hata
+    except LinguisticFeaturesError:
+        model.to("cpu")
+        raise
+
+
+def ilerleme(ad: str, toplam: int, goster: bool) -> Callable[[int], None]:
+    """Biten iş verildikçe yüzdeyi yazan işlev; en az yüzde 5'lik adımlarla. ``goster`` False ise
+    hiçbir şey yazmaz."""
+    yazilan = 0
+
+    def yaz(biten: int) -> None:
+        nonlocal yazilan
+        yuzde = 100 * biten // toplam
+        if goster and (yuzde >= yazilan + 5 or biten == toplam):
+            print(f"  {ad}: {yuzde}%", flush=True)
+            yazilan = yuzde
+
+    if goster:
+        print(f"  {ad}: 0%", flush=True)
+    return yaz
+
+
 _MODEL: tuple[Any, Any] | None = None
 
 
-def _berturk(acilan: str = "berturk_similarity and kalyoncu_coherence") -> tuple[Any, Any]:
+def _berturk(acilan: str = "berturk_similarity and kalyoncu_coherence",
+             gpu: bool = False) -> tuple[Any, Any]:
     """BERTurk'ün (tokenizer, model) ikilisi (``model_yukle``). Süreç başına bir kez yüklenir.
 
     Bulunamayan paket ya da model önbelleğe alınmaz: kullanıcı kurup indirdikten sonra aynı
@@ -178,10 +253,11 @@ def _berturk(acilan: str = "berturk_similarity and kalyoncu_coherence") -> tuple
     if _MODEL is None:
         _MODEL = model_yukle("AutoModelForMaskedLM", BERTURK_MODEL, BERTURK_REVISION, acilan,
                              BERTURK_INDIRME)
+    cihaza_tasi(_MODEL[1], gpu, acilan)
     return _MODEL
 
 
-def berturk_benzerligi(girdiler: Sequence[str]) -> float:
+def berturk_benzerligi(girdiler: Sequence[str], gpu: bool = False, goster: bool = False) -> float:
     """Art arda gelen tümcelerin BERTurk [CLS] kosinüs benzerliğinin ortalaması. En çok 512
     parça, fazlası kesilir. Metinde yazılı ``[MASK]``, ``[SEP]`` düz yazıdır
     (``split_special_tokens``); modelin kendi eklediği [CLS] ve [SEP] değişmez.
@@ -192,25 +268,29 @@ def berturk_benzerligi(girdiler: Sequence[str]) -> float:
     """
     if len(girdiler) < 2:
         return math.nan
-    tok, model = _berturk()
+    tok, model = _berturk(gpu=gpu)
     import torch
 
     sira = sorted(range(len(girdiler)), key=lambda i: len(girdiler[i]))
     vektorler: list[Any] = [None] * len(girdiler)
-    with torch.inference_mode():
+    yaz = ilerleme("berturk_similarity", len(sira), goster)
+    with torch.inference_mode(), kart_bellegi("berturk_similarity"):
         for a in range(0, len(sira), _YIGIN):
             yigin = sira[a:a + _YIGIN]
             kodlu = tok([girdiler[i] for i in yigin], padding=True, truncation=True,
-                        max_length=_EN_COK_PARCA, split_special_tokens=True, return_tensors="pt")
+                        max_length=_EN_COK_PARCA, split_special_tokens=True, return_tensors="pt"
+                        ).to(model.device)
             for i, vektor in zip(yigin, model.bert(**kodlu).last_hidden_state[:, 0], strict=True):
                 vektorler[i] = vektor
+            yaz(min(a + _YIGIN, len(sira)))
     v = torch.nn.functional.normalize(torch.stack(vektorler), dim=1)
     return float((v[:-1] * v[1:]).sum(dim=1).mean())
 
 
 def cohesion_features(raw_text: str, birimler: Sequence[tuple[str, bool, int, int]],
                       sentences: list[list[str]], lemmas: list[str],
-                      berturk: bool = False) -> dict[str, float]:
+                      berturk: bool = False, gpu: bool = False,
+                      show_progress: bool = False) -> dict[str, float]:
     """Üç anahtar; değerler 4 basamağa yuvarlanır, puan yuvarlanmamış benzerliklerden.
 
     ``sentences`` tümce başına sözcükler (``WordView.sentences``), ``lemmas`` sözcük başına
@@ -230,7 +310,7 @@ def cohesion_features(raw_text: str, birimler: Sequence[tuple[str, bool, int, in
         return dict.fromkeys(COHESION_KEYS, math.nan)
     tfidf = tfidf_benzerligi(_tfidf_terimleri(tumce_lemmalari))
     bert = (berturk_benzerligi(berturk_girdileri(raw_text, birimler, tumce_no, lemmas,
-                                                 len(sozcuklu)))
+                                                 len(sozcuklu)), gpu, show_progress)
             if berturk else math.nan)
     puan = kalyoncu_puani(tfidf, bert) if not math.isnan(bert) else math.nan
     return {"tfidf_similarity": round(tfidf, 4), "berturk_similarity": round(bert, 4),

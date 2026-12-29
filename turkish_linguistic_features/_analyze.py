@@ -122,7 +122,7 @@ def analyze(text: str, lang: str = "tr", model: str | None = None,
         sütunları. Taban şemayı **genişletir**; taban bir tavan değildir. ``groups``
         verilmiş ve ``custom_ngrams`` içinde yazılmamış olsa da sayılır.
     show_progress
-        Uzun metin parçalanırken ilerleme yazdırılsın mı. Varsayılan
+        Uzun metin parçalanırken ve dil modelleri çalışırken ilerleme yazdırılsın mı. Varsayılan
         ``False`` — kütüphane kendiliğinden ekrana yazmaz.
     warn
         ``True`` ise bu kütüphanenin kendi uyarıları gösterilir: eksik
@@ -144,6 +144,8 @@ def analyze(text: str, lang: str = "tr", model: str | None = None,
     ModelNotFoundError
         spaCy modeli kurulu değilse ya da ``params`` ile açılan bir özniteliğin paketi ya da
         modeli eksikse; mesaj kurulum komutunu içerir.
+    LinguisticFeaturesError
+        ``FeatureParams(gpu=True)`` verildi ama ekran kartı kullanılamıyorsa.
 
     Examples
     --------
@@ -174,7 +176,7 @@ def analyze(text: str, lang: str = "tr", model: str | None = None,
                                   analysis_lemmas=islenmis.analysis_lemmas,
                                   partial_reduplications=islenmis.partial_reduplications,
                                   groups=groups, params=params,
-                                  custom_ngrams=custom_ngrams)
+                                  custom_ngrams=custom_ngrams, show_progress=show_progress)
     # NumPy numbers in FeatureParams made some values np.float64 (2026-12-03, Efe).
     return {k: float(v) for k, v in sonuc.items()}
 

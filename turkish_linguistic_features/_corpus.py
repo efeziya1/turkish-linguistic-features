@@ -13,7 +13,7 @@ from ._analyze import _girdileri_denetle, analyze
 from ._checks import _as_phrases, _check_params, _check_segmenting
 from .features.predictability import modelleri_denetle
 from .features.syntactic import _obekleri_denetle
-from .file_loader import _load_corpus
+from .file_loader import _load_corpus, _yolu_denetle
 from .params import DEFAULT_PARAMS
 
 if TYPE_CHECKING:
@@ -121,6 +121,7 @@ def analyze_corpus(path: str | Path, lang: str = "tr",
     if custom_ngrams is not None:
         custom_ngrams = _as_phrases(custom_ngrams)
         _obekleri_denetle(custom_ngrams, lang)
+    _yolu_denetle(path)                # model yüklenmeden önce
     if lang == "tr":
         modelleri_denetle(groups, params or DEFAULT_PARAMS)
     kayitlar = _load_corpus(path, segment_size=segment_size, min_fill=min_fill,

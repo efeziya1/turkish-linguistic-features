@@ -7,7 +7,12 @@ import warnings
 import pytest
 
 import turkish_linguistic_features as tlf
-from turkish_linguistic_features import FeatureParams, MissingDependencyWarning, ModelNotFoundError
+from turkish_linguistic_features import (
+    FeatureParams,
+    LinguisticFeaturesError,
+    MissingDependencyWarning,
+    ModelNotFoundError,
+)
 from turkish_linguistic_features.features import cohesion as C
 from turkish_linguistic_features.units.words import word_units
 
@@ -91,7 +96,7 @@ def _paket_yok(monkeypatch):
 
     def sahte(ad, *a, **k):
         if ad == "torch" or ad.startswith("torch."):
-            raise ImportError("No module named 'torch'", name="torch")
+            raise ModuleNotFoundError("No module named 'torch'", name="torch")
         return asil(ad, *a, **k)
 
     monkeypatch.setattr(builtins, "__import__", sahte)
@@ -106,9 +111,34 @@ def test_acikken_paket_yoksa_hata_komutlari_gosterir(monkeypatch):
 
 
 def test_acikken_paket_yoksa_derlem_okunmadan_hata(monkeypatch, tmp_path):
+    (tmp_path / "a.txt").write_bytes(b"\xff\xfe")            # okunsaydı UTF-8 hatası verirdi
     _paket_yok(monkeypatch)
     with pytest.raises(ModelNotFoundError):
+        tlf.analyze_corpus(tmp_path, params=ACIK)
+
+
+def test_yanlis_yolda_model_yuklenmeden_hata(monkeypatch, tmp_path):
+    """Önce yola bakılır (2026-12-29, Efe)."""
+    _paket_yok(monkeypatch)
+    with pytest.raises(FileNotFoundError):
         tlf.analyze_corpus(tmp_path / "yok", params=ACIK)
+
+
+@pytest.mark.parametrize("hata", [ImportError("DLL load failed"), OSError("[WinError 126]"),
+                                  ModuleNotFoundError("No module named 'xyz'", name="xyz")])
+def test_paket_kurulu_ama_acilamiyorsa_asil_neden_yazilir(monkeypatch, hata):
+    """"Kurulu değil" denmez (2026-12-29, Efe)."""
+    asil = builtins.__import__
+
+    def sahte(ad, *a, **k):
+        if ad == "torch":
+            raise hata
+        return asil(ad, *a, **k)
+
+    monkeypatch.setattr(builtins, "__import__", sahte)
+    with pytest.raises(LinguisticFeaturesError, match="could not be loaded") as bilgi:
+        C.model_yukle("AutoModelForMaskedLM", C.BERTURK_MODEL, C.BERTURK_REVISION, "x", "y")
+    assert str(hata) in str(bilgi.value) and "is not installed" not in str(bilgi.value)
 
 
 @tr_model
@@ -257,3 +287,77 @@ def test_benzerlikte_metindeki_isaret_modelin_isareti_sayilmaz(monkeypatch):
     dizi = gorulen[0]
     assert not (dizi == tok.mask_token_id).any()
     assert (dizi == tok.sep_token_id).sum() == 2 and (dizi == tok.cls_token_id).sum() == 2
+
+
+# ── ekran kartı ve ilerleme (2026-12-29, Efe) ─────────────────────────
+
+
+def _kart_var() -> bool:
+    if not berturk_kurulu():
+        return False
+    import torch
+    return torch.cuda.is_available()
+
+
+def test_gpu_true_ya_da_false_olmali():
+    assert FeatureParams().gpu is False
+    with pytest.raises(TypeError, match="gpu must be True or False"):
+        FeatureParams(gpu=1)
+
+
+@model_gerekli
+@pytest.mark.parametrize("cuda, neden", [(None, "has no NVIDIA support"), ("12.6", "found no NVIDIA card")])
+def test_kart_yoksa_sessizce_islemciye_gecilmez(monkeypatch, cuda, neden):
+    import torch
+    C._berturk()
+    monkeypatch.setattr(torch.cuda, "is_available", lambda: False)
+    monkeypatch.setattr(torch.version, "cuda", cuda)
+    with pytest.raises(LinguisticFeaturesError, match=neden):
+        tlf.analyze(METIN, groups=["cohesion"], params=FeatureParams(berturk=True, gpu=True))
+
+
+@tr_model
+def test_model_istemeyen_cozumlemede_gpu_kart_aramaz(monkeypatch):
+    monkeypatch.setattr(C, "cihaza_tasi", lambda *a: pytest.fail("no model is on"))
+    assert tlf.analyze(METIN, groups=["cohesion"], params=FeatureParams(gpu=True))["tfidf_similarity"] >= 0
+
+
+@model_gerekli
+def test_kart_bellegi_yetmezse_neden_yazilir():
+    import torch
+    with pytest.raises(LinguisticFeaturesError, match="enough free memory"), C.kart_bellegi("x"):
+        raise torch.cuda.OutOfMemoryError("CUDA out of memory")
+
+
+@tr_model
+@pytest.mark.skipif(not _kart_var(), reason="no NVIDIA card usable by torch")
+def test_kartta_ayni_deger_ve_oturumda_gecis():
+    """İşlemci → kart → işlemci: değerler son basamağa kadar aynı."""
+    gruplar = ["cohesion", "lexical"]
+    acik = dict(berturk=True, berturk_unpredictability=True, gpt2_surprisal=True)
+    a, b, c = (tlf.analyze(METIN, groups=gruplar, params=FeatureParams(**acik, gpu=g))
+               for g in (False, True, False))
+    assert repr(a) == repr(c)
+    for ad in ("berturk_similarity", "kalyoncu_coherence", "berturk_unpredictability", "gpt2_surprisal"):
+        assert a[ad] == pytest.approx(b[ad], abs=2e-4)
+
+
+def test_ilerleme_yuzde_beslik_adimlarla(capsys):
+    yaz = C.ilerleme("x", 1000, True)
+    for i in range(1, 1001):
+        yaz(i)
+    satirlar = capsys.readouterr().out.split("\n")[:-1]
+    assert satirlar[0] == "  x: 0%" and satirlar[-1] == "  x: 100%" and len(satirlar) == 21
+    C.ilerleme("x", 10, False)(10)
+    assert capsys.readouterr().out == ""
+
+
+@tr_model
+@model_gerekli
+def test_show_progress_model_ilerlemesini_yazar(capsys):
+    acik = FeatureParams(berturk=True, berturk_unpredictability=True)
+    a = tlf.analyze(METIN, groups=["cohesion", "lexical"], params=acik, show_progress=True)
+    cikti = capsys.readouterr().out
+    assert "berturk_similarity: 100%" in cikti and "berturk_unpredictability: 100%" in cikti
+    assert repr(a) == repr(tlf.analyze(METIN, groups=["cohesion", "lexical"], params=acik))
+    assert capsys.readouterr().out == ""

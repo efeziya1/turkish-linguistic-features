@@ -265,6 +265,7 @@ def _extract_features(
     reduplication_bases: Any = None,
     analysis_lemmas: Any = None,
     partial_reduplications: Any = None,
+    show_progress: bool = False,
 ) -> dict[str, float]:
     """Registry'de kayıtlı öznitelikleri üretir.
 
@@ -372,7 +373,8 @@ def _extract_features(
         if lang == "tr":            # İngilizcede anahtar hiç üretilmez, ``cohesion`` gibi
             feats.update(predictability_features(raw_text, [b for b in birimler if b[1]],
                                                  wv.sentences, params.berturk_unpredictability,
-                                                 params.gpt2_surprisal))
+                                                 params.gpt2_surprisal, params.gpu,
+                                                 show_progress))
 
     # ── frequency_structure (19) ──────────────────────────────────────
     # Sözcük biçimi sıklıkları (2026-12-17, Efe): h-point ailesinin 11 ölçüsü, kaynakları gibi
@@ -516,7 +518,7 @@ def _extract_features(
     # İngilizcede anahtar hiç üretilmez, ``kalyoncu_*`` gibi.
     if istiyor("cohesion") and lang == "tr":
         feats.update(cohesion_features(raw_text, [b for b in birimler if b[1]], wv.sentences,
-                                       wv.lemmas, params.berturk))
+                                       wv.lemmas, params.berturk, params.gpu, show_progress))
 
     # ── punctuation (23) ──────────────────────────────────────────────
     if istiyor("punctuation"):

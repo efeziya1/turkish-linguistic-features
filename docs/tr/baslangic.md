@@ -47,6 +47,23 @@ açılmadıkça `nan` kalır. Paketi ya da modeli eksik olan bir öznitelik aç�
 gereken komutu gösterir. Model isteyen öznitelikler Intel işlemcili Mac'lerde çalışmaz, çünkü `torch`
 paketinin gerekli sürümü bu bilgisayarlara kurulamaz.
 
+Bu öznitelikler yavaştır. Özellikle istenmiyorlarsa kapalı bırakılmalıdır. 1000 sözcüklük bir metnin
+süresine ortalama şunu eklerler:
+
+| Ayar | Eklediği süre |
+|---|---|
+| `berturk` | 1 saniye |
+| `gpt2_surprisal` | 2 saniye |
+| `berturk_unpredictability` | 18 saniye |
+
+Süreler altı çekirdekli bir işlemcide ölçüldü (Intel i5-12400F). `berturk_unpredictability` tümceler uzadıkça
+yavaşlar.
+
+NVIDIA ekran kartı süreyi kısaltır. GTX 1050 Ti ile `berturk_unpredictability` 18 yerine 7 saniye ekledi.
+Kart `FeatureParams(berturk_unpredictability=True, gpu=True)` ile kullanılır ve `torch` paketinin
+[NVIDIA sürümünü](https://pytorch.org/get-started/locally/) ister. Kart kullanılamıyorsa araç hata verip
+durur ve nedenini yazar. Değerler işlemcidekinden son basamakta farklı olabilir.
+
 ```bash
 # wordfreq
 pip install "wordfreq>=3.0"

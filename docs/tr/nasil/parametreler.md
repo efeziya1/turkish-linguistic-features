@@ -3,7 +3,7 @@
 Bazı ölçüler bir pencere boyu, eşik (İng. *threshold*) ya da örneklem sayısı kullanır. Bunlara
 parametre (İng. *parameter*) denir. Değerleri sonucu etkiler ve her metne aynı değer uymaz.
 
-Parametreler `FeatureParams` ile verilir; araçta 29 parametre var ve hepsi değiştirilebilir.
+Parametreler `FeatureParams` ile verilir; araçta 30 parametre var ve hepsi değiştirilebilir.
 
 ## Kullanım
 
@@ -82,6 +82,7 @@ parametresine (`lang`) göre değişir ([Eşik kalibrasyonu](../../esik-kalibras
 | `berturk` | `False` | True verilirse öznitelikler açılır | `berturk_similarity`, `kalyoncu_coherence` |
 | `berturk_unpredictability` | `False` | True verilirse öznitelik açılır | `berturk_unpredictability` |
 | `gpt2_surprisal` | `False` | True verilirse öznitelik açılır | `gpt2_surprisal` |
+| `gpu` | `False` | True verilirse dil modelleri NVIDIA ekran kartında çalışır | `berturk_similarity`, `kalyoncu_coherence`, `berturk_unpredictability`, `gpt2_surprisal` |
 
 ### Özel adlar
 

@@ -24,7 +24,15 @@ from collections.abc import Sequence
 from typing import Any
 
 from ..params import FeatureParams
-from .cohesion import _ACILIS, _EN_COK_PARCA, _berturk, model_yukle
+from .cohesion import (
+    _ACILIS,
+    _EN_COK_PARCA,
+    _berturk,
+    cihaza_tasi,
+    ilerleme,
+    kart_bellegi,
+    model_yukle,
+)
 
 __all__ = ["GPT2_MODEL", "GPT2_REVISION", "modelleri_denetle", "predictability_features"]
 
@@ -80,13 +88,14 @@ def _satir(parcalar: list[int], hedef: int, son: int, tok: Any) -> tuple[list[in
     return [tok.cls_token_id, *dizi[bas:bas + yer], tok.sep_token_id], hedef - bas + 1
 
 
-def kestirilemezlik(tumceler: Sequence[tuple[str, list[Aralik]]]) -> float:
+def kestirilemezlik(tumceler: Sequence[tuple[str, list[Aralik]]], gpu: bool = False,
+                    goster: bool = False) -> float:
     """Sözcük başına ortalama −ln p; sözcük yoksa NaN. Noktalama bağlamda durur ama
     ortalamaya girmez. Metinde yazılı ``[MASK]`` düz yazıdır (``split_special_tokens``). Modelin
     sözlüğünde bulunmayan bir simge içeren sözcük atlanır."""
     if not any(sozler for _, sozler in tumceler):
         return math.nan
-    tok, model = _berturk(ANAHTAR)
+    tok, model = _berturk(ANAHTAR, gpu)
     import torch
 
     isler: list[tuple[list[int], int, int]] = []            # girdi, gizli yer, doğru parça
@@ -106,8 +115,9 @@ def kestirilemezlik(tumceler: Sequence[tuple[str, list[Aralik]]]) -> float:
         return math.nan
     # Benzer uzunluktaki girdiler bir yığına gelir; doldurma ve boşa hesap azalır.
     isler.sort(key=lambda z: len(z[0]), reverse=True)
-    toplam, a = 0.0, 0
-    with torch.inference_mode():
+    toplam, a, biten = 0.0, 0, 0
+    yaz = ilerleme(ANAHTAR, sum(len(z[0]) for z in isler), goster)
+    with torch.inference_mode(), kart_bellegi(ANAHTAR):
         while a < len(isler):
             uzun = len(isler[a][0])
             yigin = isler[a:a + max(1, min(_YIGIN, _YIGIN_PARCA // uzun))]
@@ -118,22 +128,26 @@ def kestirilemezlik(tumceler: Sequence[tuple[str, list[Aralik]]]) -> float:
                 girdi[r, :len(dizi)] = torch.tensor(dizi)
                 maske[r, :len(dizi)] = 1
             sira = torch.arange(len(yigin))
-            gizli = model.bert(input_ids=girdi, attention_mask=maske).last_hidden_state[
+            gizli = model.bert(input_ids=girdi.to(model.device),
+                               attention_mask=maske.to(model.device)).last_hidden_state[
                 sira, torch.tensor([y for _, y, _ in yigin])]
             olasilik = torch.log_softmax(model.cls(gizli), dim=-1)
             toplam -= float(olasilik[sira, torch.tensor([p for _, _, p in yigin])].sum())
+            biten += sum(len(z[0]) for z in yigin)
+            yaz(biten)
     return toplam / sozcuk
 
 
 _GPT2: tuple[Any, Any] | None = None
 
 
-def _gpt2() -> tuple[Any, Any]:
+def _gpt2(gpu: bool = False) -> tuple[Any, Any]:
     """GPT-2'nin (tokenizer, model) ikilisi (``model_yukle``). Süreç başına bir kez yüklenir."""
     global _GPT2
     if _GPT2 is None:
         _GPT2 = model_yukle("AutoModelForCausalLM", GPT2_MODEL, GPT2_REVISION, GPT2_ANAHTAR,
                             GPT2_INDIRME)
+    cihaza_tasi(_GPT2[1], gpu, GPT2_ANAHTAR)
     return _GPT2
 
 
@@ -164,7 +178,8 @@ def _pencereler(n: int, yer: int) -> list[tuple[int, int, int]]:
     return sonuc
 
 
-def surprisal(tumceler: Sequence[tuple[str, list[Aralik]]]) -> float:
+def surprisal(tumceler: Sequence[tuple[str, list[Aralik]]], gpu: bool = False,
+              goster: bool = False) -> float:
     """Sözcük başına ortalama surprisal; sözcük yoksa NaN. Noktalama bağlamda durur ama
     ortalamaya girmez. Metinde yazılı ``<|endoftext|>`` düz yazıdır (``split_special_tokens``).
 
@@ -174,7 +189,7 @@ def surprisal(tumceler: Sequence[tuple[str, list[Aralik]]]) -> float:
     sozcuk = sum(len(sozler) for _, sozler in tumceler)
     if not sozcuk:
         return math.nan
-    tok, model = _gpt2()
+    tok, model = _gpt2(gpu)
     import torch
 
     satir_sonu = tok("\n", add_special_tokens=False)["input_ids"]
@@ -191,12 +206,14 @@ def surprisal(tumceler: Sequence[tuple[str, list[Aralik]]]) -> float:
             isler.append((satir_sonu + parcalar[bas:son],
                           [i - bas + kayma for i in range(ilk, son) if i in sayilan]))
     isler.sort(key=lambda z: len(z[0]), reverse=True)
-    toplam, a = 0.0, 0
-    with torch.inference_mode():
+    toplam, a, biten = 0.0, 0, 0
+    yaz = ilerleme(GPT2_ANAHTAR, sum(len(z[0]) for z in isler), goster)
+    with torch.inference_mode(), kart_bellegi(GPT2_ANAHTAR):
         while a < len(isler):
             uzun = len(isler[a][0])
             yigin = isler[a:a + max(1, _GPT2_YIGIN_PARCA // uzun)]
             a += len(yigin)
+            biten += sum(len(z[0]) for z in yigin)
             girdi = torch.zeros((len(yigin), uzun), dtype=torch.long)
             maske = torch.zeros_like(girdi)
             for r, (dizi, _) in enumerate(yigin):
@@ -206,40 +223,45 @@ def surprisal(tumceler: Sequence[tuple[str, list[Aralik]]]) -> float:
                                  dtype=torch.long)
             sutun = torch.tensor([i for _, yer in yigin for i in yer], dtype=torch.long)
             if not len(satir):
+                yaz(biten)
                 continue
             # Bir parçanın olasılığı ondan önceki parçanın çıktısındadır.
-            onceki = model.transformer(input_ids=girdi, attention_mask=maske
+            onceki = model.transformer(input_ids=girdi.to(model.device),
+                                       attention_mask=maske.to(model.device)
                                        ).last_hidden_state[satir, sutun - 1]
             olasilik = torch.log_softmax(model.lm_head(onceki), dim=-1)
             hedef = girdi[satir, sutun]
             toplam -= float(olasilik[torch.arange(len(hedef)), hedef].double().sum())
+            yaz(biten)
     return toplam / sozcuk
 
 
 def modelleri_denetle(groups: Sequence[str] | None, params: FeatureParams) -> None:
-    """Açılan özniteliklerin modellerini yükler; biri eksikse ``ModelNotFoundError``.
+    """Açılan özniteliklerin modellerini yükler; biri eksikse ``ModelNotFoundError``. ``gpu`` True ise
+    modeli karta taşır; kart kullanılamıyorsa ``LinguisticFeaturesError``.
 
     ``analyze`` ve ``analyze_corpus`` metni işlemeden önce çağırır: eksik model uzun bir çözümlemenin
     ortasında çıkmasın (2026-12-29, Efe). İstenmeyen grubun modeli aranmaz.
     """
     if params.berturk and (groups is None or "cohesion" in groups):
-        _berturk()
+        _berturk(gpu=params.gpu)
     if groups is None or "lexical" in groups:
         if params.berturk_unpredictability:
-            _berturk(ANAHTAR)
+            _berturk(ANAHTAR, params.gpu)
         if params.gpt2_surprisal:
-            _gpt2()
+            _gpt2(params.gpu)
 
 
 def predictability_features(raw_text: str, birimler: Sequence[tuple[str, bool, int, int]],
                             sentences: Sequence[Sequence[str]], berturk: bool,
-                            gpt2: bool) -> dict[str, float]:
+                            gpt2: bool, gpu: bool = False,
+                            show_progress: bool = False) -> dict[str, float]:
     """İki anahtar, 4 basamak. Kapalı olan (varsayılan) NaN; paketi ve modeli aranmaz, uyarı çıkmaz."""
     sonuc = {ANAHTAR: math.nan, GPT2_ANAHTAR: math.nan}
     if berturk or gpt2:
         tumceler = tumce_araliklari(raw_text, birimler, sentences)
         if berturk:
-            sonuc[ANAHTAR] = round(kestirilemezlik(tumceler), 4)
+            sonuc[ANAHTAR] = round(kestirilemezlik(tumceler, gpu, show_progress), 4)
         if gpt2:
-            sonuc[GPT2_ANAHTAR] = round(surprisal(tumceler), 4)
+            sonuc[GPT2_ANAHTAR] = round(surprisal(tumceler, gpu, show_progress), 4)
     return sonuc

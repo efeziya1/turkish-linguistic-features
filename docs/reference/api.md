@@ -218,7 +218,7 @@ See every field: [TR](../tr/nasil/kunye.md#butun-alanlar) · [EN](../en/how-to/c
 FeatureParams(mattr_window=100, short_sent_threshold=10)
 ```
 
-Holds the thresholds, window sizes and sample counts. It has twenty-nine fields. A field that is
+Holds the thresholds, window sizes and sample counts. It has thirty fields. A field that is
 not given keeps its default, and an object cannot be changed after it is created.
 
 Raises `TypeError` for a wrong type (`mattr_window="50"`) and `ValueError` for a value out of range
@@ -232,7 +232,7 @@ See every field: [TR](../tr/nasil/parametreler.md#butun-alanlar) · [EN](../en/h
 
 | Name | When |
 |---|---|
-| `LinguisticFeaturesError` | Base class for the library's own errors: missing language data, corpus files that are not UTF-8, an incompatible Akana version |
+| `LinguisticFeaturesError` | Base class for the library's own errors: missing language data, corpus files that are not UTF-8, an incompatible Akana version, a graphics card that cannot be used with `FeatureParams(gpu=True)` |
 | `ModelNotFoundError` | Required language data is not installed: a spaCy model, or NLTK's `cmudict` for English syllable counts, or the package or model of a feature turned on with `FeatureParams` (BERTurk, GPT-2). The message contains the install command, or the known models for a spaCy model name that is not one of them |
 | `MissingDependencyWarning` | `wordfreq` is not installed; its two features return `nan`. Shown only with `warn=True` |
 | `ParagraphStructureWarning` | A text over 1000 words has no blank-line paragraph boundary; the three `paragraph` features (`para_count`, `para_len_mean`, `sents_per_para_mean`) describe the whole text as one paragraph. Shown only with `warn=True` |

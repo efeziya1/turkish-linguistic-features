@@ -83,6 +83,9 @@ class FeatureParams:
     berturk: bool = False                    # berturk_similarity, kalyoncu_coherence
     berturk_unpredictability: bool = False
     gpt2_surprisal: bool = False
+    # Bu dört öznitelik NVIDIA kartında hesaplanır (2026-12-29, Efe). Kendiliğinden açılmaz: değer son
+    # basamakta bilgisayara göre değişebilir. Kart kullanılamıyorsa hata verilir.
+    gpu: bool = False
     # entity_variety_window pencere boyu (2026-12-23, Efe). Kaynaktan değil, aracın seçimi: 800 sözcükten
     # uzun 72 köşe yazısında 25–200 denendi; küçük pencere entity_density'yi yineliyor (50'de r 0,98),
     # büyük pencere metin uzunluğundan etkileniyor (200'de tam metin / ilk 400 sözcük oranı 1,10);
@@ -107,7 +110,7 @@ class FeatureParams:
             raise TypeError(mesaj)
         if self.sentence_rule not in ("basic", "complex"):
             raise ValueError(mesaj)
-        for ad in ("berturk", "berturk_unpredictability", "gpt2_surprisal"):
+        for ad in ("berturk", "berturk_unpredictability", "gpt2_surprisal", "gpu"):
             if not isinstance(getattr(self, ad), bool):
                 raise TypeError(f"{ad} must be True or False (default False), "
                                 f"not {getattr(self, ad)!r}")

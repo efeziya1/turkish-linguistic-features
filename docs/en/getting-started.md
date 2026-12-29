@@ -45,6 +45,23 @@ default and stay `nan` until they are turned on. If a feature is turned on and i
 missing, the tool stops with an error that shows the command to run. The model-based features do not work
 on Intel Macs, because the required version of `torch` cannot be installed there.
 
+These features are slow. They should stay off unless they are really needed. On average they add this much
+time to a text of 1000 words:
+
+| Setting | Added time |
+|---|---|
+| `berturk` | 1 second |
+| `gpt2_surprisal` | 2 seconds |
+| `berturk_unpredictability` | 18 seconds |
+
+The times were measured on a six-core processor (Intel i5-12400F). `berturk_unpredictability` gets slower as
+sentences get longer.
+
+An NVIDIA graphics card shortens the time. With a GTX 1050 Ti, `berturk_unpredictability` added 7 seconds
+instead of 18. `FeatureParams(berturk_unpredictability=True, gpu=True)` uses the card. It needs the
+[NVIDIA build](https://pytorch.org/get-started/locally/) of `torch`. If the card cannot be used, the tool
+stops with an error that gives the reason. Values can differ from those of the processor in the last digit.
+
 ```bash
 # wordfreq
 pip install "wordfreq>=3.0"

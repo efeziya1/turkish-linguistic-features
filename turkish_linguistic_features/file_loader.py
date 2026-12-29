@@ -198,6 +198,20 @@ def _klasor_kayitlari(kok: Path) -> list[tuple[str, str, str]]:
     return out
 
 
+def _yolu_denetle(path: str | Path) -> Path:
+    """Korpus yolu: var olan bir klasör ya da ``.csv``/``.tsv`` dosyası."""
+    kok = Path(path)
+    if not kok.exists():
+        raise FileNotFoundError(f"Path not found: {kok}")
+    # Tek bir .txt dosyası CSV sanılıp sessizce boş liste veriyordu (2026-11-29, Efe).
+    if kok.is_file() and kok.suffix.lower() not in (".csv", ".tsv"):
+        raise ValueError(
+            f"{kok.name}: a corpus path must be a folder or a .csv/.tsv file. "
+            "For a single text, read it and call analyze()."
+        )
+    return kok
+
+
 def _load_corpus(path: str | Path, segment_size: int | None = None,
                  min_fill: float = 1.0, unit: str = "word",
                  lang: str = "tr") -> list[dict[str, object]]:
@@ -247,16 +261,7 @@ def _load_corpus(path: str | Path, segment_size: int | None = None,
     kullanıcı metni kendisi çıkarır. Yol bir dosyaysa ``.csv`` ya da ``.tsv`` olmalı, değilse
     ``ValueError``: tek metin ``analyze()`` ile ölçülür.
     """
-    kok = Path(path)
-    if not kok.exists():
-        raise FileNotFoundError(f"Path not found: {kok}")
-    # Tek bir .txt dosyası CSV sanılıp sessizce boş liste veriyordu (2026-11-29, Efe).
-    if kok.is_file() and kok.suffix.lower() not in (".csv", ".tsv"):
-        raise ValueError(
-            f"{kok.name}: a corpus path must be a folder or a .csv/.tsv file. "
-            "For a single text, read it and call analyze()."
-        )
-
+    kok = _yolu_denetle(path)
     ham = _csv_kayitlari(kok) if kok.is_file() else _klasor_kayitlari(kok)
 
     kayitlar: list[dict[str, object]] = []

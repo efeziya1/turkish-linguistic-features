@@ -3,7 +3,7 @@
 Some measures use a window size, a threshold or a sample count. These are the parameters. Their
 values affect the result, and no single value suits every text.
 
-Parameters are set with `FeatureParams`; the tool has 29, and you can change all of them.
+Parameters are set with `FeatureParams`; the tool has 30, and you can change all of them.
 
 ## Usage
 
@@ -83,6 +83,7 @@ the language parameter you give, `lang` ([Threshold calibration](../../threshold
 | `berturk` | `False` | True turns the features on | `berturk_similarity`, `kalyoncu_coherence` |
 | `berturk_unpredictability` | `False` | True turns the feature on | `berturk_unpredictability` |
 | `gpt2_surprisal` | `False` | True turns the feature on | `gpt2_surprisal` |
+| `gpu` | `False` | True runs the language models on an NVIDIA graphics card | `berturk_similarity`, `kalyoncu_coherence`, `berturk_unpredictability`, `gpt2_surprisal` |
 
 ### Names
 

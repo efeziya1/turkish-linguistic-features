@@ -8,6 +8,8 @@ against 0.4.0. `FeatureParams(sentence_rule="complex")` is the closest to the ru
 
 ### Added
 
+- **NVIDIA graphics card:** `FeatureParams(gpu=True)` runs the BERTurk and GPT-2 features on the card. Off by
+  default. If the card cannot be used, the tool stops and gives the reason. Parameters: 29 → 30.
 - **Surprisal (Turkish):** `gpt2_surprisal` in the `lexical` group, the mean surprisal of the words from a
   Turkish GPT-2 model (Keleş & Dinçtopal Deniz 2025). Off by default;
   `FeatureParams(gpt2_surprisal=True)` turns it on. Extra `[gpt2]`, also in `[all]`. Keys: Turkish
@@ -86,6 +88,8 @@ against 0.4.0. `FeatureParams(sentence_rule="complex")` is the closest to the ru
 - **A model-based feature stops when its model is missing:** if `FeatureParams` turns on a BERTurk or
   GPT-2 feature and the package or model is missing, `analyze` raises `ModelNotFoundError` with the
   command to run.
+- **`show_progress` covers the language models:** `analyze` also prints the progress of the BERTurk and
+  GPT-2 features.
 - **A line with no word is not a paragraph:** scene breaks such as `* * *` no longer count in the
   paragraph features. `para_count`, `para_len_mean` and `sents_per_para_mean` change in such texts.
 - **`describe_feature` lists `sentence_rule`:** `params` now includes it for every feature that
