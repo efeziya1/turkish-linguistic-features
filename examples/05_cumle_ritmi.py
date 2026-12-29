@@ -47,7 +47,7 @@ def main() -> None:
     # Yalnız `sentence` grubu: satırlar yalnız tümce ölçülerini taşır. Süre az kısalır;
     # spaCy ve Akana ön işlemesi hangi grup seçilirse seçilsin her parçada bir kez çalışır.
     satirlar = tlf.analyze_corpus(korpus, lang=DIL, segment_size=parca_boyutu,
-                                  groups=["sentence"], warn=False)
+                                  groups=["sentence"])
     if not satirlar:
         sys.exit(f"Hiç parça çıkmadı; metinler {parca_boyutu} sözcükten kısa olabilir.")
 

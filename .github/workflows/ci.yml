@@ -47,7 +47,7 @@ jobs:
       fail-fast: false                    # biri kırılsa da ötekiler sonuna kadar koşsun
       matrix:                             # aşağıdaki her birleşim ayrı bir makinede
         os: [ubuntu-latest]
-        python-version: ["3.10", "3.11", "3.12", "3.13"]
+        python-version: ["3.11", "3.12", "3.13"]
         include:                          # + Windows: Akana'nın Windows wheel'i ve yol/kodlama farkları
           - os: windows-latest
             python-version: "3.11"

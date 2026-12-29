@@ -9,7 +9,7 @@ downloading models.
 pip install turkish-linguistic-features
 ```
 
-Requires Python 3.10 or later.
+Requires Python 3.11 or later.
 
 ## 2. Install the language data
 
@@ -36,19 +36,21 @@ Six features need extra packages. If you will not use them, skip this part; the 
 | Feature | Package | Model | How to turn it on |
 |---|---|---|---|
 | `wordfreq_mean`, `wordfreq_rare_ratio` | `wordfreq` (60 MB) | — | computed once the package is installed |
-| `berturk_similarity`, `kalyoncu_coherence` | `torch`, `transformers` (750 MB) | BERTurk (425 MB) | `FeatureParams(berturk=True)` |
+| `berturk_similarity`, `kalyoncu_coherence` | `torch`, `transformers` (750 MB, larger on Linux) | BERTurk (425 MB) | `FeatureParams(berturk=True)` |
 | `berturk_unpredictability` | `torch`, `transformers` | BERTurk | `FeatureParams(berturk_unpredictability=True)` |
 | `gpt2_surprisal` | `torch`, `transformers` | GPT-2 (500 MB) | `FeatureParams(gpt2_surprisal=True)` |
 
 The four features that need a model are for Turkish only. They slow down the analysis, so they are off by
-default and stay `nan` until they are turned on.
+default and stay `nan` until they are turned on. If a feature is turned on and its package or model is
+missing, the tool stops with an error that shows the command to run. The model-based features do not work
+on Intel Macs, because the required version of `torch` cannot be installed there.
 
 ```bash
 # wordfreq
 pip install "wordfreq>=3.0"
 
 # shared packages for the BERTurk and GPT-2 features
-pip install "torch>=2.15" "transformers>=5.26"
+pip install "torch>=2.11" "transformers>=5.26"
 
 # download each model once; analyze never downloads a model
 hf download dbmdz/bert-base-turkish-cased config.json dbmdz_bert-base-turkish-cased.json model.safetensors tokenizer_config.json vocab.txt --revision b6e1de16c983e0f2c70664591ea3f22810072608
@@ -57,10 +59,6 @@ hf download ytu-ce-cosmos/turkish-gpt2 config.json model.safetensors tokenizer.j
 
 All extra packages can also be installed together with the tool:
 `pip install "turkish-linguistic-features[all]"`. The models are always downloaded separately.
-
-!!! note "The Turkish spaCy model"
-
-    Loading `tr_core_news_md` makes spaCy show a `W094` warning. It is harmless.
 
 ## 3. Your first measurement
 

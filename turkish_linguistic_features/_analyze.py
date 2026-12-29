@@ -30,6 +30,7 @@ from .features.extractor import (
     _ngram_cumleleri,
 )
 from .features.phonetic import _cmudict_denetle
+from .features.predictability import modelleri_denetle
 from .features.syntactic import _obekleri_denetle
 from .params import DEFAULT_PARAMS
 from .units.sentences import SENTENCE_RULES
@@ -96,7 +97,7 @@ def analyze(text: str, lang: str = "tr", model: str | None = None,
             params: FeatureParams | None = None,
             custom_ngrams: list[list[str]] | None = None,
             show_progress: bool = False,
-            warn: bool = True) -> dict[str, float]:
+            warn: bool = False) -> dict[str, float]:
     """Bir metinden nicel dilsel öznitelikleri çıkarır.
 
     Model ilk çağrıda yüklenip önbelleğe alınır; aynı ayarlarla sonraki
@@ -124,9 +125,9 @@ def analyze(text: str, lang: str = "tr", model: str | None = None,
         Uzun metin parçalanırken ilerleme yazdırılsın mı. Varsayılan
         ``False`` — kütüphane kendiliğinden ekrana yazmaz.
     warn
-        ``False`` ise bu kütüphanenin kendi uyarıları bastırılır: eksik
-        opsiyonel bağımlılık (şu an yalnız ``wordfreq``) ve paragraf sınırı
-        bulunamadı uyarısı. Üçüncü taraf uyarıları susturulmaz.
+        ``True`` ise bu kütüphanenin kendi uyarıları gösterilir: eksik
+        opsiyonel paket (``wordfreq``) ve paragraf sınırı bulunamadı. Varsayılan
+        ``False``. Üçüncü taraf uyarıları bu ayardan etkilenmez.
 
     Returns
     -------
@@ -141,7 +142,8 @@ def analyze(text: str, lang: str = "tr", model: str | None = None,
     TypeError
         ``custom_ngrams`` sözcük listelerinin listesi değilse (``["diye"]`` değil ``[["diye"]]``).
     ModelNotFoundError
-        spaCy modeli kurulu değilse; mesaj kurulum komutunu içerir.
+        spaCy modeli kurulu değilse ya da ``params`` ile açılan bir özniteliğin paketi ya da
+        modeli eksikse; mesaj kurulum komutunu içerir.
 
     Examples
     --------
@@ -155,6 +157,8 @@ def analyze(text: str, lang: str = "tr", model: str | None = None,
     if custom_ngrams is not None:
         custom_ngrams = _as_phrases(custom_ngrams)
         _obekleri_denetle(custom_ngrams, lang)
+    if lang == "tr":
+        modelleri_denetle(groups, params or DEFAULT_PARAMS)
 
     # İngilizce ad tanıyıcı yalnız ad öznitelikleri istenince çalışır (2026-12-23, Efe).
     ner = groups is None or "entities" in groups

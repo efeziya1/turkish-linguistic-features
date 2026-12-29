@@ -45,7 +45,7 @@ The information is always the same as what `describe_feature()` returns.
 |---|---|
 | Key | The `dict` key `analyze()` returns |
 | Description | One-sentence definition. The lighter text below it says what a value tells about the text, where the source gives this |
-| Formula | The computation, written with the symbols below. "Requires" is the minimum data needed; below it the feature returns `nan`. Longer rules open under "Counting rules" and "Also requires". A "word" is the library's default word ([Concepts](../en/units/words.md)) |
+| Formula | The computation, written with the symbols below. "Requires" is the minimum data needed; below it the feature returns `nan`. Longer rules open under "Counting rules" and "Also requires". A "word" is the library's default word ([Words](../en/units/words.md)) |
 | Source | Short citation. `—` means it is not a named measure from the literature |
 
 **Symbols in formulas**

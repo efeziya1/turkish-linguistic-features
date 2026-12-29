@@ -27,13 +27,13 @@ len(short), len(nans)
 | Cause | Example | What can be done |
 |---|---|---|
 | The text is too short | `mattr` needs at least 100 words | Use a longer text |
-| The text does not have what is measured | The tense shares of verbs in a text with no verbs; the similarity of neighbouring sentences in a text of one sentence | It cannot be measured in this text |
+| The text does not have what is measured | The tense shares of verbs in a text with no verbs; the similarity of neighboring sentences in a text of one sentence | It cannot be measured in this text |
 | The text is beyond the limits of the formula | `dagdeviren_kucuktepe` (Turkish only) is for primary school texts. The text can have at most 275 words, on average at most 11 words per sentence and 3 syllables per word (Bağcı Dağdeviren 2024, p.53) | Use another readability formula |
 | The feature is turned off | `berturk_similarity`, `kalyoncu_coherence`, `berturk_unpredictability`, `gpt2_surprisal` (Turkish only) | [Turn it on](../getting-started.md#features-that-need-extra-packages) |
-| An extra package or model is missing | `wordfreq_mean` and `wordfreq_rare_ratio` when `wordfreq` is not installed | [Install what is missing](../getting-started.md#features-that-need-extra-packages) |
+| An extra package is missing | `wordfreq_mean` and `wordfreq_rare_ratio` when `wordfreq` is not installed | [Install what is missing](../getting-started.md#features-that-need-extra-packages) |
 
-The tool gives a warning only in the last case. The warning
-[can be silenced](../how-to/single-text.md#silence-the-warnings).
+In the last case [`warn=True`](../how-to/single-text.md#see-the-warnings) shows the name of the missing
+package.
 
 `describe_feature` shows the minimum a feature needs:
 

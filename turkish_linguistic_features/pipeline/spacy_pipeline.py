@@ -16,6 +16,7 @@ Katman **sessiz**: varsayılan çağrıda hiçbir şey yazdırmaz, uyarı vermez
 
 from __future__ import annotations
 
+import warnings
 from typing import TYPE_CHECKING
 
 import spacy
@@ -152,9 +153,13 @@ class Preprocessor:
         if self._nlp is not None:
             return
         try:
-            self._nlp = spacy.load(self.model_name,
-                                   exclude=_EXCLUDE.get(self.lang, _EXCLUDE["en"]),
-                                   disable=_DISABLE.get(self.lang, _DISABLE["en"]))
+            # W094 yalnız Türkçe modelin künyesinde spaCy için üst sınır yazmadığını söyler; sorun
+            # yokken her yüklemede çıkıyordu (2026-12-29, Efe). Gerçek uyumsuzluğun uyarısı W095 kalır.
+            with warnings.catch_warnings():
+                warnings.filterwarnings("ignore", message=r"\[W094\] Model 'tr_core_news_")
+                self._nlp = spacy.load(self.model_name,
+                                       exclude=_EXCLUDE.get(self.lang, _EXCLUDE["en"]),
+                                       disable=_DISABLE.get(self.lang, _DISABLE["en"]))
         except OSError:
             raise ModelNotFoundError(
                 f"spaCy model '{self.model_name}' not found.\n\n"

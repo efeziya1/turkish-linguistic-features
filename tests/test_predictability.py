@@ -6,7 +6,7 @@ import warnings
 import pytest
 
 import turkish_linguistic_features as tlf
-from turkish_linguistic_features import FeatureParams, MissingDependencyWarning
+from turkish_linguistic_features import FeatureParams, MissingDependencyWarning, ModelNotFoundError
 from turkish_linguistic_features.features import cohesion as C
 from turkish_linguistic_features.features import predictability as K
 from turkish_linguistic_features.units.words import word_units
@@ -91,9 +91,8 @@ def test_varsayilanda_kapali_model_aranmaz_uyari_yok(monkeypatch):
     assert math.isnan(sonuc[ANAHTAR]) and math.isnan(sonuc["gpt2_surprisal"])
 
 
-@tr_model
 @pytest.mark.parametrize("ad, model", [(ANAHTAR, C.BERTURK_MODEL), ("gpt2_surprisal", K.GPT2_MODEL)])
-def test_acikken_model_yoksa_uyari_kendi_adiyla(monkeypatch, ad, model):
+def test_acikken_model_yoksa_hata_kendi_adiyla(monkeypatch, ad, model):
     transformers = pytest.importorskip("transformers")
     monkeypatch.setattr(C, "_MODEL", None)
     monkeypatch.setattr(K, "_GPT2", None)
@@ -102,9 +101,8 @@ def test_acikken_model_yoksa_uyari_kendi_adiyla(monkeypatch, ad, model):
         raise OSError("not in cache")
 
     monkeypatch.setattr(transformers.AutoTokenizer, "from_pretrained", yok)
-    with pytest.warns(MissingDependencyWarning, match=f"(?s){ad}.*hf download {model}"):
-        sonuc = tlf.analyze("Kedi eve geldi.", groups=["lexical"], params=FeatureParams(**{ad: True}))
-    assert math.isnan(sonuc[ad])
+    with pytest.raises(ModelNotFoundError, match=f"(?s){ad}.*hf download {model}"):
+        tlf.analyze("Kedi eve geldi.", groups=["lexical"], params=FeatureParams(**{ad: True}))
 
 
 @pytest.mark.en_model
@@ -178,3 +176,14 @@ def test_surprisal_yigmali_hesap_tek_tek_hesapla_ayni():
                     logit = model(input_ids=torch.tensor([bas + ids[:i]])).logits[0, -1]
                 toplam -= float(torch.log_softmax(logit, dim=-1)[ids[i]])
     assert K.surprisal(tumceler) == pytest.approx(toplam / 6, abs=1e-3)
+
+
+@tr_model
+@model_gerekli
+@gpt2_gerekli
+@pytest.mark.parametrize("isaret", ["<|endoftext|>", "[MASK]", "[SEP]"])
+def test_metindeki_ozel_isaret_asiri_deger_uretmez(isaret):
+    """GPT-2'de ``<|endoftext|>`` 3382 nats veriyordu (2026-12-29, Efe)."""
+    sonuc = tlf.analyze(f"Ali {isaret} geldi. Sonra gitti.", groups=["lexical"],
+                        params=FeatureParams(berturk_unpredictability=True, gpt2_surprisal=True))
+    assert 0 < sonuc["gpt2_surprisal"] < 40 and 0 < sonuc[ANAHTAR] < 40

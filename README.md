@@ -37,7 +37,7 @@ guides, feature reference and limitations, in **Turkish and English**.
 
 ## Install
 
-Requires Python 3.10 or later.
+Requires Python 3.11 or later.
 
 ```bash
 pip install turkish-linguistic-features
@@ -62,16 +62,14 @@ python -m nltk.downloader cmudict
 Six features need extra packages, and four of these also need a language model. The model-based ones are
 off by default. The [tutorial](https://efeziya1.github.io/turkish-linguistic-features/en/getting-started/#features-that-need-extra-packages)
 lists which feature needs what and how to turn it on. `pip install "turkish-linguistic-features[all]"`
-installs all extra packages (about 800 MB); the models are downloaded separately.
+installs all extra packages (about 800 MB, more on Linux); the models are downloaded separately.
 
 If a required model is missing, `analyze()` stops with an error that shows the
-command to run. If an extra package or model that a
-feature needs is missing, it gives a warning with the command, and the feature is `nan`.
+command to run. The same happens when a model-based feature is turned on and its package or model
+is missing. Without `wordfreq`, its two features are `nan`.
 
 Works with spaCy 3.8 and later 3.x versions.
-The Turkish wheel says `1.0` in its filename but `3.4.2` in its metadata, and
-loading it prints a `W094` warning; both are harmless
-([details](https://efeziya1.github.io/turkish-linguistic-features/en/getting-started/)).
+The Turkish wheel says `1.0` in its filename but `3.4.2` in its metadata; this is harmless.
 
 ## The whole API
 

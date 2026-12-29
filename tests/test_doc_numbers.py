@@ -108,12 +108,11 @@ def facts() -> dict[str, float]:
                 f"{lang}_readability": len(okunabilirlik),
                 **{f"{lang}_group_{g}": n for g, n in gruplar.items()},
             })
-            # 🟡 rows: how far the tool is from the published value (% of it, and points).
+            # 🟡 rows: how far the tool is from the published value (% of it).
             for s in rapor:
                 if s["durum"] == G.SAPMA:
                     f[f"{lang}_{s['anahtar']}_dev_pct"] = round(
                         abs(s["fark"]) / abs(s["beklenen"]) * 100, 1)
-                    f[f"{lang}_{s['anahtar']}_dev_points"] = round(abs(s["fark"]), 2)
             f[f"_{lang}_readability_keys"] = okunabilirlik          # for the set differences
             f.setdefault("_secondary_keys", set()).update(
                 k for k, d in tanim.items() if d["citation"] and "as cited in" in d["citation"])
@@ -222,18 +221,13 @@ CLAIMS = [
     ("docs/en/glossary.md", r"One of the (?P<groups>\d+) sets features"),
     ("docs/tr/aciklama/kavramlar.md", r"(?P<tr_keys>\d+) sayı \(İngilizcede (?P<en_keys>\d+)\)"),
     ("docs/en/explanation/concepts.md", r"(?P<tr_keys>\d+) numbers \((?P<en_keys>\d+) in English\)"),
-    ("docs/tr/aciklama/dogrulama.md", r"`ari` kaynaktan %(?P<en_ari_dev_pct>[\d,]+) "
-                                      r"\((?P<en_ari_dev_points>[\d,]+) puan\), "
+    ("docs/tr/aciklama/dogrulama.md", r"`ari` kaynaktan %(?P<en_ari_dev_pct>[\d,]+), "
                                       r"`flesch_kincaid_grade`\s+%(?P<en_flesch_kincaid_grade_dev_pct>"
-                                      r"[\d,]+)\s+\((?P<en_flesch_kincaid_grade_dev_points>"
-                                      r"[\d,]+) puan\)"),
+                                      r"[\d,]+) sapar"),
     ("docs/en/explanation/verification.md", r"`ari` deviates from the\s+source by "
-                                            r"(?P<en_ari_dev_pct>[\d.]+)% "
-                                            r"\((?P<en_ari_dev_points>[\d.]+) points\), "
+                                            r"(?P<en_ari_dev_pct>[\d.]+)%, "
                                             r"`flesch_kincaid_grade` by "
-                                            r"(?P<en_flesch_kincaid_grade_dev_pct>[\d.]+)% "
-                                            r"\((?P<en_flesch_kincaid_grade_dev_points>[\d.]+) "
-                                            r"points\)"),
+                                            r"(?P<en_flesch_kincaid_grade_dev_pct>[\d.]+)%"),
     ("docs/tr/aciklama/sinirliliklar.md", r"`morphological_akana` grubundaki "
                                           r"(?P<tr_group_morphological_akana>\d+) öznitelik"),
     ("docs/en/explanation/limitations.md", r"The (?P<tr_group_morphological_akana>\d+) features "

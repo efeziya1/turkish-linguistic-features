@@ -44,7 +44,7 @@ rule applies in two cases:
   calculated one. The error is stated in the report.
 
 In English two features are 🟡. `ari` deviates from the
-source by 4.0% (0.49 points), `flesch_kincaid_grade` by 3.1% (0.33 points). One cause is that the
+source by 4.0%, `flesch_kincaid_grade` by 3.1%. One cause is that the
 source counted the words and sentences by hand in 1975. The details are in the
 [verification report](../../verification-report.md#differences-over-1).
 

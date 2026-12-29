@@ -1,6 +1,6 @@
 # Feature explanations
 
-This page explains the tool-specific features and the features that rest on a language model, on neighbouring
+This page explains the tool-specific features and the features that rest on a language model, on neighboring
 sentences or on names.
 
 ## Tool-specific features
@@ -50,15 +50,15 @@ harder for BERT to predict (Martinc et al. 2021, p.164).
 Both features are off by default. How to install them and turn them on:
 [Tutorial](../getting-started.md#features-that-need-extra-packages).
 
-## Similarity of neighbouring sentences
+## Similarity of neighboring sentences
 
 The `cohesion` group measures how closely a sentence connects to the next one. It is computed for
 Turkish only.
 
 | Feature | What it measures | Good to know |
 |---|---|---|
-| `tfidf_similarity` | How many words two neighbouring sentences share | Words are counted as lemmas. A shared word found in few sentences counts more than one found in almost every sentence (`ve`, `bir`) |
-| `berturk_similarity` | How alike two neighbouring sentences are for the BERTurk language model | Two sentences without a shared word can still come out similar |
+| `tfidf_similarity` | How many words two neighboring sentences share | Words are counted as lemmas. A shared word found in few sentences counts more than one found in almost every sentence (`ve`, `bir`) |
+| `berturk_similarity` | How alike two neighboring sentences are for the BERTurk language model | Two sentences without a shared word can still come out similar |
 | `kalyoncu_coherence` | A coherence score computed from these two numbers | Formula: Kalyoncu et al. (2026a, p.17, Table 8) |
 
 ```text

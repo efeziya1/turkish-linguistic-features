@@ -40,7 +40,7 @@ def main() -> None:
         print("Metin verilmedi; demo metni kullanılıyor.\n")
         metin = demo_metni()
 
-    kosular = [tlf.analyze(metin, lang=DIL, warn=False) for _ in range(TEKRAR)]
+    kosular = [tlf.analyze(metin, lang=DIL) for _ in range(TEKRAR)]
     oynayan = [a for a in kosular[0]
                if any(not ayni(kosular[0][a], k[a]) for k in kosular[1:])]
     print(f"Aynı metin {TEKRAR} kez, {len(kosular[0])} öznitelik:")
@@ -49,7 +49,7 @@ def main() -> None:
     varsayilan = kosular[0]
     baska_tohum = tlf.FeatureParams(vocd_random_seed=BASKA_TOHUM,
                                     verb_suffix_random_seed=BASKA_TOHUM)
-    baska = tlf.analyze(metin, lang=DIL, params=baska_tohum, warn=False)
+    baska = tlf.analyze(metin, lang=DIL, params=baska_tohum)
     tohuma_bagli = [a for a in varsayilan if not ayni(varsayilan[a], baska[a])]
     print(f"\nvocd_random_seed ve verb_suffix_random_seed 42 -> {BASKA_TOHUM}:")
     if not tohuma_bagli:

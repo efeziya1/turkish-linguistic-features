@@ -23,9 +23,10 @@ import math
 from collections.abc import Sequence
 from typing import Any
 
+from ..params import FeatureParams
 from .cohesion import _ACILIS, _EN_COK_PARCA, _berturk, model_yukle
 
-__all__ = ["GPT2_MODEL", "GPT2_REVISION", "predictability_features"]
+__all__ = ["GPT2_MODEL", "GPT2_REVISION", "modelleri_denetle", "predictability_features"]
 
 ANAHTAR = "berturk_unpredictability"
 GPT2_ANAHTAR = "gpt2_surprisal"
@@ -80,21 +81,19 @@ def _satir(parcalar: list[int], hedef: int, son: int, tok: Any) -> tuple[list[in
 
 
 def kestirilemezlik(tumceler: Sequence[tuple[str, list[Aralik]]]) -> float:
-    """Sözcük başına ortalama −ln p; sözcük, model ya da paket yoksa NaN (model ve paket için
-    uyarıyla). Noktalama bağlamda durur ama ortalamaya girmez. Modelin sözlüğünde bulunmayan bir
-    simge içeren sözcük atlanır."""
+    """Sözcük başına ortalama −ln p; sözcük yoksa NaN. Noktalama bağlamda durur ama
+    ortalamaya girmez. Metinde yazılı ``[MASK]`` düz yazıdır (``split_special_tokens``). Modelin
+    sözlüğünde bulunmayan bir simge içeren sözcük atlanır."""
     if not any(sozler for _, sozler in tumceler):
         return math.nan
-    yuklu = _berturk(ANAHTAR)
-    if yuklu is None:
-        return math.nan
+    tok, model = _berturk(ANAHTAR)
     import torch
 
-    tok, model = yuklu
     isler: list[tuple[list[int], int, int]] = []            # girdi, gizli yer, doğru parça
     sozcuk = 0
     for metin, sozler in tumceler:
-        kodlu = tok(metin, add_special_tokens=False, return_offsets_mapping=True, verbose=False)
+        kodlu = tok(metin, add_special_tokens=False, split_special_tokens=True,
+                    return_offsets_mapping=True, verbose=False)
         parcalar, yerler = kodlu["input_ids"], kodlu["offset_mapping"]
         for bas, son in sozler:
             hedefler = [i for i, (a, b) in enumerate(yerler) if a < son and b > bas]
@@ -129,8 +128,8 @@ def kestirilemezlik(tumceler: Sequence[tuple[str, list[Aralik]]]) -> float:
 _GPT2: tuple[Any, Any] | None = None
 
 
-def _gpt2() -> tuple[Any, Any] | None:
-    """GPT-2'nin (tokenizer, model) ikilisi ya da None (``model_yukle``). Süreç başına bir kez yüklenir."""
+def _gpt2() -> tuple[Any, Any]:
+    """GPT-2'nin (tokenizer, model) ikilisi (``model_yukle``). Süreç başına bir kez yüklenir."""
     global _GPT2
     if _GPT2 is None:
         _GPT2 = model_yukle("AutoModelForCausalLM", GPT2_MODEL, GPT2_REVISION, GPT2_ANAHTAR,
@@ -166,8 +165,8 @@ def _pencereler(n: int, yer: int) -> list[tuple[int, int, int]]:
 
 
 def surprisal(tumceler: Sequence[tuple[str, list[Aralik]]]) -> float:
-    """Sözcük başına ortalama surprisal; sözcük, model ya da paket yoksa NaN (model ve paket için
-    uyarıyla). Noktalama bağlamda durur ama ortalamaya girmez.
+    """Sözcük başına ortalama surprisal; sözcük yoksa NaN. Noktalama bağlamda durur ama
+    ortalamaya girmez. Metinde yazılı ``<|endoftext|>`` düz yazıdır (``split_special_tokens``).
 
     Her tümce bir satır sonundan sonra başlar, ilk sözcük de böylece ölçülür. Modelin metin başı
     işareti kullanılmaz: model onu eğitimde görmemiştir, ondan sonraki olasılıklar anlamsızdır.
@@ -175,17 +174,15 @@ def surprisal(tumceler: Sequence[tuple[str, list[Aralik]]]) -> float:
     sozcuk = sum(len(sozler) for _, sozler in tumceler)
     if not sozcuk:
         return math.nan
-    yuklu = _gpt2()
-    if yuklu is None:
-        return math.nan
+    tok, model = _gpt2()
     import torch
 
-    tok, model = yuklu
     satir_sonu = tok("\n", add_special_tokens=False)["input_ids"]
     isler: list[tuple[list[int], list[int]]] = []           # girdi, sayılan parçaların yerleri
     for ham, ham_sozler in tumceler:
         metin, sozler = _tek_bosluk(ham, ham_sozler)
-        kodlu = tok(metin, add_special_tokens=False, return_offsets_mapping=True, verbose=False)
+        kodlu = tok(metin, add_special_tokens=False, split_special_tokens=True,
+                    return_offsets_mapping=True, verbose=False)
         parcalar, yerler = kodlu["input_ids"], kodlu["offset_mapping"]
         sayilan = {i for bas, son in sozler for i, (a, b) in enumerate(yerler)
                    if a < son and b > bas}
@@ -217,6 +214,21 @@ def surprisal(tumceler: Sequence[tuple[str, list[Aralik]]]) -> float:
             hedef = girdi[satir, sutun]
             toplam -= float(olasilik[torch.arange(len(hedef)), hedef].double().sum())
     return toplam / sozcuk
+
+
+def modelleri_denetle(groups: Sequence[str] | None, params: FeatureParams) -> None:
+    """Açılan özniteliklerin modellerini yükler; biri eksikse ``ModelNotFoundError``.
+
+    ``analyze`` ve ``analyze_corpus`` metni işlemeden önce çağırır: eksik model uzun bir çözümlemenin
+    ortasında çıkmasın (2026-12-29, Efe). İstenmeyen grubun modeli aranmaz.
+    """
+    if params.berturk and (groups is None or "cohesion" in groups):
+        _berturk()
+    if groups is None or "lexical" in groups:
+        if params.berturk_unpredictability:
+            _berturk(ANAHTAR)
+        if params.gpt2_surprisal:
+            _gpt2()
 
 
 def predictability_features(raw_text: str, birimler: Sequence[tuple[str, bool, int, int]],

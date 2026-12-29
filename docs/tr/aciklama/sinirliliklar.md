@@ -68,9 +68,9 @@ sayfasındadır.
 
 ### Paragraflar boş satırdan bulunur
 
-Paragrafları boş satır ayırır. Tek satır sonu yeni paragraf başlatmaz. Boş satırı olmayan metin tek
-paragraf sayılır. PDF ve EPUB'dan alınan metinlerde bu sık olur. 1000 sözcüğü geçen bir metinde hiç
-boş satır yoksa araç `ParagraphStructureWarning` uyarısı verir.
+Paragrafları boş satır ayırır. Tek satır sonu yeni paragraf başlatmaz. İçinde sözcük olmayan
+satır (`* * *`) paragraf sayılmaz. Boş satırı olmayan metin tek paragraf sayılır. PDF ve EPUB'dan alınan metinlerde bu sık olur. 1000 sözcüğü geçen bir metinde hiç
+boş satır yoksa araç [`warn=True`](../nasil/tek-metin.md#uyarlar-gormek) ile uyarı verir.
 
 ### Tümceler yazıma göre ayrılır
 

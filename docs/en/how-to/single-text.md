@@ -24,7 +24,7 @@ len(en)   # 210
 ```
 
 The 55 extra Turkish features come mostly from Akana's morpheme analysis. Vowel harmony and the similarity
-of neighbouring sentences are also measured for Turkish only.
+of neighboring sentences are also measured for Turkish only.
 
 A readability formula is computed only in the language it was built for, because its coefficients were
 found from texts in that language. Flesch is not given for Turkish text, nor Ateşman for English text.
@@ -58,7 +58,7 @@ The groups and their feature counts in each language:
 | `readability` | Readability | readability formulas and their components | 18 | 9 |
 | `sentence` | Sentence features | sentence count, length and question share | 10 | 10 |
 | `entities` | Named entities | density and variety of person, place and organization names | 5 | 5 |
-| `cohesion` | Cohesion | [similarity of neighbouring sentences](../explanation/feature-explanations.md#similarity-of-neighbouring-sentences) and the Kalyoncu et al. formula | 3 | — |
+| `cohesion` | Cohesion | [similarity of neighboring sentences](../explanation/feature-explanations.md#similarity-of-neighboring-sentences) and the Kalyoncu et al. formula | 3 | — |
 | `paragraph` | Paragraph structure | paragraph count and length | 3 | 3 |
 
 `describe_feature(key)["group"]` returns the group a feature belongs to.
@@ -83,14 +83,15 @@ The number of words equals `word_count`, the number of sentences equals `sent_co
 e-mail or web address) has `nan` syllables
 ([Syllable](../units/syllables.md)).
 
-## Silence the warnings
+## See the warnings
 
-When the [extra package or model](../getting-started.md#features-that-need-extra-packages) that a feature
-needs is not installed, the tool gives a warning and leaves the feature as `nan`. The warning can be
-silenced. The feature is still `nan`:
+The tool does not show its own warnings. With `warn=True` it gives a warning in two cases:
+
+- The `wordfreq` package is not installed. `wordfreq_mean` and `wordfreq_rare_ratio` stay `nan`.
+- A text longer than 1000 words has no blank line. The tool counts the whole text as one paragraph.
 
 ```python
-oz = tlf.analyze(text, lang="en", warn=False)
+oz = tlf.analyze(text, lang="en", warn=True)
 ```
 
 ## Use a different spaCy model

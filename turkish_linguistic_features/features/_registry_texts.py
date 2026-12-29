@@ -276,10 +276,10 @@ FEATURE_DESCRIPTIONS: dict[str, str] = {
     'kalyoncu_k3': 'Kalyoncu text difficulty, formula 3; higher = harder',
     'kalyoncu_k4': 'Kalyoncu text difficulty, formula 4; higher = harder',
     # ── cohesion ────────────────────────────────────────────────
-    'tfidf_similarity': ('how many of their words (lemmas) neighbouring sentences share: the mean '
+    'tfidf_similarity': ('how many of their words (lemmas) neighboring sentences share: the mean '
                          'similarity of each sentence to the next; first input of '
                          'kalyoncu_coherence'),
-    'berturk_similarity': ('how alike neighbouring sentences are for the BERTurk language model: '
+    'berturk_similarity': ('how alike neighboring sentences are for the BERTurk language model: '
                            'the mean similarity of each sentence to the next; second input of '
                            'kalyoncu_coherence, which falls as this value rises'),
     'kalyoncu_coherence': ('Kalyoncu et al. coherence/cohesion score from the two similarities; '
@@ -429,7 +429,7 @@ FEATURE_FORMULAS: dict[str, str] = {
     'sent_len_entropy': 'Shannon entropy (nats) of the distribution of words per sentence',
     'question_sent_ratio': 'sentences whose final mark contains "?" / sentences',
     # ── paragraph ───────────────────────────────────────────────
-    'para_count': 'paragraphs (blank line = boundary)',
+    'para_count': 'paragraphs with at least 1 word (blank line = boundary)',
     'para_len_mean': 'mean words per paragraph (blank line = boundary)',
     'sents_per_para_mean': 'sentences / paragraphs (sent_count / para_count)',
     # ── pos ─────────────────────────────────────────────────────
@@ -536,7 +536,7 @@ FEATURE_FORMULAS: dict[str, str] = {
     'akana_question_particle_ratio': 'words with root Ques / analyzed words',
     'akana_full_reduplication_ratio':
         ('full reduplications / words; '
-         'the two words are neighbours in a sentence with only a space between them; '
+         'the two words are neighbors in a sentence with only a space between them; '
          'counted: both words have the same lowercased form (yavaş yavaş); '
          'counted: the second word adds suffixes to the first (el ele) and Akana gives both the '
          'first as a noun, adjective, adverb, pronoun or Dup lemma. The last consonant of the '
@@ -549,7 +549,7 @@ FEATURE_FORMULAS: dict[str, str] = {
          'güzel mi güzel, çatır çutur'),
     'akana_m_reduplication_ratio':
         ('m-reduplications / words; '
-         'the two words are neighbours in a sentence with only a space between them; '
+         'the two words are neighbors in a sentence with only a space between them; '
          'counted: the second word is the first with m in place of its first consonant '
          '(kitap mitap) or with m added before its first vowel (ev mev); '
          'not counted: the first word begins with m; '
@@ -639,12 +639,12 @@ FEATURE_FORMULAS: dict[str, str] = {
     'kalyoncu_k4': '43.368 + 1.008 * kalyoncu_kl + 0.624 * kalyoncu_ocu',
     # ── cohesion ────────────────────────────────────────────────
     'tfidf_similarity':
-        ("mean of cos(v_i, v_i+1) over neighbouring sentences, v = TF-IDF vector of a sentence's "
+        ("mean of cos(v_i, v_i+1) over neighboring sentences, v = TF-IDF vector of a sentence's "
          'lemmas; lemmas are lowercase, of 2 or more characters, stop words kept; each sentence is '
          'a document: tf = count, idf = ln((1 + n) / (1 + df)) + 1, where n = number of sentences '
          'and df = number of sentences with the lemma; vectors are L2-normalised'),
     'berturk_similarity':
-        ('mean of cos(c_i, c_i+1) over neighbouring sentences, c = BERTurk [CLS] vector of a '
+        ('mean of cos(c_i, c_i+1) over neighboring sentences, c = BERTurk [CLS] vector of a '
          'sentence; model: dbmdz/bert-base-turkish-cased (revision b6e1de1), last layer; input: '
          "the sentence's lemmas with its punctuation in place, at most 512 word pieces"),
     'kalyoncu_coherence':
@@ -774,8 +774,8 @@ FEATURE_REQUIRES: dict[str, str] = {
     'sent_len_entropy': 'at least 2 sentences',
     'question_sent_ratio': 'at least 1 sentence',
     # ── paragraph ───────────────────────────────────────────────
-    'para_count': 'at least 1 paragraph',
-    'para_len_mean': 'at least 1 paragraph',
+    'para_count': 'at least 1 paragraph with a word',
+    'para_len_mean': 'at least 1 paragraph with a word',
     'sents_per_para_mean': 'at least 1 sentence',
     # ── pos ─────────────────────────────────────────────────────
     'pos_noun_ratio': 'at least 1 word',
@@ -1372,9 +1372,9 @@ FEATURE_CITATIONS: dict[str, str] = {
     # versions differently from the Table 6 note (p.16); the note's versions match the TOMA values.
     'tfidf_similarity':
         ('Kalyoncu et al. (2026a) p.9 (scikit-learn TfidfVectorizer), p.10 (mean cosine of'
-         ' neighbouring sentences); TF-IDF4 in Table 6, p.16'),
+         ' neighboring sentences); TF-IDF4 in Table 6, p.16'),
     'berturk_similarity':
-        ('Kalyoncu et al. (2026a) p.9 ([CLS] vector), p.10 (mean cosine of neighbouring '
+        ('Kalyoncu et al. (2026a) p.9 ([CLS] vector), p.10 (mean cosine of neighboring '
          'sentences); BERTurk3 in Table 6, p.16; model: Schweter (2020)'),
     'kalyoncu_coherence':
         ('Kalyoncu et al. (2026a) p.17, Table 8 (second regression), p.18 (equation, Table'
@@ -1511,6 +1511,7 @@ FEATURE_INTERPRETATIONS: dict[str, str] = {
     # frequency_structure — QUITA §6.1.2, §6.1.7, §6.1.8, §6.2.5; Popescu, Čech & Altmann (2011)
     'h_point': ("The rank where a word's frequency equals its rank. The words before it are "
                 'mostly function words, the words after it mostly content words.'),
+    'rr_mcintosh': 'Higher = less repetition.',
     'gini_coef': '0 when every word occurs once (the richest vocabulary); higher = word use '
                  'concentrated on fewer words.',
     'lambda_pa': 'Higher = a richer vocabulary; it also reflects how neighboring frequencies '
@@ -1575,9 +1576,9 @@ FEATURE_INTERPRETATIONS: dict[str, str] = {
                                  'for younger readers less expected, probably because it was trained '
                                  'mostly on texts for adults.'),
     # cohesion — Kalyoncu et al. (2026a) pp.13-18, Tables 4-6, 8 and 9 (2026-12-23, Efe).
-    'tfidf_similarity': ('Higher = neighbouring sentences repeat more of the same words. 0 = no '
-                         'shared word between any two neighbours.'),
-    'berturk_similarity': ('Higher = neighbouring sentences are closer for the language model. In '
+    'tfidf_similarity': ('Higher = neighboring sentences repeat more of the same words. 0 = no '
+                         'shared word between any two neighbors.'),
+    'berturk_similarity': ('Higher = neighboring sentences are closer for the language model. In '
                            'kalyoncu_coherence a higher value lowers the score.'),
     'entity_variety_window': ('Higher = a stretch of text brings in more different names. A '
                               'name repeated within the window counts once.'),

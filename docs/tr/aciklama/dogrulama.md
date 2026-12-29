@@ -41,8 +41,8 @@ Kaynaklar sayıları yuvarlayarak verir. Bu yüzden %1'e kadar fark kabul edilir
 - Kaynaktaki sonuçta bir hesap yanlışı varsa aracın sonucu doğru hesaplanmış sonuçla karşılaştırılır.
   Yanlış raporda yazılır.
 
-İngilizcede iki öznitelik 🟡 durumundadır. `ari` kaynaktan %4,0 (0,49 puan), `flesch_kincaid_grade`
-%3,1 (0,33 puan) sapar. Farkın bir nedeni, kaynağın sözcükleri ve tümceleri 1975'te elle saymış
+İngilizcede iki öznitelik 🟡 durumundadır. `ari` kaynaktan %4,0, `flesch_kincaid_grade`
+%3,1 sapar. Farkın bir nedeni, kaynağın sözcükleri ve tümceleri 1975'te elle saymış
 olmasıdır. Ayrıntılar [doğrulama raporundadır](../../dogrulama-raporu.md#1i-asan-farklar).
 
 ## Formül karşılaştırması ve uçtan uca karşılaştırma

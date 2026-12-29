@@ -29,10 +29,12 @@ import math
 import re
 from collections import Counter
 from collections.abc import Sequence
+from json import JSONDecodeError
 from typing import Any
 
-from .._warnings import uyar_eksik_bagimlilik, uyar_eksik_model
+from .._warnings import kurulum_ipucu
 from ..alphabet import _kucuk_harf
+from ..exceptions import ModelNotFoundError
 
 __all__ = ["BERTURK_MODEL", "BERTURK_REVISION", "COHESION_KEYS", "cohesion_features"]
 
@@ -117,47 +119,56 @@ def berturk_girdileri(raw_text: str, birimler: Sequence[tuple[str, bool, int, in
     return [" ".join(p) for p in parcalar]
 
 
-def model_yukle(sinif: str, ad: str, surum: str, atlanan: str,
-                indirme: str) -> tuple[Any, Any] | None:
-    """(tokenizer, model) ya da None; paket ya da model yoksa ``atlanan``ın adıyla uyarır.
+def model_yukle(sinif: str, ad: str, surum: str, acilan: str, indirme: str) -> tuple[Any, Any]:
+    """(tokenizer, model). Paket ya da model yoksa, modelin bir dosyası eksik ya da bozuksa
+    ``ModelNotFoundError``; ileti ``acilan`` özniteliğin adını ve komutları gösterir (2026-12-29, Efe).
 
     ``sinif`` transformers'ın model sınıfı (``AutoModelForMaskedLM``). Ağa çıkılmaz
-    (``local_files_only``); model kendiliğinden inmez, uyarı ``indirme`` komutunu gösterir.
+    (``local_files_only``); model kendiliğinden inmez. Model eksikse komuta
+    ``--force-download`` eklenir: onsuz, önbellekte duran bozuk dosya yenilenmez.
     """
     try:
         import torch  # noqa: F401
         import transformers
+        from safetensors import SafetensorError
     except ImportError as hata:
         paket = "torch" if hata.name == "torch" else "transformers"
-        uyar_eksik_bagimlilik(paket, atlanan)
-        return None
+        raise ModelNotFoundError(
+            f"{acilan}: turned on, but '{paket}' is not installed.\n"
+            f"To install it:\n  {kurulum_ipucu(paket)}\n"
+            f"Then download the model once:\n  {indirme}") from None
     # Yükleme sessiz: kullanılmayan ağırlıkların uyarısı ve "Loading weights" çubuğu
     # basılmaz; kullanıcının transformers ayarları sonra geri konur.
     gunluk = transformers.utils.logging
     seviye, cubuk = gunluk.get_verbosity(), gunluk.is_progress_bar_enabled()
     gunluk.set_verbosity_error()
     gunluk.disable_progress_bar()
+    tok: Any = None
+    model: Any = None
     try:
         tok = transformers.AutoTokenizer.from_pretrained(
             ad, revision=surum, local_files_only=True)
         model = getattr(transformers, sinif).from_pretrained(
             ad, revision=surum, local_files_only=True).eval()
-    except OSError:
-        uyar_eksik_model(ad, atlanan, indirme)
-        return None
+    except (OSError, JSONDecodeError, SafetensorError):
+        pass
     finally:
         gunluk.set_verbosity(seviye)
         if cubuk:
             gunluk.enable_progress_bar()
+    # Sözlük dosyası eksik ya da yarımsa transformers hata vermez, küçük bir sözlükle yükler.
+    if model is None or len(tok) < model.config.vocab_size:
+        raise ModelNotFoundError(
+            f"{acilan}: turned on, but the model '{ad}' is missing or incomplete in the local "
+            f"Hugging Face cache.\nTo download it once:\n  {indirme} --force-download")
     return tok, model
 
 
 _MODEL: tuple[Any, Any] | None = None
 
 
-def _berturk(atlanan: str = "berturk_similarity and kalyoncu_coherence"
-             ) -> tuple[Any, Any] | None:
-    """BERTurk'ün (tokenizer, model) ikilisi ya da None (``model_yukle``). Süreç başına bir kez yüklenir.
+def _berturk(acilan: str = "berturk_similarity and kalyoncu_coherence") -> tuple[Any, Any]:
+    """BERTurk'ün (tokenizer, model) ikilisi (``model_yukle``). Süreç başına bir kez yüklenir.
 
     Bulunamayan paket ya da model önbelleğe alınmaz: kullanıcı kurup indirdikten sonra aynı
     süreçte de çalışır. Maskeli dil modelidir: benzerlik gövdesini (``model.bert``),
@@ -165,14 +176,15 @@ def _berturk(atlanan: str = "berturk_similarity and kalyoncu_coherence"
     """
     global _MODEL
     if _MODEL is None:
-        _MODEL = model_yukle("AutoModelForMaskedLM", BERTURK_MODEL, BERTURK_REVISION, atlanan,
+        _MODEL = model_yukle("AutoModelForMaskedLM", BERTURK_MODEL, BERTURK_REVISION, acilan,
                              BERTURK_INDIRME)
     return _MODEL
 
 
 def berturk_benzerligi(girdiler: Sequence[str]) -> float:
-    """Art arda gelen tümcelerin BERTurk [CLS] kosinüs benzerliğinin ortalaması; model ya da
-    paket yoksa NaN (uyarıyla). En çok 512 parça, fazlası kesilir.
+    """Art arda gelen tümcelerin BERTurk [CLS] kosinüs benzerliğinin ortalaması. En çok 512
+    parça, fazlası kesilir. Metinde yazılı ``[MASK]``, ``[SEP]`` düz yazıdır
+    (``split_special_tokens``); modelin kendi eklediği [CLS] ve [SEP] değişmez.
 
     Tümceler modele uzunluk sırasıyla verilir: bir yığındaki kısa tümceler en uzununun boyuna
     kadar doldurulduğu için boşa hesap azalır. Vektörler benzerlikten önce metin sırasına döner
@@ -180,19 +192,16 @@ def berturk_benzerligi(girdiler: Sequence[str]) -> float:
     """
     if len(girdiler) < 2:
         return math.nan
-    yuklu = _berturk()
-    if yuklu is None:
-        return math.nan
+    tok, model = _berturk()
     import torch
 
-    tok, model = yuklu
     sira = sorted(range(len(girdiler)), key=lambda i: len(girdiler[i]))
     vektorler: list[Any] = [None] * len(girdiler)
     with torch.inference_mode():
         for a in range(0, len(sira), _YIGIN):
             yigin = sira[a:a + _YIGIN]
             kodlu = tok([girdiler[i] for i in yigin], padding=True, truncation=True,
-                        max_length=_EN_COK_PARCA, return_tensors="pt")
+                        max_length=_EN_COK_PARCA, split_special_tokens=True, return_tensors="pt")
             for i, vektor in zip(yigin, model.bert(**kodlu).last_hidden_state[:, 0], strict=True):
                 vektorler[i] = vektor
     v = torch.nn.functional.normalize(torch.stack(vektorler), dim=1)

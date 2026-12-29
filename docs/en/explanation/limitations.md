@@ -72,9 +72,10 @@ The final form of these features is the tool's decision. They are listed on the
 
 ### Paragraphs are found from blank lines
 
-Blank lines separate paragraphs. A single line break does not start a new paragraph. A text without
-blank lines counts as one paragraph. This is common in texts taken from PDF and EPUB. If a text
-longer than 1000 words has no blank line at all, the tool issues a `ParagraphStructureWarning`.
+Blank lines separate paragraphs. A single line break does not start a new paragraph. A line
+with no word in it (`* * *`) is not a paragraph. A text without blank lines counts as one paragraph. This is common in texts taken from PDF and EPUB. If a text
+longer than 1000 words has no blank line at all, the tool gives a warning with
+[`warn=True`](../how-to/single-text.md#see-the-warnings).
 
 ### Sentences are split by the writing
 

@@ -49,7 +49,7 @@ def main() -> None:
         if not parcalar:
             print(f"  {boy:>5} sözcük -> metin bu boydan kısa, atlandı")
             continue
-        oz = tlf.analyze(parcalar[0], lang=DIL, warn=False)
+        oz = tlf.analyze(parcalar[0], lang=DIL)
         nanlar[boy] = nan_anahtarlari(oz)
         olculen = len(oz) - len(nanlar[boy])
         satirlar.append({"sözcük": boy, "oznitelik": len(oz), "nan": len(nanlar[boy]),

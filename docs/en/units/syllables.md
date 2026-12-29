@@ -35,7 +35,7 @@ The number in brackets is the number of syllables.
 A suffix after an apostrophe is counted too (`Ankara'da` → 4). Letter names are read in Turkish (`ğ` → yumuşak ge,
 `w` → dabılyu).
 A capitalized abbreviation with a vowel is read as a word (`NATO` → 2, `YÖK` → 1). Frequent
-abbreviations read letter by letter (`AKP` → 3, `DNA` → 3, `İTÜ` → 2) are counted from a list. Such an
+abbreviations read letter by letter (`AKP` → 3, `DNA` → 3, `AB` → 2) are counted from a list. Such an
 abbreviation that is not on the list can come out short. English has such a list too
 (`CEO` → 3, `MPs` → 2). Abbreviations with two readings (`RAF`, `URL`) are not on it and count
 as words. `US` is read as the country (2); the pronoun *us* also counts as 2 in a text written
@@ -71,7 +71,7 @@ Other forms read only in Turkish are in the table below.
 
 | Form | Reading | Syllables |
 |---|---|---:|
-| `III’te`, `XVI.` (Roman numeral; single `I`, `V`, `X` as letters) | üçte · on altıncı | 2 · 4 |
+| `III’te`, `XVI. yüzyıl` (Roman numeral; single `I`, `V`, `X` as letters) | üçte · on altıncı yüzyıl | 2 · 6 |
 | `13.3.2008` (date with dots) | on üç üç iki bin sekiz | 8 |
 | `A2'den` (letter + number + suffix) | a iki den | 4 |
 | `5N1K` | beş ne bir ke | 4 |

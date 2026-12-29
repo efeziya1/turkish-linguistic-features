@@ -43,7 +43,7 @@ def main() -> None:
         if not parcalar:
             print(f"  {boy:>5} sözcük: metin bu boydan kısa, atlandı")
             continue
-        oz = tlf.analyze(parcalar[0], lang=DIL, groups=["lexical"], warn=False)
+        oz = tlf.analyze(parcalar[0], lang=DIL, groups=["lexical"])
         satirlar.append({"sözcük": boy, **{o: oz[o] for o in OLCULER}})
 
     if len(satirlar) < 2:

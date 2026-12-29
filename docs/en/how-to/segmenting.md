@@ -36,7 +36,8 @@ tlf.segment_text(text, segment_size=100, min_fill=0.5, lang="en")  # 4 segments
 
 !!! warning "The tool does not report dropped segments"
 
-    A text shorter than `segment_size` gives no segment at all. Such texts do not appear in the table.
+    With the default `min_fill=1.0`, a text shorter than `segment_size` gives no segment at all. Such texts
+    do not appear in the table.
 
 ## Use it on a corpus
 

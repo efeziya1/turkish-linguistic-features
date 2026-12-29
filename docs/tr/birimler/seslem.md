@@ -34,7 +34,7 @@ Ayraç içindeki sayı seslem sayısıdır.
 
 Kesme işaretinden sonraki ek de sayılır (`Ankara'da` → 4). Harf adları Türkçe okunur (`ğ` → yumuşak ge, `w` → dabılyu).
 Ünlü içeren büyük harfli kısaltma sözcük gibi okunur (`NATO` → 2, `YÖK` → 1). Harf harf okunan
-sık kısaltmalar (`AKP` → 3, `DNA` → 3, `İTÜ` → 2) bir listeden sayılır. Listede olmayan böyle bir kısaltma
+sık kısaltmalar (`AKP` → 3, `DNA` → 3, `AB` → 2) bir listeden sayılır. Listede olmayan böyle bir kısaltma
 eksik sayılabilir. İngilizcede de böyle bir liste vardır (`CEO` → 3, `MPs` → 2). İki okunuşu
 olan kısaltmalar (`RAF`, `URL`) listede değildir, sözcük gibi sayılır. `US` ülke adı olarak
 okunur (2); tümü büyük harfle yazılmış metindeki *us* adılı da 2 sayılır.
@@ -68,7 +68,7 @@ Yalnız Türkçede okunan başka biçimler aşağıdaki tablodadır.
 
 | Biçim | Okunuşu | Seslem |
 |---|---|---:|
-| `III’te`, `XVI.` (Roma rakamı; tek harfli `I`, `V`, `X` harf gibi) | üçte · on altıncı | 2 · 4 |
+| `III’te`, `XVI. yüzyıl` (Roma rakamı; tek harfli `I`, `V`, `X` harf gibi) | üçte · on altıncı yüzyıl | 2 · 6 |
 | `13.3.2008` (noktalı tarih) | on üç üç iki bin sekiz | 8 |
 | `A2'den` (harf + rakam + ek) | a iki den | 4 |
 | `5N1K` | beş ne bir ke | 4 |

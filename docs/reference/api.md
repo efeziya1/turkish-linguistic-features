@@ -34,7 +34,7 @@ analyze(
     params: FeatureParams | None = None,
     custom_ngrams: list[list[str]] | None = None,
     show_progress: bool = False,
-    warn: bool = True,
+    warn: bool = False,
 ) -> dict[str, float]
 ```
 
@@ -50,11 +50,12 @@ Extracts every feature from one text. Returns a flat `dict`; values are
 | `params` | Thresholds and window sizes. **`None` selects language-calibrated values** |
 | `custom_ngrams` | Sequences of words, lemmas (`UPPERCASE`; in Turkish `GAZETE+` also finds derived words) or UD tags to count within sentences, one `ngram_{...}_count` key each. Two phrases that make the same key raise `ValueError` ([matching rules](../en/how-to/phrases.md#what-an-item-matches)) |
 | `show_progress` | Print progress to stdout |
-| `warn` | `False` silences `MissingDependencyWarning` and `ParagraphStructureWarning`; does not change the result |
+| `warn` | `True` shows `MissingDependencyWarning` and `ParagraphStructureWarning`; does not change the result |
 
 Raises `ModelNotFoundError` if the spaCy model is not installed, or — for
 English, when `phonological` or `readability` is requested — if NLTK's `cmudict`
-corpus is not. The check runs before any model is loaded.
+corpus is not. It is also raised if `params` turns on a model-based feature and its package or
+model is missing. These two checks run before the text is processed.
 
 See: [TR](../tr/nasil/tek-metin.md) · [EN](../en/how-to/single-text.md)
 
@@ -125,7 +126,7 @@ analyze_corpus(
     params: FeatureParams | None = None,
     custom_ngrams: list[list[str]] | None = None,
     show_progress: bool = False,
-    warn: bool = True,
+    warn: bool = False,
 ) -> list[dict[str, object]]
 ```
 
@@ -170,8 +171,7 @@ Splits a text into pieces of a fixed size. The pieces are slices of the raw text
 | `unit` | `"word"` or `"char"` |
 | `lang` | The language of the text; the word rule differs slightly |
 
-Raises `ValueError` for an invalid value, and `ModelNotFoundError` if words are counted and the
-language's spaCy model is not installed.
+Raises `ValueError` for an invalid value.
 
 See: [TR](../tr/nasil/segmentleme.md) · [EN](../en/how-to/segmenting.md)
 
@@ -233,9 +233,9 @@ See every field: [TR](../tr/nasil/parametreler.md#butun-alanlar) · [EN](../en/h
 | Name | When |
 |---|---|
 | `LinguisticFeaturesError` | Base class for the library's own errors: missing language data, corpus files that are not UTF-8, an incompatible Akana version |
-| `ModelNotFoundError` | Required language data is not installed: a spaCy model, or NLTK's `cmudict` for English syllable counts. The message contains the install command, or the known models for a spaCy model name that is not one of them |
-| `MissingDependencyWarning` | An extra package or a language model (BERTurk, GPT-2) is missing; the features that need it return `nan` |
-| `ParagraphStructureWarning` | A text over 1000 words has no blank-line paragraph boundary; the three `paragraph` features (`para_count`, `para_len_mean`, `sents_per_para_mean`) describe the whole text as one paragraph |
+| `ModelNotFoundError` | Required language data is not installed: a spaCy model, or NLTK's `cmudict` for English syllable counts, or the package or model of a feature turned on with `FeatureParams` (BERTurk, GPT-2). The message contains the install command, or the known models for a spaCy model name that is not one of them |
+| `MissingDependencyWarning` | `wordfreq` is not installed; its two features return `nan`. Shown only with `warn=True` |
+| `ParagraphStructureWarning` | A text over 1000 words has no blank-line paragraph boundary; the three `paragraph` features (`para_count`, `para_len_mean`, `sents_per_para_mean`) describe the whole text as one paragraph. Shown only with `warn=True` |
 
 Catching `LinguisticFeaturesError` also catches `ModelNotFoundError`, which is a subclass of
 it. An invalid argument raises

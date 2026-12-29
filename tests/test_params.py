@@ -183,6 +183,8 @@ def test_kisa_esik_uzundan_buyukse_hata():
     ({"mtld_threshold": 2.0}, ValueError),
     ({"mtld_threshold": 1}, ValueError),
     ({"brunet_w_a": 0}, ValueError),
+    ({"brunet_w_a": float("inf")}, ValueError),
+    ({"brunet_w_a": float("nan")}, ValueError),
     ({"vocd_random_seed": 1.5}, TypeError),
     ({"long_sent_threshold": 0}, ValueError),
     ({"vocd_sample_min": 60}, ValueError),

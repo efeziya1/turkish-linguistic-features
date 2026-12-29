@@ -13,7 +13,7 @@ keywords = [
     "natural-language-processing", "readability", "lexical-richness",
     "lexical-diversity", "syntactic-complexity", "morphology", "digital-humanities",
 ]
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 license = { text = "MIT" }
 authors = [
     { name = "Efe Ziya Okul", email = "efeziya@live.com" },
@@ -22,7 +22,6 @@ classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Science/Research",
     "License :: OSI Approved :: MIT License",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
@@ -46,7 +45,7 @@ dependencies = [
     "nltk>=3.8,<4",
     # Unicode emoji property (\p{Extended_Pictographic}) for the word unit (2026-12-03, Efe);
     # already installed with nltk.
-    "regex>=2022.1,<2027",
+    "regex>=2022.1,<2028",
     # CSV korpusu okuma (2026-11-27, Efe): standart `csv` modülünün hücre sınırı (131.072
     # karakter) uzun metni okutmuyordu; pandas'ta bu sınır yok.
     "pandas>=1.5,<4",
@@ -59,13 +58,14 @@ Issues        = "https://github.com/efeziya1/turkish-linguistic-features/issues"
 
 [project.optional-dependencies]
 lexical_freq = ["wordfreq>=3.0,<4"]
-# BERTurk benzerliği (berturk_similarity, kalyoncu_coherence; 2026-12-23, Efe). Alt sınır 57 TOMA
-# metninde çalıştırılan sürüm. Kurulum yaklaşık 750 MB, model ayrıca 425 MB.
-berturk = ["torch>=2.15,<3", "transformers>=5.26,<6"]
+# BERTurk benzerliği (berturk_similarity, kalyoncu_coherence; 2026-12-23, Efe). torch 2.11 ile
+# 2.15 176 metinde birebir aynı değeri verdi (2026-12-29); 2.11 macOS 11-13'e kurulabilen son
+# sürüm. Kurulum yaklaşık 750 MB, model ayrıca 425 MB.
+berturk = ["torch>=2.11,<3", "transformers>=5.26,<6"]
 # GPT-2 surprisal (gpt2_surprisal) aynı paketleri ister; model ayrıca 500 MB.
-gpt2 = ["torch>=2.15,<3", "transformers>=5.26,<6"]
+gpt2 = ["torch>=2.11,<3", "transformers>=5.26,<6"]
 # `all` isteğe bağlı paketlerin hepsini kurar; yukarıdaki listelerle birlikte güncellenir.
-all = ["wordfreq>=3.0,<4", "torch>=2.15,<3", "transformers>=5.26,<6"]
+all = ["wordfreq>=3.0,<4", "torch>=2.11,<3", "transformers>=5.26,<6"]
 # `dev` ekstrası 2026-09-21'de kaldırıldı: geliştirme bağımlılıkları
 # requirements.txt'te, tek yerde. Yayımlanan paket onları duyurmasın.
 
@@ -95,7 +95,7 @@ markers = [
 
 [tool.ruff]
 line-length = 110          # kütüphane kodu zaten bu sınırda; 100 ~26 satırı yeniden bölerdi
-target-version = "py310"   # requires-python ile aynı
+target-version = "py311"   # requires-python ile aynı
 # `examples/` betikleri kardeş modül `_demo`'yu içe aktarıyor; isort onu
 # üçüncü parti sanmasın.
 src = [".", "examples"]

@@ -41,7 +41,7 @@ against 0.4.0. `FeatureParams(sentence_rule="complex")` is the closest to the ru
   `entity_variety_window` (different names in a moving window of `entity_window` words,
   default 100). Names come from Akana in Turkish and from spaCy's `ner` in English.
   Keys: Turkish 244 → 249, English 202 → 207; parameters: 24 → 25.
-- **Similarity of neighbouring sentences (Turkish):** a new `cohesion` group with
+- **Similarity of neighboring sentences (Turkish):** a new `cohesion` group with
   `tfidf_similarity`, `berturk_similarity` and the Kalyoncu et al. (2026) score
   `kalyoncu_coherence`. The BERTurk value needs `torch` and `transformers` (extra `[berturk]`,
   also in `[all]`) and a model downloaded once; `analyze` never downloads it.
@@ -78,12 +78,22 @@ against 0.4.0. `FeatureParams(sentence_rule="complex")` is the closest to the ru
 
 ### Changed
 
+- **Python 3.11 or later is required.** Support for Python 3.10 ended in October 2026.
+- **Model-based features do not work on Intel Macs:** the required version of `torch` cannot be
+  installed there.
+- **Warnings are off by default:** `warn` is now `False` in `analyze` and `analyze_corpus`. `warn=True`
+  shows them. spaCy's harmless `W094` warning about the Turkish model is no longer shown.
+- **A model-based feature stops when its model is missing:** if `FeatureParams` turns on a BERTurk or
+  GPT-2 feature and the package or model is missing, `analyze` raises `ModelNotFoundError` with the
+  command to run.
+- **A line with no word is not a paragraph:** scene breaks such as `* * *` no longer count in the
+  paragraph features. `para_count`, `para_len_mean` and `sents_per_para_mean` change in such texts.
 - **`describe_feature` lists `sentence_rule`:** `params` now includes it for every feature that
   follows the chosen sentence rule.
 - **Documentation reorganized:** four top tabs, a menu in sections, and new pages for counted
   units, feature explanations and phrase counting.
 - **`[all]` installs every optional package:** it now also installs `torch` and `transformers`
-  (about 750 MB). For wordfreq alone, use `[lexical_freq]`.
+  (about 750 MB, more on Linux). For wordfreq alone, use `[lexical_freq]`.
 - **Kalyoncu's list counts derived words** (`kalyoncu_kl`, so K1–K4 too): rules 2 and 3
   of Kalyoncu (2025) now apply. A word that begins with a listed stem of any of its Akana
   analyses is in the list (`simitçi` from `simit`); before, derived words were not checked.
@@ -98,6 +108,8 @@ against 0.4.0. `FeatureParams(sentence_rule="complex")` is the closest to the ru
   `thematic_concentration` and `secondary_thematic_concentration` still count lemmas and now
   take the h-point of the lemma distribution. Their citations and that of `activity_ratio`
   (verbs only, no auxiliaries) say where the tool departs from QUITA.
+- **`lambda_pa` and `adjusted_modulus` use log₁₀**, as their sources do. In 0.4.0 they used ln, so
+  their values change by a constant factor. Every other logarithm is still ln.
 - **A mark alone in brackets does not end a sentence** (both rules): `önemli(!) adamları`,
   `Postmodern(!?) bir yorum`, `bu iş (?) bitti`, `(.)` and the three spellings of the ellipsis
   (`(…)`, `(...)`, `(. . .)`) are one sentence each. A line break after the bracket ends the
@@ -149,13 +161,13 @@ against 0.4.0. `FeatureParams(sentence_rule="complex")` is the closest to the ru
 - **`segment_text` no longer needs the spaCy model:** a word is a whitespace unit, so counting
   by words reads the text alone.
 - **Abbreviations read letter by letter:** frequent capitalized abbreviations with a vowel that
-  are spelled out (`AKP`, `İTÜ`, `RTÜK`) get their syllables from a list (`AKP` → 3). Other
+  are spelled out (`AKP`, `DNA`, `AB`) get their syllables from a list (`AKP` → 3). Other
   capitalized forms with a vowel are still read as words (`NATO` → 2).
 - **24 more abbreviations read letter by letter** (Turkish syllable count), from news,
   parliament, student, column and novel corpora: `ÖTV` → 3, `İETT` → 4, `AP` → 2 and others.
-- **The Turkish spaCy model is pinned:** the install command and the automatic download use a
-  fixed commit of `tr_core_news_md` on Hugging Face, so a new upload cannot change results.
-- **Upper bounds on every dependency:** `numpy<3`, `pandas<4`, `nltk<4`, `regex<2027`,
+- **The Turkish spaCy model is pinned:** the install command uses a fixed
+  commit of `tr_core_news_md` on Hugging Face, so a new upload cannot change results.
+- **Upper bounds on every dependency:** `numpy<3`, `pandas<4`, `nltk<4`, `regex<2028`,
   `wordfreq<4`, so that results do not change with an untested major release.
 
 ### Fixed

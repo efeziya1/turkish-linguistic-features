@@ -24,6 +24,6 @@ class LinguisticFeaturesError(Exception):
 
 
 class ModelNotFoundError(LinguisticFeaturesError, OSError):
-    """Gereken dil verisi kurulu değil: spaCy modeli ya da (İngilizce hece için)
-    NLTK ``cmudict``. İkisi de kullanıcının bir kez kurduğu, kütüphanenin
-    kendiliğinden indirmediği veri; mesaj kurulum komutunu içerir."""
+    """Gereken dil verisi kurulu değil: spaCy modeli, (İngilizce hece için) NLTK ``cmudict`` ya da
+    ``FeatureParams`` ile açılan özniteliğin paketi veya modeli (BERTurk, GPT-2). Hepsi kullanıcının
+    bir kez kurduğu, kütüphanenin kendiliğinden indirmediği veri; mesaj kurulum komutunu içerir."""

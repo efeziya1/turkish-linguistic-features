@@ -301,7 +301,8 @@ def paragraph_stats(raw_text: str, cumleler: list[list[str]],
                     lang: str = "tr") -> dict[str, float]:
     """Paragraf sayısı, paragraf uzunluğu ve paragraf başına cümle.
 
-    Üç kural: paragraf = boş satır (tek satır sonu saymaz); paragraf başına
+    Üç kural: paragraf = boş satır (tek satır sonu saymaz), içinde en az bir kelime (``* * *`` gibi
+    ayırıcı satır paragraf değildir; 2026-12-29, Efe); paragraf başına
     kelime = varsayılan kelime birimi (``units.words.kelime_birimleri``: boşlukla
     ayrılan birim, kenar noktalaması atılır, yalnız noktalamadan oluşan birim
     sayılmaz; 2026-10-06, Efe); paragraf başına cümle = ``sent_count`` /
@@ -326,21 +327,21 @@ def paragraph_stats(raw_text: str, cumleler: list[list[str]],
     """
     sinirlar = [0, *(k for m in _PARA_SPLIT_HAM.finditer(raw_text) for k in m.span()),
                 len(raw_text)]
-    paras = [raw_text[a:b] for a, b in zip(sinirlar[::2], sinirlar[1::2], strict=False)
-             if raw_text[a:b].strip()]
-    if not paras:
+    # K11 istisnası: yerel sayım — paragrafı token akışına hizalamak ikinci geçiş ister
+    sayilar = (len(kelime_birimleri(raw_text[a:b], lang)[0])
+               for a, b in zip(sinirlar[::2], sinirlar[1::2], strict=False))
+    kelime = np.array([n for n in sayilar if n], dtype=np.float64)
+    if not kelime.size:
         return {"para_count": math.nan, "para_len_mean": math.nan,
                 "sents_per_para_mean": math.nan}
-    # K11 istisnası: yerel sayım — paragrafı token akışına hizalamak ikinci geçiş ister
-    kelime = np.array([len(kelime_birimleri(p, lang)[0]) for p in paras], dtype=np.float64)
     cumle_sayisi = len(_cumle_kelimeleri(cumleler))
-    if len(paras) == 1 and kelime[0] > _PARA_UYARI_KELIME:
+    if kelime.size == 1 and kelime[0] > _PARA_UYARI_KELIME:
         from .._warnings import uyar_paragraf_yok
         uyar_paragraf_yok(cumle_sayisi, int(kelime[0]))
     return {
-        "para_count": float(len(paras)),
+        "para_count": float(kelime.size),
         "para_len_mean": round(float(kelime.mean()), 4),
-        "sents_per_para_mean": (round(cumle_sayisi / len(paras), 4) if cumle_sayisi
+        "sents_per_para_mean": (round(cumle_sayisi / kelime.size, 4) if cumle_sayisi
                                 else math.nan),
     }
 

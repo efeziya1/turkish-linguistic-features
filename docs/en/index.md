@@ -57,9 +57,9 @@ The library has **twelve** public names:
 | `describe_feature` | Returns a feature's definition, formula, scale, the minimum data it needs, and its citation |
 | `FeatureParams` | Holds settings such as thresholds and window sizes |
 | `LinguisticFeaturesError` | The common type of the library's errors |
-| `ModelNotFoundError` | Raised when required language data is missing: a spaCy model, or NLTK's `cmudict` for English syllable counts |
-| `MissingDependencyWarning` | Issued when an optional package is missing |
-| `ParagraphStructureWarning` | Issued when a text over 1000 words has no paragraph boundary |
+| `ModelNotFoundError` | Raised when required language data is missing: a spaCy model, NLTK's `cmudict` for English syllable counts, or the package or model of a feature that is turned on |
+| `MissingDependencyWarning` | Issued with `warn=True` when `wordfreq` is missing |
+| `ParagraphStructureWarning` | Issued with `warn=True` when a text over 1000 words has no paragraph boundary |
 
 Parameters, return values and errors are on the **[Python API](../reference/api.md)** page.
 

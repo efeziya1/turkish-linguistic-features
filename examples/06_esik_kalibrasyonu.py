@@ -72,8 +72,7 @@ def main() -> None:
             continue
         ilk_metin = ilk_metin or metin
         tum_uzunluklar.extend(uzunluklar)
-        kutuphane = tlf.analyze(metin, lang=DIL, groups=["sentence"],
-                                warn=False)["sent_len_median"]
+        kutuphane = tlf.analyze(metin, lang=DIL, groups=["sentence"])["sent_len_median"]
         benim = statistics.median(uzunluklar)
         isaret = "" if abs(benim - kutuphane) < 1e-9 else "   <- FARKLI"
         print(f"{dosya.stem[:33]:<34}{len(uzunluklar):>7}{benim:>10.1f}"
@@ -95,9 +94,8 @@ def main() -> None:
 
     # Türetilen eşiği kullanmak: FeatureParams ile vermek yeter.
     kendi = tlf.FeatureParams(short_sent_threshold=kisa, long_sent_threshold=uzun)
-    varsayilan = tlf.analyze(ilk_metin, lang=DIL, groups=["sentence"], warn=False)
-    benim = tlf.analyze(ilk_metin, lang=DIL, groups=["sentence"], params=kendi,
-                        warn=False)
+    varsayilan = tlf.analyze(ilk_metin, lang=DIL, groups=["sentence"])
+    benim = tlf.analyze(ilk_metin, lang=DIL, groups=["sentence"], params=kendi)
     print("\nİlk dosya iki eşikle:")
     for ad, oz in (("varsayılan", varsayilan), ("türetilen eşik", benim)):
         print(f"  {ad:<13} short_sent_ratio={oz['short_sent_ratio']:.4f}  "

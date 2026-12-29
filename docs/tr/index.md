@@ -57,9 +57,9 @@ Aracın Python'dan çağrılan **on iki** adı vardır:
 | `describe_feature` | Bir özniteliğin tanımını, formülünü, ölçeğini, hesaplanması için gereken en az veriyi ve künyesini verir |
 | `FeatureParams` | Eşik, pencere boyu gibi ayarları değiştirmeye yarar |
 | `LinguisticFeaturesError` | Aracın verdiği hataların ortak türü |
-| `ModelNotFoundError` | Gereken dil verisi (spaCy modeli ya da İngilizce seslem sayımı için NLTK `cmudict`) kurulu değilse verilen hata |
-| `MissingDependencyWarning` | İsteğe bağlı bir paket kurulu değilse verilen uyarı |
-| `ParagraphStructureWarning` | 1000 sözcüğü geçen bir metinde paragraf sınırı bulunamazsa verilen uyarı |
+| `ModelNotFoundError` | Gereken dil verisi (spaCy modeli, İngilizce seslem sayımı için NLTK `cmudict` ya da açılan özniteliğin paketi veya modeli) kurulu değilse verilen hata |
+| `MissingDependencyWarning` | `wordfreq` kurulu değilse `warn=True` ile verilen uyarı |
+| `ParagraphStructureWarning` | 1000 sözcüğü geçen bir metinde paragraf sınırı bulunamazsa `warn=True` ile verilen uyarı |
 
 Parametreler, dönen değerler ve hatalar **[Python API](../reference/api.md)** sayfasındadır (İngilizce).
 

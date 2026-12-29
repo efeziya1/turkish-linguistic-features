@@ -425,8 +425,8 @@ The source of these features gives a definition or a formula, but no example of 
     | `kalyoncu_kco` | TR | Kalyoncu (2025) p.73; "judgment" counted as verb or verbal, as in his CYargi (p.73) |
     | `kalyoncu_yco` | TR | Kalyoncu (2025) p.74 |
     | `kalyoncu_ocu` | TR | Kalyoncu (2025) p.77; numbers read aloud, p.xiii |
-    | `tfidf_similarity` | TR | Kalyoncu et al. (2026a) p.9 (scikit-learn TfidfVectorizer), p.10 (mean cosine of neighbouring sentences); TF-IDF4 in Table 6, p.16 |
-    | `berturk_similarity` | TR | Kalyoncu et al. (2026a) p.9 ([CLS] vector), p.10 (mean cosine of neighbouring sentences); BERTurk3 in Table 6, p.16; model: Schweter (2020) |
+    | `tfidf_similarity` | TR | Kalyoncu et al. (2026a) p.9 (scikit-learn TfidfVectorizer), p.10 (mean cosine of neighboring sentences); TF-IDF4 in Table 6, p.16 |
+    | `berturk_similarity` | TR | Kalyoncu et al. (2026a) p.9 ([CLS] vector), p.10 (mean cosine of neighboring sentences); BERTurk3 in Table 6, p.16; model: Schweter (2020) |
     | `lix` | EN | Björnsson (1968), as cited in Anderson (1983) p.491; levels p.494; long word = 7+ letters |
     | `rix` | EN | Anderson (1983) pp.495–496, Figure; not applied: sampling, leaving out headings and captions, direct speech going on with a capital |
     | `smog` | EN | McLaughlin (1969) p.643, Table 1, eq. (d); the source samples 30 sentences, here the whole text is counted and scaled to 30 sentences |

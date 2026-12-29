@@ -78,7 +78,8 @@ class FeatureParams:
     sentence_rule: str = "basic"
     # Dil modeli isteyen öznitelikler (2026-12-29, Efe): ek paket ve indirilen model ister, çözümlemeyi
     # yavaşlatır, bu yüzden hepsi varsayılanda kapalıdır. Kapalıyken değer NaN, paket ve model
-    # aranmaz, uyarı çıkmaz. Açıkken eksik olan uyarıyla söylenir. Üçü birbirinden bağımsızdır.
+    # aranmaz. Açıkken paket ya da model eksikse çözümleme başlamadan hata verilir. Üçü
+    # birbirinden bağımsızdır.
     berturk: bool = False                    # berturk_similarity, kalyoncu_coherence
     berturk_unpredictability: bool = False
     gpt2_surprisal: bool = False
@@ -112,7 +113,8 @@ class FeatureParams:
                                 f"not {getattr(self, ad)!r}")
         _number(self, "mtld_threshold", "between 0 and 1, exclusive",
                 lambda x: 0 < x < 1)
-        _number(self, "brunet_w_a", "above 0", lambda x: x > 0)
+        _number(self, "brunet_w_a", "above 0, not infinite",
+                lambda x: math.isfinite(x) and x > 0)
         _number(self, "rare_word_max_zipf", "of at least 0, not infinite",
                 lambda x: math.isfinite(x) and x >= 0)
         if self.vocd_sample_min > self.vocd_sample_max:

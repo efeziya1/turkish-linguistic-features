@@ -94,7 +94,8 @@ DEFINITION_INFO: dict[tuple[str, str], tuple[str, str]] = {
         "out; digits and symbols count (Anderson 1983)."),
     # ── paragraph ──
     ("paragraph", "blank_line"): ("tlf",
-        "Text between blank lines; a single line break does not separate paragraphs."),
+        "Text between blank lines, with at least one word; a single line break does not separate "
+        "paragraphs."),
     # ── mark ──
     ("mark", "ten_mark_types"): ("tlf",
         "One of ten mark types (, . ; ! : dash … parentheses quotes ?); three dots are one ellipsis."),

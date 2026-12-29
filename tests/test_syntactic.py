@@ -297,6 +297,18 @@ def test_tek_satir_sonu_paragraf_saymaz():
     assert cift["sents_per_para_mean"] == 1.0
 
 
+@pytest.mark.parametrize("ayirici", ["* * *", "***", "...", "—", "\u200b"])
+def test_sozcuksuz_satir_paragraf_sayilmaz(ayirici):
+    """Sahne ayırıcısı paragraf sayısını ve ortalamaları değiştirmez (2026-12-29, Efe)."""
+    cumleler = [["Bir", "iki", "üç"], ["Dört", "beş"]]
+    assert (paragraph_stats(f"Bir iki üç.\n\n{ayirici}\n\nDört beş.", cumleler)
+            == paragraph_stats("Bir iki üç.\n\nDört beş.", cumleler))
+
+
+def test_sozcuk_yoksa_paragraf_da_yok():
+    assert all(_nan(v) for v in paragraph_stats("...\n\n* * *", []).values())
+
+
 def test_paragraf_basina_cumle_sent_count_bolu_para_count():
     """Paragraf başına cümle = verilen cümleler / paragraflar (2026-10-13, Efe); metindeki
     işaretler sayılmaz. Paragraf sınırını aşan cümle bir kez sayılır."""

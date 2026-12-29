@@ -7,7 +7,7 @@ import warnings
 import pytest
 
 import turkish_linguistic_features as tlf
-from turkish_linguistic_features import FeatureParams, MissingDependencyWarning
+from turkish_linguistic_features import FeatureParams, MissingDependencyWarning, ModelNotFoundError
 from turkish_linguistic_features.features import cohesion as C
 from turkish_linguistic_features.units.words import word_units
 
@@ -98,26 +98,26 @@ def _paket_yok(monkeypatch):
     monkeypatch.setattr(C, "_MODEL", None)
 
 
-@tr_model
-def test_paket_yokken_uyari_ve_nan(monkeypatch):
+def test_acikken_paket_yoksa_hata_komutlari_gosterir(monkeypatch):
     _paket_yok(monkeypatch)
-    with pytest.warns(MissingDependencyWarning, match=r"'torch' is not installed.*transformers>=5\.26"):
-        sonuc = tlf.analyze(METIN, groups=["cohesion"], params=ACIK)
-    assert math.isnan(sonuc["berturk_similarity"]) and math.isnan(sonuc["kalyoncu_coherence"])
-    assert 0 <= sonuc["tfidf_similarity"] <= 1          # TF-IDF ek paket istemez
+    with pytest.raises(ModelNotFoundError,
+                       match=r"(?s)'torch' is not installed.*transformers>=5\.26.*hf download dbmdz"):
+        tlf.analyze(METIN, groups=["cohesion"], params=ACIK)
 
 
-@tr_model
-def test_paket_yokken_warn_false_sessiz(monkeypatch):
+def test_acikken_paket_yoksa_derlem_okunmadan_hata(monkeypatch, tmp_path):
     _paket_yok(monkeypatch)
-    with warnings.catch_warnings():
-        warnings.simplefilter("error", MissingDependencyWarning)
-        sonuc = tlf.analyze(METIN, groups=["cohesion"], params=ACIK, warn=False)
-    assert math.isnan(sonuc["kalyoncu_coherence"])
+    with pytest.raises(ModelNotFoundError):
+        tlf.analyze_corpus(tmp_path / "yok", params=ACIK)
 
 
 @tr_model
-def test_model_yokken_uyari_indirme_komutunu_gosterir(monkeypatch):
+def test_istenmeyen_grubun_modeli_aranmaz(monkeypatch):
+    _paket_yok(monkeypatch)
+    assert tlf.analyze(METIN, groups=["sentence"], params=ACIK)["sent_count"] > 0
+
+
+def test_model_yokken_hata_indirme_komutunu_gosterir(monkeypatch):
     transformers = pytest.importorskip("transformers")
     monkeypatch.setattr(C, "_MODEL", None)
 
@@ -126,9 +126,41 @@ def test_model_yokken_uyari_indirme_komutunu_gosterir(monkeypatch):
         raise OSError("not in cache")
 
     monkeypatch.setattr(transformers.AutoTokenizer, "from_pretrained", yok)
-    with pytest.warns(MissingDependencyWarning, match=r"hf download dbmdz/bert-base-turkish-cased"):
-        sonuc = tlf.analyze(METIN, groups=["cohesion"], params=ACIK)
-    assert math.isnan(sonuc["berturk_similarity"]) and math.isnan(sonuc["kalyoncu_coherence"])
+    with pytest.raises(ModelNotFoundError, match=r"hf download dbmdz/bert-base-turkish-cased"):
+        tlf.analyze(METIN, groups=["cohesion"], params=ACIK)
+
+
+@pytest.mark.parametrize("bozuk", ["agirlik", "json", "sozluk"])
+def test_bozuk_ya_da_yarim_modelde_indirme_hatasi(monkeypatch, bozuk):
+    """Sözlük dosyası eksikse transformers hata vermez, beş ögelik sözlükle yükler (2026-12-29)."""
+    transformers = pytest.importorskip("transformers")
+    pytest.importorskip("torch")
+    from json import JSONDecodeError
+    from types import SimpleNamespace
+
+    from safetensors import SafetensorError
+
+    class Model:
+        config = SimpleNamespace(vocab_size=32000)
+
+        def eval(self):
+            return self
+
+    def sozluk(*a, **k):
+        if bozuk == "json":
+            raise JSONDecodeError("Expecting value", "", 0)
+        return ["[PAD]"] * (5 if bozuk == "sozluk" else 32000)
+
+    def model(*a, **k):
+        if bozuk == "agirlik":
+            raise SafetensorError("header too small")
+        return Model()
+
+    monkeypatch.setattr(transformers.AutoTokenizer, "from_pretrained", sozluk)
+    monkeypatch.setattr(transformers.AutoModelForMaskedLM, "from_pretrained", model)
+    with pytest.raises(ModelNotFoundError, match="(?s)missing or incomplete.*--force-download"):
+        C.model_yukle("AutoModelForMaskedLM", C.BERTURK_MODEL, C.BERTURK_REVISION,
+                      "berturk_similarity", C.BERTURK_INDIRME)
 
 
 @tr_model
@@ -190,3 +222,38 @@ def test_model_bir_kez_yuklenir(monkeypatch):
     monkeypatch.setattr(transformers.AutoModelForMaskedLM, "from_pretrained", ikinci_kez)
     for _ in range(2):
         assert not math.isnan(tlf.analyze(METIN, groups=["cohesion"], params=ACIK)["berturk_similarity"])
+
+
+@model_gerekli
+def test_metindeki_ozel_isaretler_duz_yazi_modelin_kendi_isaretleri_kalir():
+    """Ham metindeki ``[MASK]`` parçalara bölünür; modelin eklediği [CLS] ve [SEP] tek kalır
+    (2026-12-29, Efe)."""
+    tok, _ = C._berturk()
+    ids = tok("Ali [MASK] [CLS] [SEP] geldi.", split_special_tokens=True)["input_ids"]
+    assert ids[0] == tok.cls_token_id and ids[-1] == tok.sep_token_id
+    assert not {tok.cls_token_id, tok.sep_token_id, tok.mask_token_id} & set(ids[1:-1])
+
+
+@model_gerekli
+@pytest.mark.parametrize("cumle", ["Ali eve gitti.", "Türkiye'nin başkenti Ankara'dır (1923)!", "😀 güzel…"])
+def test_olagan_metinde_ozel_isaret_ayari_bir_sey_degistirmez(cumle):
+    tok, _ = C._berturk()
+    assert (tok(cumle, split_special_tokens=True)["input_ids"] == tok(cumle)["input_ids"])
+
+
+@model_gerekli
+def test_benzerlikte_metindeki_isaret_modelin_isareti_sayilmaz(monkeypatch):
+    """``berturk_benzerligi`` ayarı gerçekten veriyor: modele giden dizide gizli parça yok."""
+    tok, model = C._berturk()
+    gorulen = []
+    asil = model.bert.forward
+
+    def izle(*a, **k):
+        gorulen.append(k["input_ids"])
+        return asil(*a, **k)
+
+    monkeypatch.setattr(model.bert, "forward", izle)
+    C.berturk_benzerligi(["Ali [MASK] geldi.", "Sonra [SEP] gitti."])
+    dizi = gorulen[0]
+    assert not (dizi == tok.mask_token_id).any()
+    assert (dizi == tok.sep_token_id).sum() == 2 and (dizi == tok.cls_token_id).sum() == 2

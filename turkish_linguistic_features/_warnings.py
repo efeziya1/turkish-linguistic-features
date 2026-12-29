@@ -3,7 +3,10 @@
 İki durum var: eksik opsiyonel bağımlılık (``MissingDependencyWarning``) ve
 girdinin bir özniteliği anlamsız kılması (``ParagraphStructureWarning``).
 Ortak kural: bir öznitelik girdinin bir eksiği yüzünden bilgi taşımayan bir
-sayı dönüyorsa **bu sessiz kalmaz**.
+sayı dönüyorsa **uyarı üretilir**. ``analyze`` ve ``analyze_corpus`` bu uyarıları varsayılanda
+göstermez (``warn=False``; 2026-12-29, Efe): derlemde her metinde yinelenip çıktıyı dolduruyordu.
+Açılan bir özniteliğin paketi ya da modeli eksikse uyarı değil hata verilir
+(``features.cohesion.model_yukle``).
 
 🔴 **Uyarı metinleri İngilizcedir** (2026-09-24, Efe). Kod içi yorum ve
 docstring Türkçe kalıyor; kullanıcıya çıkan metin İngilizce. Sebep: öznitelik
@@ -35,8 +38,8 @@ class ParagraphStructureWarning(UserWarning):
 _KURULUM_KOMUTU: dict[str, str] = {
     "wordfreq": 'pip install "wordfreq>=3.0"',
     # BERTurk benzerliği (2026-12-23, Efe): alt sınır 57 TOMA metninde çalıştırılan sürüm.
-    "torch": 'pip install "torch>=2.15" "transformers>=5.26"',
-    "transformers": 'pip install "torch>=2.15" "transformers>=5.26"',
+    "torch": 'pip install "torch>=2.11" "transformers>=5.26"',
+    "transformers": 'pip install "torch>=2.11" "transformers>=5.26"',
 }
 
 
@@ -70,20 +73,6 @@ def uyar_eksik_bagimlilik(paket: str, atlanan: str) -> None:
     )
 
 
-def uyar_eksik_model(model: str, atlanan: str, komut: str) -> None:
-    """Paket kurulu ama model yerel önbellekte yokken verilen uyarı (2026-12-23, Efe).
-
-    Model ``analyze`` sırasında kendiliğinden indirilmez; uyarı bir kez çalıştırılacak indirme
-    komutunu gösterir. Eksik paket uyarısıyla aynı tür: ``warn=False`` ikisini de kapatır.
-    """
-    warnings.warn(
-        f"{atlanan} skipped: the model '{model}' is not in the local Hugging Face cache, and "
-        f"analyze never downloads it. To download it once: {komut}",
-        MissingDependencyWarning,
-        stacklevel=3,
-    )
-
-
 def uyar_paragraf_yok(cumle_sayisi: int, kelime_sayisi: int) -> None:
     """Uzun bir metinde hiç paragraf sınırı yokken verilen uyarı.
 
@@ -108,7 +97,7 @@ def uyar_paragraf_yok(cumle_sayisi: int, kelime_sayisi: int) -> None:
     yalnız görünür kılınıyor. Eşik ``syntactic._PARA_UYARI_KELIME``.
     """
     warnings.warn(
-        f"No paragraph boundary found: the text contains no blank line, so all "
+        f"No paragraph boundary found: no blank line separates two paragraphs, so all "
         f"{kelime_sayisi} words and {cumle_sayisi} sentences were counted as a "
         f"single paragraph. `para_count`, `para_len_mean` and `sents_per_para_mean` are "
         f"therefore text-level rather than paragraph-level "

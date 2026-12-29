@@ -36,7 +36,8 @@ tlf.segment_text(metin, segment_size=100, min_fill=0.5, lang="tr")  # 4 parça
 
 !!! warning "Araç atılan parçayı bildirmez"
 
-    Metin `segment_size`'dan kısaysa hiç parça çıkmaz. Böyle metinler tabloda görünmez.
+    Varsayılan `min_fill=1.0` ayarında `segment_size`'dan kısa metinden hiç parça kalmaz. Böyle metinler
+    tabloda görünmez.
 
 ## Derlemde kullanmak
 

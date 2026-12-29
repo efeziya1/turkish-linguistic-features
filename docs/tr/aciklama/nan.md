@@ -30,9 +30,9 @@ ise her uzunlukta hesaplanır.
 | Ölçülecek şey metinde yok | Eylemi olmayan bir metinde eylemlerin zaman oranları, tek tümcelik bir metinde komşu tümcelerin benzerliği | Bu metinde ölçülemez |
 | Metin formülün sınırlarını aşıyor | `dagdeviren_kucuktepe` ilkokul metinleri içindir. Metin en çok 275 sözcük, tümceleri ortalama en çok 11 sözcük, sözcükleri ortalama en çok 3 seslem olabilir (Bağcı Dağdeviren 2024, s.53) | Başka bir okunabilirlik formülü kullanılır |
 | Öznitelik kapalı | `berturk_similarity`, `kalyoncu_coherence`, `berturk_unpredictability`, `gpt2_surprisal` | [Öznitelik açılır](../baslangic.md#ek-paket-isteyen-oznitelikler) |
-| Ek paket ya da model eksik | `wordfreq` kurulu değilse `wordfreq_mean` ve `wordfreq_rare_ratio` | [Eksik olan kurulur](../baslangic.md#ek-paket-isteyen-oznitelikler) |
+| Ek paket eksik | `wordfreq` kurulu değilse `wordfreq_mean` ve `wordfreq_rare_ratio` | [Eksik olan kurulur](../baslangic.md#ek-paket-isteyen-oznitelikler) |
 
-Araç yalnız son durumda uyarı verir. Uyarı [susturulabilir](../nasil/tek-metin.md#uyarlar-susturmak).
+Son durumda eksik paketin adını [`warn=True`](../nasil/tek-metin.md#uyarlar-gormek) gösterir.
 
 Bir özniteliğin en az ne istediği `describe_feature` ile görülür:
 

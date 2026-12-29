@@ -85,13 +85,15 @@ eşittir. Sözlükbirim, etiket ve seslem listeleri sözcüklerle aynı sıradad
 (e-posta ya da web adresi) seslemi `nan`'dır
 ([Seslem](../birimler/seslem.md)).
 
-## Uyarıları susturmak
+## Uyarıları görmek
 
-Bir özniteliğin istediği [ek paket ya da model](../baslangic.md#ek-paket-isteyen-oznitelikler) kurulu
-değilse araç uyarı verir ve özniteliği `nan` bırakır. Uyarı susturulabilir. Öznitelik yine `nan` kalır:
+Araç kendi uyarılarını göstermez. `warn=True` verilirse iki durumda uyarı verir:
+
+- `wordfreq` paketi kurulu değildir. `wordfreq_mean` ve `wordfreq_rare_ratio` `nan` kalır.
+- 1000 sözcüğü geçen metinde hiç boş satır yoktur. Araç bütün metni tek paragraf sayar.
 
 ```python
-oz = tlf.analyze(metin, lang="tr", warn=False)
+oz = tlf.analyze(metin, lang="tr", warn=True)
 ```
 
 ## Farklı bir spaCy modeli kullanmak

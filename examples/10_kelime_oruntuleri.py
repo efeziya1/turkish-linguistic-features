@@ -44,7 +44,7 @@ def main() -> None:
     # Yalnız `custom_ngrams` grubu: dizi sayımı için bütün öznitelikleri
     # hesaplamaya gerek yok.
     oz = tlf.analyze(metin, lang=DIL, custom_ngrams=OBEKLER,
-                     groups=["custom_ngrams", "lexical"], warn=False)
+                     groups=["custom_ngrams", "lexical"])
     kelime = oz["word_count"]
     print(f"-- Sayımlar ({kelime:.0f} sözcük) " + "-" * 26)
     print(f"{'anahtar':<28}{'sayı':>6}{'1000 sözcükte':>16}")

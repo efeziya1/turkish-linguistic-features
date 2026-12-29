@@ -11,7 +11,7 @@ Araç bir Python kütüphanesi olarak dağıtılır:
 pip install turkish-linguistic-features
 ```
 
-Araç Python 3.10 ve sonrasını ister.
+Araç Python 3.11 ve sonrasını ister.
 
 ## 2. Dil verisini kurmak
 
@@ -38,19 +38,21 @@ Altı öznitelik ek paket ister. Bunlar kullanılmayacaksa bu bölüm atlanabili
 | Öznitelik | Paket | Model | Nasıl açılır |
 |---|---|---|---|
 | `wordfreq_mean`, `wordfreq_rare_ratio` | `wordfreq` (60 MB) | — | paket kurulunca hesaplanır |
-| `berturk_similarity`, `kalyoncu_coherence` | `torch`, `transformers` (750 MB) | BERTurk (425 MB) | `FeatureParams(berturk=True)` |
+| `berturk_similarity`, `kalyoncu_coherence` | `torch`, `transformers` (750 MB, Linux'ta daha büyük) | BERTurk (425 MB) | `FeatureParams(berturk=True)` |
 | `berturk_unpredictability` | `torch`, `transformers` | BERTurk | `FeatureParams(berturk_unpredictability=True)` |
 | `gpt2_surprisal` | `torch`, `transformers` | GPT-2 (500 MB) | `FeatureParams(gpt2_surprisal=True)` |
 
 Model isteyen dört öznitelik yalnız Türkçededir. Çözümlemeyi yavaşlattıkları için kapalı gelir ve
-açılmadıkça `nan` kalır.
+açılmadıkça `nan` kalır. Paketi ya da modeli eksik olan bir öznitelik açılırsa araç hata verip durur ve
+gereken komutu gösterir. Model isteyen öznitelikler Intel işlemcili Mac'lerde çalışmaz, çünkü `torch`
+paketinin gerekli sürümü bu bilgisayarlara kurulamaz.
 
 ```bash
 # wordfreq
 pip install "wordfreq>=3.0"
 
 # BERTurk ve GPT-2 öznitelikleri için ortak paketler
-pip install "torch>=2.15" "transformers>=5.26"
+pip install "torch>=2.11" "transformers>=5.26"
 
 # modeller bir kez indirilir; analyze modeli kendisi indirmez
 hf download dbmdz/bert-base-turkish-cased config.json dbmdz_bert-base-turkish-cased.json model.safetensors tokenizer_config.json vocab.txt --revision b6e1de16c983e0f2c70664591ea3f22810072608
@@ -59,10 +61,6 @@ hf download ytu-ce-cosmos/turkish-gpt2 config.json model.safetensors tokenizer.j
 
 Bütün ek paketler araçla birlikte de kurulabilir: `pip install "turkish-linguistic-features[all]"`.
 Modeller her durumda ayrıca indirilir.
-
-!!! note "Türkçe spaCy modeli"
-
-    `tr_core_news_md` yüklenirken spaCy `W094` uyarısı verir. Zararsızdır.
 
 ## 3. İlk ölçüm
 
