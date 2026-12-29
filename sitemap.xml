@@ -25,6 +25,10 @@
          <lastmod>2026-12-29</lastmod>
     </url>
     <url>
+         <loc>https://efeziya1.github.io/turkish-linguistic-features/en/examples/</loc>
+         <lastmod>2026-12-29</lastmod>
+    </url>
+    <url>
          <loc>https://efeziya1.github.io/turkish-linguistic-features/en/getting-started/</loc>
          <lastmod>2026-12-29</lastmod>
     </url>
@@ -41,11 +45,19 @@
          <lastmod>2026-12-29</lastmod>
     </url>
     <url>
+         <loc>https://efeziya1.github.io/turkish-linguistic-features/en/explanation/feature-explanations/</loc>
+         <lastmod>2026-12-29</lastmod>
+    </url>
+    <url>
          <loc>https://efeziya1.github.io/turkish-linguistic-features/en/explanation/limitations/</loc>
          <lastmod>2026-12-29</lastmod>
     </url>
     <url>
          <loc>https://efeziya1.github.io/turkish-linguistic-features/en/explanation/nan/</loc>
+         <lastmod>2026-12-29</lastmod>
+    </url>
+    <url>
+         <loc>https://efeziya1.github.io/turkish-linguistic-features/en/explanation/sentence-rules/</loc>
          <lastmod>2026-12-29</lastmod>
     </url>
     <url>
@@ -61,15 +73,15 @@
          <lastmod>2026-12-29</lastmod>
     </url>
     <url>
-         <loc>https://efeziya1.github.io/turkish-linguistic-features/en/how-to/comparison/</loc>
-         <lastmod>2026-12-29</lastmod>
-    </url>
-    <url>
          <loc>https://efeziya1.github.io/turkish-linguistic-features/en/how-to/corpus/</loc>
          <lastmod>2026-12-29</lastmod>
     </url>
     <url>
          <loc>https://efeziya1.github.io/turkish-linguistic-features/en/how-to/parameters/</loc>
+         <lastmod>2026-12-29</lastmod>
+    </url>
+    <url>
+         <loc>https://efeziya1.github.io/turkish-linguistic-features/en/how-to/phrases/</loc>
          <lastmod>2026-12-29</lastmod>
     </url>
     <url>
@@ -81,7 +93,19 @@
          <lastmod>2026-12-29</lastmod>
     </url>
     <url>
-         <loc>https://efeziya1.github.io/turkish-linguistic-features/reference/</loc>
+         <loc>https://efeziya1.github.io/turkish-linguistic-features/en/units/</loc>
+         <lastmod>2026-12-29</lastmod>
+    </url>
+    <url>
+         <loc>https://efeziya1.github.io/turkish-linguistic-features/en/units/syllables/</loc>
+         <lastmod>2026-12-29</lastmod>
+    </url>
+    <url>
+         <loc>https://efeziya1.github.io/turkish-linguistic-features/en/units/words/</loc>
+         <lastmod>2026-12-29</lastmod>
+    </url>
+    <url>
+         <loc>https://efeziya1.github.io/turkish-linguistic-features/en/verification/</loc>
          <lastmod>2026-12-29</lastmod>
     </url>
     <url>
@@ -98,6 +122,10 @@
     </url>
     <url>
          <loc>https://efeziya1.github.io/turkish-linguistic-features/tr/baslangic/</loc>
+         <lastmod>2026-12-29</lastmod>
+    </url>
+    <url>
+         <loc>https://efeziya1.github.io/turkish-linguistic-features/tr/ornekler/</loc>
          <lastmod>2026-12-29</lastmod>
     </url>
     <url>
@@ -121,15 +149,35 @@
          <lastmod>2026-12-29</lastmod>
     </url>
     <url>
+         <loc>https://efeziya1.github.io/turkish-linguistic-features/tr/aciklama/oznitelik-aciklamalari/</loc>
+         <lastmod>2026-12-29</lastmod>
+    </url>
+    <url>
          <loc>https://efeziya1.github.io/turkish-linguistic-features/tr/aciklama/sinirliliklar/</loc>
          <lastmod>2026-12-29</lastmod>
     </url>
     <url>
-         <loc>https://efeziya1.github.io/turkish-linguistic-features/tr/nasil/</loc>
+         <loc>https://efeziya1.github.io/turkish-linguistic-features/tr/aciklama/tumce-kurallari/</loc>
          <lastmod>2026-12-29</lastmod>
     </url>
     <url>
-         <loc>https://efeziya1.github.io/turkish-linguistic-features/tr/nasil/karsilastirma/</loc>
+         <loc>https://efeziya1.github.io/turkish-linguistic-features/tr/birimler/</loc>
+         <lastmod>2026-12-29</lastmod>
+    </url>
+    <url>
+         <loc>https://efeziya1.github.io/turkish-linguistic-features/tr/birimler/seslem/</loc>
+         <lastmod>2026-12-29</lastmod>
+    </url>
+    <url>
+         <loc>https://efeziya1.github.io/turkish-linguistic-features/tr/birimler/sozcuk/</loc>
+         <lastmod>2026-12-29</lastmod>
+    </url>
+    <url>
+         <loc>https://efeziya1.github.io/turkish-linguistic-features/tr/dogrulama/</loc>
+         <lastmod>2026-12-29</lastmod>
+    </url>
+    <url>
+         <loc>https://efeziya1.github.io/turkish-linguistic-features/tr/nasil/</loc>
          <lastmod>2026-12-29</lastmod>
     </url>
     <url>
@@ -146,6 +194,10 @@
     </url>
     <url>
          <loc>https://efeziya1.github.io/turkish-linguistic-features/tr/nasil/segmentleme/</loc>
+         <lastmod>2026-12-29</lastmod>
+    </url>
+    <url>
+         <loc>https://efeziya1.github.io/turkish-linguistic-features/tr/nasil/sozcuk-dizileri/</loc>
          <lastmod>2026-12-29</lastmod>
     </url>
     <url>
