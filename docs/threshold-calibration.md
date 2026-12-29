@@ -120,9 +120,11 @@ In Turkish columns, 30 words is above even the 95th percentile (25), so `long_se
 practically always near zero. In English columns the same number falls between the 75th (27) and
 85th (32) percentiles.
 
-The reason is typological. Turkish is agglutinative, and a single word can carry what a
-subordinate clause carries in an analytic language. The surface word count does not measure the
-same thing in the two languages.
+This difference is consistent with the structure of the two languages. Turkish is agglutinative, and
+a single word can carry what a subordinate clause carries in an analytic language. Ateşman (1997,
+p.73) also explains the difference in mean sentence length between the two languages this way. Not
+all of the difference can be attributed to language, because the corpora of the two languages are not
+fully equivalent.
 
 ## Comparison with Ateşman (1997)
 

@@ -8,7 +8,7 @@ documentation.
 
 | Term | Turkish | Meaning |
 |---|---|---|
-| **feature** | öznitelik | A measurable property of a text (`ttr`, `atesman`) |
+| **feature** | öznitelik | Any number the tool computes for a text (`ttr`, `atesman`) |
 | **key** | anahtar | A feature's name; a key in the dictionary `analyze` returns |
 | **group** | grup | One of the 14 sets features belong to (`lexical`, `readability`…; 15 with `custom_ngrams`) |
 | **citation** | künye | The short source pointer; the parenthetical in a methods section |
@@ -37,7 +37,7 @@ documentation.
 | **parser** | ayrıştırıcı | The component that derives a sentence's dependency structure (spaCy) |
 | **analyzer** | çözümleyici | A component that gives a text tags, lemmas or morphemes; in this tool spaCy and Akana |
 | **disambiguation** | belirsizlik giderme | Choosing, from several analyses of a word, the one that fits the sentence; Akana's disambiguator in this tool |
-| **named entity recognizer** | ad tanıyıcı | The component that finds person, place and organization names in a text; Akana's in this tool |
+| **named entity recognizer** | ad tanıyıcı | The component that finds person, place and organization names in a text; in this tool, Akana's for Turkish and spaCy's for English |
 | **sentence boundary** | tümce sınırı | Where a sentence ends; found with the tool's own rule |
 | **content word** | içeriksel sözcük | A noun, proper noun, verb, adjective or adverb |
 | **phoneme** | sesbirim | A sound unit that distinguishes meaning; the tool works with letters, not phonemes |
@@ -51,7 +51,7 @@ documentation.
 | **word** | sözcük | A whitespace-separated piece with edge punctuation stripped, containing a letter or digit; the word the tool counts |
 | **sentence** | tümce | A unit that ends by the tool's sentence rule (`basic` or `complex`) |
 | **corpus** | derlem | Texts selected and brought together for a purpose |
-| **measure** | ölçü | A calculation proposed in the literature (MTLD, the Ateşman formula) |
+| **measure** | ölçü | A property of a text expressed as a number (MTLD, the Ateşman score) |
 | **lexical diversity** | sözcüksel çeşitlilik | How many different words a text uses (TTR, MATTR, MTLD) |
 | **lexical richness** | sözcüksel zenginlik | The breadth of the vocabulary; covers the diversity and frequency measures |
 | **lexical density** | sözcüksel yoğunluk | The share of content words among all words |

@@ -148,13 +148,14 @@ All fourteen features match the source on both texts.
 ## In short: how much could be checked
 
 43 of the 155 Turkish literature measures have a worked example published by their source.
-All 42 match that example. For the rest, the source defines the measure by its formula but
+All 43 match that example. For the rest, the source defines the measure by its formula but
 does not apply it to a text and publish the result. 3 of the 43 are tested end to end with Turkish texts,
 that is, together with word, syllable and sentence counting.
 
 ## For ⚪, 🔧 and 📐 the tool gives the definition
 
-These features have no source in the literature. Their definitions belong to the tool. When
+No source in the literature proposes these features in this form. Their definitions belong to the
+tool. The formula or the concept of the tool-specific ones (🔧) comes from the literature. When
 one is used in a study, write its definition in the methods section and
 [cite the tool](https://github.com/efeziya1/turkish-linguistic-features#citation) with the version used. The definition is available from `describe_feature`:
 

@@ -141,13 +141,14 @@ On dört özniteliğin hepsi iki metinde de kaynakla örtüşür.
 ## Kısaca: ne kadarı sınanabildi
 
 Türkçedeki 155 alanyazın ölçüsünün 43'ü için kaynağın yayımladığı bir hesaplama örneği vardır.
-Bu 42 özniteliğin hepsi o örnekle örtüşür. Kalanların kaynağı ölçüyü formülüyle tanımlar, ama
+Bu 43 özniteliğin hepsi o örnekle örtüşür. Kalanların kaynağı ölçüyü formülüyle tanımlar, ama
 formülü bir metne uygulayıp sonucunu yayımlamaz. Örtüşen 43 öznitelikten 3'ü Türkçe metinlerle uçtan uca, yani
 sözcük, seslem ve tümce sayımıyla birlikte sınanır.
 
 ## ⚪, 🔧 ve 📐 için tanımı araç verir
 
-Bu özniteliklerin alanyazında bir kaynağı yoktur. Tanımları araca aittir. Bir çalışmada
+Bu özniteliklerin alanyazında bu biçimiyle önerilmiş bir karşılığı yoktur. Tanımları araca aittir.
+Araca özgü olanların (🔧) formülü ya da kavramı alanyazından alınır. Bir çalışmada
 kullanıldıklarında tanım yöntem bölümüne yazılır ve araca, kullanılan sürümüyle birlikte
 [atıf verilir](https://github.com/efeziya1/turkish-linguistic-features#citation). Tanım `describe_feature`'dan alınabilir:
 

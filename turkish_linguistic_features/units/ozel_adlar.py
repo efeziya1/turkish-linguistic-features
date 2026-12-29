@@ -1,9 +1,9 @@
 """Özel ad aralıkları: Akana'nın ad tanıyıcısıyla kişi, yer ve kurum adları (0.4.0, Efe).
 
 Tek tanım burada: ``pipeline.akana_backend.AkanaBackend.proper_noun_spans`` (sözcük türü
-düzeltmesi) ve tümce kuralı (ayraçta tek işaretten sonra gelen ad, ``sentences._ayracta_surer``;
-2026-12-23, Efe) ikisi de bunu çağırır. ``akana`` işlevin içinde içe aktarılır: tümce kuralının
-çoğu çağrısı ad tanıyıcıya hiç gerek duymaz, ``units``i içe aktarmak ucuz kalır.
+düzeltmesi) ve ad öznitelikleri (``features.entities``) bunu kullanır. Tümce kuralı ad
+tanıyıcıya bakmaz (2026-12-29, Efe). ``akana`` işlevin içinde içe aktarılır, ``units``i içe
+aktarmak ucuz kalır.
 """
 
 from __future__ import annotations

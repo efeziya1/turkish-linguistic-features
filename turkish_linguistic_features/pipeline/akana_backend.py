@@ -324,7 +324,6 @@ class AkanaBackend:
     def proper_noun_spans(self, text: str) -> list[tuple[int, int]]:
         """Kişi, yer ve kurum adlarının ``text`` içindeki karakter aralıkları (0.4.0, Efe).
 
-        Tanım ``units.ozel_adlar.ozel_ad_araliklari``ta; tümce kuralı da onu kullanır
-        (2026-12-23, Efe).
+        Tanım ``units.ozel_adlar.ozel_ad_araliklari``ta.
         """
         return list(ozel_ad_araliklari(text))

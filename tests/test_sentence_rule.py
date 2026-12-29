@@ -474,7 +474,7 @@ def test_complex_iki_noktayla_biten_paragrafta_tumce_surer(metin):
 @pytest.mark.parametrize("metin, beklenen", [
     ("Bu önemli(!) adamlar geldi.", 1),
     ("Ne güzel (!) Aferin size.", 2),
-    ("Ünlü silah tüccarı (!) Adnan Kaşıkçı geldi.", 1),        # ad tanıyıcı adı buluyor
+    ("Ünlü silah tüccarı (!) Adnan Kaşıkçı geldi.", 2),        # ad olup olmadığına bakılmaz
     ('Ali dedi ki "(…) Biz çözümden yanayız."', 1),            # alıntının başındaki ayraç
     ("Ne güzel (?) “Aferin” dediler.", 2),                      # sözcükten önce açılış tırnağı
     ("Ne güzel (...) Aferin size.", 2),
@@ -491,7 +491,7 @@ def test_complex_iki_noktayla_biten_paragrafta_tumce_surer(metin):
     ("Önce\n(!) Aferin size.", 1),
 ])
 def test_ayracta_tek_isaretten_sonra_buyuk_harf(metin, beklenen):
-    """Türkçede ayraçta tek işaretten sonra aynı satırda, arada boşlukla gelen, ad olmayan büyük
+    """Türkçede ayraçta tek işaretten sonra aynı satırda, arada boşlukla gelen büyük
     harfli sözcük tümceyi bitirir; iki kuralda da (2026-12-23, Efe)."""
     for p in (BASIC, COMPLEX):
         assert len(tlf.text_units(metin, params=p)["sentences"]) == beklenen
@@ -508,18 +508,14 @@ def test_ayrac_buyuk_harf_kurali_ingilizcede_yok(metin):
 @tr_model
 @pytest.mark.parametrize("kume", ["basic", "complex"])
 def test_ayrac_kurali_uc_yolda_ayni(monkeypatch, kume):
-    """extractor, readability ve spacy_pipeline aynı tümce sayısını verir; ad tanıyıcıya üçü de
-    tümce kuralının baktığı temizlenmiş metni verir (yumuşak tire silinince konum kaymaz)."""
+    """extractor, readability ve spacy_pipeline aynı tümce sayısını verir (yumuşak tireli
+    metinde de)."""
     from turkish_linguistic_features._analyze import _get_preprocessor
     from turkish_linguistic_features.features.extractor import _sentences_and_words
     from turkish_linguistic_features.features.readability import _sayim
     from turkish_linguistic_features.pipeline.akana_backend import AkanaBackend
-    from turkish_linguistic_features.units import sentences as S
 
     metin = "Ünlü\u00ad silah tüccarı (!) Adnan Kaşıkçı geldi. Ne güzel (!) Aferin size."
-    giden: list[str] = []
-    asil_ad = S.ozel_ad_araliklari
-    monkeypatch.setattr(S, "ozel_ad_araliklari", lambda m: (giden.append(m), asil_ad(m))[1])
     cagri: list[list[str]] = []
     asil_analiz = AkanaBackend.analyze_sentence
     monkeypatch.setattr(AkanaBackend, "analyze_sentence",
@@ -529,9 +525,8 @@ def test_ayrac_kurali_uc_yolda_ayni(monkeypatch, kume):
     st = list(p.surface_tokens)
     extractor = _sentences_and_words(p.raw_text, st, list(p.lemma_tokens), list(p.pos_data), "tr",
                                      list(p.morph_tags), list(p.morpheme_lists), kume)[0]
-    assert len(cagri) == len(extractor) == _sayim(st, kume, "tr", p.raw_text) == 3
+    assert len(cagri) == len(extractor) == _sayim(st, kume, "tr", p.raw_text) == 4
     assert "\u00ad" not in p.raw_text
-    assert giden and all(m == p.raw_text for m in giden)
 
 
 # ── Yeni derlemlerden eklenen kısaltmalar (2026-12-23, Efe) ─────────────────────────────

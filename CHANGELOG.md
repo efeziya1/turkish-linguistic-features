@@ -93,9 +93,8 @@ against 0.4.0. `FeatureParams(sentence_rule="complex")` is the closest to the ru
   (`(…)`, `(...)`, `(. . .)`) are one sentence each. A line break after the bracket ends the
   sentence; punctuation after it decides by itself.
 - **A capital after a mark alone in brackets ends the sentence** (Turkish, both rules):
-  `Ne güzel (!) Aferin size.` is two sentences. It goes on after a comma, a colon or a dash, at
-  the start of a quotation or line, and before a name (`tüccarı (!) Adnan Kaşıkçı`). English is
-  not affected.
+  `Ne güzel (!) Aferin size.` is two sentences. It goes on after a comma, a colon or a dash and at
+  the start of a quotation or line. English is not affected.
 - **A sentence in brackets** (`complex` rule): no mark inside the brackets ends the sentence.
   When the brackets close after `.` `?` `!` or `…` and a word with a capital follows, the
   sentence ends after the brackets (`İhtiyar – (Yavaş yavaş Kaymakam'a yaklaşır.) Ne oluyor

@@ -2,9 +2,12 @@
 
 ## Öznitelik
 
-**Öznitelik** (İng. *feature*), metnin ölçülebilir bir özelliğidir. Ortalama tümce uzunluğu
-(`sent_len_mean`), tür/türce oranı (`ttr`) ya da Ateşman okunabilirlik puanı (`atesman`) birer
-özniteliktir.
+**Ölçü** (İng. *measure*), bir metnin sayısal olarak ifade edilen bir özelliğidir. Ortalama tümce
+uzunluğu, tür/türce oranı ve Ateşman formülüyle hesaplanan puan birer ölçüdür.
+
+**Öznitelik** (İng. *feature*), aracın bir metin için hesapladığı her sayıdır. Özniteliklerin bir
+bölümü alanyazındaki ölçülerin araçtaki karşılığıdır. Ateşman puanı bir ölçü, araçtaki karşılığı
+olan `atesman` bir özniteliktir. Bir bölümü de sözcük türü oranları gibi doğrudan sayımlardır.
 
 Türkçedeki 263 öznitelik, dayandıkları kaynak bakımından beş türe ayrılır:
 
@@ -125,8 +128,8 @@ vardır:
   `vb.`, `dk.` gibi kısaltmalardan sonraki nokta, ardından büyük harf gelirse bitirir.
 - **Sayılar:** Türkçede rakamdan sonraki nokta sıra sayısını da tümce sonunu da gösterebilir. Araç
   ikisini sayının basamak sayısına ve çevresindeki sözcüklere bakarak ayırır.
-- **Ayraçta tek başına işaret:** Yazarın kuşkusunu ya da şaşkınlığını gösteren işaret (`önemli(!)`)
-  tümceyi bitirmez.
+- **Ayraçta tek başına işaret:** `(!)` ve `(?)` tümceyi bitirmez (`Bu önemli(!) adamları zapt eder.`).
+  Türkçede ardından büyük harf gelirse tümce biter (`Ne güzel (!) Aferin size.`).
 - **Boş satır:** Paragraf işaretsiz bitse de (ara başlık, imza) tümceyi bitirir. Paragraf virgülle
   bitiyorsa ya da işaretsiz bitip sonraki paragraf küçük harfle başlıyorsa tümce sürer. İki
   noktadan sonraki boş satır tümceyi bitirmez, aşağıdaki iki nokta kuralı geçerlidir.
@@ -192,10 +195,9 @@ Kuralların yanıldığı bilinen durumlar [Sınırlılıklar](sinirliliklar.md)
 
     - `(!)`, `(?)`, `(!?)`, `(.)` ve üç noktanın üç yazımı (`(…)`, `(...)`, `(. . .)`) aynı davranır.
     - Türkçede ayraçtan sonra büyük harf gelirse tümce biter (`Ne güzel (!) Aferin size.` iki
-      tümcedir). Büyük harfli sözcük kişi, yer ya da kurum adıysa tümce sürer
-      (`tüccarı (!) Adnan Kaşıkçı geldi` tek tümcedir). Adları Akana'nın ad tanıyıcısı bulur.
+      tümcedir).
     - Ayraç alıntının ya da satırın başındaysa ya da hemen önünde virgül, noktalı virgül, iki nokta,
-      çizgi ya da nokta varsa da tümce sürer.
+      çizgi ya da nokta varsa tümce sürer.
     - İngilizcede ayraçtan sonraki büyük harf tümceyi bitirmez.
     - Ayraçtan sonra noktalama gelirse karar o işaretindir. Nokta bitirir, virgül sürdürür. Ayraçtan
       sonraki sözcük yeni bir satırın başındaysa tümce biter.

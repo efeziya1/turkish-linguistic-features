@@ -7,7 +7,7 @@ Belgeler boyunca bu karşılıklar kullanılır. Her sayfada bir terim ilk geçt
 
 | Türkçe | İngilizce | Ne |
 |---|---|---|
-| **öznitelik** | feature | Metnin ölçülebilir bir özelliği (`ttr`, `atesman`) |
+| **öznitelik** | feature | Aracın bir metin için hesapladığı her sayı (`ttr`, `atesman`) |
 | **anahtar** | key | Özniteliğin adı; `analyze`'ın döndürdüğü sözlükteki anahtar |
 | **grup** | group | Özniteliklerin 14 kümesinden biri (`lexical`, `readability`…; `custom_ngrams` ile 15) |
 | **künye** | citation | Kısa kaynak gösterimi; yöntem bölümünde ayraç içinde verilen |
@@ -36,7 +36,7 @@ Belgeler boyunca bu karşılıklar kullanılır. Her sayfada bir terim ilk geçt
 | **ayrıştırıcı** | parser | Tümcenin bağımlılık yapısını çıkaran bileşen (spaCy) |
 | **çözümleyici** | analyzer | Metne etiket, sözlükbirim ya da biçimbirim veren bileşen; bu araçta spaCy ve Akana |
 | **belirsizlik giderme** | disambiguation | Bir sözcüğün birden çok çözümlemesinden tümceye uyanı seçmek; bu araçta Akana'nın belirsizlik gidericisi |
-| **ad tanıyıcı** | named entity recognizer | Metindeki kişi, yer ve kurum adlarını bulan bileşen; bu araçta Akana'nınki |
+| **ad tanıyıcı** | named entity recognizer | Metindeki kişi, yer ve kurum adlarını bulan bileşen; bu araçta Türkçede Akana'nınki, İngilizcede spaCy'ninki |
 | **tümce sınırı** | sentence boundary | Bir tümcenin bittiği yer; aracın kendi kuralıyla bulunur |
 | **içeriksel sözcük** | content word | Ad, özel ad, eylem, sıfat ya da belirteç |
 | **sesbirim** | phoneme | Dilde anlam ayırt eden ses birimi; araç sesbirimle değil harfle çalışır |
@@ -50,7 +50,7 @@ Belgeler boyunca bu karşılıklar kullanılır. Her sayfada bir terim ilk geçt
 | **sözcük** | word | Boşlukla ayrılan, kenar noktalaması atılan, harf ya da rakam içeren birim; aracın saydığı sözcük |
 | **tümce** | sentence | Aracın tümce kuralına göre biten birim (`basic` ya da `complex`) |
 | **derlem** | corpus | Belli bir amaçla seçilip bir araya getirilmiş metinler |
-| **ölçü** | measure | Alanyazında önerilmiş bir hesaplama (MTLD, Ateşman formülü) |
+| **ölçü** | measure | Metnin sayısal olarak ifade edilen bir özelliği (MTLD, Ateşman puanı) |
 | **sözcüksel çeşitlilik** | lexical diversity | Metinde ne kadar farklı sözcük kullanıldığı (TTR, MATTR, MTLD) |
 | **sözcüksel zenginlik** | lexical richness | Sözcük dağarının genişliği; çeşitlilik ve sıklık ölçülerini kapsar |
 | **sözcüksel yoğunluk** | lexical density | İçeriksel sözcüklerin bütün sözcükler içindeki payı |

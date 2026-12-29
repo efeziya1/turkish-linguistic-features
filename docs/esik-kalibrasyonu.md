@@ -116,8 +116,10 @@ yazılarında 30 sözcük 95. yüzdeliğin (25) bile üstündedir. `long_sent_ra
 yakın değer üretir. İngilizce köşe yazılarında aynı sayı 75. (27) ile 85. (32) yüzdelik arasına
 denk gelir.
 
-Sebebi tipolojiktir. Türkçe sondan eklemelidir, tek sözcük analitik bir dilde yan tümcenin
-taşıdığı bilgiyi yüklenebilir. Yüzeydeki sözcük sayısı iki dilde aynı şeyi ölçmez.
+Bu fark iki dilin yapısıyla uyumludur. Türkçe sondan eklemelidir, tek sözcük analitik bir dilde yan
+tümcenin taşıdığı bilgiyi yüklenebilir. Ateşman da (1997, s.73) iki dilin ortalama tümce uzunluğu
+arasındaki farkı böyle açıklar. Farkın tamamı dile bağlanamaz, çünkü iki dilin derlemleri tam olarak
+eş değildir.
 
 ## Ateşman (1997) ile karşılaştırma
 

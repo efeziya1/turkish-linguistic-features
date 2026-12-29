@@ -2,8 +2,13 @@
 
 ## Feature
 
-A **feature** is a measurable property of a text. Mean sentence length (`sent_len_mean`), the
-type-token ratio (`ttr`) and the Ateşman readability score (`atesman`) are features.
+A **measure** is a property of a text expressed as a number. Mean sentence length, the type-token
+ratio and the score computed with the Ateşman formula are all measures.
+
+A **feature** is any number the tool computes for a text. Some features are the tool's
+counterparts of measures in the literature. The Ateşman score is a measure, and `atesman`, its
+counterpart in the tool, is a feature. Other features are direct counts, such as part-of-speech
+ratios.
 
 By the kind of source they rest on, the 263 Turkish features fall into five types:
 
@@ -125,8 +130,9 @@ grammar and in the readability literature. So the tool has two sentence rules:
   an abbreviation such as `etc.` or `vb.` ends it when a capital follows.
 - **Numbers:** In Turkish, a dot after digits can mark an ordinal or the end of a sentence. The tool
   tells them apart by the number of digits and the words around the number.
-- **A mark alone in brackets:** A mark that shows the writer's doubt or surprise (`önemli(!)`) does not
-  end a sentence.
+- **A mark alone in brackets:** `(!)` and `(?)` do not end a sentence
+  (`Bu önemli(!) adamları zapt eder.`). In Turkish, the sentence ends when a capital follows
+  (`Ne güzel (!) Aferin size.`).
 - **A blank line** ends the sentence even if the paragraph has no closing mark (a subheading, a
   signature). The sentence continues if the paragraph ends with a comma, or if it has no closing
   mark and the next paragraph starts in lowercase. A blank line after a colon does not end the
@@ -193,10 +199,8 @@ Known cases where the rules go wrong are in [Limitations](limitations.md).
     - `(!)`, `(?)`, `(!?)`, `(.)` and the three spellings of the ellipsis (`(…)`, `(...)`, `(. . .)`)
       behave alike.
     - In Turkish, a capital after the bracket ends the sentence (`Ne güzel (!) Aferin size.` is two
-      sentences). When the capitalized word is the name of a person, a place or an organization, the
-      sentence goes on (`tüccarı (!) Adnan Kaşıkçı geldi` is one sentence). Akana's named-entity
-      recognizer finds the names.
-    - The sentence also goes on when the bracket begins a quotation or a line, or follows a comma, a
+      sentences).
+    - The sentence goes on when the bracket begins a quotation or a line, or follows a comma, a
       semicolon, a colon, a dash or a dot.
     - In English, a capital after the bracket does not end the sentence.
     - Punctuation after the bracket decides by itself. A dot ends the sentence, a comma continues it.
