@@ -116,9 +116,11 @@ def test_sentence_rule_kayitta():
 
 
 @pytest.mark.parametrize(("lang", "metin"), [
-    ("tr", "Kitaplarımızı dikkatlice okuduk. Öğretmenimiz epistemoloji anlattı, biz dinledik."),
-    ("en", "We carefully read the remarkable manuscripts. The professor explained "
-           "epistemology, and everybody listened."),
+    pytest.param("tr", "Kitaplarımızı dikkatlice okuduk. Öğretmenimiz epistemoloji anlattı, "
+                 "biz dinledik.", marks=pytest.mark.tr_model),
+    pytest.param("en", "We carefully read the remarkable manuscripts. The professor explained "
+                 "epistemology, and everybody listened.",
+                 marks=[pytest.mark.en_model, pytest.mark.cmudict]),
 ])
 def test_sinir_degisince_yalniz_ilgili_oznitelik_degisir(lang, metin):
     """analyze() üzerinden: lix, rix ve wordfreq_mean aynı kalır."""

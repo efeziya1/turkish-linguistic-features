@@ -4,6 +4,8 @@
 gerisi ``tr_core_news_md`` kurulu değilse atlanır.
 """
 
+import unicodedata
+
 import pytest
 
 import turkish_linguistic_features as tlf
@@ -282,19 +284,13 @@ def test_cok_uzun_metin_cokmuyor():
     ``chunk_chars`` imzada olmadığı için bu davranış ayarlanmıyor, sadece
     çalışıyor (2026-08-25).
 
-    🔴 **Ölçüldü: 660 sn (2026-09-19), 1108 sn (2026-09-24)** — 11 ile 18
-    dakika. Aradaki farkın nedeni araştırılmadı; ikisi de aynı makinede,
-    tek fark oturumun yükü. Elle çalıştıran hangi büyüklüğü beklediğini
-    bilsin diye ikisi de burada.
+    Süre: 324 sn (2026-12-29, Intel i5-12400F). Test varsayılan ayarlarla
+    çalışır: dil modelleri kapalıdır, ekran kartı kullanılmaz.
 
     ``slow`` işaretli ve ``pyproject.toml``'daki ``addopts`` onu varsayılan
     koşudan **çıkarır** (2026-09-24'e kadar künye bunu söylüyordu ama ayar
     bağlı değildi, test her koşuda çalışıyordu ve süitin %87'siydi).
     Hepsini koşmak için: ``pytest -m ""``.
-
-    Bu aynı zamanda bir performans bilgisi — ``analyze()`` 5 MB'lık tek bir
-    metne 11-18 dakika harcıyor. T28'de ``docs/limitations.md``'ye girmeli;
-    o dosya henüz yok.
     """
     feats = analyze("Bu bir cümledir. " * 300_000, lang="tr")
     assert len(feats) == TR_TABAN
@@ -322,3 +318,25 @@ def test_gorunmez_karakterler_silinir():
     birimler = tlf.text_units("The man\u00adager went\u200b home.", lang="en")
     assert birimler["words"] == ["The", "manager", "went", "home"]
     assert birimler["syllables"][1] == 3.0
+
+
+@tr_model
+def test_ayri_kayitli_harf_ve_isaret_birlesik_harfle_ayni():
+    """``c`` + U+0327 ekranda ``ç`` ile aynıdır, bütün değerler de aynı olmalı (2026-12-29, Efe)."""
+    metin = "Çığlık atan öğrenci İzmir'de şaşırdı. Güneş bütün gün ısıttı, rüzgâr esti."
+    ayri = unicodedata.normalize("NFD", metin)
+    assert ayri != metin
+    assert repr(analyze(ayri)) == repr(analyze(metin))
+    assert tlf.text_units(ayri) == tlf.text_units(metin)
+    # görünmez karakter harfle işaretinin arasında da olsa
+    assert tlf.text_units("Ac\u00ad\u0327 geldi.")["words"] == ["Aç", "geldi"]
+
+
+@tr_model
+def test_ayri_kayitli_harfle_verilen_obek_de_eslesir():
+    ayri = unicodedata.normalize("NFD", "çay")
+    for metin in ("Çay içtik.", unicodedata.normalize("NFD", "Çay içtik.")):
+        for obek in (["çay"], [ayri]):
+            assert tlf.ngram_matches(metin, obek) == {"çay": 1}
+            assert analyze(metin, groups=["custom_ngrams"], custom_ngrams=[obek]) == {
+                "ngram_çay_count": 1.0}

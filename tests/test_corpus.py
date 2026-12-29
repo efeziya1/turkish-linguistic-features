@@ -6,6 +6,8 @@ eder. Önceden spaCy tokenı sayılıyordu (2026-09-19); noktalamayı da saydı�
 için 100 token ~83 kelime ediyordu.
 """
 
+import unicodedata
+
 import pytest
 
 # ``_load_corpus`` 2026-09-23'te public yüzeyden çıktı (``analyze_corpus``
@@ -40,6 +42,14 @@ def test_glued_sentence_end_is_one_word(metin):
     """``geldi.Sonra`` is one word, as ``analyze`` counts it, with or without an invisible
     character in it (2026-12-16, Efe): one full segment of two words and a short rest."""
     assert segment_text(metin, segment_size=2, lang="tr") == [metin[:metin.index(" uyudu")]]
+
+
+@pytest.mark.parametrize(("unit", "boy"), [("word", 2), ("char", 5)])
+def test_ayri_kayitli_harfler_parcada_birlesik(unit, boy):
+    """Parça sınırı harfi işaretinden ayırmaz, parçalar birleşik metninkiyle aynıdır (2026-12-29, Efe)."""
+    metin = "Üç çocuk çiçek açtı. Güneş şaştı."
+    beklenen = segment_text(metin, segment_size=boy, unit=unit)
+    assert segment_text(unicodedata.normalize("NFD", metin), segment_size=boy, unit=unit) == beklenen
 
 
 @pytest.mark.tr_model

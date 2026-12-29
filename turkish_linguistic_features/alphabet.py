@@ -33,6 +33,14 @@ def _gorunmezleri_sil(metin: str) -> str:
     return metin.translate(_GORUNMEZLER)
 
 
+def _harfleri_birlestir(metin: str) -> str:
+    """Harfi ve işareti ayrı kayıtlı metni birleşik harfe çevirir (Unicode NFC): ``c`` + U+0327 → ``ç``
+    (2026-12-29, Efe). Ayrı yazımı ekranda aynı görünür ama ``ç`` sayılmaz: seslemler, sözcük
+    türleri ve harf oranları sessizce yanlış çıkıyordu. Birleşik yazılmış metin değişmez.
+    """
+    return unicodedata.normalize("NFC", metin)
+
+
 def _latin_harfleri(metin: str, lang: str) -> list[str]:
     """Metnin Latin harfleri, küçük harfe çevrilip aksanları atılmış (2026-11-29, Efe).
 

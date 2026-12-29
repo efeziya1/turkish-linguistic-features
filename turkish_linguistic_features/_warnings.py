@@ -33,11 +33,11 @@ class ParagraphStructureWarning(UserWarning):
 # zorunlu (K1) — onlar eksikse paket zaten kurulamamış demektir, ipucu
 # vermenin anlamı yok. 2026-08-25'te zorunlu paketler bu tablodan çıktı;
 # pandas 2026-11-27'de zorunlu oldu.
-# Paket PyPI'da olmadığı için ekstra adı (`[lexical_freq]`) kurulmaz; komut paketin kendisini
-# pyproject'teki alt sınırla kurar (2026-10-06).
+# Komut ekstra adını (`[lexical_freq]`) değil, eksik paketin kendisini pyproject'teki alt sınırla
+# kurar (2026-10-06).
 _KURULUM_KOMUTU: dict[str, str] = {
     "wordfreq": 'pip install "wordfreq>=3.0"',
-    # BERTurk benzerliği (2026-12-23, Efe): alt sınır 57 TOMA metninde çalıştırılan sürüm.
+    # BERTurk ve GPT-2 öznitelikleri; alt sınırların gerekçesi pyproject'te.
     "torch": 'pip install "torch>=2.11" "transformers>=5.26"',
     "transformers": 'pip install "torch>=2.11" "transformers>=5.26"',
 }

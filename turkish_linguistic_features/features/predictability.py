@@ -92,7 +92,8 @@ def kestirilemezlik(tumceler: Sequence[tuple[str, list[Aralik]]], gpu: bool = Fa
                     goster: bool = False) -> float:
     """Sözcük başına ortalama −ln p; sözcük yoksa NaN. Noktalama bağlamda durur ama
     ortalamaya girmez. Metinde yazılı ``[MASK]`` düz yazıdır (``split_special_tokens``). Modelin
-    sözlüğünde bulunmayan bir simge içeren sözcük atlanır."""
+    sözlüğünde bulunmayan bir simge içeren sözcük atlanır. Boşluklar teke iner: BERTurk sayfa sonu
+    gibi bazı boşlukları siler ve iki yanındaki sözcükleri bitişik okur (2026-12-29, Efe)."""
     if not any(sozler for _, sozler in tumceler):
         return math.nan
     tok, model = _berturk(ANAHTAR, gpu)
@@ -100,7 +101,8 @@ def kestirilemezlik(tumceler: Sequence[tuple[str, list[Aralik]]], gpu: bool = Fa
 
     isler: list[tuple[list[int], int, int]] = []            # girdi, gizli yer, doğru parça
     sozcuk = 0
-    for metin, sozler in tumceler:
+    for ham, ham_sozler in tumceler:
+        metin, sozler = _tek_bosluk(ham, ham_sozler)
         kodlu = tok(metin, add_special_tokens=False, split_special_tokens=True,
                     return_offsets_mapping=True, verbose=False)
         parcalar, yerler = kodlu["input_ids"], kodlu["offset_mapping"]
@@ -152,8 +154,8 @@ def _gpt2(gpu: bool = False) -> tuple[Any, Any]:
 
 
 def _tek_bosluk(metin: str, sozler: list[Aralik]) -> tuple[str, list[Aralik]]:
-    """Art arda boşluk ve satır sonları tek boşluk olur; GPT-2 bunları da parça sayar. Sözcük yerleri
-    yeni metne göre döner."""
+    """Her tür boşluk ve satır sonu, art arda gelenler de, tek boşluk olur; GPT-2 bunları da parça
+    sayar. Sözcük yerleri yeni metne göre döner."""
     yeni: list[str] = []
     yerler = []
     for harf in metin:

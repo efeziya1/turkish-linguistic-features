@@ -1,4 +1,4 @@
-"""Registry metin tabloları — 206 statik anahtarın açıklaması, formülü,
+"""Registry metin tabloları — 241 statik anahtarın açıklaması, formülü,
 ölçüm şartı ve künyesi.
 
 Bu dosya **veridir**, mantık içermez. ``registry.py``'den ayrı durmasının
@@ -322,7 +322,7 @@ FEATURE_DESCRIPTIONS: dict[str, str] = {
 
 # Anahtar → NASIL hesaplandığı. Anahtarın kendi satırı yoksa describe_feature
 # grup adındaki satıra düşer; bu yalnız anahtarları önekle tanımlanan iki grupta var
-# (chars: 32 sabit harf, custom_ngrams: dinamik). 225 statik anahtarın hepsinin kendi
+# (chars: 32 sabit harf, custom_ngrams: dinamik). 241 statik anahtarın hepsinin kendi
 # satırı var.
 FEATURE_FORMULAS: dict[str, str] = {
     # ── lexical ─────────────────────────────────────────────────

@@ -144,6 +144,16 @@ def test_yigmali_hesap_tek_tek_hesapla_ayni():
 
 
 @tr_model
+@model_gerekli
+@pytest.mark.parametrize("bosluk", ["\n", "\f", "\v", "\u2028"])
+def test_sayfa_sonu_sozcukleri_bitistirmez(bosluk):
+    """BERTurk ``\\f``'yi siliyor, ``eve\\fgeldi``yi ``evegeldi`` okuyordu (2026-12-29, Efe)."""
+    f = [tlf.analyze(f"Kedi bugün eve{b}geldi ve süt içti.", groups=["lexical"], params=ACIK)[ANAHTAR]
+         for b in (" ", bosluk)]
+    assert f[0] == f[1]
+
+
+@tr_model
 @gpt2_gerekli
 def test_surprisal_beklenmedik_sozcukte_yukselir():
     f = [tlf.analyze(f"Sabah kalkınca bir bardak {s} içtim.", groups=["lexical"],

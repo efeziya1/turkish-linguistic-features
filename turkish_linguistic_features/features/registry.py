@@ -1,4 +1,4 @@
-"""Öznitelik registry — 225 statik anahtarın tek doğruluk kaynağı (T19).
+"""Öznitelik registry — 241 statik anahtarın tek doğruluk kaynağı (T19).
 
 ``describe_feature(key)`` bir anahtar hakkında bilinen her şeyi tek çağrıda
 döndürür: ne ölçtüğü, nasıl hesaplandığı, hangi ölçekte olduğu, hangi

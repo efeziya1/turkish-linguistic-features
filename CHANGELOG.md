@@ -176,6 +176,8 @@ against 0.4.0. `FeatureParams(sentence_rule="complex")` is the closest to the ru
 
 ### Fixed
 
+- **Letters stored in two parts:** a letter stored as a letter plus a separate mark (`c` + `¸`) is now
+  read as one letter (`ç`).
 - **`İ` in English texts:** a capital `İ` now lowercases to `i` in English too, so `İstanbul`
   and `istanbul` are the same word in type counts and n-gram matching.
 - **Citations:** page and equation numbers corrected for `vocab_richness_r1`, `kalyoncu_k3`,

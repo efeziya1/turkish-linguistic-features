@@ -21,7 +21,7 @@ import warnings
 from pathlib import Path
 
 from ._checks import _check_segmenting, _check_text, _is_list_like
-from .alphabet import _dil_denetle, _kucuk_harf
+from .alphabet import _dil_denetle, _harfleri_birlestir, _kucuk_harf
 from .exceptions import LinguisticFeaturesError
 from .units.words import word_units
 
@@ -43,7 +43,8 @@ def segment_text(text: str, segment_size: int = 1000, min_fill: float = 1.0,
 
     Parça, ilk sözcüğün boşluk biriminin başından son sözcüğünkinin sonuna
     kadar **ham metin dilimidir**; kenar noktalaması ve aradaki satır sonları
-    olduğu gibi kalır.
+    olduğu gibi kalır. Harfi ve işareti ayrı kayıtlı metin (``c`` + işaret) birleşik
+    harfe (``ç``) çevrilir.
 
     Parameters
     ----------
@@ -77,6 +78,7 @@ def _segment(text: str, segment_size: int, min_fill: float, unit: str, lang: str
     """``segment_text`` without the input checks; ``analyze_corpus`` uses it too."""
     _check_segmenting(segment_size, min_fill, unit)
     _dil_denetle(lang)
+    text = _harfleri_birlestir(text)       # ``analyze`` gibi; parça sınırı harfi işaretinden ayırmasın
     if unit == "char":
         parcalar = [(text[i:i + segment_size], len(text[i:i + segment_size]))
                     for i in range(0, len(text), segment_size)]

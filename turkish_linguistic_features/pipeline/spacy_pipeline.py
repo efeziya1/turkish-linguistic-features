@@ -21,7 +21,7 @@ from typing import TYPE_CHECKING
 
 import spacy
 
-from ..alphabet import _gorunmezleri_sil, _kucuk_harf
+from ..alphabet import _gorunmezleri_sil, _harfleri_birlestir, _kucuk_harf
 from ..exceptions import ModelNotFoundError
 from ..units.ozel_adlar import ozel_ad_kayitlari
 from ..units.sentences import VARSAYILAN_KURAL, kural_cumleleri
@@ -37,7 +37,8 @@ __all__ = ["Preprocessor"]
 
 _DEFAULT_MODEL = {"tr": "tr_core_news_md", "en": "en_core_web_sm"}
 
-# Pipeline components that are not loaded. No feature reads named entities (``ner``).
+# Pipeline components that are not loaded. Turkish names come from Akana, so spaCy's Turkish
+# ``ner`` is not needed; the English ``ner`` is loaded (``_DISABLE`` below).
 # Turkish lemmas come from Akana (``_akana``), so spaCy's Turkish lemmatizer would only
 # produce values that are thrown away; it took about half of spaCy's time (2026-12-05).
 _EXCLUDE = {
@@ -366,11 +367,12 @@ class Preprocessor:
         Uzun metin ``_DEFAULT_CHUNK_CHARS`` sınırında cümle sınırından
         parçalanır, parçalar ayrı ayrı işlenip tek çıktıda birleştirilir. Önce anlam
         taşımayan görünmez karakterler silinir (yumuşak tire, sıfır genişlikli boşluk;
-        ``alphabet._gorunmezleri_sil``, 2026-11-29, Efe).
+        ``alphabet._gorunmezleri_sil``, 2026-11-29, Efe), sonra ayrı kayıtlı harf ve işaretler
+        birleştirilir (``alphabet._harfleri_birlestir``).
         """
         self._ensure_loaded()
         assert self._nlp is not None                   # _ensure_loaded doldurdu
-        text = _gorunmezleri_sil(text)
+        text = _harfleri_birlestir(_gorunmezleri_sil(text))
 
         parcalar = _split_chunks(text, _DEFAULT_CHUNK_CHARS) if text.strip() else []
         # Parçalar metinde sırayla durur (yalnız boşluktan oluşanlar atılır): başlangıçları sırayla

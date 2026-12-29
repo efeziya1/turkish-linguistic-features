@@ -10,6 +10,7 @@ from collections.abc import Iterable
 from numbers import Integral, Real
 from typing import Any
 
+from .alphabet import _harfleri_birlestir
 from .params import FeatureParams
 
 
@@ -40,8 +41,11 @@ def _check_groups(groups: object) -> list[str] | None:
 
 
 def _as_phrase(phrase: Any) -> Any:
-    """A list-like phrase as a plain list (a NumPy array would break ``if not phrase``)."""
-    return list(phrase) if _is_list_like(phrase) else phrase
+    """A list-like phrase as a plain list (a NumPy array would break ``if not phrase``), its
+    letters composed like the text's."""
+    if not _is_list_like(phrase):
+        return phrase
+    return [_harfleri_birlestir(o) if isinstance(o, str) else o for o in phrase]
 
 
 def _as_phrases(custom_ngrams: Any) -> Any:

@@ -37,8 +37,8 @@ Bulunmayan sütun karşılaştırılmaz.
 ``--cohesion`` verilirse tlf'nin ``cohesion`` öbeği de hesaplanır: ``kalyoncu_coherence`` ile uzman
 puanı arasındaki ortalama mutlak fark ve iki puanın aynı yorum aralığına (5,4'ün altı, 5,4–7,1,
 7,1'in üstü) düştüğü metin sayısı. ``tfidf_similarity`` ve ``berturk_similarity`` için korelasyon ve
-ortalama fark. Bu öbek ek paketler (``pip install "turkish-linguistic-features[cohesion]"``) ve
-BERTurk modelini ister, ilk çalıştırmada model indirilir.
+ortalama fark. Bu öbek ek paketler (``pip install "turkish-linguistic-features[all]"``) ve
+BERTurk modelini ister; betik modeli indirmez, model önceden indirilmelidir.
 
 Veri: ``Dataset.xlsx``, https://github.com/mrkalyoncu/TOMA-Turkce-Okunabilirlik-ve-Metin-Analizi-Programi-
 Veri depoya girmez. Betik ağdan bir şey indirmez, yalnız sayımları yazar. Metinler ve değerler
