@@ -153,6 +153,22 @@ def test_model_ayni_tumce_benzerligi_bir():
 
 @tr_model
 @model_gerekli
+def test_model_uzunluk_sirasi_tumce_sirasini_bozmaz():
+    """Modele uzunluk sırasıyla giden tümceler metin sırasına döner (2026-12-29, Efe): sonuç,
+    tümceleri tek tek işleyen hesapla aynıdır."""
+    torch = pytest.importorskip("torch")
+    girdiler = [" ".join(["kedi", "ev", "gel", "büyük", "kitap", "oku"][: 1 + i % 6]) + " ." * (i % 4)
+                for i in range(C._YIGIN * 2 + 3)]
+    tok, model = C._berturk()
+    with torch.inference_mode():
+        v = torch.cat([model(**tok([g], return_tensors="pt")).last_hidden_state[:, 0] for g in girdiler])
+    v = torch.nn.functional.normalize(v, dim=1)
+    beklenen = float((v[:-1] * v[1:]).sum(dim=1).mean())
+    assert C.berturk_benzerligi(girdiler) == pytest.approx(beklenen, abs=1e-5)
+
+
+@tr_model
+@model_gerekli
 def test_model_ile_puan_yuvarlanmamis_girdilerden():
     """Puan formülün kendisi; girdiler 4 basamağa yuvarlandığı için fark en çok ~0,002."""
     s = tlf.analyze(METIN, groups=["cohesion"])

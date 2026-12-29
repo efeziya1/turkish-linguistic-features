@@ -1,10 +1,13 @@
 """Bağımlılık ağacı: ortalama mesafe, ortalama derinlik ve cümle sonu türü (T17).
 
-``syntactic`` grubunun 17 anahtarı:
+``syntactic`` grubunun 20 anahtarı:
 
 - ``arc_len_mean`` — ortalama bağımlılık mesafesi (MDD2)
 - ``parse_depth_mean`` — ortalama hiyerarşik mesafe (MHD2)
 - ``head_final_ratio`` — bağlı sözcüğü başından önce gelen bağ / bağ (Liu 2010)
+- ``ov_ratio`` — başından önce gelen nesne / nesne (Liu 2010)
+- ``subordinate_clauses_per_sent``, ``coordinate_clauses_per_sent`` — tümce başına yan tümce ve
+  bağlı (sıralı) tümce
 - 14 × ``sentfinal_*`` — son kelimesi o türde olan cümle / cümle
 
 Kaynak: Liu (2008) mesafeyi, Jing & Liu (2015) derinliği ve ikisinin metin
@@ -19,6 +22,11 @@ düzeyini tanımlıyor. Kararlar (2026-09-17, Efe):
 - ``head_final_ratio``: bütün metnin bağları tek havuzda sayılır, cümle ortalaması alınmaz
   (Liu 2010 s.1570). Noktalama ve kök ``arc_len_mean``'deki gibi dışarıda kalır; Liu
   noktalamayı anmıyor (2026-12-09, Efe).
+- ``ov_ratio``: Liu gibi bütün nesne bağları sayılır, başın türüne bakılmaz (2026-12-29, Efe).
+- Yan tümce UD'nin dört türüdür (``csubj``, ``ccomp``/``xcomp``, ``advcl``, ``acl``; de Marneffe
+  ve ark. 2021 §3.3.2). Bağlı tümcede ``conj`` bağının iki ucu da eylemdir (``VERB``/``AUX``);
+  UD aynı bağı sözcük ve öbekte de kullanır. Payda, bu grubun tümcesidir: ayrıştırıcının içinde
+  sözcük olan tümcesi (2026-12-29, Efe).
 - Cümle sonu: noktalama atlanır; 13 türe girmeyen son ``sentfinal_other_ratio``'a
   düşer, 14 oranın toplamı 1.
 - ``dep_*`` oranları, ``_cv``/``_max`` özetleri, bağlaç ve sıfat ayrımı,
@@ -40,6 +48,11 @@ from ..units.words import is_word_token
 from ..vocab import NON_WORD_POS, SENT_FINAL_POS
 
 DepToken = tuple[int, str, str, int]   # (sıra, POS, ilişki, baş sırası); kök kendini gösterir
+
+# İngilizce model ClearNLP adlarını kullanır: dobj, csubjpass, relcl, pcomp (after *reading*).
+_NESNE = frozenset({"obj", "dobj"})
+_YAN_TUMCE = frozenset({"csubj", "ccomp", "xcomp", "advcl", "acl", "csubjpass", "relcl", "pcomp"})
+_EYLEM = frozenset({"VERB", "AUX"})
 
 _SONLAR = tuple(p.lower() for p in SENT_FINAL_POS) + ("other",)
 
@@ -67,7 +80,7 @@ def dependency_features(dep_data: Sequence[Sequence[DepToken]],
                         params: FeatureParams = DEFAULT_PARAMS,
                         sentence_tokens: Sequence[Sequence[str]] | None = None,
                         ) -> dict[str, float]:
-    """``syntactic`` grubunun 17 anahtarı; girdi cümle başına token dizisi.
+    """``syntactic`` grubunun 20 anahtarı; girdi cümle başına token dizisi.
 
     ``params.max_parse_depth`` 1'den küçükse ``ValueError`` (2026-11-29, Efe).
 
@@ -85,7 +98,7 @@ def dependency_features(dep_data: Sequence[Sequence[DepToken]],
     mdd: list[float] = []
     mhd: list[float] = []
     sonlar: Counter[str] = Counter()
-    bas_son = bag = 0
+    bas_son = bag = nesne = ov = yan = bagli_tumce = 0
     for c, cumle in enumerate(dep_data):
         metinler = sentence_tokens[c] if sentence_tokens is not None else None
         kelimeler = [t for k, t in enumerate(cumle) if t[1] not in NON_WORD_POS
@@ -100,6 +113,14 @@ def dependency_features(dep_data: Sequence[Sequence[DepToken]],
         mesafeler = [abs(sira[t[0]] - sira[t[3]]) for t in bagli if t[3] in sira]
         bag += len(mesafeler)
         bas_son += sum(1 for t in bagli if t[3] in sira and sira[t[0]] < sira[t[3]])
+        tur = {t[0]: t[1] for t in kelimeler}
+        for t in bagli:
+            iliski = t[2].split(":")[0].lower()
+            if iliski in _NESNE and t[3] in sira:
+                nesne += 1
+                ov += sira[t[0]] < sira[t[3]]
+            yan += iliski in _YAN_TUMCE
+            bagli_tumce += iliski == "conj" and t[1] in _EYLEM and tur.get(t[3]) in _EYLEM
         if mesafeler:
             mdd.append(sum(mesafeler) / len(mesafeler))
         if bagli:
@@ -107,7 +128,11 @@ def dependency_features(dep_data: Sequence[Sequence[DepToken]],
             mhd.append(sum(derinlikler) / len(derinlikler))
     n_cumle = sum(sonlar.values())
     sonuc = {"arc_len_mean": _ortalama(mdd), "parse_depth_mean": _ortalama(mhd),
-             "head_final_ratio": round(bas_son / bag, 5) if bag else math.nan}
+             "head_final_ratio": round(bas_son / bag, 5) if bag else math.nan,
+             "ov_ratio": round(ov / nesne, 5) if nesne else math.nan,
+             "subordinate_clauses_per_sent": round(yan / n_cumle, 5) if n_cumle else math.nan,
+             "coordinate_clauses_per_sent":
+                 round(bagli_tumce / n_cumle, 5) if n_cumle else math.nan}
     for ad in _SONLAR:
         sonuc[f"sentfinal_{ad}_ratio"] = round(sonlar[ad] / n_cumle, 5) if n_cumle else math.nan
     return sonuc

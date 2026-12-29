@@ -92,6 +92,7 @@ from .phonetic import (
     _syllable_mean,
     _syllable_total,
     birim_heceleri_sirayla,
+    open_closed_syllable_ratios,
     vowel_harmony_ratios,
     vowel_ratios,
 )
@@ -280,8 +281,8 @@ def _extract_features(
     Returns
     -------
     dict[str, float]
-        Anahtar → değer. Türkçe taban 249, İngilizce 207; ``dep_data``
-        verilmezse her ikisinden de 16 eksik.
+        Anahtar → değer. Türkçe taban 263, İngilizce 210; ``dep_data``
+        verilmezse her ikisinden de 20 eksik.
 
     Raises
     ------
@@ -439,22 +440,23 @@ def _extract_features(
         feats.update(surface_per_lemma(wv.words, wv.pos, wv.lemmas, lang))
         feats.update(spacy_morph_ratios(wv.morph, wv.pos))
 
-    # ── morphological_akana (30) — yalnız Türkçe ─────────────────────
+    # ── morphological_akana (37) — yalnız Türkçe ─────────────────────
     # K11: dil şemayı belirler. İngilizcede grup hiç üretilmez; Akana
     # İngilizce çözümlemiyor, kurmak bir şeyi değiştirmez.
     if istiyor("morphological_akana") and lang == "tr" and wv.morphemes is not None:
         feats.update(akana_morfoloji(wv.morphemes, wv.pos, params))
-        # Tam ve kısmi yineleme (2026-12-24, Efe): Akana çıktısı ön işlemeden.
+        # Tam, kısmi ve m'li yineleme (2026-12-24, Efe): Akana çıktısı ön işlemeden.
         feats.update(reduplication_ratios(raw_text, wv.words, wv.sentences, wv.token_indices,
                                           analysis_lemmas, partial_reduplications))
 
-    # ── phonological (TR 17 · EN 15) ──────────────────────────────────
+    # ── phonological (TR 19 · EN 15) ──────────────────────────────────
     if istiyor("phonological"):
         feats.update(vowel_ratios(raw_text, lang))
         # Ünlü uyumu Türkçeye özgü (Göksel & Kerslake 2005); İngilizcede
         # anlamı yok, anahtar hiç üretilmez — Akana ve okunabilirlikle aynı.
         if lang == "tr":
             feats.update(vowel_harmony_ratios(kelimeler, lang))
+            feats.update(open_closed_syllable_ratios(kelimeler))
         hecelenen = [h for h in heceler if h is not None]
         feats.update({k: (v if raw_text.strip() else math.nan)
                       for k, v in _syllable_total(hecelenen).items()})

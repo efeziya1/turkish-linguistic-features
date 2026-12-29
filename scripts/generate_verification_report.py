@@ -121,6 +121,9 @@ ARACA_OZGU_ANAHTARLARI = frozenset({
     "polysyllabic_word_ratio",  # SMOG'un girdisinin oran biçimi, McLaughlin'in değil
     # Kavram dilbilgisinden (ön/art ünlü, uyum), ölçü bizim (2026-12-04, Efe).
     "harmony_rounding_ratio",
+    # Açık hece kavramı ve hece sınırı kaynaktan, metindeki oranı bizim (2026-12-29, Efe).
+    "open_syllable_ratio",
+    "closed_syllable_ratio",
     # Shannon'ın formülü, Akana eklerinin ikililerine uygulama bizim (2026-12-08, Efe).
     "akana_suffix_bigram_entropy",
     # Popescu'nun b'si, pencereleme ve 500'lük pencere bizim (2026-12-08, Efe).
@@ -130,6 +133,10 @@ ARACA_OZGU_ANAHTARLARI = frozenset({
     # Yinelemenin tanımı alanyazından, metindeki sıklığını ölçmek bizim (2026-12-24, Efe).
     "akana_full_reduplication_ratio",
     "akana_partial_reduplication_ratio",
+    "akana_m_reduplication_ratio",
+    # Bağ türleri UD'den, tümce başına sayım bizim (2026-12-29, Efe).
+    "subordinate_clauses_per_sent",
+    "coordinate_clauses_per_sent",
 })
 KALIBRE_ANAHTARLARI = frozenset({
     "short_sent_ratio",         # eşik kendi kalibrasyonumuzdan
@@ -916,6 +923,23 @@ KARSILASTIRMALAR.setdefault("head_final_ratio", []).append(
     Karsilastirma("Liu (2010) p.1570", _iki("Table 2 · Japonca · 97040 baş-son, 11937 baş-ilk",
                                           "Table 2 · Japanese · 97040 head-final, 11937 head-initial"),
                   0.89, _liu_japonca, tur=FORMUL, basamak=2))
+
+
+# ── Liu (2010) s.1572, Tablo 4 ────────────────────────────────────────
+#
+# Türkçe ağaç bankasında 6.175 OV ve 255 VO; kaynak %96 ve %4 basıyor (2026-12-29, Efe). Yukarıdaki
+# gibi yalnız oranın hesabını sınar.
+def _liu_turkce_ov() -> float:
+    from turkish_linguistic_features.features.dependency import dependency_features
+    ov = ((0, "NOUN", "obj", 1), (1, "VERB", "root", 1))
+    vo = ((0, "VERB", "root", 0), (1, "NOUN", "obj", 0))
+    return dependency_features([ov] * 6175 + [vo] * 255)["ov_ratio"]
+
+
+KARSILASTIRMALAR.setdefault("ov_ratio", []).append(
+    Karsilastirma("Liu (2010) p.1572", _iki("Table 4 · Türkçe · 6175 OV, 255 VO",
+                                          "Table 4 · Turkish · 6175 OV, 255 VO"),
+                  0.96, _liu_turkce_ov, tur=FORMUL, basamak=2))
 
 
 # ── QUITA §6.2.5–6.2.6, Tablo 6.7–6.10 (s.49–54) ───────────────────────

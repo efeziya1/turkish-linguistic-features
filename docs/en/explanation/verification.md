@@ -16,12 +16,12 @@ formula and its edge cases. The 17 features without a citation are plain definit
 source to check them against.
 
 **The published result.** When the source applied the formula to a text or an input and published
-the result, the tool's result is compared with that number. 42 of the 154 candidate features are
+the result, the tool's result is compared with that number. 43 of the 155 candidate features are
 verified in this layer. The rest of this page is about this layer.
 
 ## Which features are candidates for verification
 
-Only literature measures are candidates. For some of the 251 features there is no number to look for
+Only literature measures are candidates. For some of the 263 features there is no number to look for
 in the sources:
 
 | | Why not a candidate |
@@ -31,7 +31,7 @@ in the sources:
 | 🔧 **tool-specific** | The measure in this form is this tool's decision. `sent_len_entropy` applies Shannon's entropy formula to sentence lengths. |
 | 📐 **calibrated** | The threshold was measured from corpora for this tool (`long_sent_ratio`). |
 
-In Turkish, **97 features** are one of these four; the remaining **154 features** are
+In Turkish, **108 features** are one of these four; the remaining **155 features** are
 verification candidates. Where possible, a feature was tested against more than one
 published example.
 
@@ -44,7 +44,7 @@ published example.
 | ❌ **mismatch** | The cause of the difference is unknown. No new version is released while there is a mismatch. |
 | 🔍 **open** | No published example was found to compare with. The feature's formula was checked against its source. |
 
-Where things stand today: **42 of the 154 candidate features are verified** (✅),
+Where things stand today: **43 of the 155 candidate features are verified** (✅),
 112 are 🔍 open. Turkish has no 🟡.
 
 ### When a comparison is a match
@@ -89,7 +89,7 @@ written correctly.
 An **end-to-end comparison** uses the source's own text. The tool processes the text itself from
 start to finish. This comparison also tests how words, syllables and sentences are counted.
 
-Of the 42 verified Turkish features, 39 were tested by formula comparison only. The Ateşman,
+Of the 43 verified Turkish features, 40 were tested by formula comparison only. The Ateşman,
 Çetinkaya-Uzun and Bezirci-Yılmaz formulas were tested end to end with Turkish texts. The sample
 texts of the QUITA manual are in English, so they are not counted here.
 
@@ -111,7 +111,7 @@ By group (number of features):
 | `lexical` | 12 | 25 |
 | `readability` | 8 | 10 |
 | `cohesion` | 1 | 2 |
-| `syntactic` | 3 | 0 |
+| `syntactic` | 4 | 0 |
 | `pos` | 1 | 4 |
 | `morphological` | 1 | 0 |
 | `chars` | 0 | 32 |
@@ -147,9 +147,9 @@ All fourteen features match the source on both texts.
 
 ## In short: how much could be checked
 
-42 of the 154 Turkish literature measures have a worked example published by their source.
+43 of the 155 Turkish literature measures have a worked example published by their source.
 All 42 match that example. For the rest, the source defines the measure by its formula but
-does not apply it to a text and publish the result. 3 of the 42 are tested end to end with Turkish texts,
+does not apply it to a text and publish the result. 3 of the 43 are tested end to end with Turkish texts,
 that is, together with word, syllable and sentence counting.
 
 ## For ⚪, 🔧 and 📐 the tool gives the definition

@@ -1,4 +1,4 @@
-"""Tam ve kısmi yineleme oranları (yalnız Türkçe, morphological_akana; 2026-12-24, Efe)."""
+"""Tam, kısmi ve m'li yineleme oranları (yalnız Türkçe, morphological_akana; 2026-12-24, Efe)."""
 import math
 
 import pytest
@@ -115,7 +115,7 @@ def test_bos_metin_tek_sozcuk_ve_ingilizce_grubun_ogeleri_gibi():
 
 def test_kayit_grup_girdi_ve_kaynak():
     assert {TAM, KISMI} <= set(STATIC_GROUP_KEYS["morphological_akana"])
-    assert len(STATIC_GROUP_KEYS["morphological_akana"]) == 30
+    assert len(STATIC_GROUP_KEYS["morphological_akana"]) == 37
     tam, kismi = describe_feature(TAM), describe_feature(KISMI)
     assert "analysis_lemmas" in tam["inputs"] and "morpheme_lists" not in tam["inputs"]
     assert "partial_reduplications" in kismi["inputs"] and "morpheme_lists" not in kismi["inputs"]
@@ -125,3 +125,32 @@ def test_kayit_grup_girdi_ve_kaynak():
     assert any("Rubino" in r for r in tam["references"])
     assert any("Stachowski" in r for r in kismi["references"])
     assert any("Göksel" in r for r in kismi["references"])
+
+
+MLI = "akana_m_reduplication_ratio"
+
+
+def _mli_sayisi(metin, lemmalar=None):
+    sozcukler = [s.strip(",.") for s in metin.split() if any(c.isalnum() for c in s)]
+    r = reduplication_ratios(metin, sozcukler, [sozcukler], list(range(len(sozcukler))),
+                             lemmalar)
+    return round(r[MLI] * len(sozcukler))
+
+
+@pytest.mark.parametrize("metin", ["kitap mitap yok", "ev mev aramam", "Twitter mwitter dedi",
+                                   "gözlerimden mözlerimden öptü", "İş miş yok", "KRİZ MRİZ YOK"])
+def test_mli_yineleme_sayilir(metin):
+    assert _mli_sayisi(metin) == 1
+
+
+@pytest.mark.parametrize("metin", ["bu mu dedi", "su mu içti", "Cemal Çetin Metin geldi",
+                                   "Pall Mall içti", "kitap, mitap yok", "masa masa gezdi",
+                                   "masa kasa aldı"])
+def test_mli_yineleme_sayilmaz(metin):
+    assert _mli_sayisi(metin) == 0
+
+
+def test_mli_yinelemede_soru_eki_akanadan_ayiklanir():
+    soru = (("mu", "Ques", False),)
+    assert _mli_sayisi("duydu muydu", [(), soru]) == 0
+    assert _mli_sayisi("duydu muydu") == 1            # Akana çıktısı yoksa ayırt edilemez

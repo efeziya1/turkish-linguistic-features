@@ -7,6 +7,7 @@ from turkish_linguistic_features.features.phonetic import (
     birim_heceleri_sirayla,
     birim_hecesi,
     hece_say,
+    open_closed_syllable_ratios,
     sentence_syllable_stats,
     syllable_count,
     syllable_count_stats,
@@ -587,3 +588,41 @@ def test_unlulu_kisaltma_listesi(kelime, beklenen):
 def test_unlulu_kisaltma_listesi_2026_12_23(kelime, beklenen):
     """Listeye eklenen 24 kısaltma (2026-12-23, Efe)."""
     assert hece_say(kelime, "tr") == beklenen
+
+
+@pytest.mark.parametrize("kelime,beklenen", [
+    ("CEO", 3), ("UK", 2), ("WTO", 5), ("UK's", 2),
+    ("MPs", 2), ("DVDs", 3), ("CEOs", 3),        # çoğul -s hece eklemez
+    ("NATO", 2), ("us", 1), ("Us", 1),           # listede yok ya da küçük harfli
+])
+def test_en_harf_harf_okunan_kisaltmalar(kelime, beklenen):
+    """İngilizcede ünlülü ama harf harf okunan kısaltmalar listeden (2026-12-29, Efe)."""
+    assert hece_say(kelime, "en") == beklenen
+
+
+@pytest.mark.parametrize("sozcukler,beklenen", [
+    (["kitabı"], 1.0),                      # ki-ta-bı
+    (["kitap"], 0.5),                       # ki-tap
+    (["Ahmet'in"], 1 / 3),                  # Ah-me-tin: kesme işareti sınır değildir
+    (["Ankara’ya"], 0.75),                  # An-ka-ra-ya
+    (["dağ", "O"], 0.5),                    # ğ ünsüz; büyük harf
+    (["program"], 0.0),                     # prog-ram
+    (["el-kol", "oda"], 0.5),               # el, kol, o-da
+    (["kitap", "3'ü", "AKP'de", "TBMM", "cm"], 0.5),    # rakamlı ve okunuşuyla sayılanlar dışarıda
+])
+def test_acik_seslem_orani(sozcukler, beklenen):
+    """Göksel & Kerslake (2005) s. xl kuralıyla bölünür (2026-12-29, Efe)."""
+    sonuc = open_closed_syllable_ratios(sozcukler)
+    assert sonuc["open_syllable_ratio"] == pytest.approx(beklenen, abs=1e-5)
+    assert sonuc["closed_syllable_ratio"] == pytest.approx(1 - beklenen, abs=1e-5)
+
+
+def test_acik_seslem_orani_seslem_yoksa_nan():
+    assert all(_nan(v) for v in open_closed_syllable_ratios(["123", "TBMM"]).values())
+
+
+def test_goksel_kerslake_xl_ornekleri():
+    """s. xl'deki heceleme örnekleri."""
+    for bolunmus in ("a-ta-ma-dım", "at-tım", "park-tan", "ba-ğı-ra-ma-ya-ca-ğım", "par-ka",
+                     "gi-di-le-me-ye-ce-ği-ne"):
+        assert "-".join(_syllabify_tr(bolunmus.replace("-", ""))) == bolunmus

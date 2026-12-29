@@ -19,16 +19,18 @@ oz = tlf.analyze(metin, lang="tr")
 tr = tlf.analyze(tr_metin, lang="tr")
 en = tlf.analyze(en_metin, lang="en")
 
-len(tr)   # 251
-len(en)   # 207
+len(tr)   # 263
+len(en)   # 210
 ```
 
-Türkçedeki 44 fazla öznitelik şunlardan gelir:
+Türkçedeki 53 fazla öznitelik şunlardan gelir:
 
-- **+30** Akana biçimbirim (İng. *morpheme*) çözümlemesi (`morphological_akana` grubu). Biçimbirim
+- **+37** Akana biçimbirim (İng. *morpheme*) çözümlemesi (`morphological_akana` grubu). Biçimbirim
   zinciri, durum, kip ve zamanı ölçer. Anahtarlar yalnız Türkçede üretilir.
+- **+3** komşu tümcelerin benzerliği (`cohesion` grubu). İngilizcede üretilmez.
 - **+2** büyük ünlü uyumu (`harmony_fronting_ratio`) ve küçük ünlü uyumu (`harmony_rounding_ratio`).
   Türkçenin özelliğidir, İngilizcede üretilmez.
+- **+2** açık (`open_syllable_ratio`) ve kapalı seslemlerin oranı (`closed_syllable_ratio`). Seslem sınırı Türkçenin kuralıyla bulunur.
 - **+9** okunabilirlik. Türkçeye özgü 17 öznitelik vardır (Ateşman, Çetinkaya-Uzun, Bezirci-Yılmaz ve
   Dağdeviren-Küçüktepe formülleri; Bezirci-Yılmaz'ın dört bileşeni, yani tümce başına 3, 4, 5 ve 6+
   seslemli sözcük sayısı; Kalyoncu'nun dört formülü ve beş bileşeni). İngilizceye özgü 8 öznitelik
@@ -41,13 +43,13 @@ dilin metinlerinden belirlenir; Ateşman (1997) da Flesch formülünü Türkçey
 katsayıları Türkçe metinlerden yeniden hesaplamıştır. Bu yüzden Türkçe metinde Flesch,
 İngilizce metinde Ateşman verilmez.
 
-`phonological` grubu Türkçede 17, İngilizcede 15 öznitelik içerir.
+`phonological` grubu Türkçede 19, İngilizcede 15 öznitelik içerir.
 
 `lang` yalnız `"tr"` ve `"en"` alır. Başka bir değer `ValueError` verir.
 
 ## Yalnız bazı grupları istemek
 
-251 özniteliğin hepsi gerekmiyorsa grup seçilebilir; çıktı yalnız o grupların
+263 özniteliğin hepsi gerekmiyorsa grup seçilebilir; çıktı yalnız o grupların
 anahtarlarını taşır:
 
 ```python
@@ -66,13 +68,13 @@ Gruplar ve her dilde kaç öznitelik içerdikleri:
 |---|---|---|---|---|
 | `lexical` | Sözcüksel zenginlik ve sıklık | sözcüksel çeşitlilik (İng. *lexical diversity*), sözcük sıklığı ve sözcüksel yoğunluk | 38 | 38 |
 | `chars` | Karakter sıklıkları | her harfin oranı | 32 | 32 |
-| `morphological_akana` | Biçimbilimsel öznitelikler (Akana) | biçimbirim çözümlemesine dayalı oranlar | 30 | — |
+| `morphological_akana` | Biçimbilimsel öznitelikler (Akana) | biçimbirim çözümlemesine dayalı oranlar | 37 | — |
 | `punctuation` | Noktalama ve yazım | noktalama, büyük harf, rakam, emoji | 23 | 23 |
 | `morphological` | Biçimbilimsel öznitelikler (spaCy) | durum, zaman, kişi, görünüş, çatı | 19 | 19 |
 | `frequency_structure` | Sıklık yapısı | h-noktasına, Zipf yasasına ve kısalık yasasına dayalı sıklık yapısı ölçüleri | 19 | 19 |
 | `pos` | Sözcük türleri | sözcük türlerinin (İng. *parts of speech*) oranları ve çeşitliliği | 17 | 17 |
-| `syntactic` | Sözdizimsel öznitelikler | bağımlılık uzaklığı, hiyerarşik uzaklık, baş-son bağların payı, tümce sonundaki sözcüğün türü | 17 | 17 |
-| `phonological` | Sesbilimsel öznitelikler | ünlü ve ünsüz dağılımı, ünlü uyumu, seslem sayısı | 17 | 15 |
+| `syntactic` | Sözdizimsel öznitelikler | bağımlılık uzaklığı, hiyerarşik uzaklık, baş-son bağların payı, nesnenin eylemden önce geldiği yerlerin payı, tümce başına yan ve bağlı tümce, tümce sonundaki sözcüğün türü | 20 | 20 |
+| `phonological` | Sesbilimsel öznitelikler | ünlü ve ünsüz dağılımı, ünlü uyumu, seslem sayısı, açık ve kapalı seslemlerin oranı | 19 | 15 |
 | `readability` | Okunabilirlik | okunabilirlik formülleri ve bileşenleri | 18 | 9 |
 | `sentence` | Tümce öznitelikleri | tümce sayısı, uzunluğu ve soru tümcesi oranı | 10 | 10 |
 | `entities` | Kişi, yer ve kurum adları | kişi, yer ve kurum adlarının yoğunluğu ve çeşitliliği | 5 | 5 |

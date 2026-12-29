@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import re
 from bisect import bisect_left, bisect_right
+from functools import lru_cache
 
 from ..alphabet import _kucuk_harf
 from ..params import DEFAULT_PARAMS
@@ -35,7 +36,8 @@ from .ozel_adlar import ozel_ad_araliklari
 from .spoken_forms import kisaltma_oku, roma_sayi
 from .words import _BOS_SATIR, _MADDE_ONCESI, _sayi_tumce_sonu, strip_word_edges
 
-__all__ = ["SENTENCE_RULES", "VARSAYILAN_KURAL", "cumle_sayisi", "kural_cumleleri"]
+__all__ = ["SENTENCE_RULES", "VARSAYILAN_KURAL", "cumle_sayisi", "kural_cumle_sayisi",
+           "kural_cumleleri"]
 
 # Formüle göre cümle bitiren işaretler.
 #
@@ -967,6 +969,37 @@ def cumle_sayisi(surface_tokens: list[str], isaretler: str, lang: str, kosullu: 
     return len(sinirlar) + (1 if acik else 0)
 
 
+@lru_cache(maxsize=2)
+def _kural_sinirlari(tokenlar: tuple[str, ...], lang: str, metin: str | None, kume: str
+                     ) -> tuple[tuple[int, ...], bool, frozenset[int], frozenset[int]]:
+    """``kume`` kuralının sınırları: ``(sınırlar, açık tümceyle bitiyor mu, açılış tırnakları,
+    paragraf sonları)``.
+
+    Bir çözümlemede aynı metnin sınırları dört yerde gerekir (Akana, sözcükler ve tümceler, iki
+    okunabilirlik işlevi). Son iki sonuç saklanır, sınırlar bir kez hesaplanır (2026-12-29, Efe).
+    """
+    surface_tokens = list(tokenlar)
+    acilislar, paragraflar, satirlar, bitisik = (
+        _metin_bilgisi(metin, surface_tokens) if metin is not None
+        else (frozenset(), frozenset(), frozenset(), frozenset()))
+    adlar = _ad_tokenlari(metin, surface_tokens, lang, _AYRAC_ISARETI[kume], acilislar,
+                          paragraflar, satirlar, bitisik)
+    sinirlar, acik = _sinirlar(surface_tokens, _CUMLE_SONU[kume], lang,
+                               _CUMLE_KOSULLU[kume], _DOGRUDAN_KONUSMA[kume],
+                               _KUCUK_HARF_SURER[kume], acilislar, paragraflar,
+                               _PARAGRAF_BITIRIR[kume], satirlar, _AYRAC_ISARETI[kume],
+                               _ALINTI_TEK_TUMCE[kume], bitisik, _BOSLUKTA_BITER[kume],
+                               _AYRAC_TUMCESI[kume], adlar, _KISALTMA_EKI[kume])
+    return tuple(sinirlar), acik, acilislar, paragraflar
+
+
+def kural_cumle_sayisi(surface_tokens: list[str], lang: str, metin: str | None,
+                       kume: str) -> int:
+    """``kume`` kuralıyla tümce sayısı; ``cumle_sayisi`` ile aynı sayım, saklanan sınırlardan."""
+    sinirlar, acik, _, _ = _kural_sinirlari(tuple(surface_tokens), lang, metin, kume)
+    return len(sinirlar) + (1 if acik else 0)
+
+
 def kural_cumleleri(surface_tokens: list[str], lang: str,
                     metin: str | None = None, kume: str = VARSAYILAN_KURAL) -> list[list[str]]:
     """Genel kuralla cümle listesi; birleştirilince ``surface_tokens``'i verir.
@@ -981,17 +1014,7 @@ def kural_cumleleri(surface_tokens: list[str], lang: str,
     tümce; ``_BOSLUKTA_BITER``).
     Sınır hiç yoksa tek cümledir; boş girdi için ``[]``.
     """
-    acilislar, paragraflar, satirlar, bitisik = (
-        _metin_bilgisi(metin, surface_tokens) if metin is not None
-        else (frozenset(), frozenset(), frozenset(), frozenset()))
-    adlar = _ad_tokenlari(metin, surface_tokens, lang, _AYRAC_ISARETI[kume], acilislar,
-                          paragraflar, satirlar, bitisik)
-    sinirlar, _ = _sinirlar(surface_tokens, _CUMLE_SONU[kume], lang,
-                            _CUMLE_KOSULLU[kume], _DOGRUDAN_KONUSMA[kume],
-                            _KUCUK_HARF_SURER[kume], acilislar, paragraflar,
-                            _PARAGRAF_BITIRIR[kume], satirlar, _AYRAC_ISARETI[kume],
-                            _ALINTI_TEK_TUMCE[kume], bitisik, _BOSLUKTA_BITER[kume],
-                            _AYRAC_TUMCESI[kume], adlar, _KISALTMA_EKI[kume])
+    sinirlar, _, acilislar, paragraflar = _kural_sinirlari(tuple(surface_tokens), lang, metin, kume)
     n = len(surface_tokens)
     cumleler: list[list[str]] = []
     bas = 0

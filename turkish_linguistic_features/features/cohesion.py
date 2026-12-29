@@ -161,7 +161,12 @@ def _berturk() -> tuple[Any, Any] | None:
 
 def berturk_benzerligi(girdiler: Sequence[str]) -> float:
     """Art arda gelen tümcelerin BERTurk [CLS] kosinüs benzerliğinin ortalaması; model ya da
-    paket yoksa NaN (uyarıyla). En çok 512 parça, fazlası kesilir."""
+    paket yoksa NaN (uyarıyla). En çok 512 parça, fazlası kesilir.
+
+    Tümceler modele uzunluk sırasıyla verilir: bir yığındaki kısa tümceler en uzununun boyuna
+    kadar doldurulduğu için boşa hesap azalır. Vektörler benzerlikten önce metin sırasına döner
+    (2026-12-29, Efe).
+    """
     if len(girdiler) < 2:
         return math.nan
     yuklu = _berturk()
@@ -170,13 +175,16 @@ def berturk_benzerligi(girdiler: Sequence[str]) -> float:
     import torch
 
     tok, model = yuklu
-    vektorler = []
+    sira = sorted(range(len(girdiler)), key=lambda i: len(girdiler[i]))
+    vektorler: list[Any] = [None] * len(girdiler)
     with torch.inference_mode():
-        for a in range(0, len(girdiler), _YIGIN):
-            kodlu = tok(list(girdiler[a:a + _YIGIN]), padding=True, truncation=True,
+        for a in range(0, len(sira), _YIGIN):
+            yigin = sira[a:a + _YIGIN]
+            kodlu = tok([girdiler[i] for i in yigin], padding=True, truncation=True,
                         max_length=_EN_COK_PARCA, return_tensors="pt")
-            vektorler.append(model(**kodlu).last_hidden_state[:, 0])
-    v = torch.nn.functional.normalize(torch.cat(vektorler), dim=1)
+            for i, vektor in zip(yigin, model(**kodlu).last_hidden_state[:, 0], strict=True):
+                vektorler[i] = vektor
+    v = torch.nn.functional.normalize(torch.stack(vektorler), dim=1)
     return float((v[:-1] * v[1:]).sum(dim=1).mean())
 
 

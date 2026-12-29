@@ -1,12 +1,14 @@
 """Ses ve yazı örüntüleri: ünlü oranları ile büyük ve küçük ünlü uyumu.
 
-Bu modül ``phonological`` grubunun 17 anahtarını üretir (İngilizcede ünlü uyumu yok, 15):
+Bu modül ``phonological`` grubunun 19 anahtarını üretir (İngilizcede ünlü uyumu ile açık ve kapalı
+seslem oranı yok, 15):
 
 - T09 (8): ``vowel_ratio`` · ``front_vowel_ratio`` · ``back_vowel_ratio`` ·
   ``vowel_count`` · ``consonant_count`` · ``consonant_ratio`` (2026-12-04, Efe) ·
   ``harmony_fronting_ratio`` · ``harmony_rounding_ratio``
 - T10 (9): ``syllable_count`` · ``syllable_mean`` · ``syllable_1_ratio`` … ``syllable_5_ratio`` ·
   ``syllable_6plus_ratio`` · ``sent_syllable_mean``
+- ``open_syllable_ratio`` · ``closed_syllable_ratio`` (2026-12-29, Efe), yalnız Türkçede
 
 T10'un ``hece_say`` / ``birim_hecesi`` fonksiyonları T13'ün Türkçe okunabilirlik
 formüllerinin de hece sayacıdır (K11: tek sayaç).
@@ -233,11 +235,40 @@ def _syllabify_tr(word: str) -> list[str]:
     return heceler
 
 
+def open_closed_syllable_ratios(birimler: list[str]) -> dict[str, float]:
+    """Ünlüyle biten (açık) ve ünsüzle biten (kapalı) hecelerin oranı; yalnız Türkçe (2026-12-29, Efe).
+
+    Hece sınırı Göksel & Kerslake (2005) s. xl'deki gibidir (``_syllabify_tr``): ünlüden önceki
+    ünsüz o ünlünün hecesine girer, ``ğ`` ünsüzdür, kelime başındaki öbek bölünmez. Kesme
+    işareti atılır (``Ahmet'in`` → Ah-me-tin), tireli kelimenin parçaları ayrı bölünür. Rakamlı
+    birim ve harf harf ya da açılımıyla okunan kısaltma sayılmaz; hece yoksa ikisi de NaN. Bütün
+    heceler tek havuzda sayılır, iki oranın toplamı 1'dir.
+    """
+    acik = toplam = 0
+    for birim in birimler:
+        birim = _KESME_BENZERI.sub("'", birim)
+        kok, _, ek = birim.partition("'")
+        if (any(c.isdigit() for c in birim) or kok in _KISALTMA_HECESI or okunus(kok) is not None
+                or (len(kok) > 1 and not _unlu_sayisi(kok))):
+            continue
+        for parca in _HARF_DIZISI.findall(kok + ek.replace("'", "")):
+            if not _unlu_sayisi(parca):
+                continue
+            for hece in _syllabify_tr(parca):
+                toplam += 1
+                acik += _unlu_sayisi(hece[-1])
+    if toplam == 0:
+        return {"open_syllable_ratio": math.nan, "closed_syllable_ratio": math.nan}
+    return {"open_syllable_ratio": round(acik / toplam, 5),
+            "closed_syllable_ratio": round((toplam - acik) / toplam, 5)}
+
+
 def _unlu_sayisi(metin: str) -> int:
     return sum(1 for c in _kucuk_harf(metin, "tr") if c in _TR_HECE_UNLULERI)
 
 
 # A number glued to letters: "3kg", "100m", "3G", "2li" (2026-10-01, Efe).
+_HARF_DIZISI = re.compile(r"[^\W\d_]+")
 _NUMBER_LETTERS = re.compile(r"(\d+(?:,\d+)?)([^\W\d_]+)")
 
 
@@ -262,6 +293,33 @@ _KISALTMA_HECESI = {
     "TMO": 3, "EGM": 3, "İHD": 3, "IOC": 3, "ÖDP": 3, "ALS": 3, "EYT": 3, "TMMOB": 3,
     "TPAO": 4, "TİHK": 4, "İETT": 4, "EPDK": 4, "CSKA": 4,
 }
+
+
+# English abbreviations with a vowel that are read letter by letter (CEO, UK). The rest are read as
+# words (NATO). Each entry was checked one by one; those with a second reading in use (RAF, URL,
+# LED, UFO, MEP, FCA, OSCE) and those written like a word or a name (LA, AD, NYC) are left out
+# (2026-12-29, Efe).
+_EN_KISALTMALAR = frozenset(
+    # countries, institutions
+    "UK EU US UN UAE USSR EC EEA IRA DUP USAF FBI CBI IMF WTO OECD EPA FDA IOC IOM USDA FCO FCDO "
+    "OBR ONS NAO ECJ ECHR UNHCR TUC BMA MOD "
+    # business, technology
+    "CEO COO CFO NGO SME IPO ATM VIP CPI CMA EMI RCA IBM API CPU USB ISBN AI "
+    # science, education
+    "ID IQ HIV RNA MRI IVF PPE GPA IEEE GCSE DIY MBA UCLA USC NYU "
+    # sport, media, other
+    "NBA WNBA ABC ITV HBO ESPN AFC AFL FA UFC WWE FIA BAE MBE OBE CBE BCE".split())
+_EN_COGUL = re.compile(r"([A-Z]{2,})s")
+
+
+def _en_kisaltma_hecesi(kelime: str) -> int | None:
+    """Harf harf okunan İngilizce kısaltmanın hecesi, değilse ``None``. Çoğul ``-s`` hece eklemez
+    (``MPs`` → 2, ``CEOs`` → 3)."""
+    cogul = _EN_COGUL.fullmatch(kelime)
+    govde = cogul.group(1) if cogul else kelime
+    if govde in _EN_KISALTMALAR or (govde.isupper() and not any(c in "AEIOUY" for c in govde)):
+        return sum(_harf_hecesi(c, "en") for c in govde)
+    return None
 
 
 def _tr_kok_hecesi(kok: str) -> int | None:
@@ -312,7 +370,8 @@ def hece_say(word: str, lang: str = "tr") -> int | None:
       Sayılar okunuşuyla (``1918`` → nineteen eighteen → 4; Kincaid ve ark. 1975,
       2026-09-17, Efe); sıra sayısı ve on yıl da (``80th`` → 3, ``1990s`` → 4). Birim
       kısaltması açılımıyla (``kg`` → kilograms → 3); ünlüsüz, tamamı büyük harfli kısaltma
-      harf harf (``DF`` → 2, ``W`` → 3; 2026-11-29, Efe).
+      harf harf (``DF`` → 2, ``W`` → 3; 2026-11-29, Efe). Ünlülü olup harf harf okunan kısaltma
+      ``_EN_KISALTMALAR`` listesinden (``CEO`` → 3); çoğulu da (``MPs`` → 2; 2026-12-29, Efe).
     """
     _dil_denetle(lang)
     if lang == "en":
@@ -332,8 +391,9 @@ def hece_say(word: str, lang: str = "tr") -> int | None:
             return None
         if yalin.lower() in EN_UNITS:
             return _okunus_hecesi(EN_UNITS[yalin.lower()], "en")
-        if yalin.isupper() and not any(c in "AEIOUY" for c in yalin):
-            return sum(_harf_hecesi(c, "en") for c in yalin)    # letter names: DF, NHS
+        kisaltma = _en_kisaltma_hecesi(yalin)
+        if kisaltma is not None:
+            return kisaltma                                     # letter names: DF, NHS, CEO
         return max(1, int(textstat.syllable_count(yalin)))
     kok, _, ek = word.replace("’", "'").partition("'")
     ek = ek.replace("'", "")

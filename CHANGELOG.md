@@ -8,6 +8,26 @@ against 0.4.0. `FeatureParams(sentence_rule="complex")` is the closest to the ru
 
 ### Added
 
+- **Affix load of words (Turkish):** six new ratios in the `morphological_akana` group.
+  `akana_no_derivation_ratio` and `akana_no_inflection_ratio` give the share of words without
+  a derivational or an inflectional suffix. `akana_suffix_0_ratio`, `akana_suffix_1_ratio`,
+  `akana_suffix_2_ratio` and `akana_suffix_3plus_ratio` give the share of words with 0, 1, 2 and
+  3 or more suffixes. Keys: Turkish 251 → 257.
+- **Reduplication (Turkish):** `akana_full_reduplication_ratio` (`yavaş yavaş`) and
+  `akana_partial_reduplication_ratio` (`bembeyaz`). Keys: Turkish 249 → 251.
+- **m-reduplication (Turkish):** `akana_m_reduplication_ratio` (`kitap mitap`). Keys: Turkish
+  257 → 258.
+- **Object order and clauses:** three new keys in the `syntactic` group. `ov_ratio` gives the share
+  of objects that come before their verb (Liu 2010). `subordinate_clauses_per_sent` and
+  `coordinate_clauses_per_sent` count clauses per sentence. Keys: Turkish 258 → 261, English
+  207 → 210.
+- **Open and closed syllables (Turkish):** `open_syllable_ratio` and `closed_syllable_ratio`, the
+  shares of syllables that end in a vowel and in a consonant. Keys: Turkish 261 → 263.
+- **English abbreviations read letter by letter:** 82 abbreviations with a vowel (`CEO` = 3, `UK` = 2)
+  and plurals (`MPs` = 2). English syllable counts and the formulas that use them change in texts
+  with such abbreviations.
+- **Two limits are now parameters:** `long_word_min_letters` (default 7) for `long_word_ratio`
+  and `rare_word_max_zipf` (default 3.0) for `wordfreq_rare_ratio`. Parameters: 25 → 27.
 - **Person, place and organization names:** a new `entities` group with `entity_density`,
   `entity_person_density`, `entity_place_density`, `entity_org_density` and
   `entity_variety_window` (different names in a moving window of `entity_window` words,
@@ -50,6 +70,8 @@ against 0.4.0. `FeatureParams(sentence_rule="complex")` is the closest to the ru
 
 ### Changed
 
+- **BERTurk similarity is faster:** about a third less time, more on long texts. In rare cases the
+  last decimal of `kalyoncu_coherence` differs.
 - **`[all]` installs every optional package:** it now also installs `torch` and `transformers`
   (about 750 MB). For wordfreq alone, use `[lexical_freq]`.
 - **Kalyoncu's list counts derived words** (`kalyoncu_kl`, so K1–K4 too): rules 2 and 3
@@ -151,8 +173,7 @@ against 0.4.0. `FeatureParams(sentence_rule="complex")` is the closest to the ru
   unchanged): English `hon.`, `a.k.a.`, `cf.`; `no.`, `vol.`, `ca.`, `est.`, `fl.` before a digit;
   `Vol. III`; `Fr.`, `Ste.`, `Sto.` before a capital. Turkish `örn.`, `çev.`; `(ör. Windows)`;
   `sıra no. lu`; `(d. 26 Kasım 1949 – ö. 2010)`.
-- The docstrings of `analyze` and `_extract_features` give the current key counts
-  (Turkish 240, English 202).
+- The docstrings of `analyze` and `_extract_features` give the current key counts.
 
 ## [0.4.0] - 2026-12-13
 

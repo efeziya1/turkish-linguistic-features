@@ -25,9 +25,9 @@ IKI_KELIME = ((0, "PROPN", "nsubj", 1), (1, "VERB", "root", 1), (2, "PUNCT", "pu
 UC_KELIME = ((0, "NOUN", "obl", 2), (1, "NOUN", "obj", 2), (2, "VERB", "root", 2))
 
 
-def test_17_anahtar():
+def test_20_anahtar():
     sonuc = dependency_features((IKI_KELIME,))
-    assert len(sonuc) == 17
+    assert len(sonuc) == 20
     assert {"arc_len_mean", "parse_depth_mean", "head_final_ratio",
             "sentfinal_other_ratio"} <= set(sonuc)
 
@@ -45,6 +45,28 @@ def test_bas_son_orani_bag_havuzu():
     """Bütün bağlar tek havuzda: 2 baş-son + 1 baş-ilk → 2/3; cümle ortalaması 0.5 olurdu."""
     sonuc = dependency_features((UC_KELIME, BAS_ILK))
     assert sonuc["head_final_ratio"] == pytest.approx(2 / 3, abs=1e-5)
+
+
+def test_ov_orani():
+    """Nesnesi eylemden önce 1, sonra 1 → 0.5; nesne yoksa nan (Liu 2010 Tablo 4)."""
+    assert dependency_features((UC_KELIME, BAS_ILK))["ov_ratio"] == 0.5
+    ingilizce = ((0, "PRON", "nsubj", 1), (1, "VERB", "ROOT", 1), (2, "NOUN", "dobj", 1))
+    assert dependency_features((ingilizce,))["ov_ratio"] == 0.0
+    assert math.isnan(dependency_features((IKI_KELIME,))["ov_ratio"])
+
+
+def test_yan_ve_bagli_tumce():
+    """Tümce başına yan tümce ve eylemler arası bağlama; adlar arası conj sayılmaz."""
+    # Gelen çocuk oturdu, kitap ve defter aldı.
+    cumle = ((0, "VERB", "acl", 1), (1, "NOUN", "nsubj", 2), (2, "VERB", "root", 2),
+             (3, "PUNCT", "punct", 7), (4, "NOUN", "obj", 7), (5, "CCONJ", "cc", 6),
+             (6, "NOUN", "conj", 4), (7, "VERB", "conj", 2), (8, "PUNCT", "punct", 2))
+    sonuc = dependency_features((cumle, IKI_KELIME))
+    assert sonuc["subordinate_clauses_per_sent"] == 0.5
+    assert sonuc["coordinate_clauses_per_sent"] == 0.5
+    kosul = ((0, "VERB", "advcl:cond", 1), (1, "VERB", "root", 1))
+    assert dependency_features((kosul,))["subordinate_clauses_per_sent"] == 1.0
+    assert dependency_features((IKI_KELIME,))["subordinate_clauses_per_sent"] == 0.0
 
 
 def test_jing_liu_ornegi_noktalama_atilir():
@@ -115,7 +137,7 @@ def test_yalniz_noktalama_cumlesi_sayilmaz():
 def test_bos_girdi():
     for girdi in ((), (((0, "PUNCT", "punct", 0),),)):
         sonuc = dependency_features(girdi)
-        assert len(sonuc) == 17 and all(math.isnan(v) for v in sonuc.values())
+        assert len(sonuc) == 20 and all(math.isnan(v) for v in sonuc.values())
 
 
 def test_emoji_is_not_a_word_when_the_texts_are_given():

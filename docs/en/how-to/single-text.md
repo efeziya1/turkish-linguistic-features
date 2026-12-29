@@ -20,16 +20,18 @@ values are numbers.
 tr = tlf.analyze(tr_text, lang="tr")
 en = tlf.analyze(en_text, lang="en")
 
-len(tr)   # 251
-len(en)   # 207
+len(tr)   # 263
+len(en)   # 210
 ```
 
-The 44 extra Turkish features come from:
+The 53 extra Turkish features come from:
 
-- **+30** Akana morphological analysis: the `morphological_akana` group (morpheme
+- **+37** Akana morphological analysis: the `morphological_akana` group (morpheme
   chain, case, mood and tense) — Turkish only.
+- **+3** similarity of neighbouring sentences (the `cohesion` group) — Turkish only.
 - **+2** front/back harmony (`harmony_fronting_ratio`) and rounding harmony
   (`harmony_rounding_ratio`) — a property of Turkish; not produced for English.
+- **+2** shares of open (`open_syllable_ratio`) and closed syllables (`closed_syllable_ratio`) — syllable boundaries follow the Turkish rule.
 - **+9** readability: 17 Turkish-only features (the Ateşman, Çetinkaya-Uzun,
   Bezirci-Yılmaz and Dağdeviren-Küçüktepe formulas; the four components of Bezirci-Yılmaz, words of 3, 4, 5
   and 6+ syllables per sentence; Kalyoncu's four formulas and five components),
@@ -42,18 +44,18 @@ coefficients are set from texts in its own language; Ateşman (1997) likewise re
 the coefficients of the Flesch formula from Turkish texts when applying it to Turkish. So
 Flesch is not given for Turkish text, nor Ateşman for English text.
 
-The `phonological` group has 17 features in Turkish and 15 in English.
+The `phonological` group has 19 features in Turkish and 15 in English.
 
 `lang` accepts only `"tr"` and `"en"`. Anything else raises `ValueError`.
 
 ## Ask for specific groups
 
-If you do not need all 251 features, pick groups; the output then carries
+If you do not need all 210 features, pick groups; the output then carries
 only those groups' keys:
 
 ```python
-oz = tlf.analyze(text, lang="tr", groups=["readability", "lexical"])
-len(oz)     # 56
+oz = tlf.analyze(text, lang="en", groups=["readability", "lexical"])
+len(oz)     # 47
 ```
 
 Picking groups hardly changes the speed: most of the time goes to the spaCy and Akana
@@ -67,13 +69,13 @@ The groups and their feature counts in each language:
 |---|---|---|---|---|
 | `lexical` | Lexical richness & frequency | lexical diversity, word frequency and lexical density | 38 | 38 |
 | `chars` | Character frequencies | the share of each letter | 32 | 32 |
-| `morphological_akana` | Morphological features (Akana) | ratios from morpheme analysis | 30 | — |
+| `morphological_akana` | Morphological features (Akana) | ratios from morpheme analysis | 37 | — |
 | `punctuation` | Punctuation & orthography | punctuation, capitals, digits, emoji | 23 | 23 |
 | `morphological` | Morphological features (spaCy) | case, tense, person, aspect, voice | 19 | 19 |
 | `frequency_structure` | Frequency structure | frequency-structure measures based on the h-point, Zipf's law and the law of abbreviation | 19 | 19 |
 | `pos` | Parts of speech | part-of-speech shares and variation | 17 | 17 |
-| `syntactic` | Syntactic features | dependency distance, hierarchical distance, share of head-final dependencies, part of speech of the sentence-final word | 17 | 17 |
-| `phonological` | Phonological features | vowel and consonant distribution, vowel harmony, syllable count | 17 | 15 |
+| `syntactic` | Syntactic features | dependency distance, hierarchical distance, share of head-final dependencies, share of objects before their verb, subordinate and coordinate clauses per sentence, part of speech of the sentence-final word | 20 | 20 |
+| `phonological` | Phonological features | vowel and consonant distribution, vowel harmony, syllable count, shares of open and closed syllables | 19 | 15 |
 | `readability` | Readability | readability formulas and their components | 18 | 9 |
 | `sentence` | Sentence features | sentence count, length and question share | 10 | 10 |
 | `entities` | Named entities | density and variety of person, place and organization names | 5 | 5 |

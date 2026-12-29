@@ -56,6 +56,18 @@ and IMST test sets) the share of head-final dependencies is 0.766 and 0.714. spa
 and 0.785 on the same sentences. So `head_final_ratio` comes out slightly higher than in the
 hand-annotated trees.
 
+The three features that count objects and clauses give these values on the same sentences:
+
+| Feature | BOUN, by hand | BOUN, spaCy | IMST, by hand | IMST, spaCy |
+|---|---|---|---|---|
+| `ov_ratio` | 0.974 | 0.976 | 0.935 | 0.954 |
+| `subordinate_clauses_per_sent` | 0.948 | 0.867 | 0.529 | 0.595 |
+| `coordinate_clauses_per_sent` | 0.179 | 0.163 | 0.135 | 0.143 |
+
+The totals are close, but spaCy is wrong more often on single dependencies. The two clause
+features are not reliable on short texts. `coordinate_clauses_per_sent` counts only links between
+verbs. A coordinate clause whose predicate is a noun or an adjective is not counted.
+
 Words and sentences are counted with the tool's own rules
 ([Concepts](concepts.md#word-and-sentence)).
 `describe_feature(key)["definitions"]["word"]` names the word each feature uses.
@@ -71,7 +83,7 @@ token.
 
 ### Turkish morphology depends on Akana
 
-The 30 features in the `morphological_akana` group, the Turkish lemmas and proper nouns come
+The 37 features in the `morphological_akana` group, the Turkish lemmas and proper nouns come
 from Akana. When a word has several analyses, Akana picks one by looking at the sentence; the
 choice is sometimes wrong: in *Bakan dün geldi* 'the minister came yesterday' `bakan` counts
 as a verbal (bak-an). The named entity recognizer that finds proper nouns also misses some
@@ -82,6 +94,11 @@ When `kalyoncu_kl` checks whether a word is in the list, it tries every Akana an
 word. The check does not look at the context, so some words are tied to the wrong root. For
 example, `süreci` can count as derived from `süre`, and `kuramlar` from `kura`.
 
+`akana_m_reduplication_ratio` recognizes reduplications such as *kitap mitap* 'books and the like'
+from their spelling. It cannot tell apart pairs that fit the same pattern but are not
+reduplications. For example, *etil metil* 'ethyl methyl' is counted. Foreign words in a Turkish
+text, such as *good mood*, are counted too.
+
 Features produced by the morphological analyzers (spaCy and Akana) should be interpreted with
 care. The accuracy of these analyzers is limited. Errors are not spread evenly across
 categories. Some categories may be counted too low, others too high. More accurate results
@@ -89,7 +106,7 @@ need more comprehensive and more accurate analyzers.
 
 ### Most features have no published example
 
-Of the **154 candidate features, 42 were compared with a published example and all matched** (✅). For **112**, no
+Of the **155 candidate features, 43 were compared with a published example and all matched** (✅). For **112**, no
 published example was found in the sources (🔍 open): most sources publish a formula but
 no example of applying it to a text.
 Details: [The verification system](verification.md).
@@ -116,9 +133,19 @@ this tool made. Their citations say so plainly:
   McLaughlin defines.
 - `harmony_rounding_ratio` (Turkish only): the rounding harmony rule is from Göksel &
   Kerslake (2005, §3.1); measuring the share of words that follow it is the tool's decision.
+- `open_syllable_ratio` and `closed_syllable_ratio` (Turkish only): the rule for syllable
+  boundaries is from Göksel & Kerslake (2005, p. xl). Measuring the shares of syllables that end in
+  a vowel and in a consonant is the tool's decision. The two ratios add up to 1.
 - `akana_suffix_bigram_entropy` (Turkish only): Shannon's formula applied to the pairs of
   suffixes within a word. The formula is Shannon's; applying it to suffix pairs is the tool's
   decision.
+- `akana_full_reduplication_ratio`, `akana_partial_reduplication_ratio` and
+  `akana_m_reduplication_ratio` (Turkish only): reduplication is defined as in Göksel & Kerslake
+  (2005, §9.1–9.2). Measuring how often it occurs in a text is the tool's decision.
+- `subordinate_clauses_per_sent` and `coordinate_clauses_per_sent`: the dependency types are from
+  de Marneffe et al. (2021, §3.3). Counting them per sentence is the tool's decision.
+- `entity_variety_window`: different names are counted in a sliding window. The windowing and the
+  window of 100 words are the tool's decision.
 - `brevity_b_window`: the brevity slope of Popescu et al. (2009), averaged over sliding
   windows. The windowing and the window of 500 words are the tool's decision.
 
@@ -137,13 +164,15 @@ sentence count can differ from the text:
 
 - **A sentence starting in lowercase.** In `complex`, a lowercase letter after `?`, `!` or `…` continues
   the sentence. When the author began a new sentence in lowercase, two sentences count as one
-  (`Biliyor musunuz? kavramlar değişti mi, her şey değişiyor.`).
+  (`Did you know? things have changed, nothing is the same.`).
 - **A number after an abbreviation.** A sentence that ends with an abbreviation from the list
   joins the next one when that one begins with a number
-  (`Elma, armut vb. 1999'da fiyatlar arttı.`).
-- **A name after a colon.** In `basic`, a capital after a colon ends the sentence (Kincaid et al. 1975,
-  Çetinkaya 2010, Anderson 1983). The result is the same when a name follows instead of a
-  sentence (`…attention turned to a young officer: Napoleon Bonaparte.` is two sentences).
+  (`We bought apples, pears etc. 1999 was a good year.`).
+- **A name after a colon.** In `basic`, a capital after a colon ends the sentence. The capital-letter
+  condition is the tool's own rule. The tool does not check whether a full sentence follows the
+  colon. It therefore counts two sentences even when only a name follows
+  (`…attention turned to a young officer: Napoleon Bonaparte.`). Kincaid et al. (1975, p.38) count
+  such a case as one sentence.
 - **A name after a closing quote.** A capital after a closing quote ends the sentence. When the
   sentence that reports the speech begins with a name, it counts as two sentences
   (`"Where?" Tom asked.`).
@@ -205,7 +234,10 @@ that look like times (`4.50` lira) are read as times and come out two syllables 
     `w` → dabılyu).
     A capitalized abbreviation with a vowel is read as a word (`NATO` → 2, `YÖK` → 1). Frequent
     abbreviations read letter by letter (`AKP` → 3, `İTÜ` → 2) are counted from a list. Such an
-    abbreviation that is not on the list can come out short.
+    abbreviation that is not on the list can come out short. English has such a list too
+    (`CEO` → 3, `MPs` → 2). Abbreviations with two readings (`RAF`, `URL`) are not on it and count
+    as words. `US` is read as the country (2); the pronoun *us* also counts as 2 in a text written
+    all in capitals.
 
     A number followed by a dot is usually read as an ordinal. When a word or a comma follows the
     dot, the number is read as an ordinal (`3. kat` → üçüncü kat, `2. Dünya Savaşı` → ikinci).
@@ -269,6 +301,10 @@ The measures in the `phonological` group (vowel shares, vowel harmony) are compu
 the letters of the written text, not from phonemes; classes such as front and back vowels
 are letter lists. They do not work with IPA transcription; that is left for later
 versions.
+
+`open_syllable_ratio` and `closed_syllable_ratio` look at the spelling too. `ğ` counts as a consonant, so `dağ` is a closed
+syllable. Loanwords are divided by the same rule (`prog-ram`), although the boundary can differ in
+speech. Words with digits and abbreviations that are spelled out or expanded are not counted.
 
 ### Constants taken from sources were not tested on Turkish
 

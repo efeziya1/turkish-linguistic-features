@@ -14,9 +14,10 @@ Parameters are set with `FeatureParams`; the tool has 27, and you can change all
 ```python
 import turkish_linguistic_features as tlf
 
-metin = "Kapı açıldı. Adam girdi. Yaşlı adam yavaşça içeri girip masaya oturdu."
+text = ("The door opened. A man came in. The old man walked in slowly and sat down at the "
+        "big table by the window.")
 
-oz = tlf.analyze(metin, lang="tr", params=tlf.FeatureParams(short_sent_threshold=10))
+oz = tlf.analyze(text, lang="en", params=tlf.FeatureParams(short_sent_threshold=20))
 print(oz["short_sent_ratio"])
 ```
 
@@ -24,10 +25,10 @@ print(oz["short_sent_ratio"])
 1.0
 ```
 
-The sentences of the text have 2, 2 and 7 words. A short sentence has fewer words than the
-threshold. The default threshold is 5, so two sentences are short and `short_sent_ratio` is
-0.666667. With a threshold of 10 the 7-word sentence is short too. All three sentences are
-short, and the value is 1.0.
+The sentences of the text have 3, 4 and 16 words. A short sentence has fewer words than the
+threshold. The default threshold for English is 9, so two sentences are short and
+`short_sent_ratio` is 0.666667. With a threshold of 20 the 16-word sentence is short too. All
+three sentences are short, and the value is 1.0.
 
 Fields you leave out keep their default values. Only the sentence thresholds have a default that
 depends on the language. These two thresholds were set from sentence lengths in newspaper
@@ -96,10 +97,10 @@ readability sources, `complex` to the grammatical sentence. What the two rules s
 differ is shown with examples in [Concepts](../explanation/concepts.md#sentence).
 
 ```python
-metin = '"Gel!" dedi. Geliyor musun? diye sordu.'
-for kural in ("complex", "basic"):
-    oz = tlf.analyze(metin, lang="tr", params=tlf.FeatureParams(sentence_rule=kural))
-    print(kural, oz["sent_count"])
+text = '"Come here!" she said. Are you coming? she asked.'
+for rule in ("complex", "basic"):
+    oz = tlf.analyze(text, lang="en", params=tlf.FeatureParams(sentence_rule=rule))
+    print(rule, oz["sent_count"])
 ```
 
 ```text

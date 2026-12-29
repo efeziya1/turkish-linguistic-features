@@ -6,7 +6,7 @@ döndürür: ne ölçtüğü, nasıl hesaplandığı, hangi ölçekte olduğu, h
 kadar metin gerektirdiği ve künyesi. Kullanıcı üç ayrı sözlüğe bakmak zorunda
 kalmasın diye tek giriş noktası budur.
 
-Taban şema **TR 249 · EN 207**: 225 statik anahtardan dile özgü olanlar (TR 217, EN 175)
+Taban şema **TR 263 · EN 210**: 239 statik anahtardan dile özgü olanlar (TR 231, EN 178)
 + iki dilde aynı 32 ``char_*``.
 ``custom_ngrams`` istenmedikçe anahtar üretmez, bu yüzden toplama girmez.
 15 grup = 13 statik + 2 önekle eşleşen: ``chars`` (her zaman aynı 32 harf) ve
@@ -103,8 +103,9 @@ STATIC_GROUP_KEYS: dict[str, tuple[str, ...]] = {
         'pronoun_ratio', 'verb_dist_mean', 'activity_ratio', 'posddev', 'posdiv',
     ),
     "syntactic": (
-        'arc_len_mean', 'parse_depth_mean', 'head_final_ratio', 'sentfinal_noun_ratio',
-        'sentfinal_propn_ratio',
+        'arc_len_mean', 'parse_depth_mean', 'head_final_ratio', 'ov_ratio',
+        'subordinate_clauses_per_sent', 'coordinate_clauses_per_sent',
+        'sentfinal_noun_ratio', 'sentfinal_propn_ratio',
         'sentfinal_verb_ratio', 'sentfinal_adj_ratio', 'sentfinal_adv_ratio', 'sentfinal_det_ratio',
         'sentfinal_adp_ratio',
         'sentfinal_intj_ratio', 'sentfinal_cconj_ratio', 'sentfinal_sconj_ratio', 'sentfinal_num_ratio',
@@ -119,7 +120,9 @@ STATIC_GROUP_KEYS: dict[str, tuple[str, ...]] = {
     ),
     "morphological_akana": (
         'akana_agglutination_depth', 'akana_suffix_char_length_ratio', 'akana_suffix_bigram_entropy',
-        'akana_derivational_suffix_ratio', 'akana_verb_suffix_diversity', 'akana_tense_past_def_ratio',
+        'akana_derivational_suffix_ratio', 'akana_no_derivation_ratio', 'akana_no_inflection_ratio',
+        'akana_suffix_0_ratio', 'akana_suffix_1_ratio', 'akana_suffix_2_ratio',
+        'akana_suffix_3plus_ratio', 'akana_verb_suffix_diversity', 'akana_tense_past_def_ratio',
         'akana_tense_past_nar_ratio', 'akana_tense_present_ratio', 'akana_tense_aorist_ratio',
         'akana_tense_prog_ratio', 'akana_tense_future_ratio',
         'akana_negation_ratio', 'akana_passive_ratio',
@@ -131,6 +134,7 @@ STATIC_GROUP_KEYS: dict[str, tuple[str, ...]] = {
         'akana_modal_possibility_ratio',
         'akana_modal_necessity_ratio', 'akana_question_particle_ratio',
         'akana_full_reduplication_ratio', 'akana_partial_reduplication_ratio',
+        'akana_m_reduplication_ratio',
     ),
     "phonological": (
         'vowel_ratio', 'front_vowel_ratio', 'back_vowel_ratio',
@@ -138,7 +142,7 @@ STATIC_GROUP_KEYS: dict[str, tuple[str, ...]] = {
         'harmony_fronting_ratio', 'harmony_rounding_ratio',
         'syllable_count', 'syllable_mean', 'syllable_1_ratio', 'syllable_2_ratio',
         'syllable_3_ratio', 'syllable_4_ratio', 'syllable_5_ratio', 'syllable_6plus_ratio',
-        'sent_syllable_mean',
+        'sent_syllable_mean', 'open_syllable_ratio', 'closed_syllable_ratio',
     ),
     "readability": (
         'bezirci_yilmaz', 'bezirci_h3', 'bezirci_h4', 'bezirci_h5', 'bezirci_h6',
@@ -234,7 +238,9 @@ FEATURE_INPUTS: dict[str, tuple[str, ...]] = {
     # morphological_akana: yineleme biçimbirim okumaz; Akana'nın bütün çözümlemelerinin lemmaları
     # ve kısmi yineleme tanıması ön işlemeden gelir (2026-12-24, Efe).
     "akana_full_reduplication_ratio": ("raw_text", "surface_tokens", "pos_data",
-                                       "sentences_as_tokens", "analysis_lemmas"),
+                                       "analysis_lemmas"),
+    "akana_m_reduplication_ratio": ("raw_text", "surface_tokens", "pos_data",
+                                    "analysis_lemmas"),
     "akana_partial_reduplication_ratio": ("raw_text", "surface_tokens", "pos_data",
                                           "partial_reduplications"),
     # phonological: cümle başına
@@ -276,7 +282,7 @@ GROUP_SCALES: dict[str, str] = {
     "phonological": "ratio_0_1",
     "readability": "score",
     "cohesion": "score",
-    "entities": "ratio_0_1",
+    "entities": "score",            # 1'i aşabilir: tek sözcükte iki ad (Ankara-İstanbul)
     "punctuation": "ratio_0_1",
     "chars": "ratio_0_1",
     "custom_ngrams": "count",
@@ -345,6 +351,8 @@ FEATURE_SCALES: dict[str, str] = {
     "posdiv": "nats",
     # syntactic
     "arc_len_mean": "length",
+    "subordinate_clauses_per_sent": "score",
+    "coordinate_clauses_per_sent": "score",
     "parse_depth_mean": "length",
     # morphological
     "surface_per_lemma": "score",
@@ -540,7 +548,8 @@ def describe_feature(key: str, lang: str | None = None) -> FeatureDescription:
         ölçüsü değildir, saf tanımdır (``punct_variety``, ``lemma_type_count``). Dış
         bir etiket şemasının kategorisini sayan anahtarların künyesi
         ``None`` değildir, şemayı gösterir (``case_loc_ratio`` → UD;
-        ``akana_case_loc_ratio`` → Akana).
+        ``akana_case_loc_ratio`` → Zemberek'in etiket takımı; etiketi Akana
+        verir).
 
     Raises
     ------

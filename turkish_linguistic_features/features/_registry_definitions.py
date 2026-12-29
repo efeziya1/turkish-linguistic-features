@@ -35,7 +35,7 @@ TERM_VALUES: dict[str, frozenset[str]] = {
         "space_unit_numbers_read", "white_space_piece",
     }),
     "type": frozenset({"lowercase_surface", "spacy_lemma", "akana_lemma"}),
-    "syllable": frozenset({"vowel_count", "textstat_cmudict"}),
+    "syllable": frozenset({"vowel_count", "textstat_cmudict", "syllable_split"}),
     "polysyllable": frozenset({"3_plus_syllables"}),
     "letter": frozenset({"unicode_letter", "shared_letter",
                          "akana_surface_letter"}),
@@ -43,7 +43,7 @@ TERM_VALUES: dict[str, frozenset[str]] = {
         "token_string_length", "non_space_character", "raw_character", "sentence_text_character",
         "non_punctuation_character", "lemma_string_length",
     }),
-    "long_word": frozenset({"7_plus_letters", "7_plus_characters"}),
+    "long_word": frozenset({"min_letters", "7_plus_letters", "7_plus_characters"}),
     "paragraph": frozenset({"blank_line"}),
     "mark": frozenset({"ten_mark_types"}),
     "noun": frozenset({"noun_propn"}),
@@ -130,13 +130,17 @@ _AKANA_TAG_KEYS = (
     "akana_modal_possibility_ratio", "akana_modal_necessity_ratio",
     "akana_question_particle_ratio", "akana_verb_suffix_diversity", "akana_suffix_bigram_entropy",
 )
+_AKANA_LOAD = (
+    "akana_no_derivation_ratio", "akana_no_inflection_ratio", "akana_suffix_0_ratio",
+    "akana_suffix_1_ratio", "akana_suffix_2_ratio", "akana_suffix_3plus_ratio",
+)
 _AKANA_WORD = (
     "akana_agglutination_depth", "akana_suffix_char_length_ratio", "akana_suffix_bigram_entropy",
     "akana_derivational_suffix_ratio", "akana_plural_ratio", "akana_possessive_ratio",
     "akana_case_acc_ratio", "akana_case_dat_ratio",
     "akana_case_loc_ratio", "akana_case_abl_ratio", "akana_case_gen_ratio", "akana_case_ins_ratio",
     "akana_question_particle_ratio",
-)
+) + _AKANA_LOAD
 
 
 def _hepsi(deger: str, anahtarlar: tuple[str, ...]) -> dict[str, str | None]:
@@ -157,6 +161,7 @@ FEATURE_SENTENCE: dict[str, str | None] = {
     "flesch_reading_ease": "kincaid", "flesch_kincaid_grade": "kincaid", "smog": "default",
     "ari": "default", "coleman_liau": "default", "lix": "default", "rix": "anderson",
     "akana_full_reduplication_ratio": "default",
+    "akana_m_reduplication_ratio": "default",
     **dict.fromkeys(("kalyoncu_kco", "kalyoncu_yco", "kalyoncu_ocu", "kalyoncu_k1", "kalyoncu_k2",
                      "kalyoncu_k3", "kalyoncu_k4"), "default"),
 }
@@ -177,7 +182,8 @@ FEATURE_WORD: dict[str, str | None] = {
     "sent_len_char_mean": None,
     "sent_count": None,
     **_hepsi("space_unit", ("para_len_mean", "harmony_fronting_ratio", "harmony_rounding_ratio",
-                            "uppercase_ratio", "all_caps_word_ratio", "emoji_ratio")),
+                            "open_syllable_ratio", "closed_syllable_ratio", "uppercase_ratio",
+                            "all_caps_word_ratio", "emoji_ratio")),
     **_hepsi("space_unit", _SYLLABLE_PHONETIC),
     **_hepsi("space_unit_with_symbols", ("cetinkaya_uzun", "flesch_reading_ease",
                                          "flesch_kincaid_grade", "ari")),
@@ -188,7 +194,8 @@ FEATURE_WORD: dict[str, str | None] = {
     "rix": "white_space_piece",
     # Yineleme oranları: payda varsayılan sözcük (2026-12-24, Efe).
     **_hepsi("space_unit", ("akana_full_reduplication_ratio",
-                            "akana_partial_reduplication_ratio")),
+                            "akana_partial_reduplication_ratio",
+                            "akana_m_reduplication_ratio")),
 }
 
 # ── öteki terimler: (grup tablosu, öznitelik tablosu) ─────────────────
@@ -218,8 +225,9 @@ TERMS: dict[str, tuple[dict[str, str | None], dict[str, str | None]]] = {
          # Kaynak tür tanımı vermiyor; büyük-küçük harf bilerek ayrı sayılmıyor (2026-12-22, Efe).
          "dagdeviren_kucuktepe": "lowercase_surface"},
     ),
-    "syllable": ({}, _hepsi(PER_LANGUAGE, _SYLLABLE_PHONETIC + _SYLLABLE_READABILITY
-                            + ("brevity_b", "brevity_b_window"))),
+    "syllable": ({}, {**_hepsi("syllable_split", ("open_syllable_ratio", "closed_syllable_ratio")),
+                      **_hepsi(PER_LANGUAGE, _SYLLABLE_PHONETIC + _SYLLABLE_READABILITY
+                               + ("brevity_b", "brevity_b_window"))}),
     "polysyllable": ({}, _hepsi("3_plus_syllables", ("smog", "polysyllabic_word_ratio"))),
     "letter": (
         {"chars": "shared_letter"},
@@ -238,7 +246,7 @@ TERMS: dict[str, tuple[dict[str, str | None], dict[str, str | None]]] = {
         "sent_len_char_mean": "sentence_text_character",
         "rix": "non_punctuation_character",
     }),
-    "long_word": ({}, {**_hepsi("7_plus_letters", ("lix", "long_word_ratio")),
+    "long_word": ({}, {"long_word_ratio": "min_letters", "lix": "7_plus_letters",
                        "rix": "7_plus_characters"}),
     "paragraph": ({}, _hepsi("blank_line", ("para_count", "para_len_mean",
                                              "sents_per_para_mean"))),
@@ -257,7 +265,7 @@ TERMS: dict[str, tuple[dict[str, str | None], dict[str, str | None]]] = {
         "secondary_thematic_concentration"))),
     "suffix": ({}, _hepsi("akana_visible_suffix", (
         "akana_agglutination_depth", "akana_suffix_char_length_ratio", "akana_suffix_bigram_entropy",
-        "akana_derivational_suffix_ratio", "akana_verb_suffix_diversity"))),
+        "akana_derivational_suffix_ratio", "akana_verb_suffix_diversity") + _AKANA_LOAD)),
     "pos_tag": (
         {"pos": "spacy_upos", "custom_ngrams": "spacy_upos"},
         _hepsi("spacy_upos", _POS_TAG_KEYS + ("kalyoncu_kl", "kalyoncu_k1", "kalyoncu_k2",
@@ -265,7 +273,9 @@ TERMS: dict[str, tuple[dict[str, str | None], dict[str, str | None]]] = {
     ),
     "morph_feature": ({"morphological": "spacy_morph"}, {"surface_per_lemma": None}),
     "dependency": ({}, _hepsi("spacy_head", ("arc_len_mean", "parse_depth_mean",
-                                             "head_final_ratio"))),
+                                             "head_final_ratio", "ov_ratio",
+                                             "subordinate_clauses_per_sent",
+                                             "coordinate_clauses_per_sent"))),
     "zipf_score": ({}, _hepsi("wordfreq_zipf", ("wordfreq_mean", "wordfreq_rare_ratio"))),
     "akana_tag": ({}, _hepsi("akana_tag", _AKANA_TAG_KEYS)),
     "entity": ({"entities": PER_LANGUAGE}, {}),

@@ -140,6 +140,8 @@ def facts() -> dict[str, float]:
         f["public_names"] = len(tlf.__all__)
         f["readability_lexical"] = len(tlf.analyze("Kısa bir tümce. " * 5,
                                                    groups=["readability", "lexical"]))
+        f["en_readability_lexical"] = len(tlf.analyze("A short sentence. " * 5, lang="en",
+                                                      groups=["readability", "lexical"]))
         f["tr_short_nan"] = sum(math.isnan(v) for v in tlf.analyze("Kısa bir tümce.").values())
         f["en_short_nan"] = sum(math.isnan(v) for v in
                                 tlf.analyze("A short sentence.", lang="en").values())
@@ -219,14 +221,14 @@ CLAIMS = [
                                       r"features in Turkish and (?P<en_group_phonological>\d+) "
                                       r"in English"),
     ("docs/tr/nasil/tek-metin.md", r"(?P<tr_keys>\d+) özniteliğin hepsi gerekmiyorsa"),
-    ("docs/en/how-to/single-text.md", r"all (?P<tr_keys>\d+) features, pick groups"),
+    ("docs/en/how-to/single-text.md", r"all (?P<en_keys>\d+) features, pick groups"),
     ("docs/tr/nasil/tek-metin.md", r"\"lexical\"\]\)\nlen\(oz\)\s+# (?P<readability_lexical>\d+)"),
     ("docs/en/how-to/single-text.md", r"\"lexical\"\]\)\nlen\(oz\)\s+# "
-                                      r"(?P<readability_lexical>\d+)"),
+                                      r"(?P<en_readability_lexical>\d+)"),
     ("docs/tr/nasil/korpus.md", r"(?P<tr_csv_columns>\d+) sütun\. İlk üç sütun[^.]*\.\s+Kalan\s+"
                                 r"(?P<tr_keys>\d+) sütun"),
-    ("docs/en/how-to/corpus.md", r"(?P<tr_csv_columns>\d+) columns\. The first three[^.]*\.\s+"
-                                 r"The other (?P<tr_keys>\d+) are"),
+    ("docs/en/how-to/corpus.md", r"(?P<en_csv_columns>\d+) columns\. The first three[^.]*\.\s+"
+                                 r"The other (?P<en_keys>\d+) are"),
     ("docs/tr/nasil/kunye.md", r"Türkçedeki (?P<tr_keys>\d+) anahtarın \*\*(?P<tr_uncited>\d+)'"),
     ("docs/en/how-to/citations.md", r"\*\*(?P<tr_uncited>\d+) of the (?P<tr_keys>\d+)\*\* Turkish "
                                     r"keys"),

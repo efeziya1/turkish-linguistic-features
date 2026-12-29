@@ -54,6 +54,9 @@ DEFINITION_INFO: dict[tuple[str, str], tuple[str, str]] = {
     # ── syllable (per language) ──
     ("syllable", "vowel_count"): ("tlf",
         "Number of vowels (TDK rule); numbers and listed abbreviations counted as read aloud."),
+    ("syllable", "syllable_split"): ("tlf",
+        "A consonant before a vowel starts the syllable (ki-tap); words with digits and "
+        "abbreviations read by letter are left out."),
     ("syllable", "textstat_cmudict"): ("textstat",
         "textstat.syllable_count (at least 1); numbers counted as read aloud; needs NLTK's cmudict."),
     # ── polysyllable ──
@@ -82,6 +85,8 @@ DEFINITION_INFO: dict[tuple[str, str], tuple[str, str]] = {
     ("character", "sentence_text_character"): ("tlf",
         "Characters of the sentence as written; edge whitespace dropped, whitespace runs count as one."),
     # ── long_word ──
+    ("long_word", "min_letters"): ("tlf",
+        "A word with at least long_word_min_letters letters (default 7)."),
     ("long_word", "7_plus_letters"): ("tlf",
         "A word with seven or more letters (Björnsson 1968)."),
     ("long_word", "7_plus_characters"): ("tlf",

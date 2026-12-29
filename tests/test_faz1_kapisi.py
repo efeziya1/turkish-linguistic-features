@@ -82,6 +82,7 @@ DURUMLAR: dict[str, tuple[tuple, tuple]] = {
     "phonetic.syllable_count": (([],), (["ev"],)),
     "phonetic.syllable_count_stats": (([],), (["ev"],)),
     "phonetic.syllable_length_distribution": (([],), (["ev"],)),
+    "phonetic.open_closed_syllable_ratios": (([],), (["ev"],)),
     "phonetic.vowel_harmony_ratios": (([],), (["ev"],)),
     "phonetic.vowel_ratios": (("",), ("ev",)),
     "punctuation.all_caps_word_ratio": (([],), (["EV"],)),
@@ -106,6 +107,7 @@ DURUMLAR: dict[str, tuple[tuple, tuple]] = {
     "words.kelime_birimleri": (("", "tr"), ("ev", "tr")),
     "words.sentence_groups": (("", [], []), ("Ev.", [["Ev", "."]], [("Ev", True, 0, 3)])),
     "words.strip_word_edges": (("",), ("ev.",)),
+    "sentences.kural_cumle_sayisi": (([], "tr", "", "basic"), (["Ev", "."], "tr", "Ev.", "basic")),
     "sentences.kural_cumleleri": (([], "tr"), (["Ev", "."], "tr")),
     "sentences.duz_tirnak_acilislari": (("", []), ('"Ev', ['"', "Ev"])),
     "readability.turkish_readability_formulas": (("", []), ("Ev.", ["Ev", "."])),
@@ -130,7 +132,8 @@ for _ad in ("akana_agglutination_depth", "case_suffix_ratios", "akana_derivation
             "modal_suffix_ratios", "mood_suffix_ratios", "akana_negation_ratio", "akana_passive_ratio",
             "akana_plural_ratio", "akana_possessive_ratio", "akana_question_particle_ratio",
             "akana_suffix_char_length_ratio",
-            "suffix_ngrams", "tense_ratios", "akana_verb_suffix_diversity", "akana_morfoloji"):
+            "suffix_ngrams", "suffix_load_ratios", "tense_ratios", "akana_verb_suffix_diversity",
+            "akana_morfoloji"):
     DURUMLAR[f"morphological.{_ad}"] = (([], []), (ZEYREK_EV, POS_EV))
 
 

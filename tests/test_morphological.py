@@ -18,6 +18,7 @@ from turkish_linguistic_features.features.morphological import (
     modal_suffix_ratios,
     mood_suffix_ratios,
     spacy_morph_ratios,
+    suffix_load_ratios,
     suffix_ngrams,
     surface_per_lemma,
     tense_ratios,
@@ -317,6 +318,21 @@ def test_yapim_eki_orani_akana_isareti():
     assert math.isnan(akana_derivational_suffix_ratio(*_z(EV))["akana_derivational_suffix_ratio"])
 
 
+def test_ek_yuku_oranlari():
+    """kitaplarımızda 3 çekim eki, yazıldı 1 yapım + 1 çekim, yazılan 2 yapım, ev eksiz."""
+    s = suffix_load_ratios(*_z(KITAPLARIMIZDA, YAZILDI, YAZILAN, EV, BILINMEYEN, NOKTA))
+    assert s == {"akana_no_derivation_ratio": 0.5, "akana_no_inflection_ratio": 0.5,
+                 "akana_suffix_0_ratio": 0.25, "akana_suffix_1_ratio": 0.0,
+                 "akana_suffix_2_ratio": 0.5, "akana_suffix_3plus_ratio": 0.25}
+
+
+def test_ek_yuku_gorunmeyen_ek_sayilmaz():
+    """evdeydi: de + ydi görünür; görünmeyen Zero türetmesi yapım eki sayılmaz."""
+    s = suffix_load_ratios(*_z(EVDEYDI))
+    assert s["akana_no_derivation_ratio"] == 1.0
+    assert s["akana_suffix_2_ratio"] == 1.0
+
+
 def test_ek_bigram_entropisi():
     """kitaplarımızda: (A3pl,P1pl), (P1pl,Loc) eşit → ln 2 nat (1 bit); tek desen 0."""
     assert suffix_ngrams(*_z(KITAPLARIMIZDA))["akana_suffix_bigram_entropy"] == round(math.log(2), 5)
@@ -365,14 +381,14 @@ def test_fiil_eki_cesitliligi_gecersiz_ayar_hata(ayar):
         akana_verb_suffix_diversity(*_z(*([GELMEDIM] * 10)), FeatureParams(**ayar))
 
 
-def test_akana_morfoloji_28_anahtar():
-    assert len(akana_morfoloji(*_z(KITAPLARIMIZDA, GELMEDIM))) == 28
+def test_akana_morfoloji_34_anahtar():
+    assert len(akana_morfoloji(*_z(KITAPLARIMIZDA, GELMEDIM))) == 34
 
 
 def test_bos_morfem_listesi():
-    """Boş girdi → 28'i de NaN (K4)."""
+    """Boş girdi → 34'ü de NaN (K4)."""
     sonuc = akana_morfoloji([], [])
-    assert len(sonuc) == 28 and all(math.isnan(v) for v in sonuc.values())
+    assert len(sonuc) == 34 and all(math.isnan(v) for v in sonuc.values())
 
 
 def test_akana_hizasiz_girdi_hata():

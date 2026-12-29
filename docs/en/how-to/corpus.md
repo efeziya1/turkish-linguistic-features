@@ -65,7 +65,7 @@ it stopped at.
 ```python
 import turkish_linguistic_features as tlf
 
-rows = tlf.analyze_corpus("corpus/", lang="tr")
+rows = tlf.analyze_corpus("corpus/", lang="en")
 tlf.save_csv(rows, "features.csv")
 ```
 
@@ -77,8 +77,8 @@ this folder too. To save it elsewhere, give the full path:
 
 ## What comes out
 
-One row per file: 3 rows, 254 columns. The first three columns say which text the row
-belongs to. The other 251 are the features:
+One row per file: 3 rows, 213 columns. The first three columns say which text the row
+belongs to. The other 210 are the features:
 
 ```text
 label=author_a  source=text1     segment_id=0  ttr=1.0
@@ -104,7 +104,7 @@ label,source,segment_id,features...
 the run has got:
 
 ```python
-rows = tlf.analyze_corpus("corpus/", lang="tr", show_progress=True)
+rows = tlf.analyze_corpus("corpus/", lang="en", show_progress=True)
 ```
 
 ```text
@@ -122,7 +122,7 @@ name (`source`). If the texts are split into segments, the segment number follow
 of the table. For example, in a folder `one_file/` holding a single 648-word file:
 
 ```python
-rows = tlf.analyze_corpus("one_file/", lang="tr", segment_size=200)
+rows = tlf.analyze_corpus("one_file/", lang="en", segment_size=200)
 print(len(rows))
 ```
 

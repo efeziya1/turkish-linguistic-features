@@ -14,6 +14,7 @@ from __future__ import annotations
 import re
 from bisect import bisect_right
 from collections.abc import Sequence
+from functools import lru_cache
 
 import regex
 
@@ -85,6 +86,13 @@ def word_units(raw_text: str, lang: str) -> list[tuple[str, bool, int, int]]:
     either, and misspellings are not corrected (2026-12-16, Efe).
     """
     _dil_denetle(lang)
+    return list(_word_units(raw_text, lang))
+
+
+@lru_cache(maxsize=2)
+def _word_units(raw_text: str, lang: str) -> tuple[tuple[str, bool, int, int], ...]:
+    """``word_units``' reading. One analysis asks for the same text several times, so the last
+    two results are kept (2026-12-29, Efe)."""
     semboller = SEMBOLLER[lang]
     parcalar = [(m.group(), m.start(), m.end()) for m in re.finditer(r"\S+", raw_text)]
     out: list[tuple[str, bool, int, int]] = []
@@ -112,7 +120,7 @@ def word_units(raw_text: str, lang: str) -> list[tuple[str, bool, int, int]]:
             out.append((birim, True, bas, son))
         elif all(c in semboller for c in birim):
             out.append((birim, False, bas, son))
-    return out
+    return tuple(out)
 
 
 # Words before a number that is a quantity, never an ordinal: ``yüzde 26.``, ``372 bin 262.``,

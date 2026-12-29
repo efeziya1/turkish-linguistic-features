@@ -126,7 +126,7 @@ def _dil_notu() -> str:
          for g in ("phonological", "readability") for d in ("tr", "en")}
     tr_r, en_r = k["readability", "tr"], k["readability", "en"]
     return (f"`phonological` has {len(k['phonological', 'tr'])} keys in Turkish and "
-            f"{len(k['phonological', 'en'])} in English (no vowel harmony); `readability` has "
+            f"{len(k['phonological', 'en'])} in English (no vowel harmony or open and closed syllables); `readability` has "
             f"{len(tr_r)} keys in Turkish and {len(en_r)} in English ({len(tr_r - en_r)} "
             f"Turkish-only, {len(en_r - tr_r)} English-only, {len(tr_r & en_r)} shared).")
 
@@ -144,7 +144,7 @@ def uret() -> str:
         else:
             sayi = str(n)
         p.append(f"| `{g}` | {sayi} | {etiket} |\n")
-    p.append("\n`morphological_akana` is produced for Turkish only. " + _dil_notu() + "\n\n")
+    p.append("\n`morphological_akana` and `cohesion` are produced for Turkish only. " + _dil_notu() + "\n\n")
 
     for g, etiket in GROUP_LABELS.items():
         anahtarlar = STATIC_GROUP_KEYS.get(g, ())

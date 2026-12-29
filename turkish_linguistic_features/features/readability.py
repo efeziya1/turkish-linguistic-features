@@ -56,6 +56,7 @@ from ..units.sentences import (
     _PARAGRAF_BITIRIR,
     VARSAYILAN_KURAL,
     cumle_sayisi,
+    kural_cumle_sayisi,
 )
 from ..units.words import kelime_birimleri
 from .lexical import _harf_sayilabilir
@@ -88,7 +89,10 @@ def _sayim(surface_tokens: list[str], kume: str, lang: str, metin: str | None = 
     """Adlandırılmış kuralla cümle sayısı (``_CUMLE_SONU`` + ``_CUMLE_KOSULLU``,
     ``_DOGRUDAN_KONUSMA``, ``_KUCUK_HARF_SURER``, ``_PARAGRAF_BITIRIR``, ``_AYRAC_ISARETI``,
     ``_AYRAC_TUMCESI``, ``_ALINTI_TEK_TUMCE``, ``_BOSLUKTA_BITER``, ``_KISALTMA_EKI``). ``metin`` düz
-    tırnakların yönü, paragraf sınırları ve boşluk birimleri için."""
+    tırnakların yönü, paragraf sınırları ve boşluk birimleri için. ``metin`` verildiyse genel
+    kuralın saklanan sınırları kullanılır (``kural_cumle_sayisi``)."""
+    if metin is not None:
+        return kural_cumle_sayisi(surface_tokens, lang, metin, kume)
     return cumle_sayisi(surface_tokens, _CUMLE_SONU[kume], lang, _CUMLE_KOSULLU[kume],
                         _DOGRUDAN_KONUSMA[kume], _KUCUK_HARF_SURER[kume], metin,
                         _PARAGRAF_BITIRIR[kume], ayrac_isareti=_AYRAC_ISARETI[kume],

@@ -50,8 +50,8 @@ def test_grup_sayilari():
 
 
 def test_statik_anahtar_sayisi():
-    """Statik anahtar sayısı (taban şema TR 251, EN 207, 32 `char_*` ile)."""
-    assert len(TUM_STATIK) == 227
+    """Statik anahtar sayısı (taban şema TR 263, EN 210, 32 `char_*` ile)."""
+    assert len(TUM_STATIK) == 239
 
 
 def test_anahtarlar_gruplar_arasi_tekrarlanmaz():
@@ -558,6 +558,8 @@ def test_definitions_formulde_gecen_terim_kayitli(anahtar):
 @pytest.mark.parametrize("anahtar, beklenen", [
     ("sent_len_mean", {"sentence": "default", "word": "space_unit"}),
     ("arc_len_mean", {"sentence": "spacy_parser", "word": "pos_token", "dependency": "spacy_head"}),
+    ("long_word_ratio", {"word": "space_unit", "letter": "unicode_letter",
+                         "long_word": "min_letters"}),
     ("sents_per_para_mean", {"sentence": "default", "paragraph": "blank_line"}),
     ("cetinkaya_uzun", {"sentence": "cetinkaya", "word": "space_unit_with_symbols",
                         "syllable": "vowel_count"}),

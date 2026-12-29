@@ -145,6 +145,9 @@ FEATURE_DESCRIPTIONS: dict[str, str] = {
     'arc_len_mean': 'mean dependency distance (MDD2)',
     'parse_depth_mean': 'mean hierarchical distance (MHD2)',
     'head_final_ratio': 'share of head-final dependencies (dependent before its head)',
+    'ov_ratio': 'share of objects that come before their verb',
+    'subordinate_clauses_per_sent': 'subordinate clauses per sentence',
+    'coordinate_clauses_per_sent': 'coordinate clauses per sentence',
     'sentfinal_noun_ratio': 'share of sentences ending in a NOUN',
     'sentfinal_propn_ratio': 'share of sentences ending in a PROPN',
     'sentfinal_verb_ratio': 'share of sentences ending in a VERB',
@@ -184,6 +187,12 @@ FEATURE_DESCRIPTIONS: dict[str, str] = {
     'akana_suffix_char_length_ratio': 'share of word letters in suffixes',
     'akana_suffix_bigram_entropy': 'variety of suffix sequences',
     'akana_derivational_suffix_ratio': 'share of derivational suffixes',
+    'akana_no_derivation_ratio': 'share of words without a derivational suffix',
+    'akana_no_inflection_ratio': 'share of words without an inflectional suffix',
+    'akana_suffix_0_ratio': 'share of words without a suffix',
+    'akana_suffix_1_ratio': 'share of words with 1 suffix',
+    'akana_suffix_2_ratio': 'share of words with 2 suffixes',
+    'akana_suffix_3plus_ratio': 'share of words with 3 or more suffixes',
     'akana_verb_suffix_diversity': 'suffix variety on verbs',
     'akana_tense_past_def_ratio': 'share of verbs in the definite past (-DI)',
     'akana_tense_past_nar_ratio': 'share of verbs in the reported past (-mIş)',
@@ -207,6 +216,7 @@ FEATURE_DESCRIPTIONS: dict[str, str] = {
     'akana_question_particle_ratio': 'share of question particles',
     'akana_full_reduplication_ratio': 'share of full reduplications (yavaş yavaş, el ele)',
     'akana_partial_reduplication_ratio': 'share of partially reduplicated words (bembeyaz)',
+    'akana_m_reduplication_ratio': 'share of m-reduplications (kitap mitap)',
     'akana_possessive_ratio': 'share of words with a possessive suffix',
     'akana_mood_imp_ratio': 'share of imperative verbs',
     'akana_mood_opt_ratio': 'share of optative verbs',
@@ -228,6 +238,8 @@ FEATURE_DESCRIPTIONS: dict[str, str] = {
     'syllable_5_ratio': 'share of words with 5 syllables',
     'syllable_6plus_ratio': 'share of words with 6 or more syllables',
     'sent_syllable_mean': 'syllables per sentence',
+    'open_syllable_ratio': 'share of syllables ending in a vowel (TR only)',
+    'closed_syllable_ratio': 'share of syllables ending in a consonant (TR only)',
     # ── readability ─────────────────────────────────────────────
     'bezirci_yilmaz': 'Bezirci-Yılmaz; higher = harder',
     'bezirci_h3': 'words of 3 syllables per sentence (Bezirci-Yılmaz H3)',
@@ -430,6 +442,12 @@ FEATURE_FORMULAS: dict[str, str] = {
     'head_final_ratio':
         ('dependencies whose dependent comes before its head / all dependencies; root and '
          'non-word tokens left out'),
+    'ov_ratio': 'objects before the word they depend on / objects',
+    'subordinate_clauses_per_sent':
+        ('dependencies marked csubj, ccomp, xcomp, advcl or acl (in English also csubjpass, relcl '
+         'and pcomp) / sentences'),
+    'coordinate_clauses_per_sent':
+        'dependencies marked conj between two verbs (VERB or AUX) / sentences',
     'sentfinal_noun_ratio': 'sentences ending in X / sentences',
     'sentfinal_propn_ratio': 'sentences ending in X / sentences',
     'sentfinal_verb_ratio': 'sentences ending in X / sentences',
@@ -469,6 +487,12 @@ FEATURE_FORMULAS: dict[str, str] = {
     'akana_suffix_char_length_ratio': 'suffix letters / word letters',
     'akana_suffix_bigram_entropy': 'Shannon entropy (nats) of within-word visible suffix pairs',
     'akana_derivational_suffix_ratio': 'derivational / visible suffixes',
+    'akana_no_derivation_ratio': 'words with no visible derivational suffix / analyzed words',
+    'akana_no_inflection_ratio': 'words with no visible inflectional suffix / analyzed words',
+    'akana_suffix_0_ratio': 'words with no visible suffix / analyzed words',
+    'akana_suffix_1_ratio': 'words with 1 visible suffix / analyzed words',
+    'akana_suffix_2_ratio': 'words with 2 visible suffixes / analyzed words',
+    'akana_suffix_3plus_ratio': 'words with 3 or more visible suffixes / analyzed words',
     'akana_verb_suffix_diversity':
         'mean distinct visible suffix tags over verb_suffix_num_samples random samples of '
         'verb_suffix_window verbs (no repeats within a sample)',
@@ -501,11 +525,18 @@ FEATURE_FORMULAS: dict[str, str] = {
          'analysis, or a number analysis but no noun analysis (de deniz, bir birim) / words; '
          'words of length 1 and numbers excluded, a run of the same word counted once; '
          'not counted: both words suffixed (günden güne), written as one word (birbiri), '
-         'güzel mi güzel, kitap mitap, çatır çutur'),
+         'güzel mi güzel, çatır çutur'),
+    'akana_m_reduplication_ratio':
+        ('pairs of neighbouring words in a sentence, with only a space between, where the second is '
+         'the first with m in place of its first consonant (kitap mitap) or with m added before '
+         'its first vowel (ev mev) / words; not counted: the first word begins with m, the second '
+         'is of length 1 or 2 (bu mu), Akana analyzes the second as the question particle '
+         '(duydu muydu), or the second begins with a capital (Çetin Metin) unless both words are '
+         'all capitals'),
     'akana_partial_reduplication_ratio':
         ('words of the form first consonant (if any) + first vowel + p, m, s or r (+ a/e after '
-         'p, ıl/am after r) + base, where Akana analyzes the base as an underived adjective or '
-         'adverb (bembeyaz, upuzun, sapasağlam) / words'),
+         'p; ıl/il/ul/ül or am/em after r) + base, where Akana analyzes the base as an underived '
+         'adjective or adverb (bembeyaz, upuzun, sapasağlam) / words'),
     'akana_possessive_ratio': 'words with P1sg, P2sg, P3sg, P1pl, P2pl or P3pl / analyzed words',
     'akana_mood_imp_ratio': 'verbs with Imp / verbs',
     'akana_mood_opt_ratio': 'verbs with Opt / verbs',
@@ -531,6 +562,8 @@ FEATURE_FORMULAS: dict[str, str] = {
     'syllable_5_ratio': 'words with 5 syllables / syllabifiable words',
     'syllable_6plus_ratio': 'words with 6 or more syllables / syllabifiable words',
     'sent_syllable_mean': 'mean syllables per sentence',
+    'open_syllable_ratio': 'syllables ending in a vowel / syllables',
+    'closed_syllable_ratio': 'syllables ending in a consonant / syllables',
     # ── readability ─────────────────────────────────────────────
     'bezirci_yilmaz':
         'sqrt(words / sentences * (0.84 * H3 + 1.5 * H4 + 3.5 * H5 + 26.25 * H6)), Hk = words of k '
@@ -729,6 +762,9 @@ FEATURE_REQUIRES: dict[str, str] = {
     'arc_len_mean': 'at least 1 sentence with 2 words',
     'parse_depth_mean': 'at least 1 sentence with 2 words',
     'head_final_ratio': 'at least 1 sentence with 2 words',
+    'ov_ratio': 'at least 1 object',
+    'subordinate_clauses_per_sent': 'at least 1 sentence with a word',
+    'coordinate_clauses_per_sent': 'at least 1 sentence with a word',
     'sentfinal_noun_ratio': 'at least 1 sentence with a word',
     'sentfinal_propn_ratio': 'at least 1 sentence with a word',
     'sentfinal_verb_ratio': 'at least 1 sentence with a word',
@@ -768,6 +804,12 @@ FEATURE_REQUIRES: dict[str, str] = {
     'akana_suffix_char_length_ratio': 'at least 1 analyzed word',
     'akana_suffix_bigram_entropy': 'at least 1 word with 2 visible suffixes',
     'akana_derivational_suffix_ratio': 'at least 1 visible suffix',
+    'akana_no_derivation_ratio': 'at least 1 analyzed word',
+    'akana_no_inflection_ratio': 'at least 1 analyzed word',
+    'akana_suffix_0_ratio': 'at least 1 analyzed word',
+    'akana_suffix_1_ratio': 'at least 1 analyzed word',
+    'akana_suffix_2_ratio': 'at least 1 analyzed word',
+    'akana_suffix_3plus_ratio': 'at least 1 analyzed word',
     'akana_verb_suffix_diversity': 'at least 10 verbs (verb_suffix_window)',
     'akana_tense_past_def_ratio': 'at least 1 verb',
     'akana_tense_past_nar_ratio': 'at least 1 verb',
@@ -791,6 +833,7 @@ FEATURE_REQUIRES: dict[str, str] = {
     'akana_question_particle_ratio': 'at least 1 analyzed word',
     'akana_full_reduplication_ratio': 'at least 1 word; Akana',
     'akana_partial_reduplication_ratio': 'at least 1 word; Akana',
+    'akana_m_reduplication_ratio': 'at least 1 word; Akana',
     'akana_possessive_ratio': 'at least 1 analyzed word',
     'akana_mood_imp_ratio': 'at least 1 verb',
     'akana_mood_opt_ratio': 'at least 1 verb',
@@ -812,6 +855,8 @@ FEATURE_REQUIRES: dict[str, str] = {
     'syllable_5_ratio': 'at least 1 syllabifiable word',
     'syllable_6plus_ratio': 'at least 1 syllabifiable word',
     'sent_syllable_mean': 'at least 1 sentence with a syllabifiable word',
+    'open_syllable_ratio': 'at least 1 word with a vowel',
+    'closed_syllable_ratio': 'at least 1 word with a vowel',
     # ── readability ─────────────────────────────────────────────
     'bezirci_yilmaz': 'at least 1 syllabifiable word',
     **dict.fromkeys(('bezirci_h3', 'bezirci_h4', 'bezirci_h5', 'bezirci_h6'),
@@ -884,9 +929,8 @@ FEATURE_CITATIONS: dict[str, str] = {
     # ── lexical ─────────────────────────────────────────────
     'ttr': 'Malvern et al. (2004); QUITA §6.1.1',
     'mattr':
-        'Covington & McFall (2010); default window 50 — C&M recommend a window of 500 (p.97); '
-        '50 is used here so that texts of 100+ words can be measured (mattr needs '
-        '2 × window)',
+        ('Covington & McFall (2010), who recommend a window of 500 (p.97); the default '
+         'here is 50, so that texts of 100+ words can be measured'),
     'herdan_c':
         'Herdan (1964) p.147, eq. (15.8), log V = C log N; pp.73–74 count the inflected forms of a '
         'word as one word, this library counts surface forms',
@@ -894,12 +938,11 @@ FEATURE_CITATIONS: dict[str, str] = {
         'Tweedie & Baayen (1998) p.329, eq. (12); they cite Sichel (1975), but the ratio does not '
         'appear in that article',
     'mtld':
-        ('McCarthy (2005), the dissertation that introduced the measure (abstract, p.vii; '
-         'the body could not be obtained); procedure as in McCarthy & Jarvis (2010) '
-         'pp.384–385'),
+        ('McCarthy (2005) abstract, p.vii (the body could not be obtained); procedure as '
+         'in McCarthy & Jarvis (2010) pp.384–385'),
     'dugast_u':
-        'Dugast (1978) p.32, note 3, U = n² / (n − v) with n = log N, v = log V; the division sign '
-        'is missing in print ("U = n²(n − v)"), the next line, v = n − n²/U, gives it',
+        ('Dugast (1978) p.32, note 3, U = n² / (n − v) with n = log N, v = log V; the '
+         'division sign is missing in print'),
     'guiraud_r':
         'Guiraud (1954) p.53, alternative form (all word types), as cited in Daller '
         '(2010); his actual law is V/√(2N), content words only',
@@ -907,9 +950,8 @@ FEATURE_CITATIONS: dict[str, str] = {
         'Carroll (1964) p.54, the number of different words divided by the square root of twice '
         'the number of words',
     'summer_s':
-        'Somers (1966), as cited in Torruella & Capsada (2013) p.448, where it is named '
-        "\"Summer\"; the source gives no logarithm base, the natural logarithm is this library's "
-        'choice',
+        ('Somers (1966), as cited in Torruella & Capsada (2013) p.448, named "Summer" '
+         "there; the natural logarithm is this library's choice"),
     'maas_a2':
         'Maas (1972), as cited in Tweedie & Baayen (1998) p.327, eq. (7); natural logarithm, '
         'which reproduces the values in Torruella & Capsada (2013) Table 1',
@@ -935,21 +977,17 @@ FEATURE_CITATIONS: dict[str, str] = {
     # so not cited (K10, 2026-10-07, Efe).
     'sent_len_mean': 'Flesch (1948) p.223, element (1) "Average Sentence Length in Words"',
     'short_sent_ratio':
-        ("This library's threshold calibration (docs/threshold-calibration.md): TR 5, EN 9, "
-         'the mean of the 15th percentiles of sentence length in columns, parliamentary speeches '
-         "and Wikipedia articles, rounded. Ateşman's 4 words is a text mean, not a threshold"),
+        ("This library's threshold calibration (docs/threshold-calibration.md): TR 5, EN "
+         '9, mean of the 15th percentiles of three genres'),
     'long_sent_ratio':
-        ("This library's threshold calibration (docs/threshold-calibration.md): TR 21, EN 33, "
-         'the mean of the 85th percentiles of sentence length in columns, parliamentary speeches '
-         "and Wikipedia articles, rounded. Ateşman's 30 is a text mean, not a sentence "
-         'threshold'),
+        ("This library's threshold calibration (docs/threshold-calibration.md): TR 21, EN "
+         '33, mean of the 85th percentiles of three genres'),
     'sent_len_entropy':
         'Shannon (1948) Theorem 2 — the entropy formula; applying it to the distribution of '
         "sentence lengths is this library's own decision",
     'yule_k':
-        'Yule (1944) p.53, eq. (3.22); Yule counts one word class, mostly nouns (p.3), with the '
-        'inflected forms of a word as one entry (p.33), this library counts surface forms of all '
-        'words',
+        ('Yule (1944) p.53, eq. (3.22), for one word class (p.3) with inflected forms '
+         'together (p.33); this library counts surface forms of all words'),
     'simpson_d':
         'Simpson (1949) p.688, l = Σn(n − 1) / N(N − 1), the chance that two individuals chosen '
         'at random belong to the same group',
@@ -960,9 +998,8 @@ FEATURE_CITATIONS: dict[str, str] = {
     'vocd_d':
         'Malvern et al. (2004) pp.56–57; procedure from McCarthy & Jarvis (2010) p.383',
     'hdd':
-        ('McCarthy & Jarvis (2007) pp.465–466 (ATTR-42, p.472); name and 42-word sample '
-         'from McCarthy & Jarvis (2010) p.383, which reports the sum (0–42); divided by 42 '
-         'here'),
+        ('McCarthy & Jarvis (2007) pp.465–466; name and 42-word sample from McCarthy & '
+         'Jarvis (2010) p.383, a sum (0–42), divided by 42 here'),
     'msttr':
         'Johnson (1944) p.2, the mean segmental TTR: segments of, say, 100 words, the TTR of each '
         'segment averaged',
@@ -975,8 +1012,8 @@ FEATURE_CITATIONS: dict[str, str] = {
         'van Heuven et al. (2014) Table 1 (Zipf ≤ 3 = low frequency; the default of '
         'rare_word_max_zipf)',
     'lexical_density':
-        'Lu (2012) p.192; definition in the broad Hallidayan sense — all open-class words; '
-        'Lu counts only adverbs derived from adjectives, the tool counts all adverbs',
+        ('Lu (2012) p.192; Lu counts only adverbs derived from adjectives, this library '
+         'counts all adverbs'),
     # ── frequency_structure ─────────────────────────────────
     'h_point': 'QUITA §6.1.2; Popescu & Altmann (2006)',
     'vocab_richness_r1': 'Popescu et al. (2009) p.33, eq. 3.9',
@@ -990,11 +1027,9 @@ FEATURE_CITATIONS: dict[str, str] = {
     'adjusted_modulus': 'QUITA §6.1.13, eq. (6.29); Popescu, Čech & Altmann (2011) p.4, eq. (1.6)',
     'writers_view_alpha': 'Popescu, Mačutek & Altmann (2009) eq. 4.5',
     # Lemma, kendi h-point'iyle (2026-12-17, Efe): QUITA'nın örnekleri sözcük biçimiyle, bilinçli ayrılma.
-    'thematic_concentration': 'QUITA §6.2.5; thematic words = lexical words (NOUN, PROPN, VERB, ADJ, '
-                              'ADV), QUITA pp.50-51 leaves the choice to the researcher. Counted on '
-                              'lemmas with their own h-point, as Čech, Popescu & Altmann (2013) p.4 '
-                              '(word forms give TC = 0, p.7) and Čech, Garabík & Altmann (2015) '
-                              'p.218 advise; QUITA\'s examples use word forms',
+    'thematic_concentration':
+        ('QUITA §6.2.5, lexical words pp.50–51; counted on lemmas, as in Čech, Popescu & '
+         'Altmann (2013) p.4 and Čech, Garabík & Altmann (2015) p.218'),
     'secondary_thematic_concentration': 'QUITA §6.2.6; thematic words and lemmas as in '
                                         'thematic_concentration',
     'zipf_exponent':
@@ -1010,14 +1045,11 @@ FEATURE_CITATIONS: dict[str, str] = {
         'Piantadosi (2014) eq. (2); the same source criticizes estimating r and f(r) '
         'from the same corpus',
     'brevity_b':
-        ('Zipf (1935) p.38 (law of abbreviation, no formula); Popescu et al. (2009) '
-         'pp.198–200, L = a·F^(−b), small classes merged; the merging rule and the '
-         "nonlinear least-squares fit on L are this library's, and reproduce its Tables "
-         '10.1–10.2'),
+        ('Zipf (1935) p.38 (the law, no formula); Popescu et al. (2009) pp.198–200, L = '
+         "a·F^(−b); the merging rule and the least-squares fit are this library's"),
     'brevity_b_window':
-        ('Zipf (1935) p.38; Popescu et al. (2009) pp.198–200, as in brevity_b, averaged '
-         "over sliding windows; the windowing and the 500-word window are this library's "
-         'own decision'),
+        ('Zipf (1935) p.38; Popescu et al. (2009) pp.198–200, as in brevity_b; the '
+         "500-word window is this library's own decision"),
     # ── pos ─────────────────────────────────────────────────
     'pos_noun_ratio': 'de Marneffe et al. (2021) Table 1 (UPOS tag set)',
     'pos_propn_ratio': 'de Marneffe et al. (2021) Table 1 (UPOS tag set)',
@@ -1033,10 +1065,9 @@ FEATURE_CITATIONS: dict[str, str] = {
     'pos_intj_ratio': 'de Marneffe et al. (2021) Table 1 (UPOS tag set)',
     'verb_dist_mean': 'QUITA §6.2.1',
     # Yalnız VERB (2026-12-17, Efe): QUITA'nın etiketleyicisinden bilinçli ayrılma.
-    'activity_ratio': 'QUITA §6.2.2; VERB only, AUX left out, unlike QUITA\'s tagger: the indicator '
-                      'depends on including copula, auxiliary or modal verbs (Popescu, Mačutek & '
-                      'Altmann (2009) pp.171-172), and spaCy\'s Turkish AUX also covers the '
-                      'question particle mi and değil',
+    'activity_ratio':
+        ("QUITA §6.2.2; here VERB only, AUX left out, unlike QUITA's tagger; the choice "
+         'matters: Popescu, Mačutek & Altmann (2009) pp.171-172'),
     'posddev':
         'Deutsch, Jasbi & Shieber (2020) Definition 3.3 (POSDdev); computed over '
         'ratios, 12 UD tags',
@@ -1048,9 +1079,14 @@ FEATURE_CITATIONS: dict[str, str] = {
         'Liu (2008) eq. (1); text level from Jing & Liu (2015) p.165, eq. (3) (MDD2)',
     'parse_depth_mean': 'Jing & Liu (2015) pp.164–165, eq. (2) and (4) (MHD2)',
     'head_final_ratio':
-        ('Liu (2010) pp.1569–1570: head-final share of all dependencies, here a ratio, not '
-         'a percentage; the values in its Table 3 use other annotation schemes and are not '
-         'comparison rows'),
+        ('Liu (2010) pp.1569–1570: head-final share of all dependencies; a ratio here, a '
+         'percentage in the source'),
+    'ov_ratio': 'Liu (2010) Table 4, p.1572 (OV); a ratio here, a percentage in the source',
+    'subordinate_clauses_per_sent':
+        ("this library's own measure; clause types from de Marneffe et al. (2021) §3.3.2, p.277"),
+    'coordinate_clauses_per_sent':
+        ("this library's own measure; coordination relation from de Marneffe et al. (2021) "
+         '§3.3.1, p.276'),
     'sentfinal_noun_ratio': 'de Marneffe et al. (2021) Table 1 (UPOS tag set)',
     'sentfinal_propn_ratio': 'de Marneffe et al. (2021) Table 1 (UPOS tag set)',
     'sentfinal_verb_ratio': 'de Marneffe et al. (2021) Table 1 (UPOS tag set)',
@@ -1068,9 +1104,8 @@ FEATURE_CITATIONS: dict[str, str] = {
     # ── morphological ───────────────────────────────────────
     # Was de Marneffe et al. (2021) Table 2, which defines tags, not this measure (2026-12-04, Efe).
     'surface_per_lemma':
-        'Xanthos & Gillis (2010) eq. (3) and Appendix eq. (5): unweighted variety-based mean '
-        'size of paradigm (MSP), distinct forms of each lemma averaged over lemmas; applied to '
-        'all words, not to one word class',
+        ('Xanthos & Gillis (2010) eq. (3), Appendix eq. (5): unweighted mean size of '
+         'paradigm (MSP); here for all words, not one word class'),
     'tense_past_ratio':
         'de Marneffe et al. (2021) Table 2 (universal morphological features)',
     'tense_pres_ratio':
@@ -1116,25 +1151,34 @@ FEATURE_CITATIONS: dict[str, str] = {
         '(2007)',
     'akana_suffix_bigram_entropy':
         ('Shannon (1948) entropy; applying it to the suffix pairs within a word is this '
-         "library's own decision; suffixes from Akana, tag set from Akın & Akın (2007)"),
+         "library's own decision; suffixes from Akana"),
     'akana_full_reduplication_ratio':
-        ("this library's own measure; what counts as full reduplication follows the "
-         'definition of Rubino (2013), WALS Online chapter 27: the repetition of an entire word, '
-         'word stem or root; lemmas and word classes from Akana'),
+        ("this library's own measure; full reduplication as defined by Rubino (2013), WALS"
+         ' Online chapter 27; lemmas and word classes from Akana'),
     'akana_partial_reduplication_ratio':
-        ("this library's own measure; only the recognition rule rests on sources: Göksel & "
-         'Kerslake (2005) §9.1, pp.90–91 (p before a vowel, the a/e, ıl and am segments, the '
-         'linking consonant not among the first two consonants of the base) and Stachowski '
-         '(2014) (linking consonants p, m, s, r, p.148; only adjectives and adverbs, p.134); a '
-         "base of at least three letters and a/e only after p are this library's own decision; "
-         'word classes from Akana'),
+        ("this library's own measure; recognition rule from Göksel & Kerslake (2005) §9.1,"
+         ' pp.90–91 and Stachowski (2014) pp.134, 148, 215'),
+    'akana_m_reduplication_ratio':
+        ("this library's own measure; m-reduplication as described by Göksel & Kerslake (2005)"
+         ' §9.2, pp.91–92'),
     'akana_derivational_suffix_ratio':
         "Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın "
         '(2007)',
+    'akana_no_derivation_ratio':
+        "Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007)",
+    'akana_no_inflection_ratio':
+        "Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007)",
+    'akana_suffix_0_ratio':
+        "Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007)",
+    'akana_suffix_1_ratio':
+        "Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007)",
+    'akana_suffix_2_ratio':
+        "Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007)",
+    'akana_suffix_3plus_ratio':
+        "Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007)",
     'akana_verb_suffix_diversity':
-        ('Brezina & Pallotti (2019) pp.107–108: variety in 100 random 10-verb samples '
-         '(MC10), with no between-sample component; suffixes from Akana, tag set from Akın '
-         '& Akın (2007)'),
+        ('Brezina & Pallotti (2019) pp.107–108 (MC10), within-sample variety only; '
+         'suffixes from Akana, tag set from Akın & Akın (2007)'),
     'akana_tense_past_def_ratio':
         "Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın "
         '(2007)',
@@ -1214,14 +1258,11 @@ FEATURE_CITATIONS: dict[str, str] = {
         'class; vowel classes as in Göksel & Kerslake (2005) §1.1.2, p.9',
     # Literature measure: Harrison et al. publish it for Turkic corpora (2026-12-04, Efe).
     'harmony_fronting_ratio':
-        ('Harrison, Dras & Kapicioglu (2002) p.220, (2): share of harmonic words, '
-         'monosyllables excluded (p.222, fn. 4), as in Mayer et al. (2010) p.10; fronting '
-         'harmony as in Göksel & Kerslake (2005) §3.1, the exceptions of §3.4 count as '
-         'disharmonic'),
+        ('Harrison, Dras & Kapicioglu (2002) p.220, (2), p.222, fn. 4; Mayer et al. (2010)'
+         ' p.10; Göksel & Kerslake (2005) §3.1, exceptions in §3.4 count as disharmonic'),
     'harmony_rounding_ratio':
-        'Göksel & Kerslake (2005) §3.1 — rounding harmony, strictly a suffix phenomenon; '
-        "measuring the share of words that obey it as a whole-word pattern is this library's "
-        'own decision',
+        ('Göksel & Kerslake (2005) §3.1, rounding harmony of suffixes; measuring it on '
+         "whole words is this library's own decision"),
     # Flesch (1948) p.223 defines "average word length in syllables" as an
     # element of its own; Ateşman (1997) p.73 adapts Flesch's formula. The
     # measure is not language-specific. The CV of syllables is not a named
@@ -1234,6 +1275,10 @@ FEATURE_CITATIONS: dict[str, str] = {
     'syllable_4_ratio': 'Bezirci & Yılmaz (2010) Table 1-c',
     'syllable_5_ratio': 'Bezirci & Yılmaz (2010) Table 1-c',
     'syllable_6plus_ratio': 'Bezirci & Yılmaz (2010) Table 1-c',
+    'open_syllable_ratio':
+        "this library's own measure; syllable boundaries as in Göksel & Kerslake (2005) p.xl",
+    'closed_syllable_ratio':
+        "this library's own measure; syllable boundaries as in Göksel & Kerslake (2005) p.xl",
     # ── readability ─────────────────────────────────────────
     'bezirci_yilmaz': 'Bezirci & Yılmaz (2010) p.371, eq. (9)',
     **dict.fromkeys(('bezirci_h3', 'bezirci_h4', 'bezirci_h5', 'bezirci_h6'),
@@ -1241,9 +1286,8 @@ FEATURE_CITATIONS: dict[str, str] = {
     'atesman': 'Ateşman (1997) p.74, eq. (2)',
     'cetinkaya_uzun': 'Çetinkaya (2010) p.85; counting rules p.93; levels p.88',
     'dagdeviren_kucuktepe':
-        ('Bağcı Dağdeviren (2024) p.53; levels p.54, Table 3.6; the printed formula and its '
-         'description on p.54 leave out "100 -", which the scores in Table 3.7 (pp.55-56) and '
-         'the levels in Table 3.6 require'),
+        ('Bağcı Dağdeviren (2024) p.53; levels p.54, Table 3.6; the printed formula leaves'
+         ' out "100 -", which Tables 3.6 and 3.7 require'),
     'flesch_reading_ease':
         'Flesch (1948) Formula A; coefficient .846, unit = syllables per 100 words',
     'flesch_kincaid_grade': 'Kincaid et al. (1975) p.14, Table 3, "New"',
@@ -1262,20 +1306,14 @@ FEATURE_CITATIONS: dict[str, str] = {
     'lix':
         'Björnsson (1968), as cited in Anderson (1983) p.491; levels p.494; long word = 7+ letters',
     'rix':
-        ('Anderson (1983) pp.495–496, Figure; . ? ! : ; end a sentence, and direct speech '
-         'such as "Where?" he asked. is one sentence. Not applied: samples (the whole text '
-         'is counted), leaving out headings and captions, and direct speech going on with '
-         'a capital ("Where?" Tom asked.)'),
+        ('Anderson (1983) pp.495–496, Figure; not applied: sampling, leaving out headings '
+         'and captions, direct speech going on with a capital'),
     'long_word_ratio': 'Anderson (1983) p.491; long word = 7+ letters (the default of '
                        'long_word_min_letters)',
     'kalyoncu_kl':
-        'Kalyoncu (2025) p.71-72, nine counting rules; word list Appendix 1, pp.129-160; '
-        'rules 5 and 8 are not applied; the source does not list the common derivational '
-        "suffixes of rule 3, so every one Akana recognizes counts (this library's own "
-        'decision); rule 6, reduplication: linking consonants p, m, s, r (Stachowski 2014, '
-        'p.148; Göksel & Kerslake 2005, §9.1, pp.90–91), only p before a vowel (Stachowski '
-        '2014, §3.1.23, p.215), only adjectives and adverbs (Stachowski 2014, p.134); a base '
-        "of at least three letters and -a/-e only after p are this library's own decision",
+        ('Kalyoncu (2025) pp.71–72 (rules 5 and 8 not applied); word list Appendix 1, '
+         'pp.129–160; rule 6: Göksel & Kerslake (2005) §9.1, Stachowski (2014) pp.134, '
+         "148; suffixes of rule 3: this library's own decision"),
     'kalyoncu_ttr': 'Kalyoncu (2025) p.73; not the type-token ratio but the share of stems '
                     'occurring once',
     'kalyoncu_kco': 'Kalyoncu (2025) p.73; "judgment" counted as verb or verbal, as in his '
@@ -1289,38 +1327,34 @@ FEATURE_CITATIONS: dict[str, str] = {
     # cohesion — Glottometrics 61 (2026-12-23, Efe). The method section (p.9) numbers the text
     # versions differently from the Table 6 note (p.16); the note's versions match the TOMA values.
     'tfidf_similarity':
-        ('Kalyoncu et al. (2026a) p.9 (each sentence a document, scikit-learn TfidfVectorizer), '
-         'p.10 (mean cosine of neighbouring sentences); TF-IDF4 = stemmed and '
-         'punctuation-cleaned text, Table 6 note p.16'),
+        ('Kalyoncu et al. (2026a) p.9 (scikit-learn TfidfVectorizer), p.10 (mean cosine of'
+         ' neighbouring sentences); TF-IDF4 in Table 6, p.16'),
     'berturk_similarity':
-        ('Kalyoncu et al. (2026a) p.9 ([CLS] vector, no mean pooling), p.10 (mean cosine of '
-         'neighbouring sentences); BERTurk3 = stemmed text, Table 6 note p.16; the model: '
-         'Schweter (2020)'),
+        ('Kalyoncu et al. (2026a) p.9 ([CLS] vector), p.10 (mean cosine of neighbouring '
+         'sentences); BERTurk3 in Table 6, p.16; model: Schweter (2020)'),
     'kalyoncu_coherence':
-        ('Kalyoncu et al. (2026a) p.17, Table 8 (second regression), p.18 (equation; '
-         'interpretation ranges, Table 9); used by TOMA, Kalyoncu et al. (2026b) p.299, Table 3'),
+        ('Kalyoncu et al. (2026a) p.17, Table 8 (second regression), p.18 (equation, Table'
+         ' 9); used by TOMA, Kalyoncu et al. (2026b) p.299'),
     # entities — LFTK (2026-12-23, Efe). LFTK's total does not filter by type: its type list also has
     # dates, money and numbers (pp.12-13). Here only person, place and organization names count.
     'entity_density':
-        ('Lee & Lee (2023) p.6, §3.3.4; p.13, Table 9 (a_n_ent_pw); here only person, place and '
-         'organization names: the LFTK total does not filter by type, and its type list also has '
-         'dates, money and numbers'),
+        ('Lee & Lee (2023) p.6, §3.3.4; p.13, Table 9 (a_n_ent_pw, all entity types); here'
+         ' only person, place and organization names'),
     'entity_person_density': 'Lee & Lee (2023) p.6, §3.3.4; p.13, Table 9 (a_n_ent_person_pw)',
     'entity_place_density':
         'Lee & Lee (2023) p.6, §3.3.4; p.13, Table 9: a_n_ent_gpe_pw + a_n_ent_loc_pw',
     'entity_org_density': 'Lee & Lee (2023) p.6, §3.3.4; p.13, Table 9 (a_n_ent_org_pw)',
     'entity_variety_window':
-        ("not in Lee & Lee (2023): this library's own adaptation of its entity counts; the moving "
-         "window comes from Covington & McFall (2010), MATTR; window 100 is this library's own "
-         "choice"),
+        ("this library's own adaptation of the entity counts of Lee & Lee (2023), with the"
+         ' moving window of Covington & McFall (2010)'),
     # ── 2026-10-07 citation search (Efe): primary sources read in tlf-kaynaklar ──
     # Dynamic group: every char_* key takes this citation (registry._citation).
     'chars':
         ('Zheng et al. (2006) p.385, Table 3, no. 7–32 (letter frequencies A–Z); here the '
          '32 letters of both alphabets, each as a share of all 32'),
     'word_len_mean':
-        'Zheng et al. (2006) Table 3, p.385, no. 57 "Average word length"; the table does not '
-        'give the unit, characters are used because nos. 55–56 measure words in characters',
+        ('Zheng et al. (2006) Table 3, p.385, no. 57 "Average word length"; unit not '
+         'given, characters as in nos. 55–56'),
     'word_letter_mean':
         ('Mendenhall (1887) pp.237, 239, 241: mean word length in letters; apostrophes and '
          'hyphens are not letters, and words with a digit are left out'),
@@ -1329,17 +1363,16 @@ FEATURE_CITATIONS: dict[str, str] = {
         'Yule (1939) p.371, standard deviation of the sentence-length distributions; '
         'Yule worked from 5-word classes, this library from raw lengths',
     'sent_len_iqr':
-        'Yule (1939) p.369, interquartile range as the measure of dispersion; Yule '
-        'interpolated the quartiles within 5-word classes, this library uses raw lengths',
+        ('Yule (1939) p.369, interquartile range; Yule interpolated within 5-word classes,'
+         ' this library uses raw lengths'),
     # Chain traced: Deutsch et al. -> Vajjala Balakrishna (2015) software ("several other POS tag
     # density features", no source) -> nothing further (2026-10-07, Efe).
     'pronoun_ratio':
         'Deutsch, Jasbi & Shieber (2020) Table 6 "pronouns per word", listed among existing '
         'features; original source not traced',
     'hapax_ratio':
-        'de Vel (2000) Table 2, attribute 14 "Ratio of words used once to total number of '
-        'vocabulary words"; de Vel counts only words of 3 or more characters (p.3), this '
-        'library counts all words',
+        ('de Vel (2000) Table 2, attribute 14; de Vel counts only words of 3 or more '
+         'characters (p.3), this library counts all words'),
     'word_count':
         'de Vel (2000) Table 2, attribute 1 "Total number of words"; Zheng et al. (2006) '
         'Table 3, p.385, no. 54 "Total number of words (M)"',
@@ -1350,11 +1383,11 @@ FEATURE_CITATIONS: dict[str, str] = {
         'Tweedie & Baayen (1998) p.325, the vocabulary size V(N); Zheng et al. (2006) Table 3, '
         'p.385, no. 60 "Total different words/M", here not divided by M',
     'hapax_count':
-        'Tweedie & Baayen (1998) p.325, V(1, N) "the number of hapax legomena"; Zheng et al. '
-        '(2006) Table 3, p.385, no. 61 "Hapax legomena" ("Frequency of once-occurring words")',
+        ('Tweedie & Baayen (1998) p.325, V(1, N); Zheng et al. (2006) Table 3, p.385, no. '
+         '61 "Hapax legomena"'),
     'dislegomena_count':
-        'Tweedie & Baayen (1998) p.329, V(2, N) "dis legomena"; Zheng et al. (2006) Table 3, '
-        'p.385, no. 62 "Hapax dislegomena" ("Frequency of twice-occurring words")',
+        ('Tweedie & Baayen (1998) p.329, V(2, N); Zheng et al. (2006) Table 3, p.385, no. '
+         '62 "Hapax dislegomena"'),
     'para_count': 'Zheng et al. (2006) Table 3, p.385, no. 248 "Total number of paragraphs"',
     'punct_count':
         'de Vel et al. (2001) Table 2, p.60 "Total number of punctuations/C", here not divided '
@@ -1454,6 +1487,16 @@ FEATURE_INTERPRETATIONS: dict[str, str] = {
     'head_final_ratio': ('Higher = more words come before the words they depend on (head-final order); in '
                          'Turkish it falls with inverted word order. Not comparable between Turkish and '
                          'English (different annotation schemes).'),
+    'ov_ratio': ('Higher = more objects stand before their verb. Turkish texts are usually close to 1; '
+                 'inverted word order lowers it. English texts are close to 0.'),
+    'subordinate_clauses_per_sent': ('Higher = more clauses embedded in other clauses. Turkish clauses built '
+                                     'on participles, converbs and verbal nouns count.'),
+    'coordinate_clauses_per_sent': 'Higher = more verbs joined side by side with a conjunction or a comma.',
+    'open_syllable_ratio': ('Higher = more syllables end in a vowel (ki-ta-bı); lower = more end in a '
+                            'consonant (ki-tap). It differs little between Turkish texts: 0.54 to 0.63 '
+                            'in 67 texts of 500 words or more.'),
+    'closed_syllable_ratio': 'Higher = more syllables end in a consonant (ki-tap). Equals 1 - '
+                             'open_syllable_ratio.',
     # readability — Ateşman (1997) p.74; Bezirci & Yılmaz (2010) p.371; Çetinkaya (2010) p.88,
     # Table 13; Bağcı Dağdeviren (2024) p.54, Table 3.6; Kalyoncu (2025) pp.102-105, Tables 36-39;
     # Flesch (1948) p.230, Table 5; Kincaid et al. (1975); McLaughlin (1969) p.639; Smith & Senter
@@ -1530,7 +1573,7 @@ BIBLIOGRAPHY: dict[str, str] = {
         'whole number. TR: columns 4,321 texts / 200,503 sentences, parliament (ParlaMint 5.0, '
         'TBMM, 2015-2022) 111,446 speeches / 1,979,263 sentences, Wikipedia (November 2023) '
         '234,126 articles / 4,832,253 sentences; EN: columns 1,485 / 52,896, parliament (House '
-        'of Commons) 340,594 / 2,851,815, Wikipedia 390,332 / 10,385,913. Method and tables: '
+        'of Commons) 340,594 / 2,851,815, Wikipedia 234,126 / 6,221,991. Method and tables: '
         'docs/threshold-calibration.md.',
     'Ateşman (1997)':
         'Ateşman, E. (1997). Türkçede okunabilirliğin ölçülmesi. Dil Dergisi, 58, '

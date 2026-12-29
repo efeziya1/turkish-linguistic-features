@@ -6,14 +6,14 @@
 (`sent_len_mean`), tür/türce oranı (`ttr`) ya da Ateşman okunabilirlik puanı (`atesman`) birer
 özniteliktir.
 
-Türkçedeki 251 öznitelik, dayandıkları kaynak bakımından beş türe ayrılır:
+Türkçedeki 263 öznitelik, dayandıkları kaynak bakımından beş türe ayrılır:
 
 | Tür | Sayı | Ne | Örnek |
 |---|---:|---|---|
-| **Alanyazın ölçüsü** (İng. *literature measure*) | 154 | Alanyazında önerilmiş bir ölçüdür ve künyesi vardır | `mattr`, `mtld`, `atesman` |
-| **Etiket oranı** (İng. *tag ratio*) | 70 | spaCy'nin ya da Akana'nın sözcüklere verdiği bir etiketin metindeki payıdır. Künyesi etiketi tanımlayan şemayı gösterir | `pos_noun_ratio` (Evrensel Bağımlılıklar), `akana_case_loc_ratio` (Akana) |
+| **Alanyazın ölçüsü** (İng. *literature measure*) | 155 | Alanyazında önerilmiş bir ölçüdür ve künyesi vardır | `mattr`, `mtld`, `atesman` |
+| **Etiket oranı** (İng. *tag ratio*) | 76 | spaCy'nin ya da Akana'nın sözcüklere verdiği bir etiketin metindeki payıdır. Künyesi etiketi tanımlayan şemayı gösterir | `pos_noun_ratio` (Evrensel Bağımlılıklar), `akana_case_loc_ratio` (Akana) |
 | **Yalın tanım** (İng. *plain definition*) | 17 | Alanyazında adı olan bir ölçüye dayanmaz, künyesi yoktur | `question_sent_ratio`: soru işaretiyle biten tümcelerin payı |
-| **Araca özgü** (İng. *tool-specific*) | 8 | Formülü ya da kavramı alanyazından alınır, ancak ölçünün bu biçimi aracın kararıdır | `sent_len_entropy`: Shannon entropisinin tümce uzunluklarına uygulanması; `harmony_rounding_ratio`: küçük ünlü uyumu kuralına uyan sözcüklerin payı |
+| **Araca özgü** (İng. *tool-specific*) | 13 | Formülü ya da kavramı alanyazından alınır, ancak ölçünün bu biçimi aracın kararıdır | `sent_len_entropy`: Shannon entropisinin tümce uzunluklarına uygulanması; `harmony_rounding_ratio`: küçük ünlü uyumu kuralına uyan sözcüklerin payı |
 | **Kalibre edilmiş** (İng. *calibrated*) | 2 | Eşiği bu araç için derlemlerden ölçülmüştür | `short_sent_ratio`, `long_sent_ratio` |
 
 Araç bir okunabilirlik formülünün yalnız sonucunu vermez; formüle giren ölçüleri, sözgelimi
@@ -322,7 +322,8 @@ kısaltmaların seslemi bir listeden alınır (`DNA`). Liste, derlemlerde sık g
 derlenmiştir.
 
 İngilizcede sözcüklerin seslemini `textstat` kütüphanesi sayar. Sayılar ve kısaltmalar
-Türkçedeki gibi okunuşlarına göre sayılır (`1918`, *nineteen eighteen*, 4 seslem).
+Türkçedeki gibi okunuşlarına göre sayılır (`1918`, *nineteen eighteen*, 4 seslem). Harf harf okunan
+kısaltmalar için İngilizcenin de bir listesi vardır (`CEO`, 3 seslem).
 
 Okunuşu belirlenemeyen biçimler ve kuralların tam listesi
 [Sınırlılıklar](sinirliliklar.md) sayfasındadır.
@@ -519,7 +520,7 @@ biçimbirim çözümlemesi · Türkçe sözlükbirim · özel adlar
    ↓  3. aracın kuralları
 sözcük ve tümce sınırları; her sözcük etiketini kendi türcesinden alır
    ↓  4. öznitelik hesaplayıcıları
-251 sayı (İngilizcede 207)
+263 sayı (İngilizcede 210)
 ```
 
 Akana, Türkçe biçimbirim çözümleyicisidir: Zemberek'in kurallarını taşıyan, Rust ile yazılmış ve

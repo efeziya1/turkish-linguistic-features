@@ -118,7 +118,7 @@ def test_to_dict_extractor_ile_uyumlu():
         "Çocuk koşarak geldi, yorgun görünüyordu."
     )
     feats = _extract_features(**pt.to_dict())
-    assert len(feats) == 251
+    assert len(feats) == 263
 
 
 @tr_model
@@ -154,7 +154,7 @@ def test_ingilizce_taban_sema():
         "The small child was playing in the garden. His mother called him inside.\n\n"
         "The child came running, looking tired."
     )
-    assert len(_extract_features(**pt.to_dict())) == 207
+    assert len(_extract_features(**pt.to_dict())) == 210
 
 
 # ── hata yolu ─────────────────────────────────────────────────────────

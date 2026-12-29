@@ -19,46 +19,46 @@ edited by hand.
 
 ## Summary
 
-### Turkish — 251 keys
+### Turkish — 263 keys
 
-**Verification candidates — 154 features** (215 comparisons: where possible, a feature was tested against more than one published example)
+**Verification candidates — 155 features** (216 comparisons: where possible, a feature was tested against more than one published example)
 
 | Status | Features |
 |---|---|
-| ✅ match | 42 |
+| ✅ match | 43 |
 | 🔍 open — no worked example in source | 112 |
 
 
-**Not verification candidates — 97 features.** There is no published number to look for in these.
+**Not verification candidates — 108 features.** There is no published number to look for in these.
 
 | Status | Features |
 |---|---|
 | ⚪ plain definition — no source | 17 |
-| ⚫ tag ratio — not a measure | 70 |
-| 🔧 tool-specific — the application is this library's | 8 |
+| ⚫ tag ratio — not a measure | 76 |
+| 🔧 tool-specific — the application is this library's | 13 |
 | 📐 calibrated — threshold from this library's calibration | 2 |
 
-### English — 207 keys
+### English — 210 keys
 
-**Verification candidates — 139 features** (183 comparisons: where possible, a feature was tested against more than one published example)
+**Verification candidates — 140 features** (184 comparisons: where possible, a feature was tested against more than one published example)
 
 | Status | Features |
 |---|---|
-| ✅ match | 35 |
+| ✅ match | 36 |
 | 🟡 documented deviation | 2 |
 | 🔍 open — no worked example in source | 102 |
 
 
-**Not verification candidates — 68 features.** There is no published number to look for in these.
+**Not verification candidates — 70 features.** There is no published number to look for in these.
 
 | Status | Features |
 |---|---|
 | ⚪ plain definition — no source | 17 |
 | ⚫ tag ratio — not a measure | 44 |
-| 🔧 tool-specific — the application is this library's | 5 |
+| 🔧 tool-specific — the application is this library's | 7 |
 | 📐 calibrated — threshold from this library's calibration | 2 |
 
-## The same in both languages — 199 keys
+## The same in both languages — 202 keys
 
 These rows do not depend on the language and give the same result in both. A key may have more than one worked example in its source; each one is its own row.
 
@@ -242,6 +242,7 @@ These rows do not depend on the language and give the same result in both. A key
 | `arc_len_mean` | Liu (2008) eq. (1) | 'I actually live in Beijing' · 5/4 | formula | 1.250 | 1.250 | +0.000 | ✅ |
 | `parse_depth_mean` | Jing & Liu (2015) p.164 | Figure 3 · MHD = 12/6 | formula | 2.000 | 2.000 | +0.000 | ✅ |
 | `head_final_ratio` | Liu (2010) p.1570 | Table 2 · Japanese · 97040 head-final, 11937 head-initial | formula | 0.890 | 0.890 | +0.000 | ✅ |
+| `ov_ratio` | Liu (2010) p.1572 | Table 4 · Turkish · 6175 OV, 255 VO | formula | 0.960 | 0.960 | +0.000 | ✅ |
 | `surface_per_lemma` | Xanthos & Gillis (2010) p.12 | have, are, have, am, are (HAVE, BE) | formula | 1.500 | 1.500 | +0.000 | ✅ |
 
 **`yule_k`, `hapax_ratio` note:** Yule counts nouns only (p.17); the row checks the formula with his own frequency distribution.
@@ -271,14 +272,14 @@ These rows do not depend on the language and give the same result in both. A key
 | Key | Source | Status |
 |---|---|---|
 | `word_count` | de Vel (2000) Table 2, attribute 1 "Total number of words"; Zheng et al. (2006) Table 3, p.385, no. 54 "Total number of words (M)" | 🔍 |
-| `word_len_mean` | Zheng et al. (2006) Table 3, p.385, no. 57 "Average word length"; the table does not give the unit, characters are used because nos. 55–56 measure words in characters | 🔍 |
+| `word_len_mean` | Zheng et al. (2006) Table 3, p.385, no. 57 "Average word length"; unit not given, characters as in nos. 55–56 | 🔍 |
 | `simpson_d` | Simpson (1949) p.688, l = Σn(n − 1) / N(N − 1), the chance that two individuals chosen at random belong to the same group | 🔍 |
 | `type_count` | Tweedie & Baayen (1998) p.325, the vocabulary size V(N); Zheng et al. (2006) Table 3, p.385, no. 60 "Total different words/M", here not divided by M | 🔍 |
-| `hapax_count` | Tweedie & Baayen (1998) p.325, V(1, N) "the number of hapax legomena"; Zheng et al. (2006) Table 3, p.385, no. 61 "Hapax legomena" ("Frequency of once-occurring words") | 🔍 |
-| `dislegomena_count` | Tweedie & Baayen (1998) p.329, V(2, N) "dis legomena"; Zheng et al. (2006) Table 3, p.385, no. 62 "Hapax dislegomena" ("Frequency of twice-occurring words") | 🔍 |
+| `hapax_count` | Tweedie & Baayen (1998) p.325, V(1, N); Zheng et al. (2006) Table 3, p.385, no. 61 "Hapax legomena" | 🔍 |
+| `dislegomena_count` | Tweedie & Baayen (1998) p.329, V(2, N); Zheng et al. (2006) Table 3, p.385, no. 62 "Hapax dislegomena" | 🔍 |
 | `herdan_c` | Herdan (1964) p.147, eq. (15.8), log V = C log N; pp.73–74 count the inflected forms of a word as one word, this library counts surface forms | 🔍 |
-| `dugast_u` | Dugast (1978) p.32, note 3, U = n² / (n − v) with n = log N, v = log V; the division sign is missing in print ("U = n²(n − v)"), the next line, v = n − n²/U, gives it | 🔍 |
-| `summer_s` | Somers (1966), as cited in Torruella & Capsada (2013) p.448, where it is named "Summer"; the source gives no logarithm base, the natural logarithm is this library's choice | 🔍 |
+| `dugast_u` | Dugast (1978) p.32, note 3, U = n² / (n − v) with n = log N, v = log V; the division sign is missing in print | 🔍 |
+| `summer_s` | Somers (1966), as cited in Torruella & Capsada (2013) p.448, named "Summer" there; the natural logarithm is this library's choice | 🔍 |
 | `herdan_vm` | Herdan (1955), as cited in Tweedie & Baayen (1998) p.330, eq. (18) | 🔍 |
 | `honore_r` | Honoré (1979), as cited in Tweedie & Baayen (1998) p.329, eq. (11) | 🔍 |
 | `heaps_beta` | Heaps (1978) p.207, eq. (7.12)–(7.13); measured at 20 equally spaced points through the text as in Tweedie & Baayen (1998) p.333 | 🔍 |
@@ -292,15 +293,15 @@ These rows do not depend on the language and give the same result in both. A key
 | `wordfreq_mean` | van Heuven et al. (2014) p.1179 (Zipf scale) | 🔍 |
 | `wordfreq_rare_ratio` | van Heuven et al. (2014) Table 1 (Zipf ≤ 3 = low frequency; the default of rare_word_max_zipf) | 🔍 |
 | `vocd_d` | Malvern et al. (2004) pp.56–57; procedure from McCarthy & Jarvis (2010) p.383 | 🔍 |
-| `hdd` | McCarthy & Jarvis (2007) pp.465–466 (ATTR-42, p.472); name and 42-word sample from McCarthy & Jarvis (2010) p.383, which reports the sum (0–42); divided by 42 here | 🔍 |
+| `hdd` | McCarthy & Jarvis (2007) pp.465–466; name and 42-word sample from McCarthy & Jarvis (2010) p.383, a sum (0–42), divided by 42 here | 🔍 |
 | `msttr` | Johnson (1944) p.2, the mean segmental TTR: segments of, say, 100 words, the TTR of each segment averaged | 🔍 |
-| `lexical_density` | Lu (2012) p.192; definition in the broad Hallidayan sense — all open-class words; Lu counts only adverbs derived from adjectives, the tool counts all adverbs | 🔍 |
+| `lexical_density` | Lu (2012) p.192; Lu counts only adverbs derived from adjectives, this library counts all adverbs | 🔍 |
 | `zipf_exponent` | Piantadosi (2014) eq. (1); the same source criticizes estimating r and f(r) from the same corpus | 🔍 |
 | `zipf_r2` | Piantadosi (2014) eq. (1); the same source criticizes estimating r and f(r) from the same corpus | 🔍 |
 | `zipf_mandelbrot_q` | Piantadosi (2014) eq. (2); the same source criticizes estimating r and f(r) from the same corpus | 🔍 |
 | `zipf_mandelbrot_s` | Piantadosi (2014) eq. (2); the same source criticizes estimating r and f(r) from the same corpus | 🔍 |
 | `sent_len_median` | Yule (1939) p.369, median sentence length alongside the mean | 🔍 |
-| `sent_len_iqr` | Yule (1939) p.369, interquartile range as the measure of dispersion; Yule interpolated the quartiles within 5-word classes, this library uses raw lengths | 🔍 |
+| `sent_len_iqr` | Yule (1939) p.369, interquartile range; Yule interpolated within 5-word classes, this library uses raw lengths | 🔍 |
 | `sent_count` | de Vel (2000) Table 2, attribute 3 "Number of sentences"; Zheng et al. (2006) Table 3, p.385, no. 247 "Total number of sentences" | 🔍 |
 | `sent_len_char_mean` | Zheng et al. (2006) Table 3, p.385, no. 58 "Average sentence length in terms of character" | 🔍 |
 | `para_count` | Zheng et al. (2006) Table 3, p.385, no. 248 "Total number of paragraphs" | 🔍 |
@@ -321,7 +322,7 @@ These rows do not depend on the language and give the same result in both. A key
 | `syllable_5_ratio` | Bezirci & Yılmaz (2010) Table 1-c | 🔍 |
 | `syllable_6plus_ratio` | Bezirci & Yılmaz (2010) Table 1-c | 🔍 |
 | `long_word_ratio` | Anderson (1983) p.491; long word = 7+ letters (the default of long_word_min_letters) | 🔍 |
-| `entity_density` | Lee & Lee (2023) p.6, §3.3.4; p.13, Table 9 (a_n_ent_pw); here only person, place and organization names: the LFTK total does not filter by type, and its type list also has dates, money and numbers | 🔍 |
+| `entity_density` | Lee & Lee (2023) p.6, §3.3.4; p.13, Table 9 (a_n_ent_pw, all entity types); here only person, place and organization names | 🔍 |
 | `entity_person_density` | Lee & Lee (2023) p.6, §3.3.4; p.13, Table 9 (a_n_ent_person_pw) | 🔍 |
 | `entity_place_density` | Lee & Lee (2023) p.6, §3.3.4; p.13, Table 9: a_n_ent_gpe_pw + a_n_ent_loc_pw | 🔍 |
 | `entity_org_density` | Lee & Lee (2023) p.6, §3.3.4; p.13, Table 9 (a_n_ent_org_pw) | 🔍 |
@@ -372,14 +373,14 @@ These rows do not depend on the language and give the same result in both. A key
 
 ### Not verification candidates
 
-67 keys. There is no published number to look for in these.
+69 keys. There is no published number to look for in these.
 
 | Key | Source | Status |
 |---|---|---|
 | `lemma_type_count` | — | ⚪ |
-| `brevity_b_window` | Zipf (1935) p.38; Popescu et al. (2009) pp.198–200, as in brevity_b, averaged over sliding windows; the windowing and the 500-word window are this library's own decision | 🔧 |
-| `short_sent_ratio` | This library's threshold calibration (docs/threshold-calibration.md): TR 5, EN 9, the mean of the 15th percentiles of sentence length in columns, parliamentary speeches and Wikipedia articles, rounded. Ateşman's 4 words is a text mean, not a threshold | 📐 |
-| `long_sent_ratio` | This library's threshold calibration (docs/threshold-calibration.md): TR 21, EN 33, the mean of the 85th percentiles of sentence length in columns, parliamentary speeches and Wikipedia articles, rounded. Ateşman's 30 is a text mean, not a sentence threshold | 📐 |
+| `brevity_b_window` | Zipf (1935) p.38; Popescu et al. (2009) pp.198–200, as in brevity_b; the 500-word window is this library's own decision | 🔧 |
+| `short_sent_ratio` | This library's threshold calibration (docs/threshold-calibration.md): TR 5, EN 9, mean of the 15th percentiles of three genres | 📐 |
+| `long_sent_ratio` | This library's threshold calibration (docs/threshold-calibration.md): TR 21, EN 33, mean of the 85th percentiles of three genres | 📐 |
 | `sent_len_entropy` | Shannon (1948) Theorem 2 — the entropy formula; applying it to the distribution of sentence lengths is this library's own decision | 🔧 |
 | `question_sent_ratio` | — | ⚪ |
 | `pos_noun_ratio` | de Marneffe et al. (2021) Table 1 (UPOS tag set) | ⚫ |
@@ -394,6 +395,8 @@ These rows do not depend on the language and give the same result in both. A key
 | `pos_sconj_ratio` | de Marneffe et al. (2021) Table 1 (UPOS tag set) | ⚫ |
 | `pos_num_ratio` | de Marneffe et al. (2021) Table 1 (UPOS tag set) | ⚫ |
 | `pos_aux_ratio` | de Marneffe et al. (2021) Table 1 (UPOS tag set) | ⚫ |
+| `subordinate_clauses_per_sent` | this library's own measure; clause types from de Marneffe et al. (2021) §3.3.2, p.277 | 🔧 |
+| `coordinate_clauses_per_sent` | this library's own measure; coordination relation from de Marneffe et al. (2021) §3.3.1, p.276 | 🔧 |
 | `sentfinal_noun_ratio` | de Marneffe et al. (2021) Table 1 (UPOS tag set) | ⚫ |
 | `sentfinal_propn_ratio` | de Marneffe et al. (2021) Table 1 (UPOS tag set) | ⚫ |
 | `sentfinal_verb_ratio` | de Marneffe et al. (2021) Table 1 (UPOS tag set) | ⚫ |
@@ -431,7 +434,7 @@ These rows do not depend on the language and give the same result in both. A key
 | `consonant_count` | — | ⚪ |
 | `consonant_ratio` | — | ⚪ |
 | `sent_syllable_mean` | — | ⚪ |
-| `entity_variety_window` | not in Lee & Lee (2023): this library's own adaptation of its entity counts; the moving window comes from Covington & McFall (2010), MATTR; window 100 is this library's own choice | 🔧 |
+| `entity_variety_window` | this library's own adaptation of the entity counts of Lee & Lee (2023), with the moving window of Covington & McFall (2010) | 🔧 |
 | `punct_dash_ratio` | — | ⚪ |
 | `punct_ellipsis_ratio` | — | ⚪ |
 | `punct_paren_ratio` | — | ⚪ |
@@ -444,7 +447,7 @@ These rows do not depend on the language and give the same result in both. A key
 | `emoji_ratio` | — | ⚪ |
 | `emoji_variety` | — | ⚪ |
 
-## Turkish only — 52 keys
+## Turkish only — 61 keys
 
 
 ### Keys with a numeric comparison
@@ -501,30 +504,36 @@ These rows do not depend on the language and give the same result in both. A key
 
 | Key | Source | Status |
 |---|---|---|
-| `akana_verb_suffix_diversity` | Brezina & Pallotti (2019) pp.107–108: variety in 100 random 10-verb samples (MC10), with no between-sample component; suffixes from Akana, tag set from Akın & Akın (2007) | 🔍 |
-| `harmony_fronting_ratio` | Harrison, Dras & Kapicioglu (2002) p.220, (2): share of harmonic words, monosyllables excluded (p.222, fn. 4), as in Mayer et al. (2010) p.10; fronting harmony as in Göksel & Kerslake (2005) §3.1, the exceptions of §3.4 count as disharmonic | 🔍 |
+| `akana_verb_suffix_diversity` | Brezina & Pallotti (2019) pp.107–108 (MC10), within-sample variety only; suffixes from Akana, tag set from Akın & Akın (2007) | 🔍 |
+| `harmony_fronting_ratio` | Harrison, Dras & Kapicioglu (2002) p.220, (2), p.222, fn. 4; Mayer et al. (2010) p.10; Göksel & Kerslake (2005) §3.1, exceptions in §3.4 count as disharmonic | 🔍 |
 | `bezirci_h3` | Bezirci & Yılmaz (2010) p.370; p.371, eq. (9) | 🔍 |
 | `bezirci_h4` | Bezirci & Yılmaz (2010) p.370; p.371, eq. (9) | 🔍 |
 | `bezirci_h5` | Bezirci & Yılmaz (2010) p.370; p.371, eq. (9) | 🔍 |
 | `bezirci_h6` | Bezirci & Yılmaz (2010) p.370; p.371, eq. (9) | 🔍 |
-| `kalyoncu_kl` | Kalyoncu (2025) p.71-72, nine counting rules; word list Appendix 1, pp.129-160; rules 5 and 8 are not applied; the source does not list the common derivational suffixes of rule 3, so every one Akana recognizes counts (this library's own decision); rule 6, reduplication: linking consonants p, m, s, r (Stachowski 2014, p.148; Göksel & Kerslake 2005, §9.1, pp.90–91), only p before a vowel (Stachowski 2014, §3.1.23, p.215), only adjectives and adverbs (Stachowski 2014, p.134); a base of at least three letters and -a/-e only after p are this library's own decision | 🔍 |
+| `kalyoncu_kl` | Kalyoncu (2025) pp.71–72 (rules 5 and 8 not applied); word list Appendix 1, pp.129–160; rule 6: Göksel & Kerslake (2005) §9.1, Stachowski (2014) pp.134, 148; suffixes of rule 3: this library's own decision | 🔍 |
 | `kalyoncu_ttr` | Kalyoncu (2025) p.73; not the type-token ratio but the share of stems occurring once | 🔍 |
 | `kalyoncu_kco` | Kalyoncu (2025) p.73; "judgment" counted as verb or verbal, as in his CYargi (p.73) | 🔍 |
 | `kalyoncu_yco` | Kalyoncu (2025) p.74 | 🔍 |
 | `kalyoncu_ocu` | Kalyoncu (2025) p.77; numbers read aloud, p.xiii | 🔍 |
-| `tfidf_similarity` | Kalyoncu et al. (2026a) p.9 (each sentence a document, scikit-learn TfidfVectorizer), p.10 (mean cosine of neighbouring sentences); TF-IDF4 = stemmed and punctuation-cleaned text, Table 6 note p.16 | 🔍 |
-| `berturk_similarity` | Kalyoncu et al. (2026a) p.9 ([CLS] vector, no mean pooling), p.10 (mean cosine of neighbouring sentences); BERTurk3 = stemmed text, Table 6 note p.16; the model: Schweter (2020) | 🔍 |
+| `tfidf_similarity` | Kalyoncu et al. (2026a) p.9 (scikit-learn TfidfVectorizer), p.10 (mean cosine of neighbouring sentences); TF-IDF4 in Table 6, p.16 | 🔍 |
+| `berturk_similarity` | Kalyoncu et al. (2026a) p.9 ([CLS] vector), p.10 (mean cosine of neighbouring sentences); BERTurk3 in Table 6, p.16; model: Schweter (2020) | 🔍 |
 
 ### Not verification candidates
 
-30 keys. There is no published number to look for in these.
+39 keys. There is no published number to look for in these.
 
 | Key | Source | Status |
 |---|---|---|
 | `akana_agglutination_depth` | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) | ⚫ |
 | `akana_suffix_char_length_ratio` | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) | ⚫ |
-| `akana_suffix_bigram_entropy` | Shannon (1948) entropy; applying it to the suffix pairs within a word is this library's own decision; suffixes from Akana, tag set from Akın & Akın (2007) | 🔧 |
+| `akana_suffix_bigram_entropy` | Shannon (1948) entropy; applying it to the suffix pairs within a word is this library's own decision; suffixes from Akana | 🔧 |
 | `akana_derivational_suffix_ratio` | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) | ⚫ |
+| `akana_no_derivation_ratio` | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) | ⚫ |
+| `akana_no_inflection_ratio` | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) | ⚫ |
+| `akana_suffix_0_ratio` | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) | ⚫ |
+| `akana_suffix_1_ratio` | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) | ⚫ |
+| `akana_suffix_2_ratio` | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) | ⚫ |
+| `akana_suffix_3plus_ratio` | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) | ⚫ |
 | `akana_tense_past_def_ratio` | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) | ⚫ |
 | `akana_tense_past_nar_ratio` | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) | ⚫ |
 | `akana_tense_present_ratio` | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) | ⚫ |
@@ -548,9 +557,12 @@ These rows do not depend on the language and give the same result in both. A key
 | `akana_mood_imp_ratio` | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) | ⚫ |
 | `akana_mood_opt_ratio` | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) | ⚫ |
 | `akana_question_particle_ratio` | Akana (a Rust port of Zemberek's morphotactics); tag set from Akın & Akın (2007) | ⚫ |
-| `akana_full_reduplication_ratio` | this library's own measure; what counts as full reduplication follows the definition of Rubino (2013), WALS Online chapter 27: the repetition of an entire word, word stem or root; lemmas and word classes from Akana | 🔧 |
-| `akana_partial_reduplication_ratio` | this library's own measure; only the recognition rule rests on sources: Göksel & Kerslake (2005) §9.1, pp.90–91 (p before a vowel, the a/e, ıl and am segments, the linking consonant not among the first two consonants of the base) and Stachowski (2014) (linking consonants p, m, s, r, p.148; only adjectives and adverbs, p.134); a base of at least three letters and a/e only after p are this library's own decision; word classes from Akana | 🔧 |
-| `harmony_rounding_ratio` | Göksel & Kerslake (2005) §3.1 — rounding harmony, strictly a suffix phenomenon; measuring the share of words that obey it as a whole-word pattern is this library's own decision | 🔧 |
+| `akana_full_reduplication_ratio` | this library's own measure; full reduplication as defined by Rubino (2013), WALS Online chapter 27; lemmas and word classes from Akana | 🔧 |
+| `akana_partial_reduplication_ratio` | this library's own measure; recognition rule from Göksel & Kerslake (2005) §9.1, pp.90–91 and Stachowski (2014) pp.134, 148, 215 | 🔧 |
+| `akana_m_reduplication_ratio` | this library's own measure; m-reduplication as described by Göksel & Kerslake (2005) §9.2, pp.91–92 | 🔧 |
+| `harmony_rounding_ratio` | Göksel & Kerslake (2005) §3.1, rounding harmony of suffixes; measuring it on whole words is this library's own decision | 🔧 |
+| `open_syllable_ratio` | this library's own measure; syllable boundaries as in Göksel & Kerslake (2005) p.xl | 🔧 |
+| `closed_syllable_ratio` | this library's own measure; syllable boundaries as in Göksel & Kerslake (2005) p.xl | 🔧 |
 
 ## English only — 8 keys
 
@@ -578,7 +590,7 @@ These rows do not depend on the language and give the same result in both. A key
 | Key | Source | Status |
 |---|---|---|
 | `lix` | Björnsson (1968), as cited in Anderson (1983) p.491; levels p.494; long word = 7+ letters | 🔍 |
-| `rix` | Anderson (1983) pp.495–496, Figure; . ? ! : ; end a sentence, and direct speech such as "Where?" he asked. is one sentence. Not applied: samples (the whole text is counted), leaving out headings and captions, and direct speech going on with a capital ("Where?" Tom asked.) | 🔍 |
+| `rix` | Anderson (1983) pp.495–496, Figure; not applied: sampling, leaving out headings and captions, direct speech going on with a capital | 🔍 |
 | `smog` | McLaughlin (1969) p.643, Table 1, eq. (d); the source samples 30 sentences, here the whole text is counted and scaled to 30 sentences | 🔍 |
 
 ### Not verification candidates

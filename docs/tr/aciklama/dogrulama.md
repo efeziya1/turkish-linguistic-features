@@ -16,12 +16,12 @@ durumları testlerle de sınanır. Künyesi olmayan 17 öznitelik yalın tanımd
 kaynakları yoktur.
 
 **Yayımlanmış sonuç.** Kaynak formülü bir metne ya da girdiye uygulayıp sonucunu yayımlamışsa,
-aracın sonucu bu sayıyla karşılaştırılır. Doğrulama adayı olan 154
-özniteliğin 42'si bu katmanda doğrulanmıştır. Bu sayfanın geri kalanı bu katmanı anlatır.
+aracın sonucu bu sayıyla karşılaştırılır. Doğrulama adayı olan 155
+özniteliğin 43'ü bu katmanda doğrulanmıştır. Bu sayfanın geri kalanı bu katmanı anlatır.
 
 ## Hangi öznitelikler doğrulama adayıdır
 
-Yalnız alanyazın ölçüleri doğrulama adayıdır. 251 özniteliğin bir kısmı için kaynaklarda
+Yalnız alanyazın ölçüleri doğrulama adayıdır. 263 özniteliğin bir kısmı için kaynaklarda
 karşılaştırılacak bir sayı aranamaz:
 
 | | Neden aday değil |
@@ -31,7 +31,7 @@ karşılaştırılacak bir sayı aranamaz:
 | 🔧 **araca özgü** (İng. *tool-specific*) | Ölçünün bu biçimi aracın kararıdır. `sent_len_entropy`, Shannon'ın entropi formülünün tümce uzunluklarına uygulanmasıdır. |
 | 📐 **kalibre edilmiş** (İng. *calibrated*) | Eşik bu araç için derlemlerden ölçülmüştür (`long_sent_ratio`). |
 
-Türkçede **97 öznitelik** bu dört türden biridir; kalan **154 öznitelik** doğrulama adayıdır.
+Türkçede **108 öznitelik** bu dört türden biridir; kalan **155 öznitelik** doğrulama adayıdır.
 Bir öznitelik, mümkün olduğunda birden çok yayımlanmış örnekle sınanmıştır.
 
 ## Karşılaştırmanın sonucu
@@ -43,7 +43,7 @@ Bir öznitelik, mümkün olduğunda birden çok yayımlanmış örnekle sınanm�
 | ❌ **uyuşmazlık** (İng. *mismatch*) | Farkın nedeni bilinmez. Uyuşmazlık varken yeni sürüm yayımlanmaz. |
 | 🔍 **açık** (İng. *open*) | Karşılaştırılacak yayımlanmış bir örnek bulunamamıştır. Özniteliğin formülü kaynağından kontrol edilmiştir. |
 
-Bugünkü durum: **154 aday özniteliğin 42'si doğrulanmış** (✅), 112'si 🔍 açıktır. Türkçede 🟡 yoktur.
+Bugünkü durum: **155 aday özniteliğin 43'ü doğrulanmış** (✅), 112'si 🔍 açıktır. Türkçede 🟡 yoktur.
 
 ### Ne zaman örtüşen sayılır
 
@@ -84,7 +84,7 @@ karşılaştırma yalnız formülün doğru yazıldığını gösterir.
 **Uçtan uca karşılaştırma** (İng. *end-to-end comparison*) kaynağın metniyle yapılır. Araç metni
 baştan sona kendisi işler. Bu karşılaştırma sözcük, seslem ve tümce sayımını da sınar.
 
-Türkçede doğrulanan 42 özniteliğin 39'u yalnız formül karşılaştırmasıyla sınanmıştır. Ateşman,
+Türkçede doğrulanan 43 özniteliğin 40'ı yalnız formül karşılaştırmasıyla sınanmıştır. Ateşman,
 Çetinkaya-Uzun ve Bezirci-Yılmaz formülleri ise Türkçe metinlerle uçtan uca sınanmıştır. QUITA
 kılavuzunun örnek metinleri İngilizce olduğu için bu sayıma girmez.
 
@@ -106,7 +106,7 @@ Gruplara göre (öznitelik sayıları):
 | `lexical` | 12 | 25 |
 | `readability` | 8 | 10 |
 | `cohesion` | 1 | 2 |
-| `syntactic` | 3 | 0 |
+| `syntactic` | 4 | 0 |
 | `pos` | 1 | 4 |
 | `morphological` | 1 | 0 |
 | `chars` | 0 | 32 |
@@ -140,9 +140,9 @@ On dört özniteliğin hepsi iki metinde de kaynakla örtüşür.
 
 ## Kısaca: ne kadarı sınanabildi
 
-Türkçedeki 154 alanyazın ölçüsünün 42'si için kaynağın yayımladığı bir hesaplama örneği vardır.
+Türkçedeki 155 alanyazın ölçüsünün 43'ü için kaynağın yayımladığı bir hesaplama örneği vardır.
 Bu 42 özniteliğin hepsi o örnekle örtüşür. Kalanların kaynağı ölçüyü formülüyle tanımlar, ama
-formülü bir metne uygulayıp sonucunu yayımlamaz. Örtüşen 42 öznitelikten 3'ü Türkçe metinlerle uçtan uca, yani
+formülü bir metne uygulayıp sonucunu yayımlamaz. Örtüşen 43 öznitelikten 3'ü Türkçe metinlerle uçtan uca, yani
 sözcük, seslem ve tümce sayımıyla birlikte sınanır.
 
 ## ⚪, 🔧 ve 📐 için tanımı araç verir

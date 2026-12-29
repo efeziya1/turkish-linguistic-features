@@ -1,15 +1,15 @@
 # turkish-linguistic-features
 
-Türkçe metinden **251**, İngilizce metinden **207 nicel dilbilimsel öznitelik**
-çıkarır. Her özniteliğin formülü yazılıdır; Türkçedeki 251 özniteliğin 234'ü,
-İngilizcedeki 207 özniteliğin 190'ı alanyazında bir kaynağa dayanır, geri
+Türkçe metinden **263**, İngilizce metinden **210 nicel dilbilimsel öznitelik**
+çıkarır. Her özniteliğin formülü yazılıdır; Türkçedeki 263 özniteliğin 246'sı,
+İngilizcedeki 210 özniteliğin 193'ü alanyazında bir kaynağa dayanır, geri
 kalanı yalın tanımdır (örneğin tirenin noktalama işaretleri içindeki payı).
 [Doğrulama raporu](dogrulama-raporu.md), hangilerinin kaynağın yayımladığı bir
 sayıyla karşılaştırıldığını gösterir.
 
-Extracts 251 quantitative linguistic features from Turkish text and 207 from
-English. Every feature has its formula written out; 234 of the Turkish features
-and 190 of the English ones cite a source in the literature, and the rest are
+Extracts 263 quantitative linguistic features from Turkish text and 210 from
+English. Every feature has its formula written out; 246 of the Turkish features
+and 193 of the English ones cite a source in the literature, and the rest are
 plain definitions (such as the dash's share of punctuation marks). The
 [verification report](verification-report.md) shows which ones have been
 checked against a number their source published.
@@ -75,14 +75,14 @@ oz["atesman"]         # 89.355  (Ateşman 1997 okunabilirlik)
 
 | | Türkçe · Turkish (TR) | İngilizce · English (EN) |
 |---|---:|---:|
-| Öznitelik · Features | 251 | 207 |
-| Künyesi olan öznitelik · With a citation | 234 | 190 |
+| Öznitelik · Features | 263 | 210 |
+| Künyesi olan öznitelik · With a citation | 246 | 193 |
 | Künyesi olmayan, yalın tanım · Plain definition, no citation | 17 | 17 |
-| Yayımlanmış bir örnekle sınanan öznitelik · Tested against a published example | 42 | 37 |
-| — örtüşen (✅) · matching | 42 | 35 |
+| Yayımlanmış bir örnekle sınanan öznitelik · Tested against a published example | 43 | 38 |
+| — örtüşen (✅) · matching | 43 | 36 |
 | — tolerans dışında, nedeni açıklanmış (🟡) · outside the tolerance, reason documented | 0 | 2 |
 | Yayımlanmış örnek bulunamadığı için sınanamayan öznitelik (🔍) · Not tested, no published example found | 112 | 102 |
-| Künyesi olan ama doğrulama adayı olmayan öznitelik (⚫ 🔧 📐) · Cited, not a verification candidate | 80 | 51 |
+| Künyesi olan ama doğrulama adayı olmayan öznitelik (⚫ 🔧 📐) · Cited, not a verification candidate | 91 | 53 |
 
 Bir öznitelik, mümkün olduğunda birden çok yayımlanmış örnekle sınanmıştır. Kaynakçada 75 eser
 var (iki dil için tek kaynakça). Künye, formülün kaynağını sayfa ve formül numarasıyla verir.

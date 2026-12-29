@@ -223,6 +223,27 @@ def akana_derivational_suffix_ratio(morpheme_lists: list[list[Morpheme]],
     return {"akana_derivational_suffix_ratio": _oran(sum(1 for e in ekler if e[2]), len(ekler))}
 
 
+def suffix_load_ratios(morpheme_lists: list[list[Morpheme]],
+                       pos_data: list[tuple[str, str]]) -> dict[str, float]:
+    """Yapım eki almamış, çekim eki almamış ve 0, 1, 2, 3+ görünen ekli sözcük / sözcük.
+
+    Ek yalnız yazıda görünen ektir, yapım eki Akana'nın türetimsellik işaretidir
+    (``akana_derivational_suffix_ratio`` ile aynı; 2026-12-29, Efe). Ek sayısının dört oranı
+    1'e toplanır; ağırlıklı ortalaması ``akana_agglutination_depth``'in dağılımıdır.
+    """
+    ekler = [_gorunen_ekler(m) for m in _kelime_morfemleri(morpheme_lists, pos_data)]
+    n = len(ekler)
+    sayilar = Counter(min(len(e), 3) for e in ekler)
+    return {
+        "akana_no_derivation_ratio": _oran(sum(1 for e in ekler if not any(x[2] for x in e)), n),
+        "akana_no_inflection_ratio": _oran(sum(1 for e in ekler if all(x[2] for x in e)), n),
+        "akana_suffix_0_ratio": _oran(sayilar[0], n),
+        "akana_suffix_1_ratio": _oran(sayilar[1], n),
+        "akana_suffix_2_ratio": _oran(sayilar[2], n),
+        "akana_suffix_3plus_ratio": _oran(sayilar[3], n),
+    }
+
+
 def akana_verb_suffix_diversity(morpheme_lists: list[list[Morpheme]], pos_data: list[tuple[str, str]],
                           params: FeatureParams = DEFAULT_PARAMS) -> dict[str, float]:
     """Rastgele fiil örneklemlerinde farklı görünen ek türü sayısının ortalaması.
@@ -349,10 +370,10 @@ def akana_question_particle_ratio(morpheme_lists: list[list[Morpheme]],
 
 def akana_morfoloji(morpheme_lists: list[list[Morpheme]], pos_data: list[tuple[str, str]],
                      params: FeatureParams = DEFAULT_PARAMS) -> dict[str, float]:
-    """``morphological_akana`` grubunun 28 anahtarı."""
+    """``morphological_akana`` grubunun 34 anahtarı."""
     sonuc: dict[str, float] = {}
     for fonksiyon in (akana_agglutination_depth, akana_suffix_char_length_ratio, suffix_ngrams,
-                      akana_derivational_suffix_ratio, tense_ratios, modal_suffix_ratios,
+                      akana_derivational_suffix_ratio, suffix_load_ratios, tense_ratios, modal_suffix_ratios,
                       akana_negation_ratio, akana_passive_ratio, akana_plural_ratio, akana_possessive_ratio,
                       case_suffix_ratios,
                       mood_suffix_ratios, akana_question_particle_ratio):

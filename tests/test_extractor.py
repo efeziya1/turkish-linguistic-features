@@ -57,9 +57,9 @@ BOS_GIRDI = dict(raw_text="", surface_tokens=[], lemma_tokens=[], pos_data=[],
                  sentences_as_tokens=[], morpheme_lists=[], morph_tags=[], lang="tr")
 
 # Sözleşme §6'dan türetilmiş beklenti — koddan ölçülmedi.
-# TR taban 251; `dep_data` verilmediği için `syntactic` (17) atlanır.
-TR_DEP_SIZ = 251 - 17
-EN_DEP_SIZ = 207 - 17
+# TR taban 263; `dep_data` verilmediği için `syntactic` (20) atlanır.
+TR_DEP_SIZ = 263 - 20
+EN_DEP_SIZ = 210 - 20
 
 
 # ── 🔴 registry tutarlılık testi — projenin sigortası ─────────────────
@@ -185,7 +185,8 @@ def test_okunabilirlik_dile_gore_ayriliyor():
 @pytest.mark.cmudict            # İngilizce hece sayımı
 def test_unlu_uyumu_yalniz_turkcede():
     """Ünlü uyumu Türkçeye özgü (Göksel & Kerslake 2005): EN'de anahtar hiç yok."""
-    uyum = {"harmony_fronting_ratio", "harmony_rounding_ratio"}
+    uyum = {"harmony_fronting_ratio", "harmony_rounding_ratio", "open_syllable_ratio",
+            "closed_syllable_ratio"}
     tr = _extract_features(**ORNEK_GIRDI)
     en = _extract_features(**{**ORNEK_GIRDI, "lang": "en"})
     assert uyum <= set(tr)
@@ -239,7 +240,7 @@ def test_hizalanmasi_gereken_uc_alan_yoksa_grup_atlanir():
     feats = _extract_features(**eksik)
     for grup in ("morphological", "morphological_akana", "syntactic"):
         assert not (set(STATIC_GROUP_KEYS[grup]) & set(feats)), grup
-    assert len(feats) == TR_DEP_SIZ - 19 - 30
+    assert len(feats) == TR_DEP_SIZ - 19 - 37
 
 
 # ── kullanıcı n-gramları ──────────────────────────────────────────────
