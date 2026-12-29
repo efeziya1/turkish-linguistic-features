@@ -61,6 +61,8 @@ Aracın Python'dan çağrılan **on iki** adı vardır:
 | `MissingDependencyWarning` | İsteğe bağlı bir paket kurulu değilse verilen uyarı |
 | `ParagraphStructureWarning` | 1000 sözcüğü geçen bir metinde paragraf sınırı bulunamazsa verilen uyarı |
 
+Parametreler, dönen değerler ve hatalar **[Python API](../reference/api.md)** sayfasındadır (İngilizce).
+
 ## Terimler
 
 Terimlerin İngilizcesi ayraç içinde verilir: türce (İng. *token*), derlem (İng. *corpus*).

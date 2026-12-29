@@ -125,4 +125,7 @@ nav:
           - Verification report: verification-report.md
           - Threshold calibration: threshold-calibration.md
   - Öznitelikler · Features: reference/features.md
-  - Python API: reference/api.md
+
+# reached from the start pages, not from the menu
+not_in_nav: |
+  /reference/api.md

@@ -51,23 +51,3 @@ oz["atesman"]         # 89.355  (Ateşman 1997 okunabilirlik)
     [English version](verification-report.md).
 
 </div>
-
----
-
-## Bu araç ne yapmaz · What this tool does not do
-
-=== "Türkçe"
-
-    - **Anlam çıkarmaz.** Duygu, konu, niyet ölçmez. Ölçtüğü şey biçimdir:
-      uzunluk, çeşitlilik, dağılım, yapı.
-    - **Yazar tanıma yapmaz.** Yazar tanımaya *girdi* üretir, kararı vermez.
-    - **Türkçe ve İngilizce dışında çalışmaz.** `lang` yalnız `"tr"` ve `"en"`
-      alır.
-
-=== "English"
-
-    - **It does not extract meaning.** It does not measure sentiment, topic or intent. What it
-      measures is form, such as length, variety, distribution and structure.
-    - **It does not identify authors.** It produces *input* for authorship attribution and does
-      not make the decision.
-    - **It works only for Turkish and English.** `lang` takes only `"tr"` and `"en"`.

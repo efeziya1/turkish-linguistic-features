@@ -80,7 +80,7 @@ against 0.4.0. `FeatureParams(sentence_rule="complex")` is the closest to the ru
 
 - **`describe_feature` lists `sentence_rule`:** `params` now includes it for every feature that
   follows the chosen sentence rule.
-- **Documentation reorganized:** five top tabs, a menu in sections, and new pages for counted
+- **Documentation reorganized:** four top tabs, a menu in sections, and new pages for counted
   units, feature explanations and phrase counting.
 - **`[all]` installs every optional package:** it now also installs `torch` and `transformers`
   (about 750 MB). For wordfreq alone, use `[lexical_freq]`.

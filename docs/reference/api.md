@@ -1,5 +1,7 @@
 # Python API
 
+[← Türkçe belgeler](../tr/index.md) · [← English documentation](../en/index.md)
+
 Twelve names. Everything else in the package is private and may change
 without notice.
 

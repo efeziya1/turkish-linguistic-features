@@ -61,6 +61,8 @@ The library has **twelve** public names:
 | `MissingDependencyWarning` | Issued when an optional package is missing |
 | `ParagraphStructureWarning` | Issued when a text over 1000 words has no paragraph boundary |
 
+Parameters, return values and errors are on the **[Python API](../reference/api.md)** page.
+
 ## Terms
 
 The terms and their Turkish equivalents are in the **[glossary](glossary.md)**.
