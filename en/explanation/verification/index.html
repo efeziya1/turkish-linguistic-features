@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Türkçe metinden 251, İngilizce metinden 207 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 251 quantitative linguistic features from Turkish text and 207 from English text">
+        <meta name="description" content="Türkçe metinden 263, İngilizce metinden 210 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 263 quantitative linguistic features from Turkish text and 210 from English text">
       
       
       
@@ -2258,10 +2258,10 @@ the page and number of the formula in the source (e.g. <code>p.327, eq. (5)</cod
 formula and its edge cases. The 17 features without a citation are plain definitions; there is no
 source to check them against.</p>
 <p><strong>The published result.</strong> When the source applied the formula to a text or an input and published
-the result, the tool's result is compared with that number. 42 of the 154 candidate features are
+the result, the tool's result is compared with that number. 43 of the 155 candidate features are
 verified in this layer. The rest of this page is about this layer.</p>
 <h2 id="which-features-are-candidates-for-verification">Which features are candidates for verification<a class="headerlink" href="#which-features-are-candidates-for-verification" title="Permanent link">&para;</a></h2>
-<p>Only literature measures are candidates. For some of the 251 features there is no number to look for
+<p>Only literature measures are candidates. For some of the 263 features there is no number to look for
 in the sources:</p>
 <table>
 <thead>
@@ -2289,7 +2289,7 @@ in the sources:</p>
 </tr>
 </tbody>
 </table>
-<p>In Turkish, <strong>97 features</strong> are one of these four; the remaining <strong>154 features</strong> are
+<p>In Turkish, <strong>108 features</strong> are one of these four; the remaining <strong>155 features</strong> are
 verification candidates. Where possible, a feature was tested against more than one
 published example.</p>
 <h2 id="the-result-of-a-comparison">The result of a comparison<a class="headerlink" href="#the-result-of-a-comparison" title="Permanent link">&para;</a></h2>
@@ -2319,7 +2319,7 @@ published example.</p>
 </tr>
 </tbody>
 </table>
-<p>Where things stand today: <strong>42 of the 154 candidate features are verified</strong> (✅),
+<p>Where things stand today: <strong>43 of the 155 candidate features are verified</strong> (✅),
 112 are 🔍 open. Turkish has no 🟡.</p>
 <h3 id="when-a-comparison-is-a-match">When a comparison is a match<a class="headerlink" href="#when-a-comparison-is-a-match" title="Permanent link">&para;</a></h3>
 <p>A comparison is ✅ when one of three conditions holds:</p>
@@ -2355,7 +2355,7 @@ for example 2.2 syllables per word and 4 words per sentence. It shows only that 
 written correctly.</p>
 <p>An <strong>end-to-end comparison</strong> uses the source's own text. The tool processes the text itself from
 start to finish. This comparison also tests how words, syllables and sentences are counted.</p>
-<p>Of the 42 verified Turkish features, 39 were tested by formula comparison only. The Ateşman,
+<p>Of the 43 verified Turkish features, 40 were tested by formula comparison only. The Ateşman,
 Çetinkaya-Uzun and Bezirci-Yılmaz formulas were tested end to end with Turkish texts. The sample
 texts of the QUITA manual are in English, so they are not counted here.</p>
 <h2 id="why-112-features-are-still-open">Why 112 features are still 🔍 open<a class="headerlink" href="#why-112-features-are-still-open" title="Permanent link">&para;</a></h2>
@@ -2397,7 +2397,7 @@ comparison <em>against the source's number</em>.</p>
 </tr>
 <tr>
 <td><code>syntactic</code></td>
-<td style="text-align: right;">3</td>
+<td style="text-align: right;">4</td>
 <td style="text-align: right;">0</td>
 </tr>
 <tr>
@@ -2486,9 +2486,9 @@ calculations. QUITA gives entropy in bits; the tool uses natural logarithms, so 
 converted to nats for the comparison.</p>
 <p>All fourteen features match the source on both texts.</p>
 <h2 id="in-short-how-much-could-be-checked">In short: how much could be checked<a class="headerlink" href="#in-short-how-much-could-be-checked" title="Permanent link">&para;</a></h2>
-<p>42 of the 154 Turkish literature measures have a worked example published by their source.
+<p>43 of the 155 Turkish literature measures have a worked example published by their source.
 All 42 match that example. For the rest, the source defines the measure by its formula but
-does not apply it to a text and publish the result. 3 of the 42 are tested end to end with Turkish texts,
+does not apply it to a text and publish the result. 3 of the 43 are tested end to end with Turkish texts,
 that is, together with word, syllable and sentence counting.</p>
 <h2 id="for-and-the-tool-gives-the-definition">For ⚪, 🔧 and 📐 the tool gives the definition<a class="headerlink" href="#for-and-the-tool-gives-the-definition" title="Permanent link">&para;</a></h2>
 <p>These features have no source in the literature. Their definitions belong to the tool. When

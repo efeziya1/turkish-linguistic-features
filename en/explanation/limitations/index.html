@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Türkçe metinden 251, İngilizce metinden 207 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 251 quantitative linguistic features from Turkish text and 207 from English text">
+        <meta name="description" content="Türkçe metinden 263, İngilizce metinden 210 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 263 quantitative linguistic features from Turkish text and 210 from English text">
       
       
       
@@ -2454,6 +2454,44 @@ tags may be less accurate.</p>
 and IMST test sets) the share of head-final dependencies is 0.766 and 0.714. spaCy gives 0.805
 and 0.785 on the same sentences. So <code>head_final_ratio</code> comes out slightly higher than in the
 hand-annotated trees.</p>
+<p>The three features that count objects and clauses give these values on the same sentences:</p>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>BOUN, by hand</th>
+<th>BOUN, spaCy</th>
+<th>IMST, by hand</th>
+<th>IMST, spaCy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ov_ratio</code></td>
+<td>0.974</td>
+<td>0.976</td>
+<td>0.935</td>
+<td>0.954</td>
+</tr>
+<tr>
+<td><code>subordinate_clauses_per_sent</code></td>
+<td>0.948</td>
+<td>0.867</td>
+<td>0.529</td>
+<td>0.595</td>
+</tr>
+<tr>
+<td><code>coordinate_clauses_per_sent</code></td>
+<td>0.179</td>
+<td>0.163</td>
+<td>0.135</td>
+<td>0.143</td>
+</tr>
+</tbody>
+</table>
+<p>The totals are close, but spaCy is wrong more often on single dependencies. The two clause
+features are not reliable on short texts. <code>coordinate_clauses_per_sent</code> counts only links between
+verbs. A coordinate clause whose predicate is a noun or an adjective is not counted.</p>
 <p>Words and sentences are counted with the tool's own rules
 (<a href="../concepts/#word-and-sentence">Concepts</a>).
 <code>describe_feature(key)["definitions"]["word"]</code> names the word each feature uses.</p>
@@ -2465,7 +2503,7 @@ touch the word, syllable and sentence counts or the readability formulas. In the
 columns, 0.47% of Turkish words and 2.55% of English words are split into more than one
 token.</p>
 <h3 id="turkish-morphology-depends-on-akana">Turkish morphology depends on Akana<a class="headerlink" href="#turkish-morphology-depends-on-akana" title="Permanent link">&para;</a></h3>
-<p>The 30 features in the <code>morphological_akana</code> group, the Turkish lemmas and proper nouns come
+<p>The 37 features in the <code>morphological_akana</code> group, the Turkish lemmas and proper nouns come
 from Akana. When a word has several analyses, Akana picks one by looking at the sentence; the
 choice is sometimes wrong: in <em>Bakan dün geldi</em> 'the minister came yesterday' <code>bakan</code> counts
 as a verbal (bak-an). The named entity recognizer that finds proper nouns also misses some
@@ -2474,12 +2512,16 @@ names that are ordinary words too: in <em>Kitabı Sevgi bana verdi</em> 'Sevgi g
 <p>When <code>kalyoncu_kl</code> checks whether a word is in the list, it tries every Akana analysis of the
 word. The check does not look at the context, so some words are tied to the wrong root. For
 example, <code>süreci</code> can count as derived from <code>süre</code>, and <code>kuramlar</code> from <code>kura</code>.</p>
+<p><code>akana_m_reduplication_ratio</code> recognizes reduplications such as <em>kitap mitap</em> 'books and the like'
+from their spelling. It cannot tell apart pairs that fit the same pattern but are not
+reduplications. For example, <em>etil metil</em> 'ethyl methyl' is counted. Foreign words in a Turkish
+text, such as <em>good mood</em>, are counted too.</p>
 <p>Features produced by the morphological analyzers (spaCy and Akana) should be interpreted with
 care. The accuracy of these analyzers is limited. Errors are not spread evenly across
 categories. Some categories may be counted too low, others too high. More accurate results
 need more comprehensive and more accurate analyzers.</p>
 <h3 id="most-features-have-no-published-example">Most features have no published example<a class="headerlink" href="#most-features-have-no-published-example" title="Permanent link">&para;</a></h3>
-<p>Of the <strong>154 candidate features, 42 were compared with a published example and all matched</strong> (✅). For <strong>112</strong>, no
+<p>Of the <strong>155 candidate features, 43 were compared with a published example and all matched</strong> (✅). For <strong>112</strong>, no
 published example was found in the sources (🔍 open): most sources publish a formula but
 no example of applying it to a text.
 Details: <a href="../verification/">The verification system</a>.</p>
@@ -2500,9 +2542,19 @@ this tool made. Their citations say so plainly:</p>
   McLaughlin defines.</li>
 <li><code>harmony_rounding_ratio</code> (Turkish only): the rounding harmony rule is from Göksel &amp;
   Kerslake (2005, §3.1); measuring the share of words that follow it is the tool's decision.</li>
+<li><code>open_syllable_ratio</code> and <code>closed_syllable_ratio</code> (Turkish only): the rule for syllable
+  boundaries is from Göksel &amp; Kerslake (2005, p. xl). Measuring the shares of syllables that end in
+  a vowel and in a consonant is the tool's decision. The two ratios add up to 1.</li>
 <li><code>akana_suffix_bigram_entropy</code> (Turkish only): Shannon's formula applied to the pairs of
   suffixes within a word. The formula is Shannon's; applying it to suffix pairs is the tool's
   decision.</li>
+<li><code>akana_full_reduplication_ratio</code>, <code>akana_partial_reduplication_ratio</code> and
+  <code>akana_m_reduplication_ratio</code> (Turkish only): reduplication is defined as in Göksel &amp; Kerslake
+  (2005, §9.1–9.2). Measuring how often it occurs in a text is the tool's decision.</li>
+<li><code>subordinate_clauses_per_sent</code> and <code>coordinate_clauses_per_sent</code>: the dependency types are from
+  de Marneffe et al. (2021, §3.3). Counting them per sentence is the tool's decision.</li>
+<li><code>entity_variety_window</code>: different names are counted in a sliding window. The windowing and the
+  window of 100 words are the tool's decision.</li>
 <li><code>brevity_b_window</code>: the brevity slope of Popescu et al. (2009), averaged over sliding
   windows. The windowing and the window of 500 words are the tool's decision.</li>
 </ul>
@@ -2518,13 +2570,15 @@ sentence count can differ from the text:</p>
 <ul>
 <li><strong>A sentence starting in lowercase.</strong> In <code>complex</code>, a lowercase letter after <code>?</code>, <code>!</code> or <code>…</code> continues
   the sentence. When the author began a new sentence in lowercase, two sentences count as one
-  (<code>Biliyor musunuz? kavramlar değişti mi, her şey değişiyor.</code>).</li>
+  (<code>Did you know? things have changed, nothing is the same.</code>).</li>
 <li><strong>A number after an abbreviation.</strong> A sentence that ends with an abbreviation from the list
   joins the next one when that one begins with a number
-  (<code>Elma, armut vb. 1999'da fiyatlar arttı.</code>).</li>
-<li><strong>A name after a colon.</strong> In <code>basic</code>, a capital after a colon ends the sentence (Kincaid et al. 1975,
-  Çetinkaya 2010, Anderson 1983). The result is the same when a name follows instead of a
-  sentence (<code>…attention turned to a young officer: Napoleon Bonaparte.</code> is two sentences).</li>
+  (<code>We bought apples, pears etc. 1999 was a good year.</code>).</li>
+<li><strong>A name after a colon.</strong> In <code>basic</code>, a capital after a colon ends the sentence. The capital-letter
+  condition is the tool's own rule. The tool does not check whether a full sentence follows the
+  colon. It therefore counts two sentences even when only a name follows
+  (<code>…attention turned to a young officer: Napoleon Bonaparte.</code>). Kincaid et al. (1975, p.38) count
+  such a case as one sentence.</li>
 <li><strong>A name after a closing quote.</strong> A capital after a closing quote ends the sentence. When the
   sentence that reports the speech begins with a name, it counts as two sentences
   (<code>"Where?" Tom asked.</code>).</li>
@@ -2657,7 +2711,10 @@ is counted too (<code>Ankara'da</code> → 4). Letter names are read in Turkish 
 <code>w</code> → dabılyu).
 A capitalized abbreviation with a vowel is read as a word (<code>NATO</code> → 2, <code>YÖK</code> → 1). Frequent
 abbreviations read letter by letter (<code>AKP</code> → 3, <code>İTÜ</code> → 2) are counted from a list. Such an
-abbreviation that is not on the list can come out short.</p>
+abbreviation that is not on the list can come out short. English has such a list too
+(<code>CEO</code> → 3, <code>MPs</code> → 2). Abbreviations with two readings (<code>RAF</code>, <code>URL</code>) are not on it and count
+as words. <code>US</code> is read as the country (2); the pronoun <em>us</em> also counts as 2 in a text written
+all in capitals.</p>
 <p>A number followed by a dot is usually read as an ordinal. When a word or a comma follows the
 dot, the number is read as an ordinal (<code>3. kat</code> → üçüncü kat, <code>2. Dünya Savaşı</code> → ikinci).
 A number followed by a capitalized word is not read as an ordinal in four cases:</p>
@@ -2757,6 +2814,9 @@ dots are left out.</p>
 the letters of the written text, not from phonemes; classes such as front and back vowels
 are letter lists. They do not work with IPA transcription; that is left for later
 versions.</p>
+<p><code>open_syllable_ratio</code> and <code>closed_syllable_ratio</code> look at the spelling too. <code>ğ</code> counts as a consonant, so <code>dağ</code> is a closed
+syllable. Loanwords are divided by the same rule (<code>prog-ram</code>), although the boundary can differ in
+speech. Words with digits and abbreviations that are spelled out or expanded are not counted.</p>
 <h3 id="constants-taken-from-sources-were-not-tested-on-turkish">Constants taken from sources were not tested on Turkish<a class="headerlink" href="#constants-taken-from-sources-were-not-tested-on-turkish" title="Permanent link">&para;</a></h3>
 <p>MTLD's 0.72 threshold (McCarthy &amp; Jarvis 2010, p.385), HD-D's 42-word sample (p.383) and the
 0.172 of Brunet's measure (Brunet 1978, p.49) were set on English or French texts and have not

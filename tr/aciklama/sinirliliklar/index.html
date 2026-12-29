@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Türkçe metinden 251, İngilizce metinden 207 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 251 quantitative linguistic features from Turkish text and 207 from English text">
+        <meta name="description" content="Türkçe metinden 263, İngilizce metinden 210 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 263 quantitative linguistic features from Turkish text and 210 from English text">
       
       
       
@@ -2450,6 +2450,44 @@ etiketler daha az doğru olabilir.</p>
 <p>Bağımlılık ağaçları da modelden gelir. UD'nin elle işaretlenmiş Türkçe ağaçlarında (BOUN ve
 IMST test bölümleri) baş-son bağların payı 0,766 ve 0,714'tür. spaCy aynı tümcelerde 0,805 ve
 0,785 verir. Bu yüzden <code>head_final_ratio</code> elle işaretlenmiş ağaçlara göre biraz yüksek çıkar.</p>
+<p>Nesne ve tümce sayan üç öznitelik aynı tümcelerde şu değerleri verir:</p>
+<table>
+<thead>
+<tr>
+<th>Öznitelik</th>
+<th>BOUN, elle</th>
+<th>BOUN, spaCy</th>
+<th>IMST, elle</th>
+<th>IMST, spaCy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ov_ratio</code></td>
+<td>0,974</td>
+<td>0,976</td>
+<td>0,935</td>
+<td>0,954</td>
+</tr>
+<tr>
+<td><code>subordinate_clauses_per_sent</code></td>
+<td>0,948</td>
+<td>0,867</td>
+<td>0,529</td>
+<td>0,595</td>
+</tr>
+<tr>
+<td><code>coordinate_clauses_per_sent</code></td>
+<td>0,179</td>
+<td>0,163</td>
+<td>0,135</td>
+<td>0,143</td>
+</tr>
+</tbody>
+</table>
+<p>Toplamlar yakındır, ama spaCy tek tek bağlarda daha çok yanılır. Kısa metinde tümce sayan iki
+özniteliğe güvenilmemelidir. <code>coordinate_clauses_per_sent</code> yalnız eylemler arasındaki bağı sayar.
+Yüklemi ad ya da sıfat olan bağlı tümce sayılmaz.</p>
 <p>Sözcük ve tümce aracın kendi kuralıyla sayılır
 (<a href="../kavramlar/#sozcuk-ve-tumce">Kavramlar</a>). Hangi özniteliğin hangi sözcüğü kullandığını
 <code>describe_feature(key)["definitions"]["word"]</code> söyler.</p>
@@ -2460,7 +2498,7 @@ ad sayılır. Bu yalnız bu etiketleri kullanan öznitelikleri etkiler; sözcük
 sayımlarına ve okunabilirlik formüllerine dokunmaz. Köşe yazılarında sözcüklerin Türkçede
 %0,47'si, İngilizcede %2,55'i birden çok türceye bölünür.</p>
 <h3 id="turkce-bicimbilim-akanaya-bagl">Türkçe biçimbilim Akana'ya bağlı<a class="headerlink" href="#turkce-bicimbilim-akanaya-bagl" title="Permanent link">&para;</a></h3>
-<p><code>morphological_akana</code> grubundaki 30 öznitelik, Türkçe sözlükbirimler ve özel adlar Akana'dan
+<p><code>morphological_akana</code> grubundaki 37 öznitelik, Türkçe sözlükbirimler ve özel adlar Akana'dan
 gelir. Bir sözcüğün birden çok çözümlemesi varsa Akana tümceye bakarak birini seçer. Bu seçim bazen
 yanlıştır. Örneğin <em>Bakan dün geldi</em> tümcesinde <code>bakan</code> eylemsi (bak-an) sayılır. Özel adları bulan
 ad tanıyıcı da aynı zamanda sözcük olan bazı adları kaçırır. Örneğin <em>Kitabı Sevgi bana verdi</em>
@@ -2468,12 +2506,15 @@ tümcesinde <code>Sevgi</code> ad (<code>NOUN</code>) sayılır.</p>
 <p><code>kalyoncu_kl</code> bir sözcüğün listede olup olmadığına bakarken sözcüğün Akana'daki bütün
 çözümlemelerini dener. Bu denetim bağlama bakmaz. Bu yüzden bazı sözcükler yanlış köke bağlanır.
 Örneğin <code>süreci</code> <code>süre</code>den, <code>kuramlar</code> <code>kura</code>dan türemiş sayılabilir.</p>
+<p><code>akana_m_reduplication_ratio</code> <em>kitap mitap</em> gibi yinelemeleri yazılışlarından tanır. Yineleme
+olmayan ama aynı kalıba uyan ikilileri ayırt edemez. Örneğin <em>etil metil</em> de sayılır. Türkçe metnin
+içinde geçen <em>good mood</em> gibi yabancı sözcükler de sayılır.</p>
 <p>Biçimbilimsel çözümleyicilerin (spaCy ve Akana) ürettiği öznitelikler dikkatle yorumlanmalıdır.
 Bu çözümleyicilerin doğruluğu sınırlıdır. Hatalar bütün ulamlara eşit dağılmaz. Bazı ulamlar
 olduğundan az, bazıları olduğundan çok sayılabilir. Daha doğru sonuçlar için daha kapsamlı ve
 daha doğru çözümleyiciler gereklidir.</p>
 <h3 id="ozniteliklerin-cogu-icin-yaymlanms-ornek-yok">Özniteliklerin çoğu için yayımlanmış örnek yok<a class="headerlink" href="#ozniteliklerin-cogu-icin-yaymlanms-ornek-yok" title="Permanent link">&para;</a></h3>
-<p><strong>154 aday özniteliğin 42'si</strong> yayımlanmış bir örnekle karşılaştırıldı ve hepsi örtüştü (✅). <strong>112'si</strong>
+<p><strong>155 aday özniteliğin 43'ü</strong> yayımlanmış bir örnekle karşılaştırıldı ve hepsi örtüştü (✅). <strong>112'si</strong>
 için kaynaklarda yayımlanmış bir örnek bulunamadı (🔍 açık). Kaynakların çoğu formülü yayımlar, ama
 formülü bir metne uyguladığı bir örnek vermez. Ayrıntı:
 <a href="../dogrulama/">doğrulama sistemi</a>.</p>
@@ -2494,9 +2535,19 @@ yazar:</p>
   McLaughlin'in kendi ölçüsü değildir.</li>
 <li><code>harmony_rounding_ratio</code> (yalnız Türkçede): küçük ünlü uyumu kuralı Göksel ve
   Kerslake'tendir (2005, §3.1); kurala uyan sözcüklerin payını ölçmek aracın kararıdır.</li>
+<li><code>open_syllable_ratio</code> ve <code>closed_syllable_ratio</code> (yalnız Türkçede): seslem sınırı kuralı Göksel
+  ve Kerslake'tendir (2005, s. xl). Ünlüyle ve ünsüzle biten seslemlerin payını ölçmek aracın
+  kararıdır. İki oranın toplamı 1'dir.</li>
 <li><code>akana_suffix_bigram_entropy</code> (yalnız Türkçede): Shannon formülünün bir sözcükteki ardışık
   ek çiftlerine uygulanması. Formül Shannon'ındır, ek çiftlerine uygulanması aracın
   kararıdır.</li>
+<li><code>akana_full_reduplication_ratio</code>, <code>akana_partial_reduplication_ratio</code> ve
+  <code>akana_m_reduplication_ratio</code> (yalnız Türkçede): yinelemenin tanımı Göksel ve Kerslake'tendir
+  (2005, §9.1–9.2). Metindeki sıklığını ölçmek aracın kararıdır.</li>
+<li><code>subordinate_clauses_per_sent</code> ve <code>coordinate_clauses_per_sent</code>: bağ türleri de Marneffe
+  vd.'dendir (2021, §3.3). Tümce başına saymak aracın kararıdır.</li>
+<li><code>entity_variety_window</code>: farklı adlar kayan pencerede sayılır. Pencereleme ve 100 sözcüklük
+  pencere aracın kararıdır.</li>
 <li><code>brevity_b_window</code>: Popescu vd. (2009) kısalık eğimi kayan pencerelerde ortalanır. Pencereleme ve 500 sözcüklük pencere aracın kararıdır.</li>
 </ul>
 <h3 id="paragraf-oznitelikleri-girdinin-bicimlendirmesine-bagl">Paragraf öznitelikleri girdinin biçimlendirmesine bağlı<a class="headerlink" href="#paragraf-oznitelikleri-girdinin-bicimlendirmesine-bagl" title="Permanent link">&para;</a></h3>
@@ -2513,9 +2564,11 @@ farklı çıkabilir:</p>
   (<code>Biliyor musunuz? kavramlar değişti mi, her şey değişiyor.</code>).</li>
 <li><strong>Kısaltmadan sonra sayı.</strong> Listedeki bir kısaltmayla biten tümce, sayıyla başlayan sonraki
   tümceyle birleşir (<code>Elma, armut vb. 1999'da fiyatlar arttı.</code>).</li>
-<li><strong>İki noktadan sonra ad.</strong> <code>basic</code>te iki noktadan sonra büyük harf tümceyi bitirir (Kincaid vd. 1975,
-  Çetinkaya 2010, Anderson 1983). Ardından tümce değil de bir ad gelse de sonuç aynıdır
-  (<code>…bir subaya yoğunlaşmaya başladı: Napolyon Bonapart.</code> iki tümcedir).</li>
+<li><strong>İki noktadan sonra ad.</strong> <code>basic</code>te iki noktadan sonra büyük harf tümceyi bitirir. Büyük harf koşulu
+  aracın kendi kuralıdır. Araç, iki noktadan sonrasının tam bir tümce olup olmadığını denetlemez.
+  Bu yüzden yalnız bir ad gelse de iki tümce sayar
+  (<code>…bir subaya yoğunlaşmaya başladı: Napolyon Bonapart.</code>). Kincaid vd. (1975, s.38) ise böyle bir
+  yeri tek tümce sayar.</li>
 <li><strong>Kapanış tırnağından sonra ad.</strong> Kapanış tırnağından sonra büyük harf tümceyi bitirir. Konuşmayı
   aktaran tümce bir adla başlıyorsa iki tümce sayılır (<code>"Nereye?" Ali sordu.</code>).</li>
 <li><strong>Boş satır.</strong> Boş satır, paragraf işaretsiz bitse de tümceyi bitirir. Boş satırla
@@ -2643,7 +2696,9 @@ ondalıklar (<code>4.50</code> lira) saat okunur ve iki seslem eksik sayılır.<
 sayılır (<code>Ankara'da</code> → 4). Harf adları Türkçe okunur (<code>ğ</code> → yumuşak ge, <code>w</code> → dabılyu).
 Ünlü içeren büyük harfli kısaltma sözcük gibi okunur (<code>NATO</code> → 2, <code>YÖK</code> → 1). Harf harf okunan
 sık kısaltmalar (<code>AKP</code> → 3, <code>İTÜ</code> → 2) bir listeden sayılır. Listede olmayan böyle bir kısaltma
-eksik sayılabilir.</p>
+eksik sayılabilir. İngilizcede de böyle bir liste vardır (<code>CEO</code> → 3, <code>MPs</code> → 2). İki okunuşu
+olan kısaltmalar (<code>RAF</code>, <code>URL</code>) listede değildir, sözcük gibi sayılır. <code>US</code> ülke adı olarak
+okunur (2); tümü büyük harfle yazılmış metindeki <em>us</em> adılı da 2 sayılır.</p>
 <p>Ardından nokta gelen sayı çoğu zaman sıra sayısı olarak okunur. Noktadan sonra bir sözcük ya
 da virgül geliyorsa sayı sıra sayısı okunur (<code>3. kat</code> → üçüncü kat, <code>2. Dünya Savaşı</code> →
 ikinci). Ardından büyük harf gelen sayı şu dört durumda sıra sayısı okunmaz:</p>
@@ -2741,6 +2796,9 @@ atlanır.</p>
 (İng. <em>phonemes</em>) değil, yazıdaki harflerden hesaplanır; ön ve art ünlüler gibi sınıflar
 birer harf listesidir. IPA çevriyazısıyla (İng. <em>transcription</em>) çalışılmaz; bu, ileriki
 sürümlere bırakıldı.</p>
+<p><code>open_syllable_ratio</code> ve <code>closed_syllable_ratio</code> da yazıya bakar. <code>ğ</code> ünsüz sayılır, bu yüzden <code>dağ</code> kapalı seslemdir.
+Alıntı sözcükler de aynı kuralla bölünür (<code>prog-ram</code>), söyleyişte sınır farklı olabilir.
+Rakamlı sözcükler ile harf harf ya da açılımıyla okunan kısaltmalar sayılmaz.</p>
 <h3 id="kaynaktan-alnan-sabitler-turkcede-snanmad">Kaynaktan alınan sabitler Türkçede sınanmadı<a class="headerlink" href="#kaynaktan-alnan-sabitler-turkcede-snanmad" title="Permanent link">&para;</a></h3>
 <p>MTLD'nin 0,72 eşiği (McCarthy ve Jarvis 2010, s.385), HD-D'nin 42 sözcüklük örneklemi
 (s.383) ve Brunet ölçüsünün 0,172 değeri (Brunet 1978, s.49) İngilizce ya da Fransızca

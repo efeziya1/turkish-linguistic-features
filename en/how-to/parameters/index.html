@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Türkçe metinden 251, İngilizce metinden 207 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 251 quantitative linguistic features from Turkish text and 207 from English text">
+        <meta name="description" content="Türkçe metinden 263, İngilizce metinden 210 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 263 quantitative linguistic features from Turkish text and 210 from English text">
       
       
       
@@ -2112,17 +2112,18 @@ window larger.</p>
 <h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">turkish_linguistic_features</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">tlf</span>
 
-<span class="n">metin</span> <span class="o">=</span> <span class="s2">"Kapı açıldı. Adam girdi. Yaşlı adam yavaşça içeri girip masaya oturdu."</span>
+<span class="n">text</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"The door opened. A man came in. The old man walked in slowly and sat down at the "</span>
+        <span class="s2">"big table by the window."</span><span class="p">)</span>
 
-<span class="n">oz</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">analyze</span><span class="p">(</span><span class="n">metin</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"tr"</span><span class="p">,</span> <span class="n">params</span><span class="o">=</span><span class="n">tlf</span><span class="o">.</span><span class="n">FeatureParams</span><span class="p">(</span><span class="n">short_sent_threshold</span><span class="o">=</span><span class="mi">10</span><span class="p">))</span>
+<span class="n">oz</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">analyze</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"en"</span><span class="p">,</span> <span class="n">params</span><span class="o">=</span><span class="n">tlf</span><span class="o">.</span><span class="n">FeatureParams</span><span class="p">(</span><span class="n">short_sent_threshold</span><span class="o">=</span><span class="mi">20</span><span class="p">))</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">oz</span><span class="p">[</span><span class="s2">"short_sent_ratio"</span><span class="p">])</span>
 </code></pre></div>
 <div class="highlight"><pre><span></span><code>1.0
 </code></pre></div>
-<p>The sentences of the text have 2, 2 and 7 words. A short sentence has fewer words than the
-threshold. The default threshold is 5, so two sentences are short and <code>short_sent_ratio</code> is
-0.666667. With a threshold of 10 the 7-word sentence is short too. All three sentences are
-short, and the value is 1.0.</p>
+<p>The sentences of the text have 3, 4 and 16 words. A short sentence has fewer words than the
+threshold. The default threshold for English is 9, so two sentences are short and
+<code>short_sent_ratio</code> is 0.666667. With a threshold of 20 the 16-word sentence is short too. All
+three sentences are short, and the value is 1.0.</p>
 <p>Fields you leave out keep their default values. Only the sentence thresholds have a default that
 depends on the language. These two thresholds were set from sentence lengths in newspaper
 columns, parliamentary speeches and Wikipedia articles (<a href="../../../threshold-calibration/">Threshold calibration</a>).</p>
@@ -2298,10 +2299,10 @@ fields set the size of a draw, the number of draws and the random seed.</p>
 <p><code>sentence_rule</code> sets where a sentence ends. <code>basic</code> (the default) is close to the sentence of the
 readability sources, <code>complex</code> to the grammatical sentence. What the two rules share and where they
 differ is shown with examples in <a href="../../explanation/concepts/#sentence">Concepts</a>.</p>
-<div class="highlight"><pre><span></span><code><span class="n">metin</span> <span class="o">=</span> <span class="s1">'"Gel!" dedi. Geliyor musun? diye sordu.'</span>
-<span class="k">for</span> <span class="n">kural</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"complex"</span><span class="p">,</span> <span class="s2">"basic"</span><span class="p">):</span>
-    <span class="n">oz</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">analyze</span><span class="p">(</span><span class="n">metin</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"tr"</span><span class="p">,</span> <span class="n">params</span><span class="o">=</span><span class="n">tlf</span><span class="o">.</span><span class="n">FeatureParams</span><span class="p">(</span><span class="n">sentence_rule</span><span class="o">=</span><span class="n">kural</span><span class="p">))</span>
-    <span class="nb">print</span><span class="p">(</span><span class="n">kural</span><span class="p">,</span> <span class="n">oz</span><span class="p">[</span><span class="s2">"sent_count"</span><span class="p">])</span>
+<div class="highlight"><pre><span></span><code><span class="n">text</span> <span class="o">=</span> <span class="s1">'"Come here!" she said. Are you coming? she asked.'</span>
+<span class="k">for</span> <span class="n">rule</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"complex"</span><span class="p">,</span> <span class="s2">"basic"</span><span class="p">):</span>
+    <span class="n">oz</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">analyze</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"en"</span><span class="p">,</span> <span class="n">params</span><span class="o">=</span><span class="n">tlf</span><span class="o">.</span><span class="n">FeatureParams</span><span class="p">(</span><span class="n">sentence_rule</span><span class="o">=</span><span class="n">rule</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">rule</span><span class="p">,</span> <span class="n">oz</span><span class="p">[</span><span class="s2">"sent_count"</span><span class="p">])</span>
 </code></pre></div>
 <div class="highlight"><pre><span></span><code>complex 2.0
 basic 4.0

@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Türkçe metinden 251, İngilizce metinden 207 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 251 quantitative linguistic features from Turkish text and 207 from English text">
+        <meta name="description" content="Türkçe metinden 263, İngilizce metinden 210 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 263 quantitative linguistic features from Turkish text and 210 from English text">
       
       
       
@@ -2211,7 +2211,7 @@ it stopped at.</p>
 <h2 id="two-calls">Two calls<a class="headerlink" href="#two-calls" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">turkish_linguistic_features</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">tlf</span>
 
-<span class="n">rows</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">analyze_corpus</span><span class="p">(</span><span class="s2">"corpus/"</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"tr"</span><span class="p">)</span>
+<span class="n">rows</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">analyze_corpus</span><span class="p">(</span><span class="s2">"corpus/"</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"en"</span><span class="p">)</span>
 <span class="n">tlf</span><span class="o">.</span><span class="n">save_csv</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="s2">"features.csv"</span><span class="p">)</span>
 </code></pre></div>
 <p><strong>Where is the file saved?</strong> If you give only a file name (<code>"features.csv"</code>), the file is saved in
@@ -2220,8 +2220,8 @@ terminal, or the notebook's folder in Jupyter. A folder name such as <code>"corp
 this folder too. To save it elsewhere, give the full path:
 <code>"D:/work/features.csv"</code>. A file with the same name is overwritten.</p>
 <h2 id="what-comes-out">What comes out<a class="headerlink" href="#what-comes-out" title="Permanent link">&para;</a></h2>
-<p>One row per file: 3 rows, 254 columns. The first three columns say which text the row
-belongs to. The other 251 are the features:</p>
+<p>One row per file: 3 rows, 213 columns. The first three columns say which text the row
+belongs to. The other 210 are the features:</p>
 <div class="highlight"><pre><span></span><code>label=author_a  source=text1     segment_id=0  ttr=1.0
 label=author_a  source=text2     segment_id=0  ttr=1.0
 label=author_b  source=text3     segment_id=0  ttr=1.0
@@ -2254,7 +2254,7 @@ label=author_b  source=text3     segment_id=0  ttr=1.0
 <h2 id="watch-progress">Watch progress<a class="headerlink" href="#watch-progress" title="Permanent link">&para;</a></h2>
 <p><code>show_progress=True</code> prints one line for each text analyzed. For a large corpus it shows how far
 the run has got:</p>
-<div class="highlight"><pre><span></span><code><span class="n">rows</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">analyze_corpus</span><span class="p">(</span><span class="s2">"corpus/"</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"tr"</span><span class="p">,</span> <span class="n">show_progress</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><span class="n">rows</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">analyze_corpus</span><span class="p">(</span><span class="s2">"corpus/"</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"en"</span><span class="p">,</span> <span class="n">show_progress</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 </code></pre></div>
 <div class="highlight"><pre><span></span><code>  [1/3] text1
   [2/3] text2
@@ -2265,7 +2265,7 @@ name (<code>source</code>). If the texts are split into segments, the segment nu
 <h2 id="split-files-into-segments">Split files into segments<a class="headerlink" href="#split-files-into-segments" title="Permanent link">&para;</a></h2>
 <p><code>segment_size=N</code> splits each file into segments of N words. Each segment becomes a separate row
 of the table. For example, in a folder <code>one_file/</code> holding a single 648-word file:</p>
-<div class="highlight"><pre><span></span><code><span class="n">rows</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">analyze_corpus</span><span class="p">(</span><span class="s2">"one_file/"</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"tr"</span><span class="p">,</span> <span class="n">segment_size</span><span class="o">=</span><span class="mi">200</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><span class="n">rows</span> <span class="o">=</span> <span class="n">tlf</span><span class="o">.</span><span class="n">analyze_corpus</span><span class="p">(</span><span class="s2">"one_file/"</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="s2">"en"</span><span class="p">,</span> <span class="n">segment_size</span><span class="o">=</span><span class="mi">200</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">rows</span><span class="p">))</span>
 </code></pre></div>
 <div class="highlight"><pre><span></span><code>3

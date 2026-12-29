@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Türkçe metinden 251, İngilizce metinden 207 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 251 quantitative linguistic features from Turkish text and 207 from English text">
+        <meta name="description" content="Türkçe metinden 263, İngilizce metinden 210 nicel dilbilimsel öznitelik çıkaran Python kütüphanesi · A Python library that extracts 263 quantitative linguistic features from Turkish text and 210 from English text">
       
       
       
@@ -2545,7 +2545,7 @@ published is a separate question — see the
 </tr>
 <tr>
 <td><code>syntactic</code></td>
-<td>17</td>
+<td>20</td>
 <td>Syntactic features</td>
 </tr>
 <tr>
@@ -2555,12 +2555,12 @@ published is a separate question — see the
 </tr>
 <tr>
 <td><code>morphological_akana</code></td>
-<td>30</td>
+<td>37</td>
 <td>Morphological features (Akana)</td>
 </tr>
 <tr>
 <td><code>phonological</code></td>
-<td>17</td>
+<td>19</td>
 <td>Phonological features</td>
 </tr>
 <tr>
@@ -2595,7 +2595,7 @@ published is a separate question — see the
 </tr>
 </tbody>
 </table>
-<p><code>morphological_akana</code> is produced for Turkish only. <code>phonological</code> has 17 keys in Turkish and 15 in English (no vowel harmony); <code>readability</code> has 18 keys in Turkish and 9 in English (17 Turkish-only, 8 English-only, 1 shared).</p>
+<p><code>morphological_akana</code> and <code>cohesion</code> are produced for Turkish only. <code>phonological</code> has 19 keys in Turkish and 15 in English (no vowel harmony or open and closed syllables); <code>readability</code> has 18 keys in Turkish and 9 in English (17 Turkish-only, 8 English-only, 1 shared).</p>
 <h2 id="lexical-lexical-richness-frequency"><code>lexical</code> — Lexical richness &amp; frequency<a class="headerlink" href="#lexical-lexical-richness-frequency" title="Permanent link">&para;</a></h2>
 <p>38 keys.</p>
 <table>
@@ -2640,7 +2640,7 @@ published is a separate question — see the
 <td></td>
 <td><code>V1</code></td>
 <td>non-empty text (0 when it has no words)</td>
-<td>Tweedie &amp; Baayen (1998) p.325, V(1, N) "the number of hapax legomena"; Zheng et al. (2006) Table 3, p.385, no. 61 "Hapax legomena" ("Frequency of once-occurring words")</td>
+<td>Tweedie &amp; Baayen (1998) p.325, V(1, N); Zheng et al. (2006) Table 3, p.385, no. 61 "Hapax legomena"</td>
 </tr>
 <tr>
 <td><code>dislegomena_count</code></td>
@@ -2648,7 +2648,7 @@ published is a separate question — see the
 <td></td>
 <td><code>V2</code></td>
 <td>non-empty text (0 when it has no words)</td>
-<td>Tweedie &amp; Baayen (1998) p.329, V(2, N) "dis legomena"; Zheng et al. (2006) Table 3, p.385, no. 62 "Hapax dislegomena" ("Frequency of twice-occurring words")</td>
+<td>Tweedie &amp; Baayen (1998) p.329, V(2, N); Zheng et al. (2006) Table 3, p.385, no. 62 "Hapax dislegomena"</td>
 </tr>
 <tr>
 <td><code>word_len_mean</code></td>
@@ -2656,7 +2656,7 @@ published is a separate question — see the
 <td></td>
 <td><code>sum(c) / N, c = characters in each word</code></td>
 <td>at least 1 word</td>
-<td>Zheng et al. (2006) Table 3, p.385, no. 57 "Average word length"; the table does not give the unit, characters are used because nos. 55–56 measure words in characters</td>
+<td>Zheng et al. (2006) Table 3, p.385, no. 57 "Average word length"; unit not given, characters as in nos. 55–56</td>
 </tr>
 <tr>
 <td><code>word_letter_mean</code></td>
@@ -2680,7 +2680,7 @@ published is a separate question — see the
 <td>Higher = fewer repeated words. TTR in a moving 50-word window (by default), so it is much less affected by text length than ttr.</td>
 <td><code>mean(ttr(w)), w = each run of mattr_window consecutive words</code></td>
 <td>at least 100 words (2 x mattr_window)</td>
-<td>Covington &amp; McFall (2010); default window 50 — C&amp;M recommend a window of 500 (p.97); 50 is used here so that texts of 100+ words can be measured (mattr needs 2 × window)</td>
+<td>Covington &amp; McFall (2010), who recommend a window of 500 (p.97); the default here is 50, so that texts of 100+ words can be measured</td>
 </tr>
 <tr>
 <td><code>herdan_c</code></td>
@@ -2704,7 +2704,7 @@ published is a separate question — see the
 <td>Higher = a more varied vocabulary. In McCarthy &amp; Jarvis's tests it was the only diversity index that did not vary with text length.</td>
 <td><code>mean of N / k over a forward and a backward pass; k = factors: a factor ends where the running ttr falls to mtld_threshold, the remainder adds (1 - its ttr) / (1 - mtld_threshold)</code></td>
 <td>at least 100 words (mtld_min_tokens) with some repetition</td>
-<td>McCarthy (2005), the dissertation that introduced the measure (abstract, p.vii; the body could not be obtained); procedure as in McCarthy &amp; Jarvis (2010) pp.384–385</td>
+<td>McCarthy (2005) abstract, p.vii (the body could not be obtained); procedure as in McCarthy &amp; Jarvis (2010) pp.384–385</td>
 </tr>
 <tr>
 <td><code>dugast_u</code></td>
@@ -2712,7 +2712,7 @@ published is a separate question — see the
 <td>Higher = a more varied vocabulary.</td>
 <td><code>(ln N)^2 / (ln N - ln V)</code></td>
 <td>at least 2 words, at least one repeated</td>
-<td>Dugast (1978) p.32, note 3, U = n² / (n − v) with n = log N, v = log V; the division sign is missing in print ("U = n²(n − v)"), the next line, v = n − n²/U, gives it</td>
+<td>Dugast (1978) p.32, note 3, U = n² / (n − v) with n = log N, v = log V; the division sign is missing in print</td>
 </tr>
 <tr>
 <td><code>guiraud_r</code></td>
@@ -2736,7 +2736,7 @@ published is a separate question — see the
 <td>Higher = a more varied vocabulary.</td>
 <td><code>ln(ln V) / ln(ln N)</code></td>
 <td>at least 3 words and 2 distinct words</td>
-<td>Somers (1966), as cited in Torruella &amp; Capsada (2013) p.448, where it is named "Summer"; the source gives no logarithm base, the natural logarithm is this library's choice</td>
+<td>Somers (1966), as cited in Torruella &amp; Capsada (2013) p.448, named "Summer" there; the natural logarithm is this library's choice</td>
 </tr>
 <tr>
 <td><code>maas_a2</code></td>
@@ -2800,7 +2800,7 @@ published is a separate question — see the
 <td></td>
 <td><code>10000 * (sum(f^2) - N) / N^2</code></td>
 <td>at least 1 word</td>
-<td>Yule (1944) p.53, eq. (3.22); Yule counts one word class, mostly nouns (p.3), with the inflected forms of a word as one entry (p.33), this library counts surface forms of all words</td>
+<td>Yule (1944) p.53, eq. (3.22), for one word class (p.3) with inflected forms together (p.33); this library counts surface forms of all words</td>
 </tr>
 <tr>
 <td><code>simpson_d</code></td>
@@ -2824,7 +2824,7 @@ published is a separate question — see the
 <td></td>
 <td><code>V1 / V</code></td>
 <td>at least 1 word</td>
-<td>de Vel (2000) Table 2, attribute 14 "Ratio of words used once to total number of vocabulary words"; de Vel counts only words of 3 or more characters (p.3), this library counts all words</td>
+<td>de Vel (2000) Table 2, attribute 14; de Vel counts only words of 3 or more characters (p.3), this library counts all words</td>
 </tr>
 <tr>
 <td><code>hapax_token_ratio</code></td>
@@ -2848,7 +2848,7 @@ published is a separate question — see the
 <td>Higher = a more varied vocabulary; an alternative to vocd_d that gives close results.</td>
 <td><code>sum(1 - C(N - f, n) / C(N, n)) / n, n = hdd_sample_size, C = binomial coefficient</code></td>
 <td>at least 42 words (hdd_sample_size)</td>
-<td>McCarthy &amp; Jarvis (2007) pp.465–466 (ATTR-42, p.472); name and 42-word sample from McCarthy &amp; Jarvis (2010) p.383, which reports the sum (0–42); divided by 42 here</td>
+<td>McCarthy &amp; Jarvis (2007) pp.465–466; name and 42-word sample from McCarthy &amp; Jarvis (2010) p.383, a sum (0–42), divided by 42 here</td>
 </tr>
 <tr>
 <td><code>msttr</code></td>
@@ -2912,7 +2912,7 @@ published is a separate question — see the
 <td>Higher = a larger share of content words (nouns, proper nouns, verbs, adjectives, adverbs): a denser, more informational text.</td>
 <td><code>(NOUN + PROPN + VERB + ADJ + ADV) / all words, PUNCT and SYM excluded</code></td>
 <td>at least 1 word</td>
-<td>Lu (2012) p.192; definition in the broad Hallidayan sense — all open-class words; Lu counts only adverbs derived from adjectives, the tool counts all adverbs</td>
+<td>Lu (2012) p.192; Lu counts only adverbs derived from adjectives, this library counts all adverbs</td>
 </tr>
 </tbody>
 </table>
@@ -3024,7 +3024,7 @@ published is a separate question — see the
 <td>Higher = the text is more focused on its topic: some content words are used as often as the most common function words.</td>
 <td><code>sum(2 * (h - r') * f(r')) / (h * (h - 1) * f(1)), r' &lt; h; h = h-point of the lemma distribution</code></td>
 <td>at least 2 types, one of them repeated</td>
-<td>QUITA §6.2.5; thematic words = lexical words (NOUN, PROPN, VERB, ADJ, ADV), QUITA pp.50-51 leaves the choice to the researcher. Counted on lemmas with their own h-point, as Čech, Popescu &amp; Altmann (2013) p.4 (word forms give TC = 0, p.7) and Čech, Garabík &amp; Altmann (2015) p.218 advise; QUITA's examples use word forms</td>
+<td>QUITA §6.2.5, lexical words pp.50–51; counted on lemmas, as in Čech, Popescu &amp; Altmann (2013) p.4 and Čech, Garabík &amp; Altmann (2015) p.218</td>
 </tr>
 <tr>
 <td><code>secondary_thematic_concentration</code></td>
@@ -3072,7 +3072,7 @@ published is a separate question — see the
 <td>Higher = frequent words are much shorter than rare ones. It falls as the text grows; for texts of different length use brevity_b_window.</td>
 <td><code>b in s(f) = a·f^(-b), fitted by least squares; s(f) = mean syllables of the word forms with frequency f; classes of 5 or fewer forms merged upwards</code></td>
 <td>at least 500 syllabifiable words (brevity_window) and 3 frequency classes after merging</td>
-<td>Zipf (1935) p.38 (law of abbreviation, no formula); Popescu et al. (2009) pp.198–200, L = a·F^(−b), small classes merged; the merging rule and the nonlinear least-squares fit on L are this library's, and reproduce its Tables 10.1–10.2</td>
+<td>Zipf (1935) p.38 (the law, no formula); Popescu et al. (2009) pp.198–200, L = a·F^(−b); the merging rule and the least-squares fit are this library's</td>
 </tr>
 <tr>
 <td><code>brevity_b_window</code></td>
@@ -3080,7 +3080,7 @@ published is a separate question — see the
 <td></td>
 <td><code>mean(brevity_b(w)) over the windows where it is defined, w = each run of brevity_window consecutive syllabifiable words</code></td>
 <td>at least 500 syllabifiable words (brevity_window) and 3 frequency classes after merging</td>
-<td>Zipf (1935) p.38; Popescu et al. (2009) pp.198–200, as in brevity_b, averaged over sliding windows; the windowing and the 500-word window are this library's own decision</td>
+<td>Zipf (1935) p.38; Popescu et al. (2009) pp.198–200, as in brevity_b; the 500-word window is this library's own decision</td>
 </tr>
 </tbody>
 </table>
@@ -3128,7 +3128,7 @@ published is a separate question — see the
 <td>Higher = more very short sentences. No threshold gives the same share in every genre; set your own with short_sent_threshold.</td>
 <td><code>sentences with fewer than short_sent_threshold words / sentences</code></td>
 <td>at least 1 sentence</td>
-<td>This library's threshold calibration (docs/threshold-calibration.md): TR 5, EN 9, the mean of the 15th percentiles of sentence length in columns, parliamentary speeches and Wikipedia articles, rounded. Ateşman's 4 words is a text mean, not a threshold</td>
+<td>This library's threshold calibration (docs/threshold-calibration.md): TR 5, EN 9, mean of the 15th percentiles of three genres</td>
 </tr>
 <tr>
 <td><code>long_sent_ratio</code></td>
@@ -3136,7 +3136,7 @@ published is a separate question — see the
 <td>Higher = more very long sentences. No threshold gives the same share in every genre (Turkish long sentences: columns 8.0%, parliament 17.6%, Wikipedia 15.3%); set your own with long_sent_threshold.</td>
 <td><code>sentences with more than long_sent_threshold words / sentences</code></td>
 <td>at least 1 sentence</td>
-<td>This library's threshold calibration (docs/threshold-calibration.md): TR 21, EN 33, the mean of the 85th percentiles of sentence length in columns, parliamentary speeches and Wikipedia articles, rounded. Ateşman's 30 is a text mean, not a sentence threshold</td>
+<td>This library's threshold calibration (docs/threshold-calibration.md): TR 21, EN 33, mean of the 85th percentiles of three genres</td>
 </tr>
 <tr>
 <td><code>sent_len_median</code></td>
@@ -3160,7 +3160,7 @@ published is a separate question — see the
 <td></td>
 <td><code>Q3(x) - Q1(x), x = words in each sentence; quartiles by linear interpolation</code></td>
 <td>at least 2 sentences</td>
-<td>Yule (1939) p.369, interquartile range as the measure of dispersion; Yule interpolated the quartiles within 5-word classes, this library uses raw lengths</td>
+<td>Yule (1939) p.369, interquartile range; Yule interpolated within 5-word classes, this library uses raw lengths</td>
 </tr>
 <tr>
 <td><code>sent_len_entropy</code></td>
@@ -3352,7 +3352,7 @@ published is a separate question — see the
 <td>Higher = more verbs than adjectives (an active, eventful style); lower = a more descriptive style.</td>
 <td><code>VERB / (VERB + ADJ)</code></td>
 <td>at least 1 verb or adjective</td>
-<td>QUITA §6.2.2; VERB only, AUX left out, unlike QUITA's tagger: the indicator depends on including copula, auxiliary or modal verbs (Popescu, Mačutek &amp; Altmann (2009) pp.171-172), and spaCy's Turkish AUX also covers the question particle mi and değil</td>
+<td>QUITA §6.2.2; here VERB only, AUX left out, unlike QUITA's tagger; the choice matters: Popescu, Mačutek &amp; Altmann (2009) pp.171-172</td>
 </tr>
 <tr>
 <td><code>posddev</code></td>
@@ -3373,7 +3373,7 @@ published is a separate question — see the
 </tbody>
 </table>
 <h2 id="syntactic-syntactic-features"><code>syntactic</code> — Syntactic features<a class="headerlink" href="#syntactic-syntactic-features" title="Permanent link">&para;</a></h2>
-<p>17 keys.</p>
+<p>20 keys.</p>
 <table>
 <thead>
 <tr>
@@ -3408,7 +3408,31 @@ published is a separate question — see the
 <td>Higher = more words come before the words they depend on (head-final order); in Turkish it falls with inverted word order. Not comparable between Turkish and English (different annotation schemes).</td>
 <td><code>dependencies whose dependent comes before its head / all dependencies; root and non-word tokens left out</code></td>
 <td>at least 1 sentence with 2 words</td>
-<td>Liu (2010) pp.1569–1570: head-final share of all dependencies, here a ratio, not a percentage; the values in its Table 3 use other annotation schemes and are not comparison rows</td>
+<td>Liu (2010) pp.1569–1570: head-final share of all dependencies; a ratio here, a percentage in the source</td>
+</tr>
+<tr>
+<td><code>ov_ratio</code></td>
+<td>share of objects that come before their verb</td>
+<td>Higher = more objects stand before their verb. Turkish texts are usually close to 1; inverted word order lowers it. English texts are close to 0.</td>
+<td><code>objects before the word they depend on / objects</code></td>
+<td>at least 1 object</td>
+<td>Liu (2010) Table 4, p.1572 (OV); a ratio here, a percentage in the source</td>
+</tr>
+<tr>
+<td><code>subordinate_clauses_per_sent</code></td>
+<td>subordinate clauses per sentence</td>
+<td>Higher = more clauses embedded in other clauses. Turkish clauses built on participles, converbs and verbal nouns count.</td>
+<td><code>dependencies marked csubj, ccomp, xcomp, advcl or acl (in English also csubjpass, relcl and pcomp) / sentences</code></td>
+<td>at least 1 sentence with a word</td>
+<td>this library's own measure; clause types from de Marneffe et al. (2021) §3.3.2, p.277</td>
+</tr>
+<tr>
+<td><code>coordinate_clauses_per_sent</code></td>
+<td>coordinate clauses per sentence</td>
+<td>Higher = more verbs joined side by side with a conjunction or a comma.</td>
+<td><code>dependencies marked conj between two verbs (VERB or AUX) / sentences</code></td>
+<td>at least 1 sentence with a word</td>
+<td>this library's own measure; coordination relation from de Marneffe et al. (2021) §3.3.1, p.276</td>
 </tr>
 <tr>
 <td><code>sentfinal_noun_ratio</code></td>
@@ -3544,7 +3568,7 @@ published is a separate question — see the
 <td>Higher = more inflected forms per lemma, a richer use of inflection. It depends on text length.</td>
 <td><code>distinct (lemma, form) pairs / distinct lemmas, lowercased</code></td>
 <td>at least 1 word</td>
-<td>Xanthos &amp; Gillis (2010) eq. (3) and Appendix eq. (5): unweighted variety-based mean size of paradigm (MSP), distinct forms of each lemma averaged over lemmas; applied to all words, not to one word class</td>
+<td>Xanthos &amp; Gillis (2010) eq. (3), Appendix eq. (5): unweighted mean size of paradigm (MSP); here for all words, not one word class</td>
 </tr>
 <tr>
 <td><code>tense_past_ratio</code></td>
@@ -3693,7 +3717,7 @@ published is a separate question — see the
 </tbody>
 </table>
 <h2 id="morphological_akana-morphological-features-akana"><code>morphological_akana</code> — Morphological features (Akana)<a class="headerlink" href="#morphological_akana-morphological-features-akana" title="Permanent link">&para;</a></h2>
-<p>30 keys.</p>
+<p>37 keys.</p>
 <table>
 <thead>
 <tr>
@@ -3728,7 +3752,7 @@ published is a separate question — see the
 <td></td>
 <td><code>Shannon entropy (nats) of within-word visible suffix pairs</code></td>
 <td>at least 1 word with 2 visible suffixes</td>
-<td>Shannon (1948) entropy; applying it to the suffix pairs within a word is this library's own decision; suffixes from Akana, tag set from Akın &amp; Akın (2007)</td>
+<td>Shannon (1948) entropy; applying it to the suffix pairs within a word is this library's own decision; suffixes from Akana</td>
 </tr>
 <tr>
 <td><code>akana_derivational_suffix_ratio</code></td>
@@ -3739,12 +3763,60 @@ published is a separate question — see the
 <td>Akana (a Rust port of Zemberek's morphotactics); tag set from Akın &amp; Akın (2007)</td>
 </tr>
 <tr>
+<td><code>akana_no_derivation_ratio</code></td>
+<td>share of words without a derivational suffix</td>
+<td></td>
+<td><code>words with no visible derivational suffix / analyzed words</code></td>
+<td>at least 1 analyzed word</td>
+<td>Akana (a Rust port of Zemberek's morphotactics); tag set from Akın &amp; Akın (2007)</td>
+</tr>
+<tr>
+<td><code>akana_no_inflection_ratio</code></td>
+<td>share of words without an inflectional suffix</td>
+<td></td>
+<td><code>words with no visible inflectional suffix / analyzed words</code></td>
+<td>at least 1 analyzed word</td>
+<td>Akana (a Rust port of Zemberek's morphotactics); tag set from Akın &amp; Akın (2007)</td>
+</tr>
+<tr>
+<td><code>akana_suffix_0_ratio</code></td>
+<td>share of words without a suffix</td>
+<td></td>
+<td><code>words with no visible suffix / analyzed words</code></td>
+<td>at least 1 analyzed word</td>
+<td>Akana (a Rust port of Zemberek's morphotactics); tag set from Akın &amp; Akın (2007)</td>
+</tr>
+<tr>
+<td><code>akana_suffix_1_ratio</code></td>
+<td>share of words with 1 suffix</td>
+<td></td>
+<td><code>words with 1 visible suffix / analyzed words</code></td>
+<td>at least 1 analyzed word</td>
+<td>Akana (a Rust port of Zemberek's morphotactics); tag set from Akın &amp; Akın (2007)</td>
+</tr>
+<tr>
+<td><code>akana_suffix_2_ratio</code></td>
+<td>share of words with 2 suffixes</td>
+<td></td>
+<td><code>words with 2 visible suffixes / analyzed words</code></td>
+<td>at least 1 analyzed word</td>
+<td>Akana (a Rust port of Zemberek's morphotactics); tag set from Akın &amp; Akın (2007)</td>
+</tr>
+<tr>
+<td><code>akana_suffix_3plus_ratio</code></td>
+<td>share of words with 3 or more suffixes</td>
+<td></td>
+<td><code>words with 3 or more visible suffixes / analyzed words</code></td>
+<td>at least 1 analyzed word</td>
+<td>Akana (a Rust port of Zemberek's morphotactics); tag set from Akın &amp; Akın (2007)</td>
+</tr>
+<tr>
 <td><code>akana_verb_suffix_diversity</code></td>
 <td>suffix variety on verbs</td>
 <td></td>
 <td><code>mean distinct visible suffix tags over verb_suffix_num_samples random samples of verb_suffix_window verbs (no repeats within a sample)</code></td>
 <td>at least 10 verbs (verb_suffix_window)</td>
-<td>Brezina &amp; Pallotti (2019) pp.107–108: variety in 100 random 10-verb samples (MC10), with no between-sample component; suffixes from Akana, tag set from Akın &amp; Akın (2007)</td>
+<td>Brezina &amp; Pallotti (2019) pp.107–108 (MC10), within-sample variety only; suffixes from Akana, tag set from Akın &amp; Akın (2007)</td>
 </tr>
 <tr>
 <td><code>akana_tense_past_def_ratio</code></td>
@@ -3934,22 +4006,30 @@ published is a separate question — see the
 <td><code>akana_full_reduplication_ratio</code></td>
 <td>share of full reduplications (yavaş yavaş, el ele)</td>
 <td></td>
-<td><code>pairs of neighbouring words in a sentence, with only a space between, that have the same lowercased form (yavaş yavaş) or where the second adds suffixes to the first and Akana gives both the first as a noun, adjective, adverb, pronoun or Dup lemma (el ele); in this second case the last consonant of the first may soften in the second (soluk soluğa), and the pair is not counted when Akana gives the first word a conjunction analysis, or a number analysis but no noun analysis (de deniz, bir birim) / words; words of length 1 and numbers excluded, a run of the same word counted once; not counted: both words suffixed (günden güne), written as one word (birbiri), güzel mi güzel, kitap mitap, çatır çutur</code></td>
+<td><code>pairs of neighbouring words in a sentence, with only a space between, that have the same lowercased form (yavaş yavaş) or where the second adds suffixes to the first and Akana gives both the first as a noun, adjective, adverb, pronoun or Dup lemma (el ele); in this second case the last consonant of the first may soften in the second (soluk soluğa), and the pair is not counted when Akana gives the first word a conjunction analysis, or a number analysis but no noun analysis (de deniz, bir birim) / words; words of length 1 and numbers excluded, a run of the same word counted once; not counted: both words suffixed (günden güne), written as one word (birbiri), güzel mi güzel, çatır çutur</code></td>
 <td>at least 1 word; Akana</td>
-<td>this library's own measure; what counts as full reduplication follows the definition of Rubino (2013), WALS Online chapter 27: the repetition of an entire word, word stem or root; lemmas and word classes from Akana</td>
+<td>this library's own measure; full reduplication as defined by Rubino (2013), WALS Online chapter 27; lemmas and word classes from Akana</td>
 </tr>
 <tr>
 <td><code>akana_partial_reduplication_ratio</code></td>
 <td>share of partially reduplicated words (bembeyaz)</td>
 <td></td>
-<td><code>words of the form first consonant (if any) + first vowel + p, m, s or r (+ a/e after p, ıl/am after r) + base, where Akana analyzes the base as an underived adjective or adverb (bembeyaz, upuzun, sapasağlam) / words</code></td>
+<td><code>words of the form first consonant (if any) + first vowel + p, m, s or r (+ a/e after p; ıl/il/ul/ül or am/em after r) + base, where Akana analyzes the base as an underived adjective or adverb (bembeyaz, upuzun, sapasağlam) / words</code></td>
 <td>at least 1 word; Akana</td>
-<td>this library's own measure; only the recognition rule rests on sources: Göksel &amp; Kerslake (2005) §9.1, pp.90–91 (p before a vowel, the a/e, ıl and am segments, the linking consonant not among the first two consonants of the base) and Stachowski (2014) (linking consonants p, m, s, r, p.148; only adjectives and adverbs, p.134); a base of at least three letters and a/e only after p are this library's own decision; word classes from Akana</td>
+<td>this library's own measure; recognition rule from Göksel &amp; Kerslake (2005) §9.1, pp.90–91 and Stachowski (2014) pp.134, 148, 215</td>
+</tr>
+<tr>
+<td><code>akana_m_reduplication_ratio</code></td>
+<td>share of m-reduplications (kitap mitap)</td>
+<td></td>
+<td><code>pairs of neighbouring words in a sentence, with only a space between, where the second is the first with m in place of its first consonant (kitap mitap) or with m added before its first vowel (ev mev) / words; not counted: the first word begins with m, the second is of length 1 or 2 (bu mu), Akana analyzes the second as the question particle (duydu muydu), or the second begins with a capital (Çetin Metin) unless both words are all capitals</code></td>
+<td>at least 1 word; Akana</td>
+<td>this library's own measure; m-reduplication as described by Göksel &amp; Kerslake (2005) §9.2, pp.91–92</td>
 </tr>
 </tbody>
 </table>
 <h2 id="phonological-phonological-features"><code>phonological</code> — Phonological features<a class="headerlink" href="#phonological-phonological-features" title="Permanent link">&para;</a></h2>
-<p>17 keys.</p>
+<p>19 keys.</p>
 <table>
 <thead>
 <tr>
@@ -4016,7 +4096,7 @@ published is a separate question — see the
 <td></td>
 <td><code>words whose vowels are all front or all back / words with 2+ vowels</code></td>
 <td>at least 1 word with 2 vowels</td>
-<td>Harrison, Dras &amp; Kapicioglu (2002) p.220, (2): share of harmonic words, monosyllables excluded (p.222, fn. 4), as in Mayer et al. (2010) p.10; fronting harmony as in Göksel &amp; Kerslake (2005) §3.1, the exceptions of §3.4 count as disharmonic</td>
+<td>Harrison, Dras &amp; Kapicioglu (2002) p.220, (2), p.222, fn. 4; Mayer et al. (2010) p.10; Göksel &amp; Kerslake (2005) §3.1, exceptions in §3.4 count as disharmonic</td>
 </tr>
 <tr>
 <td><code>harmony_rounding_ratio</code></td>
@@ -4024,7 +4104,7 @@ published is a separate question — see the
 <td></td>
 <td><code>words that follow rounding harmony / words with 2+ vowels; after an unrounded vowel comes an unrounded one, after a rounded vowel a close rounded or an open unrounded one</code></td>
 <td>at least 1 word with 2 vowels</td>
-<td>Göksel &amp; Kerslake (2005) §3.1 — rounding harmony, strictly a suffix phenomenon; measuring the share of words that obey it as a whole-word pattern is this library's own decision</td>
+<td>Göksel &amp; Kerslake (2005) §3.1, rounding harmony of suffixes; measuring it on whole words is this library's own decision</td>
 </tr>
 <tr>
 <td><code>syllable_count</code></td>
@@ -4097,6 +4177,22 @@ published is a separate question — see the
 <td><code>mean syllables per sentence</code></td>
 <td>at least 1 sentence with a syllabifiable word</td>
 <td>—</td>
+</tr>
+<tr>
+<td><code>open_syllable_ratio</code></td>
+<td>share of syllables ending in a vowel (TR only)</td>
+<td>Higher = more syllables end in a vowel (ki-ta-bı); lower = more end in a consonant (ki-tap). It differs little between Turkish texts: 0.54 to 0.63 in 67 texts of 500 words or more.</td>
+<td><code>syllables ending in a vowel / syllables</code></td>
+<td>at least 1 word with a vowel</td>
+<td>this library's own measure; syllable boundaries as in Göksel &amp; Kerslake (2005) p.xl</td>
+</tr>
+<tr>
+<td><code>closed_syllable_ratio</code></td>
+<td>share of syllables ending in a consonant (TR only)</td>
+<td>Higher = more syllables end in a consonant (ki-tap). Equals 1 - open_syllable_ratio.</td>
+<td><code>syllables ending in a consonant / syllables</code></td>
+<td>at least 1 word with a vowel</td>
+<td>this library's own measure; syllable boundaries as in Göksel &amp; Kerslake (2005) p.xl</td>
 </tr>
 </tbody>
 </table>
@@ -4176,7 +4272,7 @@ published is a separate question — see the
 <td>35 and above grade 1, 30-35 grade 2, 15-30 grade 3, 0-15 grade 4 (Turkish primary school).</td>
 <td><code>100 - 100 * X4 * (5 * X3 + 2 * X2 + X1) / 8; X1 = 1.57 * types / words, X2 = sin(1.57 * words / 275), X3 = sin(1.57 * (words / sentence) / 11), X4 = sin(1.57 * (syllables / word)^2 / 9)</code></td>
 <td>at least 1 syllabifiable word; at most 275 words, 11 words per sentence and 3 syllables per word</td>
-<td>Bağcı Dağdeviren (2024) p.53; levels p.54, Table 3.6; the printed formula and its description on p.54 leave out "100 -", which the scores in Table 3.7 (pp.55-56) and the levels in Table 3.6 require</td>
+<td>Bağcı Dağdeviren (2024) p.53; levels p.54, Table 3.6; the printed formula leaves out "100 -", which Tables 3.6 and 3.7 require</td>
 </tr>
 <tr>
 <td><code>flesch_reading_ease</code></td>
@@ -4232,7 +4328,7 @@ published is a separate question — see the
 <td>Below 0.2 grade 1, from 0.2 grade 2, 0.5 grade 3, 0.8 grade 4, 1.3 grade 5, 1.8 grade 6, 2.4 grade 7, 3.0 grade 8, 3.7 grade 9, 4.5 grade 10, 5.3 grade 11, 6.2 grade 12, 7.2 and above college (English texts).</td>
 <td><code>long words / sentences, long = 7+ characters without hyphens, punctuation and brackets; 2 decimals</code></td>
 <td>at least 1 word</td>
-<td>Anderson (1983) pp.495–496, Figure; . ? ! : ; end a sentence, and direct speech such as "Where?" he asked. is one sentence. Not applied: samples (the whole text is counted), leaving out headings and captions, and direct speech going on with a capital ("Where?" Tom asked.)</td>
+<td>Anderson (1983) pp.495–496, Figure; not applied: sampling, leaving out headings and captions, direct speech going on with a capital</td>
 </tr>
 <tr>
 <td><code>polysyllabic_word_ratio</code></td>
@@ -4256,7 +4352,7 @@ published is a separate question — see the
 <td></td>
 <td><code>100 * words not in Kalyoncu's list / words; a word is in the list if its form, stem or infinitive is, if it begins with a listed stem of any of its Akana analyses (simitçi → simit), or if it is the reduplicated form of a listed adjective or adverb (büsbüyük → büyük); circumflexes ignored; proper nouns and numbers count as in the list</code></td>
 <td>at least 1 word; Akana</td>
-<td>Kalyoncu (2025) p.71-72, nine counting rules; word list Appendix 1, pp.129-160; rules 5 and 8 are not applied; the source does not list the common derivational suffixes of rule 3, so every one Akana recognizes counts (this library's own decision); rule 6, reduplication: linking consonants p, m, s, r (Stachowski 2014, p.148; Göksel &amp; Kerslake 2005, §9.1, pp.90–91), only p before a vowel (Stachowski 2014, §3.1.23, p.215), only adjectives and adverbs (Stachowski 2014, p.134); a base of at least three letters and -a/-e only after p are this library's own decision</td>
+<td>Kalyoncu (2025) pp.71–72 (rules 5 and 8 not applied); word list Appendix 1, pp.129–160; rule 6: Göksel &amp; Kerslake (2005) §9.1, Stachowski (2014) pp.134, 148; suffixes of rule 3: this library's own decision</td>
 </tr>
 <tr>
 <td><code>kalyoncu_ttr</code></td>
@@ -4344,7 +4440,7 @@ published is a separate question — see the
 <td>Higher = neighbouring sentences repeat more of the same words. 0 = no shared word between any two neighbours.</td>
 <td><code>mean of cos(v_i, v_i+1) over neighbouring sentences; v = TF-IDF vector of the sentence's lemmas (lowercase, 2 or more characters, stop words kept), each sentence a document: tf = count, idf = ln((1 + n) / (1 + df)) + 1, L2-normalised</code></td>
 <td>at least 2 sentences with words</td>
-<td>Kalyoncu et al. (2026a) p.9 (each sentence a document, scikit-learn TfidfVectorizer), p.10 (mean cosine of neighbouring sentences); TF-IDF4 = stemmed and punctuation-cleaned text, Table 6 note p.16</td>
+<td>Kalyoncu et al. (2026a) p.9 (scikit-learn TfidfVectorizer), p.10 (mean cosine of neighbouring sentences); TF-IDF4 in Table 6, p.16</td>
 </tr>
 <tr>
 <td><code>berturk_similarity</code></td>
@@ -4352,7 +4448,7 @@ published is a separate question — see the
 <td>Higher = neighbouring sentences are closer for the language model. In kalyoncu_coherence a higher value lowers the score.</td>
 <td><code>mean of cos(c_i, c_i+1) over neighbouring sentences; c = last-layer [CLS] vector of dbmdz/bert-base-turkish-cased (revision b6e1de1) for the sentence's lemmas with its punctuation in place, at most 512 word pieces</code></td>
 <td>at least 2 sentences with words; torch and transformers installed and the BERTurk model downloaded once (Getting started); FeatureParams.berturk True</td>
-<td>Kalyoncu et al. (2026a) p.9 ([CLS] vector, no mean pooling), p.10 (mean cosine of neighbouring sentences); BERTurk3 = stemmed text, Table 6 note p.16; the model: Schweter (2020)</td>
+<td>Kalyoncu et al. (2026a) p.9 ([CLS] vector), p.10 (mean cosine of neighbouring sentences); BERTurk3 in Table 6, p.16; model: Schweter (2020)</td>
 </tr>
 <tr>
 <td><code>kalyoncu_coherence</code></td>
@@ -4360,7 +4456,7 @@ published is a separate question — see the
 <td>0-5.4 incoherent, 5.4-7.1 partially coherent (the text should be reviewed), 7.1-10 coherent. The source calls the score coherence/cohesion; at the means of its inputs (0.07 and 0.83) the formula gives the experts' mean coherence rating (6.09), not their cohesion rating (6.56).</td>
 <td><code>12.318 + 25.386 * tfidf_similarity - 9.651 * berturk_similarity (unrounded inputs)</code></td>
 <td>both components</td>
-<td>Kalyoncu et al. (2026a) p.17, Table 8 (second regression), p.18 (equation; interpretation ranges, Table 9); used by TOMA, Kalyoncu et al. (2026b) p.299, Table 3</td>
+<td>Kalyoncu et al. (2026a) p.17, Table 8 (second regression), p.18 (equation, Table 9); used by TOMA, Kalyoncu et al. (2026b) p.299</td>
 </tr>
 </tbody>
 </table>
@@ -4384,7 +4480,7 @@ published is a separate question — see the
 <td></td>
 <td><code>(person + place + organization names) / words; a name of several words counts once</code></td>
 <td>at least 1 word</td>
-<td>Lee &amp; Lee (2023) p.6, §3.3.4; p.13, Table 9 (a_n_ent_pw); here only person, place and organization names: the LFTK total does not filter by type, and its type list also has dates, money and numbers</td>
+<td>Lee &amp; Lee (2023) p.6, §3.3.4; p.13, Table 9 (a_n_ent_pw, all entity types); here only person, place and organization names</td>
 </tr>
 <tr>
 <td><code>entity_person_density</code></td>
@@ -4416,7 +4512,7 @@ published is a separate question — see the
 <td>Higher = a stretch of text brings in more different names. A name repeated within the window counts once.</td>
 <td><code>mean over each run of entity_window consecutive words of (different names whose first word is in the run) / entity_window; names compared lowercased, type ignored; in English a leading 'the' and a final 's are dropped for the comparison</code></td>
 <td>at least 200 words (2 x entity_window)</td>
-<td>not in Lee &amp; Lee (2023): this library's own adaptation of its entity counts; the moving window comes from Covington &amp; McFall (2010), MATTR; window 100 is this library's own choice</td>
+<td>this library's own adaptation of the entity counts of Lee &amp; Lee (2023), with the moving window of Covington &amp; McFall (2010)</td>
 </tr>
 </tbody>
 </table>
@@ -4781,7 +4877,7 @@ published is a separate question — see the
 <dt><strong>Stachowski (2014)</strong></dt>
 <dd>Stachowski, K. (2014). Standard Turkic C-type reduplications (Studia Turcologica Cracoviensia 14). Kraków: Jagiellonian University Press. ISBN 978-83-233-3790-4.</dd>
 <dt><strong>This library's threshold calibration</strong></dt>
-<dd>This library's own measurement, not a published source. In each language the 15th and 85th percentiles of sentence length were taken in three genres, under the default sentence and word rules; a threshold is the mean of the three, rounded to the nearest whole number. TR: columns 4,321 texts / 200,503 sentences, parliament (ParlaMint 5.0, TBMM, 2015-2022) 111,446 speeches / 1,979,263 sentences, Wikipedia (November 2023) 234,126 articles / 4,832,253 sentences; EN: columns 1,485 / 52,896, parliament (House of Commons) 340,594 / 2,851,815, Wikipedia 390,332 / 10,385,913. Method and tables: docs/threshold-calibration.md.</dd>
+<dd>This library's own measurement, not a published source. In each language the 15th and 85th percentiles of sentence length were taken in three genres, under the default sentence and word rules; a threshold is the mean of the three, rounded to the nearest whole number. TR: columns 4,321 texts / 200,503 sentences, parliament (ParlaMint 5.0, TBMM, 2015-2022) 111,446 speeches / 1,979,263 sentences, Wikipedia (November 2023) 234,126 articles / 4,832,253 sentences; EN: columns 1,485 / 52,896, parliament (House of Commons) 340,594 / 2,851,815, Wikipedia 234,126 / 6,221,991. Method and tables: docs/threshold-calibration.md.</dd>
 <dt><strong>Torruella &amp; Capsada (2013)</strong></dt>
 <dd>Torruella, J., &amp; Capsada, R. (2013). Lexical statistics and tipological structures: A measure of lexical richness. Procedia - Social and Behavioral Sciences, 95, 447–454. DOI 10.1016/j.sbspro.2013.10.668</dd>
 <dt><strong>Tweedie &amp; Baayen (1998)</strong></dt>
