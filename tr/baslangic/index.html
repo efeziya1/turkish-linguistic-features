@@ -2844,6 +2844,36 @@ python<span class="w"> </span>-m<span class="w"> </span>nltk.downloader<span cla
 açılmadıkça <code>nan</code> kalır. Paketi ya da modeli eksik olan bir öznitelik açılırsa araç hata verip durur ve
 gereken komutu gösterir. Model isteyen öznitelikler Intel işlemcili Mac'lerde çalışmaz, çünkü <code>torch</code>
 paketinin gerekli sürümü bu bilgisayarlara kurulamaz.</p>
+<p>Bu öznitelikler yavaştır. Özellikle istenmiyorlarsa kapalı bırakılmalıdır. 1000 sözcüklük bir metnin
+süresine ortalama şunu eklerler:</p>
+<table>
+<thead>
+<tr>
+<th>Ayar</th>
+<th>Eklediği süre</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>berturk</code></td>
+<td>1 saniye</td>
+</tr>
+<tr>
+<td><code>gpt2_surprisal</code></td>
+<td>2 saniye</td>
+</tr>
+<tr>
+<td><code>berturk_unpredictability</code></td>
+<td>18 saniye</td>
+</tr>
+</tbody>
+</table>
+<p>Süreler altı çekirdekli bir işlemcide ölçüldü (Intel i5-12400F). <code>berturk_unpredictability</code> tümceler uzadıkça
+yavaşlar.</p>
+<p>NVIDIA ekran kartı süreyi kısaltır. GTX 1050 Ti ile <code>berturk_unpredictability</code> 18 yerine 7 saniye ekledi.
+Kart <code>FeatureParams(berturk_unpredictability=True, gpu=True)</code> ile kullanılır ve <code>torch</code> paketinin
+<a href="https://pytorch.org/get-started/locally/">NVIDIA sürümünü</a> ister. Kart kullanılamıyorsa araç hata verip
+durur ve nedenini yazar. Değerler işlemcidekinden son basamakta farklı olabilir.</p>
 <div class="highlight"><pre><span></span><code><span class="c1"># wordfreq</span>
 pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"wordfreq&gt;=3.0"</span>
 

@@ -2784,7 +2784,7 @@
 <h1 id="change-the-thresholds">Change the thresholds<a class="headerlink" href="#change-the-thresholds" title="Permanent link">&para;</a></h1>
 <p>Some measures use a window size, a threshold or a sample count. These are the parameters. Their
 values affect the result, and no single value suits every text.</p>
-<p>Parameters are set with <code>FeatureParams</code>; the tool has 29, and you can change all of them.</p>
+<p>Parameters are set with <code>FeatureParams</code>; the tool has 30, and you can change all of them.</p>
 <h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">turkish_linguistic_features</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">tlf</span>
 
@@ -3032,6 +3032,12 @@ the language parameter you give, <code>lang</code> (<a href="../../../threshold-
 <td><code>False</code></td>
 <td>True turns the feature on</td>
 <td><code>gpt2_surprisal</code></td>
+</tr>
+<tr>
+<td><code>gpu</code></td>
+<td><code>False</code></td>
+<td>True runs the language models on an NVIDIA graphics card</td>
+<td><code>berturk_similarity</code>, <code>kalyoncu_coherence</code>, <code>berturk_unpredictability</code>, <code>gpt2_surprisal</code></td>
 </tr>
 </tbody>
 </table>

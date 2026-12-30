@@ -2784,7 +2784,7 @@
 <h1 id="esikleri-degistirmek">Eşikleri değiştirmek<a class="headerlink" href="#esikleri-degistirmek" title="Permanent link">&para;</a></h1>
 <p>Bazı ölçüler bir pencere boyu, eşik (İng. <em>threshold</em>) ya da örneklem sayısı kullanır. Bunlara
 parametre (İng. <em>parameter</em>) denir. Değerleri sonucu etkiler ve her metne aynı değer uymaz.</p>
-<p>Parametreler <code>FeatureParams</code> ile verilir; araçta 29 parametre var ve hepsi değiştirilebilir.</p>
+<p>Parametreler <code>FeatureParams</code> ile verilir; araçta 30 parametre var ve hepsi değiştirilebilir.</p>
 <h2 id="kullanm">Kullanım<a class="headerlink" href="#kullanm" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">turkish_linguistic_features</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">tlf</span>
 
@@ -3031,6 +3031,12 @@ parametresine (<code>lang</code>) göre değişir (<a href="../../../esik-kalibr
 <td><code>False</code></td>
 <td>True verilirse öznitelik açılır</td>
 <td><code>gpt2_surprisal</code></td>
+</tr>
+<tr>
+<td><code>gpu</code></td>
+<td><code>False</code></td>
+<td>True verilirse dil modelleri NVIDIA ekran kartında çalışır</td>
+<td><code>berturk_similarity</code>, <code>kalyoncu_coherence</code>, <code>berturk_unpredictability</code>, <code>gpt2_surprisal</code></td>
 </tr>
 </tbody>
 </table>

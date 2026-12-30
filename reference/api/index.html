@@ -2857,7 +2857,7 @@ writes no file and gives a <code>UserWarning</code>.</p>
 <h2 id="featureparams"><code>FeatureParams</code><a class="headerlink" href="#featureparams" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><span class="n">FeatureParams</span><span class="p">(</span><span class="n">mattr_window</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">short_sent_threshold</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
 </code></pre></div>
-<p>Holds the thresholds, window sizes and sample counts. It has twenty-nine fields. A field that is
+<p>Holds the thresholds, window sizes and sample counts. It has thirty fields. A field that is
 not given keeps its default, and an object cannot be changed after it is created.</p>
 <p>Raises <code>TypeError</code> for a wrong type (<code>mattr_window="50"</code>) and <code>ValueError</code> for a value out of range
 (<code>mattr_window=0</code>). The message names the field and its default.</p>
@@ -2874,7 +2874,7 @@ not given keeps its default, and an object cannot be changed after it is created
 <tbody>
 <tr>
 <td><code>LinguisticFeaturesError</code></td>
-<td>Base class for the library's own errors: missing language data, corpus files that are not UTF-8, an incompatible Akana version</td>
+<td>Base class for the library's own errors: missing language data, corpus files that are not UTF-8, an incompatible Akana version, a graphics card that cannot be used with <code>FeatureParams(gpu=True)</code></td>
 </tr>
 <tr>
 <td><code>ModelNotFoundError</code></td>

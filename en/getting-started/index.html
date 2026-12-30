@@ -2843,6 +2843,36 @@ python<span class="w"> </span>-m<span class="w"> </span>nltk.downloader<span cla
 default and stay <code>nan</code> until they are turned on. If a feature is turned on and its package or model is
 missing, the tool stops with an error that shows the command to run. The model-based features do not work
 on Intel Macs, because the required version of <code>torch</code> cannot be installed there.</p>
+<p>These features are slow. They should stay off unless they are really needed. On average they add this much
+time to a text of 1000 words:</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Added time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>berturk</code></td>
+<td>1 second</td>
+</tr>
+<tr>
+<td><code>gpt2_surprisal</code></td>
+<td>2 seconds</td>
+</tr>
+<tr>
+<td><code>berturk_unpredictability</code></td>
+<td>18 seconds</td>
+</tr>
+</tbody>
+</table>
+<p>The times were measured on a six-core processor (Intel i5-12400F). <code>berturk_unpredictability</code> gets slower as
+sentences get longer.</p>
+<p>An NVIDIA graphics card shortens the time. With a GTX 1050 Ti, <code>berturk_unpredictability</code> added 7 seconds
+instead of 18. <code>FeatureParams(berturk_unpredictability=True, gpu=True)</code> uses the card. It needs the
+<a href="https://pytorch.org/get-started/locally/">NVIDIA build</a> of <code>torch</code>. If the card cannot be used, the tool
+stops with an error that gives the reason. Values can differ from those of the processor in the last digit.</p>
 <div class="highlight"><pre><span></span><code><span class="c1"># wordfreq</span>
 pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"wordfreq&gt;=3.0"</span>
 
